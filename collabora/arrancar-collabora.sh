@@ -19,6 +19,8 @@
 #   COLLABORA_HOME_MODE         true | false           (true: sin bienvenida ni encuestas; tope de
 #                                                       20 conexiones / 10 documentos, suficiente
 #                                                       con la RAM de Rise)
+#   COLLABORA_POST_ALLOW        rangos extra (CIDR, separados por coma) que pueden usar la API REST
+#                               (convert-to). Railway: fd00::/8 (red privada IPv6). Rise: vacío.
 #   COLLABORA_DISK_SHIM         0 | 1                  (Rise: 1, disco al 95 %)
 #   COLLABORA_DISK_SHIM_LIB     ruta a la librería LD_PRELOAD del shim (solo modo nativo)
 # Solo modo nativo (Rise):
@@ -63,6 +65,16 @@ for h in "${hosts[@]}"; do
   params+=("--o:storage.wopi.alias_groups.group[${i}].host[@allow]=true")
   i=$((i + 1))
 done
+# Rangos extra para POST (convert-to). La imagen trae 5 entradas (0-4): se agregan desde la 5.
+j=5
+IFS=',' read -ra allows <<<"${COLLABORA_POST_ALLOW:-}"
+for a in "${allows[@]}"; do
+  a="$(echo "$a" | tr -d '[:space:]')"
+  [ -z "$a" ] && continue
+  params+=("--o:net.post_allow.host[${j}]=${a}")
+  j=$((j + 1))
+done
+
 if [ "$i" -eq 0 ]; then
   echo "[collabora] COLLABORA_WOPI_HOSTS vacío: ningún servidor WOPI podría conectarse" >&2
   exit 1
