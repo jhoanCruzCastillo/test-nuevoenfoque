@@ -105,9 +105,8 @@ const MARCA = {
   borde: 'nuevo-enfoque:campos:borde',
   encimaFondo: 'nuevo-enfoque:encima:fondo',
   encimaBorde: 'nuevo-enfoque:encima:borde',
-  activoFondo: 'nuevo-enfoque:activo:fondo',
-  activoBorde: 'nuevo-enfoque:activo:borde',
 } as const;
+const SECCION_RESALTE = 'nuevo-enfoque campo activo';
 const SUGERENCIAS = ['¿Qué debo poner en este campo?', '¿De dónde saco este dato?', 'Dame un ejemplo de cómo llenarlo'];
 
 @Component({
@@ -609,18 +608,123 @@ export class AiAssist implements OnDestroy {
       sec.clearMarkers(MARCA.encimaFondo);
       sec.clearMarkers(MARCA.encimaBorde);
     }
-    if (activo) {
-      sec.setMarkers(MARCA.activoFondo, [AiAssist.rango(activo)], parte, { color: 'rgb(109, 40, 217)', fillOpacity: 0.14 });
-      sec.setMarkers(MARCA.activoBorde, [AiAssist.rango(activo)], parte, { color: 'rgb(109, 40, 217)' });
-    } else {
-      sec.clearMarkers(MARCA.activoFondo);
-      sec.clearMarkers(MARCA.activoBorde);
+    // El campo activo lo dibuja nuestra propia sección (degradado, brillo y etiqueta "IA").
+    this.seccionResalte(app);
+    app.sectionContainer.requestReDraw();
+  }
+
+  /**
+   * Sección propia dentro del canvas de Collabora, hecha con la misma clase base que sus secciones
+   * nativas. Collabora la dibuja en cada cuadro junto con la hoja, justo encima de su cursor de celda.
+   */
+  private seccionResalte(app: any) {
+    const sc = app.sectionContainer;
+    if (sc.getSectionWithName(SECCION_RESALTE)) return;
+    const modelo = sc.getSectionWithName('cell range marker');
+    const Base: any = modelo && Object.getPrototypeOf(modelo.constructor);
+    if (!Base) return;
+    const yo = this;
+    class Resalte extends Base {
+      constructor() {
+        super(SECCION_RESALTE);
+        const t = this as any;
+        t.processingOrder = modelo.processingOrder;
+        t.drawingOrder = 94; // cursor de celda propio: 93; marcador de autorrelleno: 95
+        t.zIndex = modelo.zIndex;
+        t.documentObject = true;
+        t.interactable = false;
+        t.position = [0, 0];
+        t.isAlwaysVisible = true;
+      }
+      onDraw() {
+        yo.dibujarActivo((this as any).context);
+      }
     }
+    sc.addSection(new Resalte());
+  }
+
+  private dibujarActivo(ctx: CanvasRenderingContext2D) {
+    const g = this.guia();
+    const c = this.abierto() ? this.campo() : null;
+    const app = this.collabora();
+    if (!g || !c || !app) return;
+    const dl = app.map._docLayer;
+    if (dl._partNames?.[dl._selectedPart] !== g.hoja) return;
+    const L = app.activeDocument?.activeLayout;
+    const geo = dl.sheetGeometry;
+    if (!L || !geo) return;
+    const a = geo.getCellSimpleRectangle(c.col - 1, c.fila - 1);
+    const b = geo.getCellSimpleRectangle(c.colFin - 1, c.filaFin - 1);
+    const x1 = L.documentToViewX({ pX: a.pX1 });
+    const y1 = L.documentToViewY({ pY: a.pY1 });
+    const x2 = L.documentToViewX({ pX: b.pX2 });
+    const y2 = L.documentToViewY({ pY: b.pY2 });
+    const k = app.roundedDpiScale || app.dpiScale || 1;
+    const [ax, ay] = L._documentAnchorPosition ?? [0, 0];
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // Solo sobre la zona de celdas, nunca sobre los encabezados de fila y columna.
+    ctx.beginPath();
+    ctx.rect(ax, ay, ctx.canvas.width - ax, ctx.canvas.height - ay);
+    ctx.clip();
+
+    const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+    grad.addColorStop(0, '#8b5cf6');
+    grad.addColorStop(0.5, '#d946ef');
+    grad.addColorStop(1, '#3b82f6');
+
+    // Relleno suave con el mismo degradado.
+    ctx.globalAlpha = 0.12;
+    ctx.fillStyle = grad;
+    ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+    ctx.globalAlpha = 1;
+
+    // Borde de 2 px con brillo.
+    const e = 2.5 * k;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = e;
+    ctx.strokeStyle = grad;
+    ctx.shadowColor = 'rgba(192, 38, 211, 0.75)';
+    ctx.shadowBlur = 18 * k;
+    ctx.strokeRect(x1 - e / 2, y1 - e / 2, x2 - x1 + e, y2 - y1 + e);
+    ctx.shadowBlur = 0;
+    ctx.strokeRect(x1 - e / 2, y1 - e / 2, x2 - x1 + e, y2 - y1 + e);
+
+    // Etiqueta "✦ IA" en la esquina superior derecha (dentro si no cabe arriba).
+    const texto = '✦ IA';
+    ctx.font = `700 ${Math.round(11 * k)}px system-ui, -apple-system, 'Segoe UI', sans-serif`;
+    const bw = ctx.measureText(texto).width + 18 * k;
+    const bh = 18 * k;
+    const bx = Math.max(x1, x2 - bw + e / 2);
+    let by = y1 - e / 2 - bh;
+    if (by < ay) by = y1 + 2 * k;
+    const bg = ctx.createLinearGradient(bx, by, bx + bw, by);
+    bg.addColorStop(0, '#8b5cf6');
+    bg.addColorStop(1, '#d946ef');
+    ctx.fillStyle = bg;
+    ctx.shadowColor = 'rgba(124, 58, 237, 0.45)';
+    ctx.shadowBlur = 6 * k;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, [5 * k, 5 * k, by < y1 ? 0 : 5 * k, by < y1 ? 0 : 5 * k]);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillText(texto, bx + bw / 2, by + bh / 2 + 0.5 * k);
+    ctx.restore();
   }
 
   private limpiarMarcas() {
     const sec = this.collabora()?.sectionContainer.getSectionWithName('cell range marker');
     for (const k of Object.values(MARCA)) sec?.clearMarkers?.(k);
+    try {
+      const sc = this.collabora()?.sectionContainer;
+      if (sc?.getSectionWithName(SECCION_RESALTE)) sc.removeSection(SECCION_RESALTE);
+    } catch {
+      /* el editor ya se cerró */
+    }
     this.pintado = '';
   }
 
