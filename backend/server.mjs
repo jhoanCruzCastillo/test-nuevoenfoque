@@ -1,0 +1,539 @@
+// Servidor único de la app: Angular (estático) + API + WOPI + proxy a Collabora.
+// Mismo comando en todos lados: `node backend/server.mjs` (local, Railway y Rise).
+// Valores por defecto = valores de Rise. Railway / local los sobrescriben por variable.
+import http from 'node:http';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { fileURLToPath } from 'node:url';
+import Busboy from 'busboy';
+import httpProxy from 'http-proxy';
+import { initSheetPassword, lockFormulas } from './xlsx-lock.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const env = process.env;
+
+const HOST = env.HOST || '::';
+const PORT = Number(env.PORT) || 5183;
+const STORAGE_DIR = path.resolve(ROOT, env.STORAGE_DIR || './storage');
+const COLLABORA_URL = (env.COLLABORA_URL || 'http://127.0.0.1:9980').replace(/\/+$/, '');
+const WOPI_BASE = (env.WOPI_BASE || 'http://127.0.0.1:5183').replace(/\/+$/, '');
+const MAX_MB = Number(env.MAX_MB) || 50;
+const TOKEN_TTL_HOURS = Number(env.TOKEN_TTL_HOURS) || 10;
+const FRONTEND_DIR = path.resolve(ROOT, env.FRONTEND_DIR || 'frontend/dist/frontend/browser');
+
+const FILES_DIR = path.join(STORAGE_DIR, 'files');
+const INDEX_PATH = path.join(STORAGE_DIR, 'index.json');
+const SECRET_PATH = path.join(STORAGE_DIR, '.secret');
+
+const ALLOWED_EXT = new Set(['xlsx', 'xlsm', 'xls', 'ods']);
+const CONVERT_EXT = new Set(['xls', 'ods']); // se convierten a .xlsx al subir (Collabora)
+const COLLABORA_PREFIXES = ['/browser/', '/cool/', '/hosting/'];
+
+// ---------------------------------------------------------------- almacenamiento
+
+fs.mkdirSync(FILES_DIR, { recursive: true });
+
+function loadSecret() {
+  if (env.TOKEN_SECRET) return env.TOKEN_SECRET;
+  try {
+    return fs.readFileSync(SECRET_PATH, 'utf8').trim();
+  } catch {
+    const s = crypto.randomBytes(32).toString('hex');
+    fs.writeFileSync(SECRET_PATH, s, { mode: 0o600 });
+    return s;
+  }
+}
+const SECRET = loadSecret();
+// Contraseña de protección de hojas. Vacía = aleatoria: nadie puede quitar la protección
+// desde el editor (las fórmulas quedan bloqueadas siempre).
+initSheetPassword(env.SHEET_PASSWORD || '');
+
+/** @type {{files: Array<{id:string,name:string,ext:string,size:number,created:string,modified:string,version:number}>}} */
+let index = { files: [] };
+try {
+  index = JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8'));
+  if (!Array.isArray(index.files)) index = { files: [] };
+} catch {
+  /* índice nuevo */
+}
+
+// Escrituras serializadas: una a la vez, y SIGTERM espera a que terminen.
+let writeChain = Promise.resolve();
+function persistIndex() {
+  writeChain = writeChain
+    .then(async () => {
+      const tmp = INDEX_PATH + '.tmp';
+      await fsp.writeFile(tmp, JSON.stringify(index, null, 2));
+      await fsp.rename(tmp, INDEX_PATH);
+    })
+    .catch((e) => console.error('[index] error al guardar:', e));
+  return writeChain;
+}
+
+const findFile = (id) => index.files.find((f) => f.id === id);
+const filePath = (f) => path.join(FILES_DIR, `${f.id}.${f.ext}`);
+const newId = () => crypto.randomBytes(12).toString('base64url');
+
+// ---------------------------------------------------------------- tokens WOPI
+
+function signToken(payload) {
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const mac = crypto.createHmac('sha256', SECRET).update(body).digest('base64url');
+  return `${body}.${mac}`;
+}
+
+function verifyToken(token, fileId) {
+  if (typeof token !== 'string') return null;
+  const [body, mac] = token.split('.');
+  if (!body || !mac) return null;
+  const expected = crypto.createHmac('sha256', SECRET).update(body).digest('base64url');
+  const a = Buffer.from(mac);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const p = JSON.parse(Buffer.from(body, 'base64url').toString());
+    if (p.f !== fileId || Date.now() > p.e) return null;
+    return p;
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------- discovery de Collabora
+
+let discovery = { at: 0, actions: new Map() };
+
+async function getDiscovery(force = false) {
+  if (!force && discovery.actions.size && Date.now() - discovery.at < 5 * 60_000) return discovery;
+  const res = await fetch(`${COLLABORA_URL}/hosting/discovery`, { signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new Error(`discovery HTTP ${res.status}`);
+  const xml = await res.text();
+  const actions = new Map();
+  for (const m of xml.matchAll(/<action\b[^>]*>/g)) {
+    const tag = m[0];
+    const ext = /\bext="([^"]*)"/.exec(tag)?.[1];
+    const name = /\bname="([^"]*)"/.exec(tag)?.[1];
+    const urlsrc = /\burlsrc="([^"]*)"/.exec(tag)?.[1];
+    if (!ext || !urlsrc) continue;
+    const key = `${ext}:${name}`;
+    if (!actions.has(key)) {
+      // Solo la ruta: el navegador entra por esta misma app (proxy), nunca directo a Collabora.
+      const u = new URL(urlsrc.replace(/&amp;/g, '&'));
+      actions.set(key, u.pathname + u.search);
+    }
+  }
+  discovery = { at: Date.now(), actions };
+  return discovery;
+}
+
+async function collaboraOk() {
+  try {
+    await getDiscovery();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------- utilidades HTTP
+
+function sendJson(res, status, data, extra = {}) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store',
+    ...extra,
+  });
+  res.end(body);
+}
+
+async function readJsonBody(req, limit = 64 * 1024) {
+  let size = 0;
+  const chunks = [];
+  for await (const c of req) {
+    size += c.length;
+    if (size > limit) throw Object.assign(new Error('cuerpo demasiado grande'), { status: 413 });
+    chunks.push(c);
+  }
+  if (!size) return {};
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch {
+    throw Object.assign(new Error('JSON inválido'), { status: 400 });
+  }
+}
+
+const publicFile = (f) => ({
+  id: f.id,
+  name: f.name,
+  size: f.size,
+  created: f.created,
+  modified: f.modified,
+});
+
+function sanitizeName(name) {
+  const base = path.basename(String(name || '')).replace(/[\u0000-\u001f<>:"/\\|?*]+/g, '_').trim();
+  return base.slice(0, 200) || 'archivo';
+}
+
+// ---------------------------------------------------------------- bloqueo de fórmulas
+
+// Convierte .xls/.ods a .xlsx con Collabora (mismo servicio que ya existe en todos los entornos).
+async function convertToXlsx(src, dest) {
+  const fd = new FormData();
+  fd.append('data', await fs.openAsBlob(src), path.basename(src));
+  const res = await fetch(`${COLLABORA_URL}/cool/convert-to/xlsx`, {
+    method: 'POST',
+    body: fd,
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!res.ok) throw new Error(`conversión a .xlsx falló (HTTP ${res.status})`);
+  await pipeline(res.body, fs.createWriteStream(dest));
+}
+
+// Un bloqueo a la vez por archivo.
+const lockJobs = new Map();
+function ensureLocked(f) {
+  if (f.needsLock === false) return Promise.resolve(); // registros antiguos (undefined) = pendiente
+  if (lockJobs.has(f.id)) return lockJobs.get(f.id);
+  const job = (async () => {
+    const t = Date.now();
+    const r = await lockFormulas(filePath(f));
+    f.size = (await fsp.stat(filePath(f))).size;
+    f.needsLock = false;
+    await persistIndex();
+    console.log(`[bloqueo] ${f.name}: ${r.formulas} fórmulas, ${r.changed ? 'actualizado' : 'sin cambios'} (${Date.now() - t} ms)`);
+  })().finally(() => lockJobs.delete(f.id));
+  lockJobs.set(f.id, job);
+  return job;
+}
+
+// ---------------------------------------------------------------- API
+
+function handleUpload(req, res) {
+  let bb;
+  try {
+    bb = Busboy({ headers: req.headers, limits: { files: 1, fileSize: MAX_MB * 1024 * 1024, fields: 5 } });
+  } catch {
+    return sendJson(res, 400, { error: 'Se esperaba multipart/form-data' });
+  }
+  let handled = false;
+  let job = null;
+
+  bb.on('file', (_field, stream, info) => {
+    const name = sanitizeName(Buffer.from(info.filename || '', 'latin1').toString('utf8'));
+    const ext = path.extname(name).slice(1).toLowerCase();
+    if (!ALLOWED_EXT.has(ext)) {
+      stream.resume();
+      handled = true;
+      return sendJson(res, 415, { error: `Formato no permitido (.${ext}). Usa: ${[...ALLOWED_EXT].join(', ')}` });
+    }
+    const id = newId();
+    const dest = path.join(FILES_DIR, `${id}.${ext}`);
+    const tmp = dest + '.part';
+    let truncated = false;
+    stream.on('limit', () => (truncated = true));
+    job = pipeline(stream, fs.createWriteStream(tmp)).then(async () => {
+      if (truncated) {
+        await fsp.rm(tmp, { force: true });
+        throw Object.assign(new Error(`El archivo supera ${MAX_MB} MB`), { status: 413 });
+      }
+      let finalExt = ext;
+      let finalName = name;
+      let finalDest = dest;
+      try {
+        if (CONVERT_EXT.has(ext)) {
+          finalExt = 'xlsx';
+          finalName = name.replace(/\.[^.]+$/, '') + '.xlsx';
+          finalDest = path.join(FILES_DIR, `${id}.xlsx`);
+          await convertToXlsx(tmp, finalDest + '.part');
+          await fsp.rm(tmp, { force: true });
+          await fsp.rename(finalDest + '.part', finalDest);
+        } else {
+          await fsp.rename(tmp, finalDest);
+        }
+        const r = await lockFormulas(finalDest);
+        console.log(`[bloqueo] ${finalName}: ${r.formulas} fórmulas bloqueadas`);
+      } catch (e) {
+        await fsp.rm(tmp, { force: true });
+        await fsp.rm(finalDest, { force: true });
+        await fsp.rm(finalDest + '.part', { force: true });
+        console.error('[upload] no se pudo procesar:', e);
+        throw Object.assign(new Error(`No se pudo procesar el archivo: ${e.message}`), { status: 422 });
+      }
+      const { size } = await fsp.stat(finalDest);
+      const now = new Date().toISOString();
+      const rec = { id, name: finalName, ext: finalExt, size, created: now, modified: now, version: 1, needsLock: false };
+      index.files.push(rec);
+      await persistIndex();
+      return rec;
+    });
+  });
+
+  bb.on('close', async () => {
+    if (handled) return;
+    if (!job) return sendJson(res, 400, { error: 'No se recibió ningún archivo (campo "file")' });
+    try {
+      const rec = await job;
+      console.log(`[upload] ${rec.name} (${rec.size} B) -> ${rec.id}`);
+      sendJson(res, 201, publicFile(rec));
+    } catch (e) {
+      sendJson(res, e.status || 500, { error: e.message });
+    }
+  });
+  bb.on('error', (e) => !res.headersSent && sendJson(res, 400, { error: e.message }));
+  req.pipe(bb);
+}
+
+async function handleApi(req, res, url) {
+  const parts = url.pathname.split('/').filter(Boolean); // ['api', ...]
+  const method = req.method;
+
+  if (parts[1] === 'health' && method === 'GET') {
+    return sendJson(res, 200, { ok: true, collabora: await collaboraOk() });
+  }
+
+  if (parts[1] !== 'files') return sendJson(res, 404, { error: 'No encontrado' });
+
+  if (parts.length === 2) {
+    if (method === 'GET') {
+      const list = [...index.files].sort((a, b) => b.modified.localeCompare(a.modified)).map(publicFile);
+      return sendJson(res, 200, { files: list, maxMb: MAX_MB });
+    }
+    if (method === 'POST') return handleUpload(req, res);
+    return sendJson(res, 405, { error: 'Método no permitido' });
+  }
+
+  const f = findFile(parts[2]);
+  if (!f) return sendJson(res, 404, { error: 'Archivo no encontrado' });
+
+  if (parts.length === 3) {
+    if (method === 'GET') return sendJson(res, 200, publicFile(f));
+    if (method === 'DELETE') {
+      index.files = index.files.filter((x) => x.id !== f.id);
+      await persistIndex();
+      await fsp.rm(filePath(f), { force: true });
+      console.log(`[delete] ${f.name} (${f.id})`);
+      return sendJson(res, 200, { ok: true });
+    }
+    return sendJson(res, 405, { error: 'Método no permitido' });
+  }
+
+  if (parts[3] === 'download' && method === 'GET') {
+    res.writeHead(200, {
+      'Content-Type': 'application/octet-stream',
+      'Content-Length': f.size,
+      'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(f.name)}`,
+    });
+    return pipeline(fs.createReadStream(filePath(f)), res).catch(() => {});
+  }
+
+  if (parts[3] === 'session' && method === 'POST') {
+    const body = await readJsonBody(req);
+    const userName = String(body.userName || '').trim().slice(0, 60) || 'Invitado';
+    const userId = /^[\w-]{8,40}$/.test(body.userId || '') ? body.userId : newId();
+    // Origen del navegador (http://host:puerto): Collabora le envía postMessage al padre.
+    const origin = /^https?:\/\/[\w.\-\[\]:]+$/.test(body.origin || '') ? body.origin : '';
+    let d;
+    try {
+      d = await getDiscovery();
+    } catch (e) {
+      return sendJson(res, 503, { error: 'Collabora no está disponible', detail: e.message });
+    }
+    const action = d.actions.get(`${f.ext}:edit`) || d.actions.get(`${f.ext}:view`);
+    if (!action) return sendJson(res, 415, { error: `Collabora no soporta .${f.ext}` });
+    const ttl = Date.now() + TOKEN_TTL_HOURS * 3600_000;
+    const token = signToken({ f: f.id, u: userId, n: userName, o: origin, e: ttl });
+    const wopiSrc = `${WOPI_BASE}/wopi/files/${f.id}`;
+    const sep = action.includes('?') ? (/[?&]$/.test(action) ? '' : '&') : '?';
+    return sendJson(res, 200, {
+      actionUrl: `${action}${sep}WOPISrc=${encodeURIComponent(wopiSrc)}&lang=es&closebutton=1`,
+      accessToken: token,
+      accessTokenTtl: ttl,
+      userId,
+      userName,
+    });
+  }
+
+  return sendJson(res, 404, { error: 'No encontrado' });
+}
+
+// ---------------------------------------------------------------- WOPI (lo llama Collabora)
+
+async function handleWopi(req, res, url) {
+  const m = /^\/wopi\/files\/([\w-]+)(\/contents)?$/.exec(url.pathname);
+  if (!m) return sendJson(res, 404, {});
+  const [, id, contents] = m;
+  const tok = verifyToken(url.searchParams.get('access_token'), id);
+  if (!tok) return sendJson(res, 401, {});
+  const f = findFile(id);
+  if (!f) return sendJson(res, 404, {});
+
+  // CheckFileInfo
+  if (!contents && req.method === 'GET') {
+    return sendJson(res, 200, {
+      BaseFileName: f.name,
+      Size: f.size,
+      Version: String(f.version),
+      LastModifiedTime: f.modified,
+      OwnerId: 'plataforma',
+      UserId: tok.u,
+      UserFriendlyName: tok.n,
+      UserCanWrite: true,
+      UserCanNotWriteRelative: true,
+      SupportsUpdate: true,
+      SupportsLocks: false,
+      EnableOwnerTermination: false,
+      DisablePrint: false,
+      HideSaveOption: false,
+      ...(tok.o ? { PostMessageOrigin: tok.o } : {}),
+    });
+  }
+
+  // GetFile: Collabora carga el documento (nadie lo tiene abierto). Si hubo guardados desde la
+  // última vez, se vuelven a bloquear las fórmulas nuevas antes de entregarlo.
+  if (contents && req.method === 'GET') {
+    try {
+      await ensureLocked(f);
+    } catch (e) {
+      console.error(`[bloqueo] ${f.name}: falló, se entrega sin cambios:`, e.message);
+    }
+    res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': f.size });
+    return pipeline(fs.createReadStream(filePath(f)), res).catch(() => {});
+  }
+
+  // PutFile
+  if (contents && req.method === 'POST') {
+    const override = req.headers['x-wopi-override'];
+    if (override && override !== 'PUT') return sendJson(res, 501, {});
+    const ts = req.headers['x-cool-wopi-timestamp'] || req.headers['x-lool-wopi-timestamp'];
+    if (ts && ts !== f.modified) {
+      req.resume();
+      return sendJson(res, 409, { COOLStatusCode: 1010 });
+    }
+    const dest = filePath(f);
+    const tmp = `${dest}.${newId()}.part`;
+    try {
+      await pipeline(req, fs.createWriteStream(tmp));
+      await fsp.rename(tmp, dest);
+    } catch (e) {
+      await fsp.rm(tmp, { force: true });
+      console.error('[wopi] PutFile falló:', e);
+      return sendJson(res, 500, {});
+    }
+    const { size } = await fsp.stat(dest);
+    f.size = size;
+    f.modified = new Date().toISOString();
+    f.version += 1;
+    f.needsLock = true; // fórmulas escritas en esta sesión: se bloquean en la próxima carga
+    await persistIndex();
+    console.log(`[wopi] guardado ${f.name} v${f.version} por ${tok.n}`);
+    return sendJson(res, 200, { LastModifiedTime: f.modified });
+  }
+
+  return sendJson(res, 405, {});
+}
+
+// ---------------------------------------------------------------- estáticos (Angular)
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+async function serveStatic(req, res, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, {});
+  let rel = decodeURIComponent(url.pathname);
+  let target = path.resolve(FRONTEND_DIR, '.' + rel);
+  if (!target.startsWith(FRONTEND_DIR)) return sendJson(res, 403, {});
+  let st = await fsp.stat(target).catch(() => null);
+  if (!st || st.isDirectory()) {
+    target = path.join(FRONTEND_DIR, 'index.html');
+    st = await fsp.stat(target).catch(() => null);
+    if (!st) {
+      res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('Frontend sin compilar. Ejecuta: npm run build');
+    }
+  }
+  const ext = path.extname(target);
+  const hashed = /-[A-Z0-9]{8,}\.(js|css)$/.test(target);
+  res.writeHead(200, {
+    'Content-Type': MIME[ext] || 'application/octet-stream',
+    'Content-Length': st.size,
+    'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
+  });
+  if (req.method === 'HEAD') return res.end();
+  return pipeline(fs.createReadStream(target), res).catch(() => {});
+}
+
+// ---------------------------------------------------------------- proxy a Collabora
+
+const proxy = httpProxy.createProxyServer({ target: COLLABORA_URL, ws: true, xfwd: true, changeOrigin: false });
+proxy.on('error', (err, _req, res) => {
+  console.error('[proxy]', err.code || err.message);
+  if (res && 'writeHead' in res && !res.headersSent) {
+    res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Collabora no responde');
+  } else if (res && typeof res.destroy === 'function') {
+    res.destroy();
+  }
+});
+const isCollaboraPath = (p) => COLLABORA_PREFIXES.some((x) => p.startsWith(x));
+
+// ---------------------------------------------------------------- servidor
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  try {
+    if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
+    if (url.pathname.startsWith('/wopi/')) return await handleWopi(req, res, url);
+    if (isCollaboraPath(url.pathname)) return proxy.web(req, res);
+    return await serveStatic(req, res, url);
+  } catch (e) {
+    console.error('[error]', req.method, url.pathname, e);
+    if (!res.headersSent) sendJson(res, e.status || 500, { error: e.status ? e.message : 'Error interno' });
+    else res.destroy();
+  }
+});
+
+server.on('upgrade', (req, socket, head) => {
+  const p = new URL(req.url, 'http://x').pathname;
+  if (isCollaboraPath(p)) return proxy.ws(req, socket, head);
+  socket.destroy();
+});
+
+server.requestTimeout = 0; // subidas grandes y WebSocket largos
+server.listen(PORT, HOST, () => {
+  console.log(`[app] escuchando en ${HOST}:${PORT}`);
+  console.log(`[app] STORAGE_DIR=${STORAGE_DIR}  COLLABORA_URL=${COLLABORA_URL}  WOPI_BASE=${WOPI_BASE}`);
+});
+
+// SIGTERM (redeploy en Railway / `arrancar.sh --stop` en Rise): terminar escrituras y salir.
+let stopping = false;
+async function shutdown(sig) {
+  if (stopping) return;
+  stopping = true;
+  console.log(`[app] ${sig} recibido, cerrando...`);
+  server.close();
+  server.closeIdleConnections?.();
+  setTimeout(() => process.exit(0), 8000).unref();
+  await writeChain;
+  console.log('[app] escrituras pendientes terminadas');
+  process.exit(0);
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

@@ -1,0 +1,19 @@
+{
+  "name": "new-enfoque",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env backend/server.mjs",
+    "build": "npm ci --prefix frontend && npm run build --prefix frontend",
+    "build:front": "npm run build --prefix frontend",
+    "collabora:local": "bash collabora/local-docker.sh"
+  },
+  "dependencies": {
+    "busboy": "1.6.0",
+    "http-proxy": "1.18.1"
+  }
+}
