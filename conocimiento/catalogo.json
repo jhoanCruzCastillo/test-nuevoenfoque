@@ -1,0 +1,295 @@
+{
+  "descripcion": "Documentos de referencia para llenar la Ficha Técnica Estándar (FTE) de Educación Básica Regular (EBR) del MINEDU. 'archivo' es la copia local (fuentes/), 'texto' su texto extraído (texto/). 'secciones' son los numerales de la ficha donde más se usa.",
+  "actualizado": "2026-11-30",
+  "documentos": [
+    {
+      "id": "formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar EBR (Excel vacío)",
+      "emisor": "MINEDU – OPMI",
+      "norma": "FTE EBR versión vigente",
+      "archivo": "fuentes/minedu/1_FORMATO_FTE_EBR_MINEDU_2.xlsx",
+      "texto": null,
+      "uso": "Plantilla oficial. De aquí salen los campos, listas desplegables y reglas de ficha-ebr/campos.json.",
+      "secciones": ["*"]
+    },
+    {
+      "id": "instructivo-fte",
+      "titulo": "Instructivo para el llenado de la FTE EBR",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Instructivo FTE EBR",
+      "archivo": "fuentes/minedu/2_INSTRUCTIVO_FTE_EBR_MINEDU_1.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_EBR_MINEDU_1.txt",
+      "uso": "Fuente principal: qué va en cada numeral (1 a 25) y sus anexos 01–09. Dividido por numeral en ficha-ebr/instructivo/.",
+      "secciones": ["*"]
+    },
+    {
+      "id": "informe-fte",
+      "titulo": "Informe técnico de la FTE EBR (sustento)",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Informe FTE EBR",
+      "archivo": "fuentes/minedu/3_INFORME-FTE_EBR_MINEDU_1.pdf",
+      "texto": "texto/3_INFORME-FTE_EBR_MINEDU_1.txt",
+      "uso": "Explica el porqué de cada parte de la ficha, alcance y tipologías.",
+      "secciones": ["*"]
+    },
+    {
+      "id": "ejemplo-fte",
+      "titulo": "Ejemplo de llenado de la FTE EBR",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Ejemplo FTE EBR",
+      "archivo": "fuentes/minedu/4_EJEMPLO_LENADO_FTE_EBR_MINEDU.pdf",
+      "texto": "texto/4_EJEMPLO_LENADO_FTE_EBR_MINEDU.txt",
+      "uso": "Ficha completa de un caso real: sirve para ver valores típicos campo por campo.",
+      "secciones": ["*"]
+    },
+    {
+      "id": "ejemplo-fte-2026",
+      "titulo": "Ejemplo de llenado FTE EBR (registro 15/01/2026)",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Ejemplo FTE EBR 2026",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/fichas/3.1.4.%20Ejemplo%20de%20llenado.pdf",
+      "archivo": "fuentes/minedu/Ejemplo_llenado_FTE_EBR_2026.pdf",
+      "texto": "texto/Ejemplo_llenado_FTE_EBR_2026.txt",
+      "uso": "Ejemplo más reciente publicado por el MINEDU.",
+      "secciones": ["*"]
+    },
+    {
+      "id": "capacitacion-fte-1",
+      "titulo": "Capacitación FTE EBR versión 03 – Parte I (26/02/2026)",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Material de capacitación",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/agosto/capacitaciones/1-parte-i-26022026-capacitacion-fte-ebr-version-03.pdf",
+      "archivo": "fuentes/minedu/Capacitacion_FTE_EBR_v03_parte1.pdf",
+      "texto": "texto/Capacitacion_FTE_EBR_v03_parte1.txt",
+      "uso": "Explicación del llenado de la versión 03 de la ficha: aspectos generales, alineamiento, diagnóstico.",
+      "secciones": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "capacitacion-fte-2",
+      "titulo": "Capacitación FTE EBR versión 03 – Parte II (03/03/2026)",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Material de capacitación",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/agosto/capacitaciones/2-parte-2-03032026-capacitacion-fte-ebr-version-03.pdf",
+      "archivo": "fuentes/minedu/Capacitacion_FTE_EBR_v03_parte2.pdf",
+      "texto": "texto/Capacitacion_FTE_EBR_v03_parte2.txt",
+      "uso": "Explicación del llenado: mercado, análisis técnico, costos, evaluación, sostenibilidad.",
+      "secciones": ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+    },
+    {
+      "id": "anexo02-clasificador",
+      "titulo": "Anexo N° 02: Clasificador de Responsabilidad Funcional del SNPMGI",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01, modificado por R.D. N° 003-2022-EF/63.01",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/anexo_RD003_2022EF6301.pdf",
+      "archivo": "fuentes/mef/Anexo02_Clasificador_responsabilidad_funcional_RD003-2022.pdf",
+      "texto": "texto/Anexo02_Clasificador_responsabilidad_funcional_RD003-2022.txt",
+      "uso": "Función, división funcional, grupo funcional, servicio, tipología e indicador de brecha (numerales 2 y 4).",
+      "secciones": ["2", "4", "4.1", "4.2"]
+    },
+    {
+      "id": "anexo11-parametros",
+      "titulo": "Anexo N° 11: Parámetros de Evaluación Social",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/anexo11_directiva001_2019EF6301.pdf",
+      "archivo": "fuentes/mef/Anexo11_Parametros_evaluacion_social.pdf",
+      "texto": "texto/Anexo11_Parametros_evaluacion_social.txt",
+      "uso": "Tasa social de descuento, factores de corrección (precios sociales), valor social del tiempo (numeral 17).",
+      "secciones": ["16.4", "17", "17.1", "17.2", "17.3"]
+    },
+    {
+      "id": "precios-sociales",
+      "titulo": "Aplicativo de precios sociales",
+      "emisor": "MEF – DGPMI",
+      "norma": "Anexo N° 11",
+      "archivo": "fuentes/mef/Aplicativo_precios_sociales.xlsx",
+      "texto": null,
+      "uso": "Hoja para convertir costos a precios sociales (numeral 17.2).",
+      "secciones": ["17.2"]
+    },
+    {
+      "id": "guia-ex-ante",
+      "titulo": "Guía general para la identificación, formulación y evaluación de proyectos de inversión",
+      "emisor": "MEF – DGPMI",
+      "norma": "Guía General Invierte.pe",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/Metodologias_Generales_PI/GUIA_EX_ANTE_InviertePe.pdf",
+      "archivo": "fuentes/mef/Guia_General_Ex_Ante_InviertePe.pdf",
+      "texto": "texto/Guia_General_Ex_Ante_InviertePe.txt",
+      "uso": "Metodología: diagnóstico, problema, árbol de causas y efectos, alternativas, demanda/oferta, costos, evaluación social, sostenibilidad.",
+      "secciones": ["6", "7", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+    },
+    {
+      "id": "lineamientos-pred",
+      "titulo": "Lineamientos metodológicos generales para proyectos de inversión para redes de servicios (PRED)",
+      "emisor": "MEF – DGPMI",
+      "norma": "Lineamientos PRED (2022)",
+      "archivo": "fuentes/mef/Lineamientos_PRED_redes.pdf",
+      "texto": "texto/Lineamientos_PRED_redes.txt",
+      "uso": "Cuando el proyecto interviene varias instituciones educativas como red de servicios.",
+      "secciones": ["1.1", "5", "6", "14"]
+    },
+    {
+      "id": "saneamiento",
+      "titulo": "Infografía: saneamiento físico legal, arreglos institucionales y disponibilidad física",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "archivo": "fuentes/mef/Infografia_saneamiento_fisico_legal.pdf",
+      "texto": "texto/Infografia_saneamiento_fisico_legal.txt",
+      "uso": "Qué documentos acreditan la disponibilidad del terreno (numeral 9).",
+      "secciones": ["9", "9.1", "9.2", "9.2.1", "9.2.2", "9.2.3", "9.2.4"]
+    },
+    {
+      "id": "reglamento-2026",
+      "titulo": "Reglamento del D. Leg. N° 1252 (nuevo reglamento del SNPMGI)",
+      "emisor": "MEF",
+      "norma": "D.S. N° 140-2026-EF (reemplaza al D.S. N° 284-2018-EF)",
+      "url": "https://img.lpderecho.pe/wp-content/uploads/2026/07/Decreto-Supremo-140-2026-EF-LPDerecho.pdf",
+      "archivo": "fuentes/normas-2026/DS_140-2026-EF_Reglamento_DLeg1252.pdf",
+      "texto": "texto/DS_140-2026-EF_Reglamento_DLeg1252.txt",
+      "uso": "Marco legal vigente de Invierte.pe: fases, órganos (OPMI, UF, UEI), fichas técnicas.",
+      "secciones": ["3"]
+    },
+    {
+      "id": "reglamento-2026-presentacion",
+      "titulo": "Presentación MEF: nuevo reglamento del SNPMGI (24/07/2026)",
+      "emisor": "MEF – DGPMI",
+      "norma": "D.S. N° 140-2026-EF",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/capacitaciones/2026/20260724.pdf",
+      "archivo": "fuentes/normas-2026/MEF_presentacion_nuevo_reglamento_20260724.pdf",
+      "texto": "texto/MEF_presentacion_nuevo_reglamento_20260724.txt",
+      "uso": "Qué cambió frente al reglamento de 2018.",
+      "secciones": ["3"]
+    },
+    {
+      "id": "comunicado-20260922",
+      "titulo": "Comunicado MEF: modificación del reglamento para emergencias (22/09/2026)",
+      "emisor": "MEF – DGPMI",
+      "norma": "D.S. N° 199-2026-EF",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/novedades/2026/20260922.pdf",
+      "archivo": "fuentes/normas-2026/MEF_comunicado_20260922.pdf",
+      "texto": "texto/MEF_comunicado_20260922.txt",
+      "uso": "Inversiones ante declaratorias de estado de emergencia.",
+      "secciones": []
+    },
+    {
+      "id": "rm-387-2026",
+      "titulo": "R.M. N° 387-2026-MINEDU: aprueban 33 indicadores de brechas del Sector Educación",
+      "emisor": "MINEDU",
+      "norma": "R.M. N° 387-2026-MINEDU (deroga R.M. 516-2022, 417-2023 y 312-2025-MINEDU)",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/junio/01-peruano-resolucion-ministerial-387-2026-minedu.pdf",
+      "archivo": "fuentes/minedu/RM_387-2026-MINEDU_indicadores_brecha.pdf",
+      "texto": "texto/RM_387-2026-MINEDU_indicadores_brecha.txt",
+      "uso": "Indicadores de brecha vigentes (numerales 4.2 y 4.3). El instructivo aún cita la R.M. 417-2023, ya derogada.",
+      "secciones": ["4", "4.2", "4.3"]
+    },
+    {
+      "id": "fichas-indicadores",
+      "titulo": "Fichas de indicadores de brecha de calidad (inicial, primaria, secundaria, EBA)",
+      "emisor": "MINEDU – OPMI",
+      "norma": "Formato N° 04-A (fichas 2025)",
+      "url": "https://minedu.gob.pe/programacion-multianual-inversiones/pdf/2025/indicadores/calidad/",
+      "archivo": "fuentes/minedu/Indicador_0*-brecha-calidad-*.docx",
+      "texto": "texto/Indicador_01-brecha-calidad-inicial.txt",
+      "textos": [
+        "texto/Indicador_01-brecha-calidad-inicial.txt",
+        "texto/Indicador_02-brecha-calidad-primaria.txt",
+        "texto/Indicador_03-brecha-calidad-secundaria.txt",
+        "texto/Indicador_05-brecha-calidad-basica-alternativa-F.txt"
+      ],
+      "uso": "Definición, método de cálculo, unidad de medida y fuente de cada indicador de brecha de calidad.",
+      "secciones": ["4.2", "4.3"]
+    },
+    {
+      "id": "nt-indicadores",
+      "titulo": "Nota técnica: indicadores de brecha de servicios educativos",
+      "emisor": "MINEDU",
+      "norma": "NT SEBR N° 02",
+      "archivo": "fuentes/minedu/NT_SEBR_02_indicadores_brecha.pdf",
+      "texto": "texto/NT_SEBR_02_indicadores_brecha.txt",
+      "uso": "Cálculo de brechas de cobertura y calidad.",
+      "secciones": ["4.2", "4.3"]
+    },
+    {
+      "id": "diagnostico-brechas",
+      "titulo": "Diagnóstico de brechas de infraestructura o de acceso a servicios – PMI 2028-2030",
+      "emisor": "MINEDU – OPMI",
+      "norma": "PMI 2028-2030",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/agosto/diagnostico-brechas-2028-2030.pdf",
+      "archivo": "fuentes/minedu/Diagnostico_brechas_PMI_2028-2030.pdf",
+      "texto": "texto/Diagnostico_brechas_PMI_2028-2030.txt",
+      "uso": "Valores de los indicadores de brecha por departamento: año base y valor (numeral 4.2).",
+      "secciones": ["4.2"]
+    },
+    {
+      "id": "pmi-2027-2029",
+      "titulo": "Programa Multianual de Inversiones del Sector Educación 2027-2029",
+      "emisor": "MINEDU – OPMI",
+      "norma": "PMI 2027-2029",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/febrero/PMI-2027-2029.pdf",
+      "archivo": "fuentes/minedu/PMI_2027-2029.pdf",
+      "texto": "texto/PMI_2027-2029.txt",
+      "uso": "Criterios de priorización y cartera del sector.",
+      "secciones": ["4"]
+    },
+    {
+      "id": "rm-129-2026",
+      "titulo": "R.M. N° 00129-2026-MINEDU (aprobación del PMI 2027-2029)",
+      "emisor": "MINEDU",
+      "norma": "R.M. N° 00129-2026-MINEDU",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/febrero/RESOLUCION_MINISTERIAL-00129-2026-MINEDU.pdf",
+      "archivo": "fuentes/minedu/RM_00129-2026-MINEDU.pdf",
+      "texto": "texto/RM_00129-2026-MINEDU.txt",
+      "uso": "Aprobación del PMI y criterios de priorización.",
+      "secciones": ["4"]
+    },
+    {
+      "id": "guia-bloques-eficientes",
+      "titulo": "Guía de uso e implementación de bloques eficientes EBR (2026)",
+      "emisor": "MINEDU",
+      "norma": "Guía 2026",
+      "url": "https://www.minedu.gob.pe/p/pdf/2026/OCTUBRE/guia-uso-e-implementacion-bloques-eficientes-ebr.pdf",
+      "archivo": "fuentes/minedu/Guia_bloques_eficientes_EBR_2026.pdf",
+      "texto": "texto/Guia_bloques_eficientes_EBR_2026.txt",
+      "uso": "Propuesta técnica de aulas y ambientes (numeral 15).",
+      "secciones": ["15", "15.1", "15.2"]
+    },
+    {
+      "id": "criterios-escuelas-eficientes",
+      "titulo": "Criterios generales de diseño para escuelas eficientes integradas (2026)",
+      "emisor": "MINEDU",
+      "norma": "Documento técnico 2026 (cita la R.V.M. 068-2025-MINEDU)",
+      "url": "https://www.minedu.gob.pe/p/pdf/2026/OCTUBRE/criterios-generales-de-diseno-para-escuelas-eficientes-integradas.pdf",
+      "archivo": "fuentes/minedu/Criterios_diseno_escuelas_eficientes_integradas_2026.pdf",
+      "texto": "texto/Criterios_diseno_escuelas_eficientes_integradas_2026.txt",
+      "uso": "Criterios de diseño de infraestructura: terreno, ambientes, áreas (numerales 8.2 y 15).",
+      "secciones": ["8.2", "8.2.1", "8.2.3", "8.2.4", "15"]
+    },
+    {
+      "id": "rsg-096-2017",
+      "titulo": "R.S.G. N° 096-2017-MINEDU (glosario: local educativo, código de local, código modular)",
+      "emisor": "MINEDU",
+      "norma": "R.S.G. N° 096-2017-MINEDU",
+      "archivo": "fuentes/minedu/RSG_096-2017-MINEDU.pdf",
+      "texto": null,
+      "uso": "Definiciones del numeral 5 y 6. El PDF es escaneado (sin texto); las definiciones están citadas en el instructivo.",
+      "secciones": ["5", "6"]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "R.V.M. N° 068-2025-MINEDU – Norma Técnica 'Criterios Generales de Diseño para Infraestructura Educativa'",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/8289694/6913677-rvm-n-068-2025.pdf",
+      "motivo": "gob.pe rechaza la descarga automática (403). Descargar a mano desde el navegador y guardar en fuentes/minedu/."
+    },
+    {
+      "titulo": "Directiva N° 001-2019-EF/63.01 (texto consolidado) y Anexo 09",
+      "url": "https://www.mef.gob.pe/es/anexos-y-formatos",
+      "motivo": "La web del MEF bloquea a programas automáticos (Incapsula). Descargar a mano."
+    },
+    {
+      "titulo": "Padrón de instituciones educativas (ESCALE)",
+      "url": "https://escale.minedu.gob.pe/padron-de-iiee",
+      "motivo": "Consulta en línea por código de local; la ficha ya trae una hoja Padron_web."
+    }
+  ]
+}

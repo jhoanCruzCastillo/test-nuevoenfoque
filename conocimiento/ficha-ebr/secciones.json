@@ -1,0 +1,749 @@
+[
+ {
+  "id": "1",
+  "titulo": "NOMBRE DEL PROYECTO DE INVERSIÓN",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 0,
+  "filaIni": 9,
+  "filaFin": 10
+ },
+ {
+  "id": "1.1",
+  "titulo": "Enunciado del nombre del Proyecto de Inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 2490,
+  "filaIni": 11,
+  "filaFin": 15
+ },
+ {
+  "id": "1.2",
+  "titulo": "Código del Proyecto de Inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.2.md",
+  "caracteres": 596,
+  "filaIni": 16,
+  "filaFin": 17
+ },
+ {
+  "id": "1.3",
+  "titulo": "Naturaleza de intervención",
+  "padre": "1",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 2953,
+  "filaIni": 18,
+  "filaFin": 24
+ },
+ {
+  "id": "1.4",
+  "titulo": "Si el proyecto pertenece a un Programa de Inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.4.md",
+  "caracteres": 152,
+  "filaIni": null,
+  "filaFin": null
+ },
+ {
+  "id": "2",
+  "titulo": "RESPONSABILIDAD FUNCIONAL",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 1050,
+  "filaIni": 25,
+  "filaFin": 34
+ },
+ {
+  "id": "3",
+  "titulo": "INSTITUCIONALIDAD",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 388,
+  "filaIni": 35,
+  "filaFin": 64
+ },
+ {
+  "id": "4",
+  "titulo": "ALINEAMIENTO Y CONTRIBUCIÓN AL CIERRE DE BRECHAS PRIORITARIAS",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 0,
+  "filaIni": 65,
+  "filaFin": 66
+ },
+ {
+  "id": "4.1",
+  "titulo": "Servicios públicos con brecha identificada y priorizada",
+  "padre": "4",
+  "archivo": "instructivo/4.1.md",
+  "caracteres": 3364,
+  "filaIni": 67,
+  "filaFin": 75
+ },
+ {
+  "id": "4.2",
+  "titulo": "Indicadores de Brechas de Infraestructura y/o de Acceso a Servicios Públicos",
+  "padre": "4",
+  "archivo": "instructivo/4.2.md",
+  "caracteres": 3203,
+  "filaIni": 76,
+  "filaFin": 95
+ },
+ {
+  "id": "4.3",
+  "titulo": "Contribución al cierre de brechas",
+  "padre": "4",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 5512,
+  "filaIni": null,
+  "filaFin": null
+ },
+ {
+  "id": "5",
+  "titulo": "UBICACIÓN GEOGRÁFICA",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 0,
+  "filaIni": 96,
+  "filaFin": 97
+ },
+ {
+  "id": "5.1",
+  "titulo": "Localización geográfica del Área de Estudio",
+  "padre": "5",
+  "archivo": "instructivo/5.1.md",
+  "caracteres": 205,
+  "filaIni": 98,
+  "filaFin": 114
+ },
+ {
+  "id": "5.2",
+  "titulo": "Datos de la Unidad Productora",
+  "padre": "5",
+  "archivo": "instructivo/5.2.md",
+  "caracteres": 1344,
+  "filaIni": null,
+  "filaFin": null
+ },
+ {
+  "id": "5.3",
+  "titulo": "Datos del Área Productiva identificada",
+  "padre": "5",
+  "archivo": "instructivo/5.3.md",
+  "caracteres": 1419,
+  "filaIni": 115,
+  "filaFin": 137
+ },
+ {
+  "id": "6",
+  "titulo": "ÁREA DE ESTUDIO Y ÁREA DE INFLUENCIA",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 0,
+  "filaIni": 138,
+  "filaFin": 139
+ },
+ {
+  "id": "6.1",
+  "titulo": "Localización del área de influencia del proyecto de inversión",
+  "padre": "6",
+  "archivo": "instructivo/6.1.md",
+  "caracteres": 3071,
+  "filaIni": 140,
+  "filaFin": 149
+ },
+ {
+  "id": "6.2",
+  "titulo": "Descripción del área de estudio y/o área de influencia",
+  "padre": "6",
+  "archivo": "instructivo/6.2.md",
+  "caracteres": 1580,
+  "filaIni": 150,
+  "filaFin": 158
+ },
+ {
+  "id": "7",
+  "titulo": "DIAGNÓSTICO DE LA POBLACIÓN AFECTADA DEL ÁREA DE INFLUENCIA",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 0,
+  "filaIni": 159,
+  "filaFin": 160
+ },
+ {
+  "id": "7.1",
+  "titulo": "Población Afectada",
+  "padre": "7",
+  "archivo": "instructivo/7.1.md",
+  "caracteres": 2799,
+  "filaIni": 161,
+  "filaFin": 170
+ },
+ {
+  "id": "8",
+  "titulo": "DIAGNÓSTICO DE LA UNIDAD PRODUCTORA",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 0,
+  "filaIni": 171,
+  "filaFin": 172
+ },
+ {
+  "id": "8.1",
+  "titulo": "Descripción de la situación actual de los servicios básicos y/o servicios públicos en el local educativo",
+  "padre": "8",
+  "archivo": "instructivo/8.1.md",
+  "caracteres": 1397,
+  "filaIni": 173,
+  "filaFin": 196
+ },
+ {
+  "id": "8.2",
+  "titulo": "Descripción de las características físicas del terreno del local educativo",
+  "padre": "8",
+  "archivo": "instructivo/8.2.md",
+  "caracteres": 0,
+  "filaIni": 197,
+  "filaFin": 198
+ },
+ {
+  "id": "8.2.1",
+  "titulo": "Información del local educativo según estudio topográfico o similar:",
+  "padre": "8.2",
+  "archivo": "instructivo/8.2.1.md",
+  "caracteres": 3718,
+  "filaIni": 199,
+  "filaFin": 226
+ },
+ {
+  "id": "8.2.2",
+  "titulo": "Información del local educativo según informe técnico preliminar de mecánica de suelos o similar:",
+  "padre": "8.2",
+  "archivo": "instructivo/8.2.2.md",
+  "caracteres": 2191,
+  "filaIni": 227,
+  "filaFin": 247
+ },
+ {
+  "id": "8.2.3",
+  "titulo": "Descripción de las condiciones de la infraestructura existente.",
+  "padre": "8.2",
+  "archivo": "instructivo/8.2.3.md",
+  "caracteres": 4285,
+  "filaIni": 248,
+  "filaFin": 279
+ },
+ {
+  "id": "8.2.4",
+  "titulo": "Diagnóstico de los activos estratégicos existentes de infraestructura en edificaciones",
+  "padre": "8.2",
+  "archivo": "instructivo/8.2.4.md",
+  "caracteres": 5055,
+  "filaIni": 280,
+  "filaFin": 316
+ },
+ {
+  "id": "8.2.5",
+  "titulo": "Diagnóstico de los activos estratégicos existentes de infraestructura en obras exteriores",
+  "padre": "8.2",
+  "archivo": "instructivo/8.2.5.md",
+  "caracteres": 343,
+  "filaIni": 317,
+  "filaFin": 328
+ },
+ {
+  "id": "8.2.6",
+  "titulo": "Descripción de las condiciones del mobiliario y los equipos existentes.",
+  "padre": "8.2",
+  "archivo": "instructivo/8.2.6.md",
+  "caracteres": 1562,
+  "filaIni": 329,
+  "filaFin": 334
+ },
+ {
+  "id": "8.3",
+  "titulo": "Descripción de peligros",
+  "padre": "8",
+  "archivo": "instructivo/8.3.md",
+  "caracteres": 2017,
+  "filaIni": 335,
+  "filaFin": 359
+ },
+ {
+  "id": "9",
+  "titulo": "DIAGNÓSTICO DEL (DE LOS) PREDIO(S) ASOCIADO(S) A LA UNIDAD PRODUCTORA",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 3159,
+  "filaIni": 360,
+  "filaFin": 367
+ },
+ {
+  "id": "9.1",
+  "titulo": "Información general del (de los) predio(s) o inmueble(s) del local educativo (UP) a intervenir",
+  "padre": "9",
+  "archivo": "instructivo/9.1.md",
+  "caracteres": 6201,
+  "filaIni": 368,
+  "filaFin": 395
+ },
+ {
+  "id": "9.2.1",
+  "titulo": "Sobre el saneamiento físico legal (A)",
+  "padre": "9.2",
+  "archivo": "instructivo/9.2.1.md",
+  "caracteres": 3650,
+  "filaIni": 396,
+  "filaFin": 415
+ },
+ {
+  "id": "9.2.2",
+  "titulo": "Sobre arreglos institucionales (B)",
+  "padre": "9.2",
+  "archivo": "instructivo/9.2.2.md",
+  "caracteres": 519,
+  "filaIni": 416,
+  "filaFin": 422
+ },
+ {
+  "id": "9.2.3",
+  "titulo": "Sobre disponibilidad física (C)",
+  "padre": "9.2",
+  "archivo": "instructivo/9.2.3.md",
+  "caracteres": 933,
+  "filaIni": 423,
+  "filaFin": 438
+ },
+ {
+  "id": "10",
+  "titulo": "DIAGNÓSTICO DE INVOLUCRADOS",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 1831,
+  "filaIni": 439,
+  "filaFin": 448
+ },
+ {
+  "id": "11",
+  "titulo": "PROBLEMA CENTRAL, CAUSAS Y EFECTOS",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 0,
+  "filaIni": 449,
+  "filaFin": 450
+ },
+ {
+  "id": "11.1",
+  "titulo": "Problema Central",
+  "padre": "11",
+  "archivo": "instructivo/11.1.md",
+  "caracteres": 646,
+  "filaIni": 451,
+  "filaFin": 454
+ },
+ {
+  "id": "11.2",
+  "titulo": "Causas y Efectos",
+  "padre": "11",
+  "archivo": "instructivo/11.2.md",
+  "caracteres": 563,
+  "filaIni": 455,
+  "filaFin": 462
+ },
+ {
+  "id": "12",
+  "titulo": "PLANTEAMIENTO DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/12.md",
+  "caracteres": 0,
+  "filaIni": 463,
+  "filaFin": 464
+ },
+ {
+  "id": "12.1",
+  "titulo": "Descripción del objetivo central del Proyecto",
+  "padre": "12",
+  "archivo": "instructivo/12.1.md",
+  "caracteres": 578,
+  "filaIni": 465,
+  "filaFin": 469
+ },
+ {
+  "id": "12.2",
+  "titulo": "Medios Fundamentales y Fines Directos",
+  "padre": "12",
+  "archivo": "instructivo/12.2.md",
+  "caracteres": 941,
+  "filaIni": 470,
+  "filaFin": 476
+ },
+ {
+  "id": "12.3",
+  "titulo": "Planteamiento de las Alternativas de Solución",
+  "padre": "12",
+  "archivo": "instructivo/12.3.md",
+  "caracteres": 423,
+  "filaIni": 477,
+  "filaFin": 482
+ },
+ {
+  "id": "13",
+  "titulo": "HORIZONTE DE EVALUACIÓN",
+  "padre": null,
+  "archivo": "instructivo/13.md",
+  "caracteres": 521,
+  "filaIni": 483,
+  "filaFin": 506
+ },
+ {
+  "id": "14",
+  "titulo": "ESTUDIO DE MERCADO DEL SERVICIO PÚBLICO",
+  "padre": null,
+  "archivo": "instructivo/14.md",
+  "caracteres": 0,
+  "filaIni": 507,
+  "filaFin": 508
+ },
+ {
+  "id": "14.1",
+  "titulo": "Principales parámetros y supuestos que se han asumido para la proyección de la demanda.",
+  "padre": "14",
+  "archivo": "instructivo/14.1.md",
+  "caracteres": 6786,
+  "filaIni": 509,
+  "filaFin": 522
+ },
+ {
+  "id": "14.2",
+  "titulo": "Balance de oferta y demanda (O y D) de los servicios de educación inicial, primaria y/o secundaria",
+  "padre": "14",
+  "archivo": "instructivo/14.2.md",
+  "caracteres": 699,
+  "filaIni": 523,
+  "filaFin": 524
+ },
+ {
+  "id": "14.2.1",
+  "titulo": "Balance del servicio de educación inicial - Ciclo I y II",
+  "padre": "14.2",
+  "archivo": "instructivo/14.2.1.md",
+  "caracteres": 486,
+  "filaIni": 525,
+  "filaFin": 551
+ },
+ {
+  "id": "14.2.2",
+  "titulo": "Balance del servicio de educación primaria",
+  "padre": "14.2",
+  "archivo": "instructivo/14.2.2.md",
+  "caracteres": 470,
+  "filaIni": 552,
+  "filaFin": 576
+ },
+ {
+  "id": "14.2.3",
+  "titulo": "Balance del servicio de educación secundaria",
+  "padre": "14.2",
+  "archivo": "instructivo/14.2.3.md",
+  "caracteres": 472,
+  "filaIni": 577,
+  "filaFin": 598
+ },
+ {
+  "id": "14.3",
+  "titulo": "Reporte de Beneficiarios por nivel educativo",
+  "padre": "14",
+  "archivo": "instructivo/14.3.md",
+  "caracteres": 699,
+  "filaIni": 599,
+  "filaFin": 609
+ },
+ {
+  "id": "14.4",
+  "titulo": "Capacidad de producción",
+  "padre": "14",
+  "archivo": "instructivo/14.4.md",
+  "caracteres": 2208,
+  "filaIni": 610,
+  "filaFin": 626
+ },
+ {
+  "id": "15",
+  "titulo": "ANÁLISIS TÉCNICO DE LAS ALTERNATIVAS",
+  "padre": null,
+  "archivo": "instructivo/15.md",
+  "caracteres": 0,
+  "filaIni": 627,
+  "filaFin": 628
+ },
+ {
+  "id": "15.1",
+  "titulo": "Análisis técnico del tamaño del proyecto (estimación de aulas)",
+  "padre": "15",
+  "archivo": "instructivo/15.1.md",
+  "caracteres": 3770,
+  "filaIni": 629,
+  "filaFin": 673
+ },
+ {
+  "id": "15.2",
+  "titulo": "Metas físicas, costos y plazos de la alternativa recomendada (sistematizado)",
+  "padre": "15",
+  "archivo": "instructivo/15.2.md",
+  "caracteres": 4424,
+  "filaIni": 674,
+  "filaFin": 753
+ },
+ {
+  "id": "16",
+  "titulo": "COSTOS DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/16.md",
+  "caracteres": 0,
+  "filaIni": 754,
+  "filaFin": 755
+ },
+ {
+  "id": "16.1",
+  "titulo": "Costo inversión",
+  "padre": "16",
+  "archivo": "instructivo/16.1.md",
+  "caracteres": 10210,
+  "filaIni": 756,
+  "filaFin": 819
+ },
+ {
+  "id": "16.2",
+  "titulo": "Cronograma de ejecución financiera (por componentes)",
+  "padre": "16",
+  "archivo": "instructivo/16.2.md",
+  "caracteres": 443,
+  "filaIni": 820,
+  "filaFin": 850
+ },
+ {
+  "id": "16.3",
+  "titulo": "Cronograma de ejecución física",
+  "padre": "16",
+  "archivo": "instructivo/16.3.md",
+  "caracteres": 344,
+  "filaIni": 851,
+  "filaFin": 869
+ },
+ {
+  "id": "16.4",
+  "titulo": "Costos de Operación y Mantenimiento (con y sin proyecto)",
+  "padre": "16",
+  "archivo": "instructivo/16.4.md",
+  "caracteres": 1359,
+  "filaIni": 870,
+  "filaFin": 888
+ },
+ {
+  "id": "17",
+  "titulo": "EVALUACIÓN SOCIAL",
+  "padre": null,
+  "archivo": "instructivo/17.md",
+  "caracteres": 181,
+  "filaIni": 889,
+  "filaFin": 890
+ },
+ {
+  "id": "17.1",
+  "titulo": "Beneficios sociales",
+  "padre": "17",
+  "archivo": "instructivo/17.1.md",
+  "caracteres": 1248,
+  "filaIni": 891,
+  "filaFin": 898
+ },
+ {
+  "id": "17.2",
+  "titulo": "Costo de inversión viable a precios sociales",
+  "padre": "17",
+  "archivo": "instructivo/17.2.md",
+  "caracteres": 1369,
+  "filaIni": 899,
+  "filaFin": 905
+ },
+ {
+  "id": "17.3",
+  "titulo": "Estimación de Indicadores de Rentabilidad Social",
+  "padre": "17",
+  "archivo": "instructivo/17.3.md",
+  "caracteres": 961,
+  "filaIni": 906,
+  "filaFin": 916
+ },
+ {
+  "id": "18",
+  "titulo": "SOSTENIBILIDAD",
+  "padre": null,
+  "archivo": "instructivo/18.md",
+  "caracteres": 0,
+  "filaIni": 917,
+  "filaFin": 918
+ },
+ {
+  "id": "18.1",
+  "titulo": "Análisis de sostenibilidad",
+  "padre": "18",
+  "archivo": "instructivo/18.1.md",
+  "caracteres": 1187,
+  "filaIni": 919,
+  "filaFin": 925
+ },
+ {
+  "id": "18.2",
+  "titulo": "Identificación de las medidas de reducción de riesgos en el proyecto de inversión",
+  "padre": "18",
+  "archivo": "instructivo/18.2.md",
+  "caracteres": 2956,
+  "filaIni": 926,
+  "filaFin": 954
+ },
+ {
+  "id": "18.3",
+  "titulo": "Costos de inversión asociados a las medidas de reducción de riesgos en contexto de cambio climático",
+  "padre": "18",
+  "archivo": "instructivo/18.3.md",
+  "caracteres": 1408,
+  "filaIni": 955,
+  "filaFin": 956
+ },
+ {
+  "id": "18.4",
+  "titulo": "Unidad Ejecutora Presupuestal que asumirá el financiamiento de la operación y mantenimiento",
+  "padre": "18",
+  "archivo": "instructivo/18.4.md",
+  "caracteres": 1731,
+  "filaIni": 957,
+  "filaFin": 970
+ },
+ {
+  "id": "19",
+  "titulo": "MODALIDAD DE EJECUCIÓN",
+  "padre": null,
+  "archivo": "instructivo/19.md",
+  "caracteres": 520,
+  "filaIni": 971,
+  "filaFin": 980
+ },
+ {
+  "id": "20",
+  "titulo": "TIPO DE FUENTE DE FINANCIAMIENTO",
+  "padre": null,
+  "archivo": "instructivo/20.md",
+  "caracteres": 413,
+  "filaIni": 981,
+  "filaFin": 989
+ },
+ {
+  "id": "21",
+  "titulo": "RESPONSABLES DE LA ELABORACIÓN DE LA FICHA TÉCNICA ESTÁNDAR",
+  "padre": null,
+  "archivo": "instructivo/21.md",
+  "caracteres": 0,
+  "filaIni": 990,
+  "filaFin": 991
+ },
+ {
+  "id": "21.1",
+  "titulo": "Modalidad de elaboración de la Ficha Técnica Estándar (Marcar con \"X\")",
+  "padre": "21",
+  "archivo": "instructivo/21.1.md",
+  "caracteres": 463,
+  "filaIni": 992,
+  "filaFin": 997
+ },
+ {
+  "id": "21.2",
+  "titulo": "Descripción del equipo formulador",
+  "padre": "21",
+  "archivo": "instructivo/21.2.md",
+  "caracteres": 542,
+  "filaIni": 998,
+  "filaFin": 1007
+ },
+ {
+  "id": "21.3",
+  "titulo": "Persona natural o jurídica contratada para la elaboración de la ficha",
+  "padre": "21",
+  "archivo": "instructivo/21.3.md",
+  "caracteres": 282,
+  "filaIni": 1008,
+  "filaFin": 1013
+ },
+ {
+  "id": "22",
+  "titulo": "COMPETENCIAS EN LAS QUE SE ENMARCA EL PROYECTO DE INVERSIÓN",
+  "padre": null,
+  "archivo": "instructivo/22.md",
+  "caracteres": 259,
+  "filaIni": 1014,
+  "filaFin": 1017
+ },
+ {
+  "id": "23",
+  "titulo": "CONCLUSIONES Y RECOMENDACIONES",
+  "padre": null,
+  "archivo": "instructivo/23.md",
+  "caracteres": 0,
+  "filaIni": 1018,
+  "filaFin": 1019
+ },
+ {
+  "id": "23.1",
+  "titulo": "Resultado de la formulación y evaluación (Marcar con \"X\")",
+  "padre": "23",
+  "archivo": "instructivo/23.1.md",
+  "caracteres": 182,
+  "filaIni": 1020,
+  "filaFin": 1025
+ },
+ {
+  "id": "23.2",
+  "titulo": "Principales argumentos que sustentan el resultado de la formulación y evaluación (especificar)",
+  "padre": "23",
+  "archivo": "instructivo/23.2.md",
+  "caracteres": 326,
+  "filaIni": 1026,
+  "filaFin": 1031
+ },
+ {
+  "id": "23.3",
+  "titulo": "Aportes y lecciones aprendidas (opcional)",
+  "padre": "23",
+  "archivo": "instructivo/23.3.md",
+  "caracteres": 162,
+  "filaIni": 1032,
+  "filaFin": 1037
+ },
+ {
+  "id": "23.4",
+  "titulo": "Recomendaciones (opcional)",
+  "padre": "23",
+  "archivo": "instructivo/23.4.md",
+  "caracteres": 147,
+  "filaIni": 1038,
+  "filaFin": 1044
+ },
+ {
+  "id": "24",
+  "titulo": "ANEXOS QUE SE ADJUNTAN A LA FTE",
+  "padre": null,
+  "archivo": "instructivo/24.md",
+  "caracteres": 2725,
+  "filaIni": 1045,
+  "filaFin": 1064
+ },
+ {
+  "id": "25",
+  "titulo": "FIRMAS",
+  "padre": null,
+  "archivo": "instructivo/25.md",
+  "caracteres": 394,
+  "filaIni": 1065,
+  "filaFin": 1082
+ }
+]

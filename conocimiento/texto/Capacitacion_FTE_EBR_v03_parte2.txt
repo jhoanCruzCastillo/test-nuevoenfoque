@@ -1,0 +1,840 @@
+                     FICHA TÉCNICA ESTÁNDAR –EBR
+
+                                                                         (versión 03)
+
+                                                                 PARTE I I
+
+            METAS FÍSICAS, COSTOS Y PLAZOS DE LA ALTERNATIVA RECOMENDADA
+
+OFICINA DE PROGRAMACIÓN MULTIANUAL DE INVERSIONES
+                                                                 Unidad de Programación e Inversiones
+
+                                       Marzo 2026
+        METAS FÍSICAS, COSTOS Y PLAZOS DE LA ALTERNATIVA RECOMENDADA
+                                                 (SISTEMATIZADO)
+
+▪ En el cuadro del ítem 15.2. Metas físicas, costos y plazos de la Alternativa Recomendada, de la FTE se plantea una alternativa 1 (recomendada), como
+   alternativa de solución única, que se encuentra estandarizada y sistematizada con información de los anexos 01, 02 y 03 de la ficha,
+
+               Anexo 1:                          Anexo 2:                       Anexo 3:
+Costos Unitarios Referenciales de  Presupuesto de Infraestructura.  Presupuesto de Mobiliario y
+
+        Activos Estratégicos                                                Equipamiento
+
+▪ La Ficha Técnica Estándar (FTE) es aplicable a aquellos proyectos cuya escala de inversión sea menor o igual a S/ 82 000 000.00 (ochenta y dos millones
+   y 00/100 Soles), y que cuentan con cierto estándar sobre procesos, costos y resultados. La FTE también se utiliza para los rangos de inversión que
+   corresponden a proyectos de inversión simplificados cuyos montos de inversión sean menores o iguales a S/ 3 450 000.00 (tres millones cuatrocientos
+   cincuenta mil y 00/100 Soles).
+        METAS FÍSICAS, COSTOS Y PLAZOS DE LA ALTERNATIVA RECOMENDADA
+                                                  (SISTEMATIZADO)
+
+▪ Las metas físicas de la propuesta técnica deben estar justificadas de acuerdo con la cantidad de aulas requeridas según el análisis de la demanda y la
+   oferta, el programa arquitectónico con los ambientes básicos y complementarios necesarios para que se cumpla con las Normas Técnicas de
+   Diseño de Locales Escolares1, así como otros espacios y estructuras exteriores que puedan requerirse de acuerdo con lo establecido en las normas
+   vigentes con la finalidad de cerrar la brecha de calidad del local educativo (adecuada capacidad instalada para brindar el servicio educativo de inicial,
+   primaria, secundaria y/o educación básica alternativa).
+
+        Metas físicas de la propuesta técnica                                          Programa Arquitectónico
+
+(justificación de la cantidad de aulas requeridas según análisis de  (ambientes básicos y complementarios que cumplen las Normas Técnicas
+                            demanda y oferta)                                                 de Diseño de Locales Escolares)
+
+               Presupuesto de Infraestructura
+
+ítem 15.2. Metas físicas, costos y plazos de la Alternativa Recomendada,
+                                       de la FTE
+
+(1) Norma Técnica denominada “Criterios Generales de Diseño para Infraestructura Educativa”, aprobada con Resolución Viceministerial N° 068-2025-MINEDU, Norma Técnica “Criterios de Diseño para Locales
+Educativos de Nivel de Educación Inicial”, aprobada con Resolución Viceministerial N° 104-2019-MINEDU, Norma Técnica “Criterios de Diseño para Locales Educativos de Primaria y Secundaria”, aprobada con
+Resolución Viceministerial N° 208-2019-MINEDU y Norma Técnica “Criterios de diseño para ambientes de servicios de alimentación en los locales educativos de la educación básica”, aprobada con Resolución
+Viceministerial N° 054-2021-MINEDU y su modificatoria.
+METAS FÍSICAS, COSTOS Y PLAZOS DE LA ALTERNATIVA RECOMENDADA
+                                         (SISTEMATIZADO)
+METAS FÍSICAS, COSTOS Y PLAZOS DE LA ALTERNATIVA RECOMENDADA
+                                         (SISTEMATIZADO)
+METAS FÍSICAS, COSTOS Y PLAZOS DE LA ALTERNATIVA RECOMENDADA
+                                         (SISTEMATIZADO)
+I  ANEXO 1:
+      COSTOS UNITARIOS REFERENCIALES DE ACTIVOS ESTRATÉGICOS
+I. ANEXO 1: COSTOS UNITARIOS REFERENCIALES DE ACTIVOS ESTRATÉGICOS
+  I. ANEXO 1: COSTOS UNITARIOS REFERENCIALES DE ACTIVOS ESTRATÉGICOS
+
+      ▪ En el anexo 01. “Costos Unitarios referenciales de Activos Estratégicos” los costos de inversión de infraestructura deben registrarse a nivel de
+          activos estratégicos, para lo cual la Unidad Formuladora puede utilizar costos unitarios referenciales de activos estratégicos como fuente de
+          información secundaria o asumir otros costos referenciales debidamente justificados 1.
+
+      ▪ En este anexo 01 se registra la información de costos unitarios referenciales por m2 que, para cada uno de los activos estratégicos de edificaciones,
+          servirán de insumo en el Anexo 02 “Presupuesto de infraestructura” de la ficha para la estimación del presupuesto de las intervenciones en
+          edificaciones de la propuesta técnica del proyecto de inversión.
+
+      ▪ Se debe indicar, además, la fecha de actualización de los costos unitarios referenciales utilizados, así como consignar los valores expresados en
+          porcentaje (%) de los costos indirectos, tales como: gastos generales, de la utilidad y del impuesto general a las ventas (IGV).
+
+      ▪ En este anexo 01 también se puede ingresar los Costos Unitarios Referenciales en las celdas denominadas: “Ingresar: Costos Unitarios Totales
+          estimados por la UF (Incluye CD+GG y U+IGV)”.
+
+      ▪ Luego, de forma automatizada, en el Anexo 01, se calcula el “Costo Unitario Directo asumido (no incluye CD+GGyU+IGV)”, el cual es empleado
+          posteriormente en forma automatizada en la denominada “Parte B: Estimación de Presupuesto de Edificaciones - Resultados de costos parciales
+          y acumulados” del “Paso 3: Propuesta Técnica de Edificación” del Anexo 02. “Presupuesto de Infraestructura”.
+
+      ▪ Se puede incorporar dentro de los documentos de sustento el “Informe de propuesta de costos” donde se precise y describa cómo se han determinado
+          los Costos Unitarios Referenciales de Activos Estratégicos asumidos para la formulación y evaluación del proyecto de inversión.
+
+(1) La justificación de los costos unitarios diferentes podría estar sustentados por las condiciones geográficas, topográficas, climatológicas y de accesibilidad al lugar donde se ubican las II.EE. asimismo, por las condiciones
+del tipo de suelo, de la implementación de las medidas de reducción de riesgo ante la presencia de peligros por fenómenos naturales.
+I. ANEXO 1: COSTOS UNITARIOS REFERENCIALES DE ACTIVOS ESTRATÉGICOS
+
+  ▪ Condiciones generales para determinar costos unitarios referenciales de activos estratégicos asumidos:
+      A continuación, se listan las condiciones generales para determinar costos unitarios referenciales de activos estratégicos asumidos, teniendo en cuenta:
+
+      ● Distancia a la Obra: En localidades alejadas y/o sin vías de comunicación, se puede tener variaciones de costos por la incorporación del costo de flete
+  (aéreo, terrestre, fluvial, acémilas, etc.).
+
+      ● Características del suelo: En terrenos que tengan baja capacidad portante del terreno que implica una variación en el dimensionamiento y profundidad
+  de las cimentaciones de la estructura, etc.
+
+      ● Condiciones climáticas: Incremento de acondicionamiento térmico o acabados especiales en los ambientes, etc.
+
+      ● Condiciones topográficas: En terrenos que tengan una pendiente significativa, se puede requerir que en las edificaciones se consideren sobrecimientos
+  armados de mayor altura, muros de contención, mayor movimiento masivo de tierras, mayor eliminación de material excedente, etc.
+
+      ● Modalidad de Ejecución: En obras por administración directa (no se considera utilidad), y en caso se trate de obras por contrata en donde los costos
+  indirectos sean diferentes a los establecidos en los precios unitarios referenciales, debe presentarse el sustento correspondiente de manera desagregada.
+
+  ▪ Se debe anexar en el informe de propuesta de costos, una descripción de los costos asumidos por la entidad, con las justificaciones, cotizaciones
+      de los principales insumos de construcción considerados (cemento, ladrillo, fierro, agregados, etc.) y presentar dos o tres proformas de estos
+      precios de la zona urbana donde de comprarán dichos materiales, debiendo determinarse las diferencias con los precios de los costos referenciales,
+      describir la ruta por donde van a ser trasladados estos materiales, determinando si son tramos de carretera, trocha o herradura, y, a partir de estos datos
+      se estimaron de manera aproximada los costos correspondientes a flete, Identificar las posibles canteras para la obtención de agregados (arena,
+      piedra) y los costos de traslado por m3 (en caso no se compre material agregado en alguna distribuidora), etc.
+I. ANEXO 1: COSTOS UNITARIOS REFERENCIALES DE ACTIVOS ESTRATÉGICOS
+
+     Costos Referenciales del PRONIED al 31/10/2025
+I. ANEXO 1: COSTOS UNITARIOS REFERENCIALES DE ACTIVOS ESTRATÉGICOS
+
+     Costos Referenciales del PRONIED al 31/10/2025
+II  ANEXO 2:
+             PRESUPUESTO DE INFRAESTRUCTURA
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+  ▪ Para los proyectos de Educación Básica Regular, el presupuesto de infraestructura se estima de acuerdo a la propuesta técnica y el planteamiento
+      arquitectónico, en donde se propone la infraestructura para atender la demanda total de cada uno de los servicios educativos (referido a la o las AP)
+      asociados al local educativo (referido a la UP) requeridos en función a la cantidad de aulas requeridas de acuerdo con el análisis realizado en el ítem 15.1
+      Análisis Técnico del Tamaño del Proyecto (estimación de aulas) de la FTE y al cumplimiento del requerimiento de ambientes básicos y complementarios
+      según Normas Técnicas vigentes del Sector.
+
+               Metas físicas de la propuesta técnica                                   Programa Arquitectónico y Propuesta Arquitectónica
+
+(justificación de la cantidad de aulas requeridas según análisis de demanda y oferta)  (ambientes básicos y complementarios que cumplen las Normas Técnicas)
+
+                                    Presupuesto de Infraestructura
+
+Para el Anexo 2, se estima el       ● Paso 1: Plano de planta de propuesta general de arquitectura
+presupuesto siguiendo la siguiente  ● Paso 2: Información del terreno y las edificaciones
+secuencia de pasos:                 ● Paso 3: Propuesta técnica de edificaciones
+                                    ● Paso 4: Verificación de cantidad de aulas de la propuesta técnica de edificación
+                                    ● Paso 5: Propuesta técnica de obras exteriores
+                                    ● Paso 6: Estimación de costos de obras provisionales, trabajos preliminares, seguridad y salud
+                                    ● Paso 7: Estimación de costos de obras de contingencia
+                                    ● Paso 8: Información de los costos indirectos
+                                    ● Paso 9: Resumen general del presupuesto de infraestructura + mobiliario y equipo
+                                    ● Paso 10: Verificación final y actualización de información
+                                    ● Paso 11: Estimación de ratios de edificaciones
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+A) Descripción general de características de las edificaciones y obras exteriores
+      PASO 1: PLANO DE PLANTA DE PROPUESTA GENERAL DE ARQUITECTURA:
+
+      ▪ Insertar en el recuadro un Plano de Planta
+         de la Propuesta General de Arquitectura
+         o un Croquis, en donde se identifique
+         cada una de las edificaciones
+         propuestas (E-“n”), así como obras
+         exteriores (OE) tales como: cerco
+         perimétrico e ingresos debidamente
+         numerados, espacios deportivos con y
+         sin cobertura, Espacios Exteriores y
+         Instalaciones Exteriores de Servicios
+         Básicos, como se muestra de manera
+         referencial.
+
+      ▪ Se recomienda indicar en el plano la
+         ubicación y la numeración de cada una de
+         las edificaciones en forma ordenada en
+         sentido anti horario desde la puerta de
+         ingreso.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+A) Descripción general de características de las edificaciones y obras exteriores
+      PASO 1: PLANO DE PLANTA DE PROPUESTA GENERAL DE ARQUITECTURA:
+
+      ▪ Insertar en el recuadro un Plano de Planta
+          de la Propuesta General de Arquitectura
+          o un Croquis, en donde se identifique
+          cada una de las edificaciones
+          propuestas (E-“n”), así como obras
+          exteriores (OE) tales como: cerco
+          perimétrico e ingresos debidamente
+          numerados, espacios deportivos con y
+          sin cobertura, Espacios Exteriores y
+          Instalaciones Exteriores de Servicios
+          Básicos, como se muestra de manera
+          referencial.
+
+      ▪ Se recomienda indicar en el plano la
+          ubicación y la numeración de cada una de
+          las edificaciones en forma ordenada en
+          sentido anti horario desde la puerta de
+          ingreso.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+A) Descripción general de características de las edificaciones y obras exteriores
+      PASO 1: PLANO DE PLANTA DE PROPUESTA GENERAL DE ARQUITECTURA:
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+A) Descripción general de características de las edificaciones y obras exteriores
+      PASO 1: PLANO DE PLANTA DE PROPUESTA GENERAL DE ARQUITECTURA:
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+A) Descripción general de características de las edificaciones y obras exteriores
+     PASO 1: PLANO DE PLANTA DE PROPUESTA GENERAL DE ARQUITECTURA:
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+A) Descripción general de características de las edificaciones y obras exteriores
+
+    PASO 2: INFORMACIÓN DEL TERRENO Y LAS EDIFICACIONES:
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+B) Lista de Activos Estratégicos de Infraestructura
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+B) Lista de Activos Estratégicos de Infraestructura
+
+                                                                   La información está disponible en el enlace:
+                                                     https://www.minedu.gob.pe/programacion-multianual-inversiones/
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+B) Lista de Activos Estratégicos de Infraestructura
+
+A continuación, se muestra el listado de los activos estratégicos por
+nivel educativo y su correspondencia con los ambientes y/o
+espacios en función a las normas técnicas vigentes de diseño de
+locales escolares de EBR, de acuerdo con la NT-SEBR-03: Nota
+Técnica sobre los ambientes, espacios normativos y su relación con
+los activos estratégicos asociados al Servicio de Inicial, Primaria y
+Secundaria.
+
+▪ La información disponible sobre el listado de activos estratégicos
+
+de infraestructura pueden ser descargadas ingresando al enlace
+
+web de la                  OPMI del Sector Educación
+
+(http://www.minedu.gob.pe/programacion-multianual-
+
+inversiones/). En la pestaña Formulación y evaluación, ítem 5.
+
+Notas Técnicas, sub ítem 5.1. Para los servicios de educación
+
+inicial, primaria y secundaria, numeral 5.1.3. Nota técnica
+
+sobre los ambientes y espacios normativos y su relación con
+
+los activos estratégicos.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+B) Lista de Activos Estratégicos de Infraestructura
+
+A continuación, se muestra el listado de los activos estratégicos por
+nivel educativo y su correspondencia con los ambientes y/o
+espacios en función a las normas técnicas vigentes de diseño de
+locales escolares de EBR, de acuerdo con la NT-SEBR-03: Nota
+Técnica sobre los ambientes, espacios normativos y su relación con
+los activos estratégicos asociados al Servicio de Inicial, Primaria y
+Secundaria.
+
+▪ La información disponible sobre el listado de activos estratégicos
+
+de infraestructura pueden ser descargadas ingresando al enlace
+
+web de la                  OPMI del Sector Educación
+
+(http://www.minedu.gob.pe/programacion-multianual-
+
+inversiones/). En la pestaña Formulación y evaluación, ítem 5.
+
+Notas Técnicas, sub ítem 5.1. Para los servicios de educación
+
+inicial, primaria y secundaria, numeral 5.1.3. Nota técnica
+
+sobre los ambientes y espacios normativos y su relación con
+
+los activos estratégicos.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+B) Lista de Activos Estratégicos de Infraestructura
+
+A continuación, se muestra el listado de los activos estratégicos por
+nivel educativo y su correspondencia con los ambientes y/o
+espacios en función a las normas técnicas vigentes de diseño de
+locales escolares de EBR, de acuerdo con la NT-SEBR-03: Nota
+Técnica sobre los ambientes, espacios normativos y su relación con
+los activos estratégicos asociados al Servicio de Inicial, Primaria y
+Secundaria.
+
+▪ La información disponible sobre el listado de activos estratégicos
+
+de infraestructura pueden ser descargadas ingresando al enlace
+
+web de la                  OPMI del Sector Educación
+
+(http://www.minedu.gob.pe/programacion-multianual-
+
+inversiones/). En la pestaña Formulación y evaluación, ítem 5.
+
+Notas Técnicas, sub ítem 5.1. Para los servicios de educación
+
+inicial, primaria y secundaria, numeral 5.1.3. Nota técnica
+
+sobre los ambientes y espacios normativos y su relación con
+
+los activos estratégicos.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+▪ Construcción: Acción que comprende la ejecución de obras de habilitación urbana, de edificación, y de ingeniería. Dentro de estas actividades se incluye la instalación de
+   sistemas necesarios para el funcionamiento de la edificación y/u obra de ingeniería
+
+▪ Reforzamiento estructural: Indicar la cantidad de activos de infraestructura existentes en los cuales se requiere realizar el reforzamiento31 de alguno de sus elementos
+   estructurales (columnas, placas, vigas, losas, zapatas, etc.).
+
+▪ Remodelación: Indicar la cantidad de activos de infraestructura existentes en los cuales se requiere cambiar el uso y/o mejorar las condiciones actuales y/o se requiere realizar
+   mejoras sustanciales en alguno de sus elementos constructivos no estructurales.
+
+▪ Reparación: Indicar la cantidad de activos de infraestructura existentes cuyo daño requiere el reemplazo, arreglo parcial o total en alguno de sus elementos constructivos no
+   estructurales.
+
+▪ Se considera reparación integral cuando se requiere intervenir la mayoría de los elementos no estructurales del activo estratégico.
+▪ Se considera reparación parcial cuando se requiere intervenir sólo algunos elementos no estructurales del activo estratégico.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+         ▪ Previo al llenado de la Parte A: Información del Programa Arquitectónico y los Activos Estratégicos de Infraestructura, se requiere contar con el programa arquitectónico,
+             así como de los planos de la propuesta arquitectónica, siendo lo recomendable el llenado en el mismo orden de acuerdo a su codificación de ubicación que ha sido
+             identificado anteriormente en el paso 2. (por ejemplo, E01, E02, E03, …, E“n”)
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+   C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+        PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+▪ Primer piso de la edificaciónE-01
+        Leyenda de Activos Estratégicos
+
+     Espacios de circulación interior
+     SS.HH. y/o Vestidores
+     Ambiente de servicios generales
+     Aula de educación primaria
+  II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+ C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+       PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+▪ Segundo piso de la edificación E-01
+          Leyenda de Activos Estratégicos
+
+       Espacios de circulación interior
+       SS.HH. y/o Vestidores
+       Ambiente de servicios generales
+       Aula de educación primaria
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+▪ Tercer piso de la edificación E-01
+        Leyenda de Activos Estratégicos
+
+     Espacios de circulación interior
+     SS.HH. y/o Vestidores
+     Ambiente de servicios generales
+     Aula de educación primaria
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+                          Leyenda de Activos Estratégicos
+               Ambiente de servicios generales
+               Espacios de circulación interior
+
+                                ▪ Primer piso de la edificaciónE-06
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+
+     PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+    C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+       PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+ De acuerdo con la información registrada en el Anexo 01 y en la parte A del Anexo 02, como costo unitario directo asumido (no incluye CD+GGyU+IGV), la
+ Información del Programa Arquitectónico con las metas en m2 de los activos estratégicos, de manera sistematizada se realiza la estimación del presupuesto
+ de edificaciones, de esta manera, dichas metas, al ser multiplicadas por el costo unitario se obtiene el valor de la intervención en el activo estratégico de
+ edificaciones y se incrementan otros costos (actividades que no generan activos estratégicos), como se muestra en el siguiente cuadro:
+
+ Costo unitario directo asumido: De acuerdo con los activos estratégicos identificados
+ en cada fila, de forma automatizada se indica los costos del Anexo 01 Costos
+ Unitarios Referenciales de activos Estratégicos, que corresponde a la columna
+ “Costo Unitario Directo Asumidos (no incluye CD+GG ni U+IGV)”.
+
+ Incidencia por naturaleza de acción (%): De acuerdo con lo indicado en la columna de
+ Naturaleza de acción, para cada uno de los activos, de forma automatizada se indica el
+ % de los costos que se debe asumir del costo unitario según las siguientes
+ consideraciones: construcción (100%), reforzamiento (50%), remodelación (33.33%),
+ reparación integral (25%), reparación parcial (20%).
+
+ Costo de intervención en los activos estratégicos: Es el costo de las intervenciones
+ en cada una de los activos estratégicos registrados, que se calcula en forma
+ automatizada del producto del metrado, del costo unitario directo asumido (no
+ incluye CD+GG ni U+IGV) y el % de incidencia por naturaleza de acción.
+
+ % Incidencia del área: De forma automatizada se indica el porcentaje (%) que representa el
+ área de cada uno de los activos registrados con respecto al total del área techada (suma
+ de todas las áreas techadas de los activos estratégicos registrados).
+
+ Costo directo acumulado de edificaciones: Es el costo que se calcula de forma
+ automatizada de las intervenciones en cada una los activos estratégicos registrados más
+ un porcentaje (%) de los costos estimados en el Paso 6 ESTIMACION DE COSTOS DE
+ OBRAS PROVISIONALES, TRABAJOS PRELIMINARES, SEGURIDAD Y SALUD (Actividades
+ que no generan activos estratégicos) que ha sido distribuido en forma proporcional al área
+ techada de las edificaciones.
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+     PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 3: PROPUESTA TÉCNICA DE EDIFICACIONES
+
+• De la misma forma de procede con el registro de las demás Edificaciones: E-02, E-03, …, E “n” desagregándolo por N° de Piso, Naturaleza de intervención,
+   tipo de ambiente, metrado, Und, Activo Estratégico que corresponda y Nivel Educativo, para el desarrollo del caso práctico la última Edificación corresponde a la E-
+   06 se continua con el llenado de la Parte A: Información del Programa Arquitectónico y los Activos Estratégicos de Infraestructura y el llenado de la Parte
+   B: Estimación de Presupuestos de Edificaciones Resultados de costos parciales y acumulados.
+
+• En la parte final del cuadro de la Parte A, se aprecia el área total construida, mientras en la parte final del cuadro en la parte B, se aprecia el total del porcentaje de
+   incidencia según metrados ingresados en la parte A.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 4. VERIFICACIÓN DE CANTIDAD DE AULAS DE LA PROPUESTA TÉCNICA DE EDIFICACIONES
+
+• De acuerdo con la estimación de la demanda de los estudiantes según su nivel educativo se dimensiona la cantidad de aulas que se requiere en el proyecto, los
+   mismos que deben ser considerados en la propuesta técnica, por lo que a continuación se considera realizar una comparación entre ambas, con la finalidad de
+   verificar que en la propuesta técnica se cumpla la cantidad demandada o en todo caso se justifique el motivo por el cual, el proyecto no se va a poder satisfacer la
+   cantidad demandada.
+
+# Aulas por demanda estimada: Se refiere a la cantidad de aulas que se ha estimado en la demanda en el ítem 15.1 Análisis Técnico del Tamaño del Proyecto
+(Estimación de Aulas), para cada nivel educativo de la FTE.
+# Aulas por propuesta técnica: Se refiere a la cantidad de activos estratégicos de aulas que se ha registrado en el “Paso 3 Propuesta técnica de edificaciones” del
+
+Anexo 02. Presupuesto de Infraestructura.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+      PASO 4. VERIFICACIÓN DE CANTIDAD DE AULAS DE LA PROPUESTA TÉCNICA DE EDIFICACIONES
+
+• De acuerdo con la estimación de la demanda de los estudiantes según su nivel educativo se dimensiona la cantidad de aulas que se requiere en el proyecto, los
+   mismos que deben ser considerados en la propuesta técnica, por lo que a continuación se considera realizar una comparación entre ambas, con la finalidad de
+   verificar que en la propuesta técnica se cumpla la cantidad demandada o en todo caso se justifique el motivo por el cual, el proyecto no se va a poder satisfacer la
+   cantidad demandada.
+
+               • Para el caso donde exista una diferencia entre el total del # de aulas por Demanda Estimada en relación al total de # Aulas por Propuesta
+                   Técnica (Variación diferente de cero (0)), se deberá describir de manera resumida su justificación o en todo caso se debe verificar el ingreso de
+                   datos al cuadro de la parte A del Paso 3 del Anexo 2: Presupuesto de Infraestructura y de ser el caso realizar las correcciones correspondientes.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 5. PROPUESTA TÉCNICA DE OBRAS EXTERIORES
+
+• Considerar la información requerida en el cuadro siguiente en donde se registre a nivel de activos estratégicos de infraestructura de obras exteriores como, por
+   ejemplo: Cercos y/o portadas, muro de contención, espacios exteriores, espacios exteriores, instalaciones exteriores de servicios básicos según información de la
+   propuesta técnica y planos del proyecto de inversión:
+
+• El paso 5 esta compuesto de dos (02) partes A y B:
+
+• Parte A: Resumen de Propuesta Técnica de Obras Exteriores (proviene del Detalle de Estimación de costos de Obras Exteriores). Esta parte se consolida de
+   manera sistematizada, se genera con información que se debe registrar previamente en la Parte B: Detalle de Estimación de costos de Obras Exteriores).
+
+• Parte B: Detalle de Estimación de costos de Obras Exteriores. Esta parte contiene información de a) Cercos y/o portadas, b) Muro de contención, c) Espacios
+   Exteriores y d) Instalaciones exteriores de Servicios Básicos.
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+
+      PASO 5. PROPUESTA TÉCNICA DE OBRAS EXTERIORES
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+
+      PASO 5. PROPUESTA TÉCNICA DE OBRAS EXTERIORES
+ II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+   C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+PASO 6: ESTIMACION DE COSTOS DE OBRAS PROVISIONALES, TRABAJOS PRELIMINARES, SEGURIDAD Y SALUD
+(Actividades que no generan activos estratégicos)
+
+     Se refiere a los costos desarrollados por actividades que no generan activos estratégicos que son requeridas para la ejecución de la infraestructura de las obras civiles
+     definitivas, pero que no han sido recogidas de manera directa en los precios unitarios de los activos estratégicos de infraestructura. Por lo tanto, se debe registrar la información
+     requerida en el siguiente cuadro para estimar el monto que se distribuye proporcionalmente de manera sistematizada en cada uno de los activos estratégicos como COSTO
+     DIRECTO ACUMULADO DE EDIFICACIONES (Intervención en el AE + Costos estimados en el Paso 6), en función al % de incidencia, según al área indicada en el metrado
+     del “Paso 3 Propuesta técnica de edificaciones".
+
+     • Nota: Para el caso de Obras Provisionales, Movimiento de tierras, Seguridad y salud de
+         obra y mitigación de Impacto ambiental, la UF puede estimar como cantidad de metrado
+         un valor en % del Costo Total (%CT) o % del costos de las edificaciones (%EDIF).
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 7: ESTIMACIÓN DE COSTOS DE OBRAS DE CONTINGENCIA (Actividades que no generan Activos Estratégicos)
+
+  Los Costos de Contingencia están referidos a los costos considerados en el estudio, a fin de que los estudiantes puedan continuar recibiendo el servicio
+  educativo con condiciones mínimas de habitabilidad, mientras se implementa y/o ejecuta el proyecto de inversión. Estas intervenciones son provisionales
+  y se realizan mediante actividades que no generan activos estratégicos. Por lo tanto, se debe registrar la información requerida en el siguiente cuadro para
+  estimar el monto total, que es registrado en el Banco de Inversiones como “Otras Acciones de Infraestructura”, por lo que en el detalle de este monto se
+  puede considerar por ejemplo: la adquisición, instalación, movilización de módulos de aulas y/o servicios higiénicos prefabricados provisionales; así
+  como de cercos prefabricados de carácter temporal, la adecuación de infraestructuras existentes, así como los costos por el traslado de los mobiliarios y
+  equipos existentes para que se continúe brindando el servicio educativo mientras se realiza la inversión en la UP existente. Así también se puede
+  considerar el alquiler de locales para la contingencia.
+
+  Los activos que se generen con estas intervenciones, como por ejemplo los módulos prefabricados, cercos prefabricados, servicios higiénicos prefabricados
+  provisionales, etc., deben ser considerados como parte del patrimonio de la Entidad, por lo que cuando se elimine la necesidad de contar con esa
+  contingencia, sean desmontados y trasladados a donde disponga la entidad para que puedan ser utilizados en otras
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 7: ESTIMACIÓN DE COSTOS DE OBRAS DE CONTINGENCIA (Actividades que no generan Activos Estratégicos)
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 8. INFORMACIÓN DE LOS COSTOS INDIRECTOS
+
+Los costos calculados en los pasos anteriores son los referidos a los Costos Directos, que son los costos que se aplican directamente a las metas físicas (activos
+estratégicos de infraestructura, mobiliario y equipos) y a los costos de contingencia (aulas prefabricadas, cercos prefabricados, SS.HH. prefabricados) de acuerdo con su
+cantidad, tamaño, especificación técnica, costos unitarios, etc.
+Asimismo, los Costos indirectos son todos aquellos gastos que no pueden aplicarse de manera directa a las metas físicas (activos estratégicos y no estratégicos), sino
+al conjunto de la obra. Los cuales se clasifican en gastos generales y utilidad:
+
+● Los Gastos Generales, según el D.S. N* 011-79-VC de 01.03.79 se define como aquellos gastos que debe efectuar el contratista durante la construcción, derivados de
+la propia actividad empresarial del mismo, por lo cual no pueden ser incluidos dentro de las partidas de la obra. Se clasifican en:
+(a) Gastos generales no relacionados con el tiempo de ejecución de la obra (Gastos de licitación y contratación, gastos legales, seguros, fianzas, etc.).
+(b) Gastos generales relacionados con el tiempo de ejecución de obra (gastos de administración de obra (personal, traslados, viáticos, etc.), gastos de
+administración en oficina, gastos financieros relativos a la obra, etc.)
+● La utilidad: Es un monto percibido por el contratista, porcentaje del Costo Directo del Presupuesto, y que forma parte del movimiento económico general de la
+empresa con el objeto de dar dividendos, capitalizar, reinvertir, etc., debe definirse de acuerdo con proyectos de inversión similares de la UEI. En el caso de obras en la
+modalidad de ejecución por administración directa, no se debe considerar utilidad, considerando que la entidad no realiza actividad empresarial, por lo que se debe indicar
+%Utilidad = 0%.
+Por lo que, para la obtención del costo total de infraestructura de manera definitiva, se debe indicar el monto obtenido de GASTOS GENERALES (de manera
+desagregada de acuerdo con los plazos y el personal técnico requerido, en concordancia al alcance y los costos del proyecto de inversión, indicado en los pasos
+anteriores) y el % UTILIDAD, en el cuadro siguiente se debe detallar para el caso de Infraestructura (Obras Civiles y Obras de Contingencia) y para el caso del Mobiliario
+y Equipo.
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 9. RESUMEN GENERAL DEL PRESUPUESTO DE INFRAESTRUCTURA + MOBILIARIO Y EQUIPO
+
+ De acuerdo con la información registrada en
+ los pasos anteriores, de manera
+ sistematizada se obtiene los costos
+ indirectos como gastos generales, utilidad e
+ IGV, que sumados a los costos directos se
+ obtienen los costos totales de inversión de
+ los Factores Productivos de Infraestructura,
+ Mobiliario y Equipo:
+
+ • El Paso 9, consta de tres (03) partes:
+ (A) Costos total de Inversión de
+ Infraestructura,
+
+ (B) Costos total de Inversión de Mobiliario
+ y/o Equipamiento (con respecto a la
+ información del ANEXO 3: Presupuesto de
+ Mobiliario y Equipo) y
+
+ (C) Costo de inversión de Otros Factores
+ Productivos.
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 9. RESUMEN GENERAL DEL PRESUPUESTO DE INFRAESTRUCTURA + MOBILIARIO Y EQUIPO
+
+  • El Paso 9, consta de tres (03) partes:
+  (A) Costos total de Inversión de
+  Infraestructura,
+
+  (B) Costos total de Inversión de Mobiliario
+  y/o Equipamiento (con respecto a la
+  información del ANEXO 3: Presupuesto de
+  Mobiliario y Equipo) y
+
+  (C) Costo de inversión de Otros Factores
+  Productivos.
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+
+  PASO 10. VERIFICACIÓN FINAL Y ACTUALIZACIÓN DE INFORMACIÓN
+
+  De acuerdo con la información registrada en los pasos anteriores, en Infraestructura, Mobiliario y Equipo, se ha sistematizado la información. Por lo tanto, es
+  necesario verificar la compatibilidad de la misma en la ficha y en los anexos correspondientes. En ese sentido, en un cuadro de “Verificación de metas y costos
+  entre la ficha y los Anexos 01, 02, 03 y 04”, de manera sistematizada se puede obtener alguno de los siguientes mensajes: “OK: Continuar con el paso 11” o
+  “ERROR: Se requiere Verificar”. Para cada uno de los casos se debe tener en cuenta lo siguiente:
+
+  ● Caso 1: En caso de que se indique: “OK: Continuar con el paso 11”, se verifica que la información de la ficha y los Anexos 01, 02, 03 y 04 son compatibles, por lo
+  que se debe continuar con el siguiente paso.
+
+  ● Caso 2: En caso de que se indique: “ERROR: Requiere verificar”, se verifica que la información de la ficha y los Anexos 01, 02, 03 y 04 no son compatibles, por
+  lo que se debe realizar la revisión y corrección respectiva según corresponda de todas las hojas de cálculo, que se observa en el cuadro siguiente:
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+  PASO 11: ESTIMACIÓN DE RATIOS DE EDIFICACIONES
+
+  Con la información registrada en los pasos anteriores para cada una de las edificaciones, como los costos unitarios y los metrados, se ha sistematizado dicha
+  información para que se obtenga el resumen de información para precisa y resumida, ratios y/o líneas de corte para el análisis con respecto a otros proyectos de
+  inversión, por lo que a continuación se detalla:
+II. ANEXO 2: PRESUPUESTO DE INFRAESTRUCTURA
+
+C) Programa Arquitectónico y estimación de costos del Proyecto de Inversión
+
+  PASO 11: ESTIMACIÓN DE RATIOS DE EDIFICACIONES
+III  ANEXO 3:
+              PRESUPUESTO DE MOBILIARIO Y EQUIPO
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+        Parte A: Resumen para el registro de activos de Mobiliario y Equipo
+  Para el mobiliario y equipo se considera el siguiente cuadro resumen:
+
+  En dicho cuadro se identifica la lista de los 07 activos estratégicos de mobiliario y los 08 activos estratégicos de equipos cuyas cantidades y costos a precios
+  de mercado serán actualizadas de manera sistematizada en función a la información a detalle que se registre en la parte C. Así también, se considera la lista
+  de activos no estratégicos, conformados por otros activos de mobiliarios y otros activos de equipo que serán actualizadas de manera sistematizada en
+  función a la información que se registre en la parte C.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+   Parte A: Resumen para el registro de activos de Mobiliario y Equipo
+
+Lista de Activos Estratégicos de tipo Equipamiento y Mobiliario         la información disponible pueden ser descargadas ingresando al enlace web de la OPMI
+                                                                        del Sector Educación (http://www.minedu.gob.pe/programacion-multianual-inversiones/).
+
+                                                                        3
+
+   1
+                                                                                                 4
+
+                                                                                                  5
+
+2
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+        Parte A: Resumen para el registro de activos de Mobiliario y Equipo
+
+      Lista de Activos Estratégicos de tipo Mobiliario
+
+        A continuación, se muestra como ejemplo el listado de algunos
+        de los activos de mobiliario por nivel educativo y su
+        correspondencia con los Activos Estratégicos de acuerdo con la
+        NT-SEBR-03: Nota Técnica sobre los ambientes, espacios
+        normativos y su relación con los activos estratégicos asociados
+        al Servicio de Inicial, Primaria y Secundaria.
+
+      El listado de activos estratégicos no asociados a la capacidad
+      de producción de mobiliario esta disponible y pueden ser
+      descargado ingresando al enlace web de la OPMI del Sector
+      Educación (http://www.minedu.gob.pe/programacion-multianual-
+      inversiones/).
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+        Parte A: Resumen para el registro de activos de Mobiliario y Equipo
+      Lista de Activos Estratégicos de tipo Equipo
+
+        A continuación, se muestra como ejemplo el listado de algunos
+        de los activos de mobiliario por nivel educativo y su
+        correspondencia con los Activos Estratégicos de acuerdo con la
+        NT-SEBR-03: Nota Técnica sobre los ambientes, espacios
+        normativos y su relación con los activos estratégicos asociados
+        al Servicio de Inicial, Primaria y Secundaria.
+
+      El listado de activos estratégicos no asociados a la capacidad
+      de producción de mobiliario esta disponible y pueden ser
+      descargado ingresando al enlace web de la OPMI del Sector
+      Educación (http://www.minedu.gob.pe/programacion-multianual-
+      inversiones/).
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+        Parte B: Resumen de Kits de Mobiliario y Kits de Equipo (Activos no estratégicos)
+
+   • Cantidad de Elementos: Se genera de manera automatizada según la información que se registre previamente en la parte C: Detalle de Mobiliario y
+      Equipamiento por tipo de Ambientes, de aquellos elementos de mobiliario que sean definidos como Activos No Estratégicos.
+
+   • Costos Total a precio de mercado: Se genera de manera automatizada según la información que se registre previamente en la parte C: Detalle de
+      Mobiliario y Equipamiento por tipo de Ambientes, de los costos de aquellos elementos de mobiliario que sean definidos como Activos No Estratégicos.
+
+   • PU promedio (Soles/UM): Se genera de manera automatizada y corresponde a la división de cada costo total a precio de mercado del kit de mobiliario por
+      tipo de Ambiente entre la cantidad de elementos que constituyen dicho kit definidos como Activos No Estratégicos.
+
+   • Ingresar la cantidad de KIT: Se digita la cantidad de cada kit de mobiliario por tipo de ambiente de los elementos definidos como Activos No Estratégicos.
+   • OBS: Se digita los comentarios que se consideren necesarios.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+        Parte B: Resumen de Kits de Mobiliario y Kits de Equipo (Activos no estratégicos)
+
+    • Cantidad de Elementos: Se genera de manera automatizada según la información que se registre previamente en la parte C: Detalle de Mobiliario y
+        Equipamiento por tipo de Ambientes, de aquellos elementos de equipamiento que sean definidos como Activos No Estratégicos.
+
+    • Costos Total a precio de mercado: Se genera de manera automatizada según la información que se registre previamente en la parte C: Detalle de
+        Mobiliario y Equipamiento por tipo de Ambientes, de los costos de aquellos elementos de equipamiento que sean definidos como Activos No Estratégicos.
+
+    • PU promedio (Soles/UM): Se genera de manera automatizada y corresponde a la división de cada costo total a precio de mercado del kit de equipamiento
+        por tipo de Ambiente entre la cantidad de elementos que constituyen dicho kit definidos como Activos No Estratégicos.
+
+    • Ingresar la cantidad de KIT: Se digita la cantidad de cada kit de equipamiento por tipo de ambiente de los elementos definidos como Activos No Estratégicos.
+    • OBS: Se digita los comentarios que se consideren necesarios.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+
+     ¿Activo Estratégico? (Si/No):
+     Se debe indicar si el bien detallado en el “Nombre del Mobiliario o Equipo” de esta fila corresponde o no a un activo estratégico (1).
+     ⮚ En caso de estar asociado a un “Activo Estratégico”, marcar “Si”, con lo cual, los costos de cada bien identificado sumarán de manera agregada en cada activo
+     estratégicos de “Mobiliario” o “Equipo” que le corresponde en el Cuadro de la Parte A: Resumen de Mobiliario y Equipo.
+     ⮚ En caso de estar asociado a un “Activo No Estratégico”, cuando esté referido a recursos educativos que por sí solos y de forma aislada no tienen un valor
+     estratégico, como los módulos de material educativo concreto. Se debe marcar “No”, con lo cual, los costos de cada bien identificado se sumarán de manera
+     agregada en cada uno de los “kit de Mobiliario” o “kit de Equipos” identificados en el Cuadro de la Parte B: Resumen de Kits de Mobiliario y Kits de Equipos
+     (activos no estratégicos). Luego, se debe completar en esta parte la cantidad de kits que le corresponde a cada uno. Con esta información, de manera
+     resumida, se va a consolidar en el cuadro de la Parte A en las filas de: “Otros activos de mobiliario” y/u “Otros activos de equipo”.
+
+          (1) En el marco del SNPMGI un activo califica como activo estratégico (AE) cuando directa o indirectamente se constituye como un factor limitante de la capacidad de producción del servicio que brinda una unidad
+          productora (UP). En tal sentido, la OPMI del Sector Educación ha realizado el análisis respectivo en las Notas Técnicas 01, 02, 03 y 04, donde se describen los servicios de EBR, las Unidades Productoras, los
+          Activos estratégicos y No estratégicos de EBR, que pueden ser descargados de la web de la OPMI del Sector Educación (http://www.minedu.gob.pe/programacion-multianual-inversiones/), ingresando en el ítem 5.1
+          de la Pestaña de Fase de Formulación y Evaluación.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+III. ANEXO 3: PRESUPUESTO DE MOBILIARIO Y EQUIPO
+
+       Parte C: Detalle de Mobiliario y Equipo por tipo de ambientes.
+   • Luego de haber concluido con el llenado desagregado de mobiliarios y equipamiento en la parte C (Detalle de Mobiliario y Equipamiento por tipo de ambiente) y la Parte B
+
+       (Resumen de Kits de mobiliario y kits de Equipamiento (Activos no Estratégicos), de manera sistematizada se produce el llenado del la Parte A (Resumen de Mobiliario y
+       Equipamiento), tal como se muestra a continuación:
+
+   • Los montos totales obtenidos por mobiliarios y equipamiento son trasladados de manera sistematizada al literal B) Costos Total de Inversión de Mobiliarios y/o
+       Equipamiento que se encuentra en el Paso 9 del Anexo 2. Presupuesto de Infraestructura.
+IV  ANEXO 4:
+                       ACCIONES CONSOLIDADAS
+III. ANEXO 4: ACCIONES CONSOLIDADAS
+III. ANEXO 4: ACCIONES CONSOLIDADAS
+III. ANEXO 4: ACCIONES CONSOLIDADAS
+V  ANEXO 5:
+
+             EVALUACIÓN ECONÓMICA
+V. EVALUACIÓN ECONÓMICA
+V. EVALUACIÓN ECONÓMICA
+
+      Nota:
+      1) El VAC se debe indicar a precios sociales, se considera según lo estimado en el anexo de formulación y evaluación del proyecto de inversión. Se puede realizar este cálculo en el aplicativo Excel de
+      la Nota Técnica para el uso de los Precios Sociales en la Evaluación Social de Proyectos de Inversión y su aplicativo, aprobados por el MEF mediante Resolución Directoral N° 006-2021-EF/63.01.
+      https://www.mef.gob.pe/contenidos/inv_publica/docs/Metodologias_Generales_PI/1_Aplicativo_para_uso_de_precios_sociales.xlsx
+      2) Ratio C-E: Se refiere al ratio de inversión por alumnos a lo largo de la vida útil de la inversión (10 años)
+V. EVALUACIÓN ECONÓMICA
+VI  INFORMES COMPLEMENTARIOS
+VI. INFORMES COMPLEMENTARIOS
+
+       Se recomienda a la UF efectuar el registro, en la sección “Notas de Inversión” del Formato N.° 07-A: Registro de Proyectos de Inversión, de toda la
+       documentación sustentatoria debidamente suscrita, principalmente por el responsable de la UF y por los especialistas a cargo, según corresponda a cada
+       rubro.
+       En caso la documentación a registrar en cada rubro sea extensa, esta podrá dividirse en archivos parciales y proceder a su registro en las Notas de
+       Inversión del Formato N.° 07-A; por ejemplo: “Informe de diagnóstico general_parte 1.pdf”, “Informe de diagnóstico general_parte 2.pdf”, y así
+       sucesivamente, según corresponda. Cabe precisar que no se deberá reducir la calidad o resolución de los documentos escaneados, a fin de que estos se
+       registren de manera legible.
+       Asimismo, tener en cuenta que la información registrada tiene carácter de Declaración Jurada.
+VI. INFORMES COMPLEMENTARIOS
+
+             ➢ Informe de Diagnóstico General:
+                    • Situación actual del diagnóstico de infraestructura por especialidades (Arquitectura, Estructuras, Instalación Eléctricas e Instalaciones
+                         Sanitarias): Características de la infraestructura existente por edificación, cercos, portadas y espacios exteriores).
+                    • Levantamiento Topográfico: trabajos de campo y de gabinete, planos topográficos (ubicación, perimétrico, topográfico, por Edificaciones,
+                         Cercos , Portadas, Espacios Exteriores), panel fotográfico.
+                    • Estudio de Suelos: (trabajos de campo y calicatas de exploración), ensayos de laboratorio, perfiles estratigráficos, panel fotográfico.
+                    • Análisis de Peligro, Vulnerabilidad y Riesgos.
+                    • Diagnóstico de la situación actual del mobiliario y equipamiento.
+VI. INFORMES COMPLEMENTARIOS
+
+             ➢ Informe de Análisis de Oferta y Demanda:
+                    • Horizonte de evaluación.
+                    • Análisis de oferta, análisis de demanda, cálculo de brecha.
+                    • Anexos al informe: Documentación de sustento de Identificación (Resolución de creación de la IIEE, Resolución del cargo directivo, Cuadro
+                         de procedencia de alumnos, documentación relacionada con el Saneamiento físico legal de la IIEE, Arreglos institucionales o Disponibilidad
+                         física del predio, Inventario de bienes y muebles, Certificado de parámetros, Informe de Defensa Civil, Actas consolidadas de matriculas,
+                         Otros documentos de gestión, actas de visitas de campo, recibos de servicios básicos, planillas de pago de docentes, gastos por
+                         mantenimiento).
+VI. INFORMES COMPLEMENTARIOS
+
+             ➢ Informe de Propuesta Técnica:
+                    • Memoria de propuesta arquitectónica (Localización, Tamaño, Tecnología, Programa Arquitectónico).
+                    • Memoria de la propuesta de las especialidades de Estructuras, Instalaciones Sanitarias e Instalaciones Eléctricas.
+                    • Planos de propuesta arquitectónica (Ubicación, localización, General, techos, Cortes y Elevaciones).
+                    • Plan de contingencia: Características del terreno identificado para el periodo de contingencia, programa arquitectónica, costos y planos de
+                         ubicación, planos de distribución de aulas provisionales y SSHH provisionales).
+VI. INFORMES COMPLEMENTARIOS
+
+               ➢ Informe de Propuesta de Costos:
+                      • Memoria de Costos (Desarrollo de cálculo de costos):
+                      • a. Sustento de Costos Unitarios Referenciales de Activos Estratégicos en ambientes básicos y espacios educativos.
+                      • b. Costos de obras provisionales, trabajos preliminares y movimiento de tierras.
+                      • c. Costos de seguridad y salud en obra.
+                      • d. Costos de mitigación de impacto ambiental.
+                      • e. Costos de gastos generales y utilidad.
+                      • f. Costos de equipamiento y mobiliario (incluir sustento de costo de flete).
+                      • g. Costos de supervisión.
+                      • h. Costos de elaboración de expediente técnico.
+                      • i. Gastos de contingencia y gestión de proyecto.
+                      • j. Liquidación de proyecto.
+                      • k. Resumen de Presupuesto.
+VI. INFORMES COMPLEMENTARIOS
+
+               ➢ Informe de Evaluación del Proyecto:
+                      • Evaluación Social (Beneficios sociales, Costos sociales, Indicadores de rentabilidad social, Análisis de sensibilidad y sostenibilidad, impacto
+                           ambiental, gestión de proyecto, marco lógico del proyecto).
+                      • Anexos (actas de sostenibilidad, Cálculo del Valor Actual de los Costos (VAC), Cálculo del Ratio C-E y Calculo del Costo Anual Equivalente
+                           (CAE).
+        ¡GRACIAS!
+
+metodologias_opmi@minedu.gob.pe
+

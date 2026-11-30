@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, OnDestroy, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { AiAssist } from './ai-assist';
 import { ApiService, EditSession, FileItem } from './api.service';
 import { prefs } from './prefs';
 
@@ -25,6 +26,8 @@ function toViewer(v: any): Viewer {
 @Component({
   selector: 'app-editor',
   template: `
+    <!-- Barra superior oculta por ahora: el editor tiene su propio botón de cerrar y su estado de guardado. -->
+    @if (mostrarBarra) {
     <header class="ed-bar">
       <button class="btn ghost sm" (click)="close.emit()" title="Volver a la lista">← Archivos</button>
       <h1 class="ed-title" [title]="file().name">{{ file().name }}</h1>
@@ -40,6 +43,7 @@ function toViewer(v: any): Viewer {
         <button class="btn sm" (click)="copyLink()">{{ copied() ? 'Enlace copiado' : 'Compartir enlace' }}</button>
       </div>
     </header>
+    }
 
     @if (error()) {
       <div class="ed-error">
@@ -52,8 +56,21 @@ function toViewer(v: any): Viewer {
       <input type="hidden" name="access_token" [value]="session()?.accessToken ?? ''" />
       <input type="hidden" name="access_token_ttl" [value]="session()?.accessTokenTtl ?? 0" />
     </form>
-    <iframe #frame name="collabora-frame" class="ed-frame" title="Editor de hoja de cálculo" allow="clipboard-read; clipboard-write"></iframe>
+    <div class="ed-stage">
+      <iframe #frame name="collabora-frame" class="ed-frame" title="Editor de hoja de cálculo" allow="clipboard-read; clipboard-write"></iframe>
+      <app-ai-assist [frame]="frame" />
+      @if (viewers().length) {
+        <ul class="ed-people" aria-label="Personas editando">
+          @for (v of viewers(); track v.ViewId) {
+            <li [style.background]="color(v)" [title]="v.UserName + (v.ReadOnly ? ' (solo lectura)' : '')">
+              {{ initials(v.UserName) }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
   `,
+  imports: [AiAssist],
 })
 export class Editor implements OnDestroy {
   private api = inject(ApiService);
@@ -69,6 +86,7 @@ export class Editor implements OnDestroy {
   protected error = signal('');
   protected viewers = signal<Viewer[]>([]);
   protected copied = signal(false);
+  protected readonly mostrarBarra = false;
 
   private onMessage = (e: MessageEvent) => this.handleMessage(e);
 
@@ -130,6 +148,9 @@ export class Editor implements OnDestroy {
         if (v.Status === 'Document_Loaded') {
           this.save.set('guardado');
           this.post({ MessageId: 'Get_Views' });
+          // Ocultar la fila de arriba (nombre del archivo y menú Archivo/Editar/Ver…) para ganar espacio.
+          // Se vuelve a mostrar con { MessageId: 'Show_Menubar' }.
+          this.post({ MessageId: 'Hide_Menubar' });
         }
         if (v.Status === 'Failed') {
           this.save.set('error');

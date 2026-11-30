@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import Busboy from 'busboy';
 import httpProxy from 'http-proxy';
 import { initSheetPassword, lockFormulas } from './xlsx-lock.mjs';
+import { cargarGuia, contextoChat, guiaCargada, resumenGuia, textoSeccion } from './guia.mjs';
+import { SISTEMA, crearProveedor } from './ia.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const env = process.env;
@@ -22,10 +24,11 @@ const COLLABORA_URL = (env.COLLABORA_URL || 'http://127.0.0.1:9980').replace(/\/
 const WOPI_BASE = (env.WOPI_BASE || 'http://127.0.0.1:5183').replace(/\/+$/, '');
 const MAX_MB = Number(env.MAX_MB) || 50;
 const TOKEN_TTL_HOURS = Number(env.TOKEN_TTL_HOURS) || 10;
-// Interfaz de Collabora (ui_defaults). Barra compacta y sin panel lateral: menos mensajes por
+// Interfaz de Collabora (ui_defaults). Tema claro, barra compacta y sin panel lateral: menos mensajes por
 // clic entre servidor y navegador, que es lo que más se nota con latencia alta.
-const COLLABORA_UI_DEFAULTS = env.COLLABORA_UI_DEFAULTS ?? 'UIMode=compact;SavedUIState=false;SpreadsheetSidebar=false';
+const COLLABORA_UI_DEFAULTS = env.COLLABORA_UI_DEFAULTS ?? 'UIMode=compact;SavedUIState=false;SpreadsheetSidebar=false;UITheme=light';
 const FRONTEND_DIR = path.resolve(ROOT, env.FRONTEND_DIR || 'frontend/dist/frontend/browser');
+const CONOCIMIENTO_DIR = path.resolve(ROOT, env.CONOCIMIENTO_DIR || 'conocimiento');
 
 const FILES_DIR = path.join(STORAGE_DIR, 'files');
 const INDEX_PATH = path.join(STORAGE_DIR, 'index.json');
@@ -300,6 +303,9 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, collabora: await collaboraOk() });
   }
 
+  if (parts[1] === 'guia') return handleGuia(req, res, parts);
+  if (parts[1] === 'chat') return handleChat(req, res);
+
   if (parts[1] !== 'files') return sendJson(res, 404, { error: 'No encontrado' });
 
   if (parts.length === 2) {
@@ -439,6 +445,94 @@ async function handleWopi(req, res, url) {
   }
 
   return sendJson(res, 405, {});
+}
+
+// ---------------------------------------------------------------- guía de llenado y chat con IA
+
+try {
+  cargarGuia(CONOCIMIENTO_DIR);
+} catch (e) {
+  console.warn(`[guia] sin base de conocimiento en ${CONOCIMIENTO_DIR}: ${e.message}`);
+}
+let proveedor = null;
+try {
+  proveedor = crearProveedor(env);
+  console.log(`[ia] proveedor ${proveedor.nombre}${proveedor.modelo ? ` (${proveedor.modelo})` : ''}`);
+} catch (e) {
+  console.warn('[ia]', e.message);
+}
+
+// GET /api/guia/ficha-ebr                 numerales, campos y documentos
+// GET /api/guia/ficha-ebr/seccion/:id     texto del instructivo (Markdown)
+function handleGuia(req, res, parts) {
+  if (req.method !== 'GET') return sendJson(res, 405, { error: 'Método no permitido' });
+  if (!guiaCargada()) return sendJson(res, 503, { error: 'Base de conocimiento no disponible' });
+  if (parts[2] !== 'ficha-ebr') return sendJson(res, 404, { error: 'Guía no encontrada' });
+  if (parts.length === 3) {
+    return sendJson(res, 200, { ...resumenGuia(), ia: proveedor ? { proveedor: proveedor.nombre, modelo: proveedor.modelo } : null });
+  }
+  if (parts[3] === 'seccion' && parts[4]) {
+    const txt = textoSeccion(decodeURIComponent(parts[4]));
+    if (txt === null) return sendJson(res, 404, { error: 'Numeral no encontrado' });
+    return sendJson(res, 200, { id: parts[4], markdown: txt });
+  }
+  return sendJson(res, 404, { error: 'No encontrado' });
+}
+
+// POST /api/chat  { mensajes: [{rol:'usuario'|'asistente', texto}], campo?, seccion? }
+// Responde con Server-Sent Events: {tipo:'fuentes'} , {tipo:'texto', texto}, {tipo:'fin'} | {tipo:'error'}.
+let chatsActivos = 0;
+const MAX_CHATS = Number(env.IA_MAX_SIMULTANEOS) || 3;
+async function handleChat(req, res) {
+  if (req.method !== 'POST') return sendJson(res, 405, { error: 'Método no permitido' });
+  if (!proveedor) return sendJson(res, 503, { error: 'No hay proveedor de IA configurado' });
+  const body = await readJsonBody(req, 256 * 1024);
+  const mensajes = Array.isArray(body.mensajes)
+    ? body.mensajes
+        .filter((m) => m && (m.rol === 'usuario' || m.rol === 'asistente') && typeof m.texto === 'string' && m.texto.trim())
+        .slice(-20)
+        .map((m) => ({ rol: m.rol, texto: m.texto.slice(0, 8000) }))
+    : [];
+  if (!mensajes.length || mensajes[mensajes.length - 1].rol !== 'usuario') {
+    return sendJson(res, 400, { error: 'Falta el mensaje del usuario' });
+  }
+  if (chatsActivos >= MAX_CHATS) return sendJson(res, 429, { error: 'Hay demasiadas consultas en curso, intenta en un momento' });
+
+  const ctx = guiaCargada()
+    ? contextoChat({
+        campoId: typeof body.campo === 'string' ? body.campo : null,
+        seccionId: typeof body.seccion === 'string' ? body.seccion : null,
+        pregunta: mensajes[mensajes.length - 1].texto,
+      })
+    : { texto: '', fuentes: [] };
+  const sistema = ctx.texto ? `${SISTEMA}\n\n<contexto>\n${ctx.texto}\n</contexto>` : SISTEMA;
+
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-store',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
+  });
+  const enviar = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);
+  const corte = new AbortController();
+  res.on('close', () => corte.abort());
+  const latido = setInterval(() => res.write(': latido\n\n'), 15000);
+  chatsActivos++;
+  const t0 = Date.now();
+  try {
+    enviar({ tipo: 'fuentes', fuentes: ctx.fuentes });
+    for await (const trozo of proveedor.responder({ sistema: SISTEMA, contexto: ctx.texto, mensajes, signal: corte.signal })) {
+      enviar({ tipo: 'texto', texto: trozo });
+    }
+    if (!corte.signal.aborted) enviar({ tipo: 'fin', ms: Date.now() - t0 });
+  } catch (e) {
+    console.error('[ia] error:', e.message);
+    if (!corte.signal.aborted) enviar({ tipo: 'error', error: e.message || 'Error de la IA' });
+  } finally {
+    chatsActivos--;
+    clearInterval(latido);
+    res.end();
+  }
 }
 
 // ---------------------------------------------------------------- estáticos (Angular)

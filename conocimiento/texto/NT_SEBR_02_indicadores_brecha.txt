@@ -1,0 +1,822 @@
+  NOTA T√âCNICA:       CODIGO:      SERVICIOS:                          REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE               Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN           Unidad de Programaci√≥n e Inversiones
+
+                                        B√ÅSICA             metodologias_opmi@minedu.gob.pe
+                                      REGULAR
+
+           NOTA T√âCNICA SOBRE LA CAPACIDAD DE PRODUCCI√ìN DE LAS
+        UNIDADES PRODUCTORAS ASOCIADAS A LOS SERVICIOS DE INICIAL,
+
+                                        PRIMARIA Y SECUNDARIA
+
+En la presente nota t√©cnica, se analizar√° lo relacionado a los activos estrat√©gicos1 de
+los Servicios de Educaci√≥n B√°sica Regular (EBR), que en el marco del Invierte.pe,
+participan de manera directa en los procesos de producci√≥n de las Unidad Productoras
+(UP). Las intervenciones en ellos, mediante IOARR o proyectos de inversi√≥n,
+contribuyen al cierre de brechas de calidad y/o cobertura de dichos servicios, para lo
+cual se debe verificar el cumplimiento de los est√°ndares de calidad sectoriales, estado
+de conservaci√≥n y par√°metros de habitabilidad y confort.
+
+As√≠ mismo, mediante el an√°lisis de los activos estrat√©gicos, se puede estimar la
+capacidad de producci√≥n que tiene una UP para ofrecer el servicio en un tiempo
+determinado. En el caso de los servicios asociados a la modalidad de EBR, esta
+capacidad se puede medir a trav√©s del n√∫mero de alumnos que pueden acceder al
+servicio por a√±o.
+
+Es importante estimar el incremento de la capacidad de producci√≥n de una UP cuando
+se pretenda realizar inversiones IOARR, considerando que se tienen las IOARR de
+Rehabilitaci√≥n y Reposici√≥n que no permiten modificaciones de la capacidad de
+producci√≥n y las IOARR de Optimizaci√≥n y Ampliaci√≥n Marginal de Servicio, que
+permiten intervenciones que incrementen hasta el 20% de la capacidad de producci√≥n.
+As√≠ mismo, en intervenciones en las que se verifique que el incremento de la capacidad
+de producci√≥n es m√°s del 20%, se debe intervenir con un proyecto de inversi√≥n.
+
+Por lo tanto, es importante identificar los conceptos de capacidad de producci√≥n antes
+y despu√©s de una intervenci√≥n, los activos estrat√©gicos asociados y no asociados a la
+capacidad de producci√≥n, acciones que modifican y no modifican la capacidad de
+producci√≥n, estimaci√≥n del incremento de la capacidad de producci√≥n, as√≠ como
+ejemplos aplicativos que se describen a continuaci√≥n:
+
+1. Conceptos relacionados a la Capacidad de Producci√≥n:
+
+a) Capacidad de Dise√±o: Es la m√°xima capacidad de producci√≥n, dado el dise√±o
+    actual de los procesos de producci√≥n de la UP. Para el caso de las UP de los
+    servicios de la modalidad de EBR, se refiere a la oferta que se puede brindar en una
+    UP existente, de acuerdo a la m√°xima capacidad con la que ha sido intervenida
+    originalmente, cumpliendo criterios t√©cnicos de dise√±o2. Se calcula identificando la
+    m√°xima capacidad de alumnos de las aulas dise√±adas originalmente, de acuerdo a
+    sus √°reas y los √≠ndices de ocupaci√≥n para cada aula, seg√∫n sus est√°ndares
+    normativos vigentes.
+
+Ejemplo 1: Seg√∫n el diagn√≥stico de una IE que brinda el servicio de educaci√≥n inicial en un local educativo,
+se identifica que la UP (Unidad de Servicio educativo de nivel inicial), cuenta con 12 aulas de educaci√≥n inicial
+(existentes). De acuerdo al diagn√≥stico realizado, se observa que, en el a√±o 1997, el Ministerio de Educaci√≥n
+(INFES), hizo una intervenci√≥n integral de la UP y construy√≥ 10 aulas de educaci√≥n inicial, para una capacidad
+
+1 Los activos a los que hacemos menci√≥n en el presente documento, se refieren a los activos no financieros como
+bienes de capital y/o infraestructura, que articulados entre si tienen la capacidad para proveer un determinado
+servicio p√∫blico en el Sector Educaci√≥n.
+2 Proyectos dise√±ados y ejecutados cumpliendo los est√°ndares sectoriales y criterios de dise√±o de la infraestructura
+educativa del nivel correspondiente de acuerdo a las normas de dise√±o de locales escolares y RNE.
+
+                                                         1 | 11
+  NOTA T√âCNICA:       CODIGO:      SERVICIOS:                   REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                        B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                      REGULAR
+
+de 250 alumnos (seg√∫n el √°rea e √≠ndice de ocupaci√≥n corresponde 25 alumnos por aula). Adem√°s, debido a la
+demanda de alumnos, en el a√±o 2010, los padres de familia han acondicionado de manera precaria dos aulas
+de educaci√≥n inicial adicionales para 20 alumnos cada una, que fueron construidas sin ning√∫n criterio t√©cnico
+en los pasadizos y √°reas de retiro del local educativo. En ese sentido, de acuerdo al an√°lisis realizado la
+capacidad de dise√±o de la UP est√° dada s√≥lo por las 10 aulas que han sido concebidas originalmente de
+acuerdo a criterios t√©cnicos, para una capacidad de dise√±o de 250 alumnos. Las aulas que han sido construidas
+posteriormente y sin criterios de dise√±o no se consideran.
+
+Ejemplo 2: Seg√∫n el diagn√≥stico de una IE que brinda el servicio educativo de nivel primario en un local
+educativo, se identifica que la Unidad de Servicio educativo de Nivel Primaria, cuenta con 06 aulas (existentes),
+las cuales han sido intervenidas por los padres de familia con construcciones de adobe de manera precaria
+desde al a√±o 1989. Dado que dichas intervenciones nunca han cumplido con ning√∫n criterio t√©cnico de dise√±o,
+se considera que dicha UP tiene una capacidad de dise√±o igual a cero.
+
+b) Capacidad Actual: Es la capacidad efectiva de una UP, dadas sus actuales
+    limitaciones operativas. Refleja las condiciones de prestaci√≥n del servicio, antes de
+    ser intervenidas por una IOARR o un proyecto de inversi√≥n. Para el caso de las UP
+    de los servicios asociados a la modalidad de EBR, se refiere a la oferta actual que
+    se puede brindar en la UP seg√∫n sus actuales limitaciones operativas. Se calcula
+    identificando la m√°xima capacidad de alumnos de las aulas existentes que se
+    encuentran actualmente en buenas o regulares condiciones3, de acuerdo a sus
+    √°reas y los √≠ndices de ocupaci√≥n para cada aula, seg√∫n sus est√°ndares normativos
+    vigentes.
+
+             Ejemplo 3: Seg√∫n el diagn√≥stico de una IE que brinda el servicio de educaci√≥n primaria en un local educativo,
+             se identifica que la UP (Unidad de Servicio educativo de nivel primaria), cuenta con 12 aulas de educaci√≥n
+             primaria (existentes), de las cuales 8 aulas se encuentran en regular estado de conservaci√≥n (requieren
+             reforzamiento estructural), y 4 aulas existentes se encuentran en mal estado de conservaci√≥n (no cumplen con
+             la normatividad vigente), por lo que se requiere demoler. En ese sentido, considerando la oferta actual con las
+             actuales limitaciones operativas, la capacidad actual de la UP est√° dada s√≥lo por las 8 aulas en regulares
+             condiciones, que seg√∫n su √°rea e √≠ndice de ocupaci√≥n cada una tiene una capacidad de 30 alumnos, por lo
+             que la UP tiene una capacidad actual de 240 alumnos (8 aulas x 30 alumnos). Las aulas que se encuentran en
+             mal estado de conservaci√≥n y tiene que ser demolidas no se consideran, porque no aportan a la oferta actual.
+
+c) Capacidad Final: Es la capacidad efectiva de una UP luego de ser intervenida por
+    una IOARR o un proyecto de inversi√≥n. Para el caso de las UP que brindan el
+    servicio de la modalidad de EBR, se refiere a la oferta que se puede brindar en una
+    UP luego de ser intervenida. Se calcula identificando la m√°xima capacidad de
+    alumnos de las aulas que se encuentren en buenas o regulares condiciones4 de la
+    UP intervenida, de acuerdo a sus √°reas y los √≠ndices de ocupaci√≥n para cada aula,
+    seg√∫n sus est√°ndares normativos vigentes. Dependiendo del tipo de inversi√≥n que
+    se realice en una UP, la capacidad final (luego de la inversi√≥n) puede ser igual,
+    mayor o menor a su capacidad √≥ptima.
+
+d) Capacidad √ìptima: Es la capacidad que permite operar en condiciones de
+    eficiencia a la UP, de modo que cumpla con los niveles de servicio y est√°ndares de
+    calidad correspondientes. Para el caso de las UP que brindan el servicio de la
+
+3 Las aulas se encuentran en buenas o regulares condiciones cuando de acuerdo al diagn√≥stico actual, puedan ser
+conservadas, debido a que cumplen los est√°ndares normativos y no requieren ser intervenidas o s√≥lo requieren ser
+rehabilitadas y/o reforzadas para cumplir con los est√°ndares normativos actuales. En el caso de las aulas que requieran
+ser demolidas, no podr√°n aportar en el c√°lculo de la oferta de la capacidad actual.
+4 Las aulas se encuentran en buenas o regulares condiciones cuando luego de la intervenci√≥n cumplen los est√°ndares
+normativos o requieren ser rehabilitadas y/o reforzadas para cumplir con los est√°ndares normativos actuales. En el
+caso de las aulas que requieran ser demolidas, no podr√°n aportar en el c√°lculo de la oferta de la capacidad final.
+
+                                                  2 | 11
+  NOTA T√âCNICA:       CODIGO:      SERVICIOS:                        REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE             Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN         Unidad de Programaci√≥n e Inversiones
+
+                                        B√ÅSICA           metodologias_opmi@minedu.gob.pe
+                                      REGULAR
+
+modalidad de EBR, se refiere a la oferta que puede brindar una UP en
+funcionamiento, cuando se aproveche el uso o de los factores productivos
+existentes, al eliminar las ineficiencias que pudieran existir en la UP permitiendo
+alcanzar la calidad esperada y/o recuperar su capacidad, cumpliendo los niveles de
+servicios y est√°ndares de calidad para el cierre de brechas de calidad5. Se calcula
+identificando la m√°xima capacidad de alumnos de las aulas de la UP en adecuadas
+condiciones (de acuerdo a sus √°reas y los √≠ndices de ocupaci√≥n para cada aula).
+
+La capacidad √≥ptima puede obtenerse mediante intervenciones en activos
+estrat√©gicos de uno o varios factores productivos a trav√©s de una IOARR de
+Optimizaci√≥n, siempre y cuando no se supera el umbral de una inversi√≥n menor6,
+caso contrario puede ser a trav√©s de un Proyecto de Inversi√≥n.
+
+e) Ejemplos sobre capacidad final y capacidad √≥ptima:
+
+Ejemplo 4: En una IE que brinda el servicio de educaci√≥n secundaria, se identifica que actualmente la UP,
+viene brindando el servicio en 10 aulas de educaci√≥n secundaria (existentes), cuya infraestructura fue
+construida por el Gobierno Regional. Del diagn√≥stico preliminar realizado a la infraestructura existente, se
+observa que 8 aulas se encuentran en regular estado de conservaci√≥n, requieren reforzamiento estructural, las
+otras 2 aulas existentes se encuentran en mal estado de conservaci√≥n y requieren ser demolidas y construidas
+nuevamente. Adem√°s, se requiere construir una nueva Aula de Innovaci√≥n Pedag√≥gica (AIP), as√≠ como la
+adquisici√≥n de su mobiliario y equipos, con lo cual se lograr√≠a alcanzar y recuperar la capacidad y calidad
+esperada de sus factores productivos. Por lo tanto:
+
+Capacidad de dise√±o = 300 alumnos
+ÔÇ∑ Corresponde a la capacidad de las 10 aulas originales con la cual fue construida originalmente la IE. (30
+
+      alumnos por aula seg√∫n el √°rea e √≠ndice de ocupaci√≥n)
+
+Capacidad actual = 240 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 08 aulas que actualmente se encuentran en regular estado de
+
+      conservaci√≥n. (30 alumnos por aula seg√∫n el √°rea e √≠ndice de ocupaci√≥n)
+ÔÇ∑ No se considera en el c√°lculo la capacidad de las 02 aulas existentes que se encuentran en mal estado
+
+      de conservaci√≥n debido a que tiene que ser reemplazada para cumplir con los est√°ndares normativos.
+
+Capacidad Final = Capacidad Optima = 300 alumnos.
+ÔÇ∑ Considerando que luego de la intervenci√≥n se logra recuperar la capacidad para operar en condiciones
+
+      de eficiencia la UP, la capacidad final es igual a la capacidad √≥ptima de 300 alumnos y est√° dada por la
+      capacidad de las 10 aulas en adecuadas condiciones luego de intervenir 8 aulas de secundaria con
+      reforzamiento estructural y las 2 aulas de secundaria intervenidas con construcci√≥n nueva para su
+      sustituci√≥n.
+ÔÇ∑ Las intervenciones en la construcci√≥n de un Aula de Innovaci√≥n Pedag√≥gica y la adquisici√≥n de mobiliarios
+      y equipos, a pesar de que no intervienen en el c√°lculo de la estimaci√≥n de la capacidad √≥ptima, est√°n
+      asociadas directamente a ella, debido a que son necesarias para alcanzar la calidad esperada, para que
+      de esta manera la UP cuente con las condiciones adecuadas y suficientes para el cierre de brecha de
+      calidad.
+
+Ejemplo 5: En una IE que brinda el servicio de educaci√≥n inicial, en un local educativo, se identifica que
+actualmente la UP, cuenta con la infraestructura educativa de 06 aulas de educaci√≥n inicial (existentes), que
+fueron construidos por el MINEDU. Sin embargo, del diagn√≥stico preliminar realizado, a pesar de que la
+infraestructura existente, se encuentra en buen estado, se ha identificado que la UP no opera en condiciones
+de eficiencia, debido a que 02 aulas de psicomotricidad no se encuentran implementadas, por lo que, para
+cumplir con los est√°ndares de calidad, se requiere la adquisici√≥n de los mobiliarios y los equipos nuevos, con
+lo cual se lograr√≠a alcanzar la calidad esperada para el cierre de brechas de calidad. Por lo tanto:
+
+5 Para el cierre de las brechas de calidad, la UP debe cumplir con est√°ndares sectoriales y criterios de dise√±o de la
+infraestructura educativa del nivel correspondiente, por lo que no requiere otra intervenci√≥n.
+6 Corresponde a la OPMI del Sector Educaci√≥n proponer y aprobar un umbral para la identificaci√≥n de una inversi√≥n
+menor para los servicios de EBR. Mientras no se defina dicho umbral, cada UF deber√° establecer este par√°metro en
+funci√≥n a su criterio y experiencia t√©cnica, bajo responsabilidad.
+
+                                                                                                3 | 11
+  NOTA T√âCNICA:       CODIGO:      SERVICIOS:                   REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                        B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                      REGULAR
+
+Capacidad de dise√±o = 150 alumnos
+ÔÇ∑ Corresponde a la capacidad de las 06 aulas con las cual fue construida originalmente la IE. (25 alumnos
+
+      por aula seg√∫n el √°rea e √≠ndice de ocupaci√≥n)
+
+Capacidad Actual = 150 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 06 aulas que actualmente se encuentran en buen estado de
+
+      conservaci√≥n. (25 alumnos por aula seg√∫n el √°rea e √≠ndice de ocupaci√≥n)
+
+Capacidad Final = 150 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 06 aulas que, a pesar de no ser intervenidos, se encuentran en buen
+
+      estado de conservaci√≥n luego de la intervenci√≥n de la inversi√≥n propuesta.
+
+Capacidad Optima = 150 alumnos.
+ÔÇ∑ Considerando que luego de la intervenci√≥n (adquisici√≥n de mobiliario y equipos de aulas de
+
+      psicomotricidad), se logra cumplir los est√°ndares sectoriales y criterios de dise√±o de la infraestructura
+      educativa, logrando que la UP pueda operar en condiciones de eficiencia. La capacidad final es igual a la
+      capacidad √≥ptima de 150 alumnos y est√° dada por la capacidad de las 06 aulas existentes, cuya
+      infraestructura no han requerido ser intervenidas.
+ÔÇ∑ La intervenci√≥n en la adquisici√≥n de mobiliario y equipos de las aulas de psicomotricidad, a pesar de que
+      no intervienen en el c√°lculo de la estimaci√≥n de la capacidad √≥ptima, est√°n asociadas directamente a ella,
+      debido a que son necesarias para alcanzar la calidad esperada del servicio, y de esta manera la UP
+      cuente con las condiciones adecuadas y suficientes para el cierre de brecha de calidad.
+
+Ejemplo 6: En una IE Polidocente completa que brinda el servicio de educaci√≥n primaria, en un local educativo,
+se identifica que actualmente la UP cuenta con la infraestructura educativa que fue construida por la
+Municipalidad Distrital. Se realiza el diagn√≥stico de la infraestructura existente, y se observa que actualmente
+una de las 06 aulas originales ha sido demolida y reemplazada por un aula prefabricada debido a que hab√≠a
+sufrido da√±os estructurales severos. Las 05 aulas restantes y el resto de la infraestructura se encuentran en
+adecuadas condiciones. As√≠ mismo se identifica que el mobiliario y equipo de las 06 aulas y los 02 laboratorios
+se encuentran obsoletos debido a que han cumplido su vida √∫til.
+
+Del an√°lisis realizado se decide intervenir de manera inmediata s√≥lo con la reposici√≥n de los mobiliarios y
+equipos de aulas y laboratorios identificados, estando pendiente el reemplazo del aula prefabricada con la
+construcci√≥n de un aula nueva para que se cumpla con los est√°ndares normativos. Por lo tanto:
+
+Capacidad de dise√±o = 180 alumnos
+ÔÇ∑ Corresponde a la capacidad de las 06 aulas originales con las cual fue construida originalmente la IE. (30
+
+      alumnos por aula seg√∫n el √°rea e √≠ndice de ocupaci√≥n).
+
+Capacidad actual = 150 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 05 aulas que actualmente se encuentran en buen y/o regular estado
+
+      de conservaci√≥n.
+ÔÇ∑ No se considera en el c√°lculo la capacidad del aula prefabricada debido a que tiene que ser reemplazada
+
+      para cumplir con los est√°ndares normativos.
+
+Capacidad Final = 150 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 05 aulas que, a pesar de no ser intervenidos, se encuentran en buen
+
+      y/o regular estado de conservaci√≥n luego de la intervenci√≥n de la inversi√≥n propuesta.
+ÔÇ∑ No se considera en el c√°lculo la capacidad del aula prefabricada debido a que no se ha intervenido y no
+
+      cumple con los est√°ndares normativos.
+ÔÇ∑ No se considera en el c√°lculo la intervenci√≥n que se realiza para la adquisici√≥n de mobiliarios y equipos
+
+      de las 06 aulas y los 02 laboratorios, debido a que se trata de activos estrat√©gicos no asociados a la
+      capacidad de producci√≥n.
+ÔÇ∑ La capacidad final es menor a la capacidad √≥ptima, debido a que no se interviene en todos los activos
+      estrat√©gicos que se necesitan para lograr alcanzar y recuperar la c apacidad y calidad esperada de sus
+      factores productivos.
+
+Capacidad √ìptima = 180 alumnos.
+ÔÇ∑ En esta intervenci√≥n, no se logra obtener la capacidad √≥ptima, debido a que no se logra alcanzar la calidad
+
+      esperada, para que la UP cuente con las condiciones adecuadas y suficientes para el cierre de brecha de
+      calidad. Por tratarse de una IOARR con enfoque de activos estrat√©gicos, a trav√©s de la adquisici√≥n de
+      manera puntual, con el objeto que el servicio no se paralice, por lo tanto s√≥lo se contribuye de manera
+      parcial al cierre de brechas.
+
+                                                  4 | 11
+  NOTA T√âCNICA:       CODIGO:                      SERVICIOS:                   REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-                   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU                    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                                        B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                                      REGULAR
+
+Ejemplo 7: En una IE que brinda el servicio de educaci√≥n secundaria, se identifica que actualmente la UP,
+viene brindando el servicio en 10 aulas de educaci√≥n secundaria (30 alumnos por aula), cuya infraestructura
+fue construida por la Municipalidad Provincial. Del diagn√≥stico preliminar realizado a la infraestructura existente,
+se observa que 3 aulas y otros ambientes complementarios se encuentran en mal estado por lo que se debe
+demoler y volver a construir, as√≠ mismo se ha identificado que la oferta educativa es insuficiente, ya que en el
+√°rea de influencia se tiene una demanda potencial de 60 alumnos, por lo que se requiere construir 02 aulas
+adicionales. Por lo tanto se ha identificado que se requiere intervenir mediante un proyecto de inversi√≥n
+mediante el reemplazo de 03 aulas y otros ambientes complementarios, reparaci√≥n de 07 aulas existentes y el
+incremento de 02 aulas adicionales, con lo cual se alcanza los est√°ndares sectoriales.
+
+Capacidad de dise√±o = 300 alumnos
+ÔÇ∑ Corresponde a la capacidad de las 10 aulas originales con las cual fue construida originalmente la IE. (30
+
+      alumnos por aula seg√∫n el √°rea e √≠ndice de ocupaci√≥n)
+
+Capacidad actual = 210 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 07 aulas que actualmente se encuentran en buen y/o regular estado
+
+      de conservaci√≥n.
+ÔÇ∑ No se considera en el c√°lculo la capacidad de las 03 aulas existentes en mal estado debido a que tiene
+
+      que ser reemplazada para cumplir con los est√°ndares normativos.
+
+Capacidad Final = 360 alumnos.
+ÔÇ∑ Corresponde a la capacidad de las 07 aulas existentes (reparaci√≥n) , 03 aulas nuevas (reemplazo) y 02
+
+      aulas nuevas (adicionales), obteniendo, luego de la intervenci√≥n un total 13 aulas (30 alumnos por aula,
+      seg√∫n el √°rea e √≠ndice de ocupaci√≥n)
+ÔÇ∑ No se considera en el c√°lculo la capacidad actual las 03 aulas existentes en mal estado debido a que ha
+      sido demolida por no cumplir con los est√°ndares normativos.
+ÔÇ∑ La capacidad final es mayor a la capacidad √≥ptima, debido a que se incrementa la cantidad de
+      beneficiarios, por el incremento de los activos estrat√©gicos asociados a la capacidad de producci√≥n, de
+      que la originalmente se ten√≠a en la IE.
+
+2. L√≠nea de tiempo de la Capacidad de Producci√≥n:
+
+De acuerdo a las definiciones mencionadas previamente y considerando que la
+capacidad que tiene una UP para ofrecer el servicio se da en un tiempo determinado,
+en la figura N¬∫1, se muestra una UP en funcionamiento, la cual ha sido intervenida en
+un primer momento, de acuerdo a criterios t√©cnicos de dise√±o, logra tener una
+determinada capacidad de dise√±o (tiempo 1).
+
+Sin embargo, con el pasar del tiempo, los activos estrat√©gicos se deprecian y se hace
+necesario un diagn√≥stico actual de la UP para determinar alg√∫n tipo de intervenci√≥n,
+por el cual, se verifica su capacidad actual de producci√≥n de la UP (tiempo 2); esta
+capacidad puede ser igual o menor a la capacidad de dise√±o, debido al desgaste de la
+infraestructura, cambios de normas t√©cnicas, fen√≥menos naturales, etc.
+
+Finalmente, luego de una intervenci√≥n de inversi√≥n en los activos estrat√©gicos, se
+obtiene una capacidad final de producci√≥n (tiempo 3), la misma que puede ser mayor o
+igual a la capacidad actual, dependiendo de si las intervenciones se realizan o no sobre
+activos que est√°n asociados a la capacidad de producci√≥n.
+
+En algunos casos, debido al tipo de intervenci√≥n se puede alcanzar la capacidad √≥ptima
+cuando se recuperan los factores productivos existentes y se cierra la brecha de
+calidad, por ejemplo cuando se interviene con una IOARR de optimizaci√≥n o un
+Proyecto de inversi√≥n en el que no se modifica su capacidad de producci√≥n.
+
+En otros casos, puede superar la capacidad √≥ptima, cuando se cuenta con nueva
+capacidad para atender a nuevos beneficiarios, con lo cual se contribuye a la brecha
+de cobertura, por ejemplo en Proyectos de Inversi√≥n o IOARR de AMS que modifica
+su capacidad en menos del 20%.
+
+                                                                  5 | 11
+                                          NOTA T√âCNICA:            CODIGO:      SERVICIOS:                   REVISI√ìN:
+
+                                        CAPACIDAD DE               NT-SEBR-02-   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+                                        PRODUCCI√ìN DE LAS UP       OPMI.MINEDU    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                                                                     B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                                                                   REGULAR
+
+            Intervenci√≥n con criterios       Sin intervenci√≥n                        Intervenci√≥n mediante Inversi√≥n
+                t√©cnicos de dise√±o
+
+                                                                                     Capacidad √ìptima                                 E
+
+                                                                                                                                      j
+
+                                                                                               E                                      e
+
+                                                                                               j                                      m
+
+                                                                                               e                                      p
+
+                                                                                               m                                      l
+
+ Creaci√≥n de                                                                                   p                                      o
+la UP (tiempo
+                                                                                               l                                      4
+
+                                                                                               o                                      :
+
+        0)                                                                                     4                                      S
+
+                                                                                               :                                      e
+
+                                                                                               S                                      g
+
+                                                                                               e                                      √∫
+
+                                                                                               g                                      n
+
+                                                                                               √∫                                      e
+
+                 Capacidad                   Capacidad                               Capacidenad                                      l
+                                                                                                                                      a
+
+                 de dise√±o                     actual                                   finall                                        n
+                 (tiempo 1)                  (tiempo 2)                              (tiempona 3)                                     √°
+                                                                                                                                      l
+
+                                                                                               √°                                      i
+
+                                                                                               l                                      s
+
+                                                                                               i                                      i
+
+                      Figura N¬∫ 1: L√≠nea de tiempo de la capacidad de producci√≥n de una UP. s                                         s
+
+                                                                                               i                                      d
+
+3. Activos Estrat√©gicos asociados y no asociados a la capacidad de psdroducci√≥n.eu
+                                                                                                                                      n
+                                                                                               e
+                                                      ydepaEr√°BmRe, tcrousenetastnancdoanriuznadvoasanuloerndleasmneorrcmaIEadaos
+Los activos     estrat√©gicos de los Servicios
+significativo,  cumplen con los est√°ndares
+
+t√©cnicas sectoriales (√≠ndices de ocupaci√≥n y √°reas m√≠nimas, sistemasI constructivq os,
+                                                                                                                                      u
+especificaciones t√©cnicas, entre otros).                                                       E                                      e
+                                                                                               q
+                                                                                                                                      b
+                                                                                               u
+Para una mejor comprensi√≥n sobre los activos, se debe identificar cu√°e les incidenr de
+                                                                                                                                             i
+manera directa en la capacidad          de   producci√≥n            de  una      UP,  por  lo   queb                        se                   la
+siguiente clasificaci√≥n7:                                                                                                         plantean
+                                                                                                    r
+                                                                                                    i                                        d
+
+                                                                                               n                                      a
+
+                                                                                               d                                      e
+
+             Figura N¬∫ 2: Tipo de activos estrat√©gicos seg√∫n su impacto en la capacidad de prodaucci√≥n                                l
+                                                                                                                               e      s
+
+                                                                                               l                                      e
+
+                                        ACTIVOS ESTRAT√âGICOS ASOCIADOS A LA CAPACIDAD DE s                                            r
+                                                                                               e                                      v
+             ACTIVOS                                          PRODUCCI√ìN                                                              i
+                                                                                               r
+                                                                                                                                      c
+            ESTRAT√âGICOS                                                                                                v             i
+             (invierte.pe)                                                                                              i             o
+                                        ACTIVOS ESTRAT√âGICOS NO ASOCIADOS A LA CAPACIDAD DE c
+                                                              PRODUCCI√ìN                                                              e
+                                                                                               i
+                                                                                                                                      d
+                                                                                               o
+                                                                                                                                      u
+                                                                                               e
+                                                                                                                                      c
+                                                                                               d
+                                                                                                                                       a
+3.1.1.  Activos  estrat√©gicos           asociados  a  la      capacidad         de  producci√≥n:cuSe                        refiere        los
+                                                                                                                                      at
+
+        activos no financieros de infraestructura que contribuyen al cierrea de brechai s y
+                                                                                                                                      lasovUP
+        son  asociados      directamente  a  la  capacidad         de  producci√≥n    de        cadat                       una    de
+
+                                                                                                      i                               d
+
+                                                                                               v                                      e
+
+                                                                                               o
+                                                                   eesl tSreactt√©ogricEodsuacsaocci√≥iand,osseydneonoamsoincaiard√°nedoascltaivcoaspacidadvinde
+7 Para efectos de la clasificaci√≥n de los activos estrat√©gicos en                                                                     e
+estrat√©gicos esenciales y complementarios, a aquellos activos                                  i
+producci√≥n respectivamente.
+
+                                                                                               v                                      l
+
+                                                                                               e                                      s
+
+                                                                                               l                                          e
+                                                                                               s
+                                                                                                                                  6 | 1c1
+
+                                                                                               e                                      u
+
+                                                                                               c                                      n
+
+                                                                                               u                                      d
+
+                                                                                               n                                      a
+
+                                                                                               d                                      r
+
+                                                                                               a                                      i
+                               NOTA T√âCNICA:       CODIGO:      SERVICIOS:                      REVISI√ìN:
+
+                             CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE           Versi√≥n 1.00 - Agosto 2020
+                             PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN       Unidad de Programaci√≥n e Inversiones
+
+                                                                     B√ÅSICA         metodologias_opmi@minedu.gob.pe
+                                                                   REGULAR
+
+identificadas en el local educativo (unidad de servicio educativo de nivel Inicial,
+Primaria y/o Secundaria). Estos activos cumplen con las siguientes
+consideraciones:
+
+ÔÇ∑ Son activos de infraestructura imprescindibles para el desarrollo de las
+    actividades acad√©micas.
+
+ÔÇ∑ Son esenciales para la continuidad y calidad del servicio educativo.
+ÔÇ∑ Su dimensionamiento depende directamente de la cantidad de alumnos.
+ÔÇ∑ Constituyen directamente un factor limitante de la capacidad de producci√≥n
+
+    (n√∫mero de alumnos) del servicio que brinda una UP.
+ÔÇ∑ Incide en el dimensionamiento de los otros ambientes del local educativo
+
+    asociado a un servicio.
+
+Los activos estrat√©gicos asociados a la capacidad de producci√≥n identificados
+para los servicios de la modalidad de EBR son los siguientes:
+
+Cuadro N¬∞ 01: Activos estrat√©gicos asociados a la capacidad de producci√≥n tipo Infraestructura
+
+ITEM         NOMBRE DE ACTIVOS ESTRAT√âGICO                      UNIDAD FISICA     UNIDAD DE
+                                                                                    MEDIDA
+
+1            Aula de Educaci√≥n Inicial                          Aulas             m2
+
+2            Aula de Educaci√≥n Primaria                         Aulas             m2
+
+3            Aula de Educaci√≥n Secundaria                       Aulas             m2
+
+Fuente: Elaboraci√≥n propia.
+
+3.1.2.Activos estrat√©gicos no asociados la capacidad de producci√≥n: Se refiere a
+       los activos no financieros de infraestructura y equipo que contribuyen al cierre de
+       brechas, pero que no son asociados directamente a la capacidad de producci√≥n.
+       Estos activos cumplen funciones de apoyo, por lo que su dimensionamiento no
+       depende directamente de la cantidad de alumnos y pueden realizarse de acuerdo
+       a la normativa, requerimientos o criterios t√©cnicos.
+
+       Los activos estrat√©gicos no asociados a la capacidad de producci√≥n identificados
+       para los servicios de la modalidad de EBR son los siguientes:
+
+Cuadro N¬∞ 2: Activos estrat√©gicos no asociados la capacidad de producci√≥n tipo Infraestructura
+
+ITEM         NOMBRE DE ACTIVOS ESTRAT√âGICO                      UNIDAD FISICA     UNIDAD DE
+                                                                                    MEDIDA
+
+1 Sala de Psicomotricidad                                       Ambientes         m2
+
+2 Aula de Innovaci√≥n Pedag√≥gica                                 Ambientes         m2
+
+3 Laboratorios y/o Talleres                                     Ambientes         m2
+
+4 Biblioteca Escolar                                            Ambientes         m2
+
+5 Auditorio                                                     Ambientes         m2
+
+6 Sala de Usos M√∫ltiples                                        Ambientes         m2
+
+7 Espacios de circulaci√≥n interior                              Espacios f√≠sicos  m2
+
+8 Espacios Deportivos ‚Äì sin cobertura                           Espacios f√≠sicos  m2
+
+9 Espacios Deportivos ‚Äì con cobertura                           Espacios f√≠sicos  m2
+
+10 Ambientes de Gesti√≥n Administrativa y Pedag√≥gica             Ambientes         m2
+
+11 Ambiente de preparaci√≥n y expendio de alimentos              Ambientes         m2
+
+12 Ambientes de servicios generales                             Ambientes         m2
+
+13 Dep√≥sito                                                     Ambientes         m2
+
+                                                                                             7 | 11
+                         NOTA T√âCNICA:            CODIGO:      SERVICIOS:                      REVISI√ìN:
+
+                       CAPACIDAD DE               NT-SEBR-02-   SERVICIOS DE           Versi√≥n 1.00 - Agosto 2020
+                       PRODUCCI√ìN DE LAS UP       OPMI.MINEDU    EDUCACI√ìN       Unidad de Programaci√≥n e Inversiones
+
+                                                                    B√ÅSICA         metodologias_opmi@minedu.gob.pe
+                                                                  REGULAR
+
+ITEM  NOMBRE DE ACTIVOS ESTRAT√âGICO                             UNIDAD FISICA    UNIDAD DE
+                                                                                   MEDIDA
+14 Ambiente de residencia                                         Ambientes           m2
+15 SS.HH y/o Vestidores                                                               m2
+16 Cercos y/o portadas                                            Ambientes           ml
+                                                                  Estructuras
+17 Muro de contenci√≥n                                                                 ml
+                                                                     f√≠sicas
+   18 Instalaciones exteriores de Servicios B√°sicos               Estructuras         m2
+                                                                                      m2
+   19 Espacios exteriores                                            f√≠sicas
+Fuente: Elaboraci√≥n propia.                                       Estructuras
+
+                                                                     f√≠sicas
+                                                               Espacios f√≠sicos
+
+Cuadro N¬∞ 3: Activos estrat√©gicos no asociados la capacidad de producci√≥n tipo mobiliario
+
+ITEM  NOMBRE DE ACTIVOS ESTRAT√âGICO DE MOBILIARIOS                            UNIDAD DE MEDIDA
+
+  1 Mobiliario de Aula de Educaci√≥n Inicial                                      N¬∞ de mobiliario
+  2 Mobiliario de Aula de Educaci√≥n Primaria                                     N¬∞ de mobiliario
+  3 Mobiliario de Aula de Educaci√≥n Secundaria                                   N¬∞ de mobiliario
+  4 Mobiliario de Aula de Psicomotricidad                                        N¬∞ de mobiliario
+  5 Mobiliario de Aula de Innovaci√≥n Pedag√≥gica                                  N¬∞ de mobiliario
+  6 Mobiliario de Laboratorios y/o Talleres                                      N¬∞ de mobiliario
+  7 Mobiliario de otros activos complementarios8                                 N¬∞ de mobiliario
+Fuente: Elaboraci√≥n propia.
+
+Cuadro N¬∞ 4: Activos estrat√©gicos no asociados a la capacidad de producci√≥n tipo equipo
+
+ITEM  NOMBRE DE ACTIVOS ESTRAT√âGICO                                           UNIDAD DE MEDIDA
+
+  1 Equipo de Aula de Educaci√≥n Inicial                                          N¬∞ de equipos
+  2 Equipo de Aula de Educaci√≥n Primaria                                         N¬∞ de equipos
+  3 Equipo de Aula de Educaci√≥n Secundaria                                       N¬∞ de equipos
+  4 Equipo de Aula de Psicomotricidad                                            N¬∞ de equipos
+  5 Equipo de Aula de Innovaci√≥n Pedag√≥gica                                      N¬∞ de equipos
+  6 Equipo de Laboratorios y/o Talleres                                          N¬∞ de equipos
+  7 Equipo de otros activos Complementarios9                                     N¬∞ de equipos
+Fuente: Elaboraci√≥n propia.
+
+Para tener mayor detalle de los ambientes y/o espacios normativos y su relaci√≥n
+con los activos estrat√©gicos se recomienda revisar la Nota T√©cnica: NT- OPMI
+MINEDU ‚Äì 1.03 ‚ÄúNota T√©cnica sobre detalle de los Ambientes y/o Espacios
+Normativos y su Relaci√≥n con los Activos Estrat√©gicos‚Äù.
+
+8 En ‚ÄúMobiliario de otros activos complementarios‚Äù, se consideran los mobiliarios que pertenecen a los siguientes
+activos: Ambiente de Administraci√≥n y/o Gesti√≥n Pedag√≥gica, Ambiente de preparaci√≥n y expendio de alimentos,
+Ambientes de Servicios Generales, Dep√≥sito, Ambiente de Residencia para estudiantes y/o docentes, SS.HH y/o
+Vestidores, etc.
+9 En ‚ÄúEquipo de otros activos complementarios‚Äù, se consideran el equipo que pertenecen a los siguientes activos:
+Ambiente de Administraci√≥n y/o Gesti√≥n Pedag√≥gica, Ambiente de preparaci√≥n y expendio de alimentos, Ambientes
+de Servicios Generales, Dep√≥sito, Ambiente de Residencia para estudiantes y/o docentes, SS.HH y/o Vestidores, etc.
+
+                                                                                                8 | 11
+            NOTA T√âCNICA:       CODIGO:      SERVICIOS:                   REVISI√ìN:
+
+          CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+          PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                                  B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                                REGULAR
+
+4. Acciones que modifican y no modifican la capacidad de producci√≥n.
+
+    Las acciones que se requieren en cada uno de los activos estrat√©gicos como resultado
+    del diagn√≥stico realizado de sus elementos constructivos, con el objetivo que cumplan
+    con los est√°ndares sectoriales, pueden modificar o no la capacidad de producci√≥n. Las
+    acciones se definen por la naturaleza de acci√≥n + activo estrat√©gico que requiere
+    intervenir, pueden contener diferentes actividades y/o tareas espec√≠ficas, por lo que la
+    intervenci√≥n requerida est√° en funci√≥n de la condici√≥n de los activos de infraestructura,
+    mobiliario y equipo. Para la redacci√≥n de las acciones se debe tener en cuenta lo
+    siguiente:
+
+ACCIONES  ¬øQu√© se hace?                                      ¬øSobre qu√©?
+
+          NATURALEZA                                              ACTIVO
+            DE ACCION                                       ESTRAT√âGICO
+
+              (Verbo
+           Sustantivo)
+
+                                              Figura 2: Redacci√≥n de las Acciones. Elaboraci√≥n Propia.
+
+    Las naturalezas de acci√≥n que se pueden aplicar a los activos estrat√©gicos tienen las
+    siguientes caracter√≠sticas:
+
+    4.1.1.Construcci√≥n: Se refiere a las naturalezas de acci√≥n que corresponden a
+            construcciones nuevas con la finalidad de incrementar activos estrat√©gicos de
+            infraestructura insuficientes o sustituir activos inadecuados (requieren demolici√≥n
+            y reconstrucci√≥n). Dichas intervenciones son de car√°cter permanente donde se
+            generan nuevos activos que pueden modificar o no la capacidad de producci√≥n,
+            dependiendo si se trata de Activos Estrat√©gicos asociados a la capacidad de
+            producci√≥n. (Por ejemplo, la construcci√≥n de aulas modifican la capacidad de
+            producci√≥n y la construcci√≥n de cercos no modifica).
+
+    4.1.2.Reparaci√≥n, Remodelaci√≥n, Reforzamiento estructural: Se refieren a
+            naturalezas de acci√≥n que se realizan en activos existentes de infraestructura, los
+            cuales no modifican la capacidad de producci√≥n. Dichas intervenciones son de
+            car√°cter permanente y tienen el objetivo de que los activos existentes intervenidos
+            cumplan con los est√°ndares sectoriales contenidos en sus especificaciones
+            t√©cnicas, como funcionalidad, confort, elementos estructurales, no estructurales,
+            etc., sin modificar el √°rea techada. (Por ejemplo, la reparaci√≥n en aulas,
+            laboratorios o cerco perim√©trico no modifica la capacidad de producci√≥n).
+
+    4.1.3.Adquisici√≥n: Se refiere a naturalezas de acci√≥n que se realizan en los activos
+            estrat√©gicos de mobiliario y/o equipos, los cuales no modifican la capacidad de
+            producci√≥n.
+
+5. ¬øC√≥mo se estima el incremento de la capacidad de producci√≥n de una UP?
+
+    Para estimar el incremento de la capacidad de producci√≥n, se debe calcular la capacidad
+    final y la capacidad de dise√±o de la UP y aplicar la formula siguiente:
+
+                                                            9 | 11
+  NOTA T√âCNICA:       CODIGO:      SERVICIOS:                   REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                        B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                      REGULAR
+
+                                                                                  Ì†µÌ∞∂Ì†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ìÌ†µÌ±ñÌ†µÌ±õÌ†µÌ±éÌ†µÌ±ô
+            % Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = (Ì†µÌ∞∂Ì†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ëÌ†µÌ±ñÌ†µÌ±†Ì†µÌ±í√±Ì†µÌ±ú ‚àí 1) Ì†µÌ±• 100%
+
+          La capacidad de dise√±o se calcula tomando en cuenta la m√°xima capacidad con la
+          que ha sido intervenida originalmente la UP cumpliendo criterios de dise√±o t√©cnicos,
+          mientras que la capacidad final se calcula de acuerdo al m√°ximo n√∫mero de
+          alumnos de cada UP que podr√°n ser atendidos en aulas nuevas o existentes, luego
+          de ser intervenidas por una IOARR o un proyecto de inversi√≥n.
+
+6. Ejemplos para la estimaci√≥n del incremento de la capacidad de producci√≥n.
+
+                    Ejemplo 8: En una IE, la UP (Unidad de servicio educativo de nivel primaria) fue construida en el a√±o 2002
+                    en su totalidad por el Ministerio de Educaci√≥n. En este dise√±o original, contemplaba 20 aulas de educaci√≥n
+                    primaria (30 alumnos por aula), teniendo una capacidad total de 600 alumnos. Actualmente, solo se est√°n
+                    utilizando 18 aulas, debido a que 02 fueron declaradas inhabitables porque fueron afectadas por el fen√≥meno
+                    del ni√±o. Por lo tanto, las 18 aulas existentes, por el paso del tiempo requieren reparaciones para recuperar su
+                    estado original y 02 aulas requieren ser demolidas y reconstruidas. As√≠ mismo, se ha verificado que, debido al
+                    crecimiento poblacional en la zona, se ha incrementado la demanda de alumnos, por lo que se debe intervenir
+                    en la construcci√≥n de 02 aulas adicionales.
+
+                    ÔÇ∑ Capacidad de dise√±o: De acuerdo al diagn√≥stico de la UP se ha identificado que, desde el a√±o 2002, se
+                       tiene 20 aulas de educaci√≥n primaria de 30 alumnos cada una, por lo que se tiene una capacidad de dise√±o
+                       original de 600 alumnos.
+
+                    ÔÇ∑ Capacidad final: De acuerdo al an√°lisis realizado de la UP, se ha identificado que se requiere intervenir en
+                       22 aulas de educaci√≥n primaria (18 aulas reparadas, 02 aulas reconstruidas y 02 aulas nuevas), para que se
+                       encuentren en adecuadas y suficientes condiciones luego de la inversi√≥n, por lo que la capacidad final es de
+                       660 alumnos.
+
+                    ÔÇ∑ C√°lculo del incremento de la capacidad de producci√≥n: Se realiza mediante la siguiente formula:
+
+                                                                                                        Ì†µÌ∞∂Ì†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ìÌ†µÌ±ñÌ†µÌ±õÌ†µÌ±éÌ†µÌ±ô
+                                 % Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = (Ì†µÌ∞∂Ì†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ëÌ†µÌ±ñÌ†µÌ±†Ì†µÌ±í√±Ì†µÌ±ú ‚àí 1) Ì†µÌ±• 100%
+
+                                 Remplazando los datos en la ecuaci√≥n:
+
+                                                                                                      660
+                                 % Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = ( 600 ‚àí 1) Ì†µÌ±• 100%
+
+                                 % Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = 10%
+
+                    Por lo tanto, el incremento de la capacidad de producci√≥n de la UP ser√° del 10% luego de realizar una
+                    intervenci√≥n mediante una inversi√≥n.
+
+                    Ejemplo 9: Como parte de un proceso de planificaci√≥n y ordenamiento territorial, el Gobierno Regional, ha
+                    identificado que se requiere intervenir en la I.E ‚Äú235 SANTA ROSA‚Äù, que se encuentra ubicada en la ciudad de
+                    Pucallpa, distrito de Caller√≠a, provincia de Coronel Portillo, departamento de Ucayali.
+
+                    De acuerdo al diagn√≥stico de la I.E que brinda el servicio de educaci√≥n inicial en un local educativo, se identifica
+                    que se tiene 01 UP (Unidad de servicio educativo de nivel inicial), la cual fue intervenida con la construcci√≥n
+                    integral realizada mediante una Inversi√≥n del Gobierno Regional en el a√±o 2014, la cual implement√≥ 20 aulas
+                    de educaci√≥n inicial, distribuidas en 02 edificaciones (10 aulas por edificaci√≥n). Cada aula tiene una capacidad
+                    para 25 alumnos (de acuerdo a su √°rea e √≠ndice de ocupaci√≥n), por lo que se estima que la capacidad de
+                    dise√±o (original) de la UP es de 500 alumnos (20 aulas x 25 alumnos).
+
+                    Actualmente, de las 20 aulas existentes, 17 se encuentran en estado adecuado y 03 se encuentran en estado
+                    inadecuado. Adem√°s, 100 metros del cerco perim√©trico se encuentra en estado inadecuado y el resto de los
+
+                                                                                                   10 | 11
+  NOTA T√âCNICA:       CODIGO:      SERVICIOS:                   REVISI√ìN:
+
+CAPACIDAD DE          NT-SEBR-02-   SERVICIOS DE        Versi√≥n 1.00 - Agosto 2020
+PRODUCCI√ìN DE LAS UP  OPMI.MINEDU    EDUCACI√ìN    Unidad de Programaci√≥n e Inversiones
+
+                                        B√ÅSICA      metodologias_opmi@minedu.gob.pe
+                                      REGULAR
+
+activos se encuentran en adecuadas condiciones cumpliendo con los est√°ndares de calidad. Por otro lado,
+dado el crecimiento de la demanda potencial en el √°rea de influencia, se tiene una mayor demanda de alumnos,
+por lo que se requiere dar acceso al servicio de educaci√≥n inicial a 50 alumnos no atendidos.
+
+En ese sentido, la UF deber√° realizar el siguiente an√°lisis, para verificar si la intervenci√≥n incrementa la
+capacidad de producci√≥n en m√°s del 20%, para lo cual se requiere identificar la capacidad final y la capacidad
+de dise√±o.
+
+                                                                                       Ì†µÌ∞∂Ì†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ìÌ†µÌ±ñÌ†µÌ±õÌ†µÌ±éÌ†µÌ±ô
+                 % Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = (Ì†µÌ∞∂Ì†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ëÌ†µÌ±ñÌ†µÌ±†Ì†µÌ±í√±Ì†µÌ±ú ‚àí 1) Ì†µÌ±• 100%
+
+‚Ä¢ C√°lculo de la capacidad de dise√±o: De acuerdo al diagn√≥stico integral de la UP, se ha identificado que
+desde el 2014 se tiene 20 aulas de 25 alumnos cada una, por lo que se tiene una capacidad de dise√±o original
+de 500 alumnos.
+
+‚Ä¢ C√°lculo de la capacidad final: De acuerdo al an√°lisis que ha realizado la UF, se ha determinado que 17
+aulas existentes se encuentran en adecuadas condiciones y 03 aulas existentes no cumplen con los par√°metros
+de la normatividad vigente, por lo que se deben intervenir con el reforzamiento estructural de la infraestructura
+existente, cuya intervenci√≥n no modifica la capacidad de producci√≥n, con lo cual luego de la intervenci√≥n se va
+a lograr que el total de las 20 aulas existentes (17 aulas + 03 aulas) cumplan con los est√°ndares sectoriales,
+por lo que de acuerdo a su √°rea e √≠ndice de ocupaci√≥n, tendr√≠an una capacidad final de 500 alumnos.
+
+Adem√°s, del an√°lisis realizado, se ha determinado que es necesario, incrementar 04 aulas, para que se pueda
+dar el servicio a 100 alumnos adicionales, que no vienen siendo atendidos. Por lo que se debe intervenir con
+la construcci√≥n de 04 aulas de inicial (nuevas), cuya intervenci√≥n modifica la capacidad de producci√≥n.
+
+Por lo tanto, luego de la intervenci√≥n, se va a brindar el servicio educativo de nivel inicial en 24 aulas de inicial
+que cumplan con los est√°ndares sectoriales (17 aulas sin intervenir, 03 aulas reforzadas + 04 aulas nuevas),
+las cuales vienen a dar una capacidad final de 600 alumnos.
+
+Remplazando los datos en la ecuaci√≥n:
+
+                                                                    600
+% Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = ( 500 ‚àí 1) Ì†µÌ±• 100%
+
+% Ì†µÌ∞ºÌ†µÌ±õÌ†µÌ±êÌ†µÌ±üÌ†µÌ±íÌ†µÌ±öÌ†µÌ±íÌ†µÌ±õÌ†µÌ±°Ì†µÌ±ú Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ôÌ†µÌ±é Ì†µÌ±êÌ†µÌ±éÌ†µÌ±ùÌ†µÌ±éÌ†µÌ±êÌ†µÌ±ñÌ†µÌ±ëÌ†µÌ±éÌ†µÌ±ë Ì†µÌ±ëÌ†µÌ±í Ì†µÌ±ùÌ†µÌ±üÌ†µÌ±úÌ†µÌ±ëÌ†µÌ±¢Ì†µÌ±êÌ†µÌ±êÌ†µÌ±ñ√≥Ì†µÌ±õ = 20%
+
+Por lo tanto, el incremento de la capacidad de producci√≥n de la unidad de servicio educativo de nivel inicial
+luego de realizarse una intervenci√≥n mediante una inversi√≥n ser√° del 20%, as√≠ mismo la intervenci√≥n en el
+cerco perim√©trico es un activo que no incrementa la capacidad de producci√≥n de la UP.
+
+                                                  11 | 11
+

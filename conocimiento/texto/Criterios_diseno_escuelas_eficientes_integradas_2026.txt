@@ -1,0 +1,2347 @@
+                                                                                                                                                                                                                           BURGA CERVERA Luisa
+                                                                                                                                                                                                                           Elena FAU 20131370998
+                                                                                                                                                                                                                           hard
+                                                                                                                                                                                                                           DIRECTORA DIPLAN -
+                                                                                                                                                                                                                           MINEDU
+                                                                                                                                                                                                                           Doy V° B°
+                                                                                                                                                                                                                           2026/10/07 16:42:08
+
+                      Guía
+“Criterios Generales de Diseño para
+
+ Escuelas Eficientes Integradas de
+  los niveles educativos de inicial,
+
+      primaria y secundaria de la
+      Educación Básica Regular”
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                                                           INDICE
+
+INTRODUCCIÓN
+1. OBJETIVO ................................................................................................................................... 4
+2. ÁMBITO DE APLICACIÓN ........................................................................................................... 4
+3. BASE NORMATIVA ..................................................................................................................... 4
+4. DEFINICIONES ............................................................................................................................ 6
+4.1 Glosario de términos ............................................................................................................... 6
+4.2 Acrónimos y siglas ................................................................................................................... 7
+4.3 Abreviaturas ............................................................................................................................ 8
+5. CONTENIDO DE LA GUÍA ........................................................................................................... 8
+5.1 Principios generales de diseño aplicables a las Escuelas Eficientes Integradas...................... 8
+5.2 Aspectos generales contemplados por las Escuelas Eficientes Integradas............................. 9
+5.3 Agrupación de MPF en Escuelas Eficientes Integradas ........................................................... 9
+5.4 Zonas bioclimáticas para el desarrollo de las Escuelas Eficientes Integradas....................... 13
+5.5 MPF para las Escuelas Eficientes Integradas – Nivel Inicial .................................................. 14
+5.6 MPF para las Escuelas Eficientes Integradas – Nivel Primaria .............................................. 20
+5.7 MPF para las Escuelas Eficientes Integradas – Nivel Secundaria .......................................... 32
+5.8 Contenido de las Escuelas Eficientes Integradas .................................................................. 46
+5.9 IMPLEMENTACIÓN DE LAS ESCUELAS EFICIENTES INTEGRADAS .......................................... 46
+5.9.1 Criterios de diseño ...................................................................................................... 46
+5.9.2 Respuesta arquitectónica a las necesidades educativas............................................. 47
+5.9.3 Número de pisos ......................................................................................................... 47
+5.9.4 Circulaciones ............................................................................................................... 47
+5.9.5 Servicios higiénicos...................................................................................................... 48
+5.9.6 Requisitos de seguridad .............................................................................................. 48
+5.9.7 Condiciones de confort ............................................................................................... 48
+5.9.8 Criterios para la programación arquitectónica ........................................................... 48
+5.9.9 Mobiliario y equipamiento.......................................................................................... 49
+5.9.10 Estructura e instalaciones ........................................................................................... 49
+5.9.11 Materiales ................................................................................................................... 50
+5.9.12 Metrados ..................................................................................................................... 50
+5.9.13 Uso de sistemas ecoeficientes ........................................................................................ 50
+6. PRECISIONES ADICIONALES.................................................................................................... 51
+
+      ANEXO N.° 1. Planteamiento General de las Escuelas Eficientes Integradas en
+      terrenos con características particulares ...................................................................... 52
+
+                                                                                                                                                      2 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                                              INTRODUCCIÓN
+
+Con base en un análisis realizado con corte al año 2024, la DIPLAN del MINEDU ha
+identificado dificultades para la atención prioritaria de IIEE en entornos rurales que
+cuentan con un alumnado de 150 a 200 alumnos1 cuyas características de provisión del
+servicio permiten optimizar ambientes a fin de realizar inversiones acordes a dichas
+características, de acuerdo con la normativa vigente.
+
+Como solución a esta problemática, se ha coordinado con el Ministerio de Vivienda,
+Construcción y Saneamiento y el Ministerio de Economía y Finanzas de modo que se
+puedan utilizar MPF2 que cumplan con la normatividad vigente, tanto el Reglamento
+Nacional de Edificaciones como las normas técnicas de infraestructura sectoriales, para
+plantear Escuelas Eficientes Integradas que contribuyan al cierre de las brechas de
+infraestructura educativa.
+
+Ante dicho escenario, la DINOR, conjuntamente con la DIPLAN, ha visto oportuno
+estandarizar el diseño de la infraestructura educativa con MPF, a manera de prototipos
+de referencia y de manera progresiva, con el fin de sistematizar el proceso de
+formulación de los proyectos de inversión correspondientes.
+
+Dichos prototipos de referencia permiten configurar diversas posibilidades de
+distribución de ambientes que se denominarán Escuelas Eficientes Integradas,
+facilitando y optimizando los tiempos estimados de formulación de inversiones de los
+tres niveles de gobierno.
+
+La DIPLAN, en el marco de sus competencias, desarrolla y difunde los prototipos de
+Escuelas Eficientes Integradas progresivamente, en función de la clasificación
+desarrollada en el Cuadro n.° 1 de la presente Guía, de acuerdo con las principales
+características por zona bioclimática.
+
+1 Informe n.° 00774-2024-MINEDU/VMGI-DIGEIE-DIPLAN
+2 Módulos prefabricados.
+
+                                                    3 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+1. OBJETIVO
+
+La presente guía tiene por objetivo brindar criterios referenciales y orientativos para el
+desarrollo arquitectónico de Escuelas Eficientes Integradas de la Educación Básica
+Regular con un alumnado de 40 estudiantes en el nivel inicial (ciclo II, polidocente
+incompleto), de 150 estudiantes en el nivel educativo de primaria (polidocente completo)
+y de 125 estudiantes en el nivel secundaria (polidocente completo)3.
+
+2. ÁMBITO DE APLICACIÓN
+
+La presente Guía es de carácter referencial para todas las entidades de los tres niveles
+de gobierno, así como para las personas naturales y jurídicas del sector privado, que
+participen en la formulación y ejecución de las Escuelas Eficientes Integradas.
+
+3. BASE NORMATIVA
+
+3.1 Ley n.° 28044 – Ley General de Educación.
+
+3.2 Ley n.° 29090 – Ley de Regulación de Habilitaciones Urbanas y de Edificaciones.
+
+3.3 Ley n.° 31224 – Ley de Organización y Funciones del Ministerio de Educación.
+
+3.4 Decreto Legislativo n.º 1252 – Decreto Legislativo que crea el Sistema Nacional
+       de Programación Multianual y Gestión de Inversiones.
+
+3.5 Decreto Supremo n.º 011-2006-VIVIENDA – Decreto Supremo que aprueba 66
+       Normas Técnicas del Reglamento Nacional de Edificaciones – RNE.
+
+3.6 Decreto Supremo n.º 011-2012-ED – Decreto Supremo que aprueba el
+       Reglamento de la Ley n.º 28044, Ley General de Educación.
+
+3.7 Decreto Supremo n.° 002-2014-MIMP – Decreto Supremo que aprueba el
+       Reglamento de la Ley n.° 29973, Ley General de la Persona con Discapacidad.
+
+3.8 Decreto Supremo n.° 029-2019-VIVIENDA – Decreto Supremo que aprueba el
+       Reglamento de Licencias de Habilitación Urbana y Licencias de Edificación.
+
+3.9 Decreto Supremo n.° 009-2020-MINEDU – Decreto Supremo que aprueba el
+       “Proyecto Educativo Nacional – PEN al 2036: El Reto de la Ciudadanía Plena”.
+
+3.10 Decreto Supremo n.° 014-2021-VIVIENDA – Decreto Supremo que aprueba el
+       Código Técnico de Construcción Sostenible.
+
+3.11 Decreto Supremo n.° 016-2021-MINAM – Decreto Supremo que aprueba las
+       Disposiciones para la Gestión de la Ecoeficiencia en las Entidades de la
+       Administración Pública.
+
+3 El número de estudiantes total podrá variar en el marco de lo regulado en la Resolución Viceministerial n.° 071-2024-
+MINEDU – Resolución Viceministerial que aprueba la Norma Técnica denominada “Disposiciones para el proceso de
+racionalización en el marco de la ley n.° 29944, ley de Reforma Magisterial”.
+
+                                                                                                                                                      4 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+3.12 Decreto Supremo n.° 140-2026-EF – Decreto Supremo que aprueba el
+       Reglamento del Decreto Legislativo n.° 1252, Decreto Legislativo que crea el
+       Sistema Nacional de Programación Multianual y Gestión de Inversiones.
+
+3.13 Resolución Ministerial n.° 649-2016-MINEDU – Resolución Ministerial que
+       aprueba el Programa Curricular de Educación Inicial, Programa Curricular de
+       Educación Primaria y Programa Curricular de Educación Secundaria.
+
+3.14 Resolución Ministerial n.° 153-2017-MINEDU – Resolución Ministerial que
+       aprueba el “Plan Nacional de Infraestructura Educativa al 2025” – PNIE del
+       Ministerio de Educación, ampliado al 2028 mediante Resolución Ministerial n.°
+       076-2026-MINEDU
+
+3.15 Resolución Ministerial n.° 690-2023-MINEDU – Resolución Ministerial que
+       aprueba el Plan Estratégico Sectorial Multianual - PESEM al 2030 del Sector
+       Educación.
+
+3.16 Resolución Ministerial n.º 650-2024-MINEDU, que aprueba el Plan Estratégico
+       Institucional – PEI del Ministerio de Educación 2025-2030.
+
+3.17 Resolución Viceministerial n.º 0017-2008-ED - Resolución Viceministerial que
+       aprueba la Guía de Aplicación de Arquitectura Bioclimática en los locales
+       educativos.
+
+3.18 Resolución Viceministerial n.° 076-2019–MINEDU – Resolución Viceministerial
+       que aprueba la Norma Técnica “Orientaciones para la promoción de la
+       alimentación saludable y la gestión de quioscos, cafeterías y comedores escolares
+       saludables en la educación básica”.
+
+3.19 Resolución Viceministerial n.° 104-2019-MINEDU – Resolución Viceministerial
+       que aprueba la Norma Técnica “Criterios de Diseño para Locales Educativos del
+       Nivel de Educación Inicial”.
+
+3.20 Resolución Viceministerial n.º 208-2019-MINEDU - Resolución Viceministerial que
+       aprueba la Norma Técnica denominada “Criterios de Diseño para Locales
+       Educativos de Primaria y Secundaria”.
+
+3.21 Resolución Viceministerial n.º 054-2021-MINEDU - Resolución Viceministerial que
+       aprueba la Norma Técnica denominada “Criterios de Diseño para Ambientes de
+       Servicios de Alimentación en los Locales Educativos de la Educación Básica”.
+
+3.22 Resolución Viceministerial n.º 164-2020-MINEDU - Resolución Viceministerial que
+       aprueba la Norma Técnica denominada “Criterios de Diseño para Mobiliario
+       Educativo de la Educación Básica Regular”.
+
+3.23 Resolución Viceministerial n.° 071-2024-MINEDU – Resolución Viceministerial
+       que aprueba la Norma Técnica denominada “Disposiciones para el proceso de
+       racionalización en el marco de la ley n.° 29944, ley de Reforma Magisterial”.
+
+3.24 Resolución Viceministerial n.° 036-2024-MINEDU – Resolución Viceministerial
+       que aprueba “Disposiciones para la organización y funcionamiento pedagógico de
+       espacios educativos de Educación Básica Regular”.
+
+                                                                                                                                                      5 de 55
+                          GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                            INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                         SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+3.25 Resolución Viceministerial n.° 068-2025-MINEDU - Resolución Viceministerial que
+       aprueba la “Norma Técnica de Criterios Generales de Diseño para Infraestructura
+       Educativa”.
+
+3.26 Resolución de Secretaría General n.º 368-2017-MINEDU – Resolución de
+       Secretaría General que aprueba la Norma Técnica “Disposiciones para la
+       adopción de medidas preventivas frente a los efectos nocivos a la salud por la
+       exposición prolongada a la radiación solar en instituciones educativas públicas y
+       privadas de Educación Básica; Educación Técnico-Productiva; Educación
+       Superior Tecnológica, Pedagógica y Artística”.
+
+3.27 Guía de Estrategias de Diseño Bioclimático para el Confort Térmico, difundida
+       mediante Memorándum n.° 00747-2021-MINEDU/VMGI-DIGEIE, Oficio Múltiple
+       n.° 00049-2021-MINEDU/VMGI-DIGEIE y Oficio n.° 04194-2021-MINEDU/VMGI-
+       DIGEIE.
+
+Las referidas normas incluyen sus respectivas disposiciones ampliatorias, modificatorias
+y conexas, de ser el caso.
+
+4. DEFINICIONES
+
+Para efectos de la presente Guía, los siguientes términos tienen el significado que a
+continuación se detalla:
+
+4.1 Glosario de términos
+
+4.1.1  Arquitectura bioclimática. - Es la arquitectura que por su configuración y
+       emplazamiento responde apropiadamente a las características de su entorno y
+       clima local, basándose en la adecuación y utilización positiva de las condiciones
+       medioambientales y materiales, mantenidas durante el proceso del proyecto y la
+       ejecución de la obra. Lógica que parte del análisis de las condiciones climáticas
+       y ambientales, y de la adecuación del diseño arquitectónico con la finalidad de
+       proteger y/o aprovechar los distintos procesos naturales4.
+
+4.1.2 Asistencia Técnica. - Orientación técnica y/o absolución de consultas, por
+         parte de DIPLAN, respecto al contenido técnico de los modelos y/o prototipos
+         desarrollados en el Anexo que forma parte integrante de la presente Guía.
+
+4.1.3  Prototipos de Escuelas Eficientes Integradas. - Documentación técnica que
+       desarrolla las características y el uso de los prototipos de Escuelas Eficientes
+       Integradas, brindando información sobre diversas especialidades como
+       arquitectura, estructuras, instalaciones sanitarias y eléctricas, entre otras, de
+       manera organizada y sistémica.
+
+4.1.4 Clima. - Condiciones meteorológicas (temperatura, aire, precipitación, viento,
+         etc.) medias que caracterizan un lugar durante un largo período de tiempo5.
+
+4.1.5 Envolvente. - Elemento constructivo del edificio que lo separa del ambiente
+         exterior, ya sea aire, terreno u otro edificio. Estos elementos pueden ser muros,
+
+4 Arquitectura bioclimática, conceptos básicos y panorama actual (Celis D’Amico, 2000)
+5 Un buen Clima. Glosario de Términos Meteorológicos (Servicio Nacional de Meteorología e Hidrología del Perú -
+
+SENAMHI, 2018)
+
+                          6 de 55
+                        GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                          INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                       SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       techos y pisos. Los vanos, tales como puertas, ventanas, claraboyas,
+       compuertas, etc., se incluyen como parte del elemento constructivo pertinente
+       (ejemplo: puertas y ventanas en muros, claraboyas y compuertas en techos,
+       etc.)6.
+
+4.1.6  Infraestructura educativa. - Soporte físico del servicio educativo, constituido
+       por el conjunto de predios, espacios, edificaciones, equipamiento y mobiliario.
+       Asimismo, contempla los elementos estructurales y no estructurales,
+       instalaciones eléctricas, instalaciones sanitarias (entre otras instalaciones
+       técnicas), organizados bajo un concepto arquitectónico que contemple los
+       requerimientos de seguridad, funcionalidad y habitabilidad de la infraestructura,
+       y que a su vez responda a los requerimientos pedagógicos7.
+
+4.1.7  Implementación de las Escuelas Eficientes Integradas. - Proceso en el cual
+       se adapta el diseño de los prototipos al caso específico de la intervención y/o
+       proyecto. Se busca la correspondencia del prototipo al contexto específico, en
+       cumplimiento de las necesidades educativas y de la reglamentación de
+       infraestructura vigente, así como de estudios tales como el geotécnico o el
+       topográfico.
+
+4.1.8  MPF. - Módulo prefabricado. Para fines de la presente guía: Unidad de
+       infraestructura estandarizada, de tipo modular, fabricada fuera de su ubicación
+       definitiva o cuyo montaje en obra se realiza con subsistemas y componentes
+       fabricados en serie. Puede contener uno o más ambientes, básicos y/o
+       complementarios.
+
+4.1.9  Zona bioclimática. - Clasificación climática que define los parámetros
+       ambientales de grandes áreas geográficas, necesarias para aplicar estrategias
+       de diseño bioclimático sobre las edificaciones que se encuentran ubicadas
+       dentro de sus respectivos ámbitos o territorios y obtener confort térmico y
+       lumínico con eficiencia energética8.
+
+El presente Glosario de Términos se complementa con las definiciones establecidas en
+la N.T. Criterios Generales y el RNE.
+
+4.2 Acrónimos y siglas
+
+IE:                     Institución Educativa
+IIEE:                   Instituciones Educativas
+MINEDU:                 Ministerio de Educación
+DINOR:                  Dirección de Normatividad de Infraestructura
+DIPLAN:                 Dirección de Planificación de Inversiones
+RNE:                    Reglamento Nacional de Edificaciones
+SH:                     Servicio Higiénico
+SSHH:                   Servicios Higiénicos
+MD:                     Memoria Descriptiva
+EEI:                    Escuelas Eficientes Integradas
+EETT:                   Especificaciones Técnicas
+LED:                    Diodo Emisor de Luz (por sus siglas en inglés)
+
+6 Con base a lo señalado en la Norma Técnica EM. 110, Envolvente Térmica del RNE.
+7 Conforme a lo dispuesto en la N.T. Criterios Generales
+8 Conforme a lo dispuesto en la N.T. Criterios Generales.
+
+                                                                                   7 de 55
+                                    GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                      INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                   SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+4.3 Abreviaturas
+
+C.T.C.S.                            Código Técnico de Construcción Sostenible
+N.T. Criterios Generales            Norma Técnica de Criterios Generales de Diseño para
+                                    Infraestructura Educativa
+N.T. Inicial                        Norma Técnica de Criterios de Diseño para Locales
+                                    Educativos de Educación Inicial
+N.T. Primaria y Secundaria          Norma Técnica de Criterios de Diseño para Locales
+                                    Educativos de Primaria y Secundaria
+R.V.M.                              Resolución Viceministerial
+
+5. CONTENIDO DE LA GUÍA
+
+5.1 Principios generales de diseño aplicables a las Escuelas Eficientes Integradas
+
+5.1.1  Los principios generales de diseño son reglas generales para toda intervención
+       en la infraestructura educativa pública, regulados en la N.T. Criterios Generales,
+       la N.T. Inicial y la N.T. Primaria y Secundaria, sobre la base del RNE, a fin de
+       garantizar la calidad de la infraestructura educativa.
+
+5.1.2 La presente guía sirve de referencia sobre cómo utilizar los conceptos de
+         optimización9 y compatibilidad de ambientes10 establecidos en dichas normas.
+
+5.1.3  La determinación de la demanda de cada escuela eficiente integrada, en
+       atención al objetivo de la presente Guía, puede prever el margen de más o
+       menos 5 estudiantes por sección, en atención a lo dispuesto en la Norma Técnica
+       denominada “Disposiciones para el proceso de racionalización en el marco de la
+       Ley n.° 29944, Ley de Reforma Magisterial”. A continuación, se presenta el
+       cuadro con la estimación de la cantidad de estudiantes por sección y total de la
+       institución educativa, según el nivel educativo, para zonas rurales:
+
+       Nivel educativo/ # Aulas        Total estudiantes por SECCIÓN  Total estudiantes por EEI
+
+                                       Mín. Estándar Máx.             Mín. Estándar Máx.
+
+       INICIAL, ciclo II (polidocente  15  20  25                     30   40   50
+
+       incompleto)/ 2 Aulas.
+
+       PRIMARIA   (polidocente         20  25  30                     120  150  180
+
+       completo)/ 6 Aulas.
+
+       SECUNDARIA (polidocente         20  25  30                     100  125  150
+
+       completo)/ 5 Aulas.
+
+       Fuente: Elaboración propia.
+
+5.1.4  En caso la institución educativa cuente con un número distinto de estudiantes, lo
+       establecido en esta guía no podrá aplicarse directamente, sin embargo:
+       - Los MPF que utilicen estructuras de acero SCBF y EBF podrán ser
+
+            utilizados para instituciones educativas con una demanda y un
+            dimensionamiento distintos en el marco de lo establecido en el artículo 17
+            de la Norma Técnica E.030 del RNE.
+
+9 Literal d) del numeral 5.2 de la Norma Técnica “Criterios Generales de Diseño para Infraestructura Educativa” (R.V.M.
+n.° 068-2025-MINEDU)
+10 Señalado en el apartado “Estrategias para optimizar el tipo y cantidad de ambientes” de la Norma Técnica “Criterios
+de diseño para locales del nivel de Educación Inicial” (R.V.M. n.° 104-2019-MINEDU) y numeral 14.3 de la Norma Técnica
+“Criterios de diseño para locales educativos de Primaria y Secundaria” (R.V.M. n.° 208-2019-MINEDU).
+
+                                                                                8 de 55
+       GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+         INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                      SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       - Dado que las características de la institución educativa variarán en cada
+            caso, para el dimensionamiento de los ambientes, definición del programa
+            arquitectónico y demás características, se deberán aplicar las normas
+            técnicas de infraestructura vigentes aprobadas por el Sector Educación, las
+            cuales pueden ser ubicadas en el siguiente enlace:
+
+       https://www.minedu.gob.pe/p/app_normatividad.php
+
+5.2 Aspectos generales contemplados por las Escuelas Eficientes Integradas
+
+5.2.1 Las Escuelas Eficientes Integradas cuentan con una MD11 por cada especialidad,
+         en la que se consignan las normas técnicas vigentes en el momento de su
+         elaboración.
+
+5.2.2 Para implementar las Escuelas Eficientes Integradas, se consideran las normas
+         técnicas vigentes, la envergadura del proyecto, los tipos de intervención, entre
+         otros.
+
+5.3 Agrupación de MPF en Escuelas Eficientes Integradas
+
+5.3.1 Los MPF pueden conectarse entre sí o con un pabellón existente mediante
+         corredores, pasillos, pasadizos, rampas, puentes o gradas, dependiendo de la
+         distribución arquitectónica y de las condiciones de accesibilidad.
+
+5.3.2  En la Figura n.° 1, Figura n.° 2 y Figura n.° 3 se presentan las agrupaciones de
+       MPF en Escuelas Eficientes Integradas, de carácter referencial12; las cuales
+       pueden ajustarse a las necesidades y características de cada intervención,
+       siempre que se cumpla con la normatividad vigente. Del mismo modo, podrán
+       tener variaciones dependiendo de la zona bioclimática en la que se ubique la
+       institución educativa.
+
+5.3.3 Lo señalado se complementa con el Anexo N°1 que establece el planteamiento
+         general de las Escuelas Eficientes Integradas (con MPF) en terrenos con
+         características particulares, de carácter referencial.
+
+11 Las memorias descriptivas de los prototipos de IIEE en entornos rurales no reemplazan ni hacen las veces de las
+memorias descriptivas correspondientes por especialidad en proyectos de infraestructura educativa.
+12 El planteamiento mostrado es referencial y podrá variar dependiendo de las necesidades de cada IE, así como de las
+condiciones del terreno, clima y otras consideraciones.
+
+                                                                                                                                                      9 de 55
+               GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                  INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                              SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Figura n.° 1. Planteamiento General Nivel Inicial
+
+MÓDULO DE ALMACÉN
+
+                   MÓDULO DE PSICOMOTRICIDAD
+                                                                            MÓDULO DE AULAS DE INICIAL
+
+                                               MÓDULO DE ALIMENTACIÓN
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                                                        10 de 55
+               GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                  INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                              SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Figura n.° 2. Planteamiento General Nivel Primaria
+
+MÓDULO ADMINISTRATIVO
+
+                                                                                       MÓDULO SSGG
+
+                                                                                                    LOSA DEPORTIVA
+
+MÓDULO SUM – COMEDOR – TALLER
+                                                              MÓDULO BIBLIOTECA - AIP
+                     MÓDULO DE AULAS                                                                MÓDULO DE AULAS
+
+                                                                                       MÓDULO SSHH
+
+MÓDULO ALIMENTACIÓN
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                                                                     11 de 55
+                    GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                       INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                   SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Figura n.° 3. Planteamiento General Nivel Secundaria
+
+MÓDULO ADMINISTRATIVO
+
+                                                          MÓDULO SSGG
+
+MÓDULO SUM – COMEDOR – TALLER                                                                                                   LOSA DEPORTIVA
+                                                               MÓDULO BIBLIOTECA - AIP
+                                                                                                               MÓDULO DE AULAS
+                                                                                 MÓDULO LABORAT. – TALLER EPT
+                     MÓDULO DE AULAS
+
+MÓDULO ALIMENTACIÓN                   MÓDULO SSHH
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                                                                                                12 de 55
+                                      GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                        INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                     SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.4 Zonas bioclimáticas para el desarrollo de las Escuelas Eficientes Integradas
+
+5.4.1      La clasificación de las zonas bioclimáticas se encuentra establecida en la Norma
+           EM.110 Confort Térmico y Lumínico con Eficiencia Energética del RNE. Sin perjuicio
+           de lo señalado en dicha Norma Técnica, para efecto de las Escuelas Eficientes
+           Integradas, se considera la siguiente clasificación:
+
+Cuadro n.° 1. Principales características por zonas bioclimáticas y clasificación
+                              de las Escuelas Eficientes Integradas
+
+Características                                   ZONAS BIOCLIMATICAS DEL PERU
+
+climáticas según       1          2           3             4        5      6         7        8                         9
+la norma técnica             Desértico               Mesoandino
+EM.110 del RNE    Desértico             Interandino                 Alto    Nevado   Ceja de Subtropical   Tropical
+                   Costero                  Bajo                  Andino             Montaña Húmedo        Húmedo
+
+Escuelas
+
+Eficientes        1 – COSTA (*)            2 - SIERRA                  3 - HELADA              4 - SELVA
+
+Integradas
+
+1  Temperatura    18 a       24°C       20°C         12°C         6°C       < 0°C     25 a     22°C        22 a
+   media anual    19°C                                                                28°C                 30°C
+
+    Humedad       > 70% 50 a 70% 30 a 50% 30 a 50%                30 a      70 a     70 a      70 a 100%   70 a
+2 relativa                                                        50%       100%     100%                  100%
+
+    media
+
+                  Norte: 5- Norte: 5- Norte: 4 Norte: 10                             Norte: 4- Norte: 5-7
+
+                  11 m/s 11 m/s         m/s          m/s                             6 m/s     m/s
+
+                  Centro: Centro: Centro: 6 Centro: 7,5 Centro: Centro: Centro: Centro: 5 Centro:
+
+   Velocidad de   4-5 m/s    4-5 m/s      m/s            m/s        6 m/s     7 m/s  4-5 m/s   m/s         5 m/s
+   viento
+3                 Sur: 6-7   Sur: 6-7   Sur: 5-7     Sur: 4 m/s     Sur: 7  Sur: 7
+                    m/s        m/s        m/s        Sur - Este:     m/s    m/s
+                                                                  Sur                Sur: 6-7 Este: 5–7 Este: 5-
+                                                        7 m/s     Este: 9
+                                                                                      m/s      m/s         6 m/s
+
+                                                                  m/s
+
+    Dirección     S - SO -   S - SO -   S            S - SO - SE S - SO     S - SO   S - SO -  S - SO -    S - SO
+4 predominante       SE         SE                                                      SE        SE
+
+    del viento
+
+5  Radiación      5 a 5,5 5 a 7         2 a 7,5      2 a 7,5           S    s         3a5      3a5         3a5
+   solar
+                  kWh/m2 kWh/m2 kWh/m2               kWh/m2 kWh/m2 kWh/m2 kWh/m2 kWh/m2 kWh/m2
+
+                  Norte: 5   Norte: 6   Norte: 5-6   Norte: 6 h                      Norte: 6- Norte: 4-5 Norte: 4-
+                      h          h           h
+                                                                                      7h       h           5h
+
+6 Horas de sol    Centro: Centro: 5 Centro: 7-8 Centro: 8- Centro: Centro: Centro:
+
+                  4,5 h      h          h            10 h         8 a 10 h 8 a 10 h 8-11 h
+
+                  Sur: 6 h Sur: 7 h     Sur: 6 h     Sur: 7-8 h   Sur: 8-   Sur: 8-  Sur: 6 h  Sur-Este:   Este: 4-
+                                                                  10 h      11 h               4-5 h       5h
+
+7  Precipitación  < 150      < 150 a     < 150 a     150 a 2,500  < 150 a    250 a   150 a     150 a 3000  150 a
+   anual           mm        500 mm     1,500 mm          mm       2,500    750 mm   6000           mm     4000
+                                                                    mm                mm                    mm
+
+8 Altitud         0 a 2000   400 a      2000 a          3000 a    4000 a    > 4800   1000 a    400 a 2000   80 a
+                   msnm      2000        3000        4000 msnm     4800     msnm      3000        msnm     1000
+                             msnm       msnm                      msnm               msnm                  msnm
+
+Equivalente en    BSs-BW,    Bw         BSw          Dwb          ETH       EFH       Cw       Aw                        Af
+la clasificación     BW
+Köppen
+
+(*) Costa Lluviosa: Para “Costa Lluviosa” se ha identificado ciudades en la costa, por debajo de los 1000 msnm, pero con
+
+características de los climas tropicales, con precipitaciones mayores a 500mm, temperatura con promedio anual de 22° a 30°
+
+(Zona 9) y/o precipitaciones similares a la Zona 8. Algunos ejemplos son Sullana y Talara en Piura, o la ciudad de Tumbes.
+
+Nota: El proyectista evaluará las características específicas del entorno para su proyecto tomando en cuenta también la
+
+ciudad y los microclimas existentes.
+
+Fuente: Adaptado del Anexo N.°1 (B) de la Norma EM 110. Envolvente térmica, del RNE.
+
+5.4.2 La guía aplica a todas las regiones: costa, sierra y selva, estando a cargo del
+         proyectista evaluar las características climáticas de cada región para diseñar los
+         prototipos de las EEI de acuerdo a la particularidad climática de cada localidad.
+
+                                                                                                           13 de 55
+GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+  INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.5 MPF para las Escuelas Eficientes Integradas – Nivel Inicial
+
+5.5.1. Ambientes Tipo A
+
+5.5.1.1 Módulo Aulas
+           Las condiciones de diseño de las aulas están estipuladas en el aparatado
+           “Aula”, de la N.T. Inicial. Para efectos de la presente guía, para el cálculo del
+           número de aulas, se considera una población objetivo de 40 alumnos13, la cual
+           se mantendrá durante el horizonte del proyecto. En ese sentido, se determinan
+           02 aulas para el proyecto, según el cálculo del número de aulas siguiente:
+
+Grado    Alumnos por  Aulas
+               Aula
+
+Aula 01  20                                               1
+
+Aula 02  20                                               1
+
+Total    40                                               2
+
+Fuente: Informe n.° 00774-2024-MINEDU/VMGI-DIGEIE-DIPLAN
+
+El área de las aulas es de 48.00 m2. Para el diseño del bloque de aulas, se
+tomó en consideración el apartado “Ambientes para los Servicios Higiénicos”
+de la N.T. Inicial, donde se indica que la ubicación de los SSHH debe permitir
+su uso inmediato, considerando el mínimo desplazamiento para los niños. Se
+recomienda que se ubiquen entre dos aulas, pudiendo ser compartidos.
+
+13 El número de estudiantes por aula podrá variar en el marco de lo regulado en la Resolución Viceministerial n.° 071-
+2024-MINEDU – Resolución Viceministerial que aprueba la Norma Técnica denominada “Disposiciones para el proceso
+de racionalización en el marco de la ley n.° 29944, ley de Reforma Magisterial”.
+
+                                                                                                                                                    14 de 55
+                          GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                            INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                         SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 2. Módulo de aulas de inicial
+
+         NOMBRE                              TIPO A  AULAS
+       CAPACIDAD
+                                  20 estudiantes              Se han agrupado dos aulas en un MPF
+             I.O.                          -                  con SSHH para niños y niñas, además
+           AREA                                               de sus respectivos depósitos.
+                                     48.00 m2
+
+       A. CONDICIONES ESPACIALES
+
+       ANÁLISIS FUNCIONAL DE LAS ACTIVIDADES
+       Las aulas son ambientes flexibles que permiten distintas configuraciones para la realización de actividades
+       como trabajo colaborativo, autónomo, asamblea, entre otras.
+
+       AULA 01 - INICIAL                                     AULA 02 - INICIAL
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía como un mínimo
+            a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+       5.5.1.2 Módulo de Psicomotricidad
+                  Las condiciones de la Sala de Psicomotricidad están estipuladas en el apartado
+                  “Sala de Psicomotricidad”, de la N.T. Inicial.
+
+                  El área de la sala de psicomotricidad es de 40.00 m2. A fin de poder diseñar
+                  bajo un sistema modular, evitando atomizar los ambientes de forma
+                  independiente, se ve por conveniente agrupar ambientes; en ese sentido, se
+                  han agrupado en este módulo el ambiente Sala de Psicomotricidad, el ambiente
+                  Dirección y el S.H. adultos.
+
+                  El ambiente Dirección tiene un área de 9.50 m2; sin embargo, ya que este
+                  ambiente considera un espacio para personal administrativo, el archivo y el
+                  tópico, se ve por conveniente incrementar el área a 13.00 m2 a fin de darle
+                  funcionalidad al ambiente y considerar una camilla para el tópico.
+
+                                                                                15 de 55
+                                       GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                          INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                      SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       Se considera un servicio higiénico para discapacitados en este ambiente para
+       el uso de adultos, a fin de cumplir con lo estipulado en la Norma A.120
+       Accesibilidad Universal en Edificaciones del RNE.
+
+                   Cuadro n.° 3. Módulo de psicomotricidad
+
+         NOMBRE                   TIPO A
+       CAPACIDAD                              PSICOMOTRICIDAD
+
+             I.O.                 20 estudiantes                 Se ha considerado el Espacio para
+           AREA                        Varios                    personal Administrativo con un área
+                                      Indicada                   de 13.00 m2, además de un SH mixto
+                                                                 para el personal.
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                 16 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.5.2 Ambientes complementarios
+5.5.2.1 Módulo cocina
+
+           Este módulo se plantea en concordancia con la Norma Técnica “Criterios de
+           diseño para ambientes de servicios de alimentación en los locales educativos
+           de la educación básica” (R.V.M. n.° 054-2021-MINEDU). Para determinar el
+           número de raciones, se debe considerar la mitad del número total de
+           estudiantes del turno de mayor matrícula (40 alumnos), dando un total de 20
+           raciones, con el que se dimensionó el módulo.
+
+                Fuente: R.V.M. n.° 054-2021-MINEDU
+
+           Según la R.V.M. n.° 054-2021-MINEDU, los espacios a considerar son los
+           siguientes:
+
+                           Fuente: Informe n.° 00774-2024-MINEDU/VMGI-DIGEIE-DIPLAN y RNE
+
+                                                                                                                                                    17 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 4. Módulo cocina
+
+                   Ambientes complementarios
+
+         NOMBRE                                                  Módulo cocina
+       CAPACIDAD
+                                  -                              El módulo cocina considera los
+             I.O.
+           AREA                   -                              ambientes adicionales de acuerdo a la
+
+                                  Indicada                       normativa referida.
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+       5.5.3 Ambientes de servicios generales
+
+       5.5.3.1 Módulo Almacén general – Almacenamiento de residuos sólidos
+
+                  En este módulo, se agrupan dos ambientes que son el Almacén General y el
+                  Ambiente para Almacenamiento de Residuos Sólidos.
+
+                  Las consideraciones de diseño del almacén o depósito general están definidas
+                  en el aparatado “Almacén o Depósito General” de la N.T. Inicial, donde se indica
+                  que se debe considerar un área de 1.50 m2 por aula, no siendo menor a 10 m2.
+                  En los ejemplos de la presente guía, ya se han planteado depósitos en el
+                  módulo aulas que suman un área de 7.5 m2, a los que se adiciona el área del
+                  almacén general de 3.50 m2, totalizando 11.00 m2 de áreas de depósito.
+
+                  El ambiente para almacenamiento de residuos sólidos está definido en el
+                  Artículo 43. Residuos Sólidos, de la norma A.010 Condiciones Generales de
+
+                                                                                                 18 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       diseño del RNE, donde se indica que las dimensiones del ambiente deben ser
+       las necesarias para albergar el número de contenedores necesarios y permitir
+       la manipulación de los recipientes llenos. Asimismo, en la N.T. Inicial, se indica
+       que se debe contar con al menos 01 punto de agua y 01 sumidero.
+
+                   Cuadro n.° 5. Módulo de servicios generales
+
+                   Ambientes de servicios generales
+
+         NOMBRE                             Módulo de servicios generales
+       CAPACIDAD
+                                       -                         El Módulo considera los ambientes
+             I.O.                      -                         adicionales de acuerdo a la normativa
+           AREA                   Indicada                       referida.
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                           19 de 55
+                         GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                           INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                        SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.5.4 Planos y otros documentos
+
+El desarrollo técnico a nivel de planimetría y documentos complementarios se
+encuentra indicado en las especificaciones técnicas de las Escuelas Eficientes
+Integradas a cargo de DIPLAN, que las elabora y difunde progresivamente, en
+función de la clasificación desarrollada en el Cuadro n.° 1 de la presente Guía,
+de acuerdo con sus principales características bioclimáticas.
+
+Dicha información técnica puede ser encontrada en el siguiente enlace:
+https://drive.google.com/drive/folders/1iOLLDlUPQmJQ1sH1Xr0l-
+E4O_uEVtP2v?usp=sharing
+
+5.6 MPF para las Escuelas Eficientes Integradas – Nivel Primaria
+
+5.6.1 Ambientes Tipo A
+
+5.6.1.1 Módulo de Aulas
+
+Las condiciones de diseño de las aulas están estipuladas en el Artículo 11.
+Ambientes Básicos, inciso 11.1 Ambientes Tipo A, numeral 11.1.1 Aulas de la
+N.T. Primaria y Secundaria. Para el cálculo del número de aulas, en la presente
+guía, se considera una población objetivo constante de 150 alumnos14, la cual
+se mantendrá durante el horizonte del proyecto. En ese sentido, se determina
+un número de 6 aulas, según el cuadro siguiente:
+
+                        Cuadro n.° 6. Cálculo del número de aulas
+
+Grado                            Alumnos por  Aulas
+                                       Aula
+
+1er Grado                        25           1
+
+2do Grado                        25           1
+
+3er Grado                        25           1
+
+4to Grado                        25           1
+
+5to Grado                        25           1
+
+6to Grado                        25           1
+
+Total                            150          6
+
+Fuente: Informe n.° 00774-2024-MINEDU/VMGI-DIGEIE-DIPLAN
+
+El área de las aulas es de 50.00 m2, esto en base al índice de ocupación y el
+número de alumnos definido en la N.T. Primaria y Secundaria. Cabe señalar
+que la N.T. Criterios Generales, en el numeral 8.1 Ambientes del Local
+Educativo, numeral 8.1.1.1 Identificación de Usuarios, literal b. indica que el
+diseño de la infraestructura debe ser accesible para todos y se debe considerar
+por lo menos a una persona utilizando elementos de apoyo como: muletas,
+sillas de ruedas, entre otros.
+
+En el planteamiento arquitectónico del módulo de aulas, se adicionó un espacio
+para un estudiante con discapacidad (IO 7.5 m2/alumno aprox.). En ese
+
+14 El número de estudiantes por aula podrá variar en el marco de lo regulado en la Resolución Viceministerial n.° 071-
+2024-MINEDU – Resolución Viceministerial que aprueba la Norma Técnica denominada “Disposiciones para el proceso
+de racionalización en el marco de la ley n.° 29944, ley de Reforma Magisterial”.
+
+                                                                        20 de 55
+                                       GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                          INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                      SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       sentido, para evitar el incremento del área interior del aula y por el concepto de
+       optimización del espacio, en el diseño, se plantea ubicar parte del mobiliario
+       perimetral fuera del aula (en el pasadizo), a fin de darle funcionalidad al
+       espacio, acorde a la normativa vigente. Los muebles que se ubiquen en el
+       exterior del aula deberán ser los que se utilicen principalmente para
+       almacenamiento. Los muebles al interior del aula deberán ser, prioritariamente,
+       los destinados a materiales educativos, de modo que estos estén accesibles a
+       los estudiantes durante las sesiones de enseñanza y aprendizaje.
+
+                   Cuadro n.° 7. Módulo de aulas
+
+         NOMBRE                       TIPO A              AULA
+       CAPACIDAD
+                   25 estudiantes por aula                       El I.O. de 2.00 m2 y el área de 50.00 m2
+             I.O.            2.00 m2                             consideran la flexibilidad del ambiente
+           AREA                                                  tomando en cuenta la cantidad de 25
+                      50.00 m2 por aula                          estudiantes.
+
+A. CONDICIONES ESPACIALES
+
+     ANÁLISIS FUNCIONAL DE LAS ACTIVIDADES
+     Las aulas son ambientes flexibles que permiten distintas configuraciones para la realización de actividades como
+     trabajo colaborativo, autónomo, asamblea, entre otras.
+
+       AULA 01     AULA 02                                AULA 03
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada
+            intervención. La distribución de mobiliario es referencial, ya que este puede distribuirse de múltiples
+            maneras dependiendo de la propuesta pedagógica de cada sesión de aprendizaje.
+
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben
+            las actividades a realizar.
+
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como
+            estándares de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el
+            caso de intervenciones en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la
+            presente guía, como un mínimo a implementar.
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                   21 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.6.2 Ambientes Tipo B
+
+5.6.2.1 Módulo Biblioteca – AIP
+
+           Como parte del planteamiento arquitectónico, se planteó el diseño de los
+           ambientes de biblioteca y el AIP en un solo ambiente de uso compartido. Esto
+           en base al numeral 14.3.1. Ambientes para Actividades Compatibles de la N.T.
+           Primaria y Secundaria, donde se indica que la biblioteca y el AIP tienen una
+           correspondencia de primer grado de compatibilidad; asimismo, se indica que la
+           característica del ambiente debe responder a las actividades de mayor
+           exigencia.
+
+       Fuente: R.V.M. n.° 208-2019-MINEDU
+
+Para poder determinar si el AIP puede funcionar en un solo ambiente con la
+biblioteca, se procede a desarrollar el cálculo de ambientes según el tiempo de
+uso establecido en el numeral 14.3.3 de la N.T. Primaria y Secundaria:
+
+AIP  =  6   x  3  =  0.60
+
+        30  x  1
+
+Del cálculo, se tiene que el AIP tiene un factor de uso del 60%, por lo que
+podemos decir que no se hace un uso intensivo del espacio, teniendo este
+espacio un 40% de horas para el uso del ambiente como biblioteca, ya que este
+ambiente no tiene asignadas horas pedagógicas.
+
+Finalmente, el área del ambiente optimizado de la biblioteca AIP se plantea en
+75.00 m2 (que incluye su depósito de 11.25 m2), con base en el índice de
+ocupación más alto (AIP I.O. 3.00 m2 x estudiante), que además debe
+considerar el equipamiento requerido para cada uso. Se adiciona también un
+(01) depósito de biblioteca de 15.63 m2 y, para la funcionalidad del AIP, un (01)
+módulo de conectividad de 25.80 m2.
+
+                     22 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 8. Módulo de Biblioteca - AIP
+
+                                  TIPO B
+
+         NOMBRE                                        BIBLIOTECA - AIP
+       CAPACIDAD
+                                   25 estudiantes          El depósito de biblioteca tiene 15.63 m2.
+             I.O.                      3.00 m2             El depósito de AIP tiene 11.25 m2.
+           AREA                                            El módulo de conectividad tiene un área
+                   75.00 m2 (incluyendo depósito del AIP)  de 25.80 m2
+
+       A. CONDICIONES ESPACIALES
+
+                                  BIBLIOTECA - AIP
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo
+            a implementar.
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.6.3 Ambientes Tipo C y D
+
+5.6.3.1 Módulo SUM – Comedor – Taller Creativo
+
+           Como parte del planteamiento arquitectónico, se planteó el diseño de los
+           ambientes de SUM y taller creativo en un solo ambiente de uso compartido para
+           generar el uso intensivo del espacio. Esto en base al numeral 14.3.1.
+           Ambientes para Actividades Compatibles de la N.T. Primaria y Secundaria,
+           donde se indica que el SUM y el taller creativo tienen una correspondencia de
+           segundo grado de compatibilidad, asimismo, se indica que la característica del
+           ambiente debe responder a las actividades de mayor exigencia.
+
+                   Fuente: R.V.M. n.° 208-2019-MINEDU
+
+                                                                         23 de 55
+                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Asimismo, en el numeral 11.4.1 Sala de usos múltiples (SUM), literal b. de la
+N.T. Primaria y Secundaria, se indica que las actividades que se pueden
+realizar en el SUM son: actividades deportivas, actividades físicas, actividades
+artísticas, actividades de exhibición escolar y cultural, actividades de
+alimentación, entre otras. Además, en el Artículo 9. Comedor, literal “b”, de la
+N.T. “Criterios de Diseño para Ambientes de Servicios de Alimentación en los
+Locales Educativos de la Educación Básica”, se indica que el comedor puede
+ser o no un ambiente exclusivo, y con base en el principio de optimización
+establecido en la N.T. Criterios Generales, el comedor puede funcionar en
+otros ambientes tales como la Sala de Usos Múltiples (SUM). En ese
+sentido, los ambientes de SUM, comedor y taller creativo pueden tener un uso
+compartido en un solo ambiente, tomando en consideración que el comedor se
+usará en horas no lectivas.
+
+Para poder determinar si el taller creativo puede funcionar en un solo ambiente
+con el SUM, se procede a desarrollar el cálculo de ambientes según el tiempo
+de uso establecido en el numeral 14.3.3 de la N.T. Primaria y Secundaria:
+
+TALLER CREATIVO  =  6   x  3  =  0.60
+
+                    30  x  1
+
+Del cálculo, se tiene que el taller creativo tiene un factor de uso del 60%, por lo
+que podemos decir que no se hace un uso intensivo del espacio, teniendo este
+espacio un 40% de horas para el uso del ambiente como SUM, ya que este
+ambiente no tiene asignadas horas pedagógicas.
+
+Finalmente, el área optimizada del ambiente Taller Creativo – SUM – Comedor
+se plantea en 150,00 m2 con base en el índice de ocupación más alto (SUM
+I.O. 1,00 m2 por estudiante), que además debe considerar el equipamiento
+requerido para cada uso. Se adiciona un (01) depósito para el SUM y comedor,
+de 22.50 m2 y, para la funcionalidad del taller creativo, un (01) depósito de
+11.25 m2.
+
+                                 24 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       Cuadro n.° 9. Módulo SUM – Comedor – Taller Creativo
+
+         NOMBRE                             TIPO C y D
+       CAPACIDAD
+                                  SUM – COMEDOR – TALLER CREATIVO
+             I.O.
+           AREA                   25 estudiantes                 El módulo cuenta con depósitos para el
+                                       Varios                    Taller de arte y el SUM-Comedor.
+                                      Indicada
+
+       A. CONDICIONES ESPACIALES
+
+                   SUM – COMEDOR – TALLER CREATIVO
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada
+            intervención.
+
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben
+            las actividades a realizar.
+
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como
+            estándares de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso
+            de intervenciones en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente
+            Guía, como un mínimo a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.6.4 Ambientes complementarios
+
+5.6.4.1 Módulo administrativo y docente
+
+           Este módulo contiene los espacios de dirección, archivo, depósito de material
+           educativo, sala de reuniones y sala de docentes. Según la N.T. Primaria y
+           Secundaria, los ambientes tendrán las siguientes características:
+
+           • DIRECCIÓN (ESPACIO PARA EL PERSONAL ADMINISTRATIVO): La
+               norma técnica propone un área de 9.50 m2. Teniendo en consideración
+               que esta tipología de institución educativa primaria en zona rural solo
+               cuenta con un personal administrativo que también cumple labores
+               pedagógicas, solo se planteará un ambiente para uso de la dirección.
+
+           • ARCHIVO: La norma técnica propone un área de 6.00 m2.
+           • DEPÓSITO DE MATERIALES DE OFICINA: La norma técnica propone un
+
+               área de 4.00 m2.
+
+                                                                   25 de 55
+                                       GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                          INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                      SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       • SALA DE REUNIONES: La norma técnica especifica el índice de
+          ocupación de 1.5 m2/por persona. Con base en la norma, se propone un
+          espacio por usuario teniendo un área total de 15.00 m2.
+
+       • SALA DE DOCENTES: La norma técnica no especifica el índice de
+          ocupación, pero establece tipologías. Para el diseño, se considera la sala
+          de reuniones tipo I la cual abastece hasta 30 secciones, por lo cual, se
+          propone un área total de 30.00 m2.
+
+       • S.H. MIXTO: Por la cantidad de usuarios docentes y administrativos, se
+          plantea un S.H. mixto accesible para personas con discapacidad. Este
+          ambiente es de uso exclusivo para adultos.
+
+       • TÓPICO: La norma técnica propone un área de 7.50 m2, teniendo en
+          consideración que no existe personal fijo encargado de la atención de
+          urgencias. Por función, este ambiente estará anexo al módulo
+          administrativo.
+
+                   Cuadro n.° 10. Módulo administrativo y docente
+
+         NOMBRE                   Ambientes complementarios
+       CAPACIDAD
+                                        Módulo Administrativo y docente
+             I.O.
+           AREA                   Indicada                       Los ambientes descritos se han
+                                   Varios                        agrupado en un solo MPF.
+                                  Indicada
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo
+            a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                                                 26 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.6.5 Ambientes de Bienestar
+5.6.5.1 Módulo de servicio de alimentación
+
+           Este módulo se plantea en concordancia con la Norma Técnica “Criterios de
+           diseño para ambientes de servicios de alimentación en los locales educativos
+           de la educación básica” (R.V.M. n.° 054-2021-MINEDU). Como primer paso, se
+           calculó el número de raciones, para lo cual se consideró la mitad del número
+           total de estudiantes del turno de mayor matrícula (150 alumnos), dando un total
+           de 75 raciones, correspondiendo implementar una cocina del TIPO A en el
+           proyecto.
+           Según la R.V.M. n.° 054-2021-MINEDU, los ambientes a considerar para una
+           cocina del Tipo A son los siguientes:
+
+                           Fuente: Informe n.° 00774-2024-MINEDU/VMGI-DIGEIE-DIPLAN y RNE
+
+           Dichos ambientes son de uso exclusivo para el personal involucrado con la
+           preparación de alimentos.
+
+                                                                                                                                                    27 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 11. Módulo de alimentación
+
+         NOMBRE                   Ambientes de bienestar
+       CAPACIDAD
+                                            Módulo de alimentación
+             I.O.
+           AREA                        -                         El módulo cocina considera los
+                                       -                         ambientes adicionales de acuerdo a la
+                                  Indicada                       normativa referida.
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo
+            a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.6.6 Ambientes de servicios generales
+
+5.6.6.1 Módulo de servicios generales
+
+           • ALMACÉN GENERAL: La norma técnica especifica el índice de ocupación
+               de 1.5 m2/sección, sin embargo, se propone un área de 10.00 m2, teniendo
+               en consideración que esta área es un mínimo estándar según la N.T.
+               Primaria y Secundaria.
+
+           • MAESTRANZA: La norma técnica propone un área de 40.00 m2.
+           • DEPÓSITO DE IMPLEMENTOS DEPORTIVOS: La norma técnica
+
+               establece tipologías en función de las disciplinas a realizar según la
+               propuesta pedagógica, por lo tanto, se propone el tipo A con un área de
+               16.00 m2.
+
+                                                                    28 de 55
+                                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                      INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+• DEPÓSITO DE HERRAMIENTAS Y MATERIALES (PARA
+     ESP./CULTIVO): Este espacio se plantea debido a que se está proyectando
+     que los módulos se implementen en zonas rurales. La norma técnica
+     establece un área de 5.00 m2.
+
+• DEPÓSITO DE PRODUCTOS (PARA ESP./CULTIVO): Este espacio se
+     plantea debido a que se está proyectando que los módulos se implementen
+     en zonas rurales. La norma técnica establece un área de 5.00 m2.
+
+• CUARTO DE MÁQUINAS Y CISTERNAS: De acuerdo al caso específico
+     de cada proyecto de inversión, este espacio deberá ser diseñado en un
+     módulo independiente teniendo en consideración las características del
+     servicio de agua de cada zona y las normas técnicas vigentes.
+
+• AMBIENTE PARA ALMACENAMIENTO DE RESIDUOS SÓLIDOS: Este
+     espacio se diseña con base en la norma técnica A.010 del RNE, la cual
+     menciona que las edificaciones deben implementar ambientes para
+     almacenamiento de residuos sólidos en contenedores necesarios para la
+     cantidad de basura generada en un día, a razón de 0.004 m3/m2 techado.
+
+• CUARTO ELÉCTRICO/GRUPO ELECTRÓGENO: La norma técnica no
+     especifica el índice de ocupación; sin embargo, se propone un área de 11.81
+     m2, lo cual responde a los criterios establecidos en la norma técnica.
+
+                                                                                                                                       29 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 12. Módulo de servicios generales
+
+         NOMBRE                   Ambientes de servicios generales
+       CAPACIDAD
+                                             Módulo de servicios generales
+             I.O.
+           AREA                       --                         Se han agrupado todos los ambientes
+                                      --                         descritos en un MPF.
+                                  Indicada
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo
+            a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.6.7 Servicios Higiénicos
+
+5.6.7.1 Módulo de SSHH para alumnos
+
+       • SH PARA ALUMNOS: Teniendo en consideración la Norma Técnica A.040.
+          Educación del RNE y la cantidad de población estudiantil (150 alumnos), se
+          realiza el cálculo de aparatos sanitarios, teniendo la siguiente dotación de
+          servicios con la que se diseñó el módulo:
+
+       VARONES              75 alumnos
+
+                   INODOROS             1 C/60 1.25                   2 und
+                   LAVADEROS                                          3 und
+                   URINARIO             1 C/30                   2.5  2 und
+                   DUCHAS                                             2 und
+                                        1 C/60 1.25
+
+                                        1 C/60 1.25
+
+                                                                             30 de 55
+       MUJERES     GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                       75 alumnas
+
+                   INODOROS       1 C/30                         2.5  3 und
+                   LAVADEROS                                          3 und
+                   DUCHAS         1 C/30                         2.5  2 und
+
+                                  1 C/60 1.25
+
+       Asimismo, se plantea un servicio higiénico para personas con discapacidad en
+       cumplimiento de la Norma Técnica A.120. Accesibilidad Universal en
+       Edificaciones del RNE.
+
+                   Cuadro n.° 13. SSHH para estudiantes
+
+         NOMBRE                   Servicios higiénicos
+       CAPACIDAD
+                                   Módulo de SSHH para estudiantes
+             I.O.
+           AREA                   Indicada                       La dotación descrita se agrupó en un
+                                   Varios                        solo MPF.
+                                  Indicada
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+       5.6.8 Planos y otros documentos
+
+                El desarrollo técnico a nivel de planimetría y documentos complementarios se
+                encuentra indicado en las especificaciones técnicas de las Escuelas Eficientes
+                Integradas a cargo de DIPLAN, que los elabora y difunde progresivamente, en
+
+                                                                             31 de 55
+                         GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                           INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                        SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+función de la clasificación desarrollada en el Cuadro n.°1 de la presente Guía, de
+acuerdo con sus principales características bioclimáticas.
+
+Dicha información técnica puede ser encontrada en el siguiente enlace:
+https://drive.google.com/drive/folders/1iOLLDlUPQmJQ1sH1Xr0l-
+E4O_uEVtP2v?usp=sharing
+
+5.7 MPF para las Escuelas Eficientes Integradas – Nivel Secundaria
+
+5.7.1 Ambientes Tipo A
+
+5.7.1.1 Módulo de Aulas
+
+Las condiciones de diseño de las aulas están estipuladas en el Artículo 11.
+Ambientes Básicos, numeral 11.1.1 (Aulas) de la N.T. Primaria y Secundaria.
+Para el cálculo del número de aulas, en la presente guía, se considera una
+población objetivo constante de 125 alumnos15, que se mantendrá durante el
+horizonte del proyecto. En ese sentido, se determina un número de 5 aulas para
+el proyecto, según el cuadro siguiente:
+
+       Cuadro n.° 14. Cálculo del número de aulas
+
+Grado                    Alumnos por  Aulas
+                               Aula
+
+1er Grado                25           1
+
+2do Grado                25           1
+
+3er Grado                25           1
+
+4to Grado                25           1
+
+5to Grado                25           1
+
+Total                    125          5
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+El área de las aulas es de 50.00 m2, esto con base en el índice de ocupación
+y el número de alumnos definido en la N.T. Primaria y Secundaria. Cabe señalar
+que la N.T. Criterios Generales, en su artículo 18. Ambientes del Local
+Educativo, numeral 18.1.1. Identificación de Usuarios, literal b. indica que el
+diseño de la infraestructura debe ser accesible para todos y se debe considerar
+por lo menos a una persona utilizando elementos de apoyo como: muletas,
+sillas de ruedas, entre otros.
+
+En ese sentido, para evitar el incremento del área interior del aula y por el
+concepto de optimización del espacio, en el diseño, se plantea ubicar parte del
+mobiliario perimetral fuera del aula (en el pasadizo), a fin de darle funcionalidad
+al espacio, acorde a la normativa vigente. Los muebles que se ubiquen en el
+exterior del aula deberán ser los que se utilicen principalmente para
+almacenamiento. Los muebles al interior del aula deberán ser, prioritariamente,
+los destinados a materiales educativos, de modo que estos estén accesibles a
+los estudiantes durante las sesiones de enseñanza y aprendizaje.
+
+15 El número de estudiantes por aula podrá variar en el marco de lo regulado en la Resolución Viceministerial n.° 071-
+2024-MINEDU – Resolución Viceministerial que aprueba la Norma Técnica denominada “Disposiciones para el proceso
+de racionalización en el marco de la ley n.° 29944, ley de Reforma Magisterial”.
+
+                                                                        32 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 15. Módulo de aulas
+
+         NOMBRE                       TIPO A  AULA
+       CAPACIDAD
+                   25 estudiantes por aula           El I.O. de 2.00 m2 y el área de 50.00 m2
+             I.O.            2.00 m2                 consideran la flexibilidad del ambiente
+           AREA                                      tomando en cuenta la cantidad de 25
+                      50.00 m2 por aula              estudiantes.
+
+B. CONDICIONES ESPACIALES
+
+     ANÁLISIS FUNCIONAL DE LAS ACTIVIDADES
+     Las aulas son ambientes flexibles que permiten distintas configuraciones para la realización de actividades como
+     trabajo colaborativo, autónomo, asamblea, entre otras.
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada
+            intervención. La distribución de mobiliario es referencial, ya que este puede distribuirse de múltiples
+            maneras dependiendo de la propuesta pedagógica de cada sesión de aprendizaje.
+
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben
+            las actividades a realizar.
+
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como
+            estándares de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el
+            caso de intervenciones en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la
+            presente guía, como un mínimo a implementar.
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.7.2 Ambientes Tipo B
+
+5.7.2.2 Módulo Biblioteca – AIP
+
+           Como parte del planteamiento arquitectónico, se planteó el diseño de los
+           ambientes de biblioteca y el AIP en un solo ambiente de uso compartido. Esto
+           en base al numeral 14.3.1. Ambientes para Actividades Compatibles de la N.T.
+           Primaria y Secundaria, donde se indica que la biblioteca y el AIP tienen una
+           correspondencia de primer grado de compatibilidad; asimismo, se indica que
+           la característica del ambiente debe responder a las actividades de mayor
+           exigencia.
+
+                                                   33 de 55
+                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Fuente: R.V.M. n.° 208-2019-MINEDU
+
+Para poder determinar si el AIP puede funcionar en un solo ambiente con la
+biblioteca, se procede a desarrollar el cálculo de ambientes según el tiempo de
+uso establecido en el numeral 14.3.3 de la N.T. Primaria y Secundaria:
+
+Del cálculo, se tiene que el AIP tiene un factor de uso del 57%, por lo que
+podemos decir que no se hace un uso intensivo del espacio, teniendo este
+espacio un 43% de horas para el uso del ambiente como biblioteca, ya que este
+ambiente no tiene asignadas horas pedagógicas.
+Finalmente, el área del ambiente optimizado de la biblioteca AIP se plantea
+en 75.00 m2 (que incluye su depósito de 11.25 m2), con base en el índice de
+ocupación más alto (AIP I.O. 3.00 m2 por estudiante), que además debe
+considerar el equipamiento requerido para cada uso. Se adiciona, también, un
+(01) depósito de biblioteca de 15.63 m2 y, para la funcionalidad del AIP, un
+(01) módulo de conectividad de 25.80 m2.
+
+                                                                                                                                    34 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 16. Módulo de Biblioteca - AIP
+
+                                  TIPO B
+
+         NOMBRE                   BIBLIOTECA - AIP
+       CAPACIDAD
+                                   25 estudiantes                El depósito de biblioteca tiene 15.63 m2.
+             I.O.                      3.00 m2                   El depósito de AIP tiene 11.25 m2.
+           AREA                                                  El módulo de conectividad tiene un área
+                   75.00 m2 (incluyendo depósito del AIP)        de 25.80 m2.
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo
+            a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+       5.7.3 Ambientes Tipo C y D
+
+       5.7.3.1 Módulo SUM – Comedor – Taller de Arte
+
+                  Como parte del planteamiento arquitectónico, se planteó el diseño de los
+                  ambientes de SUM y taller de arte en un solo ambiente de uso compartido
+                  para generar el uso intensivo del espacio. Esto en base al numeral 14.3.1.
+                  Ambientes para Actividades Compatibles de la N.T. Primaria y Secundaria,
+                  donde se indica que el SUM y el taller de arte tienen una correspondencia de
+                  segundo grado de compatibilidad; asimismo, se indica que la característica
+                  del ambiente debe responder a las actividades de mayor exigencia.
+
+                                                                 35 de 55
+                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Fuente: R.V.M. n.° 208-2019-MINEDU
+
+Asimismo, en el numeral 11.4.1 Sala de usos múltiples (SUM), literal b. de la
+N.T. Primaria y Secundaria, se indica que las actividades que se pueden
+realizar en el SUM son: actividades deportivas, actividades físicas, actividades
+artísticas, actividades de exhibición escolar y cultural, actividades de
+alimentación, entre otras. Además, en el Artículo 9. Comedor, literal “b”, de la
+N.T. “Criterios de Diseño para Ambientes de Servicios de Alimentación en los
+Locales Educativos de la Educación Básica”, se indica que el comedor puede
+ser o no un ambiente exclusivo, y con base en el principio de optimización
+establecido en la N.T. Criterios Generales, el comedor puede funcionar en
+otros ambientes tales como la Sala de Usos Múltiples (SUM). En ese
+sentido, los ambientes de SUM, comedor y taller de arte pueden tener un uso
+compartido en un solo ambiente, tomando en consideración que el comedor se
+usará en horas no lectivas.
+Para poder determinar si el taller de arte puede funcionar en un solo ambiente
+con el SUM, se procede a desarrollar el cálculo de ambientes según el tiempo
+de uso establecido en el numeral 14.3.3 de la N.T. Primaria y Secundaria:
+
+Del cálculo, se tiene que el taller de arte tiene un factor de uso del 29%, por lo
+que podemos decir que no se hace un uso intensivo del espacio, teniendo este
+espacio un 71% de horas para el uso del ambiente como SUM, ya que este
+ambiente no tiene asignadas horas pedagógicas.
+Finalmente, el área optimizada del ambiente Taller de arte – SUM – Comedor
+se plantea en 125.00 m2 con base en el índice de ocupación más alto (SUM
+I.O. 1.00 m2 por estudiante) que, además, debe considerar el equipamiento
+requerido para cada uso. Se adiciona un (01) depósito para el SUM-Comedor
+de 18.75 m2, y para la funcionalidad del Taller de arte, un (01) depósito de
+11.25 m2.
+
+                                                                                                                                    36 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       Cuadro n.° 17. Módulo SUM – Comedor – Taller de arte
+
+         NOMBRE                           TIPO C y D
+       CAPACIDAD
+                                  SUM – COMEDOR – TALLER DE ARTE
+             I.O.
+           AREA                   25 estudiantes          El módulo cuenta con depósitos para el
+                                       Varios             Taller de arte y el SUM-Comedor.
+                                      Indicada
+
+       A. CONDICIONES ESPACIALES
+
+                   SUM – COMEDOR – TALLER DE ARTE
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada
+            intervención.
+
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben
+            las actividades a realizar.
+
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como
+            estándares de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso
+            de intervenciones en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente
+            Guía, como un mínimo a implementar.
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.7.3.2 Módulo Laboratorio – Taller de Educación para el Trabajo
+
+           Se plantea el diseño de los ambientes de Laboratorio y Taller de Educación
+           para el Trabajo (EpT) en un solo ambiente de uso compartido para generar el
+           uso intensivo del espacio. Esto en base al numeral 14.3.1. Ambientes para
+           Actividades Compatibles de la N.T. Primaria y Secundaria, donde se indica
+           que el laboratorio y el taller de EpT tienen una correspondencia de primer
+           grado de compatibilidad; asimismo, se indica que la característica del
+           ambiente debe responder a las actividades de mayor exigencia.
+
+                                                                  37 de 55
+                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Fuente: R.V.M. n.° 208-2019-MINEDU
+
+Para determinar si ambos ambientes pueden funcionar juntos, se procede a
+desarrollar el cálculo de ambientes según el tiempo de uso establecido en el
+numeral 14.3.3 de la N.T. Primaria y Secundaria:
+
+Del cálculo, se tiene que el Laboratorio tiene un factor de uso del 43%, mientras
+que el Taller de EpT, un factor de uso del 29%; por lo tanto, siendo que ambos
+no hacen uso intensivo del espacio, y que sus factores de uso no superan el
+100% (suman 72%), sí pueden funcionar juntos.
+Finalmente, considerando el ambiente con mayor ocupación (Taller de EpT,
+con I.O. de 3.5m2 por estudiante - incluyendo su depósito), se plantea el área
+del ambiente optimizado en 74.40 m2, donde se debe considerar el
+equipamiento requerido para cada uso. Se adiciona también un (01) depósito
+correspondiente al Taller de EpT de 13.13 m2, y un (01) depósito para el
+Laboratorio de 11.25 m2.
+
+                                                                                                                                    38 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 18. Módulo Laboratorio – Taller de EpT
+
+         NOMBRE                       TIPO C y D
+       CAPACIDAD
+                                  LABORATORIO – TALLER DE EPT
+             I.O.
+           AREA                   25 estudiantes          El módulo cuenta con depósitos para el
+                                       Varios             Laboratorio (11.25 m2) y el Taller de EpT
+                                      Indicada            (13.13 m2).
+
+       A. CONDICIONES ESPACIALES
+
+                                  LABORATORIO – TALLER DE EPT
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada
+            intervención.
+
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben
+            las actividades a realizar.
+
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como
+            estándares de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso
+            de intervenciones en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente
+            Guía, como un mínimo a implementar.
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+5.7.4 Ambientes complementarios
+
+5.7.4.1 Módulo administrativo y docente
+
+           Este módulo contiene los espacios de dirección, archivo, depósito de material
+           educativo, sala de reuniones, y sala de docentes. Según la N.T. Primaria y
+           Secundaria, los ambientes tendrán las siguientes características:
+
+           • DIRECCIÓN (ESPACIO PARA EL PERSONAL ADMINISTRATIVO): La
+               norma técnica propone un área de 9.50 m2. Para la presente guía, se está
+               considerando solo un personal administrativo que también cumple labores
+               pedagógicas, por lo que se plantea solo un ambiente para uso de dirección.
+
+           • ARCHIVO: La norma técnica propone un área de 6.00 m2.
+           • DEPÓSITO DE MATERIALES DE OFICINA: La norma técnica propone un
+
+               área de 4.00 m2.
+           • SALA DE REUNIONES: La norma técnica específica establece un índice
+
+               de ocupación de 1.5 m2/persona. Con base en la norma, se propone un
+               espacio por usuario teniendo un área total de 15.00 m2.
+
+                                                                      39 de 55
+                                       GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                          INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                      SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+       • SALA DE DOCENTES: La norma técnica no especifica el índice de
+          ocupación, pero establece tipologías. Para el proyecto, se considera la sala
+          de reuniones tipo I, la cual abastece hasta 30 secciones, por lo cual se
+          propone un área total de 30.00 m2.
+
+       • S.H. MIXTO: Por la cantidad de usuarios docentes y administrativos, se
+          plantea un S.H. mixto accesible para personas con discapacidad. Este
+          ambiente es de uso exclusivo para adultos.
+
+       • TÓPICO: La norma técnica propone un área de 7.50 m2, teniendo en
+          consideración que no existe personal fijo encargado de la atención de
+          urgencias. Por función, este ambiente estará anexo al módulo
+          administrativo.
+
+                   Cuadro n.° 19. Módulo administrativo y docente
+
+         NOMBRE                   Ambientes complementarios
+       CAPACIDAD
+                                        Módulo Administrativo y docente
+             I.O.
+           AREA                   Indicada                Los ambientes descritos se han
+                                   Varios                 agrupado en un solo MPF
+                                  Indicada
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                                          40 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.7.5 Ambientes de Bienestar
+5.7.5.1 Módulo de servicio de alimentación
+
+           Este módulo se plantea en concordancia con la Norma Técnica “Criterios de
+           diseño para ambientes de servicios de alimentación en los locales educativos
+           de la educación básica” (R.V.M. n.° 054-2021-MINEDU). Como primer paso,
+           se calculó el número de raciones, para lo cual, se consideró la mitad del
+           número total de estudiantes del turno de mayor matrícula (125 alumnos),
+           dando un total de 63 raciones, correspondiendo implementar una cocina del
+           TIPO A en el proyecto.
+           Según la R.V.M. n.° 054-2021-MINEDU, los ambientes a considerar para una
+           cocina del Tipo A son los siguientes:
+           Dichos ambientes son de uso exclusivo para el personal involucrado con la
+           preparación de alimentos.
+
+                           Fuente: Informe n.° 00774-2024-MINEDU/VMGI-DIGEIE-DIPLAN y RNE
+
+                                                                                                                                                    41 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 20. Módulo cocina
+
+                   Ambientes complementarios
+
+         NOMBRE                                                  Módulo cocina
+       CAPACIDAD
+                                       -                         El módulo cocina considera los
+             I.O.                      -                         ambientes adicionales de acuerdo a la
+           AREA                   Indicada                       normativa referida.
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+       5.7.6 Ambientes de servicios generales
+
+       5.7.6.1 Módulo de servicios generales
+
+                  • ALMACÉN GENERAL: La norma técnica especifica el índice de ocupación
+                      de 1.5 m2/sección, sin embargo, se propone un área de 10.00 m2, teniendo
+                      en consideración que esta área es un mínimo estándar según la N.T.
+                      Primaria y Secundaria.
+
+                  • MAESTRANZA: La norma técnica propone un área de 40.00 m2.
+                  • DEPÓSITO DE IMPLEMENTOS DEPORTIVOS: La norma técnica
+
+                      establece tipologías en función de las disciplinas a realizar según la
+                      propuesta pedagógica, por lo tanto, se propone el tipo A con un área de
+                      16.00 m2.
+
+                                                                                42 de 55
+                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+• DEPÓSITO DE HERRAMIENTAS Y MATERIALES (PARA
+   ESP./CULTIVO): Este espacio se plantea debido a que se está proyectando
+   que los módulos se implementen en zonas rurales. La norma técnica
+   establece un área de 5.00 m2.
+
+• DEPÓSITO DE PRODUCTOS (PARA ESP./CULTIVO): Este espacio se
+   plantea debido a que se está proyectando que los módulos se implementen
+   en zonas rurales. La norma técnica establece un área de 5.00 m2.
+
+• CUARTO DE MÁQUINAS Y CISTERNAS: De acuerdo al caso específico
+   de cada proyecto de inversión, este espacio deberá ser diseñado en un
+   módulo independiente teniendo en consideración las características del
+   servicio de agua de cada zona y las normas técnicas vigentes.
+
+• AMBIENTE PARA ALMACENAMIENTO DE RESIDUOS SÓLIDOS: Este
+   espacio se diseña con base en la norma técnica A.010 del RNE, la cual
+   menciona que las edificaciones deben implementar ambientes para
+   almacenamiento de residuos sólidos en contenedores necesarios para la
+   cantidad de basura generada en un día a razón de 0.004 m3/m2 techado.
+   Debido al almacenaje y manipuleo que deben tener los contenedores, se
+   plantea un área de 10.80 m2.
+
+• CUARTO ELÉCTRICO/GRUPO ELECTRÓGENO: La norma técnica no
+   especifica el índice de ocupación; sin embargo, se propone un área de 11.81
+   m2, lo cual responde a los criterios establecidos en la norma técnica.
+
+                                                                                                                                    43 de 55
+                   GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                   Cuadro n.° 21. Módulo de servicios generales
+
+         NOMBRE                   Ambientes de servicios generales
+       CAPACIDAD
+                                             Módulo de servicios generales
+             I.O.
+           AREA                       --                              Se han agrupado todos los ambientes
+                                      --                              descritos en un MPF.
+                                  Indicada
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares
+
+            de calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones
+            en IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo
+            a implementar.
+
+       Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+       5.7.7 Servicios Higiénicos
+       5.7.7.1 Módulo de SSHH para alumnos
+
+       • SH PARA ALUMNOS: Teniendo en consideración la Norma Técnica A.040.
+          Educación del RNE y la cantidad de población estudiantil (125 alumnos), se
+          realiza el cálculo de aparatos sanitarios, teniendo la siguiente dotación de
+          servicios con la que se diseñó el módulo:
+
+       VARONES     63 alumnos
+
+                   INODOROS                 1 C/60 1.05               2 und
+                   LAVADEROS                                          3 und
+                   URINARIO                 1 C/30               2.1  2 und
+                   DUCHAS                                             2 und
+                                            1 C/60 1.05
+
+                                            1 C/60 1.05
+
+                                                                             44 de 55
+       MUJERES     GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                     INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                  SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+                      63 alumnas
+
+                   INODOROS       1 C/30    2.1          3 und
+                   LAVADEROS                             3 und
+                   DUCHAS         1 C/30    2.1          2 und
+
+                                  1 C/60 1.05
+
+       Asimismo, se plantea un servicio higiénico para personas con discapacidad en
+       cumplimiento de la Norma Técnica A.120. Accesibilidad Universal en
+       Edificaciones del RNE.
+
+                   Cuadro n.° 14. SSHH para estudiantes
+
+         NOMBRE                   Servicios higiénicos
+       CAPACIDAD
+                                   Módulo de SSHH para estudiantes
+             I.O.
+           AREA                   Indicada       La dotación descrita se agrupó en un
+                                   Varios        solo MPF.
+                                  Indicada
+
+       A. CONDICIONES ESPACIALES
+
+Nota:
+
+       - Los gráficos son referenciales; pueden ajustarse a las necesidades y características de cada intervención.
+       - El área se calcula sin elementos estructurales, como columnas, mochetas, entre otros, que estorben las
+
+            actividades a realizar.
+       - Para intervenciones en IIEE públicas, los valores de las áreas de los ambientes son considerados como estándares de
+
+            calidad en el marco de las metodologías específicas sectoriales de inversión pública. En el caso de intervenciones en
+            IIEE privadas, se deben de observar los I.O. de los ambientes desarrollados en la presente Guía, como un mínimo a
+            implementar.
+
+               Fuente: Informe n.° 00719-2025-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                    45 de 55
+                                    GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                      INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                   SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.7.8 Planos y otros documentos
+
+         El desarrollo técnico a nivel de planimetría y documentos complementarios se
+         encuentra indicado en las especificaciones técnicas de las Escuelas Eficientes
+         Integradas a cargo de DIPLAN, que las elabora y difunde progresivamente, en
+         función de la clasificación desarrollada en el Cuadro n.° 1 de la presente Guía,
+         de acuerdo con sus principales características bioclimáticas.
+
+         Dicha información técnica puede ser encontrada en el siguiente enlace:
+         https://drive.google.com/drive/folders/1iOLLDlUPQmJQ1sH1Xr0l-
+         E4O_uEVtP2v?usp=sharing
+
+5.8 Contenido de las Escuelas Eficientes Integradas
+
+5.8.1 Las Escuelas Eficientes Integradas cuentan con insumos técnicos referenciales
+         para el desarrollo de un proyecto de infraestructura, por lo que no constituyen un
+         proyecto arquitectónico y/o expediente técnico como tal.
+
+5.8.2  Los prototipos de Escuelas Eficientes Integradas son un instrumento técnico que
+       busca servir de guía a los diferentes actores involucrados en el desarrollo de
+       proyectos para la infraestructura educativa mediante información estandarizada.
+       El contenido mínimo de los prototipos es el siguiente:
+
+       Cuadro n.° 22 Contenido mínimo de los prototipos de Escuelas Eficientes
+                                                    Integradas
+
+       N°  Materia                                 Planimetría             Documentos complementarios
+                                          (i) Plantas; (ii) Cortes; (iii)    (v) Memoria de Seguridad; (vi)
+       1   Arquitectura                   Elevaciones; (iv) Detalles
+                                                                           Memoria Descriptiva; (vii) EETT, e
+       2   Estructura                     (i) Plantas; (ii) Cuadro de            (viii) Instructivo Técnico;
+                                       columnas; (iii) Encofrados; (iv)
+       3 Instalaciones Sanitarias                                          (iv) Memoria Descriptiva; (v) EETT
+                                                     Detalles
+       4    Instalaciones Eléctricas,       (i) Plantas; (ii) Detalles       (iii) Memoria Descriptiva; y (iv)
+           Comunicaciones y de Gas                                                            EETT
+                                            (i) Plantas; (ii) Detalles
+                                                                            (iii) Memorias Descriptiva; y (iv)
+       5 Costos y Presupuestos                                                                EETT
+
+                                                                             (i) Desarrollo de metrados; (ii)
+                                                                                         Presupuesto
+
+       Fuente: Elaboración propia.
+
+5.9 IMPLEMENTACIÓN DE LAS ESCUELAS EFICIENTES INTEGRADAS
+
+5.9.1 Criterios de diseño
+
+         Se deben considerar los criterios de diseño señalados en el RNE, así como los
+         señalados en la N.T. Criterios Generales, la N.T. Inicial, la N.T. Primaria y
+         Secundaria, u otras normas aplicables sobre la materia, tales como:
+
+         - Criterios de diseño arquitectónico (entre los que se encuentran los criterios de
+             diseño bioclimático, accesibilidad, entre otros).
+
+         - Criterios para el diseño estructural.
+
+                                                                           46 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+         - Criterios para el diseño de instalaciones eléctricas, electromecánicas, de
+             comunicaciones y especiales.
+
+         - Criterios para el diseño de instalaciones sanitarias.
+         - Sistemas constructivos.
+         - Acabados y materiales.
+         - Estudios básicos.
+
+5.9.2 Respuesta arquitectónica a las necesidades educativas
+
+5.9.2.1 Para la implementación de Escuelas Eficientes Integradas, se debe tener
+           conocimiento y analizar los requerimientos pedagógicos del Sector Educación,
+           así como también las necesidades y requerimientos pedagógicos de la IE, con
+           la finalidad de desarrollar una propuesta técnica que responda a dichos
+           requerimientos en concordancia con las normas sectoriales.
+
+5.9.2.2 En dicho análisis, es necesario identificar las particularidades del tipo de
+           servicio educativo a implementar, el análisis de la demanda, la propuesta
+           pedagógica, la organización y distribución del tiempo en horas pedagógicas
+           semanales a desarrollar por área curricular establecidas en los planes de
+           estudio, entre otros aspectos, en concordancia con lo señalado en la N.T.
+           Criterios Generales.
+
+5.9.3 Número de pisos
+
+5.9.3.1 La implementación de las Escuelas Eficientes Integradas debe darse en un solo
+           piso. En caso de tener desniveles de terreno, deberán tenerse en cuenta las
+           consideraciones de accesibilidad de la Norma A.120 del RNE.
+
+           En caso de que se requiera plantear un número mayor de pisos, la presente
+           guía no podrá ser aplicada directamente, por lo que se deberán adaptar los
+           diseños arquitectónicos, estructuras, instalaciones y otros elementos
+           aplicables, con base en lo establecido en la normativa vigente.
+
+5.9.4 Circulaciones
+
+5.9.4.1 Los corredores, pasillos y/o pasadizos, escaleras, circulaciones internas de los
+           ambientes, entre otros, con los que cuentan las Escuelas Eficientes Integradas,
+           deben permitir en su implementación la movilización de los usuarios
+           (incluyendo a las personas con discapacidad y/o movilidad reducida),
+           garantizando el desarrollo de las actividades y la evacuación de los mismos en
+           caso de emergencias. Para su diseño, se deben considerar las disposiciones
+           establecidas en el RNE (tales como la Norma A.120) y la N.T. Criterios
+           Generales.
+
+5.9.4.2 En caso de que la Escuela Eficiente Integrada se integre a una edificación
+           existente, se debe analizar, entre otros aspectos, lo siguiente:
+
+           - Una adecuada articulación con la edificación existente, así como la
+               evacuación en caso de emergencia, considerando a las personas con
+               discapacidad y/o movilidad reducida.
+
+           - Contemplar la estructura preexistente.
+           - Mantener y/o no disminuir los niveles de confort de los ambientes
+
+               preexistentes (lumínico, térmico y/o acústico).
+
+                                                                                                                                                    47 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.9.5 Servicios higiénicos
+
+5.9.5.1 Las Escuelas Eficientes Integradas brindan una configuración y dotación
+           referencial de los SSHH. Para la implementación de las Escuelas Eficientes
+           Integradas en la intervención específica, se considera, entre otros aspectos y
+           en el marco de la Norma Técnica A.040 del RNE, lo siguiente:
+
+           - Dotación requerida según tipo y usuario (estudiante, docente, personal
+                   administrativo, personal de servicio, entre otros).
+
+           - Distancia máxima de recorrido.
+           - Dotación de SSHH accesibles.
+
+5.9.5.2 En caso de presentarse SSHH existentes, verificar y compatibilizar con los
+           SSHH de las Escuelas Eficientes Integradas en relación con su distancia,
+           dotación, entre otros aspectos que correspondan.
+
+5.9.6 Requisitos de seguridad
+
+5.9.6.1 La implementación de las Escuelas Eficientes Integradas debe considerar lo
+           establecido en las Normas Técnicas A.040, A.120 y A.130 del RNE, así como
+           la N.T. Criterios Generales y otras que puedan resultar aplicables.
+
+5.9.6.2 Para lo cual, se debe analizar, entre otros aspectos, lo siguiente:
+
+           - Zona de seguridad y su ubicación de corresponder.
+           - Distancia de recorrido del evacuante.
+           - Número y ancho de escaleras.
+           - Ancho de pasadizos.
+           - Tipo y número de extintores.
+           - Luces de emergencia.
+
+5.9.7 Condiciones de confort
+
+5.9.7.1 La implementación de las Escuelas Eficientes Integradas debe considerar las
+           condiciones de confort térmico, acústico y lumínico señaladas en la N.T.
+           Criterios Generales y el C.T.C.S., según corresponda.
+
+5.9.7.2 El diseño arquitectónico para la implementación de las Escuelas Eficientes
+           Integradas debe responder a las condiciones bioclimáticas de la zona a
+           intervenir, a fin de lograr el confort térmico de sus usuarios, considerando
+           como referencia la Guía de Estrategias de Diseño Bioclimático para el Confort
+           Térmico16.
+
+5.9.8 Criterios para la programación arquitectónica
+
+5.9.8.1 Los prototipos de Escuelas Eficientes Integradas brindan agrupaciones
+           posibles de ambientes básicos o complementarios que pueden constituir un
+           programa arquitectónico de manera parcial o total. Del mismo modo, la cantidad
+           de personas que se indica en los ambientes debe ser analizada y podrá ser
+
+16 Difundida mediante Memorándum n.° 00747-2021-MINEDU/VMGI-DIGEIE, Oficio Múltiple n.° 00049-2021-
+MINEDU/VMGI-DIGEIE, y Oficio n.° 04194-2021-MINEDU/VMGI-DIGEIE.
+
+                                                                                                                                                    48 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+           adaptada según cada caso.
+
+5.9.8.2 Para la implementación de los prototipos de Escuelas Eficientes Integradas,
+           es necesario conocer el nivel educativo a atender de cada ambiente, en
+           concordancia con el RNE, y los índices de ocupación señalados en la N.T.
+           Inicial y la N.T. de Primaria y Secundaria.
+
+5.9.8.3 El tipo y cantidad de ambientes propuestos para las Escuelas Eficientes
+           Integradas no son definitivos ni limitativos. Estos pueden variar en función de
+           cada caso específico, pudiendo considerar otros tipos de ambientes tales
+           como quioscos, cafetería, comedor, entre otros. Del mismo modo, en cada IE,
+           se deberán contemplar los ambientes adicionales que se requieran según los
+           requerimientos pedagógicos, administrativos y operativos de la IE, en el marco
+           de la normativa vigente. Cabe señalar que dichos ambientes podrán ser
+           resueltos utilizando el equipamiento del entorno siempre que se cumpla con
+           lo establecido en el numeral 6.1.2 de la N.T. Criterios Generales y las Normas
+           Técnicas específicas por nivel educativo.
+
+5.9.8.4 Para la implementación de las Escuelas Eficientes Integradas, es necesario
+           atender las necesidades educativas específicas de cada caso, en
+           concordancia con el RNE, N.T. Criterios Generales, N.T. Inicial y la N.T. de
+           Primaria y Secundaria.
+
+5.9.9 Mobiliario y equipamiento
+
+5.9.9.1 El mobiliario y el equipamiento señalados en los prototipos de Escuelas
+           Eficientes Integradas son referenciales. El tipo y cantidad de mobiliario a ser
+           considerado deben estar en función de la intervención y/o proyecto específico,
+           en cuanto al tipo de ambiente, acorde con las normas técnicas aplicables sobre
+           la materia.
+
+           Para su diseño, se debe atender a la normativa sobre la materia, en particular
+           a la Norma Técnica Criterios para el Diseño de Mobiliario Educativo de la
+           Educación Básica Regular vigente, entre otras que resulten aplicables.
+
+5.9.9.2 En lo que concierne al equipamiento y los aparatos sanitarios, los prototipos
+           de Escuelas Eficientes Integradas brindan una propuesta integral, en
+           concordancia con las exigencias regulatorias aplicables, como la eficiencia
+           energética. Por lo que la consideración del equipamiento propuesto para la
+           implementación de los prototipos de Escuelas Eficientes Integradas es
+           recomendable, pudiendo ajustarse en su tipo y/o valores técnicos en función
+           de la intervención y/o proyecto específico.
+
+5.9.10 Estructura e instalaciones
+
+5.9.10.1 Las instalaciones (eléctricas, sanitarias, mecánicas, comunicaciones y gas) de
+           los prototipos de Escuelas Eficientes Integradas son referenciales. La
+           implementación de los prototipos de Escuelas Eficientes Integradas debe
+           responder a los requerimientos de cada intervención y, a su vez, presentarse
+           compatibilizada. Considerando también lo señalado en la N.T. Criterios
+           Generales.
+
+                                                                                                                                                    49 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+5.9.10.2 Las instalaciones señaladas en los prototipos de Escuelas Eficientes
+          Integradas no son limitativas, pudiendo considerar otros tipos de instalaciones
+          adicionales según lo requiera el proyecto y/o la intervención.
+
+5.9.10.3 La propuesta estructural de los prototipos de Escuelas Eficientes Integradas
+          es referencial. Para la implementación de los prototipos de Escuelas Eficientes
+          Integradas en relación con la propuesta estructural debe responder a lo
+          señalado en el RNE y la N.T. Criterios Generales. Por lo que los elementos
+          estructurales podrían variar de acuerdo a las características del tipo de suelo,
+          las características del relieve topográfico sobre el cual se ubique su
+          emplazamiento, entre otros, requiriéndose analizar lo dispuesto y/o realizar el
+          diseño estructural correspondiente durante la elaboración del expediente
+          técnico por parte del especialista.
+
+5.9.10.4 En caso de articulación con edificaciones existentes, se deben identificar los
+           tipos de instalaciones (sanitarias, eléctricas, electromecánicas, especiales,
+           drenaje pluvial u otras) y la compatibilidad de los mismos con los señalados
+           en los prototipos de Escuelas Eficientes Integradas.
+
+5.9.11 Materiales
+
+5.9.11.1 Los materiales señalados en los prototipos de Escuelas Eficientes Integradas
+           son referenciales, pudiendo variar en su implementación, siempre que se
+           cumpla con la normatividad vigente.
+
+5.9.11.2 Los materiales indicados en los prototipos de Escuelas Eficientes Integradas
+           constituyen una propuesta integral, de acuerdo con las demandas técnicas
+           que cada tipo de ambiente exige, así como también el MPF en su conjunto,
+           por lo que su elección es recomendada, sin perjuicio de lo señalado en las
+           normas técnicas de infraestructura educativa.
+
+5.9.11.3 La implementación de los prototipos de Escuelas Eficientes Integradas puede
+           considerar la variación de los materiales, tomando en cuenta, entre otros
+           factores, la disponibilidad y accesibilidad del material dentro del mercado y/o
+           localidad, zonificación de peligro sísmico, tomando en cuenta para su elección
+           el principio de optimización y sostenibilidad señalada en la N.T. Criterios
+           Generales.
+
+5.9.12 Metrados
+
+5.9.12.1 Los metrados señalados en los prototipos de Escuelas Eficientes Integradas se
+           desarrollan a nivel de proyecto, atendiendo partidas vinculadas a las
+           especialidades de arquitectura, estructuras e instalaciones eléctricas y
+           sanitarias. Para la implementación de los prototipos de Escuelas Eficientes
+           Integradas, los metrados deben atender al caso específico, considerando los
+           rangos de capacidad portante y profundidad de cimentación, entre otros.
+
+5.9.13 Uso de sistemas ecoeficientes
+
+5.9.13.1 Los prototipos de Escuelas Eficientes Integradas proponen prolongaciones de
+           techos y coberturas con el fin de disminuir la radiación solar directa en los
+           ambientes y, por lo tanto, evitar la transmitancia térmica. Su consideración
+           depende de la zona bioclimática, la orientación de la fachada y los ambientes
+
+                                                                                                                                                    50 de 55
+                                                GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                   INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+           a los que sirve, así como de la necesidad del caso específico.
+5.9.13.2 Por otro lado, los prototipos de Escuelas Eficientes Integradas proponen
+
+           luminarias LED de bajo consumo energético17 y griferías de bajo consumo de
+           agua18.
+5.9.13.3 La implementación de los prototipos de Escuelas Eficientes Integradas puede
+           considerar otras opciones tecnológicas de ahorro energético tales como
+           instalaciones con energía solar19 y/o instalaciones de energía eólica20, en
+           función de cada localidad, clima u otro factor del caso específico.
+6. PRECISIONES ADICIONALES
+6.1 El diseño de la infraestructura educativa debe considerar los estándares de
+       calidad21 que el Sector Educación emite, u otros documentos aplicables, en cuanto
+       a la elección de materiales, acabados, mobiliario, equipamiento, los programas
+       arquitectónicos mínimos, entre otros aspectos, siendo la presente guía un
+       documento complementario a aquellos.
+6.2 La presente guía puede aplicarse de manera referencial en el desarrollo de
+       proyectos de infraestructura de instituciones educativas privadas.
+
+6.3 Las consultas de carácter técnico sobre el diseño y/o parámetros empleados en
+       los modelos y/o prototipos de Escuelas Eficientes Integradas se canalizan a través
+       del correo: diplan1@minedu.gob.pe
+
+17 Según lo dispuesto en la N.T. Criterios Generales.
+18 Según lo dispuesto en la Norma Técnica A.010, Condiciones Generales de Diseño del RNE.
+19 Tomando como referencia la Norma EM.080, Instalaciones con Energía Solar del RNE.
+20 Según lo señalado en la Norma EM.090, Instalaciones con Energía Eólica del RNE.
+21 Reglamento del Decreto Legislativo n.º 1252, Decreto Legislativo que crea el Sistema Nacional de Programación
+Multianual y Gestión de Inversiones, aprobado con Decreto Supremo n.° 140-2026-EF.
+
+                                                                                                                                                    51 de 55
+                                              GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                 INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                             SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+  ANEXO N.° 1. Planteamiento General de las Escuelas Eficientes
+        Integradas en terrenos con características particulares
+
+Figura n.° 1. Emplazamiento de EEI del nivel Inicial (Ciclo II) con tres aulas22, en
+                                     terrenos de forma irregular
+
+                   MÓDULO ADMINISTRATIVO                                          MÓDULO DE AULAS DE INICIAL
+
+MÓDULO DE ALMACÉN  MÓDULO DE PSICOMOTRICIDAD + AULA                                 MÓDULO DE
+                                                                                  ALIMENTACIÓN
+
+                                                          ÁREA DE INGRESO
+
+Fuente: Informe n.° 1125-2026-MINEDU/VMGI-DIGEIE-DIPLAN
+22 Propuesta elaborada en concordancia con el numeral 5.1.4 de la presente Guía.
+
+                                                                                                              52 de 55
+                                            GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                               INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                            SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Figura n.° 2. Emplazamiento de EEI del nivel Inicial (Ciclo II) con dos aulas, en
+                                  terrenos con cuerpos de agua
+
+                   MÓDULO DE AULAS DE INICIAL
+
+MÓDULO DE ALMACÉN  MÓDULO DE                             MÓDULO DE
+
+                   PSICOMOTRICIDAD ALIMENTACIÓN
+
+Fuente: Informe n.° 1125-2026-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                    53 de 55
+                                            GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                               INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                            SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Figura n.° 3. Emplazamiento de EEI del nivel Inicial (Ciclo II) con dos aulas, en
+                                    terrenos de gran extensión
+
+                                                                                                                            MÓDULO DE AULAS DE INICIAL
+
+MÓDULO DE ALMACÉN                                                                                                           MÓDULO DE  MÓDULO DE
+
+                                                                                                                            PSICOMOTRICIDAD ALIMENTACIÓN
+
+                                                                                                                   ÁREA DE
+                                                                                                                   INGRESO
+
+Fuente: Informe n.° 1125-2026-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                                                                                                                          54 de 55
+                                               GUÍA “CRITERIOS GENERALES DE DISEÑO PARA ESCUELAS EFICIENTES
+                                                  INTEGRADAS DE LOS NIVELES EDUCATIVOS DE INICIAL, PRIMARIA Y
+                                                               SECUNDARIA DE LA EDUCACIÓN BÁSICA REGULAR”
+
+Figura n.° 4. Emplazamiento de EEI del nivel Primaria con seis aulas, en terrenos
+                                      con pendiente pronunciada
+
+Fuente: Informe n.° 1125-2026-MINEDU/VMGI-DIGEIE-DIPLAN
+
+                                                         55 de 55
+
