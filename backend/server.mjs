@@ -22,6 +22,9 @@ const COLLABORA_URL = (env.COLLABORA_URL || 'http://127.0.0.1:9980').replace(/\/
 const WOPI_BASE = (env.WOPI_BASE || 'http://127.0.0.1:5183').replace(/\/+$/, '');
 const MAX_MB = Number(env.MAX_MB) || 50;
 const TOKEN_TTL_HOURS = Number(env.TOKEN_TTL_HOURS) || 10;
+// Interfaz de Collabora (ui_defaults). Barra compacta y sin panel lateral: menos mensajes por
+// clic entre servidor y navegador, que es lo que más se nota con latencia alta.
+const COLLABORA_UI_DEFAULTS = env.COLLABORA_UI_DEFAULTS ?? 'UIMode=compact;SavedUIState=false;SpreadsheetSidebar=false';
 const FRONTEND_DIR = path.resolve(ROOT, env.FRONTEND_DIR || 'frontend/dist/frontend/browser');
 
 const FILES_DIR = path.join(STORAGE_DIR, 'files');
@@ -351,7 +354,7 @@ async function handleApi(req, res, url) {
     const wopiSrc = `${WOPI_BASE}/wopi/files/${f.id}`;
     const sep = action.includes('?') ? (/[?&]$/.test(action) ? '' : '&') : '?';
     return sendJson(res, 200, {
-      actionUrl: `${action}${sep}WOPISrc=${encodeURIComponent(wopiSrc)}&lang=es&closebutton=1`,
+      actionUrl: `${action}${sep}WOPISrc=${encodeURIComponent(wopiSrc)}&lang=es&closebutton=1${COLLABORA_UI_DEFAULTS ? `&ui_defaults=${encodeURIComponent(COLLABORA_UI_DEFAULTS)}` : ''}`,
       accessToken: token,
       accessTokenTtl: ttl,
       userId,
