@@ -1,0 +1,209 @@
+import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
+import { Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
+import { Adjunto } from '../models';
+
+interface ListResponse {
+  adjuntos: Adjunto[];
+  maxMb: number;
+  maximo: number;
+  extensiones: string[];
+}
+
+/** Subida en curso (o fallida) que todavía no está en la lista. */
+export interface Upload {
+  key: number;
+  nombre: string;
+  progreso: number; // 0–100
+  error?: string;
+}
+
+/** Resultado de una subida: el adjunto, o el motivo por el que no se subió. */
+export type UploadResult = { ok: true; adjunto: Adjunto } | { ok: false; error: string };
+
+const POLL_MS = 2500; // mientras haya archivos convirtiéndose a texto o analizándose
+const EN_CURSO = new Set(['en-cola', 'analizando']);
+
+/** Clase de un archivo por su extensión (para el ícono, antes de que el servidor responda). */
+export function claseDe(nombre: string): Adjunto['clase'] {
+  const ext = nombre.split('.').pop()?.toLowerCase() ?? '';
+  if (ext === 'pdf') return 'pdf';
+  if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) return 'imagen';
+  if (['xlsx', 'xlsm', 'xls', 'ods', 'csv'].includes(ext)) return 'hoja';
+  if (['docx', 'doc', 'odt', 'rtf', 'pptx', 'odp'].includes(ext)) return 'documento';
+  return 'texto';
+}
+
+/**
+ * Archivos que el usuario le pasa a la IA para el Excel abierto (PDF, imágenes, Excel, Word…), suban
+ * por la pestaña Archivos o por el chat. Una instancia por editor; `use(idExcel)` cambia de Excel.
+ */
+@Injectable()
+export class AttachmentsService implements OnDestroy {
+  private readonly http = inject(HttpClient);
+
+  readonly items = signal<Adjunto[]>([]);
+  readonly uploads = signal<Upload[]>([]);
+  readonly maxMb = signal(25);
+  readonly maxCount = signal(40);
+  readonly extensions = signal<string[]>([]);
+  readonly loadError = signal('');
+
+  /** Para el atributo `accept` del selector de archivos. */
+  readonly accept = computed(() =>
+    this.extensions()
+      .map((e) => '.' + e)
+      .join(','),
+  );
+  /** Archivos que la IA ya puede leer. */
+  readonly readyCount = computed(() => this.items().filter((a) => a.estado === 'listo').length);
+  /** Archivos cuyo análisis para la ficha sigue en curso. */
+  readonly analyzing = computed(
+    () =>
+      this.items().filter(
+        (a) => a.estado === 'procesando' || EN_CURSO.has(a.analisis?.estado ?? ''),
+      ).length,
+  );
+  /** Cambia cada vez que termina un análisis (para recargar la propuesta de llenado). */
+  readonly analysisKey = computed(() =>
+    this.items()
+      .filter((a) => a.analisis?.estado === 'listo')
+      .map((a) => a.id)
+      .join(','),
+  );
+
+  private fileId: string | null = null;
+  private poll = 0;
+  private nextKey = 0;
+
+  get excelId() {
+    return this.fileId;
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.poll);
+  }
+
+  use(fileId: string | null) {
+    if (fileId === this.fileId) return;
+    this.fileId = fileId;
+    this.items.set([]);
+    this.uploads.set([]);
+    clearTimeout(this.poll);
+    if (fileId) this.refresh();
+  }
+
+  url(a: { id: string }) {
+    return `${this.base()}/${encodeURIComponent(a.id)}`;
+  }
+
+  find(id: string | null) {
+    return id ? (this.items().find((a) => a.id === id) ?? null) : null;
+  }
+
+  refresh() {
+    const id = this.fileId;
+    if (!id) return;
+    this.http.get<ListResponse>(this.base()).subscribe({
+      next: (r) => {
+        if (id !== this.fileId) return;
+        this.items.set(r.adjuntos);
+        this.maxMb.set(r.maxMb);
+        this.maxCount.set(r.maximo);
+        this.extensions.set(r.extensiones);
+        this.loadError.set('');
+        this.schedulePoll();
+      },
+      error: () => {
+        this.loadError.set('No se pudo cargar la lista de archivos.');
+        this.schedulePoll(true);
+      },
+    });
+  }
+
+  /** Sube varios archivos (sin esperar). */
+  upload(files: Iterable<File>, origen: Adjunto['origen'] = 'archivos') {
+    for (const file of files) void this.uploadOne(file, origen);
+  }
+
+  remove(a: Adjunto) {
+    this.items.update((l) => l.filter((x) => x.id !== a.id));
+    this.http.delete(this.url(a)).subscribe({ error: () => this.refresh() });
+  }
+
+  /** Vuelve a extraer los datos del archivo para la ficha. */
+  reanalyze(a: Adjunto) {
+    this.patch(a.id, { analisis: { estado: 'en-cola' } });
+    this.http.post(`${this.url(a)}/analizar`, {}).subscribe({
+      next: () => this.schedulePoll(),
+      error: () => this.refresh(),
+    });
+  }
+
+  dismissUpload(key: number) {
+    this.uploads.update((l) => l.filter((u) => u.key !== key));
+  }
+
+  /** Sube un archivo; la promesa nunca falla: devuelve el adjunto o el motivo del error. */
+  uploadOne(file: File, origen: Adjunto['origen'] = 'archivos'): Promise<UploadResult> {
+    const id = this.fileId;
+    if (!id) return Promise.resolve({ ok: false, error: 'No hay un Excel abierto' });
+    const key = this.nextKey++;
+    const patch = (cambio: Partial<Upload>) =>
+      this.uploads.update((l) => l.map((u) => (u.key === key ? { ...u, ...cambio } : u)));
+    this.uploads.update((l) => [...l, { key, nombre: file.name, progreso: 0 }]);
+    const fallo = (error: string): UploadResult => {
+      patch({ error });
+      return { ok: false, error };
+    };
+
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+    if (this.extensions().length && !this.extensions().includes(ext)) {
+      return Promise.resolve(fallo(`Formato no admitido (.${ext})`));
+    }
+    if (file.size > this.maxMb() * 1024 * 1024) {
+      return Promise.resolve(fallo(`Supera ${this.maxMb()} MB`));
+    }
+
+    const fd = new FormData();
+    fd.append('file', file, file.name);
+    return new Promise((resolve) => {
+      this.http
+        .post<Adjunto>(`${this.base()}?origen=${origen}`, fd, {
+          reportProgress: true,
+          observe: 'events',
+        })
+        .subscribe({
+          next: (ev) => {
+            if (ev.type === HttpEventType.UploadProgress && ev.total) {
+              patch({ progreso: Math.round((100 * ev.loaded) / ev.total) });
+            } else if (ev.type === HttpEventType.Response && ev.body) {
+              this.dismissUpload(key);
+              if (id === this.fileId) {
+                this.items.update((l) => [...l, ev.body!]);
+                // El análisis se encola después de responder: volver a preguntar aunque aún no figure.
+                this.schedulePoll(false, true);
+              }
+              resolve({ ok: true, adjunto: ev.body });
+            }
+          },
+          error: (err: HttpErrorResponse) => resolve(fallo(err.error?.error || 'No se pudo subir')),
+        });
+    });
+  }
+
+  private patch(id: string, cambio: Partial<Adjunto>) {
+    this.items.update((l) => l.map((a) => (a.id === id ? { ...a, ...cambio } : a)));
+  }
+
+  // Conversión a texto y análisis corren en el servidor: preguntar hasta que terminen.
+  private schedulePoll(retry = false, always = false) {
+    clearTimeout(this.poll);
+    if (retry || always || this.analyzing()) {
+      this.poll = window.setTimeout(() => this.refresh(), retry ? POLL_MS * 4 : POLL_MS);
+    }
+  }
+
+  private base() {
+    return `/api/files/${encodeURIComponent(this.fileId ?? '')}/adjuntos`;
+  }
+}

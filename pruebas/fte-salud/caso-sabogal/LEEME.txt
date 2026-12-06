@@ -1,0 +1,24 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE SALUD (no es un documento oficial)
+
+Caso: MEJORAMIENTO Y AMPLIACIÓN DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD JOSÉ SABOGAL - I-3 DEL DISTRITO DE JOSÉ SABOGAL - PROVINCIA DE SAN MARCOS - DEPARTAMENTO DE CAJAMARCA
+Plantilla: FTE Salud (fte-salud). Códigos reales para las fórmulas: RENIPRESS 00004500 (ES), vinculados
+00004497, 00004498, 00004496, 00004495, 00004499; zona sanitaria 00004501 (UBIGEO 061001); sector 061007.
+
+Qué debería llenar:
+  Sección A: todo el ES / no se duplica / es PE 12 h: Sí / partida a nombre del GORE / cumple disposiciones terreno en uso /
+             terreno destinado a salud
+  B-F: I5 MEJORAMIENTO Y AMPLIACIÓN; C69 = 00004500; D1-D3 (GOBIERNOS REGIONALES); E1.1.1 localidades y coordenadas,
+       SIERRA / RURAL; E1.1.2 tasa 0.85 %; E1.1.3.2 producción 2021-2025 (02); E1.1.3.3 y E1.1.3.4 (04);
+       E1.2 problema; E1.3 objetivo, indicador "Población atendida" 8 640 -> 11 350, acciones A y B; E2.1 meses;
+       E2.4.1 ambientes (07); E2.4.4.2 costos (07); E2.4.4.3 inicio 01/10/2027, meses, 12; E2.4.4.5 O&M; E3; F1 viable.
+  Sección G: RIS Estructurada; zona 061001; sector 061007; G1.2 RENIPRESS 00004500 y su población por
+       edades (02); G1.3 los 5 vinculados con su población; G2.1 referencias (03); G2.3 cartera; G2.4; G2.5 morbilidad
+       (SOLO en la imagen del 03); G3 atenciones de medicina general.
+  Sección H: ambientes y grado de seguridad (04).  Sección I: PMF (07).  Sección J: terreno y peligros (05/06).
+  Alt 2: sistema no convencional, costo S/ 15 284 600.
+
+Conflictos a propósito:
+  1. Población del área de influencia: 11 350 (suma del Excel 02 y resumen 01) vs 11 420 (oficio 03).
+  2. Costo de infraestructura: S/ 7 996 200 (detalle 07) vs S/ 8 046 200 (resumen 01).
+  3. Inicio de la obra: 01/10/2027 (07) vs "noviembre de 2027" (01).
+Costo total de inversión: S/ 12,283,550.00.

@@ -1,0 +1,69 @@
+<header class="head">
+  <span class="logo"><app-icon name="sparkle" [filled]="true" /></span>
+  <div class="titles">
+    <h2>Asistente con IA</h2>
+    @if (store.template(); as t) {
+      <p [title]="t.nombre">{{ t.nombreCorto }} · guía y chat campo por campo</p>
+    } @else {
+      <p>Guía y chat para llenar la ficha campo por campo</p>
+    }
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button
+    role="tab"
+    [class.on]="store.tab() === 'guia'"
+    [attr.aria-selected]="store.tab() === 'guia'"
+    (click)="store.tab.set('guia')"
+  >
+    <app-icon name="book" /> Guía
+  </button>
+  <button
+    role="tab"
+    [class.on]="store.tab() === 'chat'"
+    [attr.aria-selected]="store.tab() === 'chat'"
+    (click)="store.tab.set('chat')"
+  >
+    <app-icon name="chat" /> Chat
+    @if (chat.thinking()) {
+      <span class="dot" title="La IA está respondiendo"></span>
+    }
+  </button>
+  <button
+    role="tab"
+    [class.on]="store.tab() === 'archivos'"
+    [attr.aria-selected]="store.tab() === 'archivos'"
+    (click)="store.tab.set('archivos')"
+  >
+    <app-icon name="folder" /> Archivos
+    @if (files.items().length) {
+      <span class="count">{{ files.items().length }}</span>
+    }
+  </button>
+</nav>
+
+@if (store.tab() !== 'archivos' && store.field(); as f) {
+  <app-field-card [field]="f" [section]="store.section()" (dismiss)="store.clear()" />
+}
+
+<div class="content">
+  @switch (store.tab()) {
+    @case ('guia') {
+      <app-guide-tab />
+    }
+    @case ('chat') {
+      <app-chat-tab />
+    }
+    @case ('archivos') {
+      <app-files-tab />
+    }
+  }
+</div>
+
+@if (fill.open()) {
+  <app-fill-review />
+}
+
+<app-file-preview />
+<app-source-viewer />

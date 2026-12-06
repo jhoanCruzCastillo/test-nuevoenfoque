@@ -1,0 +1,197 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(15 10 30 / 0.62);
+  animation: fade 0.15s ease-out;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 100%);
+  height: min(92vh, 100%);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  outline: none;
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ico {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--ai-soft);
+  color: #1d63c9;
+  font-size: 17px;
+}
+
+.ico[data-clase='pdf'] {
+  background: #fdecec;
+  color: #c62828;
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.titles h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titles p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--ai-soft);
+  color: var(--ai-strong);
+}
+
+.view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: #2b2738;
+}
+
+.view.pdf {
+  display: block;
+  overflow: hidden;
+  background: #525659;
+}
+
+/* Centrada y entera dentro del área (un porcentaje en max-height no se resuelve en una fila auto). */
+.view img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  object-fit: contain;
+}
+
+.view.text {
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* Sobre un texto, las flechas van abajo para no tapar las líneas. */
+.view.text .nav {
+  top: auto;
+  bottom: 16px;
+  transform: none;
+}
+
+.view iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--text);
+  font-size: 20px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.nav:hover {
+  background: #fff;
+  color: var(--ai-strong);
+}
+
+.prev {
+  left: 12px;
+}
+
+.next {
+  right: 12px;
+}
+
+/* Sobre el PDF, las flechas van abajo para no tapar la barra del visor. */
+.view.pdf .nav {
+  top: auto;
+  bottom: 16px;
+  transform: none;
+}
+
+.view.pdf .next {
+  right: 28px;
+}
+
+.summary {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.summary app-icon {
+  margin-top: 1px;
+  color: var(--ai);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -10,7 +10,9 @@
       "archivo": "fuentes/minedu/1_FORMATO_FTE_EBR_MINEDU_2.xlsx",
       "texto": null,
       "uso": "Plantilla oficial. De aquí salen los campos, listas desplegables y reglas de ficha-ebr/campos.json.",
-      "secciones": ["*"]
+      "secciones": [
+        "*"
+      ]
     },
     {
       "id": "instructivo-fte",
@@ -20,7 +22,9 @@
       "archivo": "fuentes/minedu/2_INSTRUCTIVO_FTE_EBR_MINEDU_1.pdf",
       "texto": "texto/2_INSTRUCTIVO_FTE_EBR_MINEDU_1.txt",
       "uso": "Fuente principal: qué va en cada numeral (1 a 25) y sus anexos 01–09. Dividido por numeral en ficha-ebr/instructivo/.",
-      "secciones": ["*"]
+      "secciones": [
+        "*"
+      ]
     },
     {
       "id": "informe-fte",
@@ -30,7 +34,9 @@
       "archivo": "fuentes/minedu/3_INFORME-FTE_EBR_MINEDU_1.pdf",
       "texto": "texto/3_INFORME-FTE_EBR_MINEDU_1.txt",
       "uso": "Explica el porqué de cada parte de la ficha, alcance y tipologías.",
-      "secciones": ["*"]
+      "secciones": [
+        "*"
+      ]
     },
     {
       "id": "ejemplo-fte",
@@ -40,7 +46,9 @@
       "archivo": "fuentes/minedu/4_EJEMPLO_LENADO_FTE_EBR_MINEDU.pdf",
       "texto": "texto/4_EJEMPLO_LENADO_FTE_EBR_MINEDU.txt",
       "uso": "Ficha completa de un caso real: sirve para ver valores típicos campo por campo.",
-      "secciones": ["*"]
+      "secciones": [
+        "*"
+      ]
     },
     {
       "id": "ejemplo-fte-2026",
@@ -51,7 +59,9 @@
       "archivo": "fuentes/minedu/Ejemplo_llenado_FTE_EBR_2026.pdf",
       "texto": "texto/Ejemplo_llenado_FTE_EBR_2026.txt",
       "uso": "Ejemplo más reciente publicado por el MINEDU.",
-      "secciones": ["*"]
+      "secciones": [
+        "*"
+      ]
     },
     {
       "id": "capacitacion-fte-1",
@@ -62,7 +72,17 @@
       "archivo": "fuentes/minedu/Capacitacion_FTE_EBR_v03_parte1.pdf",
       "texto": "texto/Capacitacion_FTE_EBR_v03_parte1.txt",
       "uso": "Explicación del llenado de la versión 03 de la ficha: aspectos generales, alineamiento, diagnóstico.",
-      "secciones": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+      "secciones": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
     },
     {
       "id": "capacitacion-fte-2",
@@ -73,7 +93,19 @@
       "archivo": "fuentes/minedu/Capacitacion_FTE_EBR_v03_parte2.pdf",
       "texto": "texto/Capacitacion_FTE_EBR_v03_parte2.txt",
       "uso": "Explicación del llenado: mercado, análisis técnico, costos, evaluación, sostenibilidad.",
-      "secciones": ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+      "secciones": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
     },
     {
       "id": "anexo02-clasificador",
@@ -84,7 +116,12 @@
       "archivo": "fuentes/mef/Anexo02_Clasificador_responsabilidad_funcional_RD003-2022.pdf",
       "texto": "texto/Anexo02_Clasificador_responsabilidad_funcional_RD003-2022.txt",
       "uso": "Función, división funcional, grupo funcional, servicio, tipología e indicador de brecha (numerales 2 y 4).",
-      "secciones": ["2", "4", "4.1", "4.2"]
+      "secciones": [
+        "2",
+        "4",
+        "4.1",
+        "4.2"
+      ]
     },
     {
       "id": "anexo11-parametros",
@@ -95,7 +132,13 @@
       "archivo": "fuentes/mef/Anexo11_Parametros_evaluacion_social.pdf",
       "texto": "texto/Anexo11_Parametros_evaluacion_social.txt",
       "uso": "Tasa social de descuento, factores de corrección (precios sociales), valor social del tiempo (numeral 17).",
-      "secciones": ["16.4", "17", "17.1", "17.2", "17.3"]
+      "secciones": [
+        "16.4",
+        "17",
+        "17.1",
+        "17.2",
+        "17.3"
+      ]
     },
     {
       "id": "precios-sociales",
@@ -105,7 +148,9 @@
       "archivo": "fuentes/mef/Aplicativo_precios_sociales.xlsx",
       "texto": null,
       "uso": "Hoja para convertir costos a precios sociales (numeral 17.2).",
-      "secciones": ["17.2"]
+      "secciones": [
+        "17.2"
+      ]
     },
     {
       "id": "guia-ex-ante",
@@ -116,7 +161,19 @@
       "archivo": "fuentes/mef/Guia_General_Ex_Ante_InviertePe.pdf",
       "texto": "texto/Guia_General_Ex_Ante_InviertePe.txt",
       "uso": "Metodología: diagnóstico, problema, árbol de causas y efectos, alternativas, demanda/oferta, costos, evaluación social, sostenibilidad.",
-      "secciones": ["6", "7", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+      "secciones": [
+        "6",
+        "7",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ]
     },
     {
       "id": "lineamientos-pred",
@@ -126,7 +183,12 @@
       "archivo": "fuentes/mef/Lineamientos_PRED_redes.pdf",
       "texto": "texto/Lineamientos_PRED_redes.txt",
       "uso": "Cuando el proyecto interviene varias instituciones educativas como red de servicios.",
-      "secciones": ["1.1", "5", "6", "14"]
+      "secciones": [
+        "1.1",
+        "5",
+        "6",
+        "14"
+      ]
     },
     {
       "id": "saneamiento",
@@ -136,7 +198,15 @@
       "archivo": "fuentes/mef/Infografia_saneamiento_fisico_legal.pdf",
       "texto": "texto/Infografia_saneamiento_fisico_legal.txt",
       "uso": "Qué documentos acreditan la disponibilidad del terreno (numeral 9).",
-      "secciones": ["9", "9.1", "9.2", "9.2.1", "9.2.2", "9.2.3", "9.2.4"]
+      "secciones": [
+        "9",
+        "9.1",
+        "9.2",
+        "9.2.1",
+        "9.2.2",
+        "9.2.3",
+        "9.2.4"
+      ]
     },
     {
       "id": "reglamento-2026",
@@ -147,7 +217,9 @@
       "archivo": "fuentes/normas-2026/DS_140-2026-EF_Reglamento_DLeg1252.pdf",
       "texto": "texto/DS_140-2026-EF_Reglamento_DLeg1252.txt",
       "uso": "Marco legal vigente de Invierte.pe: fases, órganos (OPMI, UF, UEI), fichas técnicas.",
-      "secciones": ["3"]
+      "secciones": [
+        "3"
+      ]
     },
     {
       "id": "reglamento-2026-presentacion",
@@ -158,7 +230,9 @@
       "archivo": "fuentes/normas-2026/MEF_presentacion_nuevo_reglamento_20260724.pdf",
       "texto": "texto/MEF_presentacion_nuevo_reglamento_20260724.txt",
       "uso": "Qué cambió frente al reglamento de 2018.",
-      "secciones": ["3"]
+      "secciones": [
+        "3"
+      ]
     },
     {
       "id": "comunicado-20260922",
@@ -180,7 +254,11 @@
       "archivo": "fuentes/minedu/RM_387-2026-MINEDU_indicadores_brecha.pdf",
       "texto": "texto/RM_387-2026-MINEDU_indicadores_brecha.txt",
       "uso": "Indicadores de brecha vigentes (numerales 4.2 y 4.3). El instructivo aún cita la R.M. 417-2023, ya derogada.",
-      "secciones": ["4", "4.2", "4.3"]
+      "secciones": [
+        "4",
+        "4.2",
+        "4.3"
+      ]
     },
     {
       "id": "fichas-indicadores",
@@ -197,7 +275,10 @@
         "texto/Indicador_05-brecha-calidad-basica-alternativa-F.txt"
       ],
       "uso": "Definición, método de cálculo, unidad de medida y fuente de cada indicador de brecha de calidad.",
-      "secciones": ["4.2", "4.3"]
+      "secciones": [
+        "4.2",
+        "4.3"
+      ]
     },
     {
       "id": "nt-indicadores",
@@ -207,7 +288,10 @@
       "archivo": "fuentes/minedu/NT_SEBR_02_indicadores_brecha.pdf",
       "texto": "texto/NT_SEBR_02_indicadores_brecha.txt",
       "uso": "Cálculo de brechas de cobertura y calidad.",
-      "secciones": ["4.2", "4.3"]
+      "secciones": [
+        "4.2",
+        "4.3"
+      ]
     },
     {
       "id": "diagnostico-brechas",
@@ -218,7 +302,9 @@
       "archivo": "fuentes/minedu/Diagnostico_brechas_PMI_2028-2030.pdf",
       "texto": "texto/Diagnostico_brechas_PMI_2028-2030.txt",
       "uso": "Valores de los indicadores de brecha por departamento: año base y valor (numeral 4.2).",
-      "secciones": ["4.2"]
+      "secciones": [
+        "4.2"
+      ]
     },
     {
       "id": "pmi-2027-2029",
@@ -229,7 +315,9 @@
       "archivo": "fuentes/minedu/PMI_2027-2029.pdf",
       "texto": "texto/PMI_2027-2029.txt",
       "uso": "Criterios de priorización y cartera del sector.",
-      "secciones": ["4"]
+      "secciones": [
+        "4"
+      ]
     },
     {
       "id": "rm-129-2026",
@@ -240,7 +328,9 @@
       "archivo": "fuentes/minedu/RM_00129-2026-MINEDU.pdf",
       "texto": "texto/RM_00129-2026-MINEDU.txt",
       "uso": "Aprobación del PMI y criterios de priorización.",
-      "secciones": ["4"]
+      "secciones": [
+        "4"
+      ]
     },
     {
       "id": "guia-bloques-eficientes",
@@ -251,7 +341,11 @@
       "archivo": "fuentes/minedu/Guia_bloques_eficientes_EBR_2026.pdf",
       "texto": "texto/Guia_bloques_eficientes_EBR_2026.txt",
       "uso": "Propuesta técnica de aulas y ambientes (numeral 15).",
-      "secciones": ["15", "15.1", "15.2"]
+      "secciones": [
+        "15",
+        "15.1",
+        "15.2"
+      ]
     },
     {
       "id": "criterios-escuelas-eficientes",
@@ -262,7 +356,13 @@
       "archivo": "fuentes/minedu/Criterios_diseno_escuelas_eficientes_integradas_2026.pdf",
       "texto": "texto/Criterios_diseno_escuelas_eficientes_integradas_2026.txt",
       "uso": "Criterios de diseño de infraestructura: terreno, ambientes, áreas (numerales 8.2 y 15).",
-      "secciones": ["8.2", "8.2.1", "8.2.3", "8.2.4", "15"]
+      "secciones": [
+        "8.2",
+        "8.2.1",
+        "8.2.3",
+        "8.2.4",
+        "15"
+      ]
     },
     {
       "id": "rsg-096-2017",
@@ -272,7 +372,59 @@
       "archivo": "fuentes/minedu/RSG_096-2017-MINEDU.pdf",
       "texto": null,
       "uso": "Definiciones del numeral 5 y 6. El PDF es escaneado (sin texto); las definiciones están citadas en el instructivo.",
-      "secciones": ["5", "6"]
+      "secciones": [
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "salud-formato-fte",
+      "titulo": "Formato de la FTE para establecimientos de salud de 12 horas con rol puerta de entrada (Excel con macros)",
+      "emisor": "MINSA – OPMI",
+      "norma": "FTE ES Puerta de Entrada, julio 2025",
+      "archivo": "fuentes/minsa/1_FORMATO_FTE_ES_Puerta_de_Entrada.xlsm",
+      "texto": null,
+      "uso": "Plantilla oficial (secciones A a J). De aquí salen los campos de plantillas/fte-salud.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "salud-instructivo-fte",
+      "titulo": "Instructivo de la FTE para establecimientos de salud de 12 horas con rol puerta de entrada",
+      "emisor": "MINSA – OPMI",
+      "norma": "Instructivo FTE ES Puerta de Entrada, julio 2025",
+      "archivo": "fuentes/minsa/2_INSTRUCTIVO_FTE_ES_Puerta_de_Entrada.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_ES_Puerta_de_Entrada.txt",
+      "uso": "Fuente principal: qué va en cada sección (A a J) y sus anexos 01-09 (RIS, diagnóstico de infraestructura, PMF, UPS, equipamiento, saneamiento, terreno, EVAR).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "salud-aprobacion-fte",
+      "titulo": "Oficio e Informe de aprobación de la modificación de la FTE puerta de entrada (OPMI MINSA, julio 2025)",
+      "emisor": "MINSA – OGPPM/OPMI",
+      "norma": "Oficio N° D001762-2025-OGPPM-MINSA e Informe N° D001087-2025-OGPPM-OPMI-MINSA",
+      "archivo": "fuentes/minsa/3_APROBACION_FTE_ES_Puerta_de_Entrada.pdf",
+      "texto": "texto/3_APROBACION_FTE_ES_Puerta_de_Entrada.txt",
+      "uso": "Alcance de la FTE (mejoramiento, ampliación, recuperación; monto tope), sustento y cambios de la versión 2025.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "salud-reglamento-ris",
+      "titulo": "Reglamento de la Ley N° 30885 que establece la conformación y funcionamiento de las Redes Integradas de Salud (RIS)",
+      "emisor": "MINSA",
+      "norma": "D.S. N° 019-2020-SA",
+      "archivo": "fuentes/minsa/Reglamento_Ley_30885.PDF",
+      "texto": "texto/Reglamento_Ley_30885_RIS.txt",
+      "uso": "Qué es una RIS, roles de los establecimientos (puerta de entrada, zona y área sanitaria), conformación.",
+      "secciones": [
+        "A",
+        "G"
+      ]
     }
   ],
   "pendientes": [
@@ -290,6 +442,16 @@
       "titulo": "Padrón de instituciones educativas (ESCALE)",
       "url": "https://escale.minedu.gob.pe/padron-de-iiee",
       "motivo": "Consulta en línea por código de local; la ficha ya trae una hoja Padron_web."
+    },
+    {
+      "titulo": "Documentos de salud del MEF que bloquean descargas automáticas (bajar a mano a fuentes/minsa/)",
+      "urls": [
+        "https://www.mef.gob.pe/contenidos/inv_publica/docs/ficha_tecnica/salud/03_INFORME_000261_2025_OGPPM_OPMI.pdf",
+        "https://www.mef.gob.pe/contenidos/inv_publica/docs/capacitaciones/2025/Capacitacion_2025_08_26.pdf",
+        "https://mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/RM/25_RM_MINSA.pdf",
+        "https://mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/formato/25_FORMATO_SALUD.pdf"
+      ],
+      "nota": "También: NTS N° 113-MINSA/DGIEM-V.01 consolidada (RM 637-2024/MINSA), RM 391-2020/MINSA (cartera puerta de entrada) y RM 625-2026/MINSA (NTS 249, cartera de servicios)."
     }
   ]
 }

@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ApiService, FileItem } from './api.service';
-import { Editor } from './editor';
-import { FilesView } from './file-list';
-import { prefs } from './prefs';
+import { ApiService, FileItem } from './core/api.service';
+import { Editor } from './features/editor/editor';
+import { FilesView } from './features/files/file-list';
+import { prefs } from './core/prefs';
 
 @Component({
   selector: 'app-root',
@@ -27,11 +27,19 @@ import { prefs } from './prefs';
           </div>
           <div class="top-right">
             @if (userName() && !editingName()) {
-              <span class="me">Editas como <strong>{{ userName() }}</strong></span>
+              <span class="me"
+                >Editas como <strong>{{ userName() }}</strong></span
+              >
               <button class="link" (click)="editingName.set(true)">Cambiar</button>
             }
             <span class="status" [class.ok]="collaboraOk()" [class.bad]="collaboraOk() === false">
-              {{ collaboraOk() === null ? 'Comprobando editor…' : collaboraOk() ? 'Editor disponible' : 'Editor no disponible' }}
+              {{
+                collaboraOk() === null
+                  ? 'Comprobando editor…'
+                  : collaboraOk()
+                    ? 'Editor disponible'
+                    : 'Editor no disponible'
+              }}
             </span>
           </div>
         </header>
@@ -40,11 +48,23 @@ import { prefs } from './prefs';
           <form class="name-card" (ngSubmit)="saveName()">
             <label for="name">¿Con qué nombre te verán los demás mientras editas?</label>
             <div class="row">
-              <input id="name" name="name" [(ngModel)]="nameDraft" maxlength="60" placeholder="Tu nombre" autocomplete="name" required />
-              <button class="btn primary" type="submit" [disabled]="!nameDraft.trim()">Continuar</button>
+              <input
+                id="name"
+                name="name"
+                [(ngModel)]="nameDraft"
+                maxlength="60"
+                placeholder="Tu nombre"
+                autocomplete="name"
+                required
+              />
+              <button class="btn primary" type="submit" [disabled]="!nameDraft.trim()">
+                Continuar
+              </button>
             </div>
             @if (current()) {
-              <p class="hint">Después de esto se abre <strong>{{ current()!.name }}</strong>.</p>
+              <p class="hint">
+                Después de esto se abre <strong>{{ current()!.name }}</strong>.
+              </p>
             }
           </form>
         }
@@ -82,7 +102,8 @@ export class App {
     window.addEventListener('popstate', () => {
       const docId = new URLSearchParams(window.location.search).get('doc');
       if (!docId) this.current.set(null);
-      else if (docId !== this.current()?.id) this.api.get(docId).subscribe((f) => this.current.set(f));
+      else if (docId !== this.current()?.id)
+        this.api.get(docId).subscribe((f) => this.current.set(f));
     });
   }
 

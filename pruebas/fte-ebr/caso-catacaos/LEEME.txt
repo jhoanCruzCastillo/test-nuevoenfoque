@@ -1,0 +1,50 @@
+CASO DE PRUEBA FICTICIO - FTE EBR - I.E. "José Carlos Mariátegui Lachira", Monte Castillo, Catacaos, Piura
+Código de local: 413618 (real, del Padron_web: Secundaria, código modular 0635615; todo lo demás es inventado)
+
+Archivos (súbelos a la pestaña Archivos de un proyecto NUEVO):
+  01  PDF   Diagnóstico y datos generales + logo y CROQUIS (imágenes decorativas; los datos también están en el texto)
+  02  XLSX  Matrícula por sección exportada del SIAGIE, 2021-2025
+  03  PDF   Estudio de mercado: la MATRÍCULA HISTÓRICA va como CAPTURA DE PANTALLA (imagen); el balance y el tamaño en texto
+  04  PDF   Topografía, mecánica de suelos y peligros (costa norte, El Niño costero)
+  05  PDF   Infraestructura, servicios y predio: 2 FOTOS de aulas (decorativas) y la TABLA DE ACTIVOS EXISTENTES
+            COMO IMAGEN escaneada (8.2.4 solo está ahí)
+  06  JPG   Foto de celular de la página de peligros del 04 (torcida y con sombra)
+  07  PDF   MIXTO: página 1 oficio del GORE con texto + página 2 PARTIDA REGISTRAL ESCANEADA (número de partida,
+            oficina registral y área inscrita solo están en esa imagen)
+  08  WORD  Planteamiento, costos, cronograma, O&M, evaluación, ejecución, financiamiento y responsables
+  09  PDF   Sustento de costos de los anexos: costos unitarios, edificaciones, kits y mobiliario, factores de evaluación
+  Anexo_Datos_IE_Mariategui.xlsx  resumen, presupuesto, edificaciones, programa arquitectónico, obras exteriores,
+                                  mobiliario y cronograma
+
+Qué debería pasar:
+  - H100 = 413618: las fórmulas llenan ubigeo 200105, I.E. y código modular.
+  - 1.3 Naturaleza = MEJORAMIENTO; 4.1 servicio de Educación SECUNDARIA y SOLO brecha de calidad (cobertura vacía).
+  - Sección 3: Gobierno Local, Municipalidad Distrital de Catacaos (OPMI, UF y UEI municipales).
+  - Servicios: todo con red pública salvo gas: (1) Balón de Gas.
+  - 8.2.4 (solo en la IMAGEN del 05): aulas de secundaria 10 existentes, 4 no requieren intervención, 6 a demoler;
+    laboratorio 1 a demoler; SS.HH. 2 a demoler; administración 1 que no requiere intervención.
+  - 8.3: sismos Alto, lluvias intensas Muy Alto, inundaciones Alto (afectó al local), sequías Medio; afectado por El Niño = Sí.
+  - 9: predio NO inscrito a favor del MINEDU: titular (A4) GORE, acto: Afectación de uso permanente; arreglos = No.
+    De la IMAGEN del 07: partida N° 11098765, Zona Registral N° I - Sede Piura, área inscrita 4,850.00 m2.
+  - 14.2.3 (secundaria): demanda por grado; oferta optimizada 70 en 1° y 2°, 0 en 3°-5°.
+  - 14.4 secundaria: capacidad actual 325, 4 aulas optimizadas de 35, 10 aulas con proyecto de 35.
+  - 13 y 15.2: fases contratación del expediente técnico 1-2, elaboración del expediente técnico 3-6, revisión y aprobación del expediente técnico 7-7, preparación de la ejecución (adquisiciones) 8-8, ejecución de la obra 9-17, recepción y liquidación 18-19;
+    mobiliario y equipo en los meses 16-17 (meses propios). Tipo de periodo = meses (19).
+  - 19: expediente técnico POR CONTRATA (K975) y obra por ADMINISTRACIÓN DIRECTA (M974).
+  - 20: Recursos determinados; 21.1: Administración directa; 21.3 vacía (no hubo consultora).
+
+Anexos:
+  - Anexo 01: fuente y fecha, GG 0.08 / utilidad 0 / IGV 0.18 y costo unitario total de 8 activos.
+  - Anexo 02: 2 edificaciones (una de 2 pisos), 15 ambientes (aulas en piso 1 y 2, escalera),
+    5 obras exteriores, 5 provisionales (una es demolición) y 1 de contingencia.
+  - Anexo 03: 8 kits, 16 artículos de mobiliario y equipo, transporte 0.03.
+  - Anexo 05: tasa 0.08, factor de inversión 0.83, valor residual 0.05, factor de O&M 0.8 (ambas alternativas).
+
+Conflictos puestos a propósito (la revisión debería mostrarlos):
+  - Área del terreno: 4,815.60 m2 (topografía, docs 04 y 06) vs 4,850.00 m2 (partida, IMAGEN del doc 07).
+    La FTE usa el levantamiento topográfico. Si la IA no lee la imagen del 07, este conflicto no aparece.
+  - Población afectada: 318 (doc 01, nómina de marzo 2025) vs 325 (SIAGIE de octubre, docs 02, 03 y Excel).
+  - Inicio de la ejecución: abril de 2027 (Word 08) vs mayo de 2027 (Excel de anexos): el "Cronograma del proyecto"
+    debe ofrecer los dos y la fecha de 16.2 debe seguir al elegido.
+
+Montos: costo total alternativa 1 S/ 3,383,029.04 · alternativa 2 S/ 3,563,734.30

@@ -1,0 +1,124 @@
+@if (field(); as f) {
+  @if (suggestion(); as s) {
+    <section class="card suggest">
+      <h3>
+        <app-icon name="sparkle" [filled]="true" /> Dato encontrado en tus archivos
+        @if (s.conflicto) {
+          <span class="sub">los archivos no coinciden</span>
+        }
+      </h3>
+      @for (o of s.opciones; track $index) {
+        <div class="sg-row">
+          <div class="sg-val">
+            <strong>{{ o.valor }}</strong>
+            <span class="sg-src" [title]="o.fuentes[0]!.cita">
+              {{ o.fuentes[0]!.nombre
+              }}{{ o.fuentes[0]!.pagina ? ' · pág. ' + o.fuentes[0]!.pagina : '' }}
+            </span>
+            @if (o.fuentes[0]!.cita) {
+              <q>{{ o.fuentes[0]!.cita }}</q>
+            }
+          </div>
+          <button class="use" [disabled]="!!fill.progress()" (click)="fill.applyOne(s, $index)">
+            Usar
+          </button>
+        </div>
+      }
+      @if (s.estado === 'distinto') {
+        <p class="sg-now">La celda ahora dice: {{ s.actual }}</p>
+      }
+    </section>
+  }
+
+  @if (f.predefinido) {
+    <section class="card">
+      <h3>Valor predefinido</h3>
+      <div class="ai-md">
+        <p>
+          <strong>{{ f.ejemplo }}</strong> — viene fijado en el formato oficial; no se cambia.
+        </p>
+      </div>
+    </section>
+  }
+
+  @if (f.validacion?.tipo === 'lista') {
+    <section class="card">
+      <h3>Valores permitidos <span class="sub">lista desplegable de la celda</span></h3>
+      <div class="ai-md" [innerHTML]="allowedValues()"></div>
+    </section>
+  }
+
+  @if (f.validacion?.tipo === 'numero') {
+    <section class="card">
+      <h3>Tipo de dato</h3>
+      <div class="ai-md">
+        <p>{{ f.validacion!.detalle }}</p>
+      </div>
+    </section>
+  }
+
+  @if (f.validacion?.ayuda) {
+    <p class="note">{{ f.validacion!.ayuda }}</p>
+  }
+
+  <section class="card">
+    <h3>
+      Qué dice el instructivo <span class="sub">numeral {{ f.seccion }}, texto literal</span>
+    </h3>
+    @if (instructions(); as html) {
+      <div class="ai-md instr" [innerHTML]="html"></div>
+    } @else {
+      <p class="loading">Cargando…</p>
+    }
+  </section>
+
+  @if (documents().length) {
+    <section class="card">
+      <h3>Documentos de apoyo</h3>
+      <ul class="docs">
+        @for (d of documents(); track d.id) {
+          <li>
+            @if (d.url) {
+              <a [href]="d.url" target="_blank" rel="noopener noreferrer">{{ d.titulo }}</a>
+            } @else {
+              <span class="doc-t">{{ d.titulo }}</span>
+            }
+            <span class="doc-n">{{ d.norma }}</span>
+            <span class="doc-u">{{ d.uso }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <button class="ask" (click)="askAboutField()">
+    <app-icon name="sparkle" [filled]="true" />
+    Preguntar a la IA sobre este campo
+  </button>
+} @else {
+  <div class="empty">
+    <span class="empty-ico"><app-icon name="cell" /></span>
+    @switch (guide.status()) {
+      @case ('sin-plantilla') {
+        <p><strong>Este Excel no es una ficha conocida.</strong></p>
+        <p>
+          El asistente reconoce las fichas por sus hojas. Puedes editar el archivo normalmente, pero
+          sin guía de llenado.
+        </p>
+      }
+      @case ('cargando') {
+        <p>Cargando la guía de la ficha…</p>
+      }
+      @case ('error') {
+        <p>No se pudo cargar la guía de llenado. Revisa que el servidor esté en marcha.</p>
+      }
+      @default {
+        <p><strong>Elige un campo de la ficha.</strong></p>
+        <p>
+          Haz clic en cualquier celda marcada en morado de la hoja {{ guide.guide()?.hoja }} para
+          ver qué va en ella, qué dice el instructivo y qué documentos la respaldan.
+        </p>
+      }
+    }
+  </div>
+}

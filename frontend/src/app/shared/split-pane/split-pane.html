@@ -1,0 +1,28 @@
+<div class="pane">
+  <ng-content select="[paneStart]" />
+</div>
+
+<div
+  class="gutter"
+  role="separator"
+  tabindex="0"
+  aria-orientation="vertical"
+  [attr.aria-label]="label()"
+  [attr.aria-valuenow]="size()"
+  [attr.aria-valuemin]="minSize()"
+  [attr.aria-valuemax]="maxSize()"
+  title="Arrastra para cambiar el ancho · doble clic para restablecer"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)"
+  (lostpointercapture)="onPointerUp($event)"
+  (keydown)="onKeyDown($event)"
+  (dblclick)="reset()"
+>
+  <span class="grip"></span>
+</div>
+
+<div class="pane">
+  <ng-content select="[paneEnd]" />
+</div>

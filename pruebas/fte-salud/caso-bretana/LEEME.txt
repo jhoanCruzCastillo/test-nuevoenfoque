@@ -1,0 +1,41 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE SALUD (no es un documento oficial)
+
+Caso: RECUPERACIÓN DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD I-3 BRETAÑA DEL DISTRITO DE PUINAHUA - PROVINCIA DE REQUENA - DEPARTAMENTO DE LORETO
+Plantilla: FTE Salud (fte-salud). Códigos reales: ES 00000146 (UBIGEO 160506); vinculados
+00000148, 00000147, 00000149 (solo 3: las filas 4 y 5 de G1.3 deben quedar vacías); zona sanitaria
+00000150 (UBIGEO 160501).
+
+Escenario distinto a Sabogal: selva, río, RECUPERACIÓN, GOBIERNOS LOCALES, RIS "Conformada", AFECTACIÓN EN USO,
+zona inundable, tasa negativa, "Pacientes atendidos", NO CONVENCIONAL, trimestres, RECURSOS DETERMINADOS.
+
+Qué debería llenar:
+  B: I5 = RECUPERACIÓN. C2 = DISTRITAL. D1-D3 = GOBIERNOS LOCALES, Municipalidad Provincial de Requena.
+  A: C6 = ES NECESARIO RECUPERAR EL ESTABLECIMIENTO DE SALUD EN MÁS DEL 40% DEL ÁREA TOTAL; C10 = LA INVERSIÓN NO SE
+     DUPLICA CON OTRO PI O IOARR; K12 = Si; C16 = AFECTACIÓN EN USO; C20 = SE HA PREVISTO MITIGAR VULNERABILIDAD;
+     I20 = TERRENO DESTINADO A SALUD.
+  E1.1.1: 4 localidades con coordenadas; SELVA / RURAL.  E1.1.2: tasa -0,42 % (-0.0042, negativa).
+  E1.1.3.1: C69 = 00000146.  E1.1.3.2: producción 2021-2025 del Excel 02b (años en FILAS).
+  E1.1.3.3 y E1.1.3.4: del Word 04 (oferta con coma decimal: H3 = 0,8).
+  E1.3: indicador "Pacientes atendidos" 5 890 -> 7 420; alternativa 1 con "Habilitación o adecuacion temporal".
+  E2.4.1: PMF (07); sistema NO CONVENCIONAL; impactos ambientales (07).  E2.4.3: metas (SOLO en la captura 06).
+  E2.4.4.2: costos (07), con equipos biomédicos = S/ 1,097,800 (fe de erratas 09).
+  E2.4.4.3: inicio 01/04/2027, tipo de periodo "trimestres", 4 periodos.
+  E2.4.4.5: O&M (07).  E3.2: riesgos Desastre / Cambio Climático / Legal.  E3.4: Obras por Impuestos (infra) y
+  Administración Directa (contingencia); E3.4.1 RECURSOS DETERMINADOS.  F1: VIABLE.
+  G1.1: RIS "Conformada"; zona 160501; sector 160506.  G1.2/G1.3: población del CSV 02 (punto y coma).
+  G2.1: referencias del oficio ESCANEADO 03 (vía "otros", fluvial).  G2.3: cartera (en la imagen del 03).
+  G2.5: morbilidad (página 2 del 03).  H1: ambientes (04, en prosa).  H2: grado de seguridad (04, EN PROSA):
+       Materiales constructivos Medio, Zonificación sísmica Alto, Antigüedad Medio, Tipo de cimentación Bajo, Bioseguridad Bajo, Pertinencia / ubicación Bajo, Zonificación Medio, Estado de conservación Bajo, Confort Bajo, Espacios para personas con discapacidad Bajo, Servicios generales Medio.
+  I: PMF (07).  J: afectación en uso, área 2 105,40 m2, perímetro 186,40 m, linderos, servicios y peligros (correo 05);
+     inundación "Muy Alto".
+  Alt 2: CONVENCIONAL; costos por rubro (07, pág. 2), 5 trimestres, O&M por rubro.
+  08: NO debería aportar nada (documento ajeno a la FTE).
+
+Conflictos y trampas a propósito:
+  1. Equipos biomédicos: S/ 1,032,800 (07) vs S/ 1,097,800 (fe de erratas 09,
+     que dice que reemplaza al 07: debería ganar o al menos verse el conflicto).
+  2. Área del terreno: el correo 05 dice 2,150.00 m2 y luego se corrige a 2,105.40 m2 (vale la corrección).
+  3. Población: 8,600 (suma del CSV 02) vs 8,660 (resumen 01).
+  4. Números con formato europeo en el 01 ("9.874.320,50", "-0,42 %", "5.890").
+  5. Fecha de culminación escrita en palabras en el 01 ("treinta de junio de dos mil veintiséis").
+Costo total de inversión: S/ 9,469,970 (con la fe de erratas: S/ 9,534,970).

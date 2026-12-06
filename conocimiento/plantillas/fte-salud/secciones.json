@@ -1,0 +1,479 @@
+[
+ {
+  "id": "B",
+  "titulo": "DATOS GENERALES",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 2573,
+  "filaIni": 4,
+  "filaFin": 6
+ },
+ {
+  "id": "C",
+  "titulo": "ALINEAMIENTO A UNA BRECHA PRIORITARIA",
+  "padre": null,
+  "archivo": "instructivo/C.md",
+  "caracteres": 266,
+  "filaIni": 7,
+  "filaFin": 8
+ },
+ {
+  "id": "C1",
+  "titulo": "RESPONSABILIDAD FUNCIONAL",
+  "padre": "C",
+  "archivo": "instructivo/C1.md",
+  "caracteres": 273,
+  "filaIni": 9,
+  "filaFin": 14
+ },
+ {
+  "id": "C2",
+  "titulo": "ARTICULACIÓN CON LA PROGRAMACIÓN MULTIANUAL DE INVERSIONES",
+  "padre": "C",
+  "archivo": "instructivo/C2.md",
+  "caracteres": 2950,
+  "filaIni": 15,
+  "filaFin": 25
+ },
+ {
+  "id": "D",
+  "titulo": "INSTITUCIONALIDAD",
+  "padre": null,
+  "archivo": "instructivo/D.md",
+  "caracteres": 28,
+  "filaIni": 26,
+  "filaFin": 27
+ },
+ {
+  "id": "D1",
+  "titulo": "OFICINA DE PROGRAMACIÓN MULTIANUAL DE INVERSIONBES (OPMI)",
+  "padre": "D",
+  "archivo": "instructivo/D1.md",
+  "caracteres": 343,
+  "filaIni": 28,
+  "filaFin": 27
+ },
+ {
+  "id": "D3",
+  "titulo": "UNIDAD EJECUTORA DE INVERSIONES (UEI)",
+  "padre": "D",
+  "archivo": "instructivo/D3.md",
+  "caracteres": 293,
+  "filaIni": 28,
+  "filaFin": 33
+ },
+ {
+  "id": "D2",
+  "titulo": "UNIDAD FORMULADORA DEL PROYECTO DE INVERSIÓN (UF)",
+  "padre": "D",
+  "archivo": "instructivo/D2.md",
+  "caracteres": 196,
+  "filaIni": 34,
+  "filaFin": 40
+ },
+ {
+  "id": "E",
+  "titulo": "IDENTIFICACIÓN, FORMULACION Y EVALUACION",
+  "padre": null,
+  "archivo": "instructivo/E.md",
+  "caracteres": 1467,
+  "filaIni": 41,
+  "filaFin": 42
+ },
+ {
+  "id": "E1.1",
+  "titulo": "DIAGNOSTICO",
+  "padre": null,
+  "archivo": "instructivo/E1.1.md",
+  "caracteres": 16,
+  "filaIni": 43,
+  "filaFin": 44
+ },
+ {
+  "id": "E1.1.1",
+  "titulo": "El Territorio",
+  "padre": "E1.1",
+  "archivo": "instructivo/E1.1.1.md",
+  "caracteres": 2154,
+  "filaIni": 45,
+  "filaFin": 54
+ },
+ {
+  "id": "E1.1.2",
+  "titulo": "La Población",
+  "padre": "E1.1",
+  "archivo": "instructivo/E1.1.2.md",
+  "caracteres": 2887,
+  "filaIni": 55,
+  "filaFin": 64
+ },
+ {
+  "id": "E1.1.3",
+  "titulo": "Unidad Productora",
+  "padre": "E1.1",
+  "archivo": "instructivo/E1.1.3.md",
+  "caracteres": 24,
+  "filaIni": 65,
+  "filaFin": 66
+ },
+ {
+  "id": "E1.1.3.1",
+  "titulo": "Datos Generales de la UP (Establecimiento de Salud de 12 horas con rol puerta de entrada)",
+  "padre": "E1.1.3",
+  "archivo": "instructivo/E1.1.3.1.md",
+  "caracteres": 433,
+  "filaIni": 67,
+  "filaFin": 70
+ },
+ {
+  "id": "E1.1.3.2",
+  "titulo": "Evolución de la Producción del Servicio de la UP (ES de 12 horas con rol puerta de entrada)",
+  "padre": "E1.1.3",
+  "archivo": "instructivo/E1.1.3.2.md",
+  "caracteres": 237,
+  "filaIni": 71,
+  "filaFin": 87
+ },
+ {
+  "id": "E1.1.3.3",
+  "titulo": "Diagnostico de las UPSS (factores Productivos)",
+  "padre": "E1.1.3",
+  "archivo": "instructivo/E1.1.3.3.md",
+  "caracteres": 3266,
+  "filaIni": 88,
+  "filaFin": 115
+ },
+ {
+  "id": "E1.1.3.4",
+  "titulo": "Determinación de la Oferta",
+  "padre": "E1.1.3",
+  "archivo": "instructivo/E1.1.3.4.md",
+  "caracteres": 3450,
+  "filaIni": 116,
+  "filaFin": 159
+ },
+ {
+  "id": "E1.2",
+  "titulo": "DEFINICIÓN DEL PROBLEMA Y SUS CAUSAS",
+  "padre": null,
+  "archivo": "instructivo/E1.2.md",
+  "caracteres": 41,
+  "filaIni": 160,
+  "filaFin": 162
+ },
+ {
+  "id": "E1.2.3",
+  "titulo": "Causas Indirectas",
+  "padre": "E1.2",
+  "archivo": "instructivo/E1.2.3.md",
+  "caracteres": 0,
+  "filaIni": 163,
+  "filaFin": 163
+ },
+ {
+  "id": "E1.2.2",
+  "titulo": "Causas Directas",
+  "padre": "E1.2",
+  "archivo": "instructivo/E1.2.2.md",
+  "caracteres": 974,
+  "filaIni": 164,
+  "filaFin": 164
+ },
+ {
+  "id": "E1.2.1",
+  "titulo": "Problema Central",
+  "padre": "E1.2",
+  "archivo": "instructivo/E1.2.1.md",
+  "caracteres": 573,
+  "filaIni": 165,
+  "filaFin": 171
+ },
+ {
+  "id": "E1.3",
+  "titulo": "PLANTEAMIENTO DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/E1.3.md",
+  "caracteres": 31,
+  "filaIni": 172,
+  "filaFin": 173
+ },
+ {
+  "id": "E1.3.1",
+  "titulo": "Definición del objetivo del proyecto de inversión",
+  "padre": "E1.3",
+  "archivo": "instructivo/E1.3.1.md",
+  "caracteres": 724,
+  "filaIni": 174,
+  "filaFin": 181
+ },
+ {
+  "id": "E1.3.2",
+  "titulo": "Definición de acciones para el proyecto",
+  "padre": "E1.3",
+  "archivo": "instructivo/E1.3.2.md",
+  "caracteres": 891,
+  "filaIni": 182,
+  "filaFin": 200
+ },
+ {
+  "id": "E1.3.3",
+  "titulo": "Descripción de las alternativas de solución",
+  "padre": "E1.3",
+  "archivo": "instructivo/E1.3.3.md",
+  "caracteres": 191,
+  "filaIni": 201,
+  "filaFin": 204
+ },
+ {
+  "id": "E2",
+  "titulo": "FORMULACIÓN",
+  "padre": "E",
+  "archivo": "instructivo/E2.md",
+  "caracteres": 14,
+  "filaIni": 205,
+  "filaFin": 206
+ },
+ {
+  "id": "E2.1",
+  "titulo": "HORIZONTE DE EVALUACIÓN",
+  "padre": "E2",
+  "archivo": "instructivo/E2.1.md",
+  "caracteres": 726,
+  "filaIni": 207,
+  "filaFin": 224
+ },
+ {
+  "id": "E2.2",
+  "titulo": "DEMANDA DE LOS SERVICIOS DE SALUD",
+  "padre": "E2",
+  "archivo": "instructivo/E2.2.md",
+  "caracteres": 3709,
+  "filaIni": 225,
+  "filaFin": 272
+ },
+ {
+  "id": "E2.3",
+  "titulo": "BALANCE DE OFERTA Y DEMANDA (O Y D) DE LOS SERVICIOS DE SALUD",
+  "padre": "E2",
+  "archivo": "instructivo/E2.3.md",
+  "caracteres": 251,
+  "filaIni": 273,
+  "filaFin": 394
+ },
+ {
+  "id": "E2.4",
+  "titulo": "ANÁLISIS TÉCNICO DEL PROYECTO",
+  "padre": "E2",
+  "archivo": "instructivo/E2.4.md",
+  "caracteres": 34,
+  "filaIni": 395,
+  "filaFin": 395
+ },
+ {
+  "id": "E2.4.1",
+  "titulo": "Aspecto Técnico",
+  "padre": "E2.4",
+  "archivo": "instructivo/E2.4.1.md",
+  "caracteres": 16582,
+  "filaIni": 396,
+  "filaFin": 494
+ },
+ {
+  "id": "E2.4.2",
+  "titulo": "GESTIÓN INTEGRAL DEL RIESGO",
+  "padre": "E2.4",
+  "archivo": "instructivo/E2.4.2.md",
+  "caracteres": 2185,
+  "filaIni": 495,
+  "filaFin": 503
+ },
+ {
+  "id": "E2.4.3",
+  "titulo": "METAS FISICAS",
+  "padre": "E2.4",
+  "archivo": "instructivo/E2.4.3.md",
+  "caracteres": 0,
+  "filaIni": 504,
+  "filaFin": 532
+ },
+ {
+  "id": "E2.4.4",
+  "titulo": "COSTOS DEL PROYECTO A PRECIOS DE MERCADO",
+  "padre": "E2.4",
+  "archivo": "instructivo/E2.4.4.md",
+  "caracteres": 47,
+  "filaIni": 533,
+  "filaFin": 534
+ },
+ {
+  "id": "E2.4.4.2",
+  "titulo": "Estimación de los Costos de Inversión",
+  "padre": "E2.4.4",
+  "archivo": "instructivo/E2.4.4.2.md",
+  "caracteres": 4427,
+  "filaIni": 535,
+  "filaFin": 573
+ },
+ {
+  "id": "E2.4.4.3",
+  "titulo": "Cronograma de Ejecución",
+  "padre": "E2.4.4",
+  "archivo": "instructivo/E2.4.4.3.md",
+  "caracteres": 723,
+  "filaIni": 574,
+  "filaFin": 613
+ },
+ {
+  "id": "E2.4.4.4",
+  "titulo": "Estimación de los Costos de inversión en la fase de Funcionamiento",
+  "padre": "E2.4.4",
+  "archivo": "instructivo/E2.4.4.4.md",
+  "caracteres": 472,
+  "filaIni": 614,
+  "filaFin": 619
+ },
+ {
+  "id": "E2.4.4.5",
+  "titulo": "Estimación de los costos de Operación y Mantenimiento incrementales",
+  "padre": "E2.4.4",
+  "archivo": "instructivo/E2.4.4.5.md",
+  "caracteres": 6318,
+  "filaIni": 620,
+  "filaFin": 666
+ },
+ {
+  "id": "E3",
+  "titulo": "EVALUACIÓN",
+  "padre": "E",
+  "archivo": "instructivo/E3.md",
+  "caracteres": 21,
+  "filaIni": 667,
+  "filaFin": 668
+ },
+ {
+  "id": "E3.1",
+  "titulo": "SOSTENIBILIDAD",
+  "padre": "E3",
+  "archivo": "instructivo/E3.1.md",
+  "caracteres": 962,
+  "filaIni": 669,
+  "filaFin": 670
+ },
+ {
+  "id": "E3.1.1",
+  "titulo": "Unidad Ejecutora Presupuestal - Responsable de la Operación y Mantenimiento del PI",
+  "padre": "E3.1",
+  "archivo": "instructivo/E3.1.1.md",
+  "caracteres": 0,
+  "filaIni": 671,
+  "filaFin": 672
+ },
+ {
+  "id": "E3.1.2",
+  "titulo": "Documento de compromiso de Operación y Mantenimiento - incluye disponibilidad de Recursos Humanos para la operación del ES",
+  "padre": "E3.1",
+  "archivo": "instructivo/E3.1.2.md",
+  "caracteres": 0,
+  "filaIni": 673,
+  "filaFin": 674
+ },
+ {
+  "id": "E3.1.3",
+  "titulo": "Índice de cobertura de los costos de operación y mantenimiento incrementales",
+  "padre": "E3.1",
+  "archivo": "instructivo/E3.1.3.md",
+  "caracteres": 0,
+  "filaIni": 675,
+  "filaFin": 676
+ },
+ {
+  "id": "E3.2",
+  "titulo": "MITIGACIÓN DE RIESGOS",
+  "padre": "E3",
+  "archivo": "instructivo/E3.2.md",
+  "caracteres": 1146,
+  "filaIni": 677,
+  "filaFin": 684
+ },
+ {
+  "id": "E3.3",
+  "titulo": "CRITERIOS DE DECISIÓN DE INVERSIÓN",
+  "padre": "E3",
+  "archivo": "instructivo/E3.3.md",
+  "caracteres": 233,
+  "filaIni": 685,
+  "filaFin": 696
+ },
+ {
+  "id": "E3.4",
+  "titulo": "MODALIDAD DE EJECUCIÓN",
+  "padre": "E3",
+  "archivo": "instructivo/E3.4.md",
+  "caracteres": 156,
+  "filaIni": 697,
+  "filaFin": 702
+ },
+ {
+  "id": "E3.4.1",
+  "titulo": "FUENTE DE FINANCIAMIENTO",
+  "padre": "E3.4",
+  "archivo": "instructivo/E3.4.1.md",
+  "caracteres": 208,
+  "filaIni": 703,
+  "filaFin": 706
+ },
+ {
+  "id": "F",
+  "titulo": "CONCLUSIONES Y RECOMENDACIONES",
+  "padre": null,
+  "archivo": "instructivo/F.md",
+  "caracteres": 41,
+  "filaIni": 707,
+  "filaFin": 708
+ },
+ {
+  "id": "F1",
+  "titulo": "Resultado de la formulación y evaluación (Marcar con \"X\")",
+  "padre": "F",
+  "archivo": "instructivo/F1.md",
+  "caracteres": 194,
+  "filaIni": 709,
+  "filaFin": 714
+ },
+ {
+  "id": "F2",
+  "titulo": "Principales argumentos que sustentan el resultado de la formulación y evaluación en relación a las alternativas de solución planteadas",
+  "padre": "F",
+  "archivo": "instructivo/F2.md",
+  "caracteres": 779,
+  "filaIni": 715,
+  "filaFin": 722
+ },
+ {
+  "id": "F3",
+  "titulo": "DOCUMENTOS QUE DEBEN REGISTRARSE EN EL BANCO DE INVERSIONES",
+  "padre": "F",
+  "archivo": "instructivo/F3.md",
+  "caracteres": 546,
+  "filaIni": 723,
+  "filaFin": 725
+ },
+ {
+  "id": "F3.1",
+  "titulo": "Ficha técnica estándar",
+  "padre": "F3",
+  "archivo": "instructivo/F3.1.md",
+  "caracteres": 785,
+  "filaIni": 726,
+  "filaFin": 732
+ },
+ {
+  "id": "F3.2",
+  "titulo": "Otros documentos sustentatorios",
+  "padre": "F3",
+  "archivo": "instructivo/F3.2.md",
+  "caracteres": 4086,
+  "filaIni": 733,
+  "filaFin": 819
+ }
+]

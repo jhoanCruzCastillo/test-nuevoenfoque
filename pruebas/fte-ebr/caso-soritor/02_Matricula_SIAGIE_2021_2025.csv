@@ -1,0 +1,35 @@
+﻿# CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE EBR (no es un documento oficial)
+# Reporte de matrícula por sección - SIAGIE - corte al 30/10 de cada año - código modular 1119015 - código de local 470779
+anio;nivel;edad;seccion;turno;matriculados;hombres;mujeres
+2021;Inicial - Jardín;3 años;Ositos;Mañana;18;10;8
+2021;Inicial - Jardín;3 años;Patitos;Mañana;18;9;9
+2021;Inicial - Jardín;4 años;Girasoles;Mañana;19;10;9
+2021;Inicial - Jardín;4 años;Loritos;Mañana;19;10;9
+2021;Inicial - Jardín;5 años;Estrellitas;Mañana;18;9;9
+2021;Inicial - Jardín;5 años;Delfines;Mañana;17;8;9
+2022;Inicial - Jardín;3 años;Ositos;Mañana;20;10;10
+2022;Inicial - Jardín;3 años;Patitos;Mañana;19;10;9
+2022;Inicial - Jardín;4 años;Girasoles;Mañana;19;9;10
+2022;Inicial - Jardín;4 años;Loritos;Mañana;18;10;8
+2022;Inicial - Jardín;5 años;Estrellitas;Mañana;20;11;9
+2022;Inicial - Jardín;5 años;Delfines;Mañana;19;10;9
+2023;Inicial - Jardín;3 años;Ositos;Mañana;21;10;11
+2023;Inicial - Jardín;3 años;Patitos;Mañana;20;10;10
+2023;Inicial - Jardín;4 años;Girasoles;Mañana;21;11;10
+2023;Inicial - Jardín;4 años;Loritos;Mañana;21;10;11
+2023;Inicial - Jardín;5 años;Estrellitas;Mañana;19;10;9
+2023;Inicial - Jardín;5 años;Delfines;Mañana;19;9;10
+2024;Inicial - Jardín;3 años;Ositos;Mañana;22;11;11
+2024;Inicial - Jardín;3 años;Patitos;Mañana;21;10;11
+2024;Inicial - Jardín;4 años;Girasoles;Mañana;22;12;10
+2024;Inicial - Jardín;4 años;Loritos;Mañana;22;12;10
+2024;Inicial - Jardín;5 años;Estrellitas;Mañana;22;12;10
+2024;Inicial - Jardín;5 años;Delfines;Mañana;21;11;10
+2025;Inicial - Jardín;3 años;Ositos;Mañana;23;12;11
+2025;Inicial - Jardín;3 años;Patitos;Mañana;22;11;11
+2025;Inicial - Jardín;4 años;Girasoles;Mañana;23;11;12
+2025;Inicial - Jardín;4 años;Loritos;Mañana;23;12;11
+2025;Inicial - Jardín;5 años;Estrellitas;Mañana;23;11;12
+2025;Inicial - Jardín;5 años;Delfines;Mañana;22;11;11
+
+# Total 2025;;;;;136;;

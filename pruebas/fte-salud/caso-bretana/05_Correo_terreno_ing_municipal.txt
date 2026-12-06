@@ -1,0 +1,26 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE SALUD (no es un documento oficial)
+
+De: Ing. Julio César Ahuanari <obras@munirequena.example>
+Para: UF Requena
+Fecha: lunes 11 de mayo de 2026, 16:42
+Asunto: RE: datos del terreno del CS Bretaña para la ficha
+
+Karen, buenas tardes, te paso lo del terreno:
+
+- El terreno es el mismo donde está el puesto desde 1994, frente a la plaza de Bretaña, al costado del puerto.
+- No tiene partida a nombre del GORE ni del MINSA: la Municipalidad Distrital de Puinahua lo AFECTÓ EN USO al
+  establecimiento por 20 años (Resolución de Alcaldía N° 045-2025-MDP, 14/08/2025).
+- Área: 2,150.00 m2, perímetro 186.40 m.
+  >> corrijo: el área correcta es 2,105.40 m2 (la de 2,150 era de un plano antiguo). El perímetro sí está bien.
+- Linderos: frente (norte) calle Ucayali 46.10 m; derecha (este) vivienda de la familia Tamani 47.00 m; izquierda
+  (oeste) I.E.P. N° 60125 46.30 m; fondo (sur) ribera del canal de Puinahua 47.00 m.
+- Servicios: agua de pozo tubular con bomba (no hay red pública), desagüe a biodigestor, energía de la central
+  térmica municipal de 6 pm a 11 pm (el resto con grupo electrógeno propio), internet satelital del MINSA.
+- Peligros: inundación SÍ, nivel muy alto, con antecedentes (2012, 2015, 2022 y 2025). Erosión de ribera SÍ, nivel
+  alto, con antecedentes. Sismo sí pero nivel bajo, sin antecedentes. Lluvias intensas sí, nivel medio.
+  Deslizamientos no.
+- Capacidad portante: 0.62 kg/cm2 (suelo arcilloso saturado), por eso van pilotes.
+- Restos arqueológicos: no hay.
+
+Saludos,
+Julio

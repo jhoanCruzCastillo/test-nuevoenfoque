@@ -1,0 +1,59 @@
+CASO DE PRUEBA FICTICIO - FTE EBR - I.E. N° 82987, caserío La Chilca, Utco, Celendín, Cajamarca
+Código de local: 104333 (real, del Padron_web: Primaria, código modular 0518001; todo lo demás es inventado)
+
+Archivos (súbelos a la pestaña Archivos de un proyecto NUEVO):
+  01  PDF   Diagnóstico y datos generales + logo y CROQUIS (decorativos)
+  02  XLSX  Matrícula por grado exportada del SIAGIE, 2021-2025
+  03  PDF   Estudio de mercado: MATRÍCULA HISTÓRICA como CAPTURA (imagen); balance y tamaño en texto
+  04  PDF   Topografía, mecánica de suelos y peligros (sierra: heladas, lluvias, deslizamientos)
+  05  PDF   Infraestructura, servicios y predio: SERVICIOS BÁSICOS y ACTIVOS EXISTENTES solo como IMÁGENES escaneadas,
+            y una foto decorativa
+  06  JPG   Foto de celular de la página de peligros del 04
+  07  PDF   MIXTO: oficio de la UGEL con texto + PARTIDA REGISTRAL ESCANEADA (número, oficina y área solo en la imagen)
+  08  WORD  Planteamiento, costos, cronograma, O&M, evaluación, ejecución, financiamiento, consultora y responsables
+  09  PDF   Sustento de costos de los anexos
+  10  PDF   TOTALMENTE ESCANEADO: acta de compromiso de O&M de la UGEL (el número del acta solo está ahí)
+  Anexo_Datos_IE_82987.xlsx  resumen, presupuesto, edificaciones, programa arquitectónico, obras exteriores,
+                             mobiliario y cronograma
+
+Qué debería pasar:
+  - H100 = 104333: las fórmulas llenan ubigeo 060311, I.E. 82987 y código modular 0518001. Altitud 2890.
+  - 1.3 Naturaleza = AMPLIACIÓN Y MEJORAMIENTO; 4.1 servicio de Educación PRIMARIA, brecha de CALIDAD y de COBERTURA.
+  - Sección 3: Gobierno Regional, Gobierno Regional de Cajamarca (OPMI, UF y UEI regionales).
+  - 8.1 (solo en la IMAGEN del 05): agua y electricidad con red; desagüe sin red: (2) Biodigestor; internet, alumbrado
+    y residuos sin red; gas: (1) Balón de Gas.
+  - 8.2.4 (solo en la IMAGEN del 05): aulas de primaria 6 existentes, 3 no requieren intervención, 3 a demoler;
+    administración 1 a demoler; cocina 1 a demoler; SS.HH. 1 a demoler.
+  - 8.3: sismos Medio, heladas Alto (afectó), lluvias intensas Alto (afectó), deslizamientos Alto (afectó, el de mayor
+    afectación), huaycos Medio, sequías Bajo; El Niño = No.
+  - 9: predio inscrito a favor del MINEDU = Sí, saneado = Sí, arreglos = No.
+    De la IMAGEN del 07: partida N° 02113456, Zona Registral N° II - Sede Chiclayo / Oficina Registral de Cajamarca,
+    área inscrita 3,250.00 m2. Área del levantamiento topográfico: 3,212.40 m2.
+  - 14.2.2 (primaria): demanda por grado; oferta optimizada 0 en 1°-3° y 30 en 4°-6°.
+  - 14.4 primaria: capacidad actual 192, 3 aulas optimizadas de 30, 8 aulas con proyecto de 30.
+  - 15.1 NIVEL PRIMARIA (filas 647-651, NO las de secundaria): aulas optimizadas 0,0,0,1,1,1; máximo 30;
+    secciones 2, 2, 1, 1, 1, 1.
+  - 15.2: fases contratación del expediente técnico 1-2, elaboración del expediente técnico 3-5, revisión y aprobación del expediente técnico 6-6, selección del contratista de obra 7-8, ejecución de la obra 9-16, recepción y liquidación 17-18;
+    mobiliario y equipo en los meses 15-16. Tipo de periodo = meses (18).
+  - 18.4: UGEL Celendín; del acta ESCANEADA (10): Acta de compromiso N° 027-2026-GR.CAJ/DRE/UGEL-C.
+  - 19: expediente técnico POR CONTRATA (K975) y obra POR CONTRATA (M975).
+  - 20: Recursos ordinarios; 21.1: Administración indirecta (por contrata).
+  - 21.2: DNI 04512378, 07894512 y 41236587 deben verse con el cero inicial.
+  - 21.3: Consultores Andinos S.A.C., RUC 20601234571, contrato 045-2026-GR.CAJ/GRI, 15/07/2026.
+
+Anexos:
+  - Anexo 01: fuente y fecha (30/09/2026), GG 0.12 / utilidad 0.08 / IGV 0.18 y costo unitario total de 7 activos.
+  - Anexo 02: 2 edificaciones de 1 piso, 12 ambientes, 5 obras exteriores,
+    5 provisionales (una es demolición) y 1 de contingencia.
+  - Anexo 03: 8 kits (incluye cocina), 13 artículos de mobiliario y equipo, transporte 0.06.
+  - Anexo 05: tasa 0.08, factor de inversión 0.84, valor residual 0.04, factor de O&M 0.82 (ambas alternativas).
+
+Conflictos puestos a propósito (la revisión debería mostrarlos):
+  - Población afectada (7.1): 187 (doc 01, nómina de marzo) vs 192 (SIAGIE de octubre, docs 02, 03 y Excel).
+    Debe quedar primero 192, que tiene más respaldo aunque cada documento lo diga con otras palabras.
+  - Inicio de la ejecución: marzo de 2027 (Word 08) vs abril de 2027 (Excel): el "Cronograma del proyecto" debe ofrecer
+    los dos y la fecha de 16.2 debe seguir al elegido.
+  - Área: 3,212.40 m2 (topografía) vs 3,250.00 m2 inscrita (IMAGEN del 07): van en celdas distintas (9.1 y 9.2),
+    las dos deben llenarse.
+
+Montos: costo total alternativa 1 S/ 2,905,216.88 · alternativa 2 S/ 3,120,866.84

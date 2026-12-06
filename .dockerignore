@@ -8,3 +8,6 @@ run
 logs
 .env
 *.log
+conocimiento/fuentes
+conocimiento/**/*.py
+pruebas

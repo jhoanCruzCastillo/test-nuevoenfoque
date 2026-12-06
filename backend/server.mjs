@@ -11,8 +11,14 @@ import { fileURLToPath } from 'node:url';
 import Busboy from 'busboy';
 import httpProxy from 'http-proxy';
 import { initSheetPassword, lockFormulas } from './xlsx-lock.mjs';
-import { cargarGuia, contextoChat, guiaCargada, resumenGuia, textoSeccion } from './guia.mjs';
-import { SISTEMA, crearProveedor } from './ia.mjs';
+import { readJsonBody, sendJson } from './http.mjs';
+import { crearProveedor, registrarUsoEn } from './ia.mjs';
+import { Registro } from './conocimiento/registro.mjs';
+import { rutasPlantillas } from './rutas/plantillas.mjs';
+import { Adjuntos } from './adjuntos.mjs';
+import { rutasAdjuntos } from './rutas/adjuntos.mjs';
+import { rutasLlenado } from './rutas/llenado.mjs';
+import { Analizador } from './llenado/analizador.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const env = process.env;
@@ -31,6 +37,7 @@ const FRONTEND_DIR = path.resolve(ROOT, env.FRONTEND_DIR || 'frontend/dist/front
 const CONOCIMIENTO_DIR = path.resolve(ROOT, env.CONOCIMIENTO_DIR || 'conocimiento');
 
 const FILES_DIR = path.join(STORAGE_DIR, 'files');
+const ADJUNTOS_DIR = path.join(STORAGE_DIR, 'adjuntos');
 const INDEX_PATH = path.join(STORAGE_DIR, 'index.json');
 const SECRET_PATH = path.join(STORAGE_DIR, '.secret');
 
@@ -144,41 +151,13 @@ async function collaboraOk() {
   }
 }
 
-// ---------------------------------------------------------------- utilidades HTTP
-
-function sendJson(res, status, data, extra = {}) {
-  const body = JSON.stringify(data);
-  res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(body),
-    'Cache-Control': 'no-store',
-    ...extra,
-  });
-  res.end(body);
-}
-
-async function readJsonBody(req, limit = 64 * 1024) {
-  let size = 0;
-  const chunks = [];
-  for await (const c of req) {
-    size += c.length;
-    if (size > limit) throw Object.assign(new Error('cuerpo demasiado grande'), { status: 413 });
-    chunks.push(c);
-  }
-  if (!size) return {};
-  try {
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  } catch {
-    throw Object.assign(new Error('JSON inválido'), { status: 400 });
-  }
-}
-
 const publicFile = (f) => ({
   id: f.id,
   name: f.name,
   size: f.size,
   created: f.created,
   modified: f.modified,
+  plantilla: f.plantilla ?? null, // tipo de ficha reconocido (conocimiento/plantillas/<id>)
 });
 
 function sanitizeName(name) {
@@ -273,7 +252,8 @@ function handleUpload(req, res) {
       }
       const { size } = await fsp.stat(finalDest);
       const now = new Date().toISOString();
-      const rec = { id, name: finalName, ext: finalExt, size, created: now, modified: now, version: 1, needsLock: false };
+      const plantilla = (await registro?.reconocer(finalDest)) ?? null;
+      const rec = { id, name: finalName, ext: finalExt, size, created: now, modified: now, version: 1, needsLock: false, plantilla };
       index.files.push(rec);
       await persistIndex();
       return rec;
@@ -295,6 +275,39 @@ function handleUpload(req, res) {
   req.pipe(bb);
 }
 
+// Proyecto nuevo: copia de la ficha en blanco de una plantilla. El conocimiento, la guía y las
+// instrucciones de la IA no se copian; el proyecto los usa desde la plantilla (campo `plantilla`).
+//   POST /api/files  { plantilla: "fte-ebr", nombre: "IEI 310 Soritor" }  (application/json)
+async function handleNuevoProyecto(req, res) {
+  const body = await readJsonBody(req);
+  const p = registro?.get(body.plantilla);
+  if (!p) return sendJson(res, 400, { error: 'Tipo de ficha desconocido' });
+  if (!p.rutaBase) return sendJson(res, 409, { error: `La ficha ${p.info().nombreCorto} no tiene un formato base configurado` });
+  const titulo = String(body.nombre || '').trim().slice(0, 150);
+  if (!titulo) return sendJson(res, 400, { error: 'Falta el nombre del proyecto' });
+
+  const ext = path.extname(p.rutaBase).slice(1).toLowerCase();
+  const name = sanitizeName(`${p.info().nombreCorto} - ${titulo}.${ext}`);
+  const id = newId();
+  const dest = path.join(FILES_DIR, `${id}.${ext}`);
+  try {
+    await fsp.copyFile(p.rutaBase, dest + '.part');
+    await lockFormulas(dest + '.part');
+    await fsp.rename(dest + '.part', dest);
+  } catch (e) {
+    await fsp.rm(dest + '.part', { force: true });
+    console.error('[proyecto] no se pudo crear:', e);
+    return sendJson(res, 500, { error: `No se pudo crear el proyecto: ${e.message}` });
+  }
+  const { size } = await fsp.stat(dest);
+  const now = new Date().toISOString();
+  const rec = { id, name, ext, size, created: now, modified: now, version: 1, needsLock: false, plantilla: p.id };
+  index.files.push(rec);
+  await persistIndex();
+  console.log(`[proyecto] ${name} -> ${id} (copia de ${path.basename(p.rutaBase)})`);
+  return sendJson(res, 201, publicFile(rec));
+}
+
 async function handleApi(req, res, url) {
   const parts = url.pathname.split('/').filter(Boolean); // ['api', ...]
   const method = req.method;
@@ -303,8 +316,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, collabora: await collaboraOk() });
   }
 
-  if (parts[1] === 'guia') return handleGuia(req, res, parts);
-  if (parts[1] === 'chat') return handleChat(req, res);
+  if (parts[1] === 'plantillas') return manejarPlantillas(req, res, parts);
 
   if (parts[1] !== 'files') return sendJson(res, 404, { error: 'No encontrado' });
 
@@ -313,7 +325,10 @@ async function handleApi(req, res, url) {
       const list = [...index.files].sort((a, b) => b.modified.localeCompare(a.modified)).map(publicFile);
       return sendJson(res, 200, { files: list, maxMb: MAX_MB });
     }
-    if (method === 'POST') return handleUpload(req, res);
+    if (method === 'POST') {
+      if (/^application\/json/i.test(req.headers['content-type'] || '')) return handleNuevoProyecto(req, res);
+      return handleUpload(req, res);
+    }
     return sendJson(res, 405, { error: 'Método no permitido' });
   }
 
@@ -322,15 +337,28 @@ async function handleApi(req, res, url) {
 
   if (parts.length === 3) {
     if (method === 'GET') return sendJson(res, 200, publicFile(f));
+    if (method === 'PATCH') {
+      // Cambiar a mano el tipo de ficha (null = ninguno).
+      const body = await readJsonBody(req);
+      if (!('plantilla' in body)) return sendJson(res, 400, { error: 'Falta "plantilla"' });
+      if (body.plantilla !== null && !registro?.get(body.plantilla)) return sendJson(res, 400, { error: 'Tipo de ficha desconocido' });
+      f.plantilla = body.plantilla;
+      await persistIndex();
+      return sendJson(res, 200, publicFile(f));
+    }
     if (method === 'DELETE') {
       index.files = index.files.filter((x) => x.id !== f.id);
       await persistIndex();
       await fsp.rm(filePath(f), { force: true });
+      await adjuntos.quitarTodos(f.id);
       console.log(`[delete] ${f.name} (${f.id})`);
       return sendJson(res, 200, { ok: true });
     }
     return sendJson(res, 405, { error: 'Método no permitido' });
   }
+
+  if (parts[3] === 'adjuntos') return manejarAdjuntos(req, res, parts, f.id);
+  if (parts[3] === 'llenado') return manejarLlenado(req, res, parts, f.id);
 
   if (parts[3] === 'download' && method === 'GET') {
     res.writeHead(200, {
@@ -447,93 +475,74 @@ async function handleWopi(req, res, url) {
   return sendJson(res, 405, {});
 }
 
-// ---------------------------------------------------------------- guía de llenado y chat con IA
+// ---------------------------------------------------------------- plantillas (tipos de ficha) e IA
 
+let registro = null;
 try {
-  cargarGuia(CONOCIMIENTO_DIR);
+  registro = Registro.cargar(CONOCIMIENTO_DIR);
 } catch (e) {
-  console.warn(`[guia] sin base de conocimiento en ${CONOCIMIENTO_DIR}: ${e.message}`);
+  console.warn(`[plantillas] sin base de conocimiento en ${CONOCIMIENTO_DIR}: ${e.message}`);
 }
 let proveedor = null;
 try {
   proveedor = crearProveedor(env);
+  registrarUsoEn(path.join(STORAGE_DIR, 'logs', 'ia.jsonl'), env);
   console.log(`[ia] proveedor ${proveedor.nombre}${proveedor.modelo ? ` (${proveedor.modelo})` : ''}`);
 } catch (e) {
   console.warn('[ia]', e.message);
 }
+// Archivos que el usuario le pasa a la IA, por cada Excel.
+const adjuntos = new Adjuntos({
+  dir: ADJUNTOS_DIR,
+  collaboraUrl: COLLABORA_URL,
+  maxMb: Number(env.ADJUNTOS_MAX_MB) || 25,
+  maxPorArchivo: Number(env.ADJUNTOS_MAX) || 40,
+});
+// Extracción de datos para la ficha: cada adjunto se analiza una vez, en segundo plano.
+const plantillaDe = (idExcel) => {
+  const f = findFile(idExcel);
+  return f?.plantilla ? (registro?.get(f.plantilla) ?? null) : null;
+};
+const analizador = new Analizador({
+  adjuntos,
+  proveedor,
+  modelo: proveedor?.modeloExtraccion,
+  plantillaDe,
+  simultaneos: Number(env.IA_EXTRACCIONES_SIMULTANEAS) || 2,
+});
+adjuntos.alListo = (idExcel, rec) => analizador.encolar(idExcel, rec).catch((e) => console.error('[llenado]', e));
+analizador.reanudar(index.files.map((f) => f.id)).catch((e) => console.error('[llenado] reanudar:', e));
+const manejarAdjuntos = rutasAdjuntos({ adjuntos, analizar: adjuntos.alListo });
+const manejarLlenado = rutasLlenado({
+  adjuntos,
+  analizador,
+  plantillaDe,
+  rutaExcel: (idExcel) => {
+    const f = findFile(idExcel);
+    return f ? filePath(f) : null;
+  },
+  nombreExcel: (idExcel) => findFile(idExcel)?.name ?? idExcel,
+  dirLogs: path.join(STORAGE_DIR, 'logs', 'llenado'),
+});
+const manejarPlantillas = rutasPlantillas({
+  registro,
+  proveedor,
+  maxChats: Number(env.IA_MAX_SIMULTANEOS) || 3,
+  adjuntosParaIa: async (idExcel) => (findFile(idExcel) ? adjuntos.paraIa(idExcel) : []),
+});
 
-// GET /api/guia/ficha-ebr                 numerales, campos y documentos
-// GET /api/guia/ficha-ebr/seccion/:id     texto del instructivo (Markdown)
-function handleGuia(req, res, parts) {
-  if (req.method !== 'GET') return sendJson(res, 405, { error: 'Método no permitido' });
-  if (!guiaCargada()) return sendJson(res, 503, { error: 'Base de conocimiento no disponible' });
-  if (parts[2] !== 'ficha-ebr') return sendJson(res, 404, { error: 'Guía no encontrada' });
-  if (parts.length === 3) {
-    return sendJson(res, 200, { ...resumenGuia(), ia: proveedor ? { proveedor: proveedor.nombre, modelo: proveedor.modelo } : null });
+// Archivos subidos antes de que existieran las plantillas: reconocerlos una vez, en segundo plano.
+async function reconocerPendientes() {
+  if (!registro) return;
+  let cambios = 0;
+  for (const f of index.files.filter((x) => !('plantilla' in x))) {
+    f.plantilla = await registro.reconocer(filePath(f));
+    cambios++;
+    console.log(`[plantillas] ${f.name}: ${f.plantilla ?? 'sin tipo de ficha reconocido'}`);
   }
-  if (parts[3] === 'seccion' && parts[4]) {
-    const txt = textoSeccion(decodeURIComponent(parts[4]));
-    if (txt === null) return sendJson(res, 404, { error: 'Numeral no encontrado' });
-    return sendJson(res, 200, { id: parts[4], markdown: txt });
-  }
-  return sendJson(res, 404, { error: 'No encontrado' });
+  if (cambios) await persistIndex();
 }
-
-// POST /api/chat  { mensajes: [{rol:'usuario'|'asistente', texto}], campo?, seccion? }
-// Responde con Server-Sent Events: {tipo:'fuentes'} , {tipo:'texto', texto}, {tipo:'fin'} | {tipo:'error'}.
-let chatsActivos = 0;
-const MAX_CHATS = Number(env.IA_MAX_SIMULTANEOS) || 3;
-async function handleChat(req, res) {
-  if (req.method !== 'POST') return sendJson(res, 405, { error: 'Método no permitido' });
-  if (!proveedor) return sendJson(res, 503, { error: 'No hay proveedor de IA configurado' });
-  const body = await readJsonBody(req, 256 * 1024);
-  const mensajes = Array.isArray(body.mensajes)
-    ? body.mensajes
-        .filter((m) => m && (m.rol === 'usuario' || m.rol === 'asistente') && typeof m.texto === 'string' && m.texto.trim())
-        .slice(-20)
-        .map((m) => ({ rol: m.rol, texto: m.texto.slice(0, 8000) }))
-    : [];
-  if (!mensajes.length || mensajes[mensajes.length - 1].rol !== 'usuario') {
-    return sendJson(res, 400, { error: 'Falta el mensaje del usuario' });
-  }
-  if (chatsActivos >= MAX_CHATS) return sendJson(res, 429, { error: 'Hay demasiadas consultas en curso, intenta en un momento' });
-
-  const ctx = guiaCargada()
-    ? contextoChat({
-        campoId: typeof body.campo === 'string' ? body.campo : null,
-        seccionId: typeof body.seccion === 'string' ? body.seccion : null,
-        pregunta: mensajes[mensajes.length - 1].texto,
-      })
-    : { texto: '', fuentes: [] };
-  const sistema = ctx.texto ? `${SISTEMA}\n\n<contexto>\n${ctx.texto}\n</contexto>` : SISTEMA;
-
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    'Cache-Control': 'no-store',
-    Connection: 'keep-alive',
-    'X-Accel-Buffering': 'no',
-  });
-  const enviar = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);
-  const corte = new AbortController();
-  res.on('close', () => corte.abort());
-  const latido = setInterval(() => res.write(': latido\n\n'), 15000);
-  chatsActivos++;
-  const t0 = Date.now();
-  try {
-    enviar({ tipo: 'fuentes', fuentes: ctx.fuentes });
-    for await (const trozo of proveedor.responder({ sistema: SISTEMA, contexto: ctx.texto, mensajes, signal: corte.signal })) {
-      enviar({ tipo: 'texto', texto: trozo });
-    }
-    if (!corte.signal.aborted) enviar({ tipo: 'fin', ms: Date.now() - t0 });
-  } catch (e) {
-    console.error('[ia] error:', e.message);
-    if (!corte.signal.aborted) enviar({ tipo: 'error', error: e.message || 'Error de la IA' });
-  } finally {
-    chatsActivos--;
-    clearInterval(latido);
-    res.end();
-  }
-}
+reconocerPendientes().catch((e) => console.error('[plantillas] reconocimiento:', e));
 
 // ---------------------------------------------------------------- estáticos (Angular)
 

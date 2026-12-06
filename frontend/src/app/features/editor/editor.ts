@@ -1,79 +1,54 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, ElementRef, OnDestroy, effect, inject, input, output, signal, viewChild } from '@angular/core';
-import { AiAssist } from './ai-assist';
-import { ApiService, EditSession, FileItem } from './api.service';
-import { prefs } from './prefs';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { ApiService, EditSession, FileItem } from '../../core/api.service';
+import { copyText } from '../../core/clipboard';
+import { prefs } from '../../core/prefs';
+import { SplitPane } from '../../shared/split-pane/split-pane';
+import {
+  AiPanel,
+  ASSISTANT_PROVIDERS,
+  AssistantStore,
+  EditorBridge,
+  FieldMarkers,
+} from '../ai-assistant';
+import { simplifyCollaboraUi } from './collabora-ui';
+import { Viewer, initials, toViewer, viewerColor, viewerTitle } from './viewers';
 
 type SaveState = 'cargando' | 'guardado' | 'sin-guardar' | 'guardando' | 'error';
 
-interface Viewer {
-  ViewId: string;
-  UserName: string;
-  Color: number;
-  ReadOnly: boolean;
-}
+const SAVE_LABELS: Record<SaveState, string> = {
+  cargando: 'Cargando…',
+  guardado: 'Guardado',
+  'sin-guardar': 'Cambios sin guardar',
+  guardando: 'Guardando…',
+  error: 'Error',
+};
 
-// Collabora manda ViewId/ReadOnly/Color como texto o número según el mensaje: normalizar.
-function toViewer(v: any): Viewer {
-  return {
-    ViewId: String(v?.ViewId ?? ''),
-    UserName: String(v?.UserName ?? '?'),
-    Color: Number(v?.Color ?? -1),
-    ReadOnly: v?.ReadOnly === true || v?.ReadOnly === 'true' || v?.ReadOnly === '1' || v?.ReadOnly === 1,
-  };
-}
-
+/**
+ * Pantalla de edición: a la izquierda el asistente con IA y a la derecha Collabora (en un iframe),
+ * separados por una frontera que se puede arrastrar.
+ */
 @Component({
   selector: 'app-editor',
-  template: `
-    <!-- Barra superior oculta por ahora: el editor tiene su propio botón de cerrar y su estado de guardado. -->
-    @if (mostrarBarra) {
-    <header class="ed-bar">
-      <button class="btn ghost sm" (click)="close.emit()" title="Volver a la lista">← Archivos</button>
-      <h1 class="ed-title" [title]="file().name">{{ file().name }}</h1>
-      <div class="ed-right">
-        <ul class="viewers" aria-label="Personas editando">
-          @for (v of viewers(); track v.ViewId) {
-            <li [style.background]="color(v)" [title]="v.UserName + (v.ReadOnly ? ' (solo lectura)' : '')">
-              {{ initials(v.UserName) }}
-            </li>
-          }
-        </ul>
-        <span class="chip" [attr.data-state]="save()">{{ saveLabel() }}</span>
-        <button class="btn sm" (click)="copyLink()">{{ copied() ? 'Enlace copiado' : 'Compartir enlace' }}</button>
-      </div>
-    </header>
-    }
-
-    @if (error()) {
-      <div class="ed-error">
-        <p>{{ error() }}</p>
-        <button class="btn primary sm" (click)="start()">Reintentar</button>
-      </div>
-    }
-
-    <form #form method="post" target="collabora-frame" class="hidden-form">
-      <input type="hidden" name="access_token" [value]="session()?.accessToken ?? ''" />
-      <input type="hidden" name="access_token_ttl" [value]="session()?.accessTokenTtl ?? 0" />
-    </form>
-    <div class="ed-stage">
-      <iframe #frame name="collabora-frame" class="ed-frame" title="Editor de hoja de cálculo" allow="clipboard-read; clipboard-write"></iframe>
-      <app-ai-assist [frame]="frame" />
-      @if (viewers().length) {
-        <ul class="ed-people" aria-label="Personas editando">
-          @for (v of viewers(); track v.ViewId) {
-            <li [style.background]="color(v)" [title]="v.UserName + (v.ReadOnly ? ' (solo lectura)' : '')">
-              {{ initials(v.UserName) }}
-            </li>
-          }
-        </ul>
-      }
-    </div>
-  `,
-  imports: [AiAssist],
+  imports: [SplitPane, AiPanel, FieldMarkers],
+  providers: [ASSISTANT_PROVIDERS],
+  templateUrl: './editor.html',
+  styleUrl: './editor.css',
 })
 export class Editor implements OnDestroy {
   private api = inject(ApiService);
+  private assistant = inject(AssistantStore);
+  private bridge = inject(EditorBridge);
   readonly file = input.required<FileItem>();
   readonly userName = input.required<string>();
   readonly close = output<void>();
@@ -86,7 +61,12 @@ export class Editor implements OnDestroy {
   protected error = signal('');
   protected viewers = signal<Viewer[]>([]);
   protected copied = signal(false);
-  protected readonly mostrarBarra = false;
+  // Barra superior oculta por ahora: Collabora tiene su propio botón de cerrar y su estado de guardado.
+  protected readonly showBar = false;
+
+  protected readonly initials = initials;
+  protected readonly viewerColor = viewerColor;
+  protected readonly viewerTitle = viewerTitle;
 
   private onMessage = (e: MessageEvent) => this.handleMessage(e);
 
@@ -96,16 +76,27 @@ export class Editor implements OnDestroy {
       this.file();
       this.start();
     });
+    // El asistente carga la guía del tipo de ficha que el servidor reconoció y los archivos adjuntos.
+    effect(() => {
+      const f = this.file();
+      this.assistant.useDocument({ id: f.id, plantilla: f.plantilla ?? null });
+    });
   }
 
   ngOnDestroy() {
     window.removeEventListener('message', this.onMessage);
+    this.bridge.detach();
+  }
+
+  protected saveLabel() {
+    return SAVE_LABELS[this.save()];
   }
 
   start() {
     this.error.set('');
     this.save.set('cargando');
     this.viewers.set([]);
+    this.bridge.detach();
     this.api.session(this.file().id, this.userName(), prefs.userId).subscribe({
       next: (s) => {
         prefs.userId = s.userId;
@@ -115,7 +106,9 @@ export class Editor implements OnDestroy {
           const f = this.form().nativeElement;
           f.action = s.actionUrl;
           (f.elements.namedItem('access_token') as HTMLInputElement).value = s.accessToken;
-          (f.elements.namedItem('access_token_ttl') as HTMLInputElement).value = String(s.accessTokenTtl);
+          (f.elements.namedItem('access_token_ttl') as HTMLInputElement).value = String(
+            s.accessTokenTtl,
+          );
           f.submit();
         });
       },
@@ -126,10 +119,21 @@ export class Editor implements OnDestroy {
     });
   }
 
-  private post(msg: object) {
-    this.frame().nativeElement.contentWindow?.postMessage(JSON.stringify(msg), window.location.origin);
+  protected async copyLink() {
+    if (await copyText(window.location.href)) {
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 2000);
+    }
   }
 
+  private post(msg: object) {
+    this.frame().nativeElement.contentWindow?.postMessage(
+      JSON.stringify(msg),
+      window.location.origin,
+    );
+  }
+
+  // Mensajes de Collabora (PostMessage API de WOPI).
   private handleMessage(e: MessageEvent) {
     if (e.origin !== window.location.origin) return;
     if (e.source !== this.frame().nativeElement.contentWindow) return;
@@ -139,22 +143,20 @@ export class Editor implements OnDestroy {
     } catch {
       return;
     }
+    this.bridge.receive(msg);
     const v = msg.Values ?? {};
     switch (msg.MessageId) {
       case 'App_LoadingStatus':
-        if (v.Status === 'Frame_Ready') {
-          this.post({ MessageId: 'Host_PostmessageReady' });
-        }
+        if (v.Status === 'Frame_Ready') this.post({ MessageId: 'Host_PostmessageReady' });
         if (v.Status === 'Document_Loaded') {
           this.save.set('guardado');
           this.post({ MessageId: 'Get_Views' });
-          // Ocultar la fila de arriba (nombre del archivo y menú Archivo/Editar/Ver…) para ganar espacio.
-          // Se vuelve a mostrar con { MessageId: 'Show_Menubar' }.
-          this.post({ MessageId: 'Hide_Menubar' });
+          // Solo datos: sin menú, barra de formato ni barra de estado (más alto para la ficha).
+          simplifyCollaboraUi(this.frame().nativeElement, (m) => this.post(m));
+          // El asistente ya puede escribir en la ficha.
+          this.bridge.attach(this.frame().nativeElement);
         }
-        if (v.Status === 'Failed') {
-          this.save.set('error');
-        }
+        if (v.Status === 'Failed') this.save.set('error');
         break;
       case 'Doc_ModifiedStatus':
         this.save.set(v.Modified ? 'sin-guardar' : 'guardado');
@@ -166,7 +168,10 @@ export class Editor implements OnDestroy {
         if (Array.isArray(v)) this.viewers.set(v.map(toViewer));
         break;
       case 'View_Added':
-        this.viewers.update((l) => [...l.filter((x) => x.ViewId !== String(v.ViewId)), toViewer(v)]);
+        this.viewers.update((l) => [
+          ...l.filter((x) => x.ViewId !== String(v.ViewId)),
+          toViewer(v),
+        ]);
         break;
       case 'View_Removed':
         this.viewers.update((l) => l.filter((x) => x.ViewId !== String(v.ViewId)));
@@ -175,63 +180,5 @@ export class Editor implements OnDestroy {
         this.close.emit();
         break;
     }
-  }
-
-  protected saveLabel() {
-    return {
-      cargando: 'Cargando…',
-      guardado: 'Guardado',
-      'sin-guardar': 'Cambios sin guardar',
-      guardando: 'Guardando…',
-      error: 'Error',
-    }[this.save()];
-  }
-
-  protected initials(name: string) {
-    return (
-      name
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((p) => p[0]!.toUpperCase())
-        .join('') || '?'
-    );
-  }
-
-  protected color(v: Viewer) {
-    if (Number.isFinite(v.Color) && v.Color >= 0) {
-      return '#' + v.Color.toString(16).padStart(6, '0');
-    }
-    return 'var(--accent)';
-  }
-
-  // navigator.clipboard solo existe en contexto seguro (HTTPS). Rise va por HTTP: alternativa con execCommand.
-  protected copyLink() {
-    const url = window.location.href;
-    const done = () => {
-      this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 2000);
-    };
-    if (window.isSecureContext && navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(done, () => this.fallbackCopy(url, done));
-    } else {
-      this.fallbackCopy(url, done);
-    }
-  }
-
-  private fallbackCopy(text: string, done: () => void) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      done();
-    } catch {
-      /* sin portapapeles: el enlace está en la barra de direcciones */
-    }
-    ta.remove();
   }
 }

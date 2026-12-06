@@ -1,0 +1,174 @@
+<div
+  class="msgs"
+  #msgs
+  [class.drop]="over()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="over.set(false)"
+  (drop)="onDrop($event)"
+>
+  @if (!chat.messages().length) {
+    <div class="intro">
+      <p>
+        Pregunta lo que necesites para llenar la ficha. La IA ve el campo seleccionado, el
+        instructivo y los documentos normativos cargados.
+      </p>
+      <button
+        class="drop-hint"
+        type="button"
+        (click)="picker.click()"
+        [disabled]="!store.template()"
+      >
+        <span class="ico"><app-icon name="clip" /></span>
+        <span>
+          <b>Envía tus archivos del proyecto</b>
+          <small
+            >Informes, estudios, padrones, fotos del local… La IA busca los datos de la ficha y te
+            propone llenarla.</small
+          >
+        </span>
+      </button>
+      @if (files.readyCount()) {
+        <p class="att">
+          Ya tiene
+          {{ files.readyCount() === 1 ? '1 archivo' : files.readyCount() + ' archivos' }} para
+          consultar.
+          <button class="link" (click)="store.tab.set('archivos')">Ver archivos</button>
+          @if (fill.pending().length) {
+            ·
+            <button class="link" (click)="fill.openReview()">
+              Revisar y llenar ({{ fill.pending().length }})
+            </button>
+          }
+        </p>
+      }
+      @for (s of suggestions; track s) {
+        <button class="sug" (click)="store.ask(s)">{{ s }}</button>
+      }
+    </div>
+  }
+
+  @for (m of chat.messages(); track m.id) {
+    <div
+      class="msg"
+      [class.me]="m.rol === 'usuario'"
+      [class.err]="m.error"
+      [class.files-only]="m.adjuntos?.length && !m.texto"
+    >
+      @if (m.rol === 'usuario') {
+        @if (m.adjuntos?.length) {
+          <ul class="chips">
+            @for (a of m.adjuntos; track $index) {
+              <li>
+                @if (a.clase === 'imagen' && a.id && files.find(a.id); as f) {
+                  <button
+                    class="thumb"
+                    type="button"
+                    (click)="preview.open(a.id)"
+                    [title]="'Ver ' + a.nombre"
+                  >
+                    <img [src]="files.url(f)" [alt]="a.nombre" loading="lazy" />
+                    <span class="cname">{{ a.nombre }}</span>
+                  </button>
+                } @else {
+                  <button
+                    class="chip"
+                    type="button"
+                    [class.failed]="a.error"
+                    [class.viewable]="viewable(a)"
+                    [attr.data-clase]="a.clase"
+                    [disabled]="!viewable(a)"
+                    (click)="preview.open(a.id)"
+                    [title]="viewable(a) ? 'Ver ' + a.nombre : a.nombre"
+                  >
+                    <span class="cico"><app-icon [name]="iconOf(a)" /></span>
+                    <span class="cname">{{ a.nombre }}</span>
+                    @if (a.error) {
+                      <span class="cerr">{{ a.error }}</span>
+                    } @else if (!a.id) {
+                      <span class="spin"></span>
+                    }
+                  </button>
+                }
+              </li>
+            }
+          </ul>
+        }
+        @if (m.campo) {
+          <span class="msg-cell">{{ m.campo }}</span>
+        }
+        @if (m.texto) {
+          <p>{{ m.texto }}</p>
+        }
+      } @else if (m.tipo === 'analisis') {
+        <app-analysis-card [refs]="m.adjuntos ?? []" />
+      } @else {
+        @if (m.texto) {
+          <div class="ai-md" [innerHTML]="md(m.texto)"></div>
+        } @else {
+          <p class="loading"><app-dot-sphere [size]="28" [count]="120" label="La IA está pensando" /> Pensando…</p>
+        }
+        @if (m.fuentes?.length && !chat.thinking()) {
+          <details class="sources">
+            <summary>Fuentes consultadas ({{ m.fuentes!.length }})</summary>
+            <ul>
+              @for (x of m.fuentes; track x.titulo) {
+                <li>
+                  {{ x.titulo }} <span>{{ x.norma }}</span>
+                </li>
+              }
+            </ul>
+          </details>
+        }
+      }
+    </div>
+  }
+
+  @if (over()) {
+    <div class="drop-layer"><app-icon name="upload" /> Suelta los archivos para enviarlos</div>
+  }
+</div>
+
+<input #picker type="file" multiple hidden [accept]="files.accept()" (change)="onPick(picker)" />
+
+@if (!store.template()) {
+  <p class="foot">El chat se activa cuando el archivo es una ficha conocida.</p>
+} @else {
+  <form class="input" (submit)="$event.preventDefault(); send(box)">
+    <button
+      type="button"
+      class="clip"
+      (click)="picker.click()"
+      title="Adjuntar archivos"
+      aria-label="Adjuntar archivos"
+    >
+      <app-icon name="clip" />
+    </button>
+    <textarea
+      #box
+      rows="2"
+      [placeholder]="
+        store.field()
+          ? 'Escribe tu pregunta sobre ' + store.field()!.rango + '…'
+          : 'Escribe un mensaje o adjunta archivos…'
+      "
+      (keydown.enter)="onEnter($event, box)"
+      (paste)="onPaste($event)"
+    ></textarea>
+    @if (chat.thinking()) {
+      <button type="button" class="send" (click)="chat.stop()" title="Detener" aria-label="Detener">
+        <app-icon name="stop" [filled]="true" />
+      </button>
+    } @else {
+      <button type="submit" class="send" title="Enviar (Enter)" aria-label="Enviar">
+        <app-icon name="send" />
+      </button>
+    }
+  </form>
+}
+
+<p class="foot">
+  {{ guide.aiLabel() }}
+  @if (chat.messages().length && !chat.thinking()) {
+    · <button class="link" (click)="chat.reset()">Nueva conversación</button>
+  }
+</p>

@@ -9,6 +9,20 @@ export interface FileItem {
   size: number;
   created: string;
   modified: string;
+  /** Tipo de ficha reconocido por el servidor (id de plantilla), o null si no es una ficha conocida. */
+  plantilla: string | null;
+}
+
+/** Tipo de ficha (plantilla) disponible en el servidor. */
+export interface PlantillaInfo {
+  id: string;
+  nombre: string;
+  nombreCorto: string;
+  sector?: string;
+  emisor?: string;
+  descripcion?: string;
+  /** Tiene formato base en blanco: se pueden crear proyectos nuevos con ella. */
+  tieneBase: boolean;
 }
 
 export interface EditSession {
@@ -39,6 +53,15 @@ export class ApiService {
     const fd = new FormData();
     fd.append('file', file, file.name);
     return this.http.post<FileItem>('/api/files', fd, { reportProgress: true, observe: 'events' });
+  }
+
+  plantillas() {
+    return this.http.get<{ plantillas: PlantillaInfo[] }>('/api/plantillas');
+  }
+
+  /** Proyecto nuevo: copia en blanco del formato de la plantilla (el conocimiento se reutiliza, no se copia). */
+  nuevoProyecto(plantilla: string, nombre: string) {
+    return this.http.post<FileItem>('/api/files', { plantilla, nombre });
   }
 
   remove(id: string) {

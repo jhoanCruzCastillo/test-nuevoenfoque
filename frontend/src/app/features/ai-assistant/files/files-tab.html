@@ -1,0 +1,182 @@
+<label
+  class="drop"
+  [class.over]="over()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="over.set(false)"
+  (drop)="onDrop($event)"
+>
+  <input #picker type="file" multiple [accept]="files.accept()" (change)="onPick(picker)" />
+  <span class="drop-ico"><app-icon name="upload" /></span>
+  <strong>Arrastra archivos o haz clic para elegir</strong>
+  <span class="hint"
+    >PDF, imágenes, Excel, Word, texto · hasta {{ files.maxMb() }} MB cada uno</span
+  >
+</label>
+
+@if (files.analyzing()) {
+  <div class="fill-cta">
+    <div>
+      <b
+        >Buscando datos en {{ files.analyzing() }} archivo{{
+          files.analyzing() === 1 ? '' : 's'
+        }}…</b
+      >
+      <small>Cuando termine podrás revisar lo que encontró la IA y llenarlo con un clic.</small>
+    </div>
+    <button class="primary" disabled>
+      <app-icon name="sparkle" [filled]="true" /> Revisar y llenar
+    </button>
+  </div>
+} @else if (fill.pending().length) {
+  <div class="fill-cta">
+    <div>
+      <b>{{ fill.pending().length }} datos listos para la ficha</b>
+      @if (fill.outdated().length) {
+        <small
+          >{{ fill.outdated().length }} archivo{{
+            fill.outdated().length === 1 ? ' se analizó' : 's se analizaron'
+          }}
+          con una versión anterior: vuelve a analizarlos para sacar todos los datos.</small
+        >
+      } @else {
+        <small>Revisa lo que encontró la IA y llénalos con un clic.</small>
+      }
+    </div>
+    @if (fill.outdated().length) {
+      <button class="primary ghost" (click)="fill.reanalyzeOutdated()">Volver a analizar</button>
+    }
+    <button class="primary" (click)="fill.openReview()">
+      <app-icon name="sparkle" [filled]="true" /> Revisar y llenar
+    </button>
+  </div>
+} @else if (fill.outdated().length) {
+  <div class="fill-cta">
+    <div>
+      <b>Hay que volver a analizar</b>
+      <small
+        >{{ fill.outdated().length }} archivo{{
+          fill.outdated().length === 1 ? ' se analizó' : 's se analizaron'
+        }}
+        con una versión anterior del mapa de la ficha; al volver a analizarlos salen todos los datos.</small
+      >
+    </div>
+    <button class="primary" (click)="fill.reanalyzeOutdated()">
+      <app-icon name="sparkle" [filled]="true" /> Volver a analizar
+    </button>
+  </div>
+} @else if (fill.proposal(); as p) {
+  @if (files.readyCount() && fill.mismatches().length) {
+    <div class="fill-cta warn">
+      <div>
+        <b>Un total no cuadra con tus documentos</b>
+        <small
+          >{{ fill.mismatches()[0]!.nombre }}: el documento dice {{ money(fill.mismatches()[0]!.documento) }} y la
+          ficha suma {{ money(fill.mismatches()[0]!.ficha ?? 0) }}. Puede faltar un dato por ubicar.</small
+        >
+      </div>
+      <button class="primary ghost" (click)="fill.openReview()">Ver detalle</button>
+    </div>
+  } @else if (files.readyCount()) {
+    <div class="fill-cta done">
+      <div>
+        <b><app-icon name="check" /> La ficha ya tiene todo lo que hay en tus archivos</b>
+        <small
+          >{{ p.resumen.yaIguales }} datos coinciden con lo escrito en la ficha y sus anexos. Sube más
+          archivos para completar lo que falta.</small
+        >
+      </div>
+      <button class="primary ghost" (click)="fill.openReview()">Ver qué falta</button>
+    </div>
+  }
+}
+
+<p class="intro">
+  La IA consulta estos archivos cuando le preguntas en el chat (por ejemplo, un informe de mecánica
+  de suelos o el padrón de alumnos). Solo los ve esta ficha.
+</p>
+
+@if (files.loadError()) {
+  <p class="error">{{ files.loadError() }}</p>
+}
+
+<ul class="list">
+  @for (u of files.uploads(); track u.key) {
+    <li class="item" [class.failed]="u.error">
+      <span class="ico"><app-icon name="upload" /></span>
+      <div class="info">
+        <span class="name" [title]="u.nombre">{{ u.nombre }}</span>
+        @if (u.error) {
+          <span class="meta err">{{ u.error }}</span>
+        } @else {
+          <span class="bar"><span [style.width.%]="u.progreso"></span></span>
+        }
+      </div>
+      @if (u.error) {
+        <button
+          class="act"
+          (click)="files.dismissUpload(u.key)"
+          title="Descartar"
+          aria-label="Descartar"
+        >
+          <app-icon name="close" />
+        </button>
+      }
+    </li>
+  }
+
+  @for (a of files.items(); track a.id) {
+    <li class="item" [attr.data-estado]="a.estado">
+      <span class="ico" [attr.data-clase]="a.clase"><app-icon [name]="icon(a)" /></span>
+      <div class="info">
+        <a
+          class="name"
+          [href]="files.url(a)"
+          target="_blank"
+          rel="noopener"
+          (click)="open($event, a)"
+          [title]="'Ver ' + a.nombre"
+          >{{ a.nombre }}</a
+        >
+        <span
+          class="meta"
+          [class.err]="a.estado === 'error' || a.analisis?.estado === 'error'"
+          [class.busy]="busy(a)"
+          [title]="a.analisis?.resumen ?? a.analisis?.error ?? ''"
+          >@if (a.analisis?.estado === 'analizando') {<app-dot-sphere
+              class="ia"
+              [size]="14"
+              [count]="50"
+              label="La IA está buscando datos"
+            />}{{ size(a.tamano) }} · {{ status(a)
+          }}{{ a.origen === 'chat' ? ' · del chat' : '' }}</span
+        >
+      </div>
+      @if (a.analisis?.estado === 'listo' || a.analisis?.estado === 'error') {
+        <button
+          class="act neutral"
+          (click)="files.reanalyze(a)"
+          title="Volver a buscar datos para la ficha"
+          aria-label="Volver a analizar"
+        >
+          <app-icon name="refresh" />
+        </button>
+      }
+      <button
+        class="act"
+        (click)="files.remove(a)"
+        [title]="'Quitar ' + a.nombre"
+        aria-label="Quitar archivo"
+      >
+        <app-icon name="trash" />
+      </button>
+    </li>
+  } @empty {
+    @if (!files.uploads().length) {
+      <li class="empty">Todavía no hay archivos para esta ficha.</li>
+    }
+  }
+</ul>
+
+@if (files.items().length) {
+  <p class="foot">{{ files.items().length }} de {{ files.maxCount() }} archivos</p>
+}

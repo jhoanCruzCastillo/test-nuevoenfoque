@@ -1,0 +1,2374 @@
+{
+ "hojas": [
+  {
+   "codigo": "A1",
+   "hoja": "Anexo 1. Registro de C.U",
+   "titulo": "Anexo 01 · Costos unitarios referenciales de activos estratégicos",
+   "bloques": [
+    {
+     "id": "A1.1",
+     "titulo": "Fuente, fecha y costos indirectos de los costos unitarios"
+    },
+    {
+     "id": "A1.2",
+     "titulo": "Costo unitario total estimado por la UF por activo (S/ por m2, incluye CD+GG+U+IGV)"
+    }
+   ],
+   "campos": [
+    {
+     "id": "A1!B13",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "B13",
+     "rango": "B13:E14",
+     "fila": 13,
+     "col": 2,
+     "filaFin": 14,
+     "colFin": 5,
+     "seccion": "A1.1",
+     "etiqueta": "Fuente de los costos unitarios asumidos por la UF (ej. \"Costos referenciales según ratios de la entidad\")",
+     "ejemplo": "COSTOS REFERENCIALES SEGÚN RATIOS DE LA ENTIDAD",
+     "validacion": null
+    },
+    {
+     "id": "A1!B19",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "B19",
+     "rango": "B19:E19",
+     "fila": 19,
+     "col": 2,
+     "filaFin": 19,
+     "colFin": 5,
+     "seccion": "A1.1",
+     "etiqueta": "Fecha de actualización de los costos unitarios (dd/mm/aaaa)",
+     "ejemplo": "31/10/2025",
+     "validacion": null
+    },
+    {
+     "id": "A1!I15",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "I15",
+     "rango": "I15",
+     "fila": 15,
+     "col": 9,
+     "filaFin": 15,
+     "colFin": 9,
+     "seccion": "A1.1",
+     "etiqueta": "Gastos generales (% del costo directo)",
+     "ejemplo": "0.1",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A1!I17",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "I17",
+     "rango": "I17",
+     "fila": 17,
+     "col": 9,
+     "filaFin": 17,
+     "colFin": 9,
+     "seccion": "A1.1",
+     "etiqueta": "Utilidad (% del costo directo)",
+     "ejemplo": "0.1",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A1!I19",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "I19",
+     "rango": "I19",
+     "fila": 19,
+     "col": 9,
+     "filaFin": 19,
+     "colFin": 9,
+     "seccion": "A1.1",
+     "etiqueta": "IGV",
+     "ejemplo": "0.18",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A1!F25",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F25",
+     "rango": "F25",
+     "fila": 25,
+     "col": 6,
+     "filaFin": 25,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Aula de Educación Inicial",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F26",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F26",
+     "rango": "F26",
+     "fila": 26,
+     "col": 6,
+     "filaFin": 26,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Aula de Educación Primaria",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F27",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F27",
+     "rango": "F27",
+     "fila": 27,
+     "col": 6,
+     "filaFin": 27,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Aula de Educación Secundaria",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F28",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F28",
+     "rango": "F28",
+     "fila": 28,
+     "col": 6,
+     "filaFin": 28,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Sala de Psicomotricidad",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F29",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F29",
+     "rango": "F29",
+     "fila": 29,
+     "col": 6,
+     "filaFin": 29,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Aula de Innovación Pedagógica",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F30",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F30",
+     "rango": "F30",
+     "fila": 30,
+     "col": 6,
+     "filaFin": 30,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Laboratorios y/o Talleres (Taller liviano)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F31",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F31",
+     "rango": "F31",
+     "fila": 31,
+     "col": 6,
+     "filaFin": 31,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Laboratorios y/o Talleres (Laboratorio y/o taller pesado)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F32",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F32",
+     "rango": "F32",
+     "fila": 32,
+     "col": 6,
+     "filaFin": 32,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Laboratorios y/o Talleres",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F33",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F33",
+     "rango": "F33",
+     "fila": 33,
+     "col": 6,
+     "filaFin": 33,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Biblioteca Escolar",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F34",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F34",
+     "rango": "F34",
+     "fila": 34,
+     "col": 6,
+     "filaFin": 34,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Auditorio",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F35",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F35",
+     "rango": "F35",
+     "fila": 35,
+     "col": 6,
+     "filaFin": 35,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Sala de Usos Múltiples",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F36",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F36",
+     "rango": "F36",
+     "fila": 36,
+     "col": 6,
+     "filaFin": 36,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Espacios de circulación interior",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F37",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F37",
+     "rango": "F37",
+     "fila": 37,
+     "col": 6,
+     "filaFin": 37,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Espacios de circulación interior (escalera)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F38",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F38",
+     "rango": "F38",
+     "fila": 38,
+     "col": 6,
+     "filaFin": 38,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Espacios de circulación interior (rampa)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F39",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F39",
+     "rango": "F39",
+     "fila": 39,
+     "col": 6,
+     "filaFin": 39,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Ambiente de Administración y/o Gestión Pedagógica",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F40",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F40",
+     "rango": "F40",
+     "fila": 40,
+     "col": 6,
+     "filaFin": 40,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Ambiente de preparación y expendio de alimentos",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F41",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F41",
+     "rango": "F41",
+     "fila": 41,
+     "col": 6,
+     "filaFin": 41,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Ambientes de Servicios Generales",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F42",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F42",
+     "rango": "F42",
+     "fila": 42,
+     "col": 6,
+     "filaFin": 42,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Depósito",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F43",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F43",
+     "rango": "F43",
+     "fila": 43,
+     "col": 6,
+     "filaFin": 43,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): Ambiente de residencia",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F44",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F44",
+     "rango": "F44",
+     "fila": 44,
+     "col": 6,
+     "filaFin": 44,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): SS.HH. y/o vestidores (SS.HH.)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F45",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F45",
+     "rango": "F45",
+     "fila": 45,
+     "col": 6,
+     "filaFin": 45,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): SS.HH. y/o vestidores (vestidores)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A1!F46",
+     "hoja": "Anexo 1. Registro de C.U",
+     "celda": "F46",
+     "rango": "F46",
+     "fila": 46,
+     "col": 6,
+     "filaFin": 46,
+     "colFin": 6,
+     "seccion": "A1.2",
+     "etiqueta": "Costo unitario estimado por la UF (S//m2, con CD+GG+U+IGV): SS.HH. y/o vestidores",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    }
+   ],
+   "tablas": []
+  },
+  {
+   "codigo": "A2",
+   "hoja": "Anexo 2. Presup. Infraestruct.",
+   "titulo": "Anexo 02 · Presupuesto de infraestructura",
+   "bloques": [
+    {
+     "id": "A2.1",
+     "titulo": "Edificaciones de la propuesta"
+    },
+    {
+     "id": "A2.5",
+     "titulo": "Resumen de obras exteriores (una fila por activo)"
+    },
+    {
+     "id": "A2.8",
+     "titulo": "Costos indirectos (gastos generales y utilidad)"
+    },
+    {
+     "id": "A2.edif",
+     "titulo": "Detalle de cada edificación"
+    },
+    {
+     "id": "A2.amb",
+     "titulo": "Programa arquitectónico: ambientes de las edificaciones"
+    },
+    {
+     "id": "A2.ext",
+     "titulo": "Detalle de costos de obras exteriores"
+    },
+    {
+     "id": "A2.prov",
+     "titulo": "Obras provisionales, trabajos preliminares, seguridad y salud"
+    },
+    {
+     "id": "A2.cont",
+     "titulo": "Obras de contingencia"
+    },
+    {
+     "id": "A2.otros",
+     "titulo": "Costos de inversión de otros factores productivos"
+    }
+   ],
+   "campos": [
+    {
+     "id": "A2!O19",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "O19",
+     "rango": "O19:Q19",
+     "fila": 19,
+     "col": 15,
+     "filaFin": 19,
+     "colFin": 17,
+     "seccion": "A2.1",
+     "etiqueta": "Número de edificaciones (pabellones o bloques) de la propuesta",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero entre 1 y 20"
+     }
+    },
+    {
+     "id": "A2!D599",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "D599",
+     "rango": "D599",
+     "fila": 599,
+     "col": 4,
+     "filaFin": 599,
+     "colFin": 4,
+     "seccion": "A2.5",
+     "etiqueta": "N° de piso · Cercos y/o Portadas",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A2!D600",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "D600",
+     "rango": "D600",
+     "fila": 600,
+     "col": 4,
+     "filaFin": 600,
+     "colFin": 4,
+     "seccion": "A2.5",
+     "etiqueta": "N° de piso · Muro de contención",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A2!D601",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "D601",
+     "rango": "D601",
+     "fila": 601,
+     "col": 4,
+     "filaFin": 601,
+     "colFin": 4,
+     "seccion": "A2.5",
+     "etiqueta": "N° de piso · Espacios Deportivos - sin cobertura",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A2!D602",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "D602",
+     "rango": "D602",
+     "fila": 602,
+     "col": 4,
+     "filaFin": 602,
+     "colFin": 4,
+     "seccion": "A2.5",
+     "etiqueta": "N° de piso · Espacios Deportivos - con cobertura",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A2!D603",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "D603",
+     "rango": "D603",
+     "fila": 603,
+     "col": 4,
+     "filaFin": 603,
+     "colFin": 4,
+     "seccion": "A2.5",
+     "etiqueta": "N° de piso · Espacios Exteriores",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A2!E599",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E599",
+     "rango": "E599",
+     "fila": 599,
+     "col": 5,
+     "filaFin": 599,
+     "colFin": 5,
+     "seccion": "A2.5",
+     "etiqueta": "Naturaleza de acción · Cercos y/o Portadas",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+     }
+    },
+    {
+     "id": "A2!E600",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E600",
+     "rango": "E600",
+     "fila": 600,
+     "col": 5,
+     "filaFin": 600,
+     "colFin": 5,
+     "seccion": "A2.5",
+     "etiqueta": "Naturaleza de acción · Muro de contención",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+     }
+    },
+    {
+     "id": "A2!E601",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E601",
+     "rango": "E601",
+     "fila": 601,
+     "col": 5,
+     "filaFin": 601,
+     "colFin": 5,
+     "seccion": "A2.5",
+     "etiqueta": "Naturaleza de acción · Espacios Deportivos - sin cobertura",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+     }
+    },
+    {
+     "id": "A2!E602",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E602",
+     "rango": "E602",
+     "fila": 602,
+     "col": 5,
+     "filaFin": 602,
+     "colFin": 5,
+     "seccion": "A2.5",
+     "etiqueta": "Naturaleza de acción · Espacios Deportivos - con cobertura",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+     }
+    },
+    {
+     "id": "A2!E603",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E603",
+     "rango": "E603",
+     "fila": 603,
+     "col": 5,
+     "filaFin": 603,
+     "colFin": 5,
+     "seccion": "A2.5",
+     "etiqueta": "Naturaleza de acción · Espacios Exteriores",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+     }
+    },
+    {
+     "id": "A2!E604",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E604",
+     "rango": "E604",
+     "fila": 604,
+     "col": 5,
+     "filaFin": 604,
+     "colFin": 5,
+     "seccion": "A2.5",
+     "etiqueta": "Naturaleza de acción · Instalaciones exteriores de Servicios Básicos",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+     }
+    },
+    {
+     "id": "A2!F599",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "F599",
+     "rango": "F599:G599",
+     "fila": 599,
+     "col": 6,
+     "filaFin": 599,
+     "colFin": 7,
+     "seccion": "A2.5",
+     "etiqueta": "Nombre más significativo · Cercos y/o Portadas",
+     "ejemplo": "",
+     "validacion": null
+    },
+    {
+     "id": "A2!F600",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "F600",
+     "rango": "F600:G600",
+     "fila": 600,
+     "col": 6,
+     "filaFin": 600,
+     "colFin": 7,
+     "seccion": "A2.5",
+     "etiqueta": "Nombre más significativo · Muro de contención",
+     "ejemplo": "",
+     "validacion": null
+    },
+    {
+     "id": "A2!F601",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "F601",
+     "rango": "F601:G601",
+     "fila": 601,
+     "col": 6,
+     "filaFin": 601,
+     "colFin": 7,
+     "seccion": "A2.5",
+     "etiqueta": "Nombre más significativo · Espacios Deportivos - sin cobertura",
+     "ejemplo": "",
+     "validacion": null
+    },
+    {
+     "id": "A2!F602",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "F602",
+     "rango": "F602:G602",
+     "fila": 602,
+     "col": 6,
+     "filaFin": 602,
+     "colFin": 7,
+     "seccion": "A2.5",
+     "etiqueta": "Nombre más significativo · Espacios Deportivos - con cobertura",
+     "ejemplo": "",
+     "validacion": null
+    },
+    {
+     "id": "A2!F603",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "F603",
+     "rango": "F603:G603",
+     "fila": 603,
+     "col": 6,
+     "filaFin": 603,
+     "colFin": 7,
+     "seccion": "A2.5",
+     "etiqueta": "Nombre más significativo · Espacios Exteriores",
+     "ejemplo": "",
+     "validacion": null
+    },
+    {
+     "id": "A2!F604",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "F604",
+     "rango": "F604:G604",
+     "fila": 604,
+     "col": 6,
+     "filaFin": 604,
+     "colFin": 7,
+     "seccion": "A2.5",
+     "etiqueta": "Nombre más significativo · Instalaciones exteriores de Servicios Básicos",
+     "ejemplo": "",
+     "validacion": null
+    },
+    {
+     "id": "A2!L599",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "L599",
+     "rango": "L599",
+     "fila": 599,
+     "col": 12,
+     "filaFin": 599,
+     "colFin": 12,
+     "seccion": "A2.5",
+     "etiqueta": "Niveles educativos que atiende · Cercos y/o Portadas",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "I",
+       "P",
+       "S",
+       "IP",
+       "PS",
+       "IS",
+       "IPS"
+      ],
+      "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+     }
+    },
+    {
+     "id": "A2!L600",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "L600",
+     "rango": "L600",
+     "fila": 600,
+     "col": 12,
+     "filaFin": 600,
+     "colFin": 12,
+     "seccion": "A2.5",
+     "etiqueta": "Niveles educativos que atiende · Muro de contención",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "I",
+       "P",
+       "S",
+       "IP",
+       "PS",
+       "IS",
+       "IPS"
+      ],
+      "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+     }
+    },
+    {
+     "id": "A2!L601",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "L601",
+     "rango": "L601",
+     "fila": 601,
+     "col": 12,
+     "filaFin": 601,
+     "colFin": 12,
+     "seccion": "A2.5",
+     "etiqueta": "Niveles educativos que atiende · Espacios Deportivos - sin cobertura",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "I",
+       "P",
+       "S",
+       "IP",
+       "PS",
+       "IS",
+       "IPS"
+      ],
+      "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+     }
+    },
+    {
+     "id": "A2!L602",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "L602",
+     "rango": "L602",
+     "fila": 602,
+     "col": 12,
+     "filaFin": 602,
+     "colFin": 12,
+     "seccion": "A2.5",
+     "etiqueta": "Niveles educativos que atiende · Espacios Deportivos - con cobertura",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "I",
+       "P",
+       "S",
+       "IP",
+       "PS",
+       "IS",
+       "IPS"
+      ],
+      "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+     }
+    },
+    {
+     "id": "A2!L603",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "L603",
+     "rango": "L603",
+     "fila": 603,
+     "col": 12,
+     "filaFin": 603,
+     "colFin": 12,
+     "seccion": "A2.5",
+     "etiqueta": "Niveles educativos que atiende · Espacios Exteriores",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "I",
+       "P",
+       "S",
+       "IP",
+       "PS",
+       "IS",
+       "IPS"
+      ],
+      "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+     }
+    },
+    {
+     "id": "A2!L604",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "L604",
+     "rango": "L604",
+     "fila": 604,
+     "col": 12,
+     "filaFin": 604,
+     "colFin": 12,
+     "seccion": "A2.5",
+     "etiqueta": "Niveles educativos que atiende · Instalaciones exteriores de Servicios Básicos",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "I",
+       "P",
+       "S",
+       "IP",
+       "PS",
+       "IS",
+       "IPS"
+      ],
+      "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+     }
+    },
+    {
+     "id": "A2!J728",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "J728",
+     "rango": "J728",
+     "fila": 728,
+     "col": 10,
+     "filaFin": 728,
+     "colFin": 10,
+     "seccion": "A2.8",
+     "etiqueta": "Monto de gastos generales de las obras civiles (S/)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A2!K728",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "K728",
+     "rango": "K728:L728",
+     "fila": 728,
+     "col": 11,
+     "filaFin": 728,
+     "colFin": 12,
+     "seccion": "A2.8",
+     "etiqueta": "Monto de gastos generales de las obras de contingencia (S/)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A2!M728",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "M728",
+     "rango": "M728:N728",
+     "fila": 728,
+     "col": 13,
+     "filaFin": 728,
+     "colFin": 14,
+     "seccion": "A2.8",
+     "etiqueta": "Monto de gastos generales del mobiliario y equipamiento (S/)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A2!J730",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "J730",
+     "rango": "J730",
+     "fila": 730,
+     "col": 10,
+     "filaFin": 730,
+     "colFin": 10,
+     "seccion": "A2.8",
+     "etiqueta": "Utilidad de las obras civiles (fracción: 10 % = 0.1)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A2!K730",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "K730",
+     "rango": "K730:L730",
+     "fila": 730,
+     "col": 11,
+     "filaFin": 730,
+     "colFin": 12,
+     "seccion": "A2.8",
+     "etiqueta": "Utilidad de las obras de contingencia (fracción)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A2!M730",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "M730",
+     "rango": "M730:N730",
+     "fila": 730,
+     "col": 13,
+     "filaFin": 730,
+     "colFin": 14,
+     "seccion": "A2.8",
+     "etiqueta": "Utilidad del mobiliario y equipamiento (fracción)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    }
+   ],
+   "tablas": [
+    {
+     "id": "A2.edif",
+     "seccion": "A2.edif",
+     "titulo": "Detalle de cada edificación",
+     "filaIni": 23,
+     "filaFin": 42,
+     "clave": [
+      "O"
+     ],
+     "nota": "Una fila por edificación, en orden (la fila 1 es la edificación N° 1).",
+     "columnas": [
+      {
+       "col": "M",
+       "colFin": "M",
+       "nombre": "N° de pisos",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número entero ≥ 1"
+       }
+      },
+      {
+       "col": "N",
+       "colFin": "N",
+       "nombre": "Niveles educativos",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "I",
+         "P",
+         "S",
+         "IP",
+         "PS",
+         "IS",
+         "IPS"
+        ],
+        "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+       }
+      },
+      {
+       "col": "O",
+       "colFin": "Q",
+       "nombre": "Nombre de la edificación (ej. \"Pabellón A - Aulas de primaria\")",
+       "validacion": null
+      }
+     ]
+    },
+    {
+     "id": "A2.amb",
+     "seccion": "A2.amb",
+     "titulo": "Programa arquitectónico: ambientes de las edificaciones",
+     "filaIni": 70,
+     "filaFin": 572,
+     "clave": [
+      "C",
+      "D",
+      "F"
+     ],
+     "nota": "Una fila por ambiente (cada aula, SS.HH., biblioteca…). Activo estratégico: exactamente uno de la lista.",
+     "columnas": [
+      {
+       "col": "C",
+       "colFin": "C",
+       "nombre": "N° de edificación",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número entero ≥ 1"
+       }
+      },
+      {
+       "col": "D",
+       "colFin": "D",
+       "nombre": "N° de piso",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número entero ≥ 1"
+       }
+      },
+      {
+       "col": "E",
+       "colFin": "E",
+       "nombre": "Naturaleza de acción",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+       }
+      },
+      {
+       "col": "F",
+       "colFin": "G",
+       "nombre": "Nombre del ambiente",
+       "validacion": null
+      },
+      {
+       "col": "H",
+       "colFin": "H",
+       "nombre": "Metrado (área en m2)",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      },
+      {
+       "col": "J",
+       "colFin": "K",
+       "nombre": "Activo estratégico",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "Aula de Educación Inicial",
+         "Aula de Educación Primaria",
+         "Aula de Educación Secundaria",
+         "Sala de Psicomotricidad",
+         "Aula de Innovación Pedagógica",
+         "Laboratorios y/o Talleres (Taller liviano)",
+         "Laboratorios y/o Talleres (Laboratorio y/o taller pesado)",
+         "Laboratorios y/o Talleres",
+         "Biblioteca Escolar",
+         "Auditorio",
+         "Sala de Usos Múltiples",
+         "Espacios de circulación interior",
+         "Espacios de circulación interior (escalera)",
+         "Espacios de circulación interior (rampa)",
+         "Ambiente de Administración y/o Gestión Pedagógica",
+         "Ambiente de preparación y expendio de alimentos",
+         "Ambientes de Servicios Generales",
+         "Depósito",
+         "Ambiente de residencia",
+         "SS.HH. y/o vestidores (SS.HH.)",
+         "SS.HH. y/o vestidores (vestidores)",
+         "SS.HH. y/o vestidores"
+        ]
+       }
+      },
+      {
+       "col": "L",
+       "colFin": "L",
+       "nombre": "Niveles educativos",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "I",
+         "P",
+         "S",
+         "IP",
+         "PS",
+         "IS",
+         "IPS"
+        ],
+        "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "A2.ext",
+     "seccion": "A2.ext",
+     "titulo": "Detalle de costos de obras exteriores",
+     "filaIni": 610,
+     "filaFin": 675,
+     "clave": [
+      "D",
+      "J"
+     ],
+     "nota": "Una fila por obra exterior (cerco, muro, losa, patio…), con su costo unitario directo (sin GG, utilidad ni IGV).",
+     "columnas": [
+      {
+       "col": "B",
+       "colFin": "C",
+       "nombre": "Naturaleza de acción",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+       }
+      },
+      {
+       "col": "D",
+       "colFin": "G",
+       "nombre": "Nombre de la estructura o ambiente exterior",
+       "validacion": null
+      },
+      {
+       "col": "H",
+       "colFin": "H",
+       "nombre": "Metrado",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      },
+      {
+       "col": "I",
+       "colFin": "I",
+       "nombre": "Unidad",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "ml",
+         "m2",
+         "m3",
+         "und",
+         "glb",
+         "%EDIF",
+         "kid"
+        ]
+       }
+      },
+      {
+       "col": "J",
+       "colFin": "K",
+       "nombre": "Activo estratégico",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "Cercos y/o Portadas",
+         "Muro de contención",
+         "Espacios Deportivos - sin cobertura",
+         "Espacios Deportivos - con cobertura",
+         "Espacios Exteriores",
+         "Instalaciones exteriores de Servicios Básicos"
+        ]
+       }
+      },
+      {
+       "col": "L",
+       "colFin": "L",
+       "nombre": "Niveles educativos",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "I",
+         "P",
+         "S",
+         "IP",
+         "PS",
+         "IS",
+         "IPS"
+        ],
+        "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+       }
+      },
+      {
+       "col": "M",
+       "colFin": "M",
+       "nombre": "Costo unitario directo (S/ por unidad)",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "A2.prov",
+     "seccion": "A2.prov",
+     "titulo": "Obras provisionales, trabajos preliminares, seguridad y salud",
+     "filaIni": 681,
+     "filaFin": 699,
+     "clave": [
+      "D"
+     ],
+     "nota": "Actividades que no generan activos (cartel de obra, almacén, limpieza del terreno, trazo y replanteo…).",
+     "columnas": [
+      {
+       "col": "B",
+       "colFin": "C",
+       "nombre": "Naturaleza de acción",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        "ayuda": "(1) construcción, (2) reforzamiento, (3) remodelación, (4) rehabilitación, (5) demolición"
+       }
+      },
+      {
+       "col": "D",
+       "colFin": "G",
+       "nombre": "Nombre de la actividad",
+       "validacion": null
+      },
+      {
+       "col": "H",
+       "colFin": "H",
+       "nombre": "Metrado",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      },
+      {
+       "col": "I",
+       "colFin": "I",
+       "nombre": "Unidad",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "ml",
+         "m2",
+         "m3",
+         "und",
+         "glb",
+         "%EDIF",
+         "%CT",
+         "kid"
+        ]
+       }
+      },
+      {
+       "col": "J",
+       "colFin": "K",
+       "nombre": "Tipo de activo",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "otros"
+        ]
+       }
+      },
+      {
+       "col": "L",
+       "colFin": "L",
+       "nombre": "Niveles educativos",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "I",
+         "P",
+         "S",
+         "IP",
+         "PS",
+         "IS",
+         "IPS"
+        ],
+        "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+       }
+      },
+      {
+       "col": "M",
+       "colFin": "M",
+       "nombre": "Costo unitario directo (S/)",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "A2.cont",
+     "seccion": "A2.cont",
+     "titulo": "Obras de contingencia",
+     "filaIni": 706,
+     "filaFin": 713,
+     "clave": [
+      "D"
+     ],
+     "nota": "Aulas provisionales u otras obras temporales mientras dura la obra.",
+     "columnas": [
+      {
+       "col": "D",
+       "colFin": "G",
+       "nombre": "Nombre de la actividad",
+       "validacion": null
+      },
+      {
+       "col": "H",
+       "colFin": "H",
+       "nombre": "Cantidad",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      },
+      {
+       "col": "I",
+       "colFin": "I",
+       "nombre": "Unidad física",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "amb",
+         "est",
+         "glb"
+        ]
+       }
+      },
+      {
+       "col": "J",
+       "colFin": "J",
+       "nombre": "Metrado",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      },
+      {
+       "col": "K",
+       "colFin": "K",
+       "nombre": "Unidad de medida",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "ml",
+         "m2",
+         "glb"
+        ]
+       }
+      },
+      {
+       "col": "L",
+       "colFin": "L",
+       "nombre": "Niveles educativos",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "I",
+         "P",
+         "S",
+         "IP",
+         "PS",
+         "IS",
+         "IPS"
+        ],
+        "ayuda": "I = Inicial, P = Primaria, S = Secundaria (combinables: PS = Primaria y Secundaria)"
+       }
+      },
+      {
+       "col": "M",
+       "colFin": "N",
+       "nombre": "Costo unitario directo (S/)",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "A2.otros",
+     "seccion": "A2.otros",
+     "titulo": "Costos de inversión de otros factores productivos",
+     "filaIni": 786,
+     "filaFin": 788,
+     "clave": [
+      "E"
+     ],
+     "nota": "",
+     "columnas": [
+      {
+       "col": "E",
+       "colFin": "G",
+       "nombre": "Descripción",
+       "validacion": null
+      },
+      {
+       "col": "H",
+       "colFin": "J",
+       "nombre": "Monto total a precios de mercado (S/)",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "A3",
+   "hoja": "Anexo 3. Presup de MOB y EQUIP",
+   "titulo": "Anexo 03 · Presupuesto de mobiliario y equipo",
+   "bloques": [
+    {
+     "id": "A3.1",
+     "titulo": "Cantidad de kits de mobiliario y de equipos (según número de ambientes)"
+    },
+    {
+     "id": "A3.2",
+     "titulo": "Transporte y embalaje"
+    },
+    {
+     "id": "A3.det",
+     "titulo": "Detalle de mobiliario y equipo por tipo de ambiente"
+    }
+   ],
+   "campos": [
+    {
+     "id": "A3!I40",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I40",
+     "rango": "I40",
+     "fila": 40,
+     "col": 9,
+     "filaFin": 40,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Aula de Educación Inicial",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I41",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I41",
+     "rango": "I41",
+     "fila": 41,
+     "col": 9,
+     "filaFin": 41,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Aula de Educación Primaria",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I42",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I42",
+     "rango": "I42",
+     "fila": 42,
+     "col": 9,
+     "filaFin": 42,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Aula de Educación Secundaria",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I43",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I43",
+     "rango": "I43",
+     "fila": 43,
+     "col": 9,
+     "filaFin": 43,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Sala de psicomotricidad",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I44",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I44",
+     "rango": "I44",
+     "fila": 44,
+     "col": 9,
+     "filaFin": 44,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Aula de Innovación Pedagógica",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I45",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I45",
+     "rango": "I45",
+     "fila": 45,
+     "col": 9,
+     "filaFin": 45,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Laboratorio",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I46",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I46",
+     "rango": "I46",
+     "fila": 46,
+     "col": 9,
+     "filaFin": 46,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Taller creativo",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I47",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I47",
+     "rango": "I47",
+     "fila": 47,
+     "col": 9,
+     "filaFin": 47,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Taller de arte",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I48",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I48",
+     "rango": "I48",
+     "fila": 48,
+     "col": 9,
+     "filaFin": 48,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Taller de EPT",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I49",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I49",
+     "rango": "I49",
+     "fila": 49,
+     "col": 9,
+     "filaFin": 49,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Cocina",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I50",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I50",
+     "rango": "I50",
+     "fila": 50,
+     "col": 9,
+     "filaFin": 50,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Tópico",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I51",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I51",
+     "rango": "I51",
+     "fila": 51,
+     "col": 9,
+     "filaFin": 51,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Espacios deportivos",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I52",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I52",
+     "rango": "I52",
+     "fila": 52,
+     "col": 9,
+     "filaFin": 52,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Mobiliario de Otros Espacios",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I59",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I59",
+     "rango": "I59",
+     "fila": 59,
+     "col": 9,
+     "filaFin": 59,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Aula de Educación Inicial",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I60",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I60",
+     "rango": "I60",
+     "fila": 60,
+     "col": 9,
+     "filaFin": 60,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Aula de Educación Primaria",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I61",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I61",
+     "rango": "I61",
+     "fila": 61,
+     "col": 9,
+     "filaFin": 61,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Aula de Educación Secundaria",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I62",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I62",
+     "rango": "I62",
+     "fila": 62,
+     "col": 9,
+     "filaFin": 62,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Sala de psicomotricidad",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I63",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I63",
+     "rango": "I63",
+     "fila": 63,
+     "col": 9,
+     "filaFin": 63,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Aula de Innovación Pedagógica",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I64",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I64",
+     "rango": "I64",
+     "fila": 64,
+     "col": 9,
+     "filaFin": 64,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Laboratorio",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I65",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I65",
+     "rango": "I65",
+     "fila": 65,
+     "col": 9,
+     "filaFin": 65,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Taller creativo",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I66",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I66",
+     "rango": "I66",
+     "fila": 66,
+     "col": 9,
+     "filaFin": 66,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Taller de arte",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I67",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I67",
+     "rango": "I67",
+     "fila": 67,
+     "col": 9,
+     "filaFin": 67,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Taller de EPT",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I68",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I68",
+     "rango": "I68",
+     "fila": 68,
+     "col": 9,
+     "filaFin": 68,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Cocina",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I69",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I69",
+     "rango": "I69",
+     "fila": 69,
+     "col": 9,
+     "filaFin": 69,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Tópico",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I70",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I70",
+     "rango": "I70",
+     "fila": 70,
+     "col": 9,
+     "filaFin": 70,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Espacios deportivos",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!I71",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "I71",
+     "rango": "I71",
+     "fila": 71,
+     "col": 9,
+     "filaFin": 71,
+     "colFin": 9,
+     "seccion": "A3.1",
+     "etiqueta": "Cantidad de kits · Kit de Equipamiento de Otros Espacios",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entero ≥ 0"
+     }
+    },
+    {
+     "id": "A3!F78",
+     "hoja": "Anexo 3. Presup de MOB y EQUIP",
+     "celda": "F78",
+     "rango": "F78",
+     "fila": 78,
+     "col": 6,
+     "filaFin": 78,
+     "colFin": 6,
+     "seccion": "A3.2",
+     "etiqueta": "Porcentaje que se incrementa por transporte y embalaje (fracción: 5 % = 0.05)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    }
+   ],
+   "tablas": [
+    {
+     "id": "A3.det",
+     "seccion": "A3.det",
+     "titulo": "Detalle de mobiliario y equipo por tipo de ambiente",
+     "filaIni": 86,
+     "filaFin": 1335,
+     "clave": [
+      "B",
+      "D"
+     ],
+     "nota": "Una fila por artículo y tipo de ambiente (ej. \"Carpeta unipersonal\" en Aula de Educación Primaria). Precio unitario de mercado con IGV y sin transporte.",
+     "columnas": [
+      {
+       "col": "B",
+       "colFin": "B",
+       "nombre": "Tipo de ambiente",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "Aula de Educación Inicial",
+         "Aula de Educación Primaria",
+         "Aula de Educación Secundaria",
+         "Sala de psicomotricidad",
+         "Aula de Innovación Pedagógica",
+         "Laboratorio",
+         "Taller creativo",
+         "Taller de arte",
+         "Taller de EPT",
+         "Cocina",
+         "Tópico",
+         "Espacios deportivos",
+         "Lanchas**",
+         "Otros Espacios"
+        ]
+       }
+      },
+      {
+       "col": "D",
+       "colFin": "D",
+       "nombre": "Nombre del mobiliario o equipo",
+       "validacion": null
+      },
+      {
+       "col": "E",
+       "colFin": "E",
+       "nombre": "¿Es activo estratégico?",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "Si",
+         "No"
+        ]
+       }
+      },
+      {
+       "col": "F",
+       "colFin": "F",
+       "nombre": "Tipo",
+       "validacion": {
+        "tipo": "lista",
+        "valores": [
+         "M",
+         "E"
+        ],
+        "ayuda": "M = mobiliario, E = equipamiento"
+       }
+      },
+      {
+       "col": "G",
+       "colFin": "G",
+       "nombre": "N° de ambientes",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número entero ≥ 1"
+       }
+      },
+      {
+       "col": "I",
+       "colFin": "I",
+       "nombre": "Cantidad en cada ambiente",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      },
+      {
+       "col": "K",
+       "colFin": "K",
+       "nombre": "Precio unitario de mercado (S/, con IGV, sin transporte)",
+       "validacion": {
+        "tipo": "numero",
+        "detalle": "Número ≥ 0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "A5",
+   "hoja": "Anexo 5. Evaluación Eco.",
+   "titulo": "Anexo 05 · Evaluación económica (costo-eficiencia)",
+   "bloques": [
+    {
+     "id": "A5.1",
+     "titulo": "Factores de conversión a precios sociales"
+    },
+    {
+     "id": "A5.2",
+     "titulo": "Alternativa 2: costos anuales sin proyecto y de mantenimiento (año 1; los demás años se copian solos)"
+    }
+   ],
+   "campos": [
+    {
+     "id": "A5!F7",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "F7",
+     "rango": "F7",
+     "fila": 7,
+     "col": 6,
+     "filaFin": 7,
+     "colFin": 6,
+     "seccion": "A5.1",
+     "etiqueta": "Tasa social de descuento · alternativa 1 (fracción: 8 % = 0.08)",
+     "ejemplo": "0.08",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!D8",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "D8",
+     "rango": "D8",
+     "fila": 8,
+     "col": 4,
+     "filaFin": 8,
+     "colFin": 4,
+     "seccion": "A5.1",
+     "etiqueta": "Factor de corrección de la inversión · alternativa 1",
+     "ejemplo": "0.79",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!F8",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "F8",
+     "rango": "F8",
+     "fila": 8,
+     "col": 6,
+     "filaFin": 8,
+     "colFin": 6,
+     "seccion": "A5.1",
+     "etiqueta": "Valor residual · alternativa 1 (fracción)",
+     "ejemplo": "0.1",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!D9",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "D9",
+     "rango": "D9",
+     "fila": 9,
+     "col": 4,
+     "filaFin": 9,
+     "colFin": 4,
+     "seccion": "A5.1",
+     "etiqueta": "Factor de corrección de mantenimiento y operación · alternativa 1",
+     "ejemplo": "0.75",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!M7",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "M7",
+     "rango": "M7",
+     "fila": 7,
+     "col": 13,
+     "filaFin": 7,
+     "colFin": 13,
+     "seccion": "A5.1",
+     "etiqueta": "Tasa social de descuento · alternativa 2 (fracción)",
+     "ejemplo": "0.08",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!K8",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "K8",
+     "rango": "K8",
+     "fila": 8,
+     "col": 11,
+     "filaFin": 8,
+     "colFin": 11,
+     "seccion": "A5.1",
+     "etiqueta": "Factor de corrección de la inversión · alternativa 2",
+     "ejemplo": "0.79",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!M8",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "M8",
+     "rango": "M8",
+     "fila": 8,
+     "col": 13,
+     "filaFin": 8,
+     "colFin": 13,
+     "seccion": "A5.1",
+     "etiqueta": "Valor residual · alternativa 2 (fracción)",
+     "ejemplo": "0.1",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!K9",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "K9",
+     "rango": "K9",
+     "fila": 9,
+     "col": 11,
+     "filaFin": 9,
+     "colFin": 11,
+     "seccion": "A5.1",
+     "etiqueta": "Factor de corrección de mantenimiento y operación · alternativa 2",
+     "ejemplo": "0.75",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número entre 0 y 1",
+      "ayuda": "Fracción: 10 % se escribe 0.1"
+     }
+    },
+    {
+     "id": "A5!J18",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "J18",
+     "rango": "J18",
+     "fila": 18,
+     "col": 10,
+     "filaFin": 18,
+     "colFin": 10,
+     "seccion": "A5.2",
+     "etiqueta": "Costo anual sin proyecto · alternativa 2 (S/)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    },
+    {
+     "id": "A5!L18",
+     "hoja": "Anexo 5. Evaluación Eco.",
+     "celda": "L18",
+     "rango": "L18",
+     "fila": 18,
+     "col": 12,
+     "filaFin": 18,
+     "colFin": 12,
+     "seccion": "A5.2",
+     "etiqueta": "Costo anual de mantenimiento con proyecto · alternativa 2 (S/)",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "numero",
+      "detalle": "Número ≥ 0"
+     }
+    }
+   ],
+   "tablas": []
+  }
+ ]
+}

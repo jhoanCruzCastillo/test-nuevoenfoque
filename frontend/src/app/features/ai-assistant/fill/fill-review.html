@@ -1,0 +1,276 @@
+<header class="head">
+  <div class="title">
+    <span class="badge"><app-icon name="sparkle" [filled]="true" /></span>
+    <div>
+      <h2>Llenar la ficha con tus archivos</h2>
+      @if (fill.proposal(); as p) {
+        <p>
+          {{ fill.pending().length }} datos de {{ p.archivos.length }} archivo{{
+            p.archivos.length === 1 ? '' : 's'
+          }}
+          @if (p.resumen.yaIguales) {
+            · {{ p.resumen.yaIguales }} ya coinciden
+          }
+        </p>
+      }
+    </div>
+  </div>
+  <button class="icon-btn" (click)="fill.open.set(false)" title="Cerrar" aria-label="Cerrar">
+    <app-icon name="close" />
+  </button>
+</header>
+
+@if (files.analyzing()) {
+  <p class="notice">
+    <app-dot-sphere class="ia" [size]="20" [count]="100" label="La IA está analizando tus archivos" /> Analizando {{ files.analyzing() }} archivo{{
+      files.analyzing() === 1 ? '' : 's'
+    }}… la lista se actualiza sola.
+  </p>
+}
+@if (fill.outdated().length && !files.analyzing()) {
+  <div class="notice outdated">
+    <p>
+      {{ fill.outdated().length }} archivo{{ fill.outdated().length === 1 ? ' se analizó' : 's se analizaron' }}
+      con una versión anterior del análisis: vuelve a analizarlos para sacar todos los datos con las
+      últimas mejoras.
+    </p>
+    <button class="ghost" (click)="fill.reanalyzeOutdated()">Volver a analizar</button>
+  </div>
+}
+@for (a of fill.proposal()?.avisos ?? []; track $index) {
+  <p class="notice err">{{ a }}</p>
+}
+@for (k of fill.proposal()?.cuadres ?? []; track k.id) {
+  <div class="cuadre" [attr.data-estado]="k.estado">
+    <p>
+      <button class="cell" (click)="goToCell(k.hoja, k.celda)" [title]="k.hoja">{{ k.celda }}</button>
+      <b>{{ k.nombre }}</b>
+    </p>
+    <p>
+      @switch (k.estado) {
+        @case ('ok') {
+          Cuadra con el documento: {{ value(k.documento) }}.
+        }
+        @case ('pendiente') {
+          El documento dice {{ value(k.documento) }}; la ficha suma {{ value(k.ficha ?? 0) }}. Se vuelve a
+          comparar al llenar los {{ k.pendientes }} datos de {{ k.bloque }} que faltan.
+        }
+        @default {
+          No cuadra: el documento dice {{ value(k.documento) }} y la ficha suma {{ value(k.ficha ?? 0) }}
+          ({{ (k.ficha ?? 0) < k.documento ? 'faltan' : 'sobran' }} {{ value(abs(k.documento - (k.ficha ?? 0))) }}). Puede
+          faltar un costo que no se ubicó en la ficha o haber un dato mal leído.
+        }
+      }
+    </p>
+    <p class="src">
+      @if (corrects(k.opciones[0]!)) {<span class="fix">Corrección</span>}
+      <app-source-link [fuente]="k.opciones[0]!.fuentes[0]!" />
+      @if (k.opciones.length > 1) {
+        <span class="more">· otros archivos dicen
+          @for (o of k.opciones.slice(1); track $index; let last = $last) {
+            {{ value(o.valor) }}{{ last ? '' : ',' }}
+          }
+        </span>
+      }
+    </p>
+  </div>
+}
+@if (fill.error()) {
+  <p class="notice err">{{ fill.error() }}</p>
+}
+
+<nav class="filters" role="tablist">
+  @for (f of filters; track f.id) {
+    <button
+      role="tab"
+      [class.on]="fill.filter() === f.id"
+      [attr.aria-selected]="fill.filter() === f.id"
+      [disabled]="!counts()[f.id] && f.id !== 'todos'"
+      (click)="fill.filter.set(f.id)"
+    >
+      {{ f.label }} <span>{{ counts()[f.id] }}</span>
+    </button>
+  }
+</nav>
+
+<div class="list">
+  @for (g of fill.groups(); track g.seccion) {
+    <section class="group">
+      <label class="group-head">
+        <input
+          type="checkbox"
+          [checked]="fill.groupState(g) === 'todos'"
+          [indeterminate]="fill.groupState(g) === 'algunos'"
+          (change)="fill.setGroup(g, $any($event.target).checked)"
+        />
+        <span class="num">{{ g.seccion }}</span>
+        <span class="gtitle">
+          {{ g.titulo }}
+          @if (g.hoja) {
+            <small class="sheet">{{ g.hoja }}</small>
+          }
+        </span>
+        <span class="gcount">{{ g.campos.length }}</span>
+      </label>
+
+      @for (c of g.campos; track c.id) {
+        <div class="row" [class.off]="!fill.isOn(c.id)" [class.conflict]="c.conflicto">
+          <input
+            type="checkbox"
+            [checked]="fill.isOn(c.id)"
+            [disabled]="fill.waiting(c)"
+            (change)="fill.toggle(c)"
+            [attr.aria-label]="(c.virtual ? 'Usar ' : 'Llenar ') + c.nombre"
+          />
+          <div class="body">
+            <div class="name">
+              <button class="cell" (click)="fill.goTo(c)" title="Ir a la celda">
+                {{ c.celda }}
+              </button>
+              <span [title]="c.nombre">{{ c.nombre }}</span>
+            </div>
+
+            @if (c.virtual) {
+              <p class="hint ctl">No se escribe en la ficha: de aquí se calculan las fechas de inicio y término de cada fila (día 1 del primer mes y último día del último mes de cada fase).</p>
+            }
+            @if (c.conflicto) {
+              @if (corrects(c.opciones[0]!)) {
+                <p class="hint">Un archivo corrige a otro: se propone el valor corregido.</p>
+              } @else {
+                <p class="hint">Los archivos no coinciden: elige uno.</p>
+              }
+              @for (o of c.opciones; track $index) {
+                <label class="option">
+                  <input
+                    type="radio"
+                    [name]="'op-' + c.id"
+                    [checked]="chosen(c) === $index"
+                    (change)="fill.choose(c, $index)"
+                  />
+                  <span class="val">{{ value(o.valor) }}</span>
+                  <span class="src"
+                    >@if (corrects(o)) {<span class="fix" title="Ese archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda)">Corrección</span>
+                    }<app-source-link [fuente]="o.fuentes[0]!"
+                  /></span>
+                </label>
+              }
+            } @else {
+              @let o = c.opciones[fill.idx(c)]!;
+              <p class="val">{{ value(o.valor) }}</p>
+              @if (fill.waiting(c)) {
+                <p class="hint">Elige primero el cronograma (arriba).</p>
+              }
+              <p class="src">
+                <app-source-link [fuente]="o.fuentes[0]!" />
+                @if (o.fuentes.length > 1) {
+                  <span class="more">
+                    · también en
+                    @for (f of o.fuentes.slice(1); track $index; let last = $last) {
+                      <app-source-link [fuente]="f" />{{ last ? '' : ',' }}
+                    }
+                  </span>
+                }
+              </p>
+            }
+            @if (c.estado === 'distinto') {
+              <p class="now">
+                Ahora dice: <s>{{ value(c.actual!) }}</s>
+              </p>
+            }
+            @if (c.opciones[fill.idx(c)]?.fuentes?.[0]?.nota; as nota) {
+              <p class="note">{{ nota }}</p>
+            }
+          </div>
+        </div>
+      }
+    </section>
+  } @empty {
+    <div class="empty">
+      @if (fill.loading()) {
+        <app-dot-sphere class="ia" [size]="56" label="Buscando datos" />
+        <p>Buscando datos…</p>
+      } @else if (files.analyzing()) {
+        <app-dot-sphere class="ia" [size]="56" label="La IA está leyendo tus archivos" />
+        <p>La IA todavía está leyendo tus archivos.</p>
+      } @else {
+        <p>
+          No hay datos pendientes para llenar. Sube informes, estudios o fotos del local por el chat
+          o en Archivos.
+        </p>
+      }
+    </div>
+  }
+
+  @if (fill.proposal()?.sinDatos?.length && fill.filter() === 'todos') {
+    <details class="missing">
+      <summary>
+        Numerales sin datos en tus archivos ({{ fill.proposal()!.sinDatos.length }})
+      </summary>
+      <ul>
+        @for (s of fill.proposal()!.sinDatos; track s.id) {
+          <li>
+            <b>{{ s.id }}</b> {{ s.titulo }}
+          </li>
+        }
+      </ul>
+    </details>
+  }
+</div>
+
+<footer class="foot">
+  @if (fill.progress(); as p) {
+    <div class="bar"><span [style.width.%]="percent()"></span></div>
+    <div class="running">
+      <p><span class="pulse"></span> Llenando la ficha… {{ p.hechos }} de {{ p.total }}</p>
+      <button class="ghost" (click)="fill.stop()">Detener</button>
+    </div>
+  } @else {
+    @if (fill.lastResult(); as r) {
+      <div class="result" [class.warn]="hasIssues(r)" role="status">
+        @if (r.estado === 'verificando') {
+          <p><span class="spin"></span> {{ r.escritos }} campos escritos en {{ r.segundos }} s · verificando en el archivo guardado…</p>
+        } @else {
+          <p class="sum">
+            <app-icon [name]="hasIssues(r) ? 'alert' : 'check'" />
+            {{ r.escritos }} de {{ r.total }} escritos en {{ r.segundos }} s
+            @if (r.resumen; as s) {
+              · {{ s.ok }} verificados
+              @if (s.distintos + s.vacias) {
+                · <b>{{ s.distintos + s.vacias }} con observación</b>
+              }
+            }
+          </p>
+          @if (r.problemas.length || r.observaciones.length) {
+            <details>
+              <summary>Ver observaciones</summary>
+              <ul>
+                @for (x of r.problemas; track x.id) {
+                  <li>
+                    <button class="cell" (click)="goToCell(x.hoja, x.celda)" [title]="x.hoja">{{ x.celda }}</button>
+                    {{ x.nombre }}:
+                    @if (x.estado === 'vacia') {
+                      quedó vacía (se escribió «{{ x.texto ?? x.valor }}»)
+                    } @else {
+                      se escribió «{{ x.texto ?? x.valor }}», quedó «{{ x.actual }}»
+                    }
+                  </li>
+                }
+                @for (o of r.observaciones; track $index) {
+                  <li>{{ o }}</li>
+                }
+              </ul>
+            </details>
+          }
+          @if (r.archivo) {
+            <p class="logref" [title]="r.archivo">Registro: {{ r.archivo }}</p>
+          }
+        }
+      </div>
+    }
+    <button class="primary" [disabled]="!fill.selectedCount()" (click)="fill.apply()">
+      <app-icon name="sparkle" [filled]="true" />
+      Llenar {{ fill.selectedCount() }} campo{{ fill.selectedCount() === 1 ? '' : 's' }}
+    </button>
+    <p>Se escriben en la ficha como si los teclearas: puedes deshacer con Ctrl+Z.</p>
+  }
+</footer>

@@ -1,0 +1,39 @@
+CASO DE PRUEBA FICTICIO - FTE EBR - I.E.I. N° 310 "Mis Pequeños Exploradores", Soritor, Moyobamba, San Martín
+Código de local: 470779 (real, del Padron_web: I.E.I. 310, Inicial - Jardín, código modular 1119015; todo lo demás es inventado)
+
+Archivos (súbelos al chat o a la pestaña Archivos de una ficha en blanco):
+  01  PDF   Diagnóstico y datos generales (institucionalidad nacional, brechas, área de influencia, involucrados)
+  02  CSV   Matrícula por sección exportada del SIAGIE, 2021-2025 (separador ';')
+  03  PDF   Estudio de mercado de inicial (población 3-5 años, balance, tamaño, beneficiarios)
+  04  WORD  Topografía, mecánica de suelos y peligros (selva alta)
+  05  PDF   Infraestructura existente, servicios básicos y predio (saneado a favor del MINEDU)
+  06  JPG   Foto de celular de la página 1 del documento 05 (torcida y con sombra)
+  07  PDF   Copia literal de la partida registral ESCANEADA (sin texto: la IA la debe leer como imagen)
+  08  WORD  Planteamiento, costos, cronograma, O&M, evaluación, ejecución por contrata, responsables y consultora
+  09  PDF   Sustento de costos de los anexos: costos unitarios, edificaciones, kits y mobiliario, factores de evaluación
+  Anexo_Datos_IEI_310.xlsx  resumen, presupuesto, edificaciones, programa arquitectónico, obras exteriores,
+                            mobiliario y cronograma
+
+Qué debería pasar:
+  - H100 = 470779: las fórmulas llenan ubigeo 220105, I.E. y código modular.
+  - 1.3 Naturaleza = MEJORAMIENTO Y AMPLIACIÓN; 4.1 servicio de Educación Inicial, brecha de calidad Y de cobertura.
+  - Sección 3: Gobierno Nacional, Ministerio de Educación (OPMI del MINEDU, UF y UEI del PRONIED).
+  - Agua con red pública; desagüe sin red: (2) Pozo Percolador; gas: (1) Balón de Gas.
+  - Predio saneado a favor del MINEDU (sección 9.2.1 sin titular alternativo ni acto); arreglos institucionales = No.
+  - 14.2.1: solo filas de 3, 4 y 5 años (ciclo I en 0); 14.4: ciclo 2 = 136 estudiantes, 1 aula optimizada, 5 nuevas.
+  - 19: por contrata (expediente y obra); 20: Recursos ordinarios; 21.1: por contrata; 21.3: la consultora.
+  - Tipo de periodo = meses (16).
+
+Anexos:
+  - Anexo 01: fuente y fecha de costos, GG 0.1 / utilidad 0.1 / IGV 0.18 y costo unitario total de 6 activos.
+  - Anexo 02: 2 edificaciones de un piso, 12 ambientes, 5 obras exteriores, 5 provisionales (una es demolición) y 1 de contingencia.
+  - Anexo 03: 8 kits, 16 artículos de mobiliario y equipo, transporte 0.06.
+  - Anexo 05: tasa 0.08, factor de inversión 0.79, valor residual 0, factor de O&M 0.81 (ambas alternativas).
+
+Conflictos puestos a propósito (la revisión debería mostrarlos):
+  - Área del terreno: 2,452.30 m2 (topografía, doc 04) vs 2,500.00 m2 (partida, docs 05 y 07).
+    La FTE usa el levantamiento topográfico.
+  - Población afectada: 131 (doc 01, nómina de marzo 2025) vs 136 (SIAGIE de octubre, docs 02, 03 y Excel).
+  - Inicio de la ejecución: julio de 2027 (Word 08) vs agosto de 2027 (Excel de anexos).
+
+Montos: costo total alternativa 1 S/ 2,678,574.28 · alternativa 2 S/ 2,882,516.55

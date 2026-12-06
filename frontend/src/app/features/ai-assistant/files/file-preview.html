@@ -1,0 +1,71 @@
+@if (preview.current(); as a) {
+  <div class="backdrop" (click)="preview.close()">
+    <div
+      #dialog
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="a.nombre"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="head">
+        <span class="ico" [attr.data-clase]="a.clase">
+          <app-icon [name]="a.clase === 'imagen' ? 'image' : 'file-text'" />
+        </span>
+        <div class="titles">
+          <h2 [title]="a.nombre">{{ a.nombre }}</h2>
+          @if (preview.visibles().length > 1) {
+            <p>{{ preview.position() + 1 }} de {{ preview.visibles().length }}</p>
+          }
+        </div>
+        <a
+          class="btn"
+          [href]="preview.url(a)"
+          target="_blank"
+          rel="noopener"
+          title="Abrir en otra pestaña"
+          aria-label="Abrir en otra pestaña"
+        >
+          <app-icon name="external" />
+        </a>
+        <button class="btn" (click)="preview.close()" title="Cerrar (Esc)" aria-label="Cerrar">
+          <app-icon name="close" />
+        </button>
+      </header>
+
+      <div class="view" [class.pdf]="a.clase === 'pdf'" [class.text]="preview.vista() === 'md' || preview.vista() === 'txt'">
+        @if (a.clase === 'pdf') {
+          <iframe [src]="pdfUrl()" [title]="a.nombre"></iframe>
+        } @else if (preview.vista() === 'md' || preview.vista() === 'txt') {
+          <app-text-view [url]="preview.url(a)" [md]="preview.vista() === 'md'" />
+        } @else {
+          <img [src]="preview.url(a)" [alt]="a.nombre" />
+        }
+
+        @if (preview.visibles().length > 1) {
+          <button
+            class="nav prev"
+            (click)="preview.step(-1)"
+            title="Anterior (←)"
+            aria-label="Archivo anterior"
+          >
+            <app-icon name="chevron-left" />
+          </button>
+          <button
+            class="nav next"
+            (click)="preview.step(1)"
+            title="Siguiente (→)"
+            aria-label="Archivo siguiente"
+          >
+            <app-icon name="chevron-right" />
+          </button>
+        }
+      </div>
+
+      @if (a.analisis?.resumen; as r) {
+        <p class="summary"><app-icon name="sparkle" [filled]="true" /> {{ r }}</p>
+      }
+    </div>
+  </div>
+}

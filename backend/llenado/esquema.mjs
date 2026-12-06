@@ -1,0 +1,326 @@
+// Esquema de llenado de un tipo de ficha: qué se llena en cada hoja, agrupado en bloques, cómo se
+// describe a la IA y en qué orden se escribe. Se arma una vez al cargar la plantilla (no gasta IA) a
+// partir de campos.json y secciones.json (hoja principal) y de anexos.json (las demás hojas visibles).
+//
+//   bloques de la hoja principal: numerales de primer nivel ("1", "2", … "24")
+//   bloques de los anexos:        una hoja cada uno ("A1", "A2", …), con campos fijos y tablas
+//
+// Una tabla es una lista de filas de largo variable (ambientes, mobiliario…): la IA devuelve filas y la
+// propuesta las ubica en las primeras filas libres (ver propuesta.mjs).
+//
+// Opciones de la plantilla (plantilla.json → "llenado"):
+//   omitir:   numerales que no se extraen de documentos (ej. firmas)
+//   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
+//             (ej. el código de local, que alimenta las fórmulas del padrón)
+//   notas:    aclaraciones por celda para la IA ({ "H100": "código de local de 6 dígitos…" })
+//   notasNumeral: aclaraciones para todo un numeral (cómo está armada una tabla, qué es cada columna),
+//             se dan una vez al inicio del numeral ({ "G2.1": "las filas 44-48 son…" })
+//   pistas:   qué datos concretos cubre cada bloque, en palabras de los documentos ({ "15": "aulas…" }); van
+//             en el índice con el que la IA decide qué bloques trae un documento
+//   bloques:  prefijos de numeral que forman un bloque propio cuando el numeral de primer nivel es muy
+//             grande (["E1.1.3.4", "G1.3"…]); cada campo va al bloque del prefijo más largo que lo contiene
+//             (también en las hojas anexas); sin prefijo, al numeral de primer nivel o a su hoja anexa
+//   controles: totales que el formato calcula con fórmulas y que los documentos también declaran
+//             ([{ "id", "hoja", "celda", "nombre", "bloque" }]). La IA lee el total que dice cada documento
+//             (sin escribirlo) y la propuesta lo compara con lo que suma la ficha: así se ve un costo que
+//             no se ubicó o un dato mal leído (ver propuesta.mjs, cuadres)
+//   cronograma: fechas que se calculan en código a partir del cronograma (ver cronograma.mjs); la IA
+//             no ve esas celdas, sino 4 datos "virtuales" (inicio y meses de cada fase)
+
+import { VIRTUALES, celdasDerivadas } from './cronograma.mjs';
+
+/** Sube cuando cambia lo que se extrae (los análisis anteriores quedan desactualizados). */
+export const VERSION_ESQUEMA = 10;
+
+const corto = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
+
+/** Regla de un campo o columna en pocas palabras, para la IA. */
+function regla(v) {
+  if (v?.tipo === 'lista') {
+    const vals = v.valores.map((x) => corto(x, 60)).join(' / ');
+    return `lista: ${vals}${v.ayuda ? ` (${v.ayuda})` : ''}`;
+  }
+  if (v?.tipo === 'numero') return `${v.detalle}${v.ayuda ? ` (${v.ayuda})` : ''}`;
+  if (v?.tipo === 'fecha') return 'fecha dd/mm/aaaa (si el documento solo da mes y año, escribe "mes de año")';
+  return 'texto';
+}
+
+const cache = new WeakMap();
+/** Esquema de una plantilla (se arma una sola vez). */
+export function esquemaDe(plantilla) {
+  if (!cache.has(plantilla)) cache.set(plantilla, new Esquema(plantilla));
+  return cache.get(plantilla);
+}
+
+export class Esquema {
+  /** @param {import('../conocimiento/plantilla.mjs').Plantilla} plantilla */
+  constructor(plantilla) {
+    const op = plantilla.manifiesto.llenado ?? {};
+    this.hoja = plantilla.manifiesto.hojaPrincipal;
+    this.notas = op.notas ?? {};
+    this.notasNumeral = op.notasNumeral ?? {};
+    this.pistas = op.pistas ?? {};
+    /** Totales que se cuadran contra los documentos (ver "controles" arriba). */
+    this.controles = (op.controles ?? []).filter((k) => k?.id && k.hoja && k.celda && k.bloque);
+    const omitir = op.omitir ?? [];
+    /** ¿El numeral está omitido (él o uno que lo contiene)? "23" omite "23.1"; "E3" omite "E3.2". */
+    const omitido = (sec) => omitir.some((o) => sec === o || sec.startsWith(o + '.'));
+    const prefijos = [...(op.bloques ?? [])].sort((a, b) => b.length - a.length);
+    /** Bloque de un numeral: el prefijo configurado más largo que lo contiene, o `porDefecto`. */
+    const bloqueDe = (sec, porDefecto) =>
+      prefijos.find((p) => sec === p || sec.startsWith(p + '.')) ?? porDefecto;
+    const primero = op.primero ?? [];
+
+    this.titulos = new Map(plantilla.secciones.map((s) => [s.id, s.titulo]));
+    /** Bloque → campos fijos; bloque → tablas. */
+    this.bloques = new Map();
+    this.tablasDe = new Map();
+    /** Id de campo → su bloque. */
+    this._bloqueDe = new Map();
+    const agregar = (b, c) => {
+      if (!this.bloques.has(b)) this.bloques.set(b, []);
+      if (c) {
+        this.bloques.get(b).push(c);
+        this._bloqueDe.set(c.id, b);
+      }
+    };
+
+    // Hoja principal: campos que se llenan con datos de documentos (ni predefinidos ni omitidos).
+    const principal = plantilla.campos
+      .filter((c) => !c.predefinido && !omitido(c.seccion))
+      .map((c) => ({ ...c, hoja: this.hoja }));
+    // Fechas del cronograma: se calculan en código (no se le piden a la IA); en su lugar la IA extrae
+    // los datos virtuales del cronograma.
+    this.cronograma = op.cronograma ?? null;
+    const derivadas = this.cronograma ? celdasDerivadas(this.cronograma) : new Set();
+    for (const c of principal) if (!derivadas.has(c.id)) agregar(bloqueDe(c.seccion, c.seccion.split('.')[0]), c);
+    const virtuales = this.cronograma
+      ? VIRTUALES.map((v) => ({
+          ...v,
+          celda: '',
+          rango: '',
+          hoja: this.hoja,
+          seccion: this.cronograma.seccion,
+          fila: 0,
+          col: 0,
+          columna: '',
+          fila_texto: '',
+          ejemplo: '',
+          validacion: null,
+          virtual: true,
+        }))
+      : [];
+    for (const v of virtuales) agregar(this.cronograma.bloque, v);
+
+    // Anexos: campos fijos y tablas, una hoja por bloque.
+    this.hojas = [this.hoja];
+    this.tablas = new Map();
+    const anexos = [];
+    for (const h of plantilla.anexos?.hojas ?? []) {
+      this.hojas.push(h.hoja);
+      this.titulos.set(h.codigo, h.titulo);
+      for (const b of h.bloques) this.titulos.set(b.id, b.titulo);
+      agregar(h.codigo, null);
+      for (const c of h.campos) {
+        agregar(bloqueDe(c.seccion, h.codigo), c);
+        anexos.push(c);
+      }
+      for (const t of h.tablas) {
+        const tabla = { ...t, hoja: h.hoja, codigo: h.codigo };
+        this.tablas.set(t.id, tabla);
+        if (!this.tablasDe.has(h.codigo)) this.tablasDe.set(h.codigo, []);
+        this.tablasDe.get(h.codigo).push(tabla);
+      }
+    }
+
+    this.campos = [...principal, ...virtuales, ...anexos];
+    this.porId = new Map(this.campos.map((c) => [c.id, c]));
+
+    // Orden de escritura: primero las celdas de las que dependen fórmulas; luego la hoja principal de
+    // arriba a abajo y después cada anexo en el orden del libro. Las filas de las tablas se ordenan al
+    // armar la propuesta (ver posicion()).
+    const prioridad = new Map(primero.map((id, i) => [id, i]));
+    const hojaIdx = new Map(this.hojas.map((h, i) => [h, i]));
+    this.orden = [...this.campos]
+      .sort(
+        (a, b) =>
+          (prioridad.get(a.id) ?? 1e9) - (prioridad.get(b.id) ?? 1e9) ||
+          hojaIdx.get(a.hoja) - hojaIdx.get(b.hoja) ||
+          a.fila - b.fila ||
+          a.col - b.col,
+      )
+      .map((c) => c.id);
+    this.prioridad = prioridad;
+    this.hojaIdx = hojaIdx;
+  }
+
+  /** Clave para ordenar cualquier celda (fija o de tabla) en el orden de escritura. */
+  posicion({ id, hoja, fila, col }) {
+    return [this.prioridad.get(id) ?? 1e9, this.hojaIdx.get(hoja) ?? 99, fila, col];
+  }
+
+  /** Nombre legible de un campo para la pantalla de revisión. */
+  nombre(c) {
+    const partes = [c.etiqueta, c.columna && c.columna !== c.etiqueta ? c.columna : ''].filter(Boolean);
+    if (!partes.length && c.fila_texto) partes.push(c.fila_texto);
+    return corto(partes.join(' · ') || this.titulos.get(c.seccion) || c.celda, 140);
+  }
+
+  /** Índice de bloques para que la IA diga qué cubre un documento (pocas líneas). */
+  catalogo() {
+    return [...this.bloques.keys()]
+      .filter((b) => this.tieneBloque(b))
+      .map((b) => {
+        const secs = [...new Set(this.bloques.get(b).map((c) => c.seccion))];
+        for (const t of this.tablasDe.get(b) ?? []) secs.push(t.id);
+        const subs = secs.map((s) => `${s} ${corto(this.titulos.get(s), 70)}`).join('; ');
+        const crono =
+          this.cronograma?.bloque === b
+            ? '; CRONOGRAMA del proyecto: fecha de inicio y meses o duración de expediente técnico, obra y mobiliario (inclúyelo si el documento trae un cronograma o plazos por etapa)'
+            : '';
+        const pista = this.pistas[b] ? ` (trae: ${this.pistas[b]})` : '';
+        return `${b}. ${this.titulos.get(b) ?? ''} — ${subs}${pista}${crono}`;
+      })
+      .join('\n');
+  }
+
+  /** Una línea por campo: celda | numeral | qué es | regla. Compacto para gastar pocos tokens. */
+  linea(c) {
+    const que = [c.etiqueta, c.columna && c.columna !== c.etiqueta ? `[col: ${c.columna}]` : '', c.fila_texto ? `(fila: ${corto(c.fila_texto, 120)})` : '']
+      .filter(Boolean)
+      .join(' ') || `cuadro de texto: ${this.titulos.get(c.seccion) ?? c.seccion}`;
+    const nota = this.notas[c.id] ? ` NOTA: ${this.notas[c.id]}` : '';
+    return `${c.id} | ${c.seccion} | ${corto(que, 260)} | ${regla(c.validacion)}${nota}`;
+  }
+
+  /** Descripción de una tabla para la IA: columnas con su regla. */
+  lineaTabla(t) {
+    const filas = t.filaFin - t.filaIni + 1;
+    const cols = t.columnas.map((c) => `  ${c.col} = ${c.nombre} | ${regla(c.validacion)}`).join('\n');
+    return `TABLA ${t.id} (hoja ${t.hoja}): ${t.titulo}. Hasta ${filas} filas.${t.nota ? ' ' + t.nota : ''}\n${cols}`;
+  }
+
+  /** Algunos ids de bloque, para el ejemplo del formato de respuesta. */
+  ejemplosBloques() {
+    const ids = [...this.bloques.keys()].filter((b) => this.tieneBloque(b));
+    return [...new Set([...ids.slice(0, 3), ...ids.slice(-2)])].join(', ');
+  }
+
+  /**
+   * Bloques que nombra la IA → ids de bloque reales. Acepta el id exacto (sin importar mayúsculas); un
+   * numeral que no es bloque propio va a los bloques de sus campos ("J2" → "J"; "E1" → "E1.1.1", "E1.1.2"…);
+   * un subnumeral más fino que sus campos sube de nivel ("14.2.9" → "14"). [] si no corresponde a ninguno.
+   */
+  resolverBloques(n) {
+    if (!this._bloquesMayus) {
+      const conDatos = [...this.bloques.keys()].filter((b) => this.tieneBloque(b));
+      this._bloquesMayus = new Map(conDatos.map((b) => [b.toUpperCase(), b]));
+      /** numeral (mayúsculas) → bloques que tienen campos de ese numeral o de sus subnumerales */
+      this._porNumeral = new Map();
+      for (const b of conDatos) {
+        for (const c of this.bloques.get(b)) {
+          const partes = String(c.seccion).toUpperCase().split('.');
+          for (let i = 1; i <= partes.length; i++) {
+            const k = partes.slice(0, i).join('.');
+            if (!this._porNumeral.has(k)) this._porNumeral.set(k, new Set());
+            this._porNumeral.get(k).add(b);
+          }
+        }
+      }
+    }
+    let k = String(n ?? '').trim().toUpperCase().replace(/[.:)]+$/, '');
+    while (k) {
+      if (this._bloquesMayus.has(k)) return [this._bloquesMayus.get(k)];
+      if (this._porNumeral.has(k)) return [...this._porNumeral.get(k)];
+      const i = k.lastIndexOf('.');
+      if (i < 0) break;
+      k = k.slice(0, i);
+    }
+    return [];
+  }
+
+  /** Bloque al que pertenece un campo (por su id) o una tabla (su hoja anexa). */
+  /** Controles (totales) de los bloques pedidos. */
+  controlesDe(bloques) {
+    const set = new Set([...bloques].map(String));
+    return this.controles.filter((k) => set.has(k.bloque));
+  }
+
+  bloqueDe(id) {
+    return this._bloqueDe.get(id) ?? this.tablas.get(id)?.codigo ?? null;
+  }
+
+  /** ¿El bloque tiene algo que pedirle a la IA? */
+  tieneBloque(b) {
+    return (this.bloques.get(b)?.length ?? 0) > 0 || (this.tablasDe.get(b)?.length ?? 0) > 0;
+  }
+
+  /**
+   * Reparte los bloques pedidos en partes de a lo más `max` campos, para pedirlos en llamadas separadas:
+   * con cientos de campos en una sola respuesta la IA tiende a omitir datos (devuelve los primeros de cada
+   * tabla y se salta el resto). Un bloque grande se parte entre filas, nunca en medio de una fila; las
+   * tablas de un bloque van en la primera parte que lo incluye (cuentan una vez por columna).
+   * @returns {{ bloques: string[], ids: Set<string>, tablas: Set<string> }[]}
+   */
+  partes(bloques, max = 120) {
+    const out = [];
+    let actual = null;
+    let n = 0;
+    const nueva = () => {
+      actual = { bloques: [], ids: new Set(), tablas: new Set() };
+      out.push(actual);
+      n = 0;
+    };
+    for (const b of bloques.map(String)) {
+      const lista = this.bloques.get(b) ?? [];
+      const tablas = this.tablasDe.get(b) ?? [];
+      const peso = tablas.reduce((a, t) => a + (t.columnas?.length ?? 1), 0);
+      if (!actual || (n > 0 && n + Math.min(lista.length, max) + peso > max)) nueva();
+      actual.bloques.push(b);
+      if (tablas.length) actual.tablas.add(b);
+      n += peso;
+      let fila = null;
+      for (const c of lista) {
+        const filaC = `${c.hoja}|${c.fila}`;
+        if (n >= max && filaC !== fila) {
+          nueva();
+          actual.bloques.push(b);
+        }
+        actual.ids.add(c.id);
+        fila = filaC;
+        n++;
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Campos y tablas de los bloques pedidos, agrupados por numeral. Con `parte` (de partes()) solo van
+   * sus campos y sus tablas.
+   */
+  texto(bloques, parte = null) {
+    const out = [];
+    for (const b of bloques) {
+      const lista = (this.bloques.get(String(b)) ?? []).filter((c) => !parte || parte.ids.has(c.id));
+      if (!lista.length && !(this.tablasDe.get(String(b))?.length && (!parte || parte.tablas.has(String(b))))) continue;
+      let sec = null;
+      for (const c of lista) {
+        if (c.seccion !== sec) {
+          sec = c.seccion;
+          const hoja = c.hoja !== this.hoja ? ` (hoja ${c.hoja})` : '';
+          out.push(`\n## ${sec} ${this.titulos.get(sec) ?? ''}${hoja}`);
+          const notaSec = this.notasNumeral[sec];
+          if (notaSec) out.push(`NOTA del numeral ${sec}: ${notaSec}`);
+        }
+        out.push(this.linea(c));
+      }
+      if (!parte || parte.tablas.has(String(b))) for (const t of this.tablasDe.get(String(b)) ?? []) out.push('', this.lineaTabla(t));
+    }
+    return out.join('\n').trim();
+  }
+
+  /** ¿Los bloques pedidos incluyen alguna tabla? */
+  conTablas(bloques) {
+    return bloques.some((b) => (this.tablasDe.get(String(b))?.length ?? 0) > 0);
+  }
+}

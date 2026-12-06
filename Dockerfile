@@ -16,6 +16,9 @@ COPY frontend frontend
 RUN npm run build --prefix frontend && rm -rf frontend/node_modules frontend/.angular
 
 COPY backend backend
+# Base de conocimiento (plantillas de fichas y texto de las normas). Los PDF/Excel originales de
+# conocimiento/fuentes no se copian (.dockerignore): solo sirven para regenerar.
+COPY conocimiento conocimiento
 
 ENV HOST=:: \
     PORT=8080 \

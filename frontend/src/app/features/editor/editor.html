@@ -1,0 +1,58 @@
+@if (showBar) {
+  <header class="bar">
+    <button class="btn ghost sm" (click)="close.emit()" title="Volver a la lista">
+      ← Archivos
+    </button>
+    <h1 class="title" [title]="file().name">{{ file().name }}</h1>
+    <div class="bar-right">
+      <span class="chip" [attr.data-state]="save()">{{ saveLabel() }}</span>
+      <button class="btn sm" (click)="copyLink()">
+        {{ copied() ? 'Enlace copiado' : 'Compartir enlace' }}
+      </button>
+    </div>
+  </header>
+}
+
+@if (error()) {
+  <div class="error">
+    <p>{{ error() }}</p>
+    <button class="btn primary sm" (click)="start()">Reintentar</button>
+  </div>
+}
+
+<form #form method="post" target="collabora-frame" hidden>
+  <input type="hidden" name="access_token" [value]="session()?.accessToken ?? ''" />
+  <input type="hidden" name="access_token_ttl" [value]="session()?.accessTokenTtl ?? 0" />
+</form>
+
+<app-split-pane
+  class="workspace"
+  storageKey="ne.layout.aiWidth"
+  [initialSize]="400"
+  [minSize]="300"
+  [minEndSize]="420"
+  label="Cambiar el ancho del asistente"
+>
+  <app-ai-panel paneStart class="side" />
+
+  <div paneEnd class="sheet">
+    <iframe
+      #frame
+      appFieldMarkers
+      name="collabora-frame"
+      class="frame"
+      title="Editor de hoja de cálculo"
+      allow="clipboard-read; clipboard-write"
+    ></iframe>
+
+    @if (viewers().length) {
+      <ul class="people" aria-label="Personas editando">
+        @for (v of viewers(); track v.ViewId) {
+          <li [style.background]="viewerColor(v)" [title]="viewerTitle(v)">
+            {{ initials(v.UserName) }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</app-split-pane>
