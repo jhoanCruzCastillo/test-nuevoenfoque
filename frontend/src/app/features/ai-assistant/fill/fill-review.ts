@@ -24,17 +24,29 @@ export class FillReview {
 
   protected readonly filters: { id: FillFilter; label: string }[] = [
     { id: 'todos', label: 'Todos' },
+    { id: 'nuevos', label: 'Nuevos' },
     { id: 'conflictos', label: 'Conflictos' },
     { id: 'reemplazos', label: 'Reemplazan datos' },
+    { id: 'analisis', label: 'Análisis' },
   ];
 
   protected readonly counts = computed(() => {
     const p = this.fill.pending();
     return {
       todos: p.length,
+      nuevos: p.filter((c) => c.estado === 'nuevo').length,
       conflictos: p.filter((c) => c.conflicto).length,
       reemplazos: p.filter((c) => c.estado === 'distinto').length,
+      analisis: this.fill.proposal()?.cuadres?.length ?? 0,
     };
+  });
+
+  /** Color de la pestaña Análisis: rojo si algo no cuadra, verde si todo cuadra, gris si falta llenar. */
+  protected readonly checksState = computed(() => {
+    const k = this.fill.proposal()?.cuadres ?? [];
+    if (!k.length) return null;
+    if (k.some((x) => x.estado === 'distinto')) return 'distinto';
+    return k.every((x) => x.estado === 'ok') ? 'ok' : 'pendiente';
   });
 
   protected readonly percent = computed(() => {

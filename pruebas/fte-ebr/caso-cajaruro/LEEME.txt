@@ -1,0 +1,61 @@
+CASO DE PRUEBA FICTICIO - FTE EBR - I.E. N° 16327, caserío Nuevo Horizonte, Cajaruro, Utcubamba, Amazonas
+Código de local: 012574 (real, del padrón: Inicial - Jardín 1685957 y Primaria 0489559; todo lo demás es inventado)
+
+Archivos (súbelos a la pestaña Archivos de una ficha EBR NUEVA):
+  01  PDF   Datos generales, institucionalidad, brechas, área de influencia, población afectada, involucrados
+            (+ logo y foto de dron decorativos)
+  02  CSV   Matrícula SIAGIE 2021-2025 de inicial y primaria (separado por punto y coma)
+  03  WORD  Estudio de mercado. OJO: el balance y el tamaño de INICIAL solo están en 2 IMÁGENES pegadas en el Word
+  04  PDF   Infraestructura y servicios: SERVICIOS BÁSICOS solo en una IMAGEN escaneada; activos en texto; foto
+  05  JPG   Foto de celular del informe de riesgo de Defensa Civil (PELIGROS: solo aquí con nivel y antecedentes)
+  06  PNG   Captura del padrón ESCALE con el código de local y los dos códigos modulares
+  07  PDF   TOTALMENTE ESCANEADO: minuta de donación + búsqueda catastral (PREDIO: solo aquí)
+  08  WORD  Planteamiento, costos, O&M, evaluación, ejecución, financiamiento y responsables.
+            OJO: las FASES del cronograma y sus meses solo están en un diagrama de Gantt (IMAGEN) pegado en el Word
+  09  XLSX  Anexos: costos unitarios, edificaciones, ambientes, obras exteriores, mobiliario, evaluación, cronograma
+  10  TXT   Correo de la directora: corrige la matrícula 2025 de 3 años (16 -> 18)
+  11  PDF   MIXTO: oficio de la UGEL con texto + ACTA DE COMPROMISO de O&M ESCANEADA (número del acta solo ahí)
+
+AVISO: hoy el servidor saca las imágenes de los PDF, pero NO las de los Word. Lo que está solo en imágenes del 03 y
+del 08 (balance/tamaño de inicial y fases del cronograma) probablemente NO se capture: es justo lo que se quiere ver.
+
+Qué debería pasar:
+  - H100 = 012574: las fórmulas llenan ubigeo 010702, I.E. 16327 y los códigos modulares 1685957 y 0489559. Altitud 520.
+  - 1.3 = MEJORAMIENTO Y AMPLIACIÓN. 4.1: INICIAL con brecha de calidad y de cobertura; PRIMARIA solo de calidad.
+  - Sección 3: Gobierno Local, Municipalidad Provincial de Utcubamba (OPMI, UF y UEI municipales).
+  - 7.1 población afectada: conflicto (ver abajo).
+  - 8.1 (solo en la IMAGEN del 04): agua sin red -> (1) Pozo Propio; desagüe sin red -> (3) Zanja de Filtración;
+    electricidad con red; telefonía -> (2) Señal de Celular; residuos -> (1) Recolección y quemado en la IE;
+    gas -> (1) Balón de Gas; internet sin red.
+  - 8.2.4: inicial 1 existente / 0 sin intervención / 1 a demoler; primaria 6 / 4 / 2; administración 1 a demoler;
+    cocina 1 a demoler; SS.HH. 1 sin intervención.
+  - 8.3 (solo en la FOTO 05): sismos Alto (afectó, 2021, el de mayor afectación), lluvias intensas Alto (afectó, 2023),
+    inundación Medio, vientos fuertes Medio, deslizamientos Bajo; heladas y friaje no; El Niño = No.
+  - 9 (solo en el ESCANEADO 07): predio NO inscrito, titular PRIVADOS ((C) Privados), área según minuta 2,400.00 m2;
+    requiere inscripción y/o aclaración de dominio a cargo de la DRE/UGEL.
+    Área del levantamiento topográfico: 2,356.80 m2 (texto del 04). Van en celdas distintas de 9.1: las dos deben llenarse.
+  - 14.2.1 inicial: demanda por edad (solo IMAGEN del Word 03); 14.2.2 primaria: demanda y oferta (0,0,30,30,30,30).
+  - 14.3: beneficiarios inicial ciclo 2 = 47, primaria = 163.
+  - 15.1 NIVEL INICIAL (filas 633-637): aulas optimizadas 0, máximo 25, secciones 1,1,1 (solo IMAGEN del 03).
+    15.1 NIVEL PRIMARIA (filas 647-651): optimizadas 0,0,1,1,1,1; máximo 30; secciones 1 por grado.
+  - 15.2 (solo en el GANTT del 08): selección de la empresa privada (oxi) 1-2, elaboración del expediente técnico 3-5, revisión y aprobación del expediente técnico 6-6, ejecución de la obra 7-15, recepción, conformidad y liquidación 16-17;
+    mobiliario y equipo en los meses 14-15. Tipo de periodo = meses (17).
+  - 18.4: UGEL Utcubamba; del acta ESCANEADA (11): Acta de compromiso N° 041-2026-GRA/DREA/UGEL-U.
+  - 19: expediente técnico y obra por OBRAS POR IMPUESTOS (K976 y M976).
+  - 20: Recursos determinados (K988). 21.1: Administración Directa (K995), sin consultora (21.3 vacío).
+  - 21.2: DNI 40871236, 06125489 (con el cero inicial) y 45632178.
+
+Anexos:
+  - Anexo 01: fuente y fecha (30/09/2026), GG 0.10 / utilidad 0.08 / IGV 0.18 y CU total de 7 activos.
+  - Anexo 02: 3 edificaciones de 1 piso, 12 ambientes, 5 obras exteriores,
+    5 provisionales (una es demolición) y 1 de contingencia.
+  - Anexo 03: 8 kits, 12 artículos, transporte 0.07.
+  - Anexo 05: tasa 0.08, factor de inversión 0.84, valor residual 0.05, factor de O&M 0.83.
+
+Conflictos puestos a propósito (la revisión debería mostrarlos):
+  - Matrícula 2025 de 3 años: 16 (CSV 02) vs 18 (correo 10, que la corrige).
+  - Población afectada (7.1): 205 (doc 01, nómina de marzo) vs 210 (SIAGIE: 47 + 163).
+  - Inicio de la ejecución: junio de 2027 (Word 08) vs julio de 2027 (Excel 09).
+
+Análisis (cuadre): costo total de inversión alternativa 1 = S/ 2,546,129.79 (K815 debe cuadrar con el Word 08).
+Alternativa 2: S/ 2,373,530.99.

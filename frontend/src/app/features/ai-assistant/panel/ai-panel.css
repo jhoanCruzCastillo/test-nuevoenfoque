@@ -117,3 +117,8 @@
   flex: 1;
   min-height: 0;
 }
+
+.count.bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}

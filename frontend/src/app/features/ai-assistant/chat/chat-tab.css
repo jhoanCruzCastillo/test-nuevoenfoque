@@ -117,6 +117,50 @@
   opacity: 0.8;
 }
 
+.sources ul:has(.src) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.sources .src {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  margin: 1px 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ai-strong);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sources .src:hover {
+  background: var(--ai-soft);
+}
+
+.sources .src app-icon {
+  flex: none;
+  align-self: center;
+  font-size: 13px;
+}
+
+.sources .src-t {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+.sources .src-p {
+  flex: none;
+  color: var(--muted);
+  opacity: 1;
+}
+
 .input {
   flex: none;
   display: flex;

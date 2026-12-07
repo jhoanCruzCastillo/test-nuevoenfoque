@@ -15,6 +15,73 @@ import { aNumero, validar } from './valores.mjs';
 
 const MAX_DOC = 120_000; // caracteres del documento que se envían (≈30 000 tokens)
 const PARTES_A_LA_VEZ = 3; // llamadas de extracción simultáneas por documento (ver Esquema.partes)
+const CLASIFICACIONES = 2; // veces que se pregunta qué numerales cubre el documento (se unen las respuestas)
+const DOC_CORTO = 12_000; // caracteres: en un documento corto la repesca revisa todas las líneas sin usar
+const MAX_LINEAS_REPESCA = 80;
+
+/** Suma a `e` los datos, filas y totales de una respuesta de extracción. */
+function juntar(e, r) {
+  if (Array.isArray(r?.datos)) e.datos.push(...r.datos);
+  if (Array.isArray(r?.filas)) e.filas.push(...r.filas);
+  if (Array.isArray(r?.totales)) e.totales.push(...r.totales);
+}
+
+const NUMERO = /-?\d[\d.,]*\d|\d/g;
+const normTexto = (s) =>
+  String(s ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Líneas del documento cuyo contenido no aparece en ningún dato extraído (ni en su valor ni en su cita).
+ * Una línea cuenta si trae una cifra que importa (con decimales, ≥ 100, o seguida de "%" o "S/"): en un
+ * documento corto también las líneas de texto con datos (nombres, cargos…). Se dejan fuera los títulos
+ * y las líneas que ya se usaron.
+ */
+export function lineasSinUsar(texto, e, corto = String(texto).length <= DOC_CORTO) {
+  const numeros = new Set();
+  const citas = [];
+  const anotar = (v) => {
+    for (const m of String(v ?? '').matchAll(NUMERO)) {
+      const n = aNumero(m[0]);
+      if (n === null) continue;
+      // Un porcentaje puede quedar guardado como fracción (8 % → 0.08) o al revés.
+      for (const x of [n, n * 100, n / 100]) numeros.add(Math.round(x * 100) / 100);
+    }
+  };
+  for (const d of e.datos) anotar(d.v), anotar(d.cita), d.cita && citas.push(normTexto(d.cita));
+  for (const f of e.filas) {
+    for (const v of Object.values(f.v ?? {})) anotar(v);
+    anotar(f.cita);
+    if (f.cita) citas.push(normTexto(f.cita));
+  }
+  for (const t of e.totales ?? []) anotar(t.v), anotar(t.cita);
+
+  const importa = (l) =>
+    [...l.matchAll(NUMERO)].some((m) => {
+      const n = aNumero(m[0]);
+      const despues = l.slice(m.index + m[0].length, m.index + m[0].length + 3);
+      return n !== null && (/[.,]\d/.test(m[0]) || Math.abs(n) >= 100 || /^\s*%/.test(despues) || /S\/\s*$/.test(l.slice(0, m.index)));
+    });
+  const usada = (l) => {
+    const nl = normTexto(l);
+    if (citas.some((c) => c.length >= 12 && (nl.includes(c.replace(/…$/, '')) || c.includes(nl)))) return true;
+    const nums = [...l.matchAll(NUMERO)].map((m) => aNumero(m[0])).filter((n) => n !== null && Math.abs(n) >= 1);
+    return nums.length > 0 && nums.every((n) => numeros.has(Math.round(n * 100) / 100));
+  };
+  const out = [];
+  for (const cruda of String(texto).split(/\r?\n/)) {
+    const l = cruda.replace(/\s+/g, ' ').trim();
+    if (l.length < 4 || usada(l)) continue;
+    const conDato = importa(l) || (corto && /[:\t]|\s{2,}/.test(cruda) && /[a-záéíóúñ]{3,}/i.test(l));
+    if (conDato) out.push(l.length > 220 ? `${l.slice(0, 219)}…` : l);
+    if (out.length >= MAX_LINEAS_REPESCA) break;
+  }
+  return out;
+}
 
 const SISTEMA = [
   'Extraes datos de documentos de proyectos de inversión pública para llenar una ficha técnica en Excel.',
@@ -25,7 +92,38 @@ function jsonDe(texto) {
   const i = texto.indexOf('{');
   const j = texto.lastIndexOf('}');
   if (i < 0 || j < i) throw new Error('la IA no devolvió JSON');
-  return JSON.parse(texto.slice(i, j + 1));
+  const s = texto.slice(i, j + 1);
+  try {
+    return JSON.parse(s);
+  } catch (err) {
+    // La IA a veces copia un salto de línea o un tabulador del documento tal cual dentro de un texto
+    // ("Bad control character in string literal"): se escapan y se vuelve a leer.
+    const arreglado = escaparControlesEnTextos(s);
+    if (arreglado === s) throw err;
+    return JSON.parse(arreglado);
+  }
+}
+
+/** Escapa los caracteres de control (U+0000–U+001F) que están dentro de los textos de un JSON. */
+function escaparControlesEnTextos(s) {
+  let out = '';
+  let enTexto = false;
+  for (let k = 0; k < s.length; k++) {
+    const ch = s[k];
+    if (enTexto && ch === '\\') {
+      out += ch + (s[k + 1] ?? '');
+      k++;
+      continue;
+    }
+    if (ch === '"') enTexto = !enTexto;
+    const cod = ch.charCodeAt(0);
+    if (enTexto && cod < 0x20) {
+      out += ch === '\n' ? '\\n' : ch === '\r' ? '\\r' : ch === '\t' ? '\\t' : `\\u${cod.toString(16).padStart(4, '0')}`;
+      continue;
+    }
+    out += ch;
+  }
+  return out;
 }
 
 /** Corta en el último espacio antes del límite y marca el corte, para no dejar palabras a medias. */
@@ -142,49 +240,138 @@ export class Extractor {
     const t0 = Date.now();
     const f = fuente(doc, this.proveedor.adjuntaArchivos);
 
+    // 1. Qué numerales cubre el documento. La IA no responde siempre igual: con el mismo documento a veces
+    //    ve un numeral y a veces no. Se pregunta dos veces a la vez (el documento va en caché, la
+    //    respuesta es corta) y se unen los numerales; basta con que una de las dos responda.
+    const prompt = this.promptClasificar(esquema);
+    const intentos = await Promise.allSettled(Array.from({ length: CLASIFICACIONES }, () => this.pedir(prompt, f, signal)));
+    const buenas = intentos.filter((x) => x.status === 'fulfilled').map((x) => x.value);
+    if (!buenas.length) throw intentos[0].reason;
+    const numerales = [...new Set(buenas.flatMap((c) => (c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n))))];
+    const resumen = recortar(String(buenas.find((c) => c.resumen)?.resumen ?? '').trim(), 400);
+    // Fe de erratas, adenda: en un conflicto con otro archivo, su valor va primero (ver propuesta.mjs).
+    const corrige = buenas.some((c) => c.corrige === true);
+
+    // 2. Extracción de esos numerales.
+    const e = { datos: [], filas: [], totales: [] };
+    const incompletos = [];
+    let falla = null;
+    if (numerales.length) {
+      const r1 = await this.extraerBloques(esquema, numerales, f, signal);
+      // Si no salió ninguna parte, es un error del análisis entero.
+      if (r1.falla && r1.incompletos.length >= numerales.length) throw r1.falla;
+      juntar(e, r1);
+      incompletos.push(...r1.incompletos);
+      falla = r1.falla;
+    }
+
+    // 3. Repesca: líneas del documento cuyo contenido no se usó en ningún dato. La IA dice a qué numerales
+    //    van; si son numerales que no se revisaron, se extraen. Así un numeral que la clasificación pasó
+    //    por alto no se pierde en silencio, sea cual sea el documento.
+    const recuperados = await this.repescar(esquema, doc, f, numerales, e, signal).catch((err) => {
+      if (signal?.aborted) throw err;
+      console.warn(`[llenado] ${doc.nombre}: repesca omitida (${err.message})`);
+      return [];
+    });
+    if (recuperados.length) {
+      const r2 = await this.extraerBloques(esquema, recuperados, f, signal);
+      juntar(e, r2);
+      incompletos.push(...r2.incompletos);
+      falla ??= r2.falla;
+      numerales.push(...recuperados);
+    }
+
+    if (!numerales.length) return { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos: [], filas: [], descartados: [], ms: Date.now() - t0 };
+    const r = this.revisar(esquema, numerales, e, { resumen, corrige, t0 });
+    if (recuperados.length) r.recuperados = recuperados;
+    if (incompletos.length) Object.assign(r, { incompletos: [...new Set(incompletos)], errorParcial: falla.message.slice(0, 300) });
+    return r;
+  }
+
+  promptClasificar(esquema) {
+    return [
+      `Ficha a llenar: ${this.ficha}. Estos son sus numerales (bloque. título — subnumerales):`,
+      esquema.catalogo(),
+      '',
+      'Sobre el documento de arriba, responde con este JSON:',
+      `{"resumen": "<qué es el documento y qué datos trae, máximo 2 oraciones>", "corrige": <true solo si el documento dice expresamente que corrige o reemplaza datos de otro documento (fe de erratas, adenda, versión actualizada); si no, false>, "numerales": ["<bloques para los que el documento trae datos concretos, con su id tal como aparece al inicio de cada línea del índice (ej. ${esquema.ejemplosBloques()})>"]}`,
+      'Incluye un bloque si el documento trae valores para sus campos, aunque sea uno solo, o datos de los que salen directamente (ej. una tabla de detalle que se suma para un total; un oficio o constancia que dice quién es el titular, qué derecho tiene o qué se acordó). No basta con que solo mencione el tema.',
+      'Revisa también las imágenes del documento, si las trae. Ante la duda, incluye el bloque: el paso siguiente descarta lo que no sirva.',
+    ].join('\n');
+  }
+
+  /**
+   * Extrae los campos de unos bloques. Se piden por partes (ver Esquema.partes), hasta PARTES_A_LA_VEZ
+   * llamadas a la vez; el resultado se junta en el orden de las partes. Si una parte falla (aun con sus
+   * reintentos), se guarda lo que sí salió y sus bloques van en `incompletos`, para volver a analizar.
+   */
+  async extraerBloques(esquema, bloques, f, signal, foco = '') {
+    const partes = esquema.partes(bloques);
+    const res = new Array(partes.length);
+    const incompletos = [];
+    let falla = null;
+    let sig = 0;
+    const trabajador = async () => {
+      while (sig < partes.length) {
+        const i = sig++;
+        try {
+          res[i] = await this.extraerParte(esquema, partes[i], f, signal, foco);
+        } catch (err) {
+          if (signal?.aborted) throw err;
+          falla ??= err;
+          incompletos.push(...partes[i].bloques);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(PARTES_A_LA_VEZ, partes.length) }, trabajador));
+    const e = { datos: [], filas: [], totales: [] };
+    for (const r of res) juntar(e, r);
+    return { ...e, incompletos, falla };
+  }
+
+  /**
+   * Busca en el texto del documento las líneas que no se usaron (ver lineasSinUsar) y le pregunta a la IA a
+   * qué numerales van. Devuelve solo los numerales que aún no se revisaron. Solo para documentos con texto:
+   * en una imagen o un escaneado no hay líneas que comparar.
+   */
+  async repescar(esquema, doc, f, revisados, e, signal) {
+    if (doc.texto == null) return [];
+    const lineas = lineasSinUsar(doc.texto, e);
+    if (!lineas.length) return [];
     const c = await this.pedir(
       [
         `Ficha a llenar: ${this.ficha}. Estos son sus numerales (bloque. título — subnumerales):`,
         esquema.catalogo(),
         '',
-        'Sobre el documento de arriba, responde con este JSON:',
-        `{"resumen": "<qué es el documento y qué datos trae, máximo 2 oraciones>", "corrige": <true solo si el documento dice expresamente que corrige o reemplaza datos de otro documento (fe de erratas, adenda, versión actualizada); si no, false>, "numerales": ["<bloques para los que el documento trae datos concretos, con su id tal como aparece al inicio de cada línea del índice (ej. ${esquema.ejemplosBloques()})>"]}`,
-        'Incluye un bloque si el documento trae valores para sus campos, aunque sea uno solo, o datos de los que salen directamente (ej. una tabla de detalle que se suma para un total; un oficio o constancia que dice quién es el titular, qué derecho tiene o qué se acordó). No basta con que solo mencione el tema.',
-        'Revisa también las imágenes del documento, si las trae. Ante la duda, incluye el bloque: el paso siguiente descarta lo que no sirva.',
+        `Ya se extrajeron datos del documento de arriba para los numerales: ${revisados.join(', ') || 'ninguno'}.`,
+        'Estas líneas del documento NO se usaron en ningún dato:',
+        ...lineas.map((l) => `- ${l}`),
+        '',
+        '¿Alguna trae un valor concreto para un campo de la ficha (un monto, un porcentaje, una cantidad, un nombre, una fecha…) que corresponda a un numeral distinto de los ya extraídos? Piensa también en los anexos de costos y presupuesto.',
+        'Responde con este JSON: {"numerales": ["<id del bloque tal como aparece al inicio de cada línea del índice>"]}. Lista vacía si ninguna línea sirve para la ficha (títulos, texto general, datos que ya están).',
       ].join('\n'),
       f,
       signal,
     );
-    const numerales = [...new Set((c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n)))];
-    const resumen = recortar(String(c.resumen ?? '').trim(), 400);
-    // Fe de erratas, adenda: en un conflicto con otro archivo, su valor va primero (ver propuesta.mjs).
-    const corrige = c.corrige === true;
-    const vacio = { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos: [], filas: [], descartados: [] };
-    if (!numerales.length) return { ...vacio, ms: Date.now() - t0 };
+    const ya = new Set(revisados);
+    return [...new Set((c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n)))].filter((b) => !ya.has(b));
+  }
 
-    // Los campos se piden por partes (ver Esquema.partes), hasta PARTES_A_LA_VEZ llamadas a la vez; el
-    // resultado se junta en el orden de las partes.
-    const partes = esquema.partes(numerales);
-    const res = new Array(partes.length);
-    let sig = 0;
-    const trabajador = async () => {
-      while (sig < partes.length) {
-        const i = sig++;
-        res[i] = await this.extraerParte(esquema, partes[i], f, signal);
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(PARTES_A_LA_VEZ, partes.length) }, trabajador));
-    const e = { datos: [], filas: [] };
-    for (const r of res) {
-      if (Array.isArray(r?.datos)) e.datos.push(...r.datos);
-      if (Array.isArray(r?.filas)) e.filas.push(...r.filas);
-      if (Array.isArray(r?.totales)) (e.totales ??= []).push(...r.totales);
-    }
-    return this.revisar(esquema, numerales, e, { resumen, corrige, t0 });
+  /**
+   * Búsqueda dirigida (botón "Buscar en mis archivos" de la revisión): vuelve a leer el documento solo
+   * para unos bloques, con el motivo de la búsqueda (`foco`: lo que la revisión marca). Devuelve lo
+   * extraído y validado de esos bloques, sin tocar el análisis guardado (eso lo hace quien llama).
+   */
+  async buscarBloques(esquema, doc, bloques, foco, signal) {
+    const t0 = Date.now();
+    const f = fuente(doc, this.proveedor.adjuntaArchivos);
+    const x = await this.extraerBloques(esquema, bloques, f, signal, foco);
+    if (x.falla && x.incompletos.length >= bloques.length) throw x.falla;
+    return this.revisar(esquema, bloques, x, { resumen: '', t0 });
   }
 
   /** Una llamada de extracción con los campos de una parte de los bloques. */
-  async extraerParte(esquema, parte, f, signal) {
+  async extraerParte(esquema, parte, f, signal, foco = '') {
     const conTablas = parte.tablas.size > 0;
     // Totales que el formato calcula solo (no se escriben): se pide el que declara el documento para
     // compararlo con lo que suma la ficha.
@@ -200,6 +387,13 @@ export class Extractor {
         '',
         esquema.texto(parte.bloques, parte),
         '',
+        ...(foco
+          ? [
+              `MOTIVO DE ESTA BÚSQUEDA: ${foco}`,
+              'Busca con cuidado en todo el documento (texto, tablas e imágenes) los datos que sirven para completar o corregir eso.',
+              '',
+            ]
+          : []),
         'Reglas (para el documento de arriba):',
         '- Solo valores que el documento dice de forma explícita. No inventes ni supongas. No calcules, salvo quitar unidades o separadores, o sumar valores explícitos cuando el campo pide un total y el documento lo da desglosado (ej. aulas por edad → total del nivel); dilo en "nota".',
         '- Lee la NOTA de cada campo: aclara qué va en él cuando el rótulo de la hoja confunde.',

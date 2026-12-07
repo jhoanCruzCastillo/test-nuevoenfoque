@@ -30,7 +30,7 @@
 import { VIRTUALES, celdasDerivadas } from './cronograma.mjs';
 
 /** Sube cuando cambia lo que se extrae (los análisis anteriores quedan desactualizados). */
-export const VERSION_ESQUEMA = 10;
+export const VERSION_ESQUEMA = 12;
 
 const corto = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
 
@@ -189,13 +189,15 @@ export class Esquema {
     const que = [c.etiqueta, c.columna && c.columna !== c.etiqueta ? `[col: ${c.columna}]` : '', c.fila_texto ? `(fila: ${corto(c.fila_texto, 120)})` : '']
       .filter(Boolean)
       .join(' ') || `cuadro de texto: ${this.titulos.get(c.seccion) ?? c.seccion}`;
-    const nota = this.notas[c.id] ? ` NOTA: ${this.notas[c.id]}` : '';
+    let nota = this.notas[c.id] ? ` NOTA: ${this.notas[c.id]}` : '';
+    if (c.porcentajeDe)
+      nota += ' NOTA: si el documento da el porcentaje y no el monto (p. ej. «GG 10 %»), escribe el porcentaje con su signo ("10 %"): el monto se calcula con la ficha.';
     return `${c.id} | ${c.seccion} | ${corto(que, 260)} | ${regla(c.validacion)}${nota}`;
   }
 
   /** Descripción de una tabla para la IA: columnas con su regla. */
   lineaTabla(t) {
-    const filas = t.filaFin - t.filaIni + 1;
+    const filas = t.filaFin - t.filaIni + 1 - (t.ocultas?.length ?? 0);
     const cols = t.columnas.map((c) => `  ${c.col} = ${c.nombre} | ${regla(c.validacion)}`).join('\n');
     return `TABLA ${t.id} (hoja ${t.hoja}): ${t.titulo}. Hasta ${filas} filas.${t.nota ? ' ' + t.nota : ''}\n${cols}`;
   }

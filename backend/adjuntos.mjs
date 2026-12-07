@@ -48,6 +48,21 @@ export const EXTENSIONES_ADJUNTOS = Object.keys(TIPOS);
 
 const nuevoId = () => crypto.randomBytes(9).toString('base64url');
 
+/**
+ * rename con reintentos: en Windows falla con EPERM/EBUSY/EACCES si otro proceso (antivirus, indexador
+ * o una lectura en curso) tiene el destino abierto un instante. Pasa al subir muchos archivos a la vez.
+ */
+async function renombrar(de, a, intentos = 8) {
+  for (let i = 0; ; i++) {
+    try {
+      return await fsp.rename(de, a);
+    } catch (e) {
+      if (i >= intentos || !['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e;
+      await new Promise((r) => setTimeout(r, 25 * 2 ** Math.min(i, 5)));
+    }
+  }
+}
+
 /** Tabla HTML de Collabora → texto con tabuladores (una línea por fila, cada hoja con su título). */
 function htmlATexto(html) {
   return html
@@ -124,7 +139,7 @@ export class Adjuntos {
       await fsp.mkdir(this.carpeta(idExcel), { recursive: true });
       const p = path.join(this.carpeta(idExcel), 'index.json');
       await fsp.writeFile(p + '.tmp', JSON.stringify(lista, null, 1));
-      await fsp.rename(p + '.tmp', p);
+      await renombrar(p + '.tmp', p);
       return resultado;
     });
     this.colas.set(idExcel, tarea.catch(() => {}));

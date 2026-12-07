@@ -232,6 +232,11 @@ a.name:hover {
   color: var(--danger);
 }
 
+.act.neutral.alert {
+  color: var(--danger);
+  background: #fef2f2;
+}
+
 [data-estado='procesando'] .meta {
   color: var(--ai-strong);
 }

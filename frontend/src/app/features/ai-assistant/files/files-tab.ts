@@ -3,7 +3,7 @@ import { DotSphere } from '../../../shared/dot-sphere/dot-sphere';
 import { Icon, IconName } from '../../../shared/icon/icon';
 import { Adjunto } from '../models';
 import { FillService } from '../fill/fill.service';
-import { AttachmentsService } from './attachments.service';
+import { AttachmentsService, analysisProblem } from './attachments.service';
 import { FilePreviewService } from './file-preview.service';
 
 const ICONS: Record<Adjunto['clase'], IconName> = {
@@ -42,9 +42,17 @@ export class FilesTab {
     return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
   }
 
+  protected readonly problem = analysisProblem;
+
   protected status(a: Adjunto) {
     if (a.estado === 'procesando') return 'Leyendo contenido…';
     if (a.estado === 'error') return a.error ?? 'No se pudo leer';
+    if (analysisProblem(a) === 'sin-analizar') return 'No se analizó: vuelve a analizarlo';
+    if (analysisProblem(a) === 'incompleto') {
+      const n = a.analisis!.campos ?? 0;
+      const b = a.analisis!.incompletos!;
+      return `${n} dato${n === 1 ? '' : 's'} · incompleto: faltó leer ${b.length === 1 ? 'el numeral' : 'los numerales'} ${b.join(', ')}`;
+    }
     switch (a.analisis?.estado) {
       case 'en-cola':
         return 'En espera para buscar datos…';
@@ -55,7 +63,7 @@ export class FilesTab {
         return n ? `${n} dato${n === 1 ? '' : 's'} para la ficha` : 'Sin datos para la ficha';
       }
       case 'error':
-        return 'No se pudieron extraer datos';
+        return 'No se pudo analizar: vuelve a intentarlo';
     }
     return a.lectura === 'texto' ? 'La IA lee su texto' : 'La IA lo lee completo';
   }

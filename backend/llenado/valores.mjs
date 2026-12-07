@@ -79,6 +79,11 @@ export function validar(campo, valor, cita = '') {
   if (v?.tipo === 'numero') {
     const n = aNumero(valor);
     if (n === null) return { ok: false, motivo: 'no es un número' };
+    // Monto que el documento da como porcentaje ("GG 10 %"): se guarda "10 %" y la propuesta lo convierte
+    // en monto con la celda base de la ficha (ver enMonto en propuesta.mjs).
+    if (campo.porcentajeDe && (/%/.test(String(valor)) || conSignoPorcentaje(n, cita))) {
+      return n >= 0 && n <= 100 ? { ok: true, valor: `${n} %` } : { ok: false, motivo: 'porcentaje fuera de rango' };
+    }
     const r = reglaNumero(v.detalle);
     if (r.entero && !Number.isInteger(n)) return { ok: false, motivo: `debe ser entero (${v.detalle})` };
     if (n < r.min || (r.minEstricto && n === r.min) || n > r.max) return { ok: false, motivo: `fuera de rango (${v.detalle})` };
@@ -137,5 +142,30 @@ export function iguales(a, b) {
     const y = aNumero(b);
     return x !== null && y !== null && Math.abs(x - y) < 1e-6;
   }
-  return clave(a) === clave(b);
+  return clave(a) === clave(b) || casiIgual(a, b);
+}
+
+/**
+ * Textos que dicen lo mismo con otra forma, para no proponer reemplazar una celda por una variante sin
+ * cambio real: solo difieren en la puntuación final ("…a 1,40 m" / "…a 1,40 m."), o uno es solo la cifra
+ * del otro con su unidad o rótulo ("186.40" / "186.40 m", "2105.40" / "Área: 2105.40 m²").
+ */
+function casiIgual(a, b) {
+  // Mismas cifras con otro formato (2,105.40 / 2105.40) y unidades m² / m2 cuentan como iguales. Los
+  // códigos con ceros a la izquierda (00004500) se comparan tal cual.
+  const cifras = (v) =>
+    clave(v)
+      .replace(/²/g, '2')
+      .replace(/³/g, '3')
+      .replace(/-?\d[\d.,]*\d|\d/g, (n) => (/^-?0\d/.test(n) ? n : String(aNumero(n) ?? n)));
+  const sinCola = (v) => cifras(v).replace(/[\s.,;:]+$/, '');
+  if (sinCola(a) === sinCola(b)) return true;
+  const cifra = (x, y) => {
+    if (!/^-?\d[\d.,\s]*$/.test(String(x).trim())) return false;
+    const nums = String(y).match(/-?\d[\d.,]*\d|\d/g) ?? [];
+    const resto = String(y).replace(/-?\d[\d.,]*\d|\d/g, '').replace(/[\s.,;:]/g, '');
+    const n = aNumero(x);
+    return nums.length === 1 && n !== null && aNumero(nums[0]) === n && resto.length > 0 && resto.length <= 12;
+  };
+  return cifra(a, b) || cifra(b, a);
 }

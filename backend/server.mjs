@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import Busboy from 'busboy';
 import httpProxy from 'http-proxy';
 import { initSheetPassword, lockFormulas } from './xlsx-lock.mjs';
+import { mostrarFilasEn } from './xlsx-filas.mjs';
 import { readJsonBody, sendJson } from './http.mjs';
 import { crearProveedor, registrarUsoEn } from './ia.mjs';
 import { Registro } from './conocimiento/registro.mjs';
@@ -195,6 +196,20 @@ function ensureLocked(f) {
   })().finally(() => lockJobs.delete(f.id));
   lockJobs.set(f.id, job);
   return job;
+}
+
+/**
+ * Filas que el formato oficial oculta por error y el instructivo pide llenar (plantilla.json → mostrarFilas):
+ * se muestran en cada ficha antes de abrirla. Se hace una vez por ficha y por configuración.
+ */
+async function ensureVisibleRows(f) {
+  const p = f.plantilla ? registro?.get(f.plantilla) : null;
+  if (!p?.firmaVisibles || f.filasVisibles === p.firmaVisibles) return;
+  const n = await mostrarFilasEn(filePath(f), p.mostrarFilas);
+  if (n) f.size = (await fsp.stat(filePath(f))).size;
+  f.filasVisibles = p.firmaVisibles;
+  await persistIndex();
+  console.log(`[filas] ${f.name}: ${n ? `se mostraron ${n} filas que el formato ocultaba` : 'ya estaban visibles'}`);
 }
 
 // ---------------------------------------------------------------- API
@@ -435,6 +450,11 @@ async function handleWopi(req, res, url) {
   // última vez, se vuelven a bloquear las fórmulas nuevas antes de entregarlo.
   if (contents && req.method === 'GET') {
     try {
+      await ensureVisibleRows(f);
+    } catch (e) {
+      console.error(`[filas] ${f.name}: no se pudieron mostrar las filas:`, e.message);
+    }
+    try {
       await ensureLocked(f);
     } catch (e) {
       console.error(`[bloqueo] ${f.name}: falló, se entrega sin cambios:`, e.message);
@@ -467,6 +487,7 @@ async function handleWopi(req, res, url) {
     f.modified = new Date().toISOString();
     f.version += 1;
     f.needsLock = true; // fórmulas escritas en esta sesión: se bloquean en la próxima carga
+    f.filasVisibles = null; // Collabora pudo guardar una copia cargada antes: se revisa en la próxima carga
     await persistIndex();
     console.log(`[wopi] guardado ${f.name} v${f.version} por ${tok.n}`);
     return sendJson(res, 200, { LastModifiedTime: f.modified });

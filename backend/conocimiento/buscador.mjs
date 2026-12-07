@@ -19,6 +19,20 @@ export function tokens(s) {
     .filter((t) => t.length > 1 && !VACIAS.has(t));
 }
 
+/**
+ * Páginas de un texto extraído: por saltos de página (\f, como los deja pdftotext) o por marcas
+ * "--- página N ---". Sin marcas, un solo bloque con página null.
+ */
+export function paginasDe(texto) {
+  if (texto.includes('\f')) return texto.split('\f').map((t, i) => ({ pagina: i + 1, texto: t }));
+  const marcas = [...texto.matchAll(/^--- página (\d+) ---$/gm)];
+  if (!marcas.length) return [{ pagina: null, texto }];
+  return marcas.map((m, i) => ({
+    pagina: Number(m[1]),
+    texto: texto.slice(m.index + m[0].length, marcas[i + 1]?.index ?? texto.length),
+  }));
+}
+
 /** Fragmentos de ~`max` caracteres cortados en límites de párrafo. */
 export function fragmentar(texto, max = 1400) {
   const parrafos = texto
@@ -48,17 +62,24 @@ export class Indice {
   df = new Map();
   prom = 1;
 
-  /** Agrega el texto de un documento, partido en fragmentos. */
-  agregar(doc, texto) {
-    for (const t of fragmentar(texto)) {
-      const tk = tokens(t);
-      if (tk.length < 15) continue;
-      const tf = new Map();
-      for (const x of tk) tf.set(x, (tf.get(x) || 0) + 1);
-      this.frags.push({ doc, texto: t, tf, largo: tk.length });
-      for (const x of tf.keys()) this.df.set(x, (this.df.get(x) || 0) + 1);
+  /**
+   * Agrega el texto de un documento, partido en fragmentos. Si el texto trae sus páginas marcadas
+   * (ver paginasDe), cada fragmento recuerda su página. `parte`: cuál de los textos del documento es.
+   */
+  agregar(doc, texto, parte = 0) {
+    for (const { pagina, texto: pg } of paginasDe(texto)) {
+      for (const t of fragmentar(pg)) this.#fragmento(doc, t, parte, pagina);
     }
     this.prom = this.frags.reduce((a, f) => a + f.largo, 0) / Math.max(1, this.frags.length);
+  }
+
+  #fragmento(doc, t, parte, pagina) {
+    const tk = tokens(t);
+    if (tk.length < 15) return;
+    const tf = new Map();
+    for (const x of tk) tf.set(x, (tf.get(x) || 0) + 1);
+    this.frags.push({ doc, texto: t, tf, largo: tk.length, parte, pagina });
+    for (const x of tf.keys()) this.df.set(x, (this.df.get(x) || 0) + 1);
   }
 
   /**
@@ -91,9 +112,38 @@ export class Indice {
       const n = cuenta.get(f.doc) || 0;
       if (n >= porDoc) continue;
       cuenta.set(f.doc, n + 1);
-      out.push({ doc: f.doc, puntaje: +s.toFixed(2), texto: f.texto });
+      out.push({ doc: f.doc, puntaje: +s.toFixed(2), texto: f.texto, parte: f.parte, pagina: f.pagina });
       if (out.length >= k) break;
     }
     return out;
   }
 }
+
+/**
+ * La frase de `texto` que mejor responde a `consulta` (la que comparte más palabras con ella), para
+ * resaltarla en el documento. Si es muy corta se le suma la siguiente; máximo ~`max` caracteres.
+ */
+export function mejorCita(texto, consulta, max = 320) {
+  const plano = String(texto).replace(/\s+/g, ' ').trim();
+  const frases = plano.split(/(?<=[.;:!?])\s+(?=\S)|\s+(?=[▪•●]\s)/).map((f) => f.trim()).filter((f) => f.length >= 20);
+  if (!frases.length) return plano.slice(0, max);
+  const q = new Set(tokens(consulta ?? ''));
+  let mejor = 0;
+  let puntaje = -1;
+  frases.forEach((f, i) => {
+    const p = new Set(tokens(f).filter((t) => q.has(t))).size;
+    if (p > puntaje) [mejor, puntaje] = [i, p];
+  });
+  let cita = frases[mejor];
+  if (cita.length < 80 && frases[mejor + 1]) cita += ' ' + frases[mejor + 1];
+  if (cita.length > max) cita = cita.slice(0, max).replace(/\s+\S*$/, '');
+  return cita;
+}
+
+/** Solo letras y números, sin tildes y en minúsculas: para ubicar un texto en otro aunque cambie el formato. */
+export const soloLetras = (s) =>
+  String(s)
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9ñ]+/g, '');

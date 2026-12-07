@@ -34,6 +34,18 @@ export function claseDe(nombre: string): Adjunto['clase'] {
 }
 
 /**
+ * Qué le pasó al análisis de un archivo ya leído: 'error' (falló), 'incompleto' (faltaron bloques) o
+ * 'sin-analizar' (nunca entró a la cola). null si está bien, en curso o el archivo no se leyó.
+ */
+export function analysisProblem(a: Adjunto): 'error' | 'incompleto' | 'sin-analizar' | null {
+  if (a.estado !== 'listo') return null;
+  if (!a.analisis) return 'sin-analizar';
+  if (a.analisis.estado === 'error') return 'error';
+  if (a.analisis.estado === 'listo' && a.analisis.incompletos?.length) return 'incompleto';
+  return null;
+}
+
+/**
  * Archivos que el usuario le pasa a la IA para el Excel abierto (PDF, imágenes, Excel, Word…), suban
  * por la pestaña Archivos o por el chat. Una instancia por editor; `use(idExcel)` cambia de Excel.
  */
@@ -56,6 +68,13 @@ export class AttachmentsService implements OnDestroy {
   );
   /** Archivos que la IA ya puede leer. */
   readonly readyCount = computed(() => this.items().filter((a) => a.estado === 'listo').length);
+  /** Archivos leídos cuyo análisis falló, quedó incompleto o nunca se hizo: hay que volver a analizarlos. */
+  readonly failed = computed(() => this.items().filter((a) => analysisProblem(a) !== null));
+
+  /** Vuelve a analizar todos los archivos con problemas. */
+  reanalyzeFailed() {
+    for (const a of this.failed()) this.reanalyze(a);
+  }
   /** Archivos cuyo análisis para la ficha sigue en curso. */
   readonly analyzing = computed(
     () =>

@@ -3,10 +3,15 @@
 //   GET  /api/plantillas                       tipos de ficha disponibles
 //   GET  /api/plantillas/:id                   guía: hoja, numerales, campos y documentos
 //   GET  /api/plantillas/:id/secciones/:sec    texto del instructivo de un numeral (Markdown)
+//   GET  /api/plantillas/:id/documentos/:doc   documento de referencia (PDF original) para verlo en la app
+//   GET  /api/plantillas/:id/documentos/:doc/texto/:n  su texto extraído n (si el original no es un PDF)
 //   POST /api/plantillas/:id/chat              chat con IA (Server-Sent Events)
 //        { mensajes: [{rol:'usuario'|'asistente', texto}], campo?, seccion?, archivo? }
 //        archivo: id del Excel abierto; la IA recibe los archivos adjuntos a ese Excel.
 //        eventos: {tipo:'fuentes'}, {tipo:'texto', texto}, {tipo:'fin'} | {tipo:'error'}
+import fs from 'node:fs';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { abrirSse, readJsonBody, sendJson } from '../http.mjs';
 import { instruccionesSistema } from '../ia.mjs';
 
@@ -62,6 +67,33 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa 
     }
   }
 
+  /** Un documento de la biblioteca que usa esta ficha (solo los del catálogo, nunca una ruta libre). */
+  function documento(res, plantilla, parts) {
+    const doc = decodeURIComponent(parts[4]);
+    const parte = parts[5] === 'texto' ? Number(parts[6] ?? 0) : 0;
+    if (!plantilla.idsDocumentos.has(doc) || !Number.isInteger(parte) || parte < 0) return sendJson(res, 404, { error: 'Documento no encontrado' });
+    const vista = registro.biblioteca.vista(doc, parte);
+    if (!vista || (vista === 'txt') !== (parts[5] === 'texto')) return sendJson(res, 404, { error: 'Documento no disponible' });
+    const ruta = registro.biblioteca.rutaVista(doc, parte);
+    let tamano;
+    try {
+      tamano = fs.statSync(ruta).size;
+    } catch {
+      return sendJson(res, 404, { error: 'Documento no disponible' });
+    }
+    const nombre = path.basename(ruta);
+    const cabeceras = {
+      'Content-Type': vista === 'pdf' ? 'application/pdf' : 'text/plain; charset=utf-8',
+      'Content-Length': tamano,
+      'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(nombre)}`,
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, max-age=3600',
+    };
+    if (vista !== 'pdf') cabeceras['Content-Security-Policy'] = "default-src 'none'; sandbox";
+    res.writeHead(200, cabeceras);
+    return pipeline(fs.createReadStream(ruta), res).catch(() => {});
+  }
+
   /** @param {string[]} parts ruta partida: ['api', 'plantillas', id?, ...] */
   return async function manejar(req, res, parts) {
     if (!registro) return sendJson(res, 503, { error: 'Base de conocimiento no disponible' });
@@ -80,6 +112,7 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa 
       if (markdown === null) return sendJson(res, 404, { error: 'Numeral no encontrado' });
       return sendJson(res, 200, { id, markdown });
     }
+    if (parts[3] === 'documentos' && parts[4] && metodo === 'GET') return documento(res, plantilla, parts);
     if (parts[3] === 'chat' && parts.length === 4) {
       if (metodo !== 'POST') return sendJson(res, 405, { error: 'Método no permitido' });
       return chat(req, res, plantilla);

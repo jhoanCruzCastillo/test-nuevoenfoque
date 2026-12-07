@@ -21,15 +21,15 @@ export class SourceViewerService {
   private readonly files = inject(AttachmentsService);
   readonly fuente = signal<FuenteDato | null>(null);
   readonly adjunto = computed(() => this.files.find(this.fuente()?.adjunto ?? null));
-  readonly vista = computed(() => vistaDe(this.adjunto()));
+  readonly vista = computed(() => this.fuente()?.vista ?? vistaDe(this.adjunto()));
 
   /** ¿Esta fuente se puede ver en la ventanita? (si no, se ofrece descargarla). */
   canOpen(f: FuenteDato) {
-    return !!vistaDe(this.files.find(f.adjunto));
+    return !!(f.vista ?? vistaDe(this.files.find(f.adjunto)));
   }
 
   url(f: FuenteDato) {
-    return this.files.url({ id: f.adjunto });
+    return f.url ?? this.files.url({ id: f.adjunto });
   }
 
   open(f: FuenteDato) {

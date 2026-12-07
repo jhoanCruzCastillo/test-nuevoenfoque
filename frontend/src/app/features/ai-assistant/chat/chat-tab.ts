@@ -15,7 +15,8 @@ import { FillService } from '../fill/fill.service';
 import { AttachmentsService } from '../files/attachments.service';
 import { FilePreviewService, canPreview } from '../files/file-preview.service';
 import { GuideService } from '../guide.service';
-import { AdjuntoRef } from '../models';
+import { SourceViewerService } from '../files/source-viewer';
+import { AdjuntoRef, Fuente } from '../models';
 import { AnalysisCard } from './analysis-card';
 import { ChatSession } from './chat-session';
 
@@ -51,6 +52,7 @@ export class ChatTab {
   protected readonly files = inject(AttachmentsService);
   protected readonly fill = inject(FillService);
   protected readonly preview = inject(FilePreviewService);
+  private readonly viewer = inject(SourceViewerService);
   protected readonly suggestions = SUGGESTIONS;
   protected readonly over = signal(false);
 
@@ -63,6 +65,20 @@ export class ChatTab {
       this.files.items();
       const el = this.list()?.nativeElement;
       if (el) queueMicrotask(() => (el.scrollTop = el.scrollHeight));
+    });
+  }
+
+  /** Abre el documento consultado en la ventanita, en su página y con la frase resaltada. */
+  protected openSource(x: Fuente) {
+    if (!x.url || !x.vista) return;
+    this.viewer.open({
+      adjunto: '',
+      nombre: x.detalle ? `${x.titulo} · ${x.detalle}` : x.titulo,
+      pagina: x.pagina ?? null,
+      cita: x.cita ?? '',
+      nota: x.norma || null,
+      url: x.url,
+      vista: x.vista,
     });
   }
 

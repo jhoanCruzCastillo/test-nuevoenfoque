@@ -69,6 +69,7 @@
       "15": "tamaño: aulas optimizadas, máximo de estudiantes por aula y número de secciones por grado; metas físicas, costos y cronograma",
       "16": "costos de inversión por componente, gestión, expediente técnico, supervisión, fecha de inicio, costos de operación y mantenimiento",
       "18": "quién asume la operación y mantenimiento (UGEL, unidad ejecutora), actas o convenios de compromiso",
+      "A2": "presupuesto de infraestructura: costo directo por edificación u obra exterior, gastos generales y utilidad (en porcentaje o en soles), obras provisionales, contingencias e intangibles (gestión del riesgo, plan de mantenimiento, capacitación)",
       "21": "modalidad de elaboración de la FTE, profesionales responsables (nombre, DNI, colegiatura), consultora (razón social, RUC, contrato)"
     },
     "notas": {
@@ -204,6 +205,48 @@
         "bloque": "16",
         "nombre": "Costo total de inversión viable, a precios de mercado, en S/"
       }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "1.2",
+      "23.3",
+      "23.4",
+      "A2.otros"
+    ],
+    "condicionales": {
+      "14.2.1": {
+        "celda": "K70",
+        "es": "X"
+      },
+      "14.2.2": {
+        "celda": "K71",
+        "es": "X"
+      },
+      "14.2.3": {
+        "celda": "K72",
+        "es": "X"
+      },
+      "21.3": {
+        "celda": "K996",
+        "es": "X"
+      }
+    },
+    "reglas": [
+      {"id": "programa", "tipo": "unaMarca", "numeral": "1.4", "celdas": ["L20", "N20"], "min": 1, "max": 1, "texto": "1.4: marca solo Sí o solo No.", "textoVacio": "1.4: marca si el proyecto pertenece a un programa de inversión (Sí o No)."},
+      {"id": "servicios", "tipo": "unaMarca", "numeral": "4.1", "celdas": ["K70:K73"], "min": 1, "max": 4, "textoVacio": "4.1: marca al menos un servicio con brecha (inicial, primaria, secundaria o básica alternativa)."},
+      {"id": "tipo-brecha", "tipo": "unaMarca", "numeral": "4.1", "celdas": ["P70", "P72"], "min": 1, "max": 2, "textoVacio": "4.1: marca el tipo de brecha que se interviene (calidad y/o cobertura)."},
+      {"id": "causas", "tipo": "unaMarca", "numeral": "11.2", "celdas": ["G457:G459"], "min": 1, "max": 3, "textoVacio": "11.2: marca al menos una causa principal."},
+      {"id": "efectos", "tipo": "unaMarca", "numeral": "11.2", "celdas": ["O457:O459"], "min": 1, "max": 3, "textoVacio": "11.2: marca al menos un efecto."},
+      {"id": "benef-inicial", "tipo": "siEntonces", "numeral": "14.3", "nivel": "aviso", "si": {"celda": "K70", "es": "X"}, "entonces": {"o": [{"celda": "K602", "mayorQue": 0}, {"celda": "K603", "mayorQue": 0}]}, "texto": "4.1 marca educación inicial, pero 14.3 no tiene beneficiarios de inicial: revisa el balance de 14.2.1."},
+      {"id": "benef-primaria", "tipo": "siEntonces", "numeral": "14.3", "nivel": "aviso", "si": {"celda": "K71", "es": "X"}, "entonces": {"celda": "K604", "mayorQue": 0}, "texto": "4.1 marca educación primaria, pero 14.3 no tiene beneficiarios de primaria: revisa el balance de 14.2.2."},
+      {"id": "benef-secundaria", "tipo": "siEntonces", "numeral": "14.3", "nivel": "aviso", "si": {"celda": "K72", "es": "X"}, "entonces": {"celda": "K605", "mayorQue": 0}, "texto": "4.1 marca educación secundaria, pero 14.3 no tiene beneficiarios de secundaria: revisa el balance de 14.2.3."},
+      {"id": "modalidad-et", "tipo": "unaMarca", "numeral": "19", "celdas": ["K974:K979"], "min": 1, "max": 1, "texto": "19: marca una sola modalidad de ejecución para el expediente técnico.", "textoVacio": "19: falta marcar la modalidad de ejecución del expediente técnico."},
+      {"id": "modalidad-obra", "tipo": "unaMarca", "numeral": "19", "celdas": ["M974:M979"], "min": 1, "max": 1, "texto": "19: marca una sola modalidad de ejecución para la obra.", "textoVacio": "19: falta marcar la modalidad de ejecución de la obra."},
+      {"id": "fuente", "tipo": "unaMarca", "numeral": "20", "celdas": ["K984:K988"], "min": 1, "max": 5, "textoVacio": "20: marca al menos una fuente de financiamiento."},
+      {"id": "elaboracion", "tipo": "unaMarca", "numeral": "21.1", "celdas": ["K995:K996"], "min": 1, "max": 1, "texto": "21.1: marca una sola modalidad de elaboración de la ficha.", "textoVacio": "21.1: falta marcar la modalidad de elaboración de la ficha."},
+      {"id": "dni", "tipo": "formato", "numeral": "21.2", "nivel": "aviso", "celdas": ["G1001:G1005"], "patron": "^\\d{8}$", "texto": "El DNI debe tener 8 dígitos (si empieza en 0, revisa que no se haya perdido el cero)"},
+      {"id": "codigo-local", "tipo": "formato", "numeral": "5.2", "celdas": ["H100"], "patron": "^\\d{6}$", "texto": "El código de local debe tener 6 dígitos"}
     ]
   }
 }

@@ -103,6 +103,48 @@ function claves(tabla, filas, valorDe) {
 }
 
 /**
+ * Un monto que la ficha pide y el documento da como porcentaje ("GG 10 %"): el campo declara en la plantilla
+ * `porcentajeDe` (la celda base, p. ej. el costo directo "J745" o "Hoja!J745") y aquí se calcula el monto con
+ * el valor que la ficha tiene en esa celda. Si la base aún está vacía (las tablas todavía no se llenan), el
+ * dato se deja para la próxima vez y se avisa.
+ * @returns {object|null} el dato (convertido si hacía falta) o null si no se puede usar todavía
+ */
+function enMonto(campo, d, actuales, avisos) {
+  const m = campo?.porcentajeDe && /^\s*(-?[\d.]+)\s*%\s*$/.exec(String(d.valor));
+  if (!m) return d;
+  const [hojaBase, celdaBase] = campo.porcentajeDe.includes('!') ? campo.porcentajeDe.split('!') : [campo.hoja, campo.porcentajeDe];
+  const base = actuales.get(hojaBase)?.get(celdaBase);
+  const pct = Number(m[1]);
+  if (typeof base !== 'number' || !base) {
+    avisos.push(`${campo.etiqueta ?? campo.id}: el documento da ${pct} %; se calculará el monto cuando la ficha tenga el costo base (${celdaBase}). Llena primero las tablas y vuelve a abrir el llenado.`);
+    return null;
+  }
+  const monto = Math.round(base * pct) / 100;
+  const soles = (n) => n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const nota = `${pct} % de S/ ${soles(base)} (${celdaBase} de la ficha) = S/ ${soles(monto)}.`;
+  return { ...d, valor: monto, nota: d.nota ? `${nota} ${d.nota}` : nota };
+}
+
+/**
+ * Dónde empieza un bloque en la ficha, para llevar al usuario ahí: su primer campo con celda (en el orden
+ * de la hoja) o, si solo tiene tablas, la primera celda de su primera tabla.
+ * @returns {{ hoja?: string, celda?: string, fila?: number, col?: number, filaFin?: number, colFin?: number }}
+ */
+function lugarDeBloque(esquema, b) {
+  const campos = (esquema.bloques.get(b) ?? []).filter((c) => c?.celda && !c.virtual);
+  if (campos.length) {
+    const c = campos.reduce((m, x) => (x.hoja === m.hoja && (x.fila < m.fila || (x.fila === m.fila && x.col < m.col)) ? x : m));
+    return { hoja: c.hoja, celda: c.celda, fila: c.fila, col: c.col, filaFin: c.filaFin, colFin: c.colFin };
+  }
+  const t = esquema.tablasDe.get(b)?.[0];
+  if (!t) return {};
+  const ocultas = new Set(t.ocultas ?? []);
+  let fila = t.filaIni;
+  while (ocultas.has(fila) && fila < t.filaFin) fila++;
+  return { hoja: t.hoja, celda: `${t.columnas?.[0]?.col ?? 'A'}${fila}` };
+}
+
+/**
  * @param {{
  *   esquema: import('./esquema.mjs').Esquema,
  *   adjuntos: Array<{ id: string, nombre: string, analisis?: any }>,
@@ -115,6 +157,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
   const porTabla = new Map(); // id → [{ clave, valores: { col: opciones[] } }] en orden de aparición
   const porControl = new Map(); // id de control → opciones (totales que declaran los documentos)
   const archivos = [];
+  const avisos = [];
   for (const a of adjuntos) {
     const est = a.analisis?.estado ?? null;
     const r = est === 'listo' ? await datosDe(a.id) : null;
@@ -127,8 +170,10 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
       desactualizado: !!r && (r.version ?? 1) < VERSION_ESQUEMA,
     });
     if (!r) continue;
-    for (const d of r.datos ?? []) {
-      if (!esquema.porId.has(d.campo)) continue;
+    for (const dato of r.datos ?? []) {
+      if (!esquema.porId.has(dato.campo)) continue;
+      const d = enMonto(esquema.porId.get(dato.campo), dato, actuales, avisos);
+      if (!d) continue;
       const opciones = porCampo.get(d.campo) ?? [];
       agregarOpcion(opciones, d.valor, fuenteDe(a, d, r.corrige));
       porCampo.set(d.campo, opciones);
@@ -179,7 +224,6 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
   };
 
   const campos = [];
-  const avisos = [];
   let yaIguales = 0;
 
   /** Agrega una celda a la propuesta si su valor no está ya escrito. */
@@ -268,8 +312,11 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
     const t = esquema.tablas.get(id);
     const hoja = actuales.get(t.hoja) ?? new Map();
     // Filas ya escritas en la hoja: conservan su lugar.
+    // Las filas que la ficha oculta no se usan (nadie las vería).
+    const ocultas = new Set(t.ocultas ?? []);
     const escritas = [];
     for (let r = t.filaIni; r <= t.filaFin; r++) {
+      if (ocultas.has(r)) continue;
       if (t.columnas.some((c) => !vacia(hoja.get(`${c.col}${r}`)))) escritas.push(r);
     }
     const ks = claves(t, escritas, (r, c) => hoja.get(`${c}${r}`));
@@ -280,7 +327,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
       const r = filaDe.get(f.clave);
       if (r !== undefined) tomadas.add(enHoja.find((x) => x.r === r));
     }
-    const ocupadas = new Set(escritas);
+    const ocupadas = new Set([...escritas, ...ocultas]);
     let libre = t.filaIni;
     let sinLugar = 0;
     for (const f of filas) {
@@ -327,7 +374,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
         );
       }
     }
-    if (sinLugar) avisos.push(`${t.titulo}: ${sinLugar} filas no caben (la tabla admite ${t.filaFin - t.filaIni + 1}).`);
+    if (sinLugar) avisos.push(`${t.titulo}: ${sinLugar} filas no caben (la tabla admite ${t.filaFin - t.filaIni + 1 - ocultas.size}).`);
   }
 
   // Orden de escritura: hoja principal, luego cada anexo; dentro de cada hoja, de arriba a abajo.
@@ -345,7 +392,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
   for (const id of porCampo.keys()) conDatos.add(esquema.bloqueDe(id));
   const sinDatos = [...esquema.bloques.keys()]
     .filter((b) => esquema.tieneBloque(b) && !conDatos.has(b))
-    .map((b) => ({ id: b, titulo: esquema.titulos.get(b) ?? '' }));
+    .map((b) => ({ id: b, titulo: esquema.titulos.get(b) ?? '', ...lugarDeBloque(esquema, b) }));
 
   const cuadres = cuadrar(esquema, porControl, actuales, campos);
 

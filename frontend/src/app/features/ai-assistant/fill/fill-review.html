@@ -40,41 +40,6 @@
 @for (a of fill.proposal()?.avisos ?? []; track $index) {
   <p class="notice err">{{ a }}</p>
 }
-@for (k of fill.proposal()?.cuadres ?? []; track k.id) {
-  <div class="cuadre" [attr.data-estado]="k.estado">
-    <p>
-      <button class="cell" (click)="goToCell(k.hoja, k.celda)" [title]="k.hoja">{{ k.celda }}</button>
-      <b>{{ k.nombre }}</b>
-    </p>
-    <p>
-      @switch (k.estado) {
-        @case ('ok') {
-          Cuadra con el documento: {{ value(k.documento) }}.
-        }
-        @case ('pendiente') {
-          El documento dice {{ value(k.documento) }}; la ficha suma {{ value(k.ficha ?? 0) }}. Se vuelve a
-          comparar al llenar los {{ k.pendientes }} datos de {{ k.bloque }} que faltan.
-        }
-        @default {
-          No cuadra: el documento dice {{ value(k.documento) }} y la ficha suma {{ value(k.ficha ?? 0) }}
-          ({{ (k.ficha ?? 0) < k.documento ? 'faltan' : 'sobran' }} {{ value(abs(k.documento - (k.ficha ?? 0))) }}). Puede
-          faltar un costo que no se ubicó en la ficha o haber un dato mal leído.
-        }
-      }
-    </p>
-    <p class="src">
-      @if (corrects(k.opciones[0]!)) {<span class="fix">Corrección</span>}
-      <app-source-link [fuente]="k.opciones[0]!.fuentes[0]!" />
-      @if (k.opciones.length > 1) {
-        <span class="more">· otros archivos dicen
-          @for (o of k.opciones.slice(1); track $index; let last = $last) {
-            {{ value(o.valor) }}{{ last ? '' : ',' }}
-          }
-        </span>
-      }
-    </p>
-  </div>
-}
 @if (fill.error()) {
   <p class="notice err">{{ fill.error() }}</p>
 }
@@ -88,12 +53,111 @@
       [disabled]="!counts()[f.id] && f.id !== 'todos'"
       (click)="fill.filter.set(f.id)"
     >
+      @if (f.id === 'analisis' && checksState(); as t) {<i class="dot" [attr.data-estado]="t"></i>}
       {{ f.label }} <span>{{ counts()[f.id] }}</span>
     </button>
   }
 </nav>
 
 <div class="list">
+  @if (fill.filter() === 'analisis') {
+    <p class="checks-intro">Comprobaciones entre lo que dicen tus documentos y lo que calcula la ficha. No se escriben en la ficha.</p>
+    @for (k of fill.proposal()?.cuadres ?? []; track k.id) {
+      <div class="cuadre" [attr.data-estado]="k.estado">
+        <p>
+          <button class="cell" (click)="goToCell(k.hoja, k.celda)" [title]="k.hoja">{{ k.celda }}</button>
+          <b>{{ k.nombre }}</b>
+        </p>
+        <p>
+          @switch (k.estado) {
+            @case ('ok') {
+              Cuadra con el documento: {{ value(k.documento) }}.
+            }
+            @case ('pendiente') {
+              El documento dice {{ value(k.documento) }}; la ficha suma {{ value(k.ficha ?? 0) }}. Se vuelve a
+              comparar al llenar {{ k.pendientes === 1 ? 'el dato' : 'los ' + k.pendientes + ' datos' }} de {{ k.bloque }} que {{ k.pendientes === 1 ? 'falta' : 'faltan' }}.
+            }
+            @default {
+              No cuadra: el documento dice {{ value(k.documento) }} y la ficha suma {{ value(k.ficha ?? 0) }}
+              ({{ (k.ficha ?? 0) < k.documento ? 'faltan' : 'sobran' }} {{ value(abs(k.documento - (k.ficha ?? 0))) }}). Puede
+              faltar un costo que no se ubicó en la ficha o haber un dato mal leído.
+            }
+          }
+        </p>
+        <p class="src">
+          @if (corrects(k.opciones[0]!)) {<span class="fix">Corrección</span>}
+          <app-source-link [fuente]="k.opciones[0]!.fuentes[0]!" />
+          @if (k.opciones.length > 1) {
+            <span class="more">· otros archivos dicen
+              @for (o of k.opciones.slice(1); track $index; let last = $last) {
+                {{ value(o.valor) }}{{ last ? '' : ',' }}
+              }
+            </span>
+          }
+        </p>
+      </div>
+    }
+  } @else if (fill.filter() === 'reemplazos') {
+    <p class="checks-intro">
+      Tus archivos dicen otra cosa que lo que ya está en la ficha. Vienen sin marcar: marca los que
+      quieras reemplazar.
+    </p>
+    @for (g of fill.groups(); track g.seccion) {
+      @for (c of g.campos; track c.id) {
+        @let o = c.opciones[fill.idx(c)]!;
+        <article class="swap" [class.on]="fill.isOn(c.id)">
+          <header class="swap-head">
+            <input
+              type="checkbox"
+              [checked]="fill.isOn(c.id)"
+              [disabled]="fill.waiting(c)"
+              (change)="fill.toggle(c)"
+              [attr.aria-label]="'Reemplazar ' + c.nombre"
+            />
+            <span class="num" [title]="g.titulo">{{ g.seccion }}</span>
+            <span class="swap-name" [title]="c.nombre">{{ c.nombre }}</span>
+            <button class="swap-cell" (click)="fill.goTo(c)" [title]="'Ir a la celda ' + c.celda + ' (' + c.hoja + ')'">
+              <app-icon name="sheet" />{{ c.celda }}<app-icon name="external" />
+            </button>
+          </header>
+          <div class="swap-body">
+            <div class="swap-box was">
+              <span class="tag">Valor actual</span>
+              <p class="swap-val" [title]="value(c.actual!)"><s>{{ value(c.actual!) }}</s></p>
+              <p class="swap-src">En la ficha</p>
+            </div>
+            <span class="swap-arrow" aria-hidden="true">→</span>
+            <div class="swap-box new">
+              <span class="tag">Nuevo valor</span>
+              @if (c.conflicto) {
+                @for (op of c.opciones; track $index) {
+                  <label class="swap-opt">
+                    <input
+                      type="radio"
+                      [name]="'sw-' + c.id"
+                      [checked]="chosen(c) === $index"
+                      (change)="fill.choose(c, $index)"
+                    />
+                    <span>
+                      @if (corrects(op)) {<span class="fix">Corrección</span>}
+                      {{ value(op.valor) }}
+                      <span class="swap-src"><app-source-link [fuente]="op.fuentes[0]!" /></span>
+                    </span>
+                  </label>
+                }
+              } @else {
+                <p class="swap-val" [title]="value(o.valor)">{{ value(o.valor) }}</p>
+                <p class="swap-src"><app-source-link [fuente]="o.fuentes[0]!" /></p>
+              }
+            </div>
+          </div>
+          @if (o.fuentes[0]?.nota; as nota) {
+            <p class="note">{{ nota }}</p>
+          }
+        </article>
+      }
+    }
+  } @else {
   @for (g of fill.groups(); track g.seccion) {
     <section class="group">
       <label class="group-head">
@@ -200,6 +264,7 @@
       }
     </div>
   }
+  }
 
   @if (fill.proposal()?.sinDatos?.length && fill.filter() === 'todos') {
     <details class="missing">
@@ -209,7 +274,12 @@
       <ul>
         @for (s of fill.proposal()!.sinDatos; track s.id) {
           <li>
-            <b>{{ s.id }}</b> {{ s.titulo }}
+            <span class="missing-txt"><b>{{ s.id }}</b> {{ s.titulo }}</span>
+            @if (s.hoja && s.celda) {
+              <button class="cell" (click)="fill.goTo({ hoja: s.hoja, celda: s.celda, fila: s.fila, col: s.col, filaFin: s.filaFin, colFin: s.colFin })" [title]="'Ir a ' + s.celda + ' (' + s.hoja + ')'">
+                {{ s.celda }}
+              </button>
+            }
           </li>
         }
       </ul>

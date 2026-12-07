@@ -1,0 +1,48 @@
+﻿CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE EBR (no es un documento oficial)
+Reporte de matrícula SIAGIE - corte al 31/10 - código de local 012574
+Anio;Cod_modular;Nivel;Grado_edad;Seccion;Matriculados;Hombres;Mujeres
+2021;1685957;Inicial - Jardín;3 años;Comedor;11;6;5
+2021;1685957;Inicial - Jardín;4 años;Única;13;6;7
+2021;1685957;Inicial - Jardín;5 años;Única;14;7;7
+2021;0489559;Primaria;1er Grado;Única;27;13;14
+2021;0489559;Primaria;2do Grado;Única;26;13;13
+2021;0489559;Primaria;3er Grado;Única;25;12;13
+2021;0489559;Primaria;4to Grado;Única;24;12;12
+2021;0489559;Primaria;5to Grado;Única;23;12;11
+2021;0489559;Primaria;6to Grado;Única;22;12;10
+2022;1685957;Inicial - Jardín;3 años;Comedor;12;7;5
+2022;1685957;Inicial - Jardín;4 años;Única;13;6;7
+2022;1685957;Inicial - Jardín;5 años;Única;15;8;7
+2022;0489559;Primaria;1er Grado;Única;28;15;13
+2022;0489559;Primaria;2do Grado;Única;27;13;14
+2022;0489559;Primaria;3er Grado;Única;26;13;13
+2022;0489559;Primaria;4to Grado;Única;25;12;13
+2022;0489559;Primaria;5to Grado;Única;24;13;11
+2022;0489559;Primaria;6to Grado;Única;23;12;11
+2023;1685957;Inicial - Jardín;3 años;Comedor;14;7;7
+2023;1685957;Inicial - Jardín;4 años;Única;15;7;8
+2023;1685957;Inicial - Jardín;5 años;Única;14;8;6
+2023;0489559;Primaria;1er Grado;Única;26;14;12
+2023;0489559;Primaria;2do Grado;Única;28;14;14
+2023;0489559;Primaria;3er Grado;Única;27;14;13
+2023;0489559;Primaria;4to Grado;Única;26;13;13
+2023;0489559;Primaria;5to Grado;Única;25;12;13
+2023;0489559;Primaria;6to Grado;Única;24;13;11
+2024;1685957;Inicial - Jardín;3 años;Comedor;15;7;8
+2024;1685957;Inicial - Jardín;4 años;Única;14;8;6
+2024;1685957;Inicial - Jardín;5 años;Única;16;9;7
+2024;0489559;Primaria;1er Grado;Única;29;15;14
+2024;0489559;Primaria;2do Grado;Única;25;12;13
+2024;0489559;Primaria;3er Grado;Única;28;14;14
+2024;0489559;Primaria;4to Grado;Única;27;14;13
+2024;0489559;Primaria;5to Grado;Única;26;14;12
+2024;0489559;Primaria;6to Grado;Única;25;12;13
+2025;1685957;Inicial - Jardín;3 años;Comedor;16;8;8
+2025;1685957;Inicial - Jardín;4 años;Única;16;9;7
+2025;1685957;Inicial - Jardín;5 años;Única;15;8;7
+2025;0489559;Primaria;1er Grado;Única;28;14;14
+2025;0489559;Primaria;2do Grado;Única;29;15;14
+2025;0489559;Primaria;3er Grado;Única;25;13;12
+2025;0489559;Primaria;4to Grado;Única;28;15;13
+2025;0489559;Primaria;5to Grado;Única;27;13;14
+2025;0489559;Primaria;6to Grado;Única;26;13;13

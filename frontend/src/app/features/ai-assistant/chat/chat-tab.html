@@ -111,9 +111,19 @@
           <details class="sources">
             <summary>Fuentes consultadas ({{ m.fuentes!.length }})</summary>
             <ul>
-              @for (x of m.fuentes; track x.titulo) {
+              @for (x of m.fuentes; track $index) {
                 <li>
-                  {{ x.titulo }} <span>{{ x.norma }}</span>
+                  @if (x.url && x.vista) {
+                    <button type="button" class="src" (click)="openSource(x)" [title]="x.cita ? '«' + x.cita + '»' : 'Abrir documento'">
+                      <app-icon name="file-text" />
+                      <span class="src-t">{{ x.titulo }}</span>
+                      @if (x.detalle || x.pagina) {
+                        <span class="src-p">{{ x.detalle ? x.detalle : '' }}{{ x.detalle && x.pagina ? ' · ' : '' }}{{ x.pagina ? 'pág. ' + x.pagina : '' }}</span>
+                      }
+                    </button>
+                  } @else {
+                    {{ x.titulo }} <span>{{ x.norma }}</span>
+                  }
                 </li>
               }
             </ul>

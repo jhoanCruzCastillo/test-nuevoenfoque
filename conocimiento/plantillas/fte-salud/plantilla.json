@@ -8,6 +8,14 @@
   "descripcion": "Ficha Técnica Estándar para proyectos de inversión de mejoramiento, ampliación y/o recuperación de establecimientos de salud del primer nivel de atención de 12 horas con rol Puerta de Entrada (julio 2025).",
   "hojaPrincipal": "FTE Sección B-F",
   "base": "base.xlsm",
+  "mostrarFilas": [
+    {
+      "hoja": "FTE Sección B-F",
+      "filas": "530:551",
+      "que": "E2.4.3 Metas físicas, componentes C y D; títulos E2.4.4 y E2.4.4.2; E2.4.4.2 componente A (Infraestructura)",
+      "motivo": "El formato oficial (04/08/2025) las trae ocultas, pero el instructivo las pide y las muestra (págs. 47-50) y el Costo Sub Total 1 las suma. En la FTE de Centros de Salud Mental Comunitaria (12/01/2026), con la misma estructura, están visibles."
+    }
+  ],
   "reconocer": {
     "hojas": [
       "Sección A",
@@ -87,6 +95,7 @@
       "H1",
       "H2",
       "J6",
+      "Alt2 E2.4.4.2",
       "Alt2 E2.4.4.3",
       "Alt2 E2.4.4.5"
     ],
@@ -130,6 +139,7 @@
       "J": "terreno: descripción, libre disponibilidad, partida registral, dimensiones y linderos, servicios básicos, zonificación y accesibilidad, restos arqueológicos, suelo",
       "J6": "peligros del terreno (sismos, inundaciones, huaicos…): existencia, nivel, antecedentes y medidas de mitigación",
       "ALT2": "alternativa 2: terreno, sistema constructivo, impactos ambientales, riesgos, metas físicas, sostenibilidad",
+      "Alt2 E2.4.4.2": "costos de inversión de la alternativa 2 por rubro o componente (construcción, equipamiento, expediente técnico, supervisión, liquidación)",
       "Alt2 E2.4.4.3": "cronograma de inversión de la alternativa 2",
       "Alt2 E2.4.4.5": "costos de operación y mantenimiento de la alternativa 2",
       "G3.1": "atenciones de los últimos 5 años por servicio médico (datos para la demanda)"
@@ -169,7 +179,10 @@
       "G2.5": "Las 10 principales causas de morbilidad van en las filas 152 a 161 (la 1ª causa en la fila 152, la 10ª en la 161): B = N°, C = causa, F = cantidad, G = %. La fila 162 es 'Otras causas'.",
       "H2": "Grado de seguridad de cada criterio (filas 58 a 68) por UPSS. En cada fila se llena UNA sola columna de GRADO DE SEGURIDAD, la del nivel que dice el documento, con su puntaje: Bajo = 0 en la 1ª columna, Medio = 0.5 en la 2ª, Alto = 1 en la 3ª (si el documento marca con X, devuelve el puntaje de la columna marcada). Las otras dos columnas de esa fila se dejan vacías. El bloque de Consulta Externa son las columnas G-I; los demás bloques son otras UPSS: llénalos solo si el documento evalúa esa UPSS.",
       "I1": "Programa Médico Funcional con proyecto: la cantidad de cada ambiente es la misma que en E2.4.1 (hoja principal); si el documento trae el PMF, llénala aquí también.",
-      "E2.4.4.2": "Cada costo del documento va en la fila del formato más afín, aunque el nombre no sea idéntico, para que el total de la ficha coincida con el del documento. Intangibles: fila 561 = mantenimiento de infraestructura y equipamiento (plan de mantenimiento, capacitación en mantenimiento de equipos); fila 562 = difusión o promoción de la cartera de servicios. Si dos costos del documento caen en la misma fila, suma sus montos."
+      "E2.4.4.2": "Cada costo del documento va en la fila del formato más afín, aunque el nombre no sea idéntico, para que el total de la ficha coincida con el del documento. Intangibles: fila 561 = mantenimiento de infraestructura y equipamiento (plan de mantenimiento, capacitación en mantenimiento de equipos); fila 562 = difusión o promoción de la cartera de servicios. Si dos costos del documento caen en la misma fila, suma sus montos.",
+      "E2.4.4.5": "Montos anuales de operación y mantenimiento: llena solo los años de la fase de funcionamiento (los que diga el documento o, si no lo dice, los del horizonte de E2.1, normalmente 10); deja vacíos los años siguientes. Si el documento da un monto por rubro (O&M incrementales), va en la primera tabla (filas 624-627: remuneraciones, servicios, insumos, otros) y en costos de mantenimiento (632 infraestructura, 633 equipamiento); no lo repitas en la tabla \"con proyecto\" (fila 639 en adelante) salvo que el documento separe los costos sin y con proyecto.",
+      "Alt2 E2.4.4.2": "Costos de inversión de la alternativa 2 (hoja Alt 2). Cada costo va en la fila más afín. Si el documento solo da montos por rubro (sin desglose por ambiente o equipo), pon cada uno en la primera fila de su componente, para que el total coincida con el del documento: construcción u obra = fila 79, equipamiento = fila 94, plan de contingencia = fila 93, expediente técnico = fila 106, supervisión = fila 108, liquidación = fila 110. El precio social (columna W) solo si el documento lo da. Si dos costos caen en la misma fila, suma sus montos.",
+      "Alt2 E2.4.4.5": "Montos anuales de operación y mantenimiento: llena solo los años de la fase de funcionamiento (los que diga el documento o, si no lo dice, los del horizonte de E2.1, normalmente 10); deja vacíos los años siguientes. Si el documento da un monto por rubro (O&M incrementales), va en la primera tabla (filas 166-169: remuneraciones, servicios, insumos, otros) y en costos de mantenimiento (174 infraestructura, 175 equipamiento); no lo repitas en la tabla \"con proyecto\" (fila 181 en adelante) salvo que el documento separe los costos sin y con proyecto."
     },
     "controles": [
       {
@@ -190,7 +203,7 @@
         "id": "alt2-costo-total",
         "hoja": "Alt 2",
         "celda": "U111",
-        "bloque": "ALT2",
+        "bloque": "Alt2 E2.4.4.2",
         "nombre": "Costo total de inversión de la alternativa 2, a precios de mercado, en S/"
       }
     ]

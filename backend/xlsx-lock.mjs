@@ -323,5 +323,5 @@ export async function lockFormulas(filePath) {
   return { changed, sheets: sheetPaths.length, formulas };
 }
 
-// Lectura de zip reutilizada por xlsx-info.mjs.
-export { readZip, inflate };
+// Lectura y escritura de zip reutilizadas por xlsx-info.mjs y xlsx-filas.mjs.
+export { readZip, inflate, setContent, writeZip };

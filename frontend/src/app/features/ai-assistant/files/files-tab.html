@@ -68,13 +68,13 @@
   @if (files.readyCount() && fill.mismatches().length) {
     <div class="fill-cta warn">
       <div>
-        <b>Un total no cuadra con tus documentos</b>
+        <b>El análisis encontró algo que no cuadra con tus documentos</b>
         <small
           >{{ fill.mismatches()[0]!.nombre }}: el documento dice {{ money(fill.mismatches()[0]!.documento) }} y la
           ficha suma {{ money(fill.mismatches()[0]!.ficha ?? 0) }}. Puede faltar un dato por ubicar.</small
         >
       </div>
-      <button class="primary ghost" (click)="fill.openReview()">Ver detalle</button>
+      <button class="primary ghost" (click)="fill.openReview('analisis')">Ver detalle</button>
     </div>
   } @else if (files.readyCount()) {
     <div class="fill-cta done">
@@ -97,6 +97,18 @@
 
 @if (files.loadError()) {
   <p class="error">{{ files.loadError() }}</p>
+}
+
+@if (files.failed().length; as n) {
+  <div class="fill-cta warn">
+    <div>
+      <b>{{ n === 1 ? '1 archivo no se analizó por completo' : n + ' archivos no se analizaron por completo' }}</b>
+      <small>Sus datos faltan en la revisión. Vuelve a analizarlos; si sigue fallando, revisa el archivo.</small>
+    </div>
+    <button class="primary ghost" (click)="files.reanalyzeFailed()">
+      <app-icon name="refresh" /> Volver a analizar
+    </button>
+  </div>
 }
 
 <ul class="list">
@@ -139,9 +151,9 @@
         >
         <span
           class="meta"
-          [class.err]="a.estado === 'error' || a.analisis?.estado === 'error'"
+          [class.err]="a.estado === 'error' || !!problem(a)"
           [class.busy]="busy(a)"
-          [title]="a.analisis?.resumen ?? a.analisis?.error ?? ''"
+          [title]="(problem(a) === 'incompleto' ? a.analisis?.error : null) ?? a.analisis?.resumen ?? a.analisis?.error ?? ''"
           >@if (a.analisis?.estado === 'analizando') {<app-dot-sphere
               class="ia"
               [size]="14"
@@ -151,9 +163,10 @@
           }}{{ a.origen === 'chat' ? ' · del chat' : '' }}</span
         >
       </div>
-      @if (a.analisis?.estado === 'listo' || a.analisis?.estado === 'error') {
+      @if (a.analisis?.estado === 'listo' || a.analisis?.estado === 'error' || problem(a)) {
         <button
           class="act neutral"
+          [class.alert]="!!problem(a)"
           (click)="files.reanalyze(a)"
           title="Volver a buscar datos para la ficha"
           aria-label="Volver a analizar"

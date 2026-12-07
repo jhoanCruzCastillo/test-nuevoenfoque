@@ -162,3 +162,91 @@ Extracción e2e: 22 de 23 campos clave bien (US$0.0245). Arreglos genéricos:
   EBR K815). La IA lee el total que declara el documento ("totales"); propuesta.cuadres lo compara con lo que suma la
   ficha (ok / pendiente / distinto). Aviso en revisión y en la pestaña de archivos.
 - Pendiente acordado: historial de llenado por ficha (estados, decisiones, valor anterior, deshacer).
+
+### Bretaña cerrada (06/12/2026)
+- Llenado final verificado en el Excel: U569 = 9 534 970, W569 = 8 024 853, Alt 2 U111 = 10 074 780 (los 3 controles "ok").
+- Arreglos: bloque propio "Alt2 E2.4.4.2" (costos de la alternativa 2; antes la IA no los ubicaba y U111 daba 0), notas de
+  O&M (solo años de funcionamiento; no repetir en la tabla "con proyecto"), `casiIgual` en valores.mjs (punto final, cifra
+  con unidad, mismas cifras con otro formato / m² = m2; los códigos con ceros se comparan tal cual). VERSION_ESQUEMA = 11.
+- Panel de revisión: pestañas Todos · Nuevos · Conflictos · Reemplazan datos · Análisis (los controles se llaman
+  "Análisis": son comprobaciones, no se escriben). Reemplazos en tarjetas "Valor actual → Nuevo valor".
+  Word/Excel siguen descargándose al pulsar la fuente (decisión del usuario); PDF, imágenes y .txt se abren en el visor.
+
+**Mejoras pendientes (pedidas por el usuario el 06/12):**
+1. Tablas con filas ya llenas: la IA reordena (riesgos de Alt 2: puso "Desastre" en la fila de "Legal" y repitió "Legal"
+   dos filas abajo). La propuesta debe alinear sus filas con las que ya existen (mismo tipo/rótulo → misma fila) y avisar
+   cuando un cambio es solo de orden.
+2. Avisos en la tarjeta para que el usuario no dependa de explicaciones: "estas filas ya tienen otros datos; la IA los
+   ordenó distinto", "el valor actual no es un número y el campo pide una cantidad" (T521/T525 tenían el rótulo).
+3. Historial de llenado por ficha: de qué archivo vino cada valor escrito (hoy la tarjeta dice "En la ficha"), qué rechazó
+   el usuario (para no volver a proponerlo igual), valor anterior y deshacer.
+
+### Revisión de la ficha (07/12/2026)
+- Pestaña "Revisión" en el panel (frontend `features/ai-assistant/review/`): guarda en Collabora y llama a
+  `GET /api/files/:id/llenado/revision` (`backend/llenado/revision.mjs`). Sin IA, < 1 s.
+- Capa 1 (sin llenar): numerales con campos de ingreso y ninguno lleno (se ignoran celdas con fórmula en la
+  base y valores iguales a los de fábrica). Capa 2: valores fuera de su regla, fórmulas con error que la base
+  no tenía (agrupadas), reglas de `plantilla.json` → `revision` (opcionales, condicionales, reglas
+  unaMarca / siEntonces / formato) y los cuadres del último análisis (fill.mismatches).
+- EBR tiene reglas; Salud aún no (funciona igual con lo genérico). Pendiente: reglas de Salud y capa 3 (IA).
+- Hallazgo: la FTE EBR en blanco trae una X de fábrica en C1.3 "Mejoramiento" (G133); si la IA marca otra
+  opción quedan dos. La regla unaMarca cuenta las X de fábrica.
+
+### Filas ocultas (07/12/2026)
+- Regla: lo que la ficha no muestra (filas, columnas u hojas ocultas en la ficha base) no se llena, no se
+  revisa y no sale en la guía. Se calcula al cargar la plantilla (`Plantilla.quitarOcultos`,
+  `backend/xlsx-filas.mjs`); en las tablas de anexos las filas ocultas se saltan (`t.ocultas`).
+- Excepción: `plantilla.json` → `mostrarFilas` (hoja, filas, que, motivo) para partes que el formato oficial
+  oculta por error y el instructivo pide. Se muestran en la base al arrancar y en cada ficha en el GetFile de
+  WOPI (`ensureVisibleRows`, marca `filasVisibles`; se reinicia en cada guardado).
+- FTE Salud: se muestran 530:551 (metas C y D, títulos E2.4.4/E2.4.4.2, costo de Infraestructura). Evidencia:
+  instructivo págs. 47-50 y la FTE de Salud Mental Comunitaria (12/01/2026), que las tiene visibles. La
+  versión que tenemos (04/08/2025) es la última publicada.
+- FTE EBR: C1.3 (filas 128-137) y el 16.3 "aporte de beneficiarios" (851-858) siguen ocultos: el instructivo
+  no los menciona. Se quitaron las reglas de revisión sobre C1.3.
+
+## Revisión de Cajaruro EBR (07/12/2026)
+
+- **DNI con cero (21.2):** el formato oficial guarda el DNI como número con formato "00000000"; en la ficha se ve
+  06125489. `leerHojas` (xlsx-celdas.mjs) da `.mostrado(celda)` con el relleno de ceros del formato, y la regla
+  "formato" de la revisión compara contra lo que se ve. Ya no sale el aviso falso.
+- **GG % → monto:** un campo de monto puede declarar `"porcentajeDe": "J745"` (o "Hoja!J745") en anexos.json.
+  Si el documento da "GG 10 %", la IA devuelve "10 %" y la propuesta (`enMonto` en propuesta.mjs) lo convierte
+  con el valor de esa celda en la ficha, con una nota del cálculo. Si la base está vacía, avisa y espera.
+  EBR: A2!J728 (base J745), A2!K728 (J760), A2!M728 (J776).
+- **A2.otros** (intangibles) ahora trae nota con lo que va ahí.
+- VERSION_ESQUEMA = 12: los análisis anteriores quedan desactualizados (hay que volver a analizar).
+- **Cuadre K815 de Cajaruro (S/ 207,162.01 de diferencia), explicado:** GG faltante (186,805.80), intangibles
+  sin llenar (18,644.00), demolición con naturaleza 5 en el Excel 09 del caso (la ficha cobra 20 %: 5,988.40;
+  error del generador, línea 777) y utilidad 8 % aplicada al mobiliario en la ficha pero no en el Word del caso
+  (-4,276.58). Los dos últimos son incoherencias del caso de prueba, no de la herramienta.
+- Botón de celda en "Numerales sin datos en tus archivos" (sinDatos trae hoja/celda del inicio del bloque).
+
+### Robustez del análisis (07/12/2026, tarde)
+- `jsonDe` (extractor.mjs) escapa caracteres de control dentro de los textos del JSON de la IA ("Bad control character in string literal"), que dejaba partes enteras de un documento sin leer.
+- Clasificación doble: se pregunta 2 veces (CLASIFICACIONES) qué numerales cubre el documento y se unen; la IA no siempre ve los mismos numerales.
+- Repesca (`lineasSinUsar` + `repescar`): líneas del texto cuyas cifras o citas no aparecen en ningún dato extraído (en documentos ≤ 12 000 caracteres también líneas de texto con datos); la IA dice a qué numerales van y los que no se revisaron se extraen. Se guarda en `recuperados` y el log dice "repesca: …". Solo para documentos con texto.
+- Descartado: revisar un documento corto contra todos los numerales (16 llamadas en EBR, 36 en Salud por archivo).
+- Pista "A2" en plantilla EBR (qué cubre el Anexo 2, sin datos de ningún caso).
+- Verificado con el Word 08 de Cajaruro: completo (antes incompleto), elige A2 y trae GG 10 % (J728 → S/ 155,718.02) e intangibles (A2.otros, S/ 18,644).
+
+### Controles del formato en la revisión (07/12/2026)
+- revision.mjs 2c `controlesDelFormato`: celdas con fórmula cuyo valor es un literal de la fórmula que suena a aviso (ALERTA: corregir, verificar, no coincide, eliminar/incrementar, no procede, adjuntar…; "X" solo si la fórmula también da "OK"), visibles y que la ficha en blanco no muestra. Detalle con los valores que compara la condición (sigue cadenas de avisos), agrupa celdas seguidas, y quita duplicados (un aviso que solo repite otro; dos que comparan las mismas celdas).
+- Palabras extra por ficha: plantilla.json → revision.alertas (regex en texto).
+- xlsx-celdas: `.formula(celda)` con el texto de la fórmula.
+- Cajaruro: 10 controles (8.2.4 T289, 16.1 U797 = intangibles fuera de metas físicas, cronogramas 16.2/16.3 sin llenar, aulas N581/N582, GG R746/R777 por 1 céntimo). Ficha en blanco: 0. Salud: 0 (sus controles están en estado OK).
+
+### Corrección asistida en la revisión (07/12/2026)
+- Tipo 1 "Buscar en mis archivos" (puntos sin llenar y errores/avisos): POST /llenado/buscar → Analizador.buscar → Extractor.buscarBloques: vuelve a leer todos los archivos analizados solo para el bloque del punto (numeral, o fila más cercana en un anexo), con el aviso como MOTIVO en el prompt. Solo suma (no pisa datos ni tablas con filas). Lo nuevo aparece en el llenado ("Ver en el llenado" → filtro Nuevos). Cajaruro 16.2: 11 archivos en 54 s; 16.2 pide 112 montos por periodo que los documentos no traen.
+- Tipo 2 "Ajustar" (controles del formato): GET /llenado/ajuste (backend/llenado/ajuste.mjs, sin IA). Sigue la cadena de avisos hasta una igualdad, evalúa los dos lados (refs, SUM, ROUND, + - * /): directo si un lado es celda de ingreso (G289 = SUM(I289:O289) → 6); probar si la diferencia ≤ 0.05 y los dos lados son fórmulas (celdas de ingreso ≥ 100 de las que dependen, por cercanía; ±0.01/±0.02); ninguno en lo demás (lo decide el formulador).
+- "Probar el ajuste" corre en el navegador (review.service applyFix): escribe, guarda, GET /llenado/celda?desde= espera el guardado y lee el control; si sigue avisando prueba el siguiente; si nada sirve, vuelve al valor original.
+- PENDIENTE: probar "Probar el ajuste" en el navegador (R746/R777 de Cajaruro).
+- "Proponer con IA" (controles): POST /llenado/ajuste-ia → ajusteConIA (ajuste.mjs). Contexto: la igualdad del control, celdas calculadas de las que depende (valor, fórmula, rótulo de fila; ≤ 90) y celdas de ingreso alcanzables (≤ 60) con lo que dicen los archivos. La IA devuelve explicación + propuestas {celda, valor, razón}; solo celdas de ingreso de la lista y validadas. Cada propuesta con "Aplicar" y "Aplicar todo". ~US$ 0.0007 por consulta. En Cajaruro no inventa montos: explica (U797: T797 no incluye otros factores; N581: faltan demanda/secciones).
+- Panel: cada punto guarda por separado buscar / ajustar / IA; usar uno no esconde los otros.
+
+### Mapa de condiciones · etapa 1 (07/12/2026)
+- backend/llenado/mapa.mjs: `mapaDe(plantilla, esquema)` lee las fórmulas del formato en blanco (una vez por plantilla, en caché). Nodos: control (puede escribir un aviso: ALERTA, o «X» frente a «OK») y decision (escribe un texto por el que otra fórmula pregunta, IF(I6="IOARR";…)). `salidasDe` separa lo que la fórmula escribe de lo que compara. Padres: nodos alcanzables por precedentes sin cruzar otro nodo (≤ 8 celdas calculadas); entradas: celdas de ingreso (campos + celdas de tablas). EBR: 47 nodos; Salud: 12 (cadena C6→I6→N6→F23→FTE C17/C19/L5 y ramas C10, C16).
+- revision.mjs: con mapa, un aviso con otro aviso activo encima va como consecuencia de la causa (aviso activo más arriba); la causa trae decisiones (de arriba abajo) y entradas con su valor. Si la causa es «X», el titular es su consecuencia más clara. Sin mapa: el dedupe anterior. `decisiones`: cadenas que empiezan en una decisión sin decisión encima (no OK/X), con su valor actual.
+- Panel: "Por qué" plegable en cada control (viene de / depende de / también provoca, con botón a cada celda; vacías en rojo) y sección "Decisiones de la ficha".
+- Cajaruro: U766 «CORREGIR GG DE INFRA» ← J728…, provoca V765 y R746; U789 provoca V788, R777, R728; N581 depende de secciones de inicial vacías (E637…).
+- Siguiente: etapa 2 (orden de llenado y guía campo por campo) y etapa 3 (la IA conoce las consecuencias; probar con un formato nuevo).

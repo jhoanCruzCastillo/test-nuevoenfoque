@@ -16,7 +16,10 @@ const nombreDe = (attrs) => desescapar((/\bname="([^"]*)"/.exec(attrs) || [])[1]
  * Las hojas que el libro no tiene no aparecen en el resultado.
  * @param {string} filePath libro .xlsx/.xlsm
  * @param {string[]} hojas nombres de las hojas
- * @returns {Promise<Map<string, Map<string, string|number>>>} hoja → (celda "L18" → valor)
+ * @returns {Promise<Map<string, Map<string, string|number>>>} hoja → (celda "L18" → valor); cada mapa
+ *   trae además `.formulas`: el Set de celdas con fórmula, `.formula(celda)`: el texto de su fórmula, y
+ *   `.mostrado(celda)`: el valor como se ve en la
+ *   ficha cuando el formato numérico rellena con ceros (un DNI 6125489 con formato "00000000" → "06125489").
  */
 export async function leerHojas(filePath, hojas) {
   const entries = readZip(await fsp.readFile(filePath));
@@ -30,6 +33,7 @@ export async function leerHojas(filePath, hojas) {
   const ss = parte('xl/sharedStrings.xml');
   const compartidos = ss ? [...ss.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map((m) => textoDe(m[1])) : [];
   const hojasLibro = [...wb.matchAll(/<sheet\b([^>]*)\/?>/g)].map((m) => m[1]);
+  const relleno = rellenoPorEstilo(parte('xl/styles.xml') ?? '');
 
   const out = new Map();
   for (const hoja of hojas) {
@@ -40,7 +44,7 @@ export async function leerHojas(filePath, hojas) {
     let target = /\bTarget="([^"]+)"/.exec(rel ?? '')?.[1];
     if (!target) continue;
     target = target.startsWith('/') ? target.slice(1) : `xl/${target.replace(/^\.\//, '')}`;
-    out.set(hoja, celdasDe(parte(target) ?? '', compartidos));
+    out.set(hoja, celdasDe(parte(target) ?? '', compartidos, relleno));
   }
   return out;
 }
@@ -130,9 +134,38 @@ export async function celdasTexto(filePath, hojas) {
   };
 }
 
+/**
+ * Estilos de celda (índice de cellXfs) cuyo formato numérico rellena con ceros a la izquierda ("00000000"
+ * para un DNI, "000000" para un ubigeo) → cuántas cifras muestra.
+ */
+function rellenoPorEstilo(estilos) {
+  const anchos = new Map();
+  for (const m of estilos.matchAll(/<numFmt\b([^>]*)\/?>/g)) {
+    const codigo = desescapar(/\bformatCode="([^"]*)"/.exec(m[1])?.[1] ?? '').trim();
+    if (/^0{2,}$/.test(codigo)) anchos.set(/\bnumFmtId="(\d+)"/.exec(m[1])?.[1], codigo.length);
+  }
+  const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(estilos)?.[1] ?? '';
+  return [...xfs.matchAll(/<xf\b([^>]*?)(?:\/>|>[\s\S]*?<\/xf>)/g)].map((m) => anchos.get(/\bnumFmtId="(\d+)"/.exec(m[1])?.[1] ?? '0') ?? 0);
+}
+
 /** Celdas con valor de la parte XML de una hoja. */
-function celdasDe(xml, compartidos) {
+function celdasDe(xml, compartidos, relleno = []) {
   const out = new Map();
+  /** Celdas con fórmula (su valor es el último resultado guardado). */
+  const formulas = new Set();
+  Object.defineProperty(out, 'formulas', { value: formulas });
+  /** Texto de la fórmula de una celda (sin el "="), si está escrito en ella (no en las fórmulas compartidas). */
+  const textos = new Map();
+  Object.defineProperty(out, 'formula', { value: (celda) => textos.get(celda) });
+  /** Celdas numéricas cuyo formato rellena con ceros → cifras que muestra. */
+  const anchos = new Map();
+  Object.defineProperty(out, 'mostrado', {
+    value: (celda) => {
+      const v = out.get(celda);
+      const n = anchos.get(celda);
+      return n && typeof v === 'number' && Number.isInteger(v) && v >= 0 ? String(v).padStart(n, '0') : v;
+    },
+  });
   for (const m of xml.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
     const attrs = m[1];
     const cuerpo = m[2];
@@ -140,6 +173,11 @@ function celdasDe(xml, compartidos) {
     const ref = /\br="([A-Z]+\d+)"/.exec(attrs)?.[1];
     if (!ref) continue;
     const t = /\bt="(\w+)"/.exec(attrs)?.[1];
+    if (/<f\b/.test(cuerpo)) {
+      formulas.add(ref);
+      const f = /<f\b[^>]*>([\s\S]*?)<\/f>/.exec(cuerpo)?.[1];
+      if (f) textos.set(ref, desescapar(f));
+    }
     let v;
     if (t === 'inlineStr') v = textoDe(cuerpo);
     else {
@@ -148,7 +186,11 @@ function celdasDe(xml, compartidos) {
       if (t === 's') v = compartidos[Number(crudo)] ?? '';
       else if (t === 'str' || t === 'e') v = desescapar(crudo);
       else if (t === 'b') v = crudo === '1' ? 'VERDADERO' : 'FALSO';
-      else v = Number(crudo);
+      else {
+        v = Number(crudo);
+        const ancho = relleno[Number(/\bs="(\d+)"/.exec(attrs)?.[1] ?? 0)];
+        if (ancho) anchos.set(ref, ancho);
+      }
     }
     if (v !== '' && v !== undefined && !(typeof v === 'number' && Number.isNaN(v))) out.set(ref, v);
   }

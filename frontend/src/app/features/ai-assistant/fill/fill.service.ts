@@ -17,7 +17,7 @@ export interface FillGroup {
   campos: CampoPropuesto[];
 }
 
-export type FillFilter = 'todos' | 'conflictos' | 'reemplazos';
+export type FillFilter = 'todos' | 'nuevos' | 'conflictos' | 'reemplazos' | 'analisis';
 
 /** Una celda escrita, como queda en el registro del llenado. */
 interface LogItem {
@@ -122,6 +122,7 @@ export class FillService {
     const visibles = this.pending().filter(
       (c) =>
         f === 'todos' ||
+        (f === 'nuevos' && c.estado === 'nuevo') ||
         (f === 'conflictos' && c.conflicto) ||
         (f === 'reemplazos' && c.estado === 'distinto'),
     );
@@ -162,8 +163,9 @@ export class FillService {
     this.lastResult.set(null);
   }
 
-  openReview() {
-    this.filter.set(this.conflicts() ? 'conflictos' : 'todos');
+  /** Abre la revisión; sin pestaña, va a los conflictos si los hay. */
+  openReview(tab?: FillFilter) {
+    this.filter.set(tab ?? (this.conflicts() ? 'conflictos' : 'todos'));
     this.open.set(true);
     this.scheduleLoad(0);
   }

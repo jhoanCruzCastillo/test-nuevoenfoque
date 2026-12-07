@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Biblioteca } from './biblioteca.mjs';
+import { mejorCita } from './buscador.mjs';
+import { mostrarFilasEnSync, ocultasDe } from '../xlsx-filas.mjs';
 
 /** Numeral y sus padres: "8.2.1" → ["8.2.1", "8.2", "8"]. */
 function cadenaDe(id) {
@@ -29,6 +31,11 @@ export class Plantilla {
     this.secciones = leer(m.datos?.secciones ?? 'secciones.json');
     // Hojas que se llenan además de la principal (campos fijos y tablas de filas variables).
     this.anexos = m.datos?.anexos ? leer(m.datos.anexos) : { hojas: [] };
+    // Filas que el formato oficial oculta por error y el instructivo pide llenar (se muestran); lo que
+    // siga oculto no se llena, no se revisa y no sale en la guía.
+    this.mostrarFilas = m.mostrarFilas ?? [];
+    this.firmaVisibles = this.mostrarFilas.length ? JSON.stringify(this.mostrarFilas.map(({ hoja, filas }) => [hoja, filas])) : null;
+    this.omitidos = this.quitarOcultos();
     this.campoPorId = new Map(this.campos.map((c) => [c.id, c]));
     this.seccionPorId = new Map(this.secciones.map((s) => [s.id, s]));
     this.textos = new Map(
@@ -44,6 +51,40 @@ export class Plantilla {
     const ids = m.documentos === '*' || !m.documentos ? null : new Set(m.documentos);
     this.documentos = biblioteca.documentos.filter((d) => !ids || ids.has(d.id));
     this.idsDocumentos = new Set(this.documentos.map((d) => d.id));
+  }
+
+  /**
+   * Muestra en la ficha en blanco las filas de `mostrarFilas` y quita de los campos (y de las filas de las
+   * tablas de los anexos) lo que la ficha no muestra: filas, columnas u hojas ocultas.
+   * @returns {{ campos: number, filasTabla: number, mostradas: number }}
+   */
+  quitarOcultos() {
+    const r = { campos: 0, filasTabla: 0, mostradas: 0 };
+    if (!this.rutaBase) return r;
+    try {
+      r.mostradas = mostrarFilasEnSync(this.rutaBase, this.mostrarFilas);
+      const principal = this.manifiesto.hojaPrincipal;
+      const hojas = [principal, ...this.anexos.hojas.map((h) => h.hoja)];
+      const oc = ocultasDe(fs.readFileSync(this.rutaBase), hojas);
+      const visible = (hoja, c) => !oc.get(hoja)?.oculta(c.fila, c.col);
+      const antes = this.campos.length;
+      this.campos = this.campos.filter((c) => visible(principal, c));
+      r.campos += antes - this.campos.length;
+      for (const h of this.anexos.hojas) {
+        const n = h.campos.length;
+        h.campos = h.campos.filter((c) => visible(h.hoja, c));
+        r.campos += n - h.campos.length;
+        const o = oc.get(h.hoja);
+        for (const t of h.tablas ?? []) {
+          t.ocultas = [];
+          for (let f = t.filaIni; f <= t.filaFin; f++) if (o?.filas.has(f)) t.ocultas.push(f);
+          r.filasTabla += t.ocultas.length;
+        }
+      }
+    } catch (e) {
+      console.warn(`[plantillas] ${this.id}: no se pudo leer qué está oculto en la ficha base: ${e.message}`);
+    }
+    return r;
   }
 
   /** Cuántas de las hojas pedidas por `reconocer.hojas` tiene el libro (0 si falta alguna). */
@@ -134,6 +175,39 @@ export class Plantilla {
       partes.push('## Fragmentos de documentos de referencia\n' + frags.map((f) => `### ${f.titulo} — ${f.norma}\n${f.texto}`).join('\n\n'));
     }
     partes.push(`## Documentos disponibles en la plataforma\n${this.documentos.map((d) => `- ${d.titulo} (${d.norma})`).join('\n')}`);
-    return { texto: partes.join('\n\n'), fuentes: frags.map(({ doc, titulo, norma }) => ({ doc, titulo, norma })) };
+
+    // Fuentes que la app deja abrir, cada una en su página y con la frase más relevante resaltada:
+    // primero el numeral del instructivo (si se ubica en un documento), luego los fragmentos.
+    const fuentes = [];
+    if (sec) {
+      const cuerpo = (this.textoSeccion(sec) ?? '').replace(/^##.*$/gm, '').trim();
+      const cita = cuerpo && mejorCita(cuerpo, consulta);
+      const donde = cita && this.biblioteca.ubicar(cita, this.idsDocumentos);
+      if (donde) fuentes.push(this.fuente(donde.doc, donde.parte, donde.pagina, cita, `numeral ${sec}`));
+    }
+    for (const f of frags) fuentes.push(this.fuente(f.doc, f.parte, f.pagina, mejorCita(f.texto, consulta)));
+    const vistas = new Set();
+    const unicas = fuentes.filter((f) => {
+      const k = `${f.doc}|${f.pagina}|${f.cita}`;
+      return !vistas.has(k) && vistas.add(k);
+    });
+    return { texto: partes.join('\n\n'), fuentes: unicas };
+  }
+
+  /** Una fuente del chat: documento, dónde está la cita y la URL para verlo (null si no se puede ver). */
+  fuente(doc, parte, pagina, cita, detalle = null) {
+    const d = this.biblioteca.documento(doc);
+    const vista = this.biblioteca.vista(doc, parte);
+    const base = `/api/plantillas/${encodeURIComponent(this.id)}/documentos/${encodeURIComponent(doc)}`;
+    return {
+      doc,
+      titulo: d?.titulo ?? doc,
+      norma: d?.norma ?? '',
+      detalle,
+      pagina: pagina ?? null,
+      cita,
+      vista,
+      url: vista ? (vista === 'pdf' ? base : `${base}/texto/${parte}`) : null,
+    };
   }
 }

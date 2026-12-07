@@ -41,9 +41,20 @@
       <span class="count">{{ files.items().length }}</span>
     }
   </button>
+  <button
+    role="tab"
+    [class.on]="store.tab() === 'revision'"
+    [attr.aria-selected]="store.tab() === 'revision'"
+    (click)="store.tab.set('revision')"
+  >
+    <app-icon name="check" /> Revisión
+    @if (review.errores().length) {
+      <span class="count bad" [title]="review.errores().length + ' por corregir'">{{ review.errores().length }}</span>
+    }
+  </button>
 </nav>
 
-@if (store.tab() !== 'archivos' && store.field(); as f) {
+@if (store.tab() !== 'archivos' && store.tab() !== 'revision' && store.field(); as f) {
   <app-field-card [field]="f" [section]="store.section()" (dismiss)="store.clear()" />
 }
 
@@ -57,6 +68,9 @@
     }
     @case ('archivos') {
       <app-files-tab />
+    }
+    @case ('revision') {
+      <app-review-tab />
     }
   }
 </div>

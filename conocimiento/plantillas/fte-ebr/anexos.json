@@ -1014,6 +1014,7 @@
      "colFin": 10,
      "seccion": "A2.8",
      "etiqueta": "Monto de gastos generales de las obras civiles (S/)",
+     "porcentajeDe": "J745",
      "ejemplo": "",
      "validacion": {
       "tipo": "numero",
@@ -1031,6 +1032,7 @@
      "colFin": 12,
      "seccion": "A2.8",
      "etiqueta": "Monto de gastos generales de las obras de contingencia (S/)",
+     "porcentajeDe": "J760",
      "ejemplo": "",
      "validacion": {
       "tipo": "numero",
@@ -1048,6 +1050,7 @@
      "colFin": 14,
      "seccion": "A2.8",
      "etiqueta": "Monto de gastos generales del mobiliario y equipamiento (S/)",
+     "porcentajeDe": "J776",
      "ejemplo": "",
      "validacion": {
       "tipo": "numero",
@@ -1574,7 +1577,7 @@
      "clave": [
       "E"
      ],
-     "nota": "",
+     "nota": "Inversiones que no son infraestructura, mobiliario ni equipo (intangibles): capacitación, gestión del riesgo, plan de mantenimiento, estudios u otros que el proyecto justifique. Una fila por concepto, con su monto a precios de mercado (incluye IGV).",
      "columnas": [
       {
        "col": "E",

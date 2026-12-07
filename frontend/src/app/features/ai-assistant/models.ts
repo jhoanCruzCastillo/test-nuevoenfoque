@@ -57,9 +57,19 @@ export interface Guia extends PlantillaInfo {
   ia: { proveedor: string; modelo: string | null } | null;
 }
 
+/** Documento de referencia que la IA consultó para responder (instructivo, normas, guías). */
 export interface Fuente {
   titulo: string;
   norma: string;
+  doc?: string;
+  /** Qué parte del documento (p. ej. "numeral 2"). */
+  detalle?: string | null;
+  pagina?: number | null;
+  /** Frase del documento más relacionada con la pregunta: se resalta al abrirlo. */
+  cita?: string;
+  /** Cómo se ve en la app (null = no se puede ver) y de dónde se carga. */
+  vista?: 'pdf' | 'txt' | null;
+  url?: string | null;
 }
 
 export interface Mensaje {
@@ -89,6 +99,8 @@ export interface Analisis {
   campos?: number;
   error?: string;
   ms?: number;
+  /** Bloques que no se pudieron leer (falló una llamada a la IA): el análisis quedó incompleto. */
+  incompletos?: string[];
 }
 
 /** Archivo que el usuario le pasó a la IA. */
@@ -116,6 +128,9 @@ export interface FuenteDato {
   nota: string | null;
   /** El archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda). */
   corrige?: boolean;
+  /** Documento que no es un adjunto (p. ej. una norma de la biblioteca): se carga de aquí y se ve así. */
+  url?: string;
+  vista?: 'pdf' | 'imagen' | 'md' | 'txt';
 }
 
 export interface OpcionDato {
@@ -178,13 +193,76 @@ export interface Propuesta {
     yaIguales: number;
     porHoja?: Record<string, number>;
   };
-  sinDatos: { id: string; titulo: string }[];
+  /** Numerales sin datos en los archivos, con la celda donde empiezan (para ir a ella). */
+  sinDatos: ({ id: string; titulo: string; hoja?: string; celda?: string } & Partial<CeldaGeo>)[];
   avisos?: string[];
   /** Totales que declaran los documentos frente a los que calcula la ficha. */
   cuadres?: Cuadre[];
 }
 
-export type Pestana = 'guia' | 'chat' | 'archivos';
+export type Pestana = 'guia' | 'chat' | 'archivos' | 'revision';
+
+// ---- Revisión del estado de la ficha (GET /api/files/:id/llenado/revision)
+
+/** Lugar de la ficha al que lleva un punto de la revisión. */
+export interface LugarRevision extends Partial<CeldaGeo> {
+  numeral: string;
+  titulo: string;
+  hoja: string;
+  celda: string;
+  rango?: string;
+}
+
+/** Numeral con campos de ingreso y ninguno lleno. */
+export interface Faltante extends LugarRevision {
+  campos?: number;
+  tabla?: boolean;
+}
+
+/** Error (hay que corregirlo) o aviso (conviene revisarlo). */
+export interface Observacion extends LugarRevision {
+  nivel: 'error' | 'aviso';
+  tipo: 'valor' | 'formula' | 'regla' | 'control';
+  regla?: string | null;
+  mensaje: string;
+  valor?: string | number;
+  /** Controles del formato: avisos que provoca esta misma causa (van debajo, plegados). */
+  consecuencias?: CeldaMapa[];
+  /** Decisiones del formato de las que depende, de la más lejana a la más cercana. */
+  decisiones?: CeldaMapa[];
+  /** Celdas que llena el usuario y que mueven este control. */
+  entradas?: (CeldaMapa & { nombre: string })[];
+}
+
+/** Una celda del mapa de condiciones con su valor actual. */
+export interface CeldaMapa {
+  hoja: string;
+  celda: string;
+  fila?: number;
+  col?: number;
+  valor: string | number | null;
+}
+
+/** Cadena de decisiones del formato (I6 «PROYECTO DE INVERSIÓN» según C6 → N6 → F23…). */
+export interface DecisionFicha extends CeldaMapa {
+  numeral: string;
+  titulo: string;
+  opciones: string[];
+  avisa: boolean;
+  entradas: (CeldaMapa & { nombre: string })[];
+  cadena: (CeldaMapa & { nivel: number; avisa: boolean })[];
+}
+
+export interface Revision {
+  generado: string;
+  resumen: { faltan: number; errores: number; avisos: number; campos: number; llenos: number };
+  faltan: Faltante[];
+  errores: Observacion[];
+  /** Cadenas de decisiones del formato con su valor actual (ver backend/llenado/mapa.mjs). */
+  decisiones?: DecisionFicha[];
+  /** Por numeral principal (o anexo): cuántos de sus subnumerales exigidos tienen datos. */
+  avance: { id: string; hoja: string; titulo: string; total: number; llenos: number }[];
+}
 
 /**
  * Cuadre de un total: lo que dice el documento frente a lo que suma la ficha.
@@ -202,3 +280,48 @@ export interface Cuadre {
   pendientes: number;
   estado: 'ok' | 'pendiente' | 'distinto';
 }
+
+// ---- Corrección asistida de la revisión
+
+/** Resultado de POST /api/files/:id/llenado/buscar (búsqueda dirigida en los archivos). */
+export interface Busqueda {
+  bloques: string[];
+  archivos: number;
+  datos: number;
+  filas: number;
+  conDatos: string[];
+  fallas: string[];
+}
+
+/** Ajuste propuesto para un control del formato (GET /api/files/:id/llenado/ajuste). */
+export type Ajuste =
+  | { tipo: 'directo'; hoja: string; celda: string; nombre: string; actual: string | number | null; valor: number; motivo: string }
+  | {
+      tipo: 'probar';
+      control: { hoja: string; celda: string; alerta: string | number | null };
+      diferencia: number;
+      candidatos: { hoja: string; celda: string; nombre: string; actual: number; pruebas: number[] }[];
+      motivo: string;
+    }
+  | { tipo: 'ninguno'; motivo: string };
+
+/** Propuesta de la IA para un control (POST /api/files/:id/llenado/ajuste-ia). */
+export interface AjusteIA {
+  explicacion: string;
+  propuestas: { hoja: string; celda: string; nombre: string; actual: string | number | null; valor: string | number; razon: string }[];
+}
+
+/** Estado de una acción de corrección (buscar, ajustar o proponer con IA) de un punto de la revisión. */
+export interface Arreglo {
+  estado: 'trabajando' | 'listo' | 'error';
+  texto: string;
+  /** Ajuste calculado listo para aplicar. */
+  ajuste?: Extract<Ajuste, { tipo: 'directo' | 'probar' }>;
+  /** La búsqueda trajo datos: se pueden ver en el llenado. */
+  verLlenado?: boolean;
+  /** Propuesta de la IA, con las celdas ya aplicadas. */
+  ia?: AjusteIA;
+  aplicadas?: string[];
+}
+
+export type AccionArreglo = 'buscar' | 'ajustar' | 'ia';
