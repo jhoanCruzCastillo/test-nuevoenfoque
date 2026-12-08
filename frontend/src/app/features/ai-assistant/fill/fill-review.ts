@@ -67,6 +67,9 @@ export class FillReview {
   }
 
   /** ¿La opción viene de un archivo que corrige a otros (fe de erratas)? */
+  protected readonly leadsTitle =
+    'Lo que escribirá el formato con esta respuesta, calculado con sus fórmulas y los demás datos propuestos. En rojo si la ficha termina en un aviso (no procede, no es pertinente…).';
+
   protected corrects(o: OpcionDato) {
     return o.fuentes.some((f) => f.corrige);
   }

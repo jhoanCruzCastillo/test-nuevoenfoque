@@ -9,6 +9,8 @@ export interface Validacion {
 
 export interface Campo {
   id: string;
+  /** Hoja del campo: la principal o un anexo. */
+  hoja: string;
   celda: string;
   rango: string;
   fila: number; // 1 = fila 1 de Excel
@@ -21,6 +23,25 @@ export interface Campo {
   ejemplo: string;
   validacion: Validacion | null;
   predefinido?: boolean;
+  /** Celda de una tabla de filas variables de un anexo: su id, la fila (1 = primera) y cómo se llena. */
+  tabla?: string;
+  filaTabla?: number;
+  nota?: string;
+}
+
+/** Tabla de filas variables de un anexo, sin expandir (la guía arma un Campo por celda visible). */
+export interface TablaGuia {
+  hoja: string;
+  codigo: string;
+  id: string;
+  titulo: string;
+  seccion: string;
+  nota: string;
+  filaIni: number;
+  filaFin: number;
+  /** Filas que la ficha oculta: no se llenan ni se marcan. */
+  ocultas: number[];
+  columnas: { col: string; colFin: string; nombre: string; validacion: Validacion | null }[];
 }
 
 export interface Seccion {
@@ -53,6 +74,7 @@ export interface Guia extends PlantillaInfo {
   hoja: string; // hoja donde están los campos
   secciones: Seccion[];
   campos: Campo[];
+  tablas?: TablaGuia[];
   documentos: Documento[];
   ia: { proveedor: string; modelo: string | null } | null;
 }
@@ -136,6 +158,8 @@ export interface FuenteDato {
 export interface OpcionDato {
   valor: string | number;
   fuentes: FuenteDato[];
+  /** Campo que decide el camino: lo que escribe el formato con esta opción y si termina en un aviso. */
+  consecuencia?: { texto: string; avisa: boolean };
 }
 
 /** Posición de un campo en su hoja (1 = fila 1 / columna A). */
@@ -167,6 +191,10 @@ export interface CampoPropuesto extends CeldaGeo {
   sigue?: string;
   /** La celda tiene formato Texto: se teclea tal cual (sin el apóstrofo que conserva los ceros). */
   texto?: boolean;
+  /** Alimenta una decisión del formato (el camino de la ficha): se propone y se escribe primero. */
+  decide?: boolean;
+  /** Fila de tabla a la que le falta un dato con el que el formato calcula (nombres de las columnas): no se marca sola. */
+  incompleta?: string[];
 }
 
 export interface Propuesta {
@@ -222,7 +250,7 @@ export interface Faltante extends LugarRevision {
 /** Error (hay que corregirlo) o aviso (conviene revisarlo). */
 export interface Observacion extends LugarRevision {
   nivel: 'error' | 'aviso';
-  tipo: 'valor' | 'formula' | 'regla' | 'control';
+  tipo: 'valor' | 'formula' | 'regla' | 'control' | 'fila';
   regla?: string | null;
   mensaje: string;
   valor?: string | number;
@@ -230,8 +258,18 @@ export interface Observacion extends LugarRevision {
   consecuencias?: CeldaMapa[];
   /** Decisiones del formato de las que depende, de la más lejana a la más cercana. */
   decisiones?: CeldaMapa[];
-  /** Celdas que llena el usuario y que mueven este control. */
-  entradas?: (CeldaMapa & { nombre: string })[];
+  /** Celdas que llena el usuario de las que depende (las vacías primero: la causa probable). */
+  entradas?: EntradaRevision[];
+  /** Fórmulas con error: de la causa hasta la celda, paso a paso (`enFicha`: hoja que se ve; `mas`: pasos omitidos). */
+  camino?: (CeldaMapa & { enFicha?: boolean; mas?: number })[];
+}
+
+/** Celda de ingreso de la que depende un punto de la revisión. */
+export interface EntradaRevision extends CeldaMapa {
+  nombre: string;
+  /** Si es de una tabla: el rótulo de su fila («Aula de madera de inicial»). */
+  filaRotulo?: string | null;
+  falta?: boolean;
 }
 
 /** Una celda del mapa de condiciones con su valor actual. */
@@ -251,6 +289,37 @@ export interface DecisionFicha extends CeldaMapa {
   avisa: boolean;
   entradas: (CeldaMapa & { nombre: string })[];
   cadena: (CeldaMapa & { nivel: number; avisa: boolean })[];
+}
+
+/** Celda del formato que mueve un campo, con su rótulo y valor actual. */
+export interface CeldaImpacto extends CeldaMapa {
+  rotulo: string;
+  avisa: boolean;
+}
+
+/** Qué mueve un campo (GET /api/files/:id/llenado/impacto): ver backend/llenado/impacto.mjs. */
+export interface Impacto {
+  hoja: string;
+  celda: string;
+  /** Valor guardado del campo. */
+  valor: string | number | null;
+  /** Alimenta una decisión del formato (cambia el camino de la ficha). */
+  decide: boolean;
+  /** Decisiones que dependen del campo y lo que habilitan, de la más cercana a la más lejana. */
+  cadena: (CeldaImpacto & { nivel: number; faltan: { hoja: string; celda: string; nombre: string }[] })[];
+  /** Controles del formato que el campo mueve. */
+  controles: CeldaImpacto[];
+  /** Campo de lista: opciones agrupadas por lo que provocan; `resultados` va en el orden de `cadena`. */
+  escenarios:
+    | {
+        opciones: string[];
+        actual: boolean;
+        resultados: (string | number | boolean | null)[];
+        /** Qué resultados son avisos del formato («NO PROCEDE…»), en el mismo orden. */
+        avisan: boolean[];
+      }[]
+    | null;
+  nota: string | null;
 }
 
 export interface Revision {
@@ -293,9 +362,23 @@ export interface Busqueda {
   fallas: string[];
 }
 
+type LugarEfecto = { hoja: string; celda: string; rotulo: string };
+
+/** Qué provoca un cambio, calculado con las fórmulas de la ficha (backend/llenado/impacto.mjs: efectos). */
+export interface Efecto {
+  /** Controles que dejan de avisar. */
+  arregla: LugarEfecto[];
+  /** Controles que hoy cuadran y pasarían a avisar. */
+  rompe: LugarEfecto[];
+  /** Decisiones del formato que cambian de valor. */
+  cambia: (LugarEfecto & { despues: string | number | boolean | null })[];
+  /** Alguna fórmula no se pudo calcular: no se afirma nada. */
+  dudoso: boolean;
+}
+
 /** Ajuste propuesto para un control del formato (GET /api/files/:id/llenado/ajuste). */
 export type Ajuste =
-  | { tipo: 'directo'; hoja: string; celda: string; nombre: string; actual: string | number | null; valor: number; motivo: string }
+  | { tipo: 'directo'; hoja: string; celda: string; nombre: string; actual: string | number | null; valor: number; motivo: string; efecto?: Efecto }
   | {
       tipo: 'probar';
       control: { hoja: string; celda: string; alerta: string | number | null };
@@ -303,12 +386,37 @@ export type Ajuste =
       candidatos: { hoja: string; celda: string; nombre: string; actual: number; pruebas: number[] }[];
       motivo: string;
     }
-  | { tipo: 'ninguno'; motivo: string };
+  | { tipo: 'ninguno'; motivo: string; diagnostico?: Diagnostico; pendientes?: Pendiente[] };
+
+/**
+ * Por qué no cuadra un control que ningún dato arregla (backend/llenado/diagnostico.mjs): el monto que un
+ * lado suma y el otro no, lo que ya cuadra entre sí y un texto para justificarlo.
+ */
+export interface Diagnostico {
+  terminos: { hoja: string; celda: string; rotulo: string; valor: number }[];
+  lado: 'izq' | 'der';
+  cuadran: { hoja: string; celda: string; rotulo: string; valor: number; control: string | null }[][];
+  /** Celdas que llena el usuario de las que sale ese monto. */
+  ingresos: { hoja: string; celda: string; nombre: string; valor: number }[];
+  /** Con esos montos en 0 el control cuadra (según las fórmulas de la ficha). */
+  comprobado: boolean;
+  rompe: { hoja: string; celda: string; rotulo: string }[];
+  justificacion: { hoja: string; celda: string; nombre: string; actual: string | number | null; texto: string } | null;
+}
+
+/** Celdas vacías de las que depende un control (agrupadas por su rótulo). */
+export interface Pendiente {
+  hoja: string;
+  nombre: string;
+  celdas: string[];
+}
 
 /** Propuesta de la IA para un control (POST /api/files/:id/llenado/ajuste-ia). */
 export interface AjusteIA {
   explicacion: string;
-  propuestas: { hoja: string; celda: string; nombre: string; actual: string | number | null; valor: string | number; razon: string }[];
+  propuestas: { hoja: string; celda: string; nombre: string; actual: string | number | null; valor: string | number; razon: string; efecto?: Efecto }[];
+  /** Efecto de aplicar todas las propuestas juntas (si son varias). */
+  conjunto?: Efecto;
 }
 
 /** Estado de una acción de corrección (buscar, ajustar o proponer con IA) de un punto de la revisión. */
@@ -322,6 +430,11 @@ export interface Arreglo {
   /** Propuesta de la IA, con las celdas ya aplicadas. */
   ia?: AjusteIA;
   aplicadas?: string[];
+  /** Ningún dato lo arregla: por qué, y si ya se escribió la justificación. */
+  diagnostico?: Diagnostico;
+  justificada?: boolean;
+  /** Faltan datos: celdas vacías de las que depende. */
+  pendientes?: Pendiente[];
 }
 
 export type AccionArreglo = 'buscar' | 'ajustar' | 'ia';

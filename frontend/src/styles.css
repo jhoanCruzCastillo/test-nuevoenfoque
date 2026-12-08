@@ -161,6 +161,10 @@ input {
   font-size: 14px;
 }
 
+.hint.err {
+  color: var(--danger);
+}
+
 /* ---------- botones ---------- */
 
 .btn {

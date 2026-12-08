@@ -15,16 +15,114 @@ npm start                 # app en http://localhost:5183
 
 ## 2. Direcciones
 
-- Local: http://localhost:5183
-- Railway: https://app-production-29235ddb.up.railway.app (siempre encendido; se redespliega con cada push a `main`)
+- Local: http://localhost:5183 (sin código de acceso: `ACCESS_CODE` vacío en `.env`)
+- Railway: https://app-production-29235ddb.up.railway.app (siempre encendido; se redespliega con cada push a `main`).
+  **Ojo:** corre el commit `809e455` (mapa de condiciones, etapa 1). La versión 1 no está ahí.
 
 ## 3. Mensaje para retomar con Claude
 
 Abre Claude Code en `D:\test-nuevoenfoque` y pega:
 
-> Retomemos el proyecto Nuevo Enfoque. Lee RETOMAR.md y tu memoria. Ya reinicié: levanta el entorno local y comprueba que funcione. Luego seguimos con la decisión pendiente sobre la lentitud (opción 2: servidor en Sudamérica, u opción 3: editor que dibuja en el navegador).
+> Retomemos el proyecto Nuevo Enfoque. Lee RETOMAR.md (sección «Versión 1») y tu memoria. Ya reinicié: levanta el entorno local y comprueba que funcione.
 
 ## 4. Dónde lo dejamos
+
+### Versión 1 (08/12/2026): lista para una prueba cerrada
+
+**Decisión del usuario:** la versión 1 se publica como prueba cerrada, con pocos invitados que saben que es una prueba. No va a Railway ni a Rise: el usuario adaptará estas funciones a una plataforma que ya tiene en un servidor asignado, y las seguirá mejorando ahí.
+
+**Qué trae la versión 1** (el detalle de cada parte está en las secciones de abajo, con su fecha):
+- Varios tipos de ficha (FTE EBR y FTE Salud), cada uno con su plantilla. El código es genérico.
+- Guía campo por campo y chat con IA sobre el instructivo y los archivos del usuario.
+- Llenado desde archivos: PDF (también escaneados e imágenes), Word, Excel e imágenes. Se analizan en segundo plano, y cada dato propuesto trae su fuente, sus conflictos y sus avisos. **Nada se escribe en la ficha sin que el usuario lo acepte.**
+- Revisión total de la ficha y de los archivos:
+  - De la ficha: reglas de cada celda, fórmulas con error y la celda donde nace cada error, controles del formato, filas a medio llenar, tipos de dato deducidos de las fórmulas, mapa de condiciones y árbol de consecuencias.
+  - De los archivos: análisis fallidos o a medias, con «Reintentar», y datos que traen que la ficha no tiene.
+  - Corrección asistida: «Buscar en mis archivos» (busca también en las celdas de las que depende el dato), «Ajustar» y «Proponer con IA».
+- Reintentos automáticos para que el análisis casi no falle:
+  - Cada llamada a la IA se reintenta y, si la IA devuelve un JSON mal formado, se lee con tolerancia.
+  - Las partes que fallan tienen una segunda vuelta, y el análisis completo se reintenta a los 30 s.
+  - Si falla la lectura de un archivo, se vuelve a leer a los 5 s.
+- Código de acceso compartido (`ACCESS_CODE`), con pantalla de entrada y botón «Salir».
+- Probado en el navegador el 08/12: acceso, revisión, «Tus archivos», «Reintentar» y «Salir». Todas las pruebas de `run/` pasan.
+
+**Sin commit:** todo lo posterior a `809e455` (41 archivos modificados y 7 nuevos). El usuario hace el commit; Claude no hace commit ni push sin que se lo pida. Mensaje sugerido:
+
+```
+feat: formula-aware review, file checks with retries and access code
+
+Condition map, stages 2-3:
+- Formula parser and dependency tracer: the "Por qué" panel lists the real
+  cells each formula depends on, and "Buscar en mis archivos" also searches
+  those cells (formula.mjs, dependencias.mjs).
+- Find where a formula error starts and group all the errors it causes under
+  that one cell (diagnostico.mjs).
+- Show what changing a field does to its dependent cells (impacto.mjs).
+- Flag half-filled table rows and format controls that no data can fix.
+
+Cell data types:
+- Work out which cells must hold numbers from the formulas that use them,
+  plus the cell's number format, with shared formulas expanded (tipos.mjs,
+  xlsx-celdas.mjs).
+- Fill proposals no longer put text where the ficha calculates with a number.
+  The review names the cell with the text as the cause of #VALUE! and lists
+  the formulas affected by it.
+- VERSION_ESQUEMA is now 13.
+
+Resilient file analysis:
+- Read malformed AI JSON leniently, and ask again once if it can't be read.
+- Re-request failed document parts in a second pass, and retry a failed
+  whole-file analysis once after 30 s.
+- Retry a failed converter read after 5 s. A file that couldn't be read can
+  now be read again from the UI.
+
+Full review:
+- "Volver a revisar" also reloads the attached files and the fill proposal.
+- New "Tus archivos" section: files that couldn't be read or were analyzed
+  only partly (with retry buttons), data from the files the ficha lacks or
+  contradicts, and files analyzed with old rules.
+
+Access code:
+- Optional shared code (ACCESS_CODE): signed HttpOnly cookie, attempt
+  limit, entry screen and "Salir" button. WOPI and /api/health stay open.
+
+UI:
+- Turn off Collabora's welcome tour for new users.
+- Show the review time in 24 h format.
+```
+
+`run/` (pruebas), `.env` y `storage/` están en `.gitignore` y no entran en el commit. Si se quieren llevar las pruebas a la otra plataforma, hay que copiarlas aparte.
+
+**Para publicarla en el servidor:**
+1. Poner las variables de `.env.example`, en especial:
+   - `ACCESS_CODE`: el código que se comparte con los invitados;
+   - `TOKEN_SECRET`: fijo; firma también la cookie de acceso;
+   - `OPENAI_API_KEY`;
+   - `STORAGE_DIR`: en un disco con copia de seguridad.
+2. Compilar con `npm run build` y arrancar con `node backend/server.mjs`. Collabora se arranca con `collabora/arrancar-collabora.sh`.
+3. Probar allá:
+   - `/api/health`: debe responder `collabora: true`;
+   - la pantalla del código;
+   - abrir una ficha;
+   - subir un archivo y llenar con él;
+   - «Revisar ahora».
+4. Si la plataforma ya tiene usuarios y sesiones, reemplazar el código de acceso (`backend/acceso.mjs` y `frontend/src/app/core/access.ts`) por esas sesiones. Todo lo demás no depende de cómo se entra.
+
+**Para decirles a los invitados:**
+- Esta es una versión de prueba.
+- Sus documentos se envían a OpenAI para analizarlos.
+- Al abrir la FTE EBR aparece «Este documento tiene enlaces para contenido externo · Conceder»: hay que cerrarlo **sin** pulsar «Conceder». Viene del propio formato del MINEDU, que tiene vínculos a otros libros.
+
+**Queda para después (no bloquea la prueba):**
+- Lentitud del editor: desde Perú, cada acción tarda ~0,5 s si el servidor está en EE. UU. Depende de dónde esté el servidor asignado (ver abajo).
+- No hay tope de gasto de IA. Hoy se gasta unos US$ 0,10–0,20 por ficha; el uso se anota en `storage/logs/ia.jsonl`.
+- No hay copias de seguridad automáticas de `storage/`.
+- Memoria: el servidor llega a ~510 MB con las dos plantillas cargadas (`run/prueba-memoria.mjs`), y Collabora usa ~1,2–1,5 GB por ficha EBR abierta.
+- Las pruebas de `run/` usan archivos locales; falta tener pruebas automáticas que corran sin ellos.
+- Un tipo de ficha nuevo necesita su plantilla. El mapa de condiciones todavía no se ha probado con un formato desconocido.
+- Pendiente de la ficha de Cajaruro: ofrecí borrar «Infraestructura» de E830 y el monto de F830. En la revisión del 08/12 ya no salía el error de E829, así que parece que el usuario lo corrigió.
+
+### Antes de la versión 1
 
 **Hecho:**
 - Subida de Excel (.xlsx, .xlsm; .xls y .ods se convierten a .xlsx).
@@ -250,3 +348,100 @@ Extracción e2e: 22 de 23 campos clave bien (US$0.0245). Arreglos genéricos:
 - Panel: "Por qué" plegable en cada control (viene de / depende de / también provoca, con botón a cada celda; vacías en rojo) y sección "Decisiones de la ficha".
 - Cajaruro: U766 «CORREGIR GG DE INFRA» ← J728…, provoca V765 y R746; U789 provoca V788, R777, R728; N581 depende de secciones de inicial vacías (E637…).
 - Siguiente: etapa 2 (orden de llenado y guía campo por campo) y etapa 3 (la IA conoce las consecuencias; probar con un formato nuevo).
+
+### Mapa de condiciones · etapa 2 (07/12/2026)
+- Orden de llenado: `mapa.prioridad` (celda de ingreso → nivel de la decisión más alta que alimenta; `esDecisiva`: decisión con ≥ 2 textos y sin «OK»). La propuesta pone esas celdas primero (antes que `llenado.primero`) y las marca `decide`; el panel de llenado muestra la etiqueta "Decide". Salud: C6, C10, C16 (nivel 0) y K12, C20, I20 (nivel 2, alimentan F23). EBR no tiene decisiones: orden igual que antes.
+- Guía campo por campo: `GET /api/files/:id/llenado/impacto?hoja&celda` (backend/llenado/impacto.mjs). Devuelve la cadena de decisiones que mueve el campo (con rótulo del formato: `mapa.rotulo`, el texto fijo encima o a la izquierda), los controles que mueve con su estado y, si es una lista, las opciones agrupadas por lo que provocan. Se calcula con `formula.mjs` (evaluador propio: IF/AND/OR/comparaciones/&/SUM/ROUND…; lo que no conoce sale como «?») recalculando solo las fórmulas que dependen del campo. Si con el valor actual la simulación no da lo que muestra la ficha, sale una nota.
+- Pestaña Guía: tarjeta "Este campo decide el camino de la ficha" (escenarios plegables, el de la respuesta actual primero, rojo si lleva a un aviso, "también depende de" con las celdas vacías) y "Controles del formato que mueve". Botón Actualizar (guarda y recalcula).
+- La guía ahora incluye los campos fijos de los anexos (con su hoja): se marcan en morado en la hoja que se está viendo, se pueden elegir y el chat los reconoce (`Plantilla.camposGuia`). Los bloques de los anexos van como numerales sin texto del instructivo. Guía de Salud: ~1.1 MB.
+- Probado: Salud C6 → 2 caminos (6 opciones PI/CONTINUAR/ES PERTINENTE, 6 IOARR/NO PROCEDE), C16 → 5 caminos, C10 → 2; EBR J728 → 10 controles (U766, U789, U797 en «X»).
+
+### Mapa de condiciones · etapa 3 (08/12/2026, sin commit)
+- La IA conoce las consecuencias de lo que toca (backend/llenado/impacto.mjs):
+  - Extracción: `consecuenciasDePlantilla` (una vez por plantilla, en la ficha en blanco) agrega a cada campo decisivo "DECIDE el camino de la ficha: con «…» → … | con las demás opciones → … (la ficha NO PROCEDE / avisa)". El extractor añade la regla: elegir esa opción solo si el documento la respalda (con nota) y nunca para que la ficha "proceda".
+  - Chat: si el usuario está en un campo, el contexto lleva "Consecuencias de este campo en la ficha abierta" (`textoDeImpacto`).
+  - Ajustes: `efectos(ctx, cambios)` dice qué controles arregla, cuáles rompe y qué decisiones cambian (si no se puede calcular: `dudoso`, no se afirma nada). "Ajustar" prueba los céntimos con las fórmulas y, si uno cuadra sin romper nada, lo propone como directo ("Comprobado con las fórmulas…"). "Proponer con IA": la IA ve qué otros controles mueve cada celda y cada propuesta (y el conjunto) trae su efecto; la Revisión lo muestra (verde deja de avisar, rojo pasa a avisar, ámbar cambia una decisión).
+  - Panel de llenado: cada opción de un campo "Decide" muestra lo que escribirá el formato (probada junto con los demás campos decisivos propuestos); en rojo si termina en un aviso.
+- `formula.mjs` ahora calcula COUNTIF(S), SUMIF(S), AVERAGEIF, VLOOKUP/HLOOKUP (solo lee la columna buscada y la celda devuelta), INDEX, MATCH, MOD, INT, ROUNDUP/DOWN, TRUNC, AVERAGE, COUNTBLANK, SUBTOTAL, NPV, PMT, ROW/COLUMN, TRUE()/FALSE(). Evaluables: EBR 15 664 de 15 716 fórmulas (antes 15 315), Salud 3 884 de 3 939. Siguen sin calcularse (salen «?»): INDIRECT, NOW, TEXT, columnas enteras (Padron_web!C:M) y rangos de más de 60 000 celdas.
+- Cajaruro: U766 → directo J728 = 155 718.04 (deja de avisar U766, V765, R746); U789 → directo M728 = 4 530.25 (U789, V788, R777). Antes eran "probar" porque T766 usa SUMIF.
+- Guía en todas las hojas: `guia()` manda además `tablas` (descriptor compacto por tabla de anexo); el navegador arma un campo por celda visible con id "<código>!<celda>" (el mismo de la propuesta), se puede elegir, ver su guía e impacto, y el chat lo reconoce (`Plantilla.campoGuia`). Las marcas van por columna y tramo de filas visibles (no celda por celda). EBR: 7 tablas, ~7 500 celdas, guía de 629 KB.
+- Formato desconocido: run/sintetica.py genera un libro de prueba (decisiones encadenadas, VLOOKUP a otra hoja, fila oculta, control con SUMIF y descuadre de céntimos; Excel lo recalcula por COM) y run/prueba-sintetica.mjs infiere las celdas de ingreso (vacías y leídas por fórmulas). Resultado correcto: 2 decisiones con su rótulo, la fila oculta no aparece, «REPOSICION»/«NO» → NO ES PERTINENTE, y efectos de cada cambio (F16 = 500 arregla el control; B5 = NO rompe D5 y B7).
+- Revisión sin cambios frente a HEAD (Cajaruro: 9 errores + 1 aviso; Salud: 3 decisiones).
+
+### Controles que ningún dato arregla (08/12/2026, sin commit)
+- Antes "Ajustar" decía "no es un redondeo, revisa los datos". Ahora `backend/llenado/diagnostico.mjs` explica el porqué, sin conocer el formato:
+  - `diagnosticarControl`: descompone ambos lados del control en sumas (SUM, ROUND, IFERROR, escalas por constantes), toma como iguales las celdas que otros controles en OK ya comparan, cancela lo que cuadra y busca qué monto de un solo lado suma exactamente la diferencia. Sigue hasta las celdas que llena el usuario y comprueba con las fórmulas que, con ese monto en 0, el control cuadra. Propone un texto para justificarlo en el campo de comentarios más cercano (rótulo "comentario/aclaración/observación/justificación/sustento").
+  - `explicarPendientes`: si no hay monto que lo explique, lista las celdas de ingreso vacías (y visibles) de las que depende, agrupadas por rótulo, y a qué total debe llegar.
+- Cajaruro: U797 → la diferencia (18 644) es K795 «Otros Factores Productivos» (sale de Anexo 2!H786), que el total suma y el cronograma (T797, subtotal 15.2) no tiene dónde poner; justificación en C749. U829/U833/U838/U864 → filas del cronograma vacías (E830…Q830, etc.). N581 → celdas de secciones y demanda vacías. N582 sigue con el mensaje genérico (no depende de celdas vacías).
+- Revisión: debajo del ajuste se ve qué monto explica la diferencia, de dónde sale, qué ya cuadra entre sí (cada celda lleva a su lugar) y el texto de justificación con "Escribir en C749" (o "Agregar a…" si ya tiene texto; se agrega en la misma línea, Ctrl+Z lo deshace) y "Copiar". Si faltan datos, "Faltan llenar" con un botón por grupo.
+- Formato desconocido: run/sintetica-diag.py + run/prueba-sintetica-diag.mjs (total que suma "Otros gastos" contra un cronograma sin esa fila, y una fila de cronograma vacía): ambos casos se explican bien. run/prueba-diagnostico.mjs [ruta] [plantilla] corre "Ajustar" sobre todos los controles en error.
+
+### Filas a medio llenar y origen de las fórmulas con error (08/12/2026, sin commit)
+- Caso: en Cajaruro se llenó la fila 13 de A2.amb («Aula de madera de inicial», sale de una frase sobre la demolición) sin área (H82). El formato deja «-» en Data!P15 → Anexo 4 K74 → FICHA T690, y O690 da #VALUE!; con eso T766 (SUMIF dentro de IFERROR) cae a 0 y U766/U797 no pueden cuadrar. El «-» NO lo escribe el llenado: lo pone el formato.
+- `mapa.calculan(hoja, fila, cols)`: columnas con las que las fórmulas de la fila multiplican o dividen (`operandos`), leídas del formato en blanco. EBR: A2.amb E,H · A2.ext B,H,M · A2.prov H,M · A2.cont J,M · A3.det G,I,K. Salud no tiene tablas.
+- Llenado (propuesta.mjs): si a una fila de tabla le falta una de esas columnas (ni en los archivos ni en la hoja), sus celdas llevan `incompleta` (etiqueta "Fila incompleta", no se marcan solas) y sale un aviso arriba. Probar: `node run/prueba-fila-incompleta.mjs` (810 campos, solo esa fila marcada).
+- Revisión (revision.mjs):
+  - tipo `fila`: fila de tabla con datos pero sin una columna de cálculo (lleva a la celda que falta).
+  - Fórmulas con error: `origenDeError` sube por las celdas con error hasta la que lo produce y dice la causa: un texto usado como número (y quién lo pone: celda de ingreso o fórmula del formato, siguiendo copias =Hoja!K74 aunque la hoja no sea de llenado), un divisor vacío o en 0, o un promedio de un rango sin números.
+  - Un control que lee una fórmula con error va como consecuencia de ese error (`errorSobre`), solo si el error le cambia el resultado (`leeElError`: recalcula con el error en 0 y compara con lo guardado; U789 lee el mismo rango pero no le afecta y queda aparte).
+- Cajaruro ahora: O690 (provoca U766, V765, R746, U797), fila H82, U789, cronograma (U829…U864), N581/N582, K602. Salud: mismas cuentas; los #DIV/0! dicen "promedia F171:J171, sin números" o "divide entre H49".
+- `node run/prueba-revision.mjs [ruta] [plantilla]` imprime la revisión. Pendiente en la ficha: completar H82 o borrar la fila 82 del Anexo 2.
+
+### Dependencias reales y búsqueda por dependencias (08/12/2026, sin commit)
+- Problema: el "Por qué" de una fórmula con error (O690) no decía de qué celdas dependía, y "Buscar en mis archivos" leía solo el numeral del encabezado (15.2), no donde estaba el dato que faltaba.
+- `backend/llenado/dependencias.mjs` (nuevo, genérico): `trazar` sigue las fórmulas hacia arriba por todas las hojas (también Data) calculando cada una con los valores guardados para saber qué lee de verdad: en un IF solo la rama tomada, en un SUMIF solo las filas que cumplen, en un BUSCARV/INDEX solo la celda devuelta; las columnas de criterio o búsqueda no cuentan. No entra en filas vacías de tablas; en totales grandes sigue solo lo sospechoso (vacío, 0, error). `causasProbables` ordena las celdas de ingreso: vacías en una fila con otros datos, vacías sueltas, llenas. `camino` da el recorrido. `bloquesDeCeldas` da los bloques de la ficha de unas celdas.
+- `formula.mjs`: `evaluarFormula(f, hoja, valor, traza)` avisa cada celda leída con su rol ('valor' / 'criterio'); SUMIF(S) e INDEX leen solo las celdas elegidas (mismo resultado, más rápido).
+- `xlsx-celdas.mjs`: `abrirLibro(ruta)` abre el libro una vez y lee cada hoja a pedido; `leerHojas` lo usa.
+- `mapa.ingreso`: las celdas de tablas llevan el nombre de su columna (`columna`, «Metrado (área en m2)») en lugar de la letra; también mejora los textos de "Ajustar".
+- Revisión: cada fórmula con error (hasta 10) trae `entradas` (si hay vacías: esas y las llenas de su misma fila) y `camino` (de la causa a la celda). El mensaje dice la causa: O690 → «…y lo pone porque falta «Metrado (área en m2)» en Anexo 2!H82 (fila «Aula de madera de inicial»): sin ese dato la fila suma 0». Camino: H82 → O82 → Q82 → Data!N15 → Data!P15 «-» → Anexo 4!K74 → T690 → O690. Si una fila a medias ya explica una fórmula con error, no sale además como punto aparte (Cajaruro: 9 por corregir).
+- Panel: "Por qué" muestra "Depende de" (con la hoja y la fila) y "Camino del error" (las hojas internas sin botón).
+- Buscar: el panel manda las `entradas` del punto; el servidor busca primero en los bloques de las vacías y luego en el numeral del punto (máx. 4), y el motivo para la IA nombra los datos que faltan. Prueba O690: bloques A2 y 15, 11 archivos, 74 s; ningún documento trae el metrado del aula de madera (se demuele), así que hay que completarlo o borrar la fila.
+- analizador.buscar: en una tabla que el archivo ya tenía, completa las celdas vacías de la misma fila (igual en su clave) en lugar de ignorarla; una fila que otro archivo ya trae igual no se guarda ni se cuenta.
+- Pruebas: `node run/prueba-dependencias.mjs [hoja] [celda] [ruta] [plantilla]`, `node run/prueba-revision.mjs [ruta] [plantilla]`.
+
+### "No se pudo leer" en la búsqueda (08/12/2026, sin commit)
+- Caso: buscar para U829 falló en 09_Anexos_Costos_y_Programa_IE_16327.xlsx con "Unexpected non-whitespace character after JSON at position 10305": la IA devolvió un JSON válido y algo más detrás (respuesta de 3 930 tokens). No era el archivo ni la red: la respuesta varía de una vez a otra.
+- extractor.mjs: `jsonDe` (ahora exportado) también lee dos objetos seguidos (junta sus listas), una llave de más, texto después y un objeto cerrado antes de tiempo. Si aun así no se puede leer, `pedir` vuelve a llamar una vez a la IA. Prueba: `node run/prueba-json.mjs` (7/7).
+- Buscar con datos vacíos: solo en los bloques de las celdas vacías y en el numeral del punto (antes también en los de las llenas; U829 buscaba en A2 por J728). Reintento de U829: bloque 16, 11 archivos leídos sin fallas, 48 s, 0 datos (los montos por período del cronograma no están en los documentos).
+- Panel: si un archivo falla, el mensaje dice que "Volver a buscar" lo reintenta (antes decía "tendrás que llenarlo tú").
+- Estilo: las celdas vacías de "Depende de" y "Faltan llenar" usaban la clase `empty`, que en styles.css es el estado vacío de las listas (24 px arriba y abajo): por eso salían tan separadas. Ahora es `blank`.
+
+### Tipo de dato de cada celda: texto donde va un número (08/12/2026, sin commit)
+- Caso: la IA propuso «Infraestructura» en E830 (cronograma 16.2, monto del periodo 1) y E829 dio #VALUE! (y 10 fórmulas más). E830 no tenía regla en el formato, así que se trataba como «texto»: 412 campos de EBR y 1688 de Salud no tienen regla.
+- xlsx-celdas.mjs:
+  - Fórmulas compartidas de Excel: antes solo se leía el texto de la primera celda del grupo (299 de 12 086 en EBR); ahora se expanden con `trasladar()` (mueve las referencias relativas). Comprobado contra la ficha guardada por Calc: 15 716 fórmulas iguales en EBR y 3 939 en Salud (`node run/prueba-compartidas.mjs`). El mapa de EBR pasa de 47 a 565 nodos (503 son la clasificación por fila de la columna T del Anexo 2; salen 30 controles que antes no se veían, p. ej. T285 y U838).
+  - `formatosDeCeldas()`: número / porcentaje / fecha / texto / general por celda (`celdasTexto` usa esto). Prueba: `node run/prueba-formatos.mjs`.
+- tipos.mjs (nuevo): `celdasNumericas(libro)` recorre el árbol de cada fórmula: una celda sola en una cuenta (+ - * / ^, ROUND…) es número; un rango en SUM cuenta solo si no tiene celdas de lista o formato Texto (SUM(C75:L75)=0 solo mira si la fila está vacía); las celdas que solo copian a otra pasan el tipo. El formato de número solo dice porcentaje o fecha (por sí solo no basta: hay campos de texto con formato de número). `tiposDe()` pone `validacion: { tipo: 'numero', inferido: true }` en los campos sin regla (EBR 171, Salud 296; ninguna columna de tabla). `esquemaListo(plantilla)` se usa en las rutas, el servidor y el analizador. Prueba: `node run/prueba-tipos-deducidos.mjs [plantilla] [todo]`.
+- Propuesta: lo ya extraído se vuelve a validar con la regla deducida; lo que no sirve no se propone y sale un aviso («Un dato … es texto donde la ficha calcula con un número: E830 «Infraestructura»»).
+- Revisión: la regla deducida llega a 2a (mensaje «es un texto, pero aquí va un número»); también se revisan las celdas de tabla con regla de número; los errores de fórmula que nacen en la misma celda van en un solo punto con «provoca» (Cajaruro: E829 + 10 fórmulas, antes 11 puntos); si el texto está en una celda que llena el usuario, no se repite como «valor».
+- IA: dos reglas nuevas en el pedido (en un campo de número no va el rótulo de la fila; en columnas por periodo no se pone un total ni se reparte). VERSION_ESQUEMA = 13: el panel de llenado ofrece volver a analizar los archivos.
+- Pendiente en Cajaruro: el usuario debe borrar «Infraestructura» de E830; F830 = 2 210 297,43 en el periodo 2 también lo puso la IA sin cronograma en el documento (la nota lo dice).
+
+### Revisión completa: ficha + archivos, y reintentos (08/12/2026, sin commit)
+- Pregunta del usuario: «Volver a revisar» tardaba 1-2 s porque solo leía la ficha (reglas, fórmulas, controles); no miraba los archivos ni usaba IA.
+- Ahora `ReviewService.run()` guarda la ficha y, a la vez, pide la revisión, la lista de archivos (`attachments.refresh()`, ahora devuelve promesa) y la propuesta de llenado (`fill.load()`, también promesa). La pestaña Revisión tiene la sección «Tus archivos» (en vivo):
+  - archivos que se están analizando;
+  - archivos con problemas y botón «Reintentar» (uno por uno o todos): no se pudo leer (nuevo tipo 'lectura' en `analysisProblem`), falló el análisis, quedó a medias (bloques), nunca se analizó;
+  - datos que traen y la ficha no tiene, o que dicen otra cosa (números, opciones, fechas; los textos largos redactados distinto se cuentan aparte), con «Revisar y llenar»;
+  - archivos analizados con reglas anteriores (VERSION_ESQUEMA) con «Volver a analizar».
+  Cajaruro ahora: 8 nuevos, 4 distintos (G289 8→2, D421 No→Sí, J728, M728), 1 conflicto, 21 textos con otra redacción.
+- Para que falle lo menos posible:
+  - `extraerBloques`: las partes que fallan aun con sus reintentos tienen una segunda vuelta 20 s después.
+  - `Analizador.procesar`: si falla el análisis entero, se intenta una vez más a los 30 s.
+  - `Adjuntos.extraer`: si falla el conversor (Collabora), se lee otra vez a los 5 s.
+  - `Adjuntos.releer()` + POST /adjuntos/:adj/analizar con el archivo en error: se vuelve a leer y, si sale, se analiza.
+  - Prueba sin IA ni archivos del usuario: `node run/prueba-reintentos.mjs` (9/9, ~30 s).
+
+### Código de acceso y prueba en el navegador (08/12/2026, sin commit)
+- Variable `ACCESS_CODE` (ver .env.example). Vacía = sin código (local sigue abierto). Con valor: toda la API pide una cookie firmada `ne_acceso` (HttpOnly, SameSite=Lax, Secure en https), que dura `ACCESS_DIAS` (30) días y se renueva sola. Si cambias el código, se cierran todas las sesiones. Hay 8 intentos fallidos por dirección cada 15 min, y cada fallo tarda 0,6 s en responder. Quedan abiertos `/api/health`, `/api/acceso`, WOPI (que usa su propio token por archivo) y los archivos de la página.
+  - Backend: `backend/acceso.mjs` y su uso en `handleApi` de server.mjs.
+  - Frontend: `core/access.ts` (interceptor y `checkAccess` para los fetch del chat y la guía) y la pantalla de acceso con «Salir» en app.ts.
+  - Prueba: `node run/prueba-acceso.mjs` (18/18).
+- Probado en Chrome, en un contexto aislado y con ACCESS_CODE=prueba-v1: pantalla de acceso, código mal, código bien, el enlace ?doc= abre la ficha, Collabora funciona con el proxy, Revisión con «Tus archivos», «Reintentar» con un PDF dañado (proyecto de prueba ya borrado), «Salir», y la vuelta a la pantalla de acceso cuando se pierde la sesión.
+- Arreglos de la prueba:
+  - Collabora 26.04 mostraba a cada usuario nuevo un recorrido de bienvenida, en parte en inglés. `ui_defaults` no lo apaga; editor.ts marca `spreadsheet.onboardingTourSeen` en localStorage, que se comparte porque es el mismo dominio por el proxy.
+  - La hora de la revisión sale en 24 h (antes aparecía «a. m..»).
+  - Se corrigió la frase de conflictos.
+  - Un archivo que no se pudo leer ahora dice qué hacer si vuelve a fallar.
+  - popstate ya no deja errores sin atrapar.
+- Visto y NO cambiado: la FTE EBR muestra «Este documento tiene enlaces para contenido externo · Conceder» (vínculos a otros libros dentro del formato del MINEDU). Conviene que los usuarios no pulsen «Conceder».

@@ -34,10 +34,12 @@ export function claseDe(nombre: string): Adjunto['clase'] {
 }
 
 /**
- * Qué le pasó al análisis de un archivo ya leído: 'error' (falló), 'incompleto' (faltaron bloques) o
- * 'sin-analizar' (nunca entró a la cola). null si está bien, en curso o el archivo no se leyó.
+ * Qué le pasó a un archivo: 'lectura' (no se pudo leer su contenido), 'error' (falló el análisis),
+ * 'incompleto' (faltaron bloques) o 'sin-analizar' (nunca entró a la cola). null si está bien o en curso.
+ * Todos se reintentan con reanalyze() (si no se pudo leer, el servidor vuelve a leerlo y luego lo analiza).
  */
-export function analysisProblem(a: Adjunto): 'error' | 'incompleto' | 'sin-analizar' | null {
+export function analysisProblem(a: Adjunto): 'lectura' | 'error' | 'incompleto' | 'sin-analizar' | null {
+  if (a.estado === 'error') return 'lectura';
   if (a.estado !== 'listo') return null;
   if (!a.analisis) return 'sin-analizar';
   if (a.analisis.estado === 'error') return 'error';
@@ -119,24 +121,30 @@ export class AttachmentsService implements OnDestroy {
     return id ? (this.items().find((a) => a.id === id) ?? null) : null;
   }
 
-  refresh() {
+  /** Vuelve a pedir la lista; la promesa se cumple al terminar (nunca falla). */
+  refresh(): Promise<void> {
     const id = this.fileId;
-    if (!id) return;
-    this.http.get<ListResponse>(this.base()).subscribe({
-      next: (r) => {
-        if (id !== this.fileId) return;
-        this.items.set(r.adjuntos);
-        this.maxMb.set(r.maxMb);
-        this.maxCount.set(r.maximo);
-        this.extensions.set(r.extensiones);
-        this.loadError.set('');
-        this.schedulePoll();
-      },
-      error: () => {
-        this.loadError.set('No se pudo cargar la lista de archivos.');
-        this.schedulePoll(true);
-      },
-    });
+    if (!id) return Promise.resolve();
+    return new Promise((fin) =>
+      this.http.get<ListResponse>(this.base()).subscribe({
+        next: (r) => {
+          if (id === this.fileId) {
+            this.items.set(r.adjuntos);
+            this.maxMb.set(r.maxMb);
+            this.maxCount.set(r.maximo);
+            this.extensions.set(r.extensiones);
+            this.loadError.set('');
+            this.schedulePoll();
+          }
+          fin();
+        },
+        error: () => {
+          this.loadError.set('No se pudo cargar la lista de archivos.');
+          this.schedulePoll(true);
+          fin();
+        },
+      }),
+    );
   }
 
   /** Sube varios archivos (sin esperar). */
@@ -151,7 +159,7 @@ export class AttachmentsService implements OnDestroy {
 
   /** Vuelve a extraer los datos del archivo para la ficha. */
   reanalyze(a: Adjunto) {
-    this.patch(a.id, { analisis: { estado: 'en-cola' } });
+    this.patch(a.id, a.estado === 'error' ? { estado: 'procesando', error: null } : { analisis: { estado: 'en-cola' } });
     this.http.post(`${this.url(a)}/analizar`, {}).subscribe({
       next: () => this.schedulePoll(),
       error: () => this.refresh(),

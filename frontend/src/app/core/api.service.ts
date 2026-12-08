@@ -41,6 +41,19 @@ export class ApiService {
     return this.http.get<{ ok: boolean; collabora: boolean }>('/api/health');
   }
 
+  /** ¿Pide código el servidor, y este navegador ya lo dio? */
+  access() {
+    return this.http.get<{ requerido: boolean; ok: boolean }>('/api/acceso');
+  }
+
+  enter(codigo: string) {
+    return this.http.post<{ ok: true }>('/api/acceso', { codigo });
+  }
+
+  leave() {
+    return this.http.delete<{ ok: true }>('/api/acceso');
+  }
+
   list() {
     return this.http.get<{ files: FileItem[]; maxMb: number }>('/api/files');
   }

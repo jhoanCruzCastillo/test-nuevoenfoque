@@ -30,6 +30,106 @@
     </section>
   }
 
+  @if (impact(); as im) {
+    @if (im.decide) {
+      <section class="card decide">
+        <h3>
+          <app-icon name="sparkle" [filled]="true" /> Este campo decide el camino de la ficha
+          <button class="redo" (click)="refreshImpact()" [disabled]="impactLoading()" title="Volver a calcular con lo último que escribiste">
+            Actualizar
+          </button>
+        </h3>
+        @if (scenarios().length) {
+          <p class="lead">Según lo que elijas, el formato escribe esto:</p>
+          @for (g of scenarios(); track $index) {
+            <details class="esc" [class.now]="g.actual" [class.bad]="g.avisan.includes(true)" [open]="g.actual">
+              <summary>
+                @if (g.actual) {
+                  <span class="tag">Tu respuesta</span>
+                }
+                <span class="esc-t">
+                  {{ g.opciones.length === 1 ? 'Si eliges «' + g.opciones[0] + '»' : 'Con cualquiera de estas ' + g.opciones.length + ' opciones' }}
+                </span>
+                <span class="esc-r">→ {{ show(g.resultados[0] ?? null) }}</span>
+              </summary>
+              @if (g.opciones.length > 1) {
+                <ul class="esc-ops">
+                  @for (o of g.opciones; track o) {
+                    <li [class.mine]="isCurrent(o)">{{ o }}</li>
+                  }
+                </ul>
+              }
+              <ol class="steps">
+                @for (n of im.cadena; track n.hoja + n.celda; let j = $index) {
+                  <li [class.alert]="g.avisan[j]">
+                    <button class="cell" (click)="go(n)" title="Ir a la celda">
+                      {{ sheetShort(n.hoja) }} {{ n.celda }}
+                    </button>
+                    <span class="step">
+                      @if (n.rotulo) {
+                        <span class="lbl">{{ n.rotulo }}</span>
+                      }
+                      <strong [title]="show(g.resultados[j] ?? null)">{{ show(g.resultados[j] ?? null) }}</strong>
+                    </span>
+                  </li>
+                }
+              </ol>
+            </details>
+          }
+        } @else {
+          <p class="lead">De este campo dependen estas decisiones del formato (valor actual):</p>
+          <ol class="steps">
+            @for (n of im.cadena; track n.hoja + n.celda) {
+              <li [class.alert]="n.avisa">
+                <button class="cell" (click)="go(n)" title="Ir a la celda">{{ sheetShort(n.hoja) }} {{ n.celda }}</button>
+                <span class="step">
+                  @if (n.rotulo) {
+                    <span class="lbl">{{ n.rotulo }}</span>
+                  }
+                  <strong [title]="show(n.valor)">{{ show(n.valor) }}</strong>
+                </span>
+              </li>
+            }
+          </ol>
+        }
+        @if (missing().length) {
+          <p class="also">
+            El resultado final también depende de
+            @for (m of missing(); track m.hoja + m.celda; let last = $last) {
+              <button class="cell" (click)="go(m)" [title]="m.nombre">{{ sheetShort(m.hoja) }} {{ m.celda }}</button>{{ last ? '' : ',' }}
+            }
+            (aún vacías).
+          </p>
+        }
+        @if (im.nota) {
+          <p class="note">{{ im.nota }}</p>
+        }
+      </section>
+    }
+
+    @if (im.controles.length) {
+      <section class="card">
+        <h3>Controles del formato que mueve <span class="sub">estado actual</span></h3>
+        <ul class="steps">
+          @for (n of im.controles; track n.hoja + n.celda) {
+            <li [class.alert]="n.avisa">
+              <button class="cell" (click)="go(n)" title="Ir a la celda">{{ sheetShort(n.hoja) }} {{ n.celda }}</button>
+              <span class="step">
+                @if (n.rotulo) {
+                  <span class="lbl">{{ n.rotulo }}</span>
+                }
+                <strong [title]="show(n.valor)">{{ show(n.valor) }}</strong>
+              </span>
+            </li>
+          }
+        </ul>
+        @if (controlsAlert()) {
+          <p class="note">Los marcados en rojo no cuadran ahora: al cambiar este campo pueden pasar a OK (o dejar de cuadrar los demás).</p>
+        }
+      </section>
+    }
+  }
+
   @if (f.predefinido) {
     <section class="card">
       <h3>Valor predefinido</h3>
@@ -59,6 +159,10 @@
 
   @if (f.validacion?.ayuda) {
     <p class="note">{{ f.validacion!.ayuda }}</p>
+  }
+
+  @if (f.nota) {
+    <p class="note">{{ f.nota }}</p>
   }
 
   <section class="card">
@@ -115,8 +219,9 @@
       @default {
         <p><strong>Elige un campo de la ficha.</strong></p>
         <p>
-          Haz clic en cualquier celda marcada en morado de la hoja {{ guide.guide()?.hoja }} para
-          ver qué va en ella, qué dice el instructivo y qué documentos la respaldan.
+          Haz clic en cualquier celda marcada en morado (en la hoja {{ guide.guide()?.hoja }} o en
+          sus anexos) para ver qué va en ella, qué decide, qué dice el instructivo y qué documentos
+          la respaldan.
         </p>
       }
     }

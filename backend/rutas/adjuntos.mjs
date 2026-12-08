@@ -62,6 +62,11 @@ export function rutasAdjuntos({ adjuntos, analizar }) {
     const a = await adjuntos.buscar(idExcel, parts[4]);
     if (!a) return sendJson(res, 404, { error: 'Archivo no encontrado' });
     if (parts[5] === 'analizar' && parts.length === 6 && metodo === 'POST') {
+      // No se pudo leer su contenido: se vuelve a leer y, si sale, se analiza solo (como al subirlo).
+      if (a.estado === 'error') {
+        await adjuntos.releer(idExcel, a.id);
+        return sendJson(res, 202, { ok: true, releyendo: true });
+      }
       if (a.estado !== 'listo') return sendJson(res, 409, { error: 'El archivo todavía no está listo' });
       analizar(idExcel, a);
       return sendJson(res, 202, { ok: true });

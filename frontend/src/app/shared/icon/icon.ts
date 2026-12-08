@@ -18,6 +18,7 @@ const PATHS = {
   sheet: 'M5 3h14v18H5zM5 9h14M5 15h14M11 3v18',
   clip: 'M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7',
   check: 'M5 12.5l4.5 4.5L19 7.5',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   alert: 'M12 4l9 16H3zM12 10v4M12 17.2v.01',
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
   'chevron-left': 'M15 5l-7 7 7 7',

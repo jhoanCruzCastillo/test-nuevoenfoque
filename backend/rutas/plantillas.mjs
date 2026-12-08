@@ -6,8 +6,9 @@
 //   GET  /api/plantillas/:id/documentos/:doc   documento de referencia (PDF original) para verlo en la app
 //   GET  /api/plantillas/:id/documentos/:doc/texto/:n  su texto extraído n (si el original no es un PDF)
 //   POST /api/plantillas/:id/chat              chat con IA (Server-Sent Events)
-//        { mensajes: [{rol:'usuario'|'asistente', texto}], campo?, seccion?, archivo? }
-//        archivo: id del Excel abierto; la IA recibe los archivos adjuntos a ese Excel.
+//        { mensajes: [{rol:'usuario'|'asistente', texto}], campo?, seccion?, archivo?, hoja?, celda? }
+//        archivo: id del Excel abierto; la IA recibe los archivos adjuntos a ese Excel y, con hoja/celda,
+//        lo que ese campo decide y mueve en la ficha (impacto.mjs).
 //        eventos: {tipo:'fuentes'}, {tipo:'texto', texto}, {tipo:'fin'} | {tipo:'error'}
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,9 +22,10 @@ import { instruccionesSistema } from '../ia.mjs';
  *   proveedor: any,
  *   maxChats: number,
  *   adjuntosParaIa: (idExcel: string) => Promise<Array<{ nombre: string, clase: string, mime: string, ruta: string }>>,
+ *   impactoPara?: (idExcel: string, campo: { hoja: string, celda: string }) => Promise<string>,
  * }} deps
  */
-export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa }) {
+export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa, impactoPara = async () => '' }) {
   let chatsActivos = 0;
   const ia = proveedor ? { proveedor: proveedor.nombre, modelo: proveedor.modelo } : null;
 
@@ -46,6 +48,15 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa 
     });
     const sistema = instruccionesSistema(plantilla.instruccionesIa());
     const adjuntos = typeof body.archivo === 'string' ? await adjuntosParaIa(body.archivo) : [];
+    // Consecuencias del campo en la ficha abierta (decisiones y controles que mueve).
+    if (typeof body.archivo === 'string' && typeof body.hoja === 'string' && typeof body.celda === 'string' && /^[A-Z]+\d+$/.test(body.celda)) {
+      try {
+        const t = await impactoPara(body.archivo, { hoja: body.hoja, celda: body.celda });
+        if (t) ctx.texto += `\n\n## Consecuencias de este campo en la ficha abierta\n${t}`;
+      } catch (e) {
+        console.warn('[ia] impacto del campo:', e.message);
+      }
+    }
 
     const sse = abrirSse(res);
     const corte = new AbortController();

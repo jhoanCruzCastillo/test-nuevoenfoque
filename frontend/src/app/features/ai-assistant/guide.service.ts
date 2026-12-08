@@ -1,12 +1,17 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { checkAccess } from '../../core/access';
 import { assistantApi } from './assistant-api';
 import { sectionChain } from './field-info';
 import { Campo, Documento, Guia, Seccion } from './models';
 
 type Estado = 'sin-plantilla' | 'cargando' | 'lista' | 'error';
+/** Rectángulo de celdas (1 = fila 1 / columna A). */
+type Marca = Pick<Campo, 'fila' | 'col' | 'filaFin' | 'colFin'>;
+
+const colNum = (letras: string) => [...letras].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
 
 /**
- * Guía de llenado del tipo de ficha abierto: campos de su hoja principal, numerales, documentos de
+ * Guía de llenado del tipo de ficha abierto: campos de todas sus hojas (con las tablas de los anexos), numerales, documentos de
  * apoyo y texto del instructivo por numeral. Una instancia por editor; `use(id)` cambia de ficha.
  */
 @Injectable()
@@ -20,14 +25,78 @@ export class GuideService {
   readonly guide = this.data.asReadonly();
   readonly status = this.estado.asReadonly();
 
-  /** "col,fila" (índices desde 0) → campo que contiene esa celda. */
+  /** Campos fijos y, por cada tabla de los anexos, un campo por celda de sus filas visibles. */
+  readonly fields = computed(() => {
+    const g = this.data();
+    if (!g) return [];
+    const out = [...g.campos];
+    for (const t of g.tablas ?? []) {
+      const ocultas = new Set(t.ocultas);
+      for (let r = t.filaIni; r <= t.filaFin; r++) {
+        if (ocultas.has(r)) continue;
+        const n = r - t.filaIni + 1;
+        for (const k of t.columnas) {
+          const celda = `${k.col}${r}`;
+          out.push({
+            id: `${t.codigo}!${celda}`,
+            hoja: t.hoja,
+            celda,
+            rango: k.colFin !== k.col ? `${celda}:${k.colFin}${r}` : celda,
+            fila: r,
+            col: colNum(k.col),
+            filaFin: r,
+            colFin: colNum(k.colFin),
+            seccion: t.seccion,
+            etiqueta: `${t.titulo} · fila ${n}`,
+            columna: k.nombre,
+            ejemplo: '',
+            validacion: k.validacion,
+            tabla: t.id,
+            filaTabla: n,
+            nota: t.nota,
+          });
+        }
+      }
+    }
+    return out;
+  });
+
+  private readonly byId = computed(() => new Map(this.fields().map((c) => [c.id, c])));
+
+  /** "hoja|col,fila" (índices desde 0) → campo que contiene esa celda. */
   readonly cells = computed(() => {
     const map = new Map<string, Campo>();
-    for (const c of this.data()?.campos ?? []) {
+    for (const c of this.fields()) {
       for (let f = c.fila - 1; f < c.filaFin; f++) {
         for (let k = c.col - 1; k < c.colFin; k++) {
-          if (!map.has(`${k},${f}`)) map.set(`${k},${f}`, c);
+          const key = `${c.hoja}|${k},${f}`;
+          if (!map.has(key)) map.set(key, c);
         }
+      }
+    }
+    return map;
+  });
+
+  /**
+   * Hoja → rectángulos a marcar: uno por campo fijo y, en las tablas, uno por columna y tramo de filas
+   * visibles (marcar celda por celda serían miles de marcas).
+   */
+  readonly marks = computed(() => {
+    const map = new Map<string, Marca[]>();
+    const add = (hoja: string, m: Marca) => {
+      if (!map.has(hoja)) map.set(hoja, []);
+      map.get(hoja)!.push(m);
+    };
+    const g = this.data();
+    for (const c of g?.campos ?? []) add(c.hoja, c);
+    for (const t of g?.tablas ?? []) {
+      const ocultas = new Set(t.ocultas);
+      for (let r = t.filaIni; r <= t.filaFin; r++) {
+        if (ocultas.has(r)) continue;
+        let fin = r;
+        while (fin < t.filaFin && !ocultas.has(fin + 1)) fin++;
+        for (const k of t.columnas) add(t.hoja, { fila: r, filaFin: fin, col: colNum(k.col), colFin: colNum(k.colFin) });
+        r = fin;
       }
     }
     return map;
@@ -62,7 +131,7 @@ export class GuideService {
     }
     this.estado.set('cargando');
     try {
-      const r = await fetch(assistantApi.guide(plantilla));
+      const r = checkAccess(await fetch(assistantApi.guide(plantilla)));
       if (plantilla !== this.plantilla) return; // se cambió de ficha mientras cargaba
       this.data.set(r.ok ? await r.json() : null);
       this.estado.set(r.ok ? 'lista' : 'error');
@@ -72,7 +141,14 @@ export class GuideService {
   }
 
   field(id: string | null): Campo | null {
-    return id ? (this.data()?.campos.find((c) => c.id === id) ?? null) : null;
+    return id ? (this.byId().get(id) ?? null) : null;
+  }
+
+  /** Campo que contiene la celda "H100" de una hoja (o null). */
+  fieldAt(hoja: string, celda: string): Campo | null {
+    const m = /^([A-Z]+)(\d+)$/.exec(celda);
+    if (!m) return null;
+    return this.cells().get(`${hoja}|${colNum(m[1]) - 1},${Number(m[2]) - 1}`) ?? null;
   }
 
   section(id: string): Seccion | null {
@@ -99,7 +175,7 @@ export class GuideService {
     this.requested.add(id);
     let texto: string;
     try {
-      const r = await fetch(assistantApi.section(plantilla, id));
+      const r = checkAccess(await fetch(assistantApi.section(plantilla, id)));
       const j = r.ok ? await r.json() : { markdown: '' };
       texto = j.markdown || '_Sin texto en el instructivo._';
     } catch {

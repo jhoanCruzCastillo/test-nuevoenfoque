@@ -13,6 +13,13 @@ import { VERSION_ESQUEMA } from './esquema.mjs';
 import { conReintentos } from './reintentos.mjs';
 import { aNumero, validar } from './valores.mjs';
 
+/** Espera `ms` (antes si se cancela la tarea). */
+const sleep = (ms, signal) =>
+  new Promise((r) => {
+    const t = setTimeout(r, ms);
+    signal?.addEventListener('abort', () => (clearTimeout(t), r()), { once: true });
+  });
+
 const MAX_DOC = 120_000; // caracteres del documento que se envían (≈30 000 tokens)
 const PARTES_A_LA_VEZ = 3; // llamadas de extracción simultáneas por documento (ver Esquema.partes)
 const CLASIFICACIONES = 2; // veces que se pregunta qué numerales cubre el documento (se unen las respuestas)
@@ -88,20 +95,87 @@ const SISTEMA = [
   'Respondes solo con un objeto JSON válido, sin texto antes ni después y sin bloques de código.',
 ].join('\n');
 
-function jsonDe(texto) {
+export function jsonDe(texto) {
   const i = texto.indexOf('{');
   const j = texto.lastIndexOf('}');
   if (i < 0 || j < i) throw new Error('la IA no devolvió JSON');
   const s = texto.slice(i, j + 1);
+  let error;
   try {
     return JSON.parse(s);
   } catch (err) {
-    // La IA a veces copia un salto de línea o un tabulador del documento tal cual dentro de un texto
-    // ("Bad control character in string literal"): se escapan y se vuelve a leer.
-    const arreglado = escaparControlesEnTextos(s);
-    if (arreglado === s) throw err;
-    return JSON.parse(arreglado);
+    error = err;
   }
+  // La IA a veces copia un salto de línea o un tabulador del documento tal cual dentro de un texto
+  // ("Bad control character in string literal"): se escapan y se vuelve a leer.
+  const arreglado = escaparControlesEnTextos(s);
+  if (arreglado !== s) {
+    try {
+      return JSON.parse(arreglado);
+    } catch {}
+  }
+  // Texto de más después del JSON ("Unexpected non-whitespace character after JSON"): un segundo objeto, una
+  // llave de más o un comentario. Se lee el primer objeto completo y se le juntan los que siguen.
+  const r = objetosSeguidos(arreglado);
+  if (r) return r;
+  throw error;
+}
+
+/**
+ * Objetos JSON uno tras otro en un texto ("{…} {…}", "{…}}", "{…} nota"): el primero, con las listas de los
+ * siguientes juntadas si responden lo mismo (comparten alguna clave). Si el primero se cerró antes de tiempo
+ * ("{"datos":[…]}, "filas":[…]}"), se vuelve a abrir. null si no hay un objeto completo.
+ */
+function objetosSeguidos(s) {
+  const objetos = [];
+  const fin = (desde) => {
+    let nivel = 0;
+    let enTexto = false;
+    for (let k = desde; k < s.length; k++) {
+      const ch = s[k];
+      if (enTexto) {
+        if (ch === '\\') k++;
+        else if (ch === '"') enTexto = false;
+        continue;
+      }
+      if (ch === '"') enTexto = true;
+      else if (ch === '{' || ch === '[') nivel++;
+      else if (ch === '}' || ch === ']') {
+        nivel--;
+        if (nivel === 0) return k;
+      }
+    }
+    return -1;
+  };
+  let k = s.indexOf('{');
+  let resto = '';
+  while (k >= 0) {
+    const f = fin(k);
+    if (f < 0) break;
+    try {
+      objetos.push(JSON.parse(s.slice(k, f + 1)));
+    } catch {
+      break;
+    }
+    resto = s.slice(f + 1);
+    // Cerrado antes de tiempo: sigue ', "clave": …'. Se quita la llave que sobra y se lee todo junto.
+    if (objetos.length === 1 && /^\s*,\s*"/.test(resto)) {
+      try {
+        return JSON.parse(s.slice(k, f) + resto.slice(0, resto.lastIndexOf('}') + 1));
+      } catch {}
+    }
+    k = s.indexOf('{', f + 1);
+  }
+  if (!objetos.length || objetos.some((o) => !o || typeof o !== 'object' || Array.isArray(o))) return null;
+  const [primero, ...otros] = objetos;
+  for (const o of otros) {
+    if (!Object.keys(o).some((x) => x in primero)) continue;
+    for (const [x, v] of Object.entries(o)) {
+      if (Array.isArray(primero[x]) && Array.isArray(v)) primero[x].push(...v);
+      else if (primero[x] === undefined) primero[x] = v;
+    }
+  }
+  return primero;
 }
 
 /** Escapa los caracteres de control (U+0000–U+001F) que están dentro de los textos de un JSON. */
@@ -212,24 +286,34 @@ export class Extractor {
     this.ficha = ficha;
   }
 
-  /** Una llamada a la IA; reintenta sola las fallas pasajeras (5xx, 429, red): ver reintentos.mjs. */
+  /**
+   * Una llamada a la IA; reintenta sola las fallas pasajeras (5xx, 429, red): ver reintentos.mjs. Si la
+   * respuesta no se puede leer como JSON ni arreglándola, se pide una vez más (la IA no responde siempre igual).
+   */
   async pedir(prompt, { documento, adjuntos }, signal) {
     const nombre = /nombre="([^"]*)"/.exec(documento)?.[1] ?? 'documento';
-    const texto = await conReintentos(
-      () =>
-        this.proveedor.completar({
-          sistema: SISTEMA,
-          contexto: '',
-          mensajes: [{ rol: 'usuario', texto: prompt }],
-          documento,
-          adjuntos,
-          modelo: this.modelo,
-          segundoPlano: true, // corre en la cola, nadie espera la respuesta: OpenAI usa el nivel flex (mitad de precio)
-          signal,
-        }),
-      nombre,
-    );
-    return jsonDe(texto);
+    const llamar = () =>
+      conReintentos(
+        () =>
+          this.proveedor.completar({
+            sistema: SISTEMA,
+            contexto: '',
+            mensajes: [{ rol: 'usuario', texto: prompt }],
+            documento,
+            adjuntos,
+            modelo: this.modelo,
+            segundoPlano: true, // corre en la cola, nadie espera la respuesta: OpenAI usa el nivel flex (mitad de precio)
+            signal,
+          }),
+        nombre,
+      );
+    try {
+      return jsonDe(await llamar());
+    } catch (e) {
+      if (signal?.aborted || !(e instanceof SyntaxError || /no devolvió JSON/.test(e.message))) throw e;
+      console.warn(`[llenado] ${nombre}: respuesta de la IA ilegible (${String(e.message).slice(0, 120)}); se pide de nuevo`);
+      return jsonDe(await llamar());
+    }
   }
 
   /**
@@ -308,7 +392,7 @@ export class Extractor {
   async extraerBloques(esquema, bloques, f, signal, foco = '') {
     const partes = esquema.partes(bloques);
     const res = new Array(partes.length);
-    const incompletos = [];
+    const fallidas = [];
     let falla = null;
     let sig = 0;
     const trabajador = async () => {
@@ -319,11 +403,29 @@ export class Extractor {
         } catch (err) {
           if (signal?.aborted) throw err;
           falla ??= err;
-          incompletos.push(...partes[i].bloques);
+          fallidas.push(i);
         }
       }
     };
     await Promise.all(Array.from({ length: Math.min(PARTES_A_LA_VEZ, partes.length) }, trabajador));
+    // Segunda vuelta para las partes que fallaron aun con sus reintentos: ya sin las demás llamadas en
+    // paralelo y un rato después (una caída del proveedor suele durar poco).
+    if (fallidas.length && !signal?.aborted) {
+      const nombre = /nombre="([^"]*)"/.exec(f.documento ?? '')?.[1] ?? 'documento';
+      console.warn(`[llenado] ${nombre}: ${fallidas.length} parte(s) fallaron (${falla?.message?.slice(0, 120)}); segunda vuelta en 20 s`);
+      await sleep(20_000, signal);
+      for (const i of [...fallidas]) {
+        try {
+          res[i] = await this.extraerParte(esquema, partes[i], f, signal, foco);
+          fallidas.splice(fallidas.indexOf(i), 1);
+        } catch (err) {
+          if (signal?.aborted) throw err;
+          falla = err;
+        }
+      }
+    }
+    const incompletos = fallidas.flatMap((i) => partes[i].bloques);
+    if (!incompletos.length) falla = null;
     const e = { datos: [], filas: [], totales: [] };
     for (const r of res) juntar(e, r);
     return { ...e, incompletos, falla };
@@ -376,6 +478,7 @@ export class Extractor {
     // Totales que el formato calcula solo (no se escriben): se pide el que declara el documento para
     // compararlo con lo que suma la ficha.
     const controles = esquema.controlesDe(parte.bloques);
+    const campos = esquema.texto(parte.bloques, parte);
     const formato = conTablas
       ? '{"datos": [{"c": "<celda>", "v": <valor>, "p": <página o null>, "cita": "<texto literal, máx. 90 caracteres>", "nota": "<opcional>"}], "filas": [{"t": "<id de tabla>", "v": {"<columna>": <valor>}, "p": <página o null>, "cita": "<texto literal, máx. 90 caracteres>"}]'
       : '{"datos": [{"c": "<celda>", "v": <valor>, "p": <página o null>, "cita": "<texto literal del documento, máximo 90 caracteres>", "nota": "<opcional>"}]';
@@ -385,7 +488,7 @@ export class Extractor {
         'Campos de los numerales que cubre el documento, uno por línea: celda | numeral | qué es | regla.',
         ...(conTablas ? ['Las TABLAS son listas de filas: cada fila es un objeto {letra de columna: valor}.'] : []),
         '',
-        esquema.texto(parte.bloques, parte),
+        campos,
         '',
         ...(foco
           ? [
@@ -398,8 +501,12 @@ export class Extractor {
         '- Solo valores que el documento dice de forma explícita. No inventes ni supongas. No calcules, salvo quitar unidades o separadores, o sumar valores explícitos cuando el campo pide un total y el documento lo da desglosado (ej. aulas por edad → total del nivel); dilo en "nota".',
         '- Lee la NOTA de cada campo: aclara qué va en él cuando el rótulo de la hoja confunde.',
         '- Campos con lista: usa exactamente uno de los valores de la lista.',
+        ...(campos.includes('DECIDE el camino')
+          ? ['- Campos que dicen "DECIDE el camino de la ficha": su opción cambia el resto del formato (tipo de inversión, si procede…). Elígela solo si el documento la respalda con claridad y di en "nota" en qué te basas; si el documento no lo dice, omite el campo. No elijas una opción para que la ficha "proceda".']
+          : []),
         '- Campos "X / -" (marcar con X): devuelve "X" solo en la opción que corresponde; no devuelvas las que van con "-".',
-        '- Campos numéricos: número JSON sin unidades ni separadores de miles (4850, 0.38).',
+        '- Campos numéricos: número JSON sin unidades ni separadores de miles (4850, 0.38). En un campo de número va solo un número, nunca el rótulo de su fila ni un nombre (en la fila «Obras civiles definitivas» va el monto, no un texto).',
+        '- Columnas por periodo (Periodo 1, 2…, Año 1, 2…, meses o trimestres): pon un monto en un periodo solo si el documento lo asigna a ese periodo. No pongas un total en un periodo ni lo repartas tú; si el documento no trae el cronograma por periodos, omite esas celdas.',
         '- Tablas con filas numeradas (Terreno 01, Predio 01, ítem 1, 2…): llénalas en orden con lo que trae el documento.',
         '- Si el documento indica qué valor usar cuando hay dos (ej. "para la FTE se usa…"), usa ese y explícalo en "nota".',
         '- Omite los campos para los que el documento no trae el dato.',

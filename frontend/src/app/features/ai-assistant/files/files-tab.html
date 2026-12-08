@@ -168,8 +168,8 @@
           class="act neutral"
           [class.alert]="!!problem(a)"
           (click)="files.reanalyze(a)"
-          title="Volver a buscar datos para la ficha"
-          aria-label="Volver a analizar"
+          [title]="problem(a) === 'lectura' ? 'Volver a leer el archivo y buscar sus datos' : 'Volver a buscar datos para la ficha'"
+          [attr.aria-label]="problem(a) === 'lectura' ? 'Volver a leer' : 'Volver a analizar'"
         >
           <app-icon name="refresh" />
         </button>

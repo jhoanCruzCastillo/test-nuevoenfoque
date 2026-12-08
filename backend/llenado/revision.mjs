@@ -19,13 +19,17 @@
 //   Cada regla puede traer "hoja" (por defecto la principal), "numeral" y "nivel" ("error" | "aviso").
 //   "alertas": ["no viable", ...]  palabras con que el formato avisa, si no están entre las de siempre (ver 2c)
 import fsp from 'node:fs/promises';
-import { leerHojas } from '../xlsx-celdas.mjs';
+import { abrirLibro, leerHojas } from '../xlsx-celdas.mjs';
 import { ocultasDe } from '../xlsx-filas.mjs';
-import { mapaDe } from './mapa.mjs';
+import { camino, causasProbables, trazar } from './dependencias.mjs';
+import { evaluarFormula } from './formula.mjs';
+import { esDecisiva, mapaDe, operandos, precedentes, salidasDe } from './mapa.mjs';
 import { clave, validar } from './valores.mjs';
 
 const ERROR_FORMULA = /^#(REF!|DIV\/0!|VALUE!|N\/A|NAME\?|NUM!|NULL!)/;
 const MAX_POR_TIPO = 40;
+const MAX_TRAZAS = 10; // fórmulas con error a las que se les buscan sus dependencias
+const MAX_CAMINO = 12;
 
 const colNum = (letras) => [...letras].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
 const colLetras = (n) => {
@@ -67,7 +71,8 @@ async function leerBase(plantilla, hojas) {
 export async function revisarFicha({ plantilla, esquema, ruta }) {
   const cfg = plantilla.manifiesto.revision ?? {};
   const hojas = esquema.hojas;
-  const [actuales, base, libro, mapa] = await Promise.all([leerHojas(ruta, hojas), leerBase(plantilla, hojas), fsp.readFile(ruta), mapaDe(plantilla, esquema)]);
+  const [doc, base, libro, mapa] = await Promise.all([abrirLibro(ruta), leerBase(plantilla, hojas), fsp.readFile(ruta), mapaDe(plantilla, esquema)]);
+  const actuales = new Map(hojas.map((h) => [h, doc.hoja(h)]).filter(([, m]) => m));
   // Lo que la ficha no muestra no se revisa (nadie lo ve, tampoco al exportarla).
   const ocultas = ocultasDe(libro, hojas);
   const principal = esquema.hoja;
@@ -85,8 +90,11 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
   const tituloDe = (id) => esquema.titulos.get(id) ?? '';
 
   // ---- Campos de ingreso de todas las hojas (sin los que el formato calcula con fórmulas).
+  // La regla viene del esquema: además de las del formato, tiene las deducidas de las fórmulas (tipos.mjs).
   const campos = [
-    ...plantilla.campos.filter((c) => !c.predefinido).map((c) => ({ ...c, hoja: principal })),
+    ...plantilla.campos
+      .filter((c) => !c.predefinido)
+      .map((c) => ({ ...c, hoja: principal, validacion: c.validacion ?? esquema.porId.get(c.id)?.validacion ?? null })),
     ...(plantilla.anexos?.hojas ?? []).flatMap((h) => h.campos.map((c) => ({ ...c, hoja: h.hoja }))),
   ].filter((c) => c.celda && !formulaEnBase(c.hoja, c.celda));
   const campoEn = new Map(campos.map((c) => [`${c.hoja}!${c.celda}`, c]));
@@ -180,8 +188,37 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       mensaje:
         c.validacion.tipo === 'lista'
           ? `«${v}» no es una de las opciones de la lista${c.validacion.valores.length <= 6 ? ` (${c.validacion.valores.join(' | ')})` : ''}.`
-          : `«${v}» no cumple la regla de la celda: ${r.ok ? '' : r.motivo}.`,
+          : c.validacion.inferido && c.validacion.tipo === 'numero'
+            ? `«${v}» es un texto, pero aquí va un número: la ficha calcula con esta celda (suma, resta o multiplica su valor).`
+            : `«${v}» no cumple la regla de la celda: ${r.ok ? '' : r.motivo}.`,
     });
+  }
+  // Celdas de las tablas de los anexos con regla de número: un texto ahí rompe las cuentas de la fila.
+  n = 0;
+  for (const t of esquema.tablas.values()) {
+    const fuera = new Set(t.ocultas ?? []);
+    for (const col of t.columnas ?? []) {
+      if (col.validacion?.tipo !== 'numero') continue;
+      for (let f = t.filaIni; f <= t.filaFin && n < MAX_POR_TIPO; f++) {
+        const celda = `${col.col}${f}`;
+        if (fuera.has(f) || !lleno(t.hoja, celda) || formulaEnBase(t.hoja, celda)) continue;
+        const v = valor(t.hoja, celda);
+        if (typeof v === 'number' || validar(col, v).ok) continue;
+        n++;
+        agregar({
+          tipo: 'valor',
+          numeral: t.seccion ?? t.id,
+          titulo: t.titulo ?? tituloDe(t.id),
+          hoja: t.hoja,
+          celda,
+          rango: celda,
+          fila: f,
+          col: colNum(col.col),
+          valor: v,
+          mensaje: `«${v}» es un texto, pero en «${col.nombre ?? col.col}» va un número: la ficha calcula la fila con él.`,
+        });
+      }
+    }
   }
 
   // 2b. Fórmulas con error que el formato en blanco no tenía.
@@ -189,6 +226,14 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
     if (hoja !== principal) return null;
     return plantilla.secciones.filter((s) => s.filaIni <= fila && fila <= s.filaFin).sort((a, b) => b.filaIni - a.filaIni)[0] ?? null;
   };
+  // Las hojas que no se llenan (cálculos intermedios, resúmenes) se leen solo si hay que seguir un error.
+  const leer = async (h) => doc.hoja(h);
+  const tablas = [...esquema.tablas.values()];
+  const errorDe = new Map(); // "hoja!celda" con error → su observación (para colgarle los controles que rompe)
+  const explicadas = new Set(); // celdas vacías de filas a medias que ya explican una fórmula con error
+  const porRaiz = new Map(); // "hoja!celda" donde nace un error → su punto (los demás errores que salen de ahí van debajo)
+  const textoCausa = new Map(); // "hoja!celda" con un texto donde va un número → el punto que lo explica
+  let trazas = 0;
   for (const hoja of hojas) {
     const m = actuales.get(hoja);
     if (!m) continue;
@@ -210,11 +255,32 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       else grupos.push({ ...x, filaFin: x.fila });
     }
     grupos.sort((x, y) => x.fila - y.fila || x.col - y.col);
-    for (const g of grupos.slice(0, MAX_POR_TIPO)) {
+    let nuevos = 0;
+    for (const g of grupos) {
       const s = seccionDeFila(hoja, g.fila);
       const n = g.filaFin - g.fila + 1;
       const rango = n > 1 ? `${g.celda}:${colLetras(g.col)}${g.filaFin}` : g.celda;
-      agregar({
+      const origen = await origenDeError(leer, hoja, g.celda);
+      // Un error que nace en otra celda ya revisada (un texto en E830 que rompe E829, y E829 rompe R829,
+      // U829…): no es un punto nuevo, va debajo del primero como su consecuencia.
+      const raiz = origen?.en ? `${origen.en.hoja}!${origen.en.celda}` : null;
+      const previo = raiz ? porRaiz.get(raiz) : null;
+      if (previo) {
+        const lugar = { hoja, celda: g.celda, fila: g.fila, col: g.col, valor: g.v };
+        previo.consecuencias = [...(previo.consecuencias ?? []), lugar].slice(0, 12);
+        previo.arrastra = (previo.arrastra ?? 0) + n;
+        for (let f = g.fila; f <= g.filaFin; f++) errorDe.set(`${hoja}!${colLetras(g.col)}${f}`, previo);
+        continue;
+      }
+      if (nuevos++ >= MAX_POR_TIPO) continue;
+      // De qué celdas que llena el usuario depende (siguiendo las fórmulas reales) y cuál es la causa probable.
+      const deps = trazas++ < MAX_TRAZAS ? dependenciasDeError({ doc, mapa, tablas, esquema, origen, hoja, celda: g.celda }) : null;
+      const top = deps?.causa ?? null;
+      if (top?.tabla) explicadas.add(`${top.hoja}!${top.celda}`);
+      let porque = textoDeOrigen(origen, hoja, g.celda, top);
+      if (n > 1 && porque.startsWith(': ')) porque = `: en la primera, ${porque.slice(2)}`;
+      const item = {
+        nivel: 'error',
         tipo: 'formula',
         numeral: s?.id ?? '',
         titulo: s?.titulo ?? hoja,
@@ -226,7 +292,59 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
         filaFin: g.filaFin,
         colFin: g.col,
         valor: g.v,
-        mensaje: `${n > 1 ? `${n} fórmulas dan` : 'La fórmula da'} ${g.v}: suele faltar un dato del que dependen.`,
+        mensaje: `${n > 1 ? `${n} fórmulas dan` : 'La fórmula da'} ${g.v}${porque || ': suele faltar un dato del que dependen.'}`,
+        entradas: deps?.entradas ?? [],
+        camino: deps?.camino ?? [],
+      };
+      errores.push(item);
+      if (raiz) porRaiz.set(raiz, item);
+      // El texto que lo causa está en una celda que llena el usuario: este punto ya lo explica (no se repite
+      // como «valor que no cumple la regla»).
+      if (origen?.tipo === 'texto' && origen.fuente?.ingreso) textoCausa.set(`${origen.fuente.hoja}!${origen.fuente.celda}`, item);
+      for (let f = g.fila; f <= g.filaFin; f++) errorDe.set(`${hoja}!${colLetras(g.col)}${f}`, item);
+    }
+  }
+  for (const item of porRaiz.values())
+    if (item.arrastra) item.mensaje += ` Por eso también dan error otras ${item.arrastra} fórmula(s) que la usan.`;
+  // Valores con texto donde va un número que ya explica una fórmula con error: se quedan solo en ese punto.
+  for (let i = errores.length - 1; i >= 0; i--) {
+    const e = errores[i];
+    if (e.tipo === 'valor' && textoCausa.has(`${e.hoja}!${e.celda}`)) errores.splice(i, 1);
+  }
+
+  // 2b'. Filas de tablas a medio llenar: tienen datos, pero falta uno con el que el formato calcula la fila
+  //      (área × costo unitario, cantidad × precio…; sale de las fórmulas del formato, ver mapa.calculan).
+  //      La fila queda en 0 y puede dejar textos o errores en las hojas que la resumen.
+  n = 0;
+  for (const t of esquema.tablas.values()) {
+    const cols = (t.columnas ?? []).map((c) => c.col);
+    const necesarias = mapa.calculan?.(t.hoja, t.filaIni, cols) ?? [];
+    if (!necesarias.length) continue;
+    const fuera = new Set(t.ocultas ?? []);
+    const vacio = (v) => v === undefined || v === null || String(v).trim() === '';
+    for (let f = t.filaIni; f <= t.filaFin && n < MAX_POR_TIPO; f++) {
+      if (fuera.has(f) || ocultas.get(t.hoja)?.oculta(f, colNum(cols[0]))) continue;
+      if (!cols.some((c) => lleno(t.hoja, `${c}${f}`))) continue;
+      const faltan = necesarias.filter((c) => vacio(valor(t.hoja, `${c}${f}`)));
+      if (!faltan.length) continue;
+      // Ya la explica una fórmula con error (su causa es esta misma celda vacía): no se repite.
+      if (faltan.some((c) => explicadas.has(`${t.hoja}!${c}${f}`))) continue;
+      n++;
+      const etq = cols.map((c) => valor(t.hoja, `${c}${f}`)).find((v) => typeof v === 'string' && v.trim().length >= 3) ?? '';
+      const nombres = faltan.map((c) => t.columnas.find((x) => x.col === c)?.nombre ?? c);
+      const celda = `${faltan[0]}${f}`;
+      agregar({
+        tipo: 'fila',
+        numeral: t.seccion ?? t.id,
+        titulo: t.titulo ?? tituloDe(t.id),
+        hoja: t.hoja,
+        celda,
+        rango: celda,
+        fila: f,
+        col: colNum(faltan[0]),
+        valor: null,
+        entradas: faltan.map((c) => ({ hoja: t.hoja, celda: `${c}${f}`, fila: f, col: colNum(c), nombre: t.columnas.find((x) => x.col === c)?.nombre ?? c, filaRotulo: etq ? String(etq).slice(0, 60) : null, valor: null, falta: true })),
+        mensaje: `La fila ${f - t.filaIni + 1}${etq ? ` («${String(etq).slice(0, 50)}»)` : ''} está a medio llenar: falta ${nombres.map((x) => `«${x}»`).join(', ')} (${faltan.map((c) => `${c}${f}`).join(', ')}). El formato calcula la fila con ese dato: sin él queda en 0 y puede dar errores en otras partes de la ficha. Complétala o borra la fila.`,
       });
     }
   }
@@ -235,6 +353,15 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
   //     "no coincide", "Eliminar 3 Aula(s)", "X" frente a "OK"…). Se reconocen solos, sin reglas escritas:
   //     el texto sale de un literal de la fórmula, suena a aviso y la ficha en blanco no lo muestra.
   for (const a of controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas: cfg.alertas ?? [], mapa })) {
+    // Un control que lee (directo o por otras celdas) una fórmula con error no puede cuadrar hasta que el
+    // error se corrija: va debajo de ese error, como su consecuencia.
+    const causa = errorDe.size ? errorSobre(a, actuales, errorDe) : null;
+    if (causa) {
+      const lugar = (x) => ({ hoja: x.hoja, celda: x.celda, fila: x.fila, col: x.col, valor: x.valor });
+      const todas = [...(causa.consecuencias ?? []), lugar(a), ...(a.consecuencias ?? [])];
+      causa.consecuencias = [...new Map(todas.map((x) => [`${x.hoja}!${x.celda}`, x])).values()].slice(0, 12);
+      continue;
+    }
     const s = seccionDeFila(a.hoja, a.fila);
     const n = a.filaFin - a.fila + 1 + (a.colFin - a.col);
     // Una «X» sola no dice nada: si tiene consecuencias, el titular es la más clara de ellas.
@@ -365,6 +492,218 @@ export function refsDe(texto, hojaPropia) {
     out.push({ hoja: m[1]?.replace(/''/g, "'") ?? m[2] ?? hojaPropia, celda: `${m[3]}${m[4]}` });
   }
   return out;
+}
+
+const esError = (v) => typeof v === 'string' && ERROR_FORMULA.test(v);
+const esTexto = (v) => typeof v === 'string' && v.trim() !== '' && !esError(v) && Number.isNaN(Number(v));
+
+/**
+ * De dónde nace el error de una fórmula: se sube por las celdas con error que lee hasta la primera que lo
+ * produce, y ahí se mira qué operando lo causa (un texto donde va un número, un divisor vacío o en 0). Si es
+ * un texto, se sigue hasta quien lo pone: una celda que llena el usuario o una fórmula del formato.
+ * @param {(hoja: string) => Promise<any>} leer
+ */
+async function origenDeError(leer, hoja, celda) {
+  let h = hoja;
+  let c = celda;
+  const subida = []; // de la celda revisada hasta donde nace el error
+  for (let i = 0; i < 12; i++) {
+    const m = await leer(h);
+    const f = m?.formula?.(c);
+    if (!f) return null;
+    const v = m.get(c);
+    subida.push({ hoja: h, celda: c, valor: v ?? null });
+    let sube = null;
+    for (const [rh, rc] of precedentes(f, h)) {
+      if (esError((await leer(rh))?.get(rc))) {
+        sube = [rh, rc];
+        break;
+      }
+    }
+    if (sube) {
+      [h, c] = sube;
+      continue;
+    }
+    const en = { hoja: h, celda: c, subida };
+    if (/^#VALUE!/.test(v))
+      for (const [rh, rc] of operandos(f, h, '*/+-^')) {
+        const x = (await leer(rh))?.get(rc);
+        if (esTexto(x)) return { tipo: 'texto', en, celda: { hoja: rh, celda: rc }, valor: x, fuente: await fuenteDeTexto(leer, rh, rc, x) };
+      }
+    if (/^#DIV/.test(v))
+      for (const [rh, rc] of operandos(f, h, '/')) {
+        const x = (await leer(rh))?.get(rc);
+        if (x === undefined || x === null || x === '' || x === 0) return { tipo: 'cero', en, celda: { hoja: rh, celda: rc } };
+      }
+    // Promedio de un rango sin ningún número.
+    const prom = /^#DIV/.test(v) ? /\bAVERAGE\s*\(\s*([^(),;]+)\s*\)/i.exec(f) : null;
+    if (prom) {
+      let hay = false;
+      for (const [rh, rc] of precedentes(prom[1], h)) hay ||= typeof (await leer(rh))?.get(rc) === 'number';
+      if (!hay) return { tipo: 'promedio', en, rango: prom[1].replace(/\$/g, '') };
+    }
+    return { tipo: 'otro', en };
+  }
+  return null;
+}
+
+/** Quién pone un texto en una celda: se siguen las celdas que solo copian a otra (=Hoja!K74). */
+async function fuenteDeTexto(leer, hoja, celda, texto) {
+  let h = hoja;
+  let c = celda;
+  const pasos = []; // del operando hasta la celda que pone el texto
+  for (let i = 0; i < 10; i++) {
+    const m = await leer(h);
+    const f = m?.formula?.(c);
+    pasos.push({ hoja: h, celda: c, valor: m?.get(c) ?? null });
+    if (!f) return { hoja: h, celda: c, ingreso: true, rotulo: rotuloDeFila(m, c), pasos };
+    const ps = precedentes(f, h);
+    if (ps.length === 1 && /^[\s+=]*[^()*\/,;<>&^]+$/.test(f) && !f.includes('"')) {
+      [h, c] = ps[0];
+      continue;
+    }
+    const escribe = salidasDe(f).some((l) => l.trim() === String(texto).trim());
+    return { hoja: h, celda: c, ingreso: false, escribe, condicion: escribe ? condicion(f).replace(/\s+/g, ' ').trim().slice(0, 80) : null, rotulo: rotuloDeFila(m, c), pasos };
+  }
+  return null;
+}
+
+/**
+ * Celdas de ingreso de las que depende una fórmula con error, siguiendo sus fórmulas reales desde donde nace
+ * el error (o desde quien pone el texto que la rompe), y el camino de la causa probable hasta la celda.
+ *   entradas: si hay celdas vacías, esas (y las llenas de su misma fila); si no, las más cercanas.
+ *   causa:    la primera vacía, o null.
+ *   camino:   de la causa (o de donde nace el error) hasta la celda revisada, con sus valores.
+ */
+function dependenciasDeError({ doc, mapa, tablas, esquema, origen, hoja, celda }) {
+  const o = origen;
+  const subida = [...(o?.en?.subida ?? [{ hoja, celda, valor: doc.hoja(hoja)?.get(celda) ?? null }])].reverse(); // de donde nace a la celda
+  let desde;
+  let arriba; // tramo del camino desde la celda de partida de la traza hasta la celda revisada
+  if (o?.tipo === 'texto' && o.fuente) {
+    const pasos = [...(o.fuente.pasos ?? [])].reverse(); // de quien pone el texto al operando
+    desde = o.fuente.ingreso ? [] : [[o.fuente.hoja, o.fuente.celda]];
+    arriba = o.fuente.ingreso ? [...pasos, ...subida] : [...pasos.slice(1), ...subida];
+  } else if (o?.tipo === 'cero') {
+    desde = [[o.celda.hoja, o.celda.celda]];
+    arriba = subida;
+  } else if (o?.tipo === 'promedio') {
+    desde = precedentes(o.rango, o.en.hoja);
+    arriba = subida;
+  } else {
+    desde = [[o?.en?.hoja ?? hoja, o?.en?.celda ?? celda]];
+    arriba = subida.slice(1);
+  }
+  const ingresoTexto = o?.tipo === 'texto' && o.fuente?.ingreso;
+  let causas = [];
+  let abajo = [];
+  if (desde.length) {
+    const traza = trazar({ libro: doc, ingreso: mapa.ingreso, tablas, desde });
+    causas = causasProbables(traza, { ingreso: mapa.ingreso, tablas, libro: doc });
+    if (causas[0]?.falta) abajo = camino(traza, `${causas[0].hoja}!${causas[0].celda}`);
+    else if (o?.tipo === 'texto' && !o.fuente?.ingreso) abajo = camino(traza, `${o.fuente.hoja}!${o.fuente.celda}`);
+  } else if (ingresoTexto) {
+    const k = `${o.fuente.hoja}!${o.fuente.celda}`;
+    const campo = mapa.ingreso.get(k);
+    causas = [{ hoja: o.fuente.hoja, celda: o.fuente.celda, valor: o.valor, falta: false, nombre: campo?.columna ?? campo?.etiqueta ?? '', filaRotulo: o.fuente.rotulo || null, tabla: campo?.tabla ?? null, rango: 0, prof: 0 }];
+  }
+  const causa = causas[0]?.falta ? causas[0] : null;
+  const filaDeCelda = (c) => Number(/(\d+)$/.exec(c)[1]);
+  let elegidas;
+  if (causa) {
+    const faltan = causas.filter((c) => c.falta).slice(0, 4);
+    const mismaFila = causa.tabla ? causas.filter((c) => !c.falta && c.tabla === causa.tabla && c.hoja === causa.hoja && filaDeCelda(c.celda) === filaDeCelda(causa.celda)).slice(0, 3) : [];
+    elegidas = [...faltan, ...mismaFila];
+  } else elegidas = causas.slice(0, 5);
+  const entradas = elegidas.map((c) => {
+    const p = partes(c.celda);
+    return { hoja: c.hoja, celda: c.celda, fila: p?.fila, col: p?.col, nombre: c.nombre, filaRotulo: c.filaRotulo, valor: c.valor ?? null, falta: c.falta };
+  });
+  let ruta = [...abajo, ...arriba];
+  ruta = ruta.filter((x, i) => i === 0 || `${x.hoja}!${x.celda}` !== `${ruta[i - 1].hoja}!${ruta[i - 1].celda}`);
+  if (ruta.length < 2) ruta = [];
+  if (ruta.length > MAX_CAMINO) ruta = [...ruta.slice(0, 5), { hoja: '', celda: '…', valor: null, mas: ruta.length - 11 }, ...ruta.slice(-6)];
+  const enFicha = new Set(esquema.hojas);
+  const camino_ = ruta.map((x) => {
+    const p = x.celda !== '…' ? partes(x.celda) : null;
+    return { ...x, fila: p?.fila, col: p?.col, enFicha: enFicha.has(x.hoja) };
+  });
+  return { causa: causa ?? (ingresoTexto ? causas[0] : null), entradas, camino: camino_ };
+}
+
+/** Nombre de la fila de una celda: el texto más cercano a su izquierda. */
+function rotuloDeFila(m, celda) {
+  const p = partes(celda);
+  if (!m || !p) return '';
+  for (let col = p.col - 1; col >= 1; col--) {
+    const v = m.get(`${colLetras(col)}${p.fila}`);
+    if (esTexto(v) && v.trim().length >= 3) return v.trim().replace(/\s+/g, ' ').slice(0, 60);
+  }
+  return '';
+}
+
+function textoDeOrigen(o, hoja, celda, causa = null) {
+  const ref = (x) => `${x.hoja === hoja ? '' : `${x.hoja}!`}${x.celda}`;
+  const falta = causa?.falta ? `«${causa.nombre || causa.celda}» en ${ref(causa)}${causa.filaRotulo ? ` (fila «${causa.filaRotulo}»)` : ''}` : null;
+  if (!o || o.tipo === 'otro') return falta ? `: depende de ${falta}, que está vacía. Llena ese dato.` : '';
+  const nace = o.en.hoja === hoja && o.en.celda === celda ? '' : ` (el error nace en ${ref(o.en)})`;
+  if (o.tipo === 'promedio') return `${nace}: promedia ${o.rango}, que todavía no tiene ningún número. Llena esos datos.`;
+  if (o.tipo === 'cero')
+    return `${nace}: divide entre ${ref(o.celda)}, que está vacía o en 0${falta && ref(causa) !== ref(o.celda) ? ` porque falta ${falta}` : ''}. Llena ese dato.`;
+  let t = `${nace}: ${ref(o.celda)} vale «${String(o.valor).slice(0, 30)}» y la fórmula lo usa como número.`;
+  const f = o.fuente;
+  if (f) {
+    const fila = f.rotulo ? `, fila «${f.rotulo}»` : '';
+    if (f.ingreso) t += ` Ese texto está escrito en ${ref(f)}${fila}: ahí va un número.`;
+    else if (f.escribe)
+      t += ` Ese texto lo pone el propio formato en ${ref(f)}${fila}${f.condicion ? `, según su condición ${f.condicion}` : ''}${falta ? `, y lo pone porque falta ${falta}: sin ese dato la fila suma 0.` : ': suele ser que un dato de esa fila falta o quedó en 0.'}`;
+  }
+  return t;
+}
+
+/** Fórmula con error de la que depende un control (por las celdas que lee, hasta 6 pasos), o null. */
+function errorSobre(a, actuales, errorDe) {
+  const vistos = new Set();
+  let nivel = [[a.hoja, a.celda]];
+  for (let prof = 0; nivel.length && prof < 6 && vistos.size < 6000; prof++) {
+    const sig = [];
+    for (const [h, c] of nivel) {
+      const k = `${h}!${c}`;
+      if (vistos.has(k)) continue;
+      vistos.add(k);
+      if (errorDe.has(k)) return errorDe.get(k);
+      const f = actuales.get(h)?.formula?.(c);
+      if (!f) continue;
+      const ps = precedentes(f, h);
+      const malos = ps.filter(([ph, pc]) => errorDe.has(`${ph}!${pc}`));
+      if (malos.length && leeElError(h, c, f, actuales)) return errorDe.get(`${malos[0][0]}!${malos[0][1]}`);
+      // Lee la celda con error dentro de un rango, pero el error no le llega (SUMIF de otras filas): se sigue
+      // por lo demás.
+      sig.push(...(malos.length ? ps.filter(([ph, pc]) => !errorDe.has(`${ph}!${pc}`)) : ps));
+    }
+    nivel = sig;
+  }
+  return null;
+}
+
+/**
+ * ¿El error que lee una fórmula cambia su resultado? Sí, si ella misma da error; si no (lo tapa un IFERROR o
+ * no entra en la suma), se recalcula con las celdas con error en 0: si sale lo mismo que tiene guardado, el
+ * error no le afecta. Ante la duda (función que no se sabe calcular) se da por afectada.
+ */
+function leeElError(hoja, celda, f, actuales) {
+  const v = actuales.get(hoja)?.get(celda);
+  if (esError(v)) return true;
+  try {
+    const r = evaluarFormula(f, hoja, (h, c) => {
+      const x = actuales.get(h)?.get(c);
+      return esError(x) ? 0 : x;
+    });
+    if (typeof r === 'number' && typeof v === 'number') return Math.abs(r - v) > 0.005;
+    return String(r ?? '') !== String(v ?? '');
+  } catch {
+    return true;
+  }
 }
 
 const cifra = (v) =>
@@ -551,11 +890,10 @@ function decisionesDeFicha({ mapa, actuales, ocultas, seccionDeFila }) {
   if (!mapa?.nodos.size) return [];
   const valor = (n) => actuales.get(n.hoja)?.get(n.celda) ?? null;
   const visible = (n) => !ocultas.get(n.hoja)?.oculta(n.fila, n.col);
-  const esDecision = (n) => n?.tipo === 'decision' && n.salidas.length >= 2 && !n.salidas.some((x) => /^ok$/i.test(x));
   const out = [];
   for (const n of mapa.nodos.values()) {
-    if (!esDecision(n) || !n.hijos.length || !visible(n)) continue;
-    if (n.padres.some((p) => esDecision(mapa.nodos.get(p)))) continue; // no es el comienzo de la cadena
+    if (!esDecisiva(n) || !n.hijos.length || !visible(n)) continue;
+    if (n.padres.some((p) => esDecisiva(mapa.nodos.get(p)))) continue; // no es el comienzo de la cadena
     const cadena = [];
     const vistos = new Set([n.key]);
     let nivel = n.hijos.map((k) => [k, 1]);

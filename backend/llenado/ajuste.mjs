@@ -8,9 +8,15 @@
 //             con valores a probar (±0.01, ±0.02). El navegador prueba en la ficha abierta, guarda y mira si
 //             el control pasa a OK; si ninguno sirve, deja el valor original.
 //   ninguno:  la diferencia no es de redondeo y ningún lado es una celda de ingreso: lo decide el formulador.
+//             Si la diferencia es un monto que un lado suma y el otro no (diagnostico.mjs), se explica y se
+//             propone un texto para justificarlo.
 //
+// Con la plantilla, cada propuesta se comprueba con las fórmulas de la ficha (impacto.mjs → efectos): un
+// redondeo que cuadra sin romper otro control pasa a "directo", y la IA sabe qué más mueve cada celda.
 // No escribe nada: devuelve la propuesta.
 import { leerHojas } from '../xlsx-celdas.mjs';
+import { diagnosticarControl, explicarPendientes } from './diagnostico.mjs';
+import { avisa, contextoDe, efectos } from './impacto.mjs';
 import { condicion } from './revision.mjs';
 import { validar } from './valores.mjs';
 
@@ -115,12 +121,32 @@ function comparacion(formula, hoja, celda) {
   return null;
 }
 
+/** Lo que provoca un cambio, en pocas palabras: "U766 «Total…» y R746 pasan a OK". */
+function resumenEfecto(e) {
+  const nombres = (xs) => xs.map((x) => `${x.celda}${x.rotulo ? ` «${x.rotulo.slice(0, 50)}»` : ''}`).join(', ');
+  const out = [];
+  if (e.arregla.length) out.push(`deja de avisar ${nombres(e.arregla)}`);
+  if (e.rompe.length) out.push(`OJO: empieza a avisar ${nombres(e.rompe)}`);
+  if (e.cambia.length) out.push(`cambia ${e.cambia.map((x) => `${x.celda} a «${String(x.despues).slice(0, 60)}»`).join(', ')}`);
+  return out.join('; ');
+}
+
+/** Efecto de un cambio para la pantalla: celdas que arregla y que rompe, y si no se pudo comprobar. */
+const efectoPublico = (e) => ({
+  arregla: e.arregla.map((x) => ({ hoja: x.hoja, celda: x.celda, rotulo: x.rotulo })),
+  rompe: e.rompe.map((x) => ({ hoja: x.hoja, celda: x.celda, rotulo: x.rotulo })),
+  cambia: e.cambia.map((x) => ({ hoja: x.hoja, celda: x.celda, rotulo: x.rotulo, despues: x.despues })),
+  dudoso: e.dudoso,
+});
+
 /**
- * @param {{ esquema: import('./esquema.mjs').Esquema, ruta: string, hoja: string, celda: string }} p
- *   hoja/celda: la celda del control (la que muestra el aviso)
+ * @param {{ plantilla?: any, esquema: import('./esquema.mjs').Esquema, ruta: string, hoja: string, celda: string }} p
+ *   hoja/celda: la celda del control (la que muestra el aviso). Con la plantilla, cada propuesta se comprueba
+ *   con las fórmulas de la ficha (impacto.mjs): qué controles arregla y cuáles rompería.
  */
-export async function proponerAjuste({ esquema, ruta, hoja, celda }) {
+export async function proponerAjuste({ plantilla = null, esquema, ruta, hoja, celda }) {
   const actuales = await leerHojas(ruta, esquema.hojas);
+  const ctx = plantilla ? await contextoDe({ plantilla, esquema, ruta }) : null;
   const valor = (h, c) => actuales.get(h)?.get(c);
   const formula = (h, c) => actuales.get(h)?.formula?.(c);
   const alerta = valor(hoja, celda);
@@ -149,14 +175,18 @@ export async function proponerAjuste({ esquema, ruta, hoja, celda }) {
     const k = `${par.hoja}!${celdaLado}`;
     if (formula(par.hoja, celdaLado) || !ingreso.has(k)) continue;
     const campo = ingreso.get(k);
+    const nuevo = Math.round(otroValor * 100) / 100;
+    const e = ctx ? efectos(ctx, new Map([[k, nuevo]])) : null;
+    const efecto = e && !e.dudoso ? resumenEfecto(e) : '';
     return {
       tipo: 'directo',
       hoja: par.hoja,
       celda: celdaLado,
       nombre: campo.etiqueta ?? campo.nombre ?? '',
       actual: valor(par.hoja, celdaLado) ?? null,
-      valor: Math.round(otroValor * 100) / 100,
-      motivo: `${celdaLado} (${valor(par.hoja, celdaLado) ?? 'vacía'}) debe ser igual a ${desc(lado === par.izq ? par.der : par.izq)} = ${Math.round(otroValor * 100) / 100}.`,
+      valor: nuevo,
+      motivo: `${celdaLado} (${valor(par.hoja, celdaLado) ?? 'vacía'}) debe ser igual a ${desc(lado === par.izq ? par.der : par.izq)} = ${nuevo}.${efecto ? ` Con ese valor: ${efecto}.` : ''}`,
+      ...(e ? { efecto: efectoPublico(e) } : {}),
     };
   }
 
@@ -209,6 +239,24 @@ export async function proponerAjuste({ esquema, ruta, hoja, celda }) {
           pruebas: [r(x.actual - 0.01), r(x.actual + 0.01), r(x.actual - 0.02), r(x.actual + 0.02)],
         };
       });
+    // Con las fórmulas de la ficha se busca la prueba que hace cuadrar el control sin romper otro: si la
+    // hay, se propone tal cual (ya no hace falta probar en la ficha abierta).
+    if (ctx)
+      for (const c of candidatos)
+        for (const v of c.pruebas) {
+          const e = efectos(ctx, new Map([[`${c.hoja}!${c.celda}`, v]]));
+          if (e.dudoso || e.rompe.length || !e.arregla.some((x) => x.hoja === hoja && x.celda === celda)) continue;
+          return {
+            tipo: 'directo',
+            hoja: c.hoja,
+            celda: c.celda,
+            nombre: c.nombre,
+            actual: c.actual,
+            valor: v,
+            motivo: `${desc(par.izq)} y ${desc(par.der)} difieren en ${Math.abs(dif).toFixed(2)} por redondeo. Comprobado con las fórmulas de la ficha: con ${c.celda} = ${v.toLocaleString('es-PE')} ${resumenEfecto(e)}, sin romper otro control.`,
+            efecto: efectoPublico(e),
+          };
+        }
     if (candidatos.length)
       return {
         tipo: 'probar',
@@ -224,6 +272,14 @@ export async function proponerAjuste({ esquema, ruta, hoja, celda }) {
       motivo: `${desc(par.izq)} = ${a.toLocaleString('es-PE')} y ${desc(par.der)} = ${b.toLocaleString('es-PE')}: difieren en ${Math.abs(dif).toFixed(2)} por redondeo, pero no hay un monto de ingreso del que dependan para ajustarlo; ajusta en un céntimo uno de los montos que suman.`,
     };
   const constante = (x) => /^-?[\d.]+$/.test(x.trim());
+  // Ningún dato lo arregla: se busca qué monto explica la diferencia (un lado lo suma y el otro no).
+  // Si no, qué celdas vacías faltan para que cuadre.
+  if (ctx) {
+    const d = constante(par.der) ? null : diagnosticarControl({ ctx, comparar: (h, c) => comparacion(formula, h, c), par, hoja, celda, a, b });
+    if (d) return { tipo: 'ninguno', ...d };
+    const p = explicarPendientes({ ctx, par, a, b, constante: constante(par.der) });
+    if (p) return { tipo: 'ninguno', ...p };
+  }
   return {
     tipo: 'ninguno',
     motivo: constante(par.der)
@@ -247,12 +303,29 @@ const fmt = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v === un
  * Propuesta de la IA para un control que no cuadra: explica por qué y propone cambios en celdas de ingreso,
  * con su razón. Se le da el camino de fórmulas desde el control hasta las celdas que llena el usuario, con
  * sus valores y rótulos, y lo que dicen los documentos para esas celdas. Cada cambio se valida contra la
- * regla de su celda; los que no son celdas de ingreso se descartan. No escribe nada.
- * @param {{ esquema, ruta, hoja, celda, mensaje?: string, proveedor, modelo?, ficha: string,
+ * regla de su celda; los que no son celdas de ingreso se descartan. Con la plantilla, la IA sabe qué otros
+ * controles mueve cada celda y cada propuesta se comprueba con las fórmulas (qué arregla y qué rompería).
+ * No escribe nada.
+ * @param {{ plantilla?, esquema, ruta, hoja, celda, mensaje?: string, proveedor, modelo?, ficha: string,
  *   documentos?: Map<string, { valor, archivo, cita }[]> }} p   documentos: id de campo → valores de los archivos
  */
-export async function ajusteConIA({ esquema, ruta, hoja, celda, mensaje = '', proveedor, modelo, ficha, documentos = new Map() }) {
+export async function ajusteConIA({ plantilla = null, esquema, ruta, hoja, celda, mensaje = '', proveedor, modelo, ficha, documentos = new Map() }) {
   const actuales = await leerHojas(ruta, esquema.hojas);
+  const ctx = plantilla ? await contextoDe({ plantilla, esquema, ruta }) : null;
+  /** Otros controles y decisiones que mueve una celda de ingreso, con su estado (para que la IA no rompa otros). */
+  const mueve = (k) => {
+    if (!ctx) return '';
+    const otros = [...ctx.mapa.alcance(k).keys()]
+      .filter((x) => x !== `${hoja}!${celda}`)
+      .map((x) => ctx.mapa.nodos.get(x))
+      .filter((n) => n && ctx.visible(n))
+      .slice(0, 4)
+      .map((n) => {
+        const v = ctx.guardado(n.hoja, n.celda);
+        return `${n.hoja === hoja ? '' : `${n.hoja}!`}${n.celda} (${avisa(v) ? 'no cuadra' : 'ok'})`;
+      });
+    return otros.length ? ` | también mueve: ${otros.join(', ')}` : '';
+  };
   const valor = (h, c) => actuales.get(h)?.get(c);
   const formula = (h, c) => actuales.get(h)?.formula?.(c);
   const ingreso = new Map([...esquema.porId.values()].filter((c) => c.celda).map((c) => [`${c.hoja ?? esquema.hoja}!${c.celda}`, c]));
@@ -288,7 +361,7 @@ export async function ajusteConIA({ esquema, ruta, hoja, celda, mensaje = '', pr
       } else if (ingreso.has(k) && ingresos.length < MAX_INGRESO) {
         const campo = ingreso.get(k);
         const docs = (documentos.get(campo.id) ?? []).slice(0, 3).map((d) => `${fmt(d.valor)} en ${d.archivo}${d.cita ? ` («${String(d.cita).slice(0, 80)}»)` : ''}`);
-        ingresos.push({ campo, linea: `${campo.id} | ${campo.etiqueta ?? ''}${campo.fila_texto ? ` (fila: ${campo.fila_texto})` : ''} | actual: ${fmt(v)}${docs.length ? ` | documentos: ${docs.join('; ')}` : ''}` });
+        ingresos.push({ campo, linea: `${campo.id} | ${campo.etiqueta ?? ''}${campo.fila_texto ? ` (fila: ${campo.fila_texto})` : ''} | actual: ${fmt(v)}${docs.length ? ` | documentos: ${docs.join('; ')}` : ''}${mueve(k)}` });
       }
     }
     nivel = sig;
@@ -303,10 +376,11 @@ export async function ajusteConIA({ esquema, ruta, hoja, celda, mensaje = '', pr
     'Celdas calculadas de las que depende (celda = valor | fórmula | rótulo de la fila):',
     ...nodos,
     '',
-    'Celdas de ingreso (las que llena el usuario) de las que depende: id | qué es | valor actual | lo que dicen los documentos:',
+    'Celdas de ingreso (las que llena el usuario) de las que depende: id | qué es | valor actual | lo que dicen los documentos | otros controles que también mueve:',
     ...ingresos.map((x) => x.linea),
     '',
     'Explica por qué no cuadra y qué hay que cambiar para que cuadre. Propón cambios SOLO en celdas de ingreso de la lista, con el id tal cual.',
+    ...(ctx ? ['Una celda que "también mueve" otros controles en "ok" puede descuadrarlos: prefiere cambios que no rompan lo que hoy cuadra y, si no hay otra opción, dilo en la explicación. Cada propuesta se comprobará con las fórmulas de la ficha.'] : []),
     'Usa los valores de los documentos cuando existan. No inventes montos: si el valor correcto no se puede saber con lo que hay, no lo propongas y dilo en la explicación (qué tendría que revisar o completar el formulador).',
     'Responde con este JSON: {"explicacion": "<2 a 5 oraciones claras, para el formulador>", "propuestas": [{"celda": "<id de la lista>", "valor": <número o texto>, "razon": "<por qué este valor, 1-2 oraciones>"}]}',
   ]
@@ -326,7 +400,12 @@ export async function ajusteConIA({ esquema, ruta, hoja, celda, mensaje = '', pr
     const v = validar(campo, p.valor);
     if (!v.ok) continue;
     const h = campo.hoja ?? esquema.hoja;
-    propuestas.push({ hoja: h, celda: campo.celda, nombre: campo.etiqueta ?? '', actual: valor(h, campo.celda) ?? null, valor: v.valor, razon: String(p.razon ?? '').slice(0, 400) });
+    const prop = { hoja: h, celda: campo.celda, nombre: campo.etiqueta ?? '', actual: valor(h, campo.celda) ?? null, valor: v.valor, razon: String(p.razon ?? '').slice(0, 400) };
+    // Comprobación con las fórmulas de la ficha: qué arregla y qué rompería este cambio solo.
+    if (ctx) prop.efecto = efectoPublico(efectos(ctx, new Map([[`${h}!${campo.celda}`, v.valor]])));
+    propuestas.push(prop);
   }
-  return { explicacion: String(r.explicacion ?? '').slice(0, 1500), propuestas };
+  // Y todos juntos (lo que hace "Aplicar todo").
+  const conjunto = ctx && propuestas.length > 1 ? efectoPublico(efectos(ctx, new Map(propuestas.map((p) => [`${p.hoja}!${p.celda}`, p.valor])))) : null;
+  return { explicacion: String(r.explicacion ?? '').slice(0, 1500), propuestas, ...(conjunto ? { conjunto } : {}) };
 }

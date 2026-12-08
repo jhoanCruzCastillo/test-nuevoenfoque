@@ -150,6 +150,172 @@ h3 {
   font-size: 12.5px;
 }
 
+.card.decide {
+  border-color: var(--ai-line);
+}
+
+.card.decide h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ai-strong);
+}
+
+.redo {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid var(--ai-line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ai-strong);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.redo:hover {
+  background: var(--ai-soft);
+}
+
+.redo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lead {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.esc {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #16a34a;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+.esc.bad {
+  border-left-color: var(--danger);
+}
+
+.esc.now {
+  background: var(--ai-soft);
+}
+
+.esc summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  cursor: pointer;
+}
+
+.esc-t {
+  font-weight: 600;
+}
+
+.esc-r {
+  color: var(--muted);
+}
+
+.esc.bad .esc-r {
+  color: var(--danger);
+}
+
+.tag {
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--ai);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.esc-ops {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.esc-ops li.mine {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lbl {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.step strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.steps li.alert strong {
+  color: var(--danger);
+}
+
+.cell {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11.5px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cell:hover {
+  border-color: var(--ai-line);
+  background: var(--ai-soft);
+}
+
+.also {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.card .note {
+  margin-top: 8px;
+}
+
 .ask {
   display: flex;
   align-items: center;

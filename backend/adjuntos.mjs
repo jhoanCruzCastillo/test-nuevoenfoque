@@ -191,7 +191,32 @@ export class Adjuntos {
     return rec;
   }
 
-  async extraer(idExcel, rec, tipo) {
+  /**
+   * Vuelve a leer un archivo cuya lectura falló (estado "error"): se extrae el texto de nuevo y, si sale, se
+   * analiza como uno recién subido. Devuelve false si el archivo no está en error.
+   */
+  async releer(idExcel, id) {
+    const a = await this.cambiar(idExcel, (lista) => {
+      const x = lista.find((r) => r.id === id);
+      if (!x || x.estado !== 'error') return null;
+      Object.assign(x, { estado: 'procesando', error: null });
+      return x;
+    });
+    if (!a) return false;
+    const tipo = Adjuntos.tipo(a.ext);
+    if (tipo?.lectura === 'texto') this.extraer(idExcel, a, tipo).catch(() => {});
+    else {
+      const listo = await this.cambiar(idExcel, (lista) => {
+        const x = lista.find((r) => r.id === id);
+        if (x) x.estado = 'listo';
+        return x;
+      });
+      if (listo) this.alListo?.(idExcel, listo);
+    }
+    return true;
+  }
+
+  async extraer(idExcel, rec, tipo, intento = 1) {
     const t0 = Date.now();
     let cambio;
     try {
@@ -227,6 +252,12 @@ export class Adjuntos {
         console.log(`[adjuntos] ${rec.nombre}: ${texto.length} caracteres de texto (${Date.now() - t0} ms)`);
       }
     } catch (e) {
+      // Una falla del conversor suele ser pasajera (Collabora ocupado o reiniciándose): se intenta otra vez.
+      if (intento < 2) {
+        console.warn(`[adjuntos] ${rec.nombre}: ${e.message}; se vuelve a leer en 5 s`);
+        await new Promise((r) => setTimeout(r, 5000));
+        return this.extraer(idExcel, rec, tipo, intento + 1);
+      }
       cambio = { estado: 'error', error: `No se pudo leer el contenido: ${e.message}` };
       console.warn(`[adjuntos] ${rec.nombre}:`, e.message);
     }

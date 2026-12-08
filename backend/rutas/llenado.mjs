@@ -10,6 +10,8 @@
 //                                          con su razón (ajuste.mjs → ajusteConIA); no escribe nada
 //   GET  /api/files/:id/llenado/celda      ?hoja&celda&desde: valor guardado de una celda, esperando el guardado
 //                                          posterior a `desde` (para probar un ajuste en la ficha abierta)
+//   GET  /api/files/:id/llenado/impacto    ?hoja&celda: qué decisiones y controles del formato mueve un campo y,
+//                                          si es una lista, qué provoca cada opción (impacto.mjs)
 //   POST /api/files/:id/llenado/registro   registro de un llenado hecho en el editor: el servidor espera a que
 //                                          Collabora guarde, relee las celdas y anota las que no quedaron bien
 //
@@ -19,8 +21,11 @@
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { readJsonBody, sendJson } from '../http.mjs';
-import { esquemaDe } from '../llenado/esquema.mjs';
+import { esquemaListo } from '../llenado/tipos.mjs';
 import { ajusteConIA, proponerAjuste } from '../llenado/ajuste.mjs';
+import { consecuenciasDeOpciones, contextoDe, impactoDeCampo } from '../llenado/impacto.mjs';
+import { bloquesDeCeldas } from '../llenado/dependencias.mjs';
+import { mapaDe } from '../llenado/mapa.mjs';
 import { armarPropuesta } from '../llenado/propuesta.mjs';
 import { revisarFicha } from '../llenado/revision.mjs';
 import { iguales } from '../llenado/valores.mjs';
@@ -44,18 +49,21 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
   async function propuesta(res, idExcel) {
     const plantilla = plantillaDe(idExcel);
     if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
-    const esquema = esquemaDe(plantilla);
+    const esquema = await esquemaListo(plantilla);
     let actuales = new Map();
     try {
       actuales = await leerHojas(rutaExcel(idExcel), esquema.hojas);
     } catch (e) {
       console.warn('[llenado] no se pudieron leer los valores actuales:', e.message);
     }
+    const mapa = await mapaDe(plantilla, esquema);
     const p = await armarPropuesta({
       esquema,
       adjuntos: await adjuntos.listar(idExcel),
       datosDe: (id) => analizador.datos(idExcel, id),
       actuales,
+      decisivas: mapa.prioridad,
+      calculan: mapa.calculan,
     });
     // Celdas con formato Texto: el editor las teclea sin el apóstrofo que conserva los ceros a la izquierda
     // (en ellas Calc lo guardaría como parte del valor).
@@ -65,6 +73,16 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     } catch (e) {
       console.warn('[llenado] no se pudieron leer los formatos de celda:', e.message);
     }
+    // Campos que deciden el camino de la ficha: qué provoca cada opción (se muestra al elegir).
+    const decisivos = p.campos.filter((c) => c.decide);
+    if (decisivos.length)
+      try {
+        const ctx = await contextoDe({ plantilla, esquema, ruta: rutaExcel(idExcel) });
+        const r = consecuenciasDeOpciones(ctx, decisivos.map((c) => ({ hoja: c.hoja, celda: c.celda, opciones: c.opciones.map((o) => o.valor) })));
+        decisivos.forEach((c, i) => c.opciones.forEach((o, j) => r[i][j] && (o.consecuencia = r[i][j])));
+      } catch (e) {
+        console.warn('[llenado] consecuencias de las opciones:', e.message);
+      }
     return sendJson(res, 200, p);
   }
 
@@ -72,7 +90,7 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     const plantilla = plantillaDe(idExcel);
     if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
     try {
-      return sendJson(res, 200, await revisarFicha({ plantilla, esquema: esquemaDe(plantilla), ruta: rutaExcel(idExcel) }));
+      return sendJson(res, 200, await revisarFicha({ plantilla, esquema: await esquemaListo(plantilla), ruta: rutaExcel(idExcel) }));
     } catch (e) {
       console.warn('[revision]', e.message);
       return sendJson(res, 500, { error: 'No se pudo leer la ficha para revisarla' });
@@ -116,11 +134,30 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     const plantilla = plantillaDe(idExcel);
     if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
     const body = await readJsonBody(req);
-    const esquema = esquemaDe(plantilla);
-    const bloques = bloquesDe(esquema, { numeral: String(body.numeral ?? ''), hoja: String(body.hoja ?? esquema.hoja), fila: Number(body.fila) || 0 });
+    const esquema = await esquemaListo(plantilla);
+    const propios = bloquesDe(esquema, { numeral: String(body.numeral ?? ''), hoja: String(body.hoja ?? esquema.hoja), fila: Number(body.fila) || 0 });
+    // Celdas de las que depende el punto (las que muestra "Por qué"): se busca también en sus bloques, primero
+    // en los de las que están vacías. Un error suele mostrarse en un numeral y nacer en otro (o en un anexo).
+    const entradas = (Array.isArray(body.entradas) ? body.entradas : [])
+      .filter((e) => e && typeof e.hoja === 'string' && /^[A-Z]{1,3}\d+$/.test(String(e.celda ?? '')))
+      .slice(0, 12)
+      .map((e) => ({ hoja: e.hoja, celda: String(e.celda), nombre: String(e.nombre ?? '').slice(0, 120), filaRotulo: e.filaRotulo ? String(e.filaRotulo).slice(0, 80) : null, falta: e.valor === null || e.valor === undefined || e.valor === '' || !!e.falta }));
+    const vacias = entradas.filter((e) => e.falta);
+    // Si faltan datos, se buscan donde faltan (no donde ya hay datos) y luego en el numeral donde se ve el
+    // punto; si no falta ninguno, primero el numeral y luego donde están los datos de los que depende.
+    const bloques = [
+      ...new Set(vacias.length ? [...bloquesDeCeldas(esquema, vacias), ...propios] : [...propios, ...bloquesDeCeldas(esquema, entradas)]),
+    ].slice(0, 4);
     if (!bloques.length) return sendJson(res, 400, { error: 'No se sabe a qué parte de la ficha corresponde este punto.' });
     const titulo = body.numeral ? `numeral ${body.numeral}${body.titulo ? ` (${body.titulo})` : ''}` : String(body.titulo ?? body.hoja ?? '');
-    const foco = `la revisión de la ficha marca en el ${titulo}${body.celda ? `, celda ${body.celda}` : ''}: «${String(body.mensaje ?? 'falta llenar').slice(0, 300)}».`;
+    const describir = (e) => `«${e.nombre || e.celda}»${e.filaRotulo ? ` de la fila «${e.filaRotulo}»` : ''} (${e.hoja}, celda ${e.celda})`;
+    const foco =
+      `la revisión de la ficha marca en el ${titulo}${body.celda ? `, celda ${body.celda}` : ''}: «${String(body.mensaje ?? 'falta llenar').slice(0, 300)}».` +
+      (vacias.length
+        ? ` Lo causa que faltan estos datos, de los que depende: ${vacias.slice(0, 6).map(describir).join('; ')}. Búscalos en el documento; si son de una tabla, devuelve la fila con sus datos de identificación (nombre, tipo…) para ubicarla, aunque ya se haya leído antes.`
+        : entradas.length
+          ? ` Depende de: ${entradas.slice(0, 6).map(describir).join('; ')}.`
+          : '');
     try {
       return sendJson(res, 200, await analizador.buscar(idExcel, bloques, foco));
     } catch (e) {
@@ -136,9 +173,23 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     const celda = String(q.get('celda') ?? '').toUpperCase();
     if (!hoja || !/^[A-Z]+\d+$/.test(celda)) return sendJson(res, 400, { error: 'Falta la celda' });
     try {
-      return sendJson(res, 200, await proponerAjuste({ esquema: esquemaDe(plantilla), ruta: rutaExcel(idExcel), hoja, celda }));
+      return sendJson(res, 200, await proponerAjuste({ plantilla, esquema: await esquemaListo(plantilla), ruta: rutaExcel(idExcel), hoja, celda }));
     } catch (e) {
       console.warn('[llenado] ajuste:', e.message);
+      return sendJson(res, 500, { error: 'No se pudo leer la ficha' });
+    }
+  }
+
+  async function impacto(res, idExcel, q) {
+    const plantilla = plantillaDe(idExcel);
+    if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
+    const hoja = q.get('hoja');
+    const celda = String(q.get('celda') ?? '').toUpperCase();
+    if (!hoja || !/^[A-Z]+\d+$/.test(celda)) return sendJson(res, 400, { error: 'Falta la celda' });
+    try {
+      return sendJson(res, 200, await impactoDeCampo({ plantilla, esquema: await esquemaListo(plantilla), ruta: rutaExcel(idExcel), hoja, celda }));
+    } catch (e) {
+      console.warn('[llenado] impacto:', e.message);
       return sendJson(res, 500, { error: 'No se pudo leer la ficha' });
     }
   }
@@ -161,7 +212,8 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     }
     try {
       const r = await ajusteConIA({
-        esquema: esquemaDe(plantilla),
+        plantilla,
+        esquema: await esquemaListo(plantilla),
         ruta: rutaExcel(idExcel),
         hoja: String(body.hoja),
         celda: celdaCtl,
@@ -302,6 +354,7 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     if (parts.length === 5 && parts[4] === 'buscar' && req.method === 'POST') return buscar(req, res, idExcel);
     if (parts.length === 5 && parts[4] === 'ajuste' && req.method === 'GET') return ajuste(res, idExcel, q);
     if (parts.length === 5 && parts[4] === 'celda' && req.method === 'GET') return celda(res, idExcel, q);
+    if (parts.length === 5 && parts[4] === 'impacto' && req.method === 'GET') return impacto(res, idExcel, q);
     if (parts.length === 5 && parts[4] === 'ajuste-ia' && req.method === 'POST') return ajusteIA(req, res, idExcel);
     if (parts.length === 5 && parts[4] === 'revision' && req.method === 'GET') return revision(res, idExcel);
     if (parts.length === 5 && parts[4] === 'registro' && req.method === 'POST') return registro(req, res, idExcel);

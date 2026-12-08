@@ -71,6 +71,8 @@ export class ChatSession implements OnDestroy {
         {
           campo: campo?.id,
           seccion: campo?.seccion,
+          hoja: campo?.hoja,
+          celda: campo?.celda,
           archivo: this.attachments.excelId ?? undefined,
           mensajes,
         },

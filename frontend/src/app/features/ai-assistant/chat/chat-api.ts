@@ -1,3 +1,4 @@
+import { checkAccess } from '../../../core/access';
 import { assistantApi } from '../assistant-api';
 import { Fuente, Mensaje } from '../models';
 
@@ -10,6 +11,9 @@ export interface ChatRequest {
   campo?: string;
   seccion?: string;
   archivo?: string; // id del Excel abierto: la IA recibe sus archivos adjuntos
+  /** Hoja y celda del campo: con el Excel abierto, la IA recibe lo que ese campo decide y mueve. */
+  hoja?: string;
+  celda?: string;
   mensajes: Pick<Mensaje, 'rol' | 'texto'>[];
 }
 
@@ -19,12 +23,14 @@ export async function* streamChat(
   req: ChatRequest,
   signal: AbortSignal,
 ): AsyncGenerator<ChatEvent> {
-  const r = await fetch(assistantApi.chat(plantilla), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(req),
-    signal,
-  });
+  const r = checkAccess(
+    await fetch(assistantApi.chat(plantilla), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req),
+      signal,
+    }),
+  );
   if (!r.ok || !r.body) {
     const j = await r.json().catch(() => ({}));
     throw new Error(j.error || `Error ${r.status}`);

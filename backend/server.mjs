@@ -13,6 +13,7 @@ import httpProxy from 'http-proxy';
 import { initSheetPassword, lockFormulas } from './xlsx-lock.mjs';
 import { mostrarFilasEn } from './xlsx-filas.mjs';
 import { readJsonBody, sendJson } from './http.mjs';
+import { crearAcceso } from './acceso.mjs';
 import { crearProveedor, registrarUsoEn } from './ia.mjs';
 import { Registro } from './conocimiento/registro.mjs';
 import { rutasPlantillas } from './rutas/plantillas.mjs';
@@ -20,6 +21,8 @@ import { Adjuntos } from './adjuntos.mjs';
 import { rutasAdjuntos } from './rutas/adjuntos.mjs';
 import { rutasLlenado } from './rutas/llenado.mjs';
 import { Analizador } from './llenado/analizador.mjs';
+import { esquemaListo } from './llenado/tipos.mjs';
+import { impactoDeCampo, textoDeImpacto } from './llenado/impacto.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const env = process.env;
@@ -61,6 +64,8 @@ function loadSecret() {
   }
 }
 const SECRET = loadSecret();
+// Código de acceso compartido (vacío = sin código). Ver acceso.mjs.
+const acceso = crearAcceso({ codigo: env.ACCESS_CODE, secreto: SECRET, dias: Number(env.ACCESS_DIAS) || 30 });
 // Contraseña de protección de hojas. Vacía = aleatoria: nadie puede quitar la protección
 // desde el editor (las fórmulas quedan bloqueadas siempre).
 initSheetPassword(env.SHEET_PASSWORD || '');
@@ -331,6 +336,23 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, collabora: await collaboraOk() });
   }
 
+  // Código de acceso: /api/acceso para entrar y salir; todo lo demás de la API lo exige.
+  if (parts[1] === 'acceso' && parts.length === 2) {
+    if (method === 'GET') return sendJson(res, 200, acceso.estado(req));
+    if (method === 'POST') {
+      const body = await readJsonBody(req, 4096);
+      const r = acceso.entrar(req, res, body?.codigo);
+      if (r.status !== 200) await new Promise((ok) => setTimeout(ok, 600)); // frena los intentos a ciegas
+      return sendJson(res, r.status, r.body);
+    }
+    if (method === 'DELETE') {
+      acceso.salir(res);
+      return sendJson(res, 200, { ok: true });
+    }
+    return sendJson(res, 405, { error: 'Método no permitido' });
+  }
+  if (!acceso.permite(req, res)) return sendJson(res, 401, { error: 'Hace falta el código de acceso.', acceso: true });
+
   if (parts[1] === 'plantillas') return manejarPlantillas(req, res, parts);
 
   if (parts[1] !== 'files') return sendJson(res, 404, { error: 'No encontrado' });
@@ -550,6 +572,14 @@ const manejarPlantillas = rutasPlantillas({
   proveedor,
   maxChats: Number(env.IA_MAX_SIMULTANEOS) || 3,
   adjuntosParaIa: async (idExcel) => (findFile(idExcel) ? adjuntos.paraIa(idExcel) : []),
+  // Lo que decide y mueve el campo en la ficha abierta, para que la IA conozca sus consecuencias.
+  impactoPara: async (idExcel, campo) => {
+    const f = findFile(idExcel);
+    const plantilla = plantillaDe(idExcel);
+    if (!f || !plantilla || !campo?.hoja || !campo.celda) return '';
+    const im = await impactoDeCampo({ plantilla, esquema: await esquemaListo(plantilla), ruta: filePath(f), hoja: campo.hoja, celda: campo.celda });
+    return textoDeImpacto(im);
+  },
 });
 
 // Archivos subidos antes de que existieran las plantillas: reconocerlos una vez, en segundo plano.
@@ -647,6 +677,7 @@ server.requestTimeout = 0; // subidas grandes y WebSocket largos
 server.listen(PORT, HOST, () => {
   console.log(`[app] escuchando en ${HOST}:${PORT}`);
   console.log(`[app] STORAGE_DIR=${STORAGE_DIR}  COLLABORA_URL=${COLLABORA_URL}  WOPI_BASE=${WOPI_BASE}`);
+  console.log(`[app] código de acceso: ${acceso.requerido ? 'activo' : 'desactivado (ACCESS_CODE vacío)'}`);
 });
 
 // SIGTERM (redeploy en Railway / `arrancar.sh --stop` en Rise): terminar escrituras y salir.

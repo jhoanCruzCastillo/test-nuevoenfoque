@@ -36,7 +36,12 @@ export class Plantilla {
     this.mostrarFilas = m.mostrarFilas ?? [];
     this.firmaVisibles = this.mostrarFilas.length ? JSON.stringify(this.mostrarFilas.map(({ hoja, filas }) => [hoja, filas])) : null;
     this.omitidos = this.quitarOcultos();
-    this.campoPorId = new Map(this.campos.map((c) => [c.id, c]));
+    // Campos de la guía: los de la hoja principal y los fijos de los anexos, cada uno con su hoja.
+    this.camposGuia = [
+      ...this.campos.map((c) => ({ ...c, hoja: m.hojaPrincipal })),
+      ...this.anexos.hojas.flatMap((h) => h.campos.map((c) => ({ ...c, hoja: h.hoja }))),
+    ];
+    this.campoPorId = new Map(this.camposGuia.map((c) => [c.id, c]));
     this.seccionPorId = new Map(this.secciones.map((s) => [s.id, s]));
     this.textos = new Map(
       this.secciones.map((s) => {
@@ -102,11 +107,37 @@ export class Plantilla {
 
   /** Lo que necesita el navegador para marcar campos y mostrar la guía. */
   guia() {
+    // Los bloques de los anexos van como numerales (sin texto del instructivo) para titular sus campos.
+    const ids = new Set(this.secciones.map((s) => s.id));
+    const deAnexos = [];
+    for (const h of this.anexos.hojas)
+      for (const b of [{ id: h.codigo, titulo: h.titulo }, ...(h.bloques ?? [])]) {
+        if (!b.id || ids.has(b.id)) continue;
+        ids.add(b.id);
+        const padre = b.id.includes('.') ? b.id.slice(0, b.id.lastIndexOf('.')) : null;
+        deAnexos.push({ id: b.id, titulo: b.titulo, padre: padre && ids.has(padre) ? padre : null });
+      }
     return {
       ...this.info(),
       hoja: this.manifiesto.hojaPrincipal,
-      secciones: this.secciones.map(({ id, titulo, padre, filaIni, filaFin }) => ({ id, titulo, padre, filaIni, filaFin })),
-      campos: this.campos,
+      secciones: [...this.secciones.map(({ id, titulo, padre, filaIni, filaFin }) => ({ id, titulo, padre, filaIni, filaFin })), ...deAnexos],
+      campos: this.camposGuia,
+      // Tablas de filas variables de los anexos, sin expandir (miles de celdas): el navegador arma un
+      // campo por celda visible con id "<código>!<celda>", el mismo de la propuesta de llenado.
+      tablas: this.anexos.hojas.flatMap((h) =>
+        (h.tablas ?? []).map((t) => ({
+          hoja: h.hoja,
+          codigo: h.codigo,
+          id: t.id,
+          titulo: t.titulo,
+          seccion: t.seccion ?? t.id,
+          nota: t.nota ?? '',
+          filaIni: t.filaIni,
+          filaFin: t.filaFin,
+          ocultas: t.ocultas ?? [],
+          columnas: t.columnas.map(({ col, colFin, nombre, validacion }) => ({ col, colFin: colFin ?? col, nombre, validacion: validacion ?? null })),
+        })),
+      ),
       documentos: this.documentos.map(Biblioteca.publico),
       pendientes: this.biblioteca.pendientes,
     };
@@ -135,7 +166,7 @@ export class Plantilla {
   }
 
   describirCampo(c) {
-    const hoja = this.manifiesto.hojaPrincipal;
+    const hoja = c.hoja ?? this.manifiesto.hojaPrincipal;
     const lineas = [`- Celda: ${c.rango} (hoja ${hoja}), numeral ${c.seccion}`];
     if (c.etiqueta) lineas.push(`- Etiqueta en la fila: ${c.etiqueta}`);
     if (c.columna) lineas.push(`- Encabezado de la columna: ${c.columna}`);
@@ -144,7 +175,36 @@ export class Plantilla {
     if (c.validacion?.tipo === 'numero') lineas.push(`- Regla de validación: ${c.validacion.detalle}`);
     if (c.validacion?.tipo === 'fecha') lineas.push('- Tipo de dato: fecha calendario (dd/mm/aaaa), no un número de periodo');
     if (c.validacion?.ayuda) lineas.push(`- Mensaje de ayuda del formato: ${c.validacion.ayuda}`);
+    if (c.nota) lineas.push(`- Cómo se llena la tabla: ${c.nota}`);
     return lineas.join('\n');
+  }
+
+  /** Campo de la guía por id: un campo fijo o la celda "<código>!<celda>" de una tabla de un anexo. */
+  campoGuia(id) {
+    const fijo = this.campoPorId.get(id);
+    if (fijo) return fijo;
+    const m = /^(.+)!([A-Z]+)(\d+)$/.exec(String(id ?? ''));
+    const h = m && this.anexos.hojas.find((x) => x.codigo === m[1]);
+    if (!h) return null;
+    const fila = Number(m[3]);
+    for (const t of h.tablas ?? []) {
+      const k = t.columnas.find((x) => x.col === m[2]);
+      if (!k || fila < t.filaIni || fila > t.filaFin || t.ocultas?.includes(fila)) continue;
+      const celda = `${m[2]}${fila}`;
+      return {
+        id,
+        hoja: h.hoja,
+        celda,
+        rango: k.colFin && k.colFin !== k.col ? `${celda}:${k.colFin}${fila}` : celda,
+        seccion: t.seccion ?? t.id,
+        etiqueta: `${t.titulo} · fila ${fila - t.filaIni + 1}`,
+        columna: k.nombre,
+        ejemplo: '',
+        validacion: k.validacion ?? null,
+        nota: t.nota ?? '',
+      };
+    }
+    return null;
   }
 
   /**
@@ -152,7 +212,7 @@ export class Plantilla {
    * numeral y fragmentos de normas relevantes a la pregunta.
    */
   contextoChat({ campoId, seccionId, pregunta }) {
-    const campo = campoId ? this.campoPorId.get(campoId) : null;
+    const campo = campoId ? this.campoGuia(campoId) : null;
     const sec = campo?.seccion ?? seccionId ?? null;
     const s = sec ? this.seccionPorId.get(sec) : null;
     const partes = [`## Ficha\n${this.manifiesto.nombre}`];

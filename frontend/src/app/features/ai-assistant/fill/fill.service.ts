@@ -175,11 +175,13 @@ export class FillService {
     this.recarga = window.setTimeout(() => this.load(), ms);
   }
 
-  load() {
+  /** Vuelve a armar la propuesta con lo que traen los archivos; la promesa se cumple al terminar (nunca falla). */
+  load(): Promise<void> {
     const id = this.excel;
-    if (!id || this.progress()) return;
+    if (!id || this.progress()) return Promise.resolve();
     this.loading.set(true);
-    this.http.get<Propuesta>(`/api/files/${encodeURIComponent(id)}/llenado`).subscribe({
+    return new Promise((fin) => this.http.get<Propuesta>(`/api/files/${encodeURIComponent(id)}/llenado`).subscribe({
+      complete: () => fin(),
       next: (p) => {
         if (id !== this.excel) return;
         this.loading.set(false);
@@ -196,7 +198,7 @@ export class FillService {
           nueva[c.id] =
             c.id in previa && previa[c.id]! < c.opciones.length
               ? previa[c.id]!
-              : (c.estado === 'nuevo' && !c.conflicto) || c.opciones[0]?.fuentes.some((f) => f.corrige)
+              : (c.estado === 'nuevo' && !c.conflicto && !c.incompleta) || c.opciones[0]?.fuentes.some((f) => f.corrige)
                 ? 0
                 : null;
         }
@@ -205,8 +207,9 @@ export class FillService {
       error: (e) => {
         this.loading.set(false);
         this.error.set(e.error?.error || 'No se pudo armar la propuesta de llenado.');
+        fin();
       },
-    });
+    }));
   }
 
   isOn(id: string) {

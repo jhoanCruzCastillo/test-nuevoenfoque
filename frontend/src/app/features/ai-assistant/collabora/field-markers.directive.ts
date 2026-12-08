@@ -14,6 +14,7 @@ import {
   collaboraApp,
   isSheetSelected,
   removeCanvasSection,
+  selectedSheet,
   sheetIndex,
   toRange,
 } from './collabora';
@@ -37,7 +38,8 @@ const SPOT_SETTLE_MS = 250;
 const SPOT_WAIT_MS = 4000;
 
 /**
- * Marca en la hoja FICHA los campos que se llenan y avisa al asistente del campo en que se hace clic.
+ * Marca en la hoja que se está viendo (la principal o un anexo) los campos que se llenan y avisa al
+ * asistente del campo en que se hace clic.
  *
  *   <iframe appFieldMarkers …>
  *
@@ -79,7 +81,7 @@ export class FieldMarkers implements OnDestroy {
       this.paint();
     });
     // Collabora pinta las marcas por su cuenta (scroll, zoom, cambio de hoja). Solo hay que volver a
-    // registrarlas si el editor se recargó o la hoja FICHA cambió de posición.
+    // registrarlas si el editor se recargó o se cambió de hoja.
     this.watch = window.setInterval(() => this.paint(), WATCH_MS);
     // Mientras hay un llenado, la hoja se redibuja en cada cuadro para animar los campos.
     effect(() => {
@@ -187,10 +189,10 @@ export class FieldMarkers implements OnDestroy {
 
   private fieldAt(e: MouseEvent): Campo | null {
     const app = this.app;
-    const g = this.guide.guide();
-    if (!app || !g || !isSheetSelected(app, g.hoja)) return null;
+    const hoja = app && this.guide.guide() ? selectedSheet(app) : null;
+    if (!hoja) return null;
     const cell = cellAtPointer(app, e);
-    return cell ? (this.guide.cells().get(`${cell.col},${cell.row}`) ?? null) : null;
+    return cell ? (this.guide.cells().get(`${hoja}|${cell.col},${cell.row}`) ?? null) : null;
   }
 
   /**
@@ -205,16 +207,18 @@ export class FieldMarkers implements OnDestroy {
       this.painted = '';
       return;
     }
-    const part = sheetIndex(app, g.hoja);
+    // Se marcan los campos de la hoja que se está viendo (la principal o un anexo).
+    const hoja = selectedSheet(app);
+    const part = hoja ? sheetIndex(app, hoja) : -1;
     if (part < 0) return;
     const active = this.store.field();
-    const hover = this.hover && this.hover !== active ? this.hover : null;
+    const hover = this.hover && this.hover !== active && this.hover.hoja === hoja ? this.hover : null;
     const state = `${part}|${active?.id}|${hover?.id}`;
     // Si Collabora recreó la sección (recarga del documento), las marcas ya no están.
     if (state === this.painted && sec.sectionProperties.markers.has(MARKS.border)) return;
     this.painted = state;
 
-    const all = g.campos.map(toRange);
+    const all = (this.guide.marks().get(hoja!) ?? []).map(toRange);
     sec.setMarkers(MARKS.fill, all, part, { color: 'rgb(124, 58, 237)', fillOpacity: 0.07 });
     sec.setMarkers(MARKS.border, all, part, { color: 'rgba(124, 58, 237, 0.5)' });
     if (hover) {
@@ -232,10 +236,9 @@ export class FieldMarkers implements OnDestroy {
   }
 
   private drawActive(ctx: CanvasRenderingContext2D) {
-    const g = this.guide.guide();
     const c = this.store.field();
     const app = this.app;
-    if (g && c && app && isSheetSelected(app, g.hoja)) drawActiveField(ctx, app, c);
+    if (c && app && isSheetSelected(app, c.hoja)) drawActiveField(ctx, app, c);
   }
 
   private clear() {

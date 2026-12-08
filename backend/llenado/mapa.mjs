@@ -74,6 +74,23 @@ export function precedentes(f, hoja) {
   return out;
 }
 
+/**
+ * Celdas sueltas (no rangos) con las que la fórmula opera: las que tienen al lado uno de los operadores
+ * `ops`. En ROUND(H70×M70×N70;2), con multiplicar y dividir, son H70, M70 y N70; en IF(H70="";"";1/E70), solo E70.
+ */
+export function operandos(f, hoja, ops = '*/') {
+  const s = sinTextos(f);
+  const out = [];
+  for (const m of s.matchAll(REF)) {
+    if (m[5]) continue;
+    const antes = s.slice(0, m.index).trimEnd().slice(-1);
+    const despues = s.slice(m.index + m[0].length).trimStart().slice(0, 1);
+    if (!(antes && ops.includes(antes)) && !(despues && ops.includes(despues))) continue;
+    out.push([m[1]?.replace(/''/g, "'") ?? m[2] ?? hoja, `${m[3]}${m[4]}`]);
+  }
+  return out;
+}
+
 /** ¿La fórmula puede escribir un aviso? (un literal que suena a aviso, o "X" frente a "OK"). */
 export function esControl(lits, alertas = null) {
   const t = lits.map((l) => l.trim()).filter(Boolean);
@@ -138,6 +155,7 @@ export function armarMapa(libro, { ingreso = new Map(), alertas = null } = {}) {
 
   // 3. Padres de cada nodo: los nodos a los que se llega siguiendo sus precedentes (sin pasar a través de
   //    otro nodo), y las celdas de ingreso de las que depende directamente o por celdas calculadas.
+  const porEntrada = new Map(); // celda de ingreso → nodos que dependen de ella sin otro nodo en medio
   for (const n of nodos.values()) {
     const vistos = new Set([n.key]);
     const padres = new Set();
@@ -161,6 +179,7 @@ export function armarMapa(libro, { ingreso = new Map(), alertas = null } = {}) {
     }
     n.padres = [...padres];
     n.entradas = [...entradas].slice(0, 40);
+    for (const e of entradas) porEntrada.set(e, [...(porEntrada.get(e) ?? []), n.key]);
   }
   for (const n of nodos.values()) for (const p of n.padres) nodos.get(p)?.hijos.push(n.key);
 
@@ -176,8 +195,91 @@ export function armarMapa(libro, { ingreso = new Map(), alertas = null } = {}) {
     }
     return out;
   };
-  return { nodos, ancestros, ingreso };
+
+  /** Nodos que mueve una celda de ingreso, con su distancia (1 = la lee directo o por celdas calculadas). */
+  const alcance = (entrada) => {
+    const out = new Map();
+    let nivel = porEntrada.get(entrada) ?? [];
+    for (let prof = 1; nivel.length && out.size < 60; prof++) {
+      const sig = [];
+      for (const k of nivel) {
+        if (out.has(k)) continue;
+        out.set(k, prof);
+        sig.push(...(nodos.get(k)?.hijos ?? []));
+      }
+      nivel = sig;
+    }
+    return out;
+  };
+
+  // Nivel de cada decisión en su cadena (0 = no depende de otra decisión) y, de ahí, qué celdas de ingreso
+  // se llenan primero: las que alimentan decisiones, de la cadena más alta a la más baja.
+  const nivelDe = new Map();
+  const nivelDecision = (k, pila = new Set()) => {
+    if (nivelDe.has(k)) return nivelDe.get(k);
+    if (pila.has(k)) return 0;
+    pila.add(k);
+    const sobre = (nodos.get(k)?.padres ?? []).filter((p) => esDecisiva(nodos.get(p)));
+    const v = sobre.length ? 1 + Math.max(...sobre.map((p) => nivelDecision(p, pila))) : 0;
+    nivelDe.set(k, v);
+    return v;
+  };
+  const prioridad = new Map(); // celda de ingreso → nivel de la decisión más alta que alimenta
+  for (const n of nodos.values()) {
+    if (!esDecisiva(n) || !n.hijos.length) continue;
+    const v = nivelDecision(n.key);
+    for (const e of n.entradas) if (!(prioridad.get(e) <= v)) prioridad.set(e, v);
+  }
+  /**
+   * Rótulo de una celda en el formato en blanco: el texto fijo más cercano encima (hasta 3 filas, el
+   * encabezado de su columna: «A1.2 Tipo de Inversión») o, si no hay, a su izquierda («A6. PERTINENCIA:»).
+   */
+  const rotulo = (hoja, celda) => {
+    const m = libro.get(hoja);
+    const p = posicion(celda);
+    if (!m || !p.fila) return '';
+    const texto = (c) => {
+      if (m.formulas?.has(c)) return '';
+      const v = m.get(c);
+      return typeof v === 'string' && v.trim().length >= 3 ? v.trim().replace(/\s+/g, ' ').slice(0, 100) : '';
+    };
+    const col = colLetras(p.col);
+    for (let f = p.fila - 1; f >= Math.max(1, p.fila - 3); f--) if (texto(`${col}${f}`)) return texto(`${col}${f}`);
+    for (let c = p.col - 1; c >= 1; c--) if (texto(`${colLetras(c)}${p.fila}`)) return texto(`${colLetras(c)}${p.fila}`);
+    return '';
+  };
+  /**
+   * Columnas de `cols` con las que las fórmulas de una fila calculan (multiplican o dividen por su celda):
+   * en una tabla, los datos sin los que la fila no suma nada (área × costo unitario, cantidad × precio…).
+   * Sale de las fórmulas del formato en blanco, así que vale para cualquier tabla de cualquier ficha.
+   */
+  const porFila = new Map(); // hoja → fila → celdas con fórmula
+  const calculan = (hoja, fila, cols) => {
+    const m = libro.get(hoja);
+    if (!m?.formulas) return [];
+    if (!porFila.has(hoja)) {
+      const idx = new Map();
+      for (const c of m.formulas) {
+        const r = posicion(c).fila;
+        if (!idx.has(r)) idx.set(r, []);
+        idx.get(r).push(c);
+      }
+      porFila.set(hoja, idx);
+    }
+    const propias = new Set(cols.map((c) => `${c}${fila}`));
+    const out = new Set();
+    for (const c of porFila.get(hoja).get(fila) ?? [])
+      for (const [h, ref] of operandos(m.formula(c) ?? '', hoja)) if (h === hoja && propias.has(ref)) out.add(ref.replace(/\d+$/, ''));
+    return cols.filter((c) => out.has(c));
+  };
+  return { nodos, ancestros, ingreso, alcance, prioridad, rotulo, calculan };
 }
+
+/**
+ * ¿El nodo decide el camino de la ficha? Elige entre dos o más textos (IOARR / PROYECTO DE INVERSIÓN) y
+ * no es un control de «OK» / «X».
+ */
+export const esDecisiva = (n) => n?.tipo === 'decision' && n.salidas.length >= 2 && !n.salidas.some((x) => /^ok$/i.test(x));
 
 /** Mapas ya armados, por plantilla (el formato en blanco no cambia mientras corre el servidor). */
 const cache = new Map();
@@ -194,7 +296,14 @@ export function mapaDe(plantilla, esquema) {
     for (const t of esquema.tablas.values())
       for (let f = t.filaIni; f <= t.filaFin; f++)
         for (const col of t.columnas ?? [])
-          ingreso.set(`${t.hoja}!${col.col}${f}`, { id: `${t.id}.${col.col}${f}`, etiqueta: `${t.titulo ?? t.id} · ${col.etiqueta ?? col.col}`, hoja: t.hoja, celda: `${col.col}${f}` });
+          ingreso.set(`${t.hoja}!${col.col}${f}`, {
+            id: `${t.id}.${col.col}${f}`,
+            etiqueta: `${t.titulo ?? t.id} · ${col.nombre ?? col.etiqueta ?? col.col}`,
+            columna: col.nombre ?? col.etiqueta ?? col.col,
+            tabla: t.id,
+            hoja: t.hoja,
+            celda: `${col.col}${f}`,
+          });
     const extra = plantilla.manifiesto?.revision?.alertas ?? [];
     const alertas = extra.length ? new RegExp(extra.join('|'), 'i') : null;
     const p = plantilla.rutaBase

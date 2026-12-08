@@ -101,6 +101,14 @@ export class Editor implements OnDestroy {
       next: (s) => {
         prefs.userId = s.userId;
         this.session.set(s);
+        // Collabora muestra un recorrido de bienvenida (en parte en inglés) la primera vez en cada navegador, y
+        // ui_defaults no lo apaga. Su página se sirve desde este mismo dominio (proxy), así que comparte el
+        // almacenamiento local: se marca como visto antes de abrirla.
+        try {
+          for (const t of ['spreadsheet', 'text', 'presentation', 'drawing']) localStorage.setItem(`${t}.onboardingTourSeen`, 'true');
+        } catch {
+          /* sin almacenamiento local: se verá el recorrido */
+        }
         // Esperar a que los inputs ocultos tengan el token antes de enviar el form al iframe.
         queueMicrotask(() => {
           const f = this.form().nativeElement;

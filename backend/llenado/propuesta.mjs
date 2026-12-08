@@ -12,7 +12,7 @@
 // libres de la tabla, en el orden en que aparecen.
 import { MAESTRO, derivarCronograma } from './cronograma.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
-import { clave, iguales } from './valores.mjs';
+import { clave, iguales, validar } from './valores.mjs';
 
 // `corrige`: el archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda).
 const fuenteDe = (a, d, corrige = false) => ({
@@ -150,14 +150,17 @@ function lugarDeBloque(esquema, b) {
  *   adjuntos: Array<{ id: string, nombre: string, analisis?: any }>,
  *   datosDe: (id: string) => Promise<{ datos: any[], filas?: any[], version?: number } | null>,
  *   actuales: Map<string, Map<string, string|number>>,   hoja → (celda → valor)
+ *   decisivas?: Map<string, number>,   "hoja!celda" → nivel de la decisión del formato que alimenta (mapa.mjs)
+ *   calculan?: (hoja: string, fila: number, cols: string[]) => string[],   columnas con las que calcula una fila (mapa.mjs)
  * }} p
  */
-export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
+export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, decisivas = new Map(), calculan = null }) {
   const porCampo = new Map(); // id → [{ valor, fuentes: [] }]
   const porTabla = new Map(); // id → [{ clave, valores: { col: opciones[] } }] en orden de aparición
   const porControl = new Map(); // id de control → opciones (totales que declaran los documentos)
   const archivos = [];
   const avisos = [];
+  const rechazados = []; // datos que no cumplen la regla deducida de las fórmulas (ver deducida())
   for (const a of adjuntos) {
     const est = a.analisis?.estado ?? null;
     const r = est === 'listo' ? await datosDe(a.id) : null;
@@ -172,7 +175,11 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
     if (!r) continue;
     for (const dato of r.datos ?? []) {
       if (!esquema.porId.has(dato.campo)) continue;
-      const d = enMonto(esquema.porId.get(dato.campo), dato, actuales, avisos);
+      const campo = esquema.porId.get(dato.campo);
+      // Regla deducida de las fórmulas (tipos.mjs): el archivo pudo analizarse antes de tenerla.
+      const ok = deducida(campo, dato.valor, dato.cita, `${campo.celda}`, rechazados);
+      if (!ok) continue;
+      const d = enMonto(campo, ok === true ? dato : { ...dato, valor: ok.valor }, actuales, avisos);
       if (!d) continue;
       const opciones = porCampo.get(d.campo) ?? [];
       agregarOpcion(opciones, d.valor, fuenteDe(a, d, r.corrige));
@@ -200,7 +207,11 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
         let fila = lista.find((x) => x.clave === ks[i] && !usadas.has(x)) ?? masParecida(partes, lista, usadas);
         if (!fila) lista.push((fila = { clave: ks[i], partes, valores: {} }));
         usadas.add(fila);
-        for (const [col, v] of Object.entries(f.valores)) agregarOpcion((fila.valores[col] ??= []), v, fuenteDe(a, f, r.corrige));
+        for (const [col, v] of Object.entries(f.valores)) {
+          const c = tabla.columnas.find((x) => x.col === col);
+          const ok = deducida(c, v, f.cita, `${tabla.titulo ?? tabla.id} · ${c?.nombre ?? col}`, rechazados);
+          if (ok) agregarOpcion((fila.valores[col] ??= []), ok === true ? v : ok.valor, fuenteDe(a, f, r.corrige));
+        }
       });
       porTabla.set(id, lista);
     }
@@ -330,6 +341,10 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
     const ocupadas = new Set([...escritas, ...ocultas]);
     let libre = t.filaIni;
     let sinLugar = 0;
+    // Columnas con las que el formato calcula cada fila (área × costo, cantidad × precio…): una fila sin
+    // alguna de ellas queda en 0 y puede romper fórmulas de otras hojas, así que no se marca sola.
+    const necesarias = calculan?.(t.hoja, t.filaIni, t.columnas.map((c) => c.col)) ?? [];
+    const incompletas = [];
     for (const f of filas) {
       let r = filaDe.get(f.clave);
       if (r === undefined) {
@@ -351,6 +366,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
       const n = r - t.filaIni + 1;
       // Rótulo de la fila para la revisión: el primer texto de la clave (nombre del ambiente, artículo…).
       const etq = t.clave.map((c) => f.valores[c]?.[0]?.valor).find((v) => typeof v === 'string') ?? '';
+      const desde = campos.length;
       for (const col of t.columnas) {
         const opciones = f.valores[col.col];
         if (!opciones) continue;
@@ -373,16 +389,29 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
           { tabla: t.id, filaTabla: n },
         );
       }
+      const faltan = necesarias.filter((col) => !f.valores[col] && vacia(hoja.get(`${col}${r}`)));
+      if (faltan.length && campos.length > desde) {
+        const nombres = faltan.map((col) => t.columnas.find((c) => c.col === col)?.nombre ?? col);
+        for (const c of campos.slice(desde)) c.incompleta = nombres;
+        incompletas.push(`fila ${n}${etq ? ` (${String(etq).slice(0, 50)})` : ''}: falta ${nombres.map((x) => `«${x}»`).join(', ')}`);
+      }
     }
+    if (incompletas.length)
+      avisos.push(
+        `${t.titulo}: ${incompletas.length === 1 ? 'una fila viene incompleta' : `${incompletas.length} filas vienen incompletas`} en tus archivos (${incompletas.slice(0, 4).join('; ')}${incompletas.length > 4 ? '…' : ''}). El formato calcula con ese dato: sin él la fila queda en 0 y puede dar errores en otras partes de la ficha, así que no se marca sola. Complétala o déjala sin llenar.`,
+      );
     if (sinLugar) avisos.push(`${t.titulo}: ${sinLugar} filas no caben (la tabla admite ${t.filaFin - t.filaIni + 1 - ocultas.size}).`);
   }
 
-  // Orden de escritura: hoja principal, luego cada anexo; dentro de cada hoja, de arriba a abajo.
-  const pos = new Map(campos.map((c) => [c.id, esquema.posicion(c)]));
+  // Orden de escritura: primero las celdas que deciden el camino de la ficha (de la decisión más alta a la
+  // más baja: si cambian, cambia lo demás), luego las de `primero`, la hoja principal y cada anexo, de
+  // arriba a abajo.
+  for (const c of campos) if (decisivas.has(`${c.hoja}!${c.celda}`)) c.decide = true;
+  const pos = new Map(campos.map((c) => [c.id, [decisivas.get(`${c.hoja}!${c.celda}`) ?? 1e9, ...esquema.posicion(c)]]));
   campos.sort((a, b) => {
     const x = pos.get(a.id);
     const y = pos.get(b.id);
-    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || x[3] - y[3];
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || x[3] - y[3] || x[4] - y[4];
   });
 
   // Bloques con algún dato (propuesto o ya escrito igual): cada campo sabe su bloque (no basta cortar el
@@ -415,9 +444,29 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales }) {
       porHoja: Object.fromEntries(esquema.hojas.map((h) => [h, campos.filter((c) => c.hoja === h).length])),
     },
     sinDatos,
-    avisos,
+    avisos: rechazados.length
+      ? [
+          ...avisos,
+          `${rechazados.length === 1 ? 'Un dato' : `${rechazados.length} datos`} de tus archivos no se ${rechazados.length === 1 ? 'propone' : 'proponen'} porque ${rechazados.length === 1 ? 'es' : 'son'} texto donde la ficha calcula con un número: ${rechazados.slice(0, 4).join('; ')}${rechazados.length > 4 ? '…' : ''}.`,
+        ]
+      : avisos,
     cuadres,
   };
+}
+
+/**
+ * Un dato frente a la regla deducida de las fórmulas (ver tipos.mjs), que el archivo pudo no tener cuando
+ * se analizó: true si no hay regla deducida o ya la cumple tal cual; { valor } si se ajusta ("2,210,297.43"
+ * → 2210297.43); null si no sirve (un texto donde va un número), y entonces se anota en `rechazados`.
+ */
+function deducida(campo, valor, cita, nombre, rechazados) {
+  if (!campo?.validacion?.inferido) return true;
+  const r = validar(campo, valor, cita);
+  if (!r.ok) {
+    rechazados.push(`${nombre} «${String(valor).slice(0, 40)}»`);
+    return null;
+  }
+  return iguales(r.valor, valor) ? true : { valor: r.valor };
 }
 
 /**

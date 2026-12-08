@@ -32,11 +32,16 @@ export function sheetIndex(app: CollaboraApp, name: string): number {
 }
 
 export function isSheetSelected(app: CollaboraApp, name: string): boolean {
-  const dl = app.map._docLayer;
-  return dl._partNames?.[dl._selectedPart] === name;
+  return selectedSheet(app) === name;
 }
 
-export function toRange(c: Campo): CellRange {
+/** Nombre de la hoja que se está viendo (o null). */
+export function selectedSheet(app: CollaboraApp): string | null {
+  const dl = app.map._docLayer;
+  return dl._partNames?.[dl._selectedPart] ?? null;
+}
+
+export function toRange(c: Pick<Campo, 'fila' | 'col' | 'filaFin' | 'colFin'>): CellRange {
   return { min: { x: c.col - 1, y: c.fila - 1 }, max: { x: c.colFin - 1, y: c.filaFin - 1 } };
 }
 

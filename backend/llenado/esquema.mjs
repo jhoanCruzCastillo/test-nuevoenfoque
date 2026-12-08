@@ -30,7 +30,7 @@
 import { VIRTUALES, celdasDerivadas } from './cronograma.mjs';
 
 /** Sube cuando cambia lo que se extrae (los análisis anteriores quedan desactualizados). */
-export const VERSION_ESQUEMA = 12;
+export const VERSION_ESQUEMA = 13;
 
 const corto = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
 
@@ -192,6 +192,8 @@ export class Esquema {
     let nota = this.notas[c.id] ? ` NOTA: ${this.notas[c.id]}` : '';
     if (c.porcentajeDe)
       nota += ' NOTA: si el documento da el porcentaje y no el monto (p. ej. «GG 10 %»), escribe el porcentaje con su signo ("10 %"): el monto se calcula con la ficha.';
+    // Campos que deciden el camino de la ficha (ver impacto.mjs → consecuenciasDePlantilla).
+    if (this.consecuencias?.has(c.id)) nota += ` ${this.consecuencias.get(c.id)}`;
     return `${c.id} | ${c.seccion} | ${corto(que, 260)} | ${regla(c.validacion)}${nota}`;
   }
 
