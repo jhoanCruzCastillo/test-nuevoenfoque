@@ -170,19 +170,50 @@
       "G!J56": "RENIPRESS del ES de 12 horas con rol Puerta de Entrada al que se referirá con el proyecto (destino 1, normalmente el ES del proyecto).",
       "G!S56": "RENIPRESS del ES de la Zona Sanitaria (destino 2 de la referencia proyectada).",
       "G!AB56": "RENIPRESS del ES del Área Sanitaria (destino 3 de la referencia proyectada).",
-      "O747": "Fecha en que culmina la formulación del PI, como dd/mm/aaaa. Si el documento la escribe en palabras (ej. \"treinta de junio de dos mil veintiséis\"), conviértela (30/06/2026)."
+      "O747": "Fecha en que culmina la formulación del PI, como dd/mm/aaaa. Si el documento la escribe en palabras (ej. \"treinta de junio de dos mil veintiséis\"), conviértela (30/06/2026).",
+      "G!J49": "Vía de acceso al destino 1 (J42) de G2.1 (referencias actuales), no una UPSS (el encabezado de la columna no aplica en esta fila): Pista, Afirmado, Trochas u otros.",
+      "G!N49": "Otra vía de acceso al destino 1 (J42) de G2.1 (referencias actuales), solo si la vía es «otros»: cuál.",
+      "G!J50": "Medio de comunicación con el destino 1 (J42) de G2.1 (referencias actuales), no una UPSS: Radio, Teléfono fijo del ES, Celular del ES o Celular personal.",
+      "G!N50": "Modalidad de traslado al destino 1 (J42) de G2.1 (referencias actuales), no una UPSS: Ambulancia ES, Ambulancia Municipal, Ambulancia SAMU, Transporte público o privado.",
+      "G!S49": "Vía de acceso al destino 2 (S42) de G2.1 (referencias actuales), no una UPSS (el encabezado de la columna no aplica en esta fila): Pista, Afirmado, Trochas u otros.",
+      "G!W49": "Otra vía de acceso al destino 2 (S42) de G2.1 (referencias actuales), solo si la vía es «otros»: cuál.",
+      "G!S50": "Medio de comunicación con el destino 2 (S42) de G2.1 (referencias actuales), no una UPSS: Radio, Teléfono fijo del ES, Celular del ES o Celular personal.",
+      "G!W50": "Modalidad de traslado al destino 2 (S42) de G2.1 (referencias actuales), no una UPSS: Ambulancia ES, Ambulancia Municipal, Ambulancia SAMU, Transporte público o privado.",
+      "G!AC49": "Vía de acceso al destino 3 (AB42) de G2.1 (referencias actuales), no una UPSS (el encabezado de la columna no aplica en esta fila): Pista, Afirmado, Trochas u otros.",
+      "G!AH49": "Otra vía de acceso al destino 3 (AB42) de G2.1 (referencias actuales), solo si la vía es «otros»: cuál.",
+      "G!AC50": "Medio de comunicación con el destino 3 (AB42) de G2.1 (referencias actuales), no una UPSS: Radio, Teléfono fijo del ES, Celular del ES o Celular personal.",
+      "G!AH50": "Modalidad de traslado al destino 3 (AB42) de G2.1 (referencias actuales), no una UPSS: Ambulancia ES, Ambulancia Municipal, Ambulancia SAMU, Transporte público o privado.",
+      "G!J63": "Vía de acceso al destino 1 (J56) de G2.2 (referencias proyectadas), no una UPSS (el encabezado de la columna no aplica en esta fila): Pista, Afirmado, Trochas u otros.",
+      "G!N63": "Otra vía de acceso al destino 1 (J56) de G2.2 (referencias proyectadas), solo si la vía es «otros»: cuál.",
+      "G!J64": "Medio de comunicación con el destino 1 (J56) de G2.2 (referencias proyectadas), no una UPSS: Radio, Teléfono fijo del ES, Celular del ES o Celular personal.",
+      "G!N64": "Modalidad de traslado al destino 1 (J56) de G2.2 (referencias proyectadas), no una UPSS: Ambulancia ES, Ambulancia Municipal, Ambulancia SAMU, Transporte público o privado.",
+      "G!S63": "Vía de acceso al destino 2 (S56) de G2.2 (referencias proyectadas), no una UPSS (el encabezado de la columna no aplica en esta fila): Pista, Afirmado, Trochas u otros.",
+      "G!W63": "Otra vía de acceso al destino 2 (S56) de G2.2 (referencias proyectadas), solo si la vía es «otros»: cuál.",
+      "G!S64": "Medio de comunicación con el destino 2 (S56) de G2.2 (referencias proyectadas), no una UPSS: Radio, Teléfono fijo del ES, Celular del ES o Celular personal.",
+      "G!W64": "Modalidad de traslado al destino 2 (S56) de G2.2 (referencias proyectadas), no una UPSS: Ambulancia ES, Ambulancia Municipal, Ambulancia SAMU, Transporte público o privado.",
+      "G!AC63": "Vía de acceso al destino 3 (AB56) de G2.2 (referencias proyectadas), no una UPSS (el encabezado de la columna no aplica en esta fila): Pista, Afirmado, Trochas u otros.",
+      "G!AH63": "Otra vía de acceso al destino 3 (AB56) de G2.2 (referencias proyectadas), solo si la vía es «otros»: cuál.",
+      "G!AC64": "Medio de comunicación con el destino 3 (AB56) de G2.2 (referencias proyectadas), no una UPSS: Radio, Teléfono fijo del ES, Celular del ES o Celular personal.",
+      "G!AH64": "Modalidad de traslado al destino 3 (AB56) de G2.2 (referencias proyectadas), no una UPSS: Ambulancia ES, Ambulancia Municipal, Ambulancia SAMU, Transporte público o privado.",
+      "J!B17": "Pasos que faltan para el saneamiento físico legal del terreno, con su plazo y el responsable (ej. «inscribir la transferencia en SUNARP a favor del MINSA en 6 meses; responsable: la Oficina de Patrimonio»). No va aquí el documento de arreglo institucional (eso es E15) ni el número de la partida registral (E14).",
+      "J!E23": "Área del terreno en m2, solo el número (ej. 3214.60): la forma y la pendiente no van aquí; el perímetro va en J23."
     },
     "notasNumeral": {
-      "G2.1": "Tabla de referencias ACTUALES. Arriba van los 3 establecimientos de REFERENCIA (destino): su RENIPRESS en J42, S42 y AB42. Las filas 44 a 48 son los establecimientos de ORIGEN que refieren (primero el ES del proyecto y luego sus vinculados): RENIPRESS en C. En cada fila de origen: H = tiempo e I = distancia al destino 1, y J a P marcan con X las UPSS que refiere al destino 1 (J consulta medicina general, K especialidades, L emergencia, M partos, N internamiento, O ecografía, P rayos X); Q-R tiempo y distancia al destino 2 y S a Y sus UPSS; Z-AA tiempo y distancia al destino 3 y AB a AG sus UPSS. Las filas 49-50 son, para cada destino, la vía de acceso, el medio de comunicación y la modalidad de traslado. No pongas los establecimientos de destino en las filas 44-48. Filas 92-101: principales causas de referencia (N°, causa, cantidad).",
-      "G2.2": "Tabla de referencias PROYECTADAS (con el proyecto), armada igual que G2.1: destinos arriba (J56 = ES de 12 horas con rol Puerta de Entrada, normalmente el ES del proyecto; S56 = ES de la zona sanitaria; AB56 = ES del área sanitaria). Las filas 58 a 62 son los establecimientos de ORIGEN que referirán (normalmente los vinculados de G1.3, en ese orden): RENIPRESS en C; por fila H-I tiempo y distancia al destino 1 y J a P las UPSS (X), Q-R y S a Y para el destino 2, Z-AA y AB a AG para el destino 3.",
-      "G2.3": "Cartera de servicios actual: marca X si el establecimiento brinda el servicio (vacío si no). Columna E = el 1er ES de referencia de G2.1 (J42, normalmente la zona sanitaria); columnas F, G, H, I, J = los establecimientos de las filas 58, 59, 60, 61 y 62 de G2.2, en ese orden (normalmente los vinculados de G1.3); K = otro establecimiento (por ejemplo el ES del proyecto si no está en esas columnas).",
+      "G2.1": "Tabla de referencias ACTUALES. Arriba van los 3 establecimientos de REFERENCIA (destino): su RENIPRESS en J42, S42 y AB42. Las filas 44 a 48 son los establecimientos de ORIGEN que refieren (primero el ES del proyecto y luego sus vinculados): RENIPRESS en C. En cada fila de origen: H = tiempo e I = distancia al destino 1, y J a P marcan con X las UPSS que refiere al destino 1 (J consulta medicina general, K especialidades, L emergencia, M partos, N internamiento, O ecografía, P rayos X); Q-R tiempo y distancia al destino 2 y S a Y sus UPSS; Z-AA tiempo y distancia al destino 3 y AB a AG sus UPSS. Las filas 49-50 son, para cada destino, la vía de acceso, el medio de comunicación y la modalidad de traslado. No pongas los establecimientos de destino en las filas 44-48. Filas 92 a 99: principales causas de referencia (N°, causa, cantidad), la primera causa en la fila 92 (la fila 100 es el total, la calcula el formato).",
+      "G2.2": "Tabla de referencias PROYECTADAS (con el proyecto), armada igual que G2.1: destinos arriba (J56 = ES de 12 horas con rol Puerta de Entrada, normalmente el ES del proyecto; S56 = ES de la zona sanitaria; AB56 = ES del área sanitaria). Las filas 58 a 62 son los establecimientos de ORIGEN que referirán (normalmente los vinculados de G1.3, en ese orden): RENIPRESS en C; por fila H-I tiempo y distancia al destino 1 y J a P las UPSS (X), Q-R y S a Y para el destino 2, Z-AA y AB a AG para el destino 3. Debajo de la tabla, por destino, van las vías de acceso (fila 63), los medios de comunicación y la modalidad de traslado (fila 64), cada una con su nota. El instructivo pide analizar «su distancia, tiempo, vías de acceso, medios de comunicación y forma de traslado del paciente», y el documento suele decirlo en una frase, sin cifras («se llega por trocha, se comunican por radio y el traslado es en la ambulancia del establecimiento»): búscalo también en el texto corrido. Cada frase llena solo las filas 63-64 del destino que nombra (la referencia a uno de los tres establecimientos de arriba); no la repitas en los otros destinos si no los nombra.",
+      "G2.3": "Cartera de servicios actual: marca X si el establecimiento brinda el servicio (vacío si no). Columna E = el 1er ES de referencia de G2.1 (J42, normalmente la zona sanitaria); columnas F, G, H, I, J = los establecimientos de las filas 58, 59, 60, 61 y 62 de G2.2, en ese orden (normalmente los vinculados de G1.3); K = otro establecimiento: el ES del proyecto si no está en E a J; escribe su nombre en K103. Las X de un establecimiento que no está en E a J van en K, no en J (J es el 5.º de G2.2: si G2.2 tiene 4, J queda vacía).",
       "G2.5": "Las 10 principales causas de morbilidad van en las filas 152 a 161 (la 1ª causa en la fila 152, la 10ª en la 161): B = N°, C = causa, F = cantidad, G = %. La fila 162 es 'Otras causas'.",
-      "H2": "Grado de seguridad de cada criterio (filas 58 a 68) por UPSS. En cada fila se llena UNA sola columna de GRADO DE SEGURIDAD, la del nivel que dice el documento, con su puntaje: Bajo = 0 en la 1ª columna, Medio = 0.5 en la 2ª, Alto = 1 en la 3ª (si el documento marca con X, devuelve el puntaje de la columna marcada). Las otras dos columnas de esa fila se dejan vacías. El bloque de Consulta Externa son las columnas G-I; los demás bloques son otras UPSS: llénalos solo si el documento evalúa esa UPSS.",
+      "H2": "Grado de seguridad de cada criterio por UPSS. Hay 8 bloques de 11 criterios, uno por UPSS; el nombre de la UPSS va al inicio de la columna de cada celda (ej. «Consulta Externa · GRADO DE SEGURIDAD · Bajo · 0»). Llena SOLO el bloque de la UPSS que el documento evalúa: si el documento evalúa un bloque o un edificio («bloque principal de consulta externa»), es la UPSS que nombra; las demás quedan vacías aunque funcionen en el mismo edificio. Hay dos bloques titulados Consulta Externa: usa el primero (filas 58 a 68). En cada fila se llena UNA sola columna de GRADO DE SEGURIDAD, la del nivel que dice el documento, con su puntaje: Bajo = 0 en la 1ª columna, Medio = 0.5 en la 2ª, Alto = 1 en la 3ª (si el documento marca con X, devuelve el puntaje de la columna marcada). Las otras dos columnas de esa fila se dejan vacías.",
       "I1": "Programa Médico Funcional con proyecto: la cantidad de cada ambiente es la misma que en E2.4.1 (hoja principal); si el documento trae el PMF, llénala aquí también.",
       "E2.4.4.2": "Cada costo del documento va en la fila del formato más afín, aunque el nombre no sea idéntico, para que el total de la ficha coincida con el del documento. Intangibles: fila 561 = mantenimiento de infraestructura y equipamiento (plan de mantenimiento, capacitación en mantenimiento de equipos); fila 562 = difusión o promoción de la cartera de servicios. Si dos costos del documento caen en la misma fila, suma sus montos.",
       "E2.4.4.5": "Montos anuales de operación y mantenimiento: llena solo los años de la fase de funcionamiento (los que diga el documento o, si no lo dice, los del horizonte de E2.1, normalmente 10); deja vacíos los años siguientes. Si el documento da un monto por rubro (O&M incrementales), va en la primera tabla (filas 624-627: remuneraciones, servicios, insumos, otros) y en costos de mantenimiento (632 infraestructura, 633 equipamiento); no lo repitas en la tabla \"con proyecto\" (fila 639 en adelante) salvo que el documento separe los costos sin y con proyecto.",
       "Alt2 E2.4.4.2": "Costos de inversión de la alternativa 2 (hoja Alt 2). Cada costo va en la fila más afín. Si el documento solo da montos por rubro (sin desglose por ambiente o equipo), pon cada uno en la primera fila de su componente, para que el total coincida con el del documento: construcción u obra = fila 79, equipamiento = fila 94, plan de contingencia = fila 93, expediente técnico = fila 106, supervisión = fila 108, liquidación = fila 110. El precio social (columna W) solo si el documento lo da. Si dos costos caen en la misma fila, suma sus montos.",
-      "Alt2 E2.4.4.5": "Montos anuales de operación y mantenimiento: llena solo los años de la fase de funcionamiento (los que diga el documento o, si no lo dice, los del horizonte de E2.1, normalmente 10); deja vacíos los años siguientes. Si el documento da un monto por rubro (O&M incrementales), va en la primera tabla (filas 166-169: remuneraciones, servicios, insumos, otros) y en costos de mantenimiento (174 infraestructura, 175 equipamiento); no lo repitas en la tabla \"con proyecto\" (fila 181 en adelante) salvo que el documento separe los costos sin y con proyecto."
+      "Alt2 E2.4.4.5": "Montos anuales de operación y mantenimiento: llena solo los años de la fase de funcionamiento (los que diga el documento o, si no lo dice, los del horizonte de E2.1, normalmente 10); deja vacíos los años siguientes. Si el documento da un monto por rubro (O&M incrementales), va en la primera tabla (filas 166-169: remuneraciones, servicios, insumos, otros) y en costos de mantenimiento (174 infraestructura, 175 equipamiento); no lo repitas en la tabla \"con proyecto\" (fila 181 en adelante) salvo que el documento separe los costos sin y con proyecto.",
+      "H1": "Ambientes que exige la NTS (columna B) con su clasificación Exclusivo/Funcional (columna C, ya viene en el formato: no se llena). «Funcional con:» (D) = el nombre del ambiente existente con el que funciona ese ambiente (ej. «Salud mental»), nunca «Funcional» ni «Exclusivo». CANTIDAD (E) = cuántos ambientes hay; CAPACIDAD ACTUAL M2 (F) = su área en m2. Llena solo los ambientes que el documento describe.",
+      "E2.4.3": "Metas físicas. En cada fila, el formato ya trae el nombre de la unidad (Consultorio, Ambiente, Equipamiento…): no lo copies. «Unidad Física (Unidad de Producción) · Cantidad» = cuántas unidades (ej. 17 consultorios → 17); «Dimensión Física (Tamaño) · Cantidad» = el tamaño (ej. 1 245 m2 → 1245). «Total PA» = la cantidad total de equipos o del rubro que da el documento.",
+      "J6": "«Medidas de Mitigación de riesgo» tiene cuatro columnas, según las notas al pie del formato: «Caracteristicas*» (I) es la intensidad, magnitud, frecuencia, periodo de recurrencia o área de impacto del peligro; «Tendencias**» (K), cómo lo cambia el cambio climático; «Fuentes de Informacion» (M), de dónde sale el dato (INDECI, CENEPRED, SINPAD, un estudio); «Medidas de Reduccion del Riesgo» (O), las medidas que propone el documento (muro de contención, drenaje pluvial, diseño sismorresistente). Una medida va solo en O. Si el documento no da alguna de las otras tres, déjala vacía.",
+      "E1.1.1": "Filas 48 a 53: una localidad por fila (la del ES del proyecto y las de sus establecimientos vinculados o sectores sanitarios), con su UBIGEO y coordenadas; el instructivo pide «llenar de forma manual los datos de localización y coordenadas geográficas». El nombre de la zona o red sanitaria («zona sanitaria de…», «Red de Salud…», «microrred…») no es una localidad: no va en estas filas.",
+      "Alt2 E2.4.3": "Metas físicas de la alternativa 2 (hoja Alt 2), con las mismas filas y columnas que E2.4.3 (ver su nota). Si el documento dice expresamente que una parte de las metas de la alternativa 2 es igual a la de la alternativa 1 («el resto de metas es igual a la alternativa 1», «el equipamiento es el mismo»), esas metas van aquí con los mismos valores que las de la alternativa 1, citando la línea que lo dice; las que el documento da para la alternativa 2 van con su propio valor."
     },
     "controles": [
       {
@@ -205,6 +236,53 @@
         "celda": "U111",
         "bloque": "Alt2 E2.4.4.2",
         "nombre": "Costo total de inversión de la alternativa 2, a precios de mercado, en S/"
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "I576",
+        "numero": "I577",
+        "max": 12,
+        "montos": [
+          "L582:W592",
+          "I597:AB607"
+        ],
+        "agrupar": {
+          "meses": {
+            "en": "trimestres",
+            "de": 3
+          }
+        }
+      },
+      {
+        "tipo": "ALT2!I118",
+        "numero": "ALT2!I119",
+        "max": 12,
+        "montos": [
+          "L124:W134",
+          "I139:AB149"
+        ],
+        "agrupar": {
+          "meses": {
+            "en": "trimestres",
+            "de": 3
+          }
+        }
+      }
+    ]
+  },
+  "revision": {
+    "reglas": [
+      {
+        "id": "periodos",
+        "tipo": "rango",
+        "numeral": "E2.4.4.3",
+        "celdas": [
+          "I577"
+        ],
+        "min": 1,
+        "max": 12,
+        "texto": "E2.4.4.3: el número de periodos es {valor}, pero el cronograma del formato tiene {max} columnas de periodos: no entra. Usa trimestres (o revisa el cronograma) para que quepa en {max} periodos, y llena el tipo de periodo de acuerdo con eso."
       }
     ]
   }

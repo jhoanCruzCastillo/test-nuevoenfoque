@@ -15,7 +15,7 @@ const desescapar = (s) => s.replace(/&(\w+);/g, (m, e) => ENT[e] ?? m);
 const esVerdad = (attrs, nombre) => new RegExp(`\\b${nombre}="(?:1|true)"`).test(attrs);
 
 /** Parte XML de cada hoja pedida: hoja → { entry, oculta (la hoja entera) }. */
-function hojasDe(entries, hojas) {
+export function hojasDe(entries, hojas) {
   const byName = new Map(entries.map((e) => [e.name, e]));
   const wb = byName.get('xl/workbook.xml');
   const relsE = byName.get('xl/_rels/workbook.xml.rels');

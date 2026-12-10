@@ -1,5 +1,6 @@
 :host {
   position: relative;
+  container: panel / inline-size;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -53,6 +54,14 @@
   gap: 4px;
   padding: 0 16px;
   border-bottom: 1px solid var(--line);
+  /* Nunca ensanchan el panel: si no caben, se desplazan ellas. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  flex: none;
+  white-space: nowrap;
 }
 
 .tabs button {
@@ -121,4 +130,21 @@
 .count.bad {
   background: #fee2e2;
   color: #b91c1c;
+}
+
+/* Panel angosto: las cinco pestañas caben sin sus iconos. */
+@container panel (max-width: 540px) {
+  .tabs {
+    gap: 0;
+    padding: 0 10px;
+  }
+
+  .tabs button {
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+
+  .tabs button > app-icon {
+    display: none;
+  }
 }

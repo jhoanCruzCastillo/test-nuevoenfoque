@@ -1,0 +1,294 @@
+/* Corrección asistida y «Por qué» de un punto de la revisión. Lo comparten la pestaña Revisión (que también
+   usa .chip-cell en sus decisiones) y el análisis de la ficha. */
+/* Corrección asistida: mensaje y botones debajo del punto. */
+.fix-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--ai-soft);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.fix-msg[data-s='error'] {
+  background: #fef2f2;
+  color: var(--danger);
+}
+
+.fix-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.fix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--ai-line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ai);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fix-btn:hover:not(:disabled) {
+  background: var(--ai-soft);
+}
+
+.fix-btn.on {
+  border-color: var(--ai);
+  background: var(--ai);
+  color: #fff;
+}
+
+.fix-btn.on:hover:not(:disabled) {
+  background: var(--ai-strong);
+}
+
+.fix-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.fix-msg.ia {
+  display: block;
+  border: 1px solid var(--ai-line);
+}
+
+.ia-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ai);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ia-wait {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ia-txt {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.ia-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ia-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.ia-list li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ia-list small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mono {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 12px;
+}
+
+.ia-name {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ia-val {
+  display: block;
+  font-size: 12.5px;
+}
+
+/* Efecto de un cambio según las fórmulas de la ficha. */
+.ef {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.ef li {
+  display: block;
+}
+
+.ef app-icon {
+  vertical-align: -2px;
+}
+
+.ef-ok {
+  color: #15803d;
+}
+
+.ef-bad {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.ef-chg {
+  color: #a16207;
+}
+
+.ef-unk {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.ef-all {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.ef-all > span {
+  font-weight: 600;
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-cell {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chip-cell:hover {
+  border-color: var(--ai-line);
+  background: var(--ai-soft);
+}
+
+.why {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.why summary {
+  color: var(--ai);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.why-n {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.why-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 2px solid var(--ai-line);
+}
+
+.why-k {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.why-v {
+  line-height: 1.45;
+}
+
+.why-v.blank b {
+  color: var(--danger);
+}
+
+.why-fila {
+  color: var(--muted);
+}
+
+.why-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 4px;
+}
+
+.why-arrow,
+.why-more {
+  color: var(--muted);
+}
+
+.chip-cell.off {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.diag {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.diag-k {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.diag-txt {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  user-select: text;
+}

@@ -122,7 +122,7 @@ function openaiApi(env) {
     modelo,
     modeloExtraccion: env.IA_MODELO_EXTRACCION || modelo,
     adjuntaArchivos: true,
-    async *responder({ sistema, contexto, mensajes, adjuntos, documento, modelo: elegido, segundoPlano, signal }) {
+    async *responder({ sistema, contexto, mensajes, adjuntos, documento, modelo: elegido, segundoPlano, esfuerzo: pedido, signal }) {
       const c = await conversacion({ contexto, mensajes, adjuntos, documento });
       const messages = [
         { role: 'system', content: sistema },
@@ -137,7 +137,7 @@ function openaiApi(env) {
         stream: true,
         stream_options: { include_usage: true },
         max_completion_tokens: MAX_SALIDA,
-        reasoning_effort: esfuerzo,
+        reasoning_effort: pedido || esfuerzo, // `esfuerzo` por llamada: el análisis profundo pide más
         ...(segundoPlano && flex ? { service_tier: 'flex' } : {}),
       };
       // Reintentos antes del primer trozo: flex sin capacidad (429) → nivel normal; modelo que no acepta
@@ -190,7 +190,7 @@ function anthropicApi(env) {
     modelo,
     modeloExtraccion: env.IA_MODELO_EXTRACCION || modelo,
     adjuntaArchivos: true,
-    async *responder({ sistema, contexto, mensajes, adjuntos, documento, modelo: elegido, segundoPlano, signal }) {
+    async *responder({ sistema, contexto, mensajes, adjuntos, documento, modelo: elegido, segundoPlano, esfuerzo: pedido, signal }) {
       const c = await conversacion({ contexto, mensajes, adjuntos, documento });
       const prefijo = c.prefijo.map(bloque);
       // Caché del prefijo (documento / archivos): se repite en la segunda llamada de la extracción y en
@@ -203,7 +203,7 @@ function anthropicApi(env) {
       ];
       const usado = elegido || modelo;
       const stream = cliente.messages.stream(
-        { model: usado, max_tokens: MAX_SALIDA, system: sistema, output_config: { effort: esfuerzo }, messages },
+        { model: usado, max_tokens: MAX_SALIDA, system: sistema, output_config: { effort: pedido || esfuerzo }, messages },
         { signal },
       );
       for await (const ev of stream) {

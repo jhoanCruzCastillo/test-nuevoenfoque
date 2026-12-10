@@ -5,12 +5,17 @@ import { Editor } from './features/editor/editor';
 import { FilesView } from './features/files/file-list';
 import { prefs } from './core/prefs';
 import { accessGranted, accessRequired } from './core/access';
+import { avisarPf, embebido, nombreEmbebido } from './core/embed';
 
 @Component({
   selector: 'app-root',
   imports: [FilesView, Editor, FormsModule],
   template: `
-    @if (granted() === false) {
+    @if (granted() === false && embebido) {
+      <div class="page">
+        <p class="hint embed-msg" role="alert">Tu sesión en el editor venció. Vuelve a abrir la ficha desde ProyectaFácil.</p>
+      </div>
+    } @else if (granted() === false) {
       <div class="page">
         <header class="top">
           <div class="brand">
@@ -52,7 +57,9 @@ import { accessGranted, accessRequired } from './core/access';
       }
     }
 
-    @if (!current() || !userName()) {
+    @if ((!current() || !userName()) && embebido) {
+      <div class="page"><p class="hint embed-msg">Abriendo la ficha…</p></div>
+    } @else if (!current() || !userName()) {
       <div class="page">
         <header class="top">
           <div class="brand">
@@ -120,7 +127,9 @@ import { accessGranted, accessRequired } from './core/access';
 export class App {
   private api = inject(ApiService);
 
-  protected userName = signal(prefs.userName);
+  // Dentro de ProyectaFácil el nombre viene de su sesión: no se pregunta.
+  protected userName = signal(embebido ? nombreEmbebido || prefs.userName || 'Usuario' : prefs.userName);
+  protected readonly embebido = embebido;
   protected editingName = signal(false);
   protected nameDraft = prefs.userName;
   protected current = signal<FileItem | null>(null);
@@ -139,6 +148,7 @@ export class App {
         accessRequired.set(a.requerido);
         accessGranted.set(a.ok);
         if (a.ok) this.start();
+        else avisarPf({ tipo: 'sesion-vencida' });
       },
       // Servidor sin código de acceso (versión anterior): se entra como siempre.
       error: () => {

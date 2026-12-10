@@ -163,11 +163,33 @@ export class FillService {
     this.lastResult.set(null);
   }
 
-  /** Abre la revisión; sin pestaña, va a los conflictos si los hay. */
-  openReview(tab?: FillFilter) {
-    this.filter.set(tab ?? (this.conflicts() ? 'conflictos' : 'todos'));
+  /** Grupos (numerales o tablas) a los que llevar la vista al abrirla: se muestra el primero que exista. */
+  readonly focus = signal<{ secciones: string[]; t: number } | null>(null);
+
+  /** Cuántos datos hay en una pestaña de la revisión. */
+  count(f: FillFilter) {
+    if (f === 'analisis') return this.proposal()?.cuadres?.length ?? 0;
+    const p = this.pending();
+    if (f === 'nuevos') return p.filter((c) => c.estado === 'nuevo').length;
+    if (f === 'conflictos') return p.filter((c) => c.conflicto).length;
+    if (f === 'reemplazos') return p.filter((c) => c.estado === 'distinto').length;
+    return p.length;
+  }
+
+  /**
+   * Abre la revisión; sin pestaña, va a los conflictos si los hay. `secciones`: grupos a los que llevar la
+   * vista (p. ej. los del punto que se acaba de buscar). Nunca deja al usuario en una pestaña vacía si hay
+   * datos en otra: con la propuesta ya al día, pasa a «Todos».
+   */
+  openReview(tab?: FillFilter, secciones?: string[]) {
+    const pedida = tab ?? (this.conflicts() ? 'conflictos' : 'todos');
+    this.filter.set(pedida);
+    this.focus.set(secciones?.length ? { secciones, t: performance.now() } : null);
     this.open.set(true);
-    this.scheduleLoad(0);
+    clearTimeout(this.recarga);
+    void this.load().then(() => {
+      if (this.open() && this.filter() === pedida && !this.count(pedida) && this.pending().length) this.filter.set('todos');
+    });
   }
 
   scheduleLoad(ms: number) {
@@ -283,11 +305,14 @@ export class FillService {
    * Escribe en la ficha los campos marcados (o solo los indicados), en el orden de llenado. Mientras
    * escribe, los campos laten y brillan en la hoja; al final el servidor verifica el archivo guardado
    * y deja un registro en storage/logs/llenado (también va a la consola del navegador).
+   * `previo`: resultado de la primera vuelta, cuando esta es la segunda (ver continuar); se suman.
    */
-  async apply(ids?: string[]) {
+  async apply(ids?: string[], previo?: FillResult) {
     const p = this.proposal();
     if (!p || this.progress() || !this.bridge.ready()) return;
     const excel = this.excel;
+    // Montos en % de una base que la ficha aún no tiene (GG del costo directo): tras este llenado ya la tendrá.
+    const esperan = new Set(previo ? [] : (p.esperan ?? []));
     const solo = ids ? new Set(ids) : null;
     const items = this.pending()
       .filter((c) => !c.virtual && (solo ? solo.has(c.id) : this.isOn(c.id)))
@@ -340,6 +365,7 @@ export class FillService {
         items.map((x) => ({ hoja: x.campo.hoja, celda: x.campo.celda, valor: x.valor, texto: x.campo.texto })),
         {
           stop: () => this.stopRequested || this.excel !== excel,
+          onAbort: (motivo) => evento('error', `El llenado se detuvo: ${motivo}`),
           onStart: (i) => {
             log[i]!.t = ms();
             run.start(i);
@@ -387,11 +413,11 @@ export class FillService {
       problemas: [],
     };
     if (!excel || !hechos) {
-      this.lastResult.set({ ...base, estado: 'listo' });
+      this.lastResult.set(sumar(previo, { ...base, estado: 'listo' }));
       this.scheduleLoad(RECARGA_TRAS_GUARDAR_MS);
       return;
     }
-    this.lastResult.set(base);
+    this.lastResult.set(sumar(previo, base));
     // El servidor espera el guardado de Collabora, relee las celdas y deja el registro en storage/logs.
     const body = {
       hojas,
@@ -404,29 +430,56 @@ export class FillService {
       eventos,
       navegador: navigator.userAgent,
     };
-    this.http
-      .post<ServerResult>(`/api/files/${encodeURIComponent(excel)}/llenado/registro`, body)
-      .subscribe({
-        next: (r) => {
+    // Si al verificar falta o difiere alguna celda, puede que Collabora guardara antes de aplicar las últimas
+    // (las escribe un poco después de recibirlas): se guarda una vez más y se vuelve a verificar.
+    const verificar = (intento: number) =>
+      this.http.post<ServerResult>(`/api/files/${encodeURIComponent(excel)}/llenado/registro`, body).subscribe({
+        next: async (r) => {
           if (this.excel !== excel) return;
-          const obs = [...base.observaciones, ...r.observaciones];
-          this.lastResult.set({ ...base, ...r, observaciones: obs, estado: 'listo' });
           const res = r.resumen;
+          if (intento === 0 && guardado && res && res.vacias + res.distintos > 0 && this.bridge.ready()) {
+            console.info(`[llenado] ${res.vacias + res.distintos} celda(s) sin confirmar: se guarda de nuevo y se reverifica`);
+            body.guardadoDesde = Date.now();
+            body.guardado = await saveAndWait(this.bridge);
+            if (this.excel === excel) verificar(1);
+            return;
+          }
+          const obs = [...base.observaciones, ...r.observaciones];
+          const listo = sumar(previo, { ...base, ...r, observaciones: obs, estado: 'listo' });
+          this.lastResult.set(listo);
           console.info(
             `[llenado] verificado en el archivo guardado: ${res?.ok} ok · ${res?.distintos} distintos · ` +
               `${res?.vacias} vacías · registro: ${r.archivo}`,
           );
           if (r.problemas.length) console.table(r.problemas);
           for (const o of r.observaciones) console.warn(`[llenado] ${o}`);
-          this.scheduleLoad(0);
+          if (esperan.size && !base.cancelado) {
+            clearTimeout(this.recarga);
+            void this.load().then(() => this.excel === excel && this.continuar(esperan, listo));
+          } else this.scheduleLoad(0);
         },
         error: (e) => {
           if (this.excel !== excel) return;
           const msg = e.error?.error || 'No se pudo verificar el llenado en el servidor.';
-          this.lastResult.set({ ...base, estado: 'error', observaciones: [...base.observaciones, msg] });
+          this.lastResult.set(sumar(previo, { ...base, estado: 'error', observaciones: [...base.observaciones, msg] }));
           this.scheduleLoad(RECARGA_TRAS_GUARDAR_MS);
         },
       });
+    verificar(0);
+  }
+
+  /**
+   * Segunda vuelta: escribe los montos que esperaban una base (p. ej. «GG 10 %» del costo directo) si, con lo
+   * recién escrito, la propuesta ya los trae marcados. Solo una vez: la segunda vuelta no espera nada.
+   */
+  private continuar(esperan: Set<string>, previo: FillResult) {
+    if (this.progress() || !this.bridge.ready() || this.stopRequested) return;
+    const ids = this.pending()
+      .filter((c) => esperan.has(c.id) && !c.virtual && this.isOn(c.id))
+      .map((c) => c.id);
+    if (!ids.length) return;
+    console.info(`[llenado] segunda vuelta: ${ids.length} monto(s) que esperaban su costo base (${ids.join(', ')})`);
+    void this.apply(ids, previo);
   }
 
   /** Usa un valor sugerido para un solo campo (desde la guía). */
@@ -434,6 +487,33 @@ export class FillService {
     this.choose(c, opcion);
     return this.apply([c.id]);
   }
+}
+
+/** Resultado de las dos vueltas de un llenado, como uno solo (la segunda solo agrega celdas). */
+function sumar(a: FillResult | undefined, b: FillResult): FillResult {
+  if (!a) return b;
+  const x = a.resumen;
+  const y = b.resumen;
+  const resumen =
+    x && y
+      ? {
+          escritos: x.escritos + y.escritos,
+          ok: x.ok + y.ok,
+          distintos: x.distintos + y.distintos,
+          vacias: x.vacias + y.vacias,
+          sinVerificar: x.sinVerificar + y.sinVerificar,
+        }
+      : (y ?? x);
+  return {
+    ...b,
+    escritos: a.escritos + b.escritos,
+    total: a.total + b.total,
+    segundos: Math.round((a.segundos + b.segundos) * 10) / 10,
+    cancelado: a.cancelado || b.cancelado,
+    resumen,
+    observaciones: [...a.observaciones, ...b.observaciones],
+    problemas: [...a.problemas, ...b.problemas],
+  };
 }
 
 /** "K203" o "K203:S205" → posición (filas y columnas desde 1). */

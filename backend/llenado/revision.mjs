@@ -13,6 +13,8 @@
 //     { "tipo": "unaMarca", "celdas": ["K974:K979"], "min": 1, "max": 1, "texto": "…" }  una sola opción
 //     { "tipo": "siEntonces", "si": <condición>, "entonces": <condición>, "texto": "…" }  coherencia
 //     { "tipo": "formato", "celdas": ["G1001:G1005"], "patron": "^\\d{8}$", "texto": "…" } forma del valor
+//     { "tipo": "rango", "celdas": ["H824"], "min": 1, "max": 12, "texto": "… {valor} … {max}" }  un número
+//                      dentro de lo que admite el formato (p. ej. los periodos que caben en sus columnas)
 //   ]
 //   <condición>: { "celda": "K70", "hoja"?: "…", "es"?: "X" | [..], "lleno"?: true|false, "mayorQue"?: n }
 //                o { "o": [<condición>, …] } / { "y": [<condición>, …] }
@@ -280,7 +282,8 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       let porque = textoDeOrigen(origen, hoja, g.celda, top);
       if (n > 1 && porque.startsWith(': ')) porque = `: en la primera, ${porque.slice(2)}`;
       const item = {
-        nivel: 'error',
+        // Sin dato que falte (un divisor calculado que da 0) no hay nada que corregir: queda como aviso.
+        nivel: origen?.tipo === 'cero' && origen.calculado && !top?.falta ? 'aviso' : 'error',
         tipo: 'formula',
         numeral: s?.id ?? '',
         titulo: s?.titulo ?? hoja,
@@ -368,9 +371,18 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
     const titular = /^x$/i.test(a.valor)
       ? ([...a.consecuencias].sort((x, y) => (GRAVE.test(y.valor) ? 1000 : 0) + y.valor.length - ((GRAVE.test(x.valor) ? 1000 : 0) + x.valor.length))[0]?.valor ?? null)
       : a.valor;
+    // El formato deja justificar algunos avisos en un recuadro de abajo («se debe describir en el siguiente
+    // recuadro la justificación de dicha variación», Anexo 2 Paso 4): si está escrito, queda como aviso.
+    const just = justificacionDe(campos, a);
+    const justificado = just && lleno(a.hoja, just.celda);
+    const nota = !just
+      ? ''
+      : justificado
+        ? ` Está justificado en ${just.celda}: «${String(valor(a.hoja, just.celda)).replace(/\s+/g, ' ').slice(0, 90)}».`
+        : ` Si la diferencia es correcta, justifícala en ${just.celda} («${String(just.etiqueta ?? '').slice(0, 70)}»); si no, corrige los datos de los que depende.`;
     agregar({
       tipo: 'control',
-      nivel: a.nivel,
+      nivel: justificado ? 'aviso' : a.nivel,
       numeral: s?.id ?? '',
       titulo: s?.titulo ?? a.hoja,
       hoja: a.hoja,
@@ -381,7 +393,7 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       filaFin: a.filaFin,
       colFin: a.colFin,
       valor: a.valor,
-      mensaje: `El formato marca ${titular ? `«${titular}»` : 'que no cuadra («X»)'}${n > 1 ? ` en ${n} celdas` : ''}${a.detalle ? `: ${a.detalle}` : ''}.`,
+      mensaje: `El formato marca ${titular ? `«${titular}»` : 'que no cuadra («X»)'}${n > 1 ? ` en ${n} celdas` : ''}${a.detalle ? `: ${a.detalle}` : ''}.${nota}`,
       consecuencias: a.consecuencias,
       decisiones: a.decisiones,
       entradas: a.entradas,
@@ -417,6 +429,19 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       const primera = (k) => (k?.celda ? k : primera((k?.o ?? k?.y ?? [])[0]));
       const destino = primera(r.entonces) ?? {};
       if (cumple(r.si) && !cumple(r.entonces)) errores.push(item(destino.celda, r.texto ?? 'Dato incoherente con otro numeral.'));
+    } else if (r.tipo === 'rango') {
+      for (const c of expandir(r.celdas)) {
+        const v = valor(hoja, c);
+        if (v === undefined || String(v).trim() === '') continue;
+        const n = typeof v === 'number' ? v : Number(String(v).trim().replace(',', '.'));
+        if (!Number.isFinite(n)) continue; // un texto donde va un número ya lo marca la regla de la celda
+        if ((r.min === undefined || n >= r.min) && (r.max === undefined || n <= r.max)) continue;
+        const texto = (r.texto ?? 'El valor {valor} está fuera de lo que admite el formato ({min} a {max}).').replace(
+          /\{(valor|min|max)\}/g,
+          (_, k) => String(k === 'valor' ? n : (r[k] ?? '')),
+        );
+        errores.push(item(c, texto, { valor: n }));
+      }
     } else if (r.tipo === 'formato') {
       const re = new RegExp(r.patron);
       for (const c of expandir(r.celdas)) {
@@ -458,6 +483,23 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
 const ALERTA =
   /corregir|verificar|revis|no coincide|no cuadra|error|incorrect|inconsisten|diferencia|eliminar|incrementar|excede|supera|falta|debe|no procede|no es pertinente|adjuntar|insuficiente|(?<!no )existe duplicaci/i;
 const GRAVE = /corregir|error|incorrect|no coincide|no cuadra|eliminar|incrementar|excede|supera|no procede|(?<!no )existe duplicaci|^x$/i;
+const JUSTIFICA = /justificaci[oó]n/i;
+
+/**
+ * Campo de justificación de un aviso del formato: un recuadro de texto libre («Justificación de…», sin lista
+ * ni número; no una pregunta «¿Se sustenta…?») en su hoja, a pocas filas por debajo (o en la misma fila).
+ */
+function justificacionDe(campos, a) {
+  let mejor = null;
+  for (const c of campos) {
+    const rotulo = `${c.etiqueta ?? ''} ${c.columna ?? ''}`;
+    if (c.hoja !== a.hoja || !c.celda || c.validacion || rotulo.includes('¿') || !JUSTIFICA.test(rotulo)) continue;
+    const d = (c.fila ?? 0) - (a.filaFin ?? a.fila);
+    if (d < 0 || d > 12) continue;
+    if (!mejor || d < mejor.d) mejor = { d, ...c };
+  }
+  return mejor;
+}
 const REF = /(?:(?:'((?:[^']|'')+)'|([A-Za-z_][\w.]*))!)?\$?([A-Z]{1,3})\$?(\d+)(?![\w(])/g;
 
 /** Literales de texto de una fórmula ("…" con "" como comilla escapada). */
@@ -533,7 +575,18 @@ async function origenDeError(leer, hoja, celda) {
     if (/^#DIV/.test(v))
       for (const [rh, rc] of operandos(f, h, '/')) {
         const x = (await leer(rh))?.get(rc);
-        if (x === undefined || x === null || x === '' || x === 0) return { tipo: 'cero', en, celda: { hoja: rh, celda: rc } };
+        if (x === undefined || x === null || x === '' || x === 0) {
+          // Un divisor que calcula el formato y da 0 con todos sus datos llenos (área existente = requerida):
+          // no falta nada, es un caso que la fórmula no contempla.
+          const fd = x === 0 ? (await leer(rh))?.formula?.(rc) : null;
+          let calculado = null;
+          if (fd) {
+            const ops = [];
+            for (const [ph, pc] of precedentes(fd, rh).slice(0, 4)) ops.push({ hoja: ph, celda: pc, valor: (await leer(ph))?.get(pc) ?? null });
+            if (ops.length && ops.every((op) => typeof op.valor === 'number')) calculado = { formula: fd.replace(/^[+=]/, '').replace(/\$/g, ''), ops };
+          }
+          return { tipo: 'cero', en, celda: { hoja: rh, celda: rc }, calculado };
+        }
       }
     // Promedio de un rango sin ningún número.
     const prom = /^#DIV/.test(v) ? /\bAVERAGE\s*\(\s*([^(),;]+)\s*\)/i.exec(f) : null;
@@ -648,6 +701,8 @@ function textoDeOrigen(o, hoja, celda, causa = null) {
   if (!o || o.tipo === 'otro') return falta ? `: depende de ${falta}, que está vacía. Llena ese dato.` : '';
   const nace = o.en.hoja === hoja && o.en.celda === celda ? '' : ` (el error nace en ${ref(o.en)})`;
   if (o.tipo === 'promedio') return `${nace}: promedia ${o.rango}, que todavía no tiene ningún número. Llena esos datos.`;
+  if (o.tipo === 'cero' && o.calculado && !falta)
+    return `${nace}: divide entre ${ref(o.celda)} (=${o.calculado.formula}), que da 0 con los datos ingresados (${o.calculado.ops.map((x) => `${ref(x)} = ${cifra(x.valor)}`).join(', ')}). No falta ningún dato: la fórmula del formato no contempla este caso. Revisa que esos datos sean los correctos.`;
   if (o.tipo === 'cero')
     return `${nace}: divide entre ${ref(o.celda)}, que está vacía o en 0${falta && ref(causa) !== ref(o.celda) ? ` porque falta ${falta}` : ''}. Llena ese dato.`;
   let t = `${nace}: ${ref(o.celda)} vale «${String(o.valor).slice(0, 30)}» y la fórmula lo usa como número.`;

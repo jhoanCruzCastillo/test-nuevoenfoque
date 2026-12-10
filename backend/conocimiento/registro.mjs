@@ -26,7 +26,12 @@ export class Registro {
         const o = p.omitidos;
         const ocultos = o.campos || o.filasTabla ? `, sin contar lo oculto (${o.campos} campos, ${o.filasTabla} filas de tablas)` : '';
         const mostradas = o.mostradas ? `; se mostraron ${o.mostradas} filas en la ficha base` : '';
-        console.log(`[plantillas] ${p.id}: ${p.secciones.length} numerales, ${p.campos.length} campos${ocultos}, ${p.documentos.length} documentos${mostradas}`);
+        const formulas = p.formulasFaltantes.length
+          ? `; ${p.formulasFaltantes.length} celdas con la fórmula que el formato no traía (${p.formulasFaltantes.map((f) => f.celda).join(', ')})`
+          : '';
+        console.log(
+          `[plantillas] ${p.id}: ${p.secciones.length} numerales, ${p.campos.length} campos${ocultos}, ${p.documentos.length} documentos${mostradas}${formulas}`,
+        );
       } catch (e) {
         console.warn(`[plantillas] se omite ${nombre}: ${e.message}`);
       }

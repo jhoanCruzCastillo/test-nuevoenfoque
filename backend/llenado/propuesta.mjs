@@ -10,9 +10,11 @@
 // + piso + nombre del ambiente); la n-ésima fila con la misma clave de un archivo es la misma que la n-ésima
 // de otro. Una fila que ya está escrita en la hoja conserva su lugar; las nuevas ocupan las primeras filas
 // libres de la tabla, en el orden en que aparecen.
+import { Adjuntos, VERSION_TEXTO_HOJA } from '../adjuntos.mjs';
 import { MAESTRO, derivarCronograma } from './cronograma.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
-import { clave, iguales, validar } from './valores.mjs';
+import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1 } from './alternativas.mjs';
+import { cantidadEnUnidad, clave, codigoSinCita, comoEnDocumento, esRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
 // `corrige`: el archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda).
 const fuenteDe = (a, d, corrige = false) => ({
@@ -25,11 +27,30 @@ const fuenteDe = (a, d, corrige = false) => ({
 });
 const corrige = (o) => (o.fuentes.some((f) => f.corrige) ? 1 : 0);
 
+/**
+ * ¿La opción viene de un archivo que corrige a otros y corrige ESTE dato? Una fe de erratas cambia un dato por
+ * otro parecido (6,542.09 → 6,524.09; 612 840 → 648 240). Si su número no se parece a ninguno de los que dan
+ * los demás archivos (menos de la mitad o más del doble), es de otro dato: el correo «usen 18 para 3 años» no
+ * corrige el total de inicial (47) ni la población afectada (205). Entonces no pasa adelante.
+ */
+export function corrigeAqui(o, opciones) {
+  if (!corrige(o)) return 0;
+  const n = numeroDe(o.valor);
+  if (n === null || n === 0) return 1;
+  const otros = opciones.filter((x) => x !== o && !corrige(x)).map((x) => numeroDe(x.valor)).filter((m) => m !== null && m !== 0);
+  if (!otros.length) return 1;
+  return otros.some((m) => n / m >= 0.5 && n / m <= 2) ? 1 : 0;
+}
+
 function agregarOpcion(opciones, valor, fuente) {
   const igual = opciones.find((o) => iguales(o.valor, valor));
   if (igual) igual.fuentes.push(fuente);
   else opciones.push({ valor, fuentes: [fuente] });
 }
+
+// Campo que pide un documento, y lo que identifica uno (N° 123, Nro. 4, 15/11/2025, 1190-2025).
+const PIDE_DOCUMENTO = /\b(documento|acta|resolucion|oficio|informe|convenio|ordenanza|acuerdo|certificado|partida|constancia|contrato|minuta|titulo|decreto)\b/;
+const IDENTIFICA_DOCUMENTO = /\bn[°º.]\s*\d|\bnro\.?\s*\d|\bn[uú]mero\s+\d|\b\d{1,2}\/\d{1,2}\/\d{2,4}\b|\b\d{1,5}-\d{4}\b/i;
 
 const vacia = (v) => v === undefined || String(v).trim() === '' || String(v).trim() === '-';
 const colNum = (letras) => [...letras].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
@@ -83,6 +104,671 @@ const numeroDe = (v) => {
   const m = String(v ?? '').match(/^\D{0,40}?(\d{1,3}(?:[.,\s]\d{3})+|\d+)(?:[.,]\d+)?/);
   return m ? Number(m[1].replace(/[.,\s]/g, '')) : null;
 };
+const GENERICAS = new Set(['para', 'como', 'segun', 'cada', 'otro', 'otros', 'otra', 'otras', 'total', 'numero', 'valor', 'cantidad', 'marcar', 'indicar', 'especificar']);
+
+/**
+ * Palabras con que la ficha nombra el campo: las del rótulo de su fila (o, si no tiene, de su columna), sin
+ * las genéricas. «Ejecución del proyecto · ALTERNATIVA 1 · N° Meses» → [ejecucion, proyecto].
+ */
+/**
+ * Subtablas de un numeral (campos con "grupo": H2 tiene una por UPSS). Si un archivo llena una subtabla
+ * casi solo con las mismas líneas (cita y página) que usó en otra del mismo numeral, es la evaluación de
+ * un elemento copiada en otros: se queda la subtabla donde el archivo puso más datos (a igual cantidad,
+ * la primera del formato). Devuelve los índices de los datos que no se proponen.
+ */
+export function copiasEntreGrupos(esquema, datos) {
+  // La línea se reconoce por su rótulo (la primera celda con texto): la IA cita la misma fila de formas
+  // distintas en cada llamada («Confort | X | |», «Confort | Bajo | X»).
+  // Una cita solo de números («1 | 0 | 0 | 0 | 0 | 0 | 1») no dice qué línea es: dos filas distintas pueden
+  // traer los mismos números. No cuenta como línea repetida.
+  const rotuloDeCita = (cita) => {
+    const celdas = String(cita ?? '').split(/\t|\||;/).map((x) => x.trim()).filter(Boolean);
+    const rotulo = celdas.find((x) => (x.match(/[a-záéíóúñ]/gi) ?? []).length >= 4);
+    return rotulo ? clave(rotulo) : null;
+  };
+  const porSeccion = new Map(); // sección → subtabla → { grupo, lineas, indices, orden }
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d.campo);
+    if (!c?.grupo) return;
+    if (!porSeccion.has(c.seccion)) porSeccion.set(c.seccion, new Map());
+    const k = `${c.grupo}|${c.grupoCelda ?? ''}`;
+    const g = porSeccion.get(c.seccion).get(k) ?? { grupo: c.grupo, lineas: new Set(), indices: [], orden: Infinity };
+    const rotulo = rotuloDeCita(d.cita);
+    if (rotulo) g.lineas.add(`${d.pagina ?? ''}|${rotulo}`);
+    g.indices.push(i);
+    g.orden = Math.min(g.orden, (c.fila ?? 0) * 1000 + (c.col ?? 0));
+    porSeccion.get(c.seccion).set(k, g);
+  });
+  const fuera = new Set();
+  for (const subtablas of porSeccion.values()) {
+    const lista = [...subtablas.values()].sort((a, b) => b.indices.length - a.indices.length || a.orden - b.orden);
+    const principal = lista[0];
+    const palabrasDe = (t) => new Set(clave(t).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4));
+    for (const g of lista.slice(1)) {
+      if (!g.lineas.size) continue;
+      const repetidas = [...g.lineas].filter((l) => principal.lineas.has(l)).length;
+      // Una sola línea en común no es una copia (las dos subtablas tienen una fila «Laboratorios y/o
+      // Talleres»), ni lo es una subtabla con una línea que nombra lo que la distingue de la principal («Aula
+      // de Educación Secundaria» en la del nivel secundaria, frente a la del nivel primaria).
+      const propias = [...palabrasDe(g.grupo)].filter((w) => !palabrasDe(principal.grupo).has(w));
+      const seNombra = [...g.lineas].some((l) => propias.some((w) => ` ${l.replace(/[^a-z0-9ñ|]+/g, ' ')} `.includes(` ${w} `)));
+      if (repetidas >= 2 && repetidas * 2 >= g.lineas.size && !seNombra) for (const i of g.indices) fuera.add(i);
+    }
+  }
+  return fuera;
+}
+
+/**
+ * Una misma línea del documento puesta en dos filas distintas de un numeral cuando la línea nombra solo una:
+ * «Construcción de ambientes de patología clínica | Ambiente | 3 | 92 m2» llenó la fila «Construcción de
+ * Patología Clínica» y también «Construcción de Anatomía Patológica». Se queda la fila que la línea nombra,
+ * contando solo las palabras que distinguen cada fila de las otras; las filas que no nombra salen si son una
+ * copia de esa: una fila hermana (con las mismas columnas en el formato) a la que la línea da algún valor igual.
+ * No se tocan una fila de otro cuadro («Expediente técnico: 01/07/2027 a 31/12/2027» en el cronograma físico y
+ * en el resumen del financiero) ni dos filas a las que la línea da datos distintos («11 periodos trimestrales»:
+ * el tipo de periodo en una y el número en la otra). Si no nombra ninguna (o nombra varias por igual), tampoco.
+ * Devuelve los índices de los datos que no se proponen.
+ */
+export function lineaEnDosFilas(esquema, datos) {
+  const palabras = (t) => new Set(clave(sinSiglas(t)).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4 && !GENERICAS.has(w)));
+  const plano = (t) => clave(sinSiglas(t)).replace(/[^a-z0-9ñ]+/g, ' ').trim();
+  // La línea se reconoce por su rótulo (lo que va antes de la primera cifra): la IA cita la misma línea entera
+  // en una fila y recortada en otra («Construcción Patología Clínica | 768 310 | 638 619» y «Construcción
+  // Patología Clínica 638 619»). Un rótulo corto («Total») no basta: entonces cuenta la cita entera.
+  const deLinea = (t) => {
+    const r = t.split(/ (?=\d)/)[0];
+    return r.length >= 12 && r.includes(' ') ? r : t;
+  };
+  const grupos = new Map(); // hoja|sección|grupo|línea → fila → { campo, indices }
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    const cita = deLinea(plano(d?.cita ?? ''));
+    if (!c || !Number.isInteger(c.fila) || cita.length < 12) return;
+    const k = `${c.hoja}|${c.seccion}|${c.grupo ?? ''}|${cita}`;
+    if (!grupos.has(k)) grupos.set(k, new Map());
+    const filas = grupos.get(k);
+    if (!filas.has(c.fila)) filas.set(c.fila, { campo: c, indices: [] });
+    filas.get(c.fila).indices.push(i);
+  });
+  const fuera = new Set();
+  for (const [k, filas] of grupos) {
+    if (filas.size < 2) continue;
+    const cita = ` ${k.split('|').slice(3).join('|')} `;
+    const rotulos = [...filas.values()].map((f) => ({ ...f, p: palabras(`${f.campo.fila_texto ?? ''} ${f.campo.etiqueta ?? ''}`) }));
+    const distintas = (conjunto) =>
+      rotulos.map((r) => {
+        const otras = new Set(rotulos.filter((x) => x !== r).flatMap((x) => [...conjunto(x)]));
+        return [...conjunto(r)].filter((w) => !otras.has(w) && cita.includes(` ${w} `)).length;
+      });
+    let puntos = distintas((r) => r.p);
+    // Filas que solo se distinguen por una palabra corta («Espacios Deportivos - sin cobertura» y «… - con
+    // cobertura»): cuentan los pares de palabras seguidas que solo tiene el rótulo de esa fila («con cobertura»).
+    if (Math.max(...puntos) === 0) {
+      const pares = new Map(
+        rotulos.map((r) => [
+          r,
+          new Set(
+            [r.campo.fila_texto, r.campo.etiqueta].flatMap((t) => {
+              const w = plano(t ?? '').split(' ').filter(Boolean);
+              return w.slice(1).map((x, i) => `${w[i]} ${x}`);
+            }),
+          ),
+        ]),
+      );
+      puntos = distintas((r) => pares.get(r));
+    }
+    const max = Math.max(...puntos);
+    if (max === 0 || puntos.filter((x) => x === max).length > 1) continue;
+    const nombrada = rotulos[puntos.indexOf(max)];
+    const forma = (c) => formaDeFila(esquema).get(`${c.hoja}|${c.seccion}|${c.fila}`);
+    const valores = (r) => new Set(r.indices.map((i) => clave(String(datos[i].valor ?? ''))));
+    const susValores = valores(nombrada);
+    rotulos.forEach((r, j) => {
+      if (puntos[j] !== 0 || forma(r.campo) !== forma(nombrada.campo)) return;
+      if ([...valores(r)].some((v) => susValores.has(v))) for (const i of r.indices) fuera.add(i);
+    });
+  }
+  return fuera;
+}
+
+/**
+ * Una línea del documento que llenó la fila con su rótulo en un cuadro («Deterioro del suelo | Ejecución |
+ * Negativo | Sí» en los impactos ambientales, fila «Deterioro del suelo») no llena también una fila libre
+ * («fila k de N», sin rótulo) de otro numeral (la gestión del riesgo): la línea es del cuadro que la nombra. La
+ * fila con rótulo cuenta si comparte con la línea al menos la mitad de sus palabras (por su raíz: «Molestias
+ * por ruido de la obra» nombra «Molestía por ruido por acondicionamiento…»). Devuelve los índices que no van.
+ */
+export function lineaEnOtroCuadro(esquema, datos) {
+  const ordinales = esquema.ordinal ?? new Map();
+  const raices = (t) => new Set(clave(t).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4 && !GENERICAS.has(w)).map((w) => w.slice(0, 6)));
+  const porRotulo = new Map(); // rótulo de la línea → { nombran: numerales, libres: [{ i, seccion }] }
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    const rotulo = String(d?.cita ?? '').split(/\t|\s*\|\s*/)[0].trim();
+    if (!c || (rotulo.match(/[a-záéíóúñ]/gi) ?? []).length < 8) return;
+    const k = clave(rotulo);
+    if (!porRotulo.has(k)) porRotulo.set(k, { nombran: new Set(), libres: [] });
+    const g = porRotulo.get(k);
+    if (ordinales.has(c.id)) {
+      g.libres.push({ i, seccion: c.seccion });
+      return;
+    }
+    const mias = raices(rotulo);
+    const suyas = raices(c.etiqueta || String(c.fila_texto ?? '').split(' · ').pop());
+    if (mias.size && [...mias].filter((w) => suyas.has(w)).length * 2 >= mias.size) g.nombran.add(c.seccion);
+  });
+  const fuera = new Set();
+  for (const g of porRotulo.values()) if (g.nombran.size) for (const x of g.libres) if (!g.nombran.has(x.seccion)) fuera.add(x.i);
+  return fuera;
+}
+
+/**
+ * Una misma cita que marca la misma opción en dos columnas gemelas de una fila (mismo rótulo de columna: la UPSS
+ * «Internamiento» del destino 1 y la del destino 2 en G2.1): la IA no supo de qué grupo de columnas es. Cada
+ * grupo empieza donde empiezan los datos de su línea del documento (el tiempo y la distancia al destino 2 salen de
+ * la línea del destino 2), así que la gemela va en el grupo cuyo dato de la izquierda es de la misma línea que la
+ * cita. Sin texto, si la cita está en varias líneas o si ninguna gemela cae en el grupo de su línea, se quedan
+ * todas. Devuelve los índices de los datos que no se proponen.
+ */
+export function gemelasDeOtraLinea(esquema, datos, texto) {
+  const fuera = new Set();
+  if (!texto) return fuera;
+  const pl = (t) => clave(String(t ?? '').replace(/[|;\t]/g, ' '));
+  const lineas = String(texto).split(/\r?\n/).map(pl);
+  const lineaDe = new Map();
+  const deLinea = (cita) => {
+    const c = pl(cita).replace(/…$/, '').trim();
+    if (c.length < 8) return null;
+    if (!lineaDe.has(c)) {
+      const en = lineas.flatMap((l, i) => (l.includes(c) ? [i] : []));
+      lineaDe.set(c, en.length === 1 ? en[0] : null);
+    }
+    return lineaDe.get(c);
+  };
+  const porFila = new Map(); // hoja|fila → [{ i, c, linea }]
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    if (!c || !Number.isInteger(c.fila) || !Number.isInteger(c.col)) return;
+    const k = `${c.hoja}|${c.fila}`;
+    if (!porFila.has(k)) porFila.set(k, []);
+    porFila.get(k).push({ i, c, linea: deLinea(d.cita), k: `${clave(c.columna ?? '')}|${clave(String(d.valor ?? ''))}|${pl(d.cita)}` });
+  });
+  for (const fila of porFila.values()) {
+    const juegos = new Map();
+    for (const x of fila) if (x.c.columna && x.linea !== null) juegos.set(x.k, [...(juegos.get(x.k) ?? []), x]);
+    const gemelas = [...juegos.values()].filter((g) => new Set(g.map((x) => x.c.id)).size >= 2);
+    if (!gemelas.length) continue;
+    const enJuego = new Set(gemelas.flat().map((x) => x.i));
+    const anclas = fila.filter((x) => !enJuego.has(x.i) && x.linea !== null).sort((a, b) => a.c.col - b.c.col);
+    for (const g of gemelas) {
+      const grupo = (x) => anclas.filter((a) => a.c.col <= x.c.col).at(-1)?.linea ?? null;
+      const bien = g.filter((x) => grupo(x) === x.linea);
+      const mal = g.filter((x) => grupo(x) !== null && grupo(x) !== x.linea);
+      if (bien.length && mal.length) for (const x of mal) fuera.add(x.i);
+    }
+  }
+  return fuera;
+}
+
+// Celdas de una línea de cuadro con sus vacías del medio («Confort |  | X |» → ['Confort', '', 'X']).
+const celdasConVacias = (t) => {
+  const c = String(t ?? '').split(/\s*\|\s*|\t/).map((x) => x.trim());
+  while (c.length && !c[c.length - 1]) c.pop();
+  while (c.length && !c[0]) c.shift();
+  return c;
+};
+const MARCA = /^(?:x|✓|✔|√)$/i;
+const TITULO_NUMERADO = /^\s*(?:\d+(?:\.\d+)*[.)]?|[ivxlc]+[.)])\s+\S/i;
+
+/**
+ * Una línea de un cuadro con una sola marca («Materiales constructivos | X |  |», bajo «Criterio | Bajo |
+ * Medio | Alto») marca una sola columna. Si la IA llenó con esa cita dos columnas hermanas de una fila (mismo
+ * rótulo salvo el final: «Consulta Externa · GRADO DE SEGURIDAD · Bajo · 0» y «… · Medio · 0.5»), se queda la
+ * que nombra el encabezado de la columna marcada; si el encabezado no está o no nombra ninguna, ninguna (una de
+ * las dos está mal y no se sabe cuál). Devuelve los índices de los datos que no se proponen.
+ */
+export function marcaEnOtraColumna(esquema, datos, texto) {
+  const fuera = new Set();
+  const lineas = String(texto ?? '').split(/\r?\n/).map(celdasConVacias);
+  const juntas = (cs) => cs.map((x) => clave(x)).join('|');
+  const encabezado = (cs) => cs.length >= 3 && cs.slice(1).every((x) => x && !/\d/.test(x) && !MARCA.test(x));
+  const grupos = new Map();
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    const cs = celdasConVacias(d?.cita);
+    if (!c || !Number.isInteger(c.fila) || cs.length < 2 || !cs[0] || MARCA.test(cs[0])) return;
+    const resto = cs.slice(1);
+    if (resto.filter((x) => MARCA.test(x)).length !== 1 || resto.some((x) => x && !MARCA.test(x))) return;
+    const niveles = String(c.columna ?? '').split(' · ');
+    if (niveles.length < 2) return;
+    const corte = niveles.length >= 3 ? niveles.length - 2 : 1;
+    const k = `${c.hoja}|${c.fila}|${clave(niveles.slice(0, corte).join(' · '))}|${juntas(cs)}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push({ i, id: c.id, cs, cola: niveles.slice(corte).map((x) => clave(x)) });
+  });
+  for (const g of grupos.values()) {
+    if (new Set(g.map((x) => x.id)).size < 2) continue;
+    const { cs } = g[0];
+    const j = cs.findIndex((x, n) => n > 0 && MARCA.test(x));
+    const nombres = new Set();
+    lineas.forEach((l, n) => {
+      if (juntas(l) !== juntas(cs)) return;
+      for (let h = n - 1; h >= 0 && h >= n - 30; h--) {
+        if (lineas[h].length > j && encabezado(lineas[h])) {
+          nombres.add(clave(lineas[h][j]));
+          break;
+        }
+      }
+    });
+    const nombre = nombres.size === 1 ? [...nombres][0] : null;
+    for (const x of g) if (!nombre || !x.cola.includes(nombre)) fuera.add(x.i);
+  }
+  return fuera;
+}
+
+/**
+ * La misma cita en columnas gemelas de una fila que solo se diferencian por su grupo, el primer nivel del rótulo
+ * (la UPSS: «Urgencias - Emergencias · GRADO DE SEGURIDAD · Medio» y «Salud Familiar y Comunitaria · GRADO DE
+ * SEGURIDAD · Medio»): la línea es del grupo que nombra el título de su parte del documento («4. Grado de
+ * seguridad – bloque de Urgencias y Emergencias»). Se quedan los grupos que nombra un título encima de la línea
+ * (puede estar repetida en varias partes); si ninguno o todos están nombrados, se quedan todos. Devuelve los
+ * índices de los datos que no se proponen.
+ */
+export function grupoSinTitulo(esquema, datos, texto) {
+  const fuera = new Set();
+  if (!texto) return fuera;
+  const pl = (t) => clave(String(t ?? '').replace(/[|;\t]/g, ' ')).replace(/\s+/g, ' ').trim();
+  const crudas = String(texto).split(/\r?\n/);
+  const planas = crudas.map(pl);
+  const grupos = new Map();
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    const niveles = String(c?.columna ?? '').split(' · ');
+    const cita = pl(d?.cita).replace(/…$/, '').trim();
+    if (!c || !Number.isInteger(c.fila) || niveles.length < 2 || !niveles[0].trim() || cita.length < 6) return;
+    const k = `${c.hoja}|${c.fila}|${clave(niveles.slice(1).join(' · '))}|${cita}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push({ i, grupo: clave(niveles[0]), cita });
+  });
+  for (const g of grupos.values()) {
+    if (new Set(g.map((x) => x.grupo)).size < 2) continue;
+    const encima = [];
+    planas.forEach((l, n) => {
+      if (!l.includes(g[0].cita)) return;
+      for (let h = n - 1; h >= 0 && h >= n - 60; h--) {
+        if (TITULO_NUMERADO.test(crudas[h])) {
+          encima.push(` ${planas[h]} `);
+          break;
+        }
+      }
+    });
+    if (!encima.length) continue;
+    const nombra = (grupo) => {
+      const ps = grupo.match(/[a-zñ]{4,}/g) ?? [];
+      return ps.length > 0 && encima.some((t) => ps.filter((p) => t.includes(` ${p}`)).length * 2 > ps.length);
+    };
+    const nombrados = g.filter((x) => nombra(x.grupo));
+    if (!nombrados.length || nombrados.length === g.length) continue;
+    for (const x of g) if (!nombra(x.grupo)) fuera.add(x.i);
+  }
+  return fuera;
+}
+
+/**
+ * Un número que la línea da para dos filas hermanas juntas, puesto en una sola de ellas: «Adquisición de
+ * mobiliario clínico y administrativo | Mobiliario | 412» es el total de las dos filas (clínico y
+ * administrativo) y no se puede repartir. Filas hermanas: del mismo numeral y columna, con un rótulo que solo
+ * cambia en un nivel («… · Adquisición de mobiliario clínico · Mobiliario» y «… · Adquisición de mobiliario
+ * administrativo · Mobiliario»). Se descarta si la cita nombra la palabra propia de la fila y todas las de una
+ * hermana, trae un solo número y ningún dato de la hermana usa la misma cita (entonces es un dato de las dos).
+ * Devuelve los índices de los datos que no se proponen.
+ */
+export function totalDeVariasFilas(esquema, datos) {
+  const fuera = new Set();
+  const pl = (t) => ` ${clave(String(t ?? '')).replace(/[^a-z0-9ñ]+/g, ' ').trim()} `;
+  const palabras = (t) => new Set(clave(String(t ?? '')).match(/[a-zñ]{4,}/g) ?? []);
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    if (!c || !Number.isInteger(c.fila) || !c.fila_texto || numeroDeCelda(d.valor) === null) return;
+    // Un solo número en la cita («412», «46 000»); «1 | 11.0» son dos.
+    if ((String(d.cita ?? '').match(/\d{1,3}(?:[ .,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g) ?? []).length !== 1) return;
+    // Las dos filas tienen que estar nombradas en la misma celda («mobiliario clínico y administrativo»), no
+    // una en la columna de otra cosa («Medicina general | Funcional | Salud mental | 1»: «Funcional con»).
+    const celdas = String(d.cita ?? '').split(/\s*\|\s*|\t/).map(pl);
+    const niveles = String(c.fila_texto).split(' · ');
+    for (const h of esquema.bloques.get(c.seccion) ?? []) {
+      if (h.id === c.id || h.hoja !== c.hoja || h.col !== c.col || h.fila === c.fila || h.columna !== c.columna || !h.fila_texto) continue;
+      const otros = String(h.fila_texto).split(' · ');
+      if (otros.length !== niveles.length) continue;
+      const distintos = niveles.map((x, n) => n).filter((n) => clave(niveles[n]) !== clave(otros[n]));
+      if (distintos.length !== 1) continue;
+      const [suyo, deLaOtra] = [palabras(niveles[distintos[0]]), palabras(otros[distintos[0]])];
+      const propias = [...suyo].filter((w) => !deLaOtra.has(w));
+      const ajenas = [...deLaOtra].filter((w) => !suyo.has(w));
+      if (!propias.length || !ajenas.length) continue;
+      if (!celdas.some((x) => propias.some((w) => x.includes(` ${w}`)) && ajenas.every((w) => x.includes(` ${w}`)))) continue;
+      if (datos.some((o) => o?.campo === h.id && pl(o.cita) === pl(d.cita))) continue;
+      fuera.add(i);
+      break;
+    }
+  });
+  return fuera;
+}
+
+const formas = new WeakMap(); // esquema → «hoja|sección|fila» → columnas de sus campos («T,U,X»)
+function formaDeFila(esquema) {
+  if (formas.has(esquema)) return formas.get(esquema);
+  const cols = new Map();
+  for (const c of esquema.porId.values()) {
+    if (!Number.isInteger(c.fila) || !Number.isInteger(c.col)) continue;
+    const k = `${c.hoja}|${c.seccion}|${c.fila}`;
+    if (!cols.has(k)) cols.set(k, new Set());
+    cols.get(k).add(c.col);
+  }
+  const forma = new Map([...cols].map(([k, s]) => [k, [...s].sort((a, b) => a - b).join(',')]));
+  formas.set(esquema, forma);
+  return forma;
+}
+
+/**
+ * Marcas «X» que una misma línea del documento pone en tres filas o más de un numeral sin nombrar ninguna:
+ * la IA dedujo de una frase general algo que el documento no dice fila por fila («Cargas y gravámenes:
+ * ninguno.» no dice que el terreno no esté cerca de un volcán ni de una estación de servicio). Si la línea
+ * nombra alguna de esas filas («agua, desagüe y luz»), se quedan todas. Si la línea dice que es igual para
+ * las dos alternativas («Impactos ambientales (iguales para las dos alternativas)») y las marcas son de la
+ * alternativa 2, se queda la de cada fila cuyo gemelo de la alternativa 1 (misma fila y columna en el formato)
+ * está marcado con una línea propia (que dice al menos dos palabras de su rótulo), en cualquier archivo
+ * (`todos`). Devuelve los índices que no se proponen.
+ */
+export function marcasSinNombrar(esquema, datos, todos = datos) {
+  const enCita = (campo, cita) => {
+    const palabras = palabrasDeRotulo(campo);
+    const t = ` ${clave(cita ?? '').replace(/[^a-z0-9ñ]+/g, ' ')} `;
+    return { total: palabras.length, dichas: palabras.filter((w) => t.includes(` ${w}`)).length };
+  };
+  const nombra = (campo, cita) => {
+    const { total, dichas } = enCita(campo, cita);
+    return !total || dichas * 2 >= total;
+  };
+  // El gemelo de la alternativa 1 tiene su propia línea si esta dice al menos dos palabras de su rótulo (los
+  // rótulos largos del formato: «Molestía por ruido por acondicionamiento del terreno, empleo de maquinarias…»
+  // frente a «Molestias por ruido de la obra»).
+  const conSuLinea = (campo, cita) => {
+    const { total, dichas } = enCita(campo, cita);
+    return total > 0 && (dichas * 2 >= total || dichas >= 2);
+  };
+  const grupos = new Map(); // sección|cita → índices
+  datos.forEach((d, i) => {
+    const campo = esquema.porId.get(d.campo);
+    if (!campo || !/^x$/i.test(String(d.valor ?? '').trim()) || !String(d.cita ?? '').trim()) return;
+    const k = `${campo.hoja}|${campo.seccion}|${clave(d.cita).replace(/[^a-z0-9ñ]+/g, ' ').trim()}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(i);
+  });
+  const fuera = new Set();
+  let marcados = null; // ids de campos marcados con una cita que nombra su fila, en todos los archivos
+  for (const indices of grupos.values()) {
+    const filas = new Set(indices.map((i) => esquema.porId.get(datos[i].campo).fila));
+    if (filas.size < 3) continue;
+    if (indices.some((i) => nombra(esquema.porId.get(datos[i].campo), datos[i].cita))) continue;
+    const comun = dicenIgualParaLasDos(datos[indices[0]].cita);
+    if (comun && !marcados) {
+      marcados = new Set();
+      for (const d of todos) {
+        const c = esquema.porId.get(d?.campo);
+        if (c && /^x$/i.test(String(d.valor ?? '').trim()) && conSuLinea(c, d.cita)) marcados.add(c.id);
+      }
+    }
+    for (const i of indices) {
+      const campo = esquema.porId.get(datos[i].campo);
+      const gemelo = comun && alternativaDe(esquema, campo) === 2 ? gemeloDeAlternativa(esquema, campo) : null;
+      if (!gemelo || !marcados.has(gemelo.id)) fuera.add(i);
+    }
+  }
+  return fuera;
+}
+
+/**
+ * Una fila con columnas «Sí» y «No» marcadas las dos (un archivo marca «Sí» y otro «No»): se queda la marca
+ * cuya cita responde la pregunta de la fila («Zonificación compatible para salud: NO») y no la que la deduce
+ * de otro dato («hoy tiene zonificación residencial RDM»). Si ninguna la responde mejor, no se propone
+ * ninguna: se avisa para que se elija en la ficha. Cambia `porCampo`; devuelve los avisos.
+ */
+const tablasSinRotulo = new WeakMap(); // esquema → tablas de filas sin rótulo («fila k de N»)
+function tablasOrdinales(esquema) {
+  if (tablasSinRotulo.has(esquema)) return tablasSinRotulo.get(esquema);
+  const columnas = new Map(); // hoja|sección|columna|grupo → campos de esa columna, por fila
+  for (const id of esquema.ordinal?.keys?.() ?? []) {
+    const c = esquema.porId.get(id);
+    const k = `${c.hoja}|${c.seccion}|${c.col}|${c.columna ?? ''}|${c.grupoCelda ?? ''}`;
+    if (!columnas.has(k)) columnas.set(k, []);
+    columnas.get(k).push(c);
+  }
+  // Una tabla: las columnas de un numeral (y grupo) con las mismas filas.
+  const tablas = new Map();
+  for (const lista of columnas.values()) {
+    lista.sort((a, b) => a.fila - b.fila);
+    const filas = lista.map((c) => c.fila);
+    const k = `${lista[0].hoja}|${lista[0].seccion}|${lista[0].grupoCelda ?? ''}|${filas.join(',')}`;
+    if (!tablas.has(k)) tablas.set(k, { seccion: lista[0].seccion, filas, celda: new Map() });
+    for (const c of lista) tablas.get(k).celda.set(`${c.col}|${c.fila}`, c.id);
+  }
+  const deCampo = new Map();
+  for (const t of tablas.values()) for (const id of t.celda.values()) deCampo.set(id, t);
+  tablasSinRotulo.set(esquema, deCampo);
+  return deCampo;
+}
+
+/** La tabla de filas sin rótulo («fila k de N») de un campo, o null. */
+export const tablaOrdinal = (esquema, id) => tablasOrdinales(esquema).get(id) ?? null;
+
+/**
+ * Las filas de una tabla sin rótulos («fila k de N») van seguidas: si un archivo llenó las filas 1, 2, 3 y 5
+ * (la IA contó una fila del documento que la tabla no lleva, como el ES del proyecto en la lista de los
+ * vinculados), lo de la 5 va en la 4. Solo si el archivo empieza en la fila 1 (otro archivo que siga la lista
+ * empezaría más abajo) y si en la fila de destino ningún otro archivo dice otra cosa (`otros(id)`: valores de
+ * los demás archivos para ese campo). Devuelve { destino: índice del dato → campo, aviso }.
+ */
+export function filasCorridas(esquema, datos, otros = () => null) {
+  const deCampo = tablasOrdinales(esquema);
+  const usadas = new Map(); // tabla → filas que llena este archivo
+  datos.forEach((d) => {
+    const t = deCampo.get(d?.campo);
+    if (!t) return;
+    if (!usadas.has(t)) usadas.set(t, new Set());
+    usadas.get(t).add(esquema.porId.get(d.campo).fila);
+  });
+  const destino = new Map();
+  const movidas = [];
+  for (const [t, set] of usadas) {
+    const llenas = [...set].sort((a, b) => a - b);
+    if (llenas[0] !== t.filas[0] || llenas.every((f, j) => f === t.filas[j])) continue;
+    const nueva = new Map(llenas.map((f, j) => [f, t.filas[j]]));
+    const cambios = [];
+    let seguro = true;
+    datos.forEach((d, i) => {
+      if (!seguro || deCampo.get(d?.campo) !== t) return;
+      const c = esquema.porId.get(d.campo);
+      const a = nueva.get(c.fila);
+      if (a === c.fila) return;
+      const id = t.celda.get(`${c.col}|${a}`);
+      const dicen = id && otros(id);
+      if (!id || (dicen && !dicen.has(clave(String(d.valor ?? ''))))) seguro = false;
+      else cambios.push([i, id]);
+    });
+    if (!seguro || !cambios.length) continue;
+    for (const [i, id] of cambios) destino.set(i, id);
+    const k = (f) => t.filas.indexOf(f) + 1;
+    const saltos = llenas.filter((f, j) => f !== t.filas[j]);
+    movidas.push(`${t.seccion}: saltó la fila ${t.filas.filter((f) => !set.has(f) && f < Math.max(...llenas)).map(k).join(', ')} de ${t.filas.length}; lo de la fila ${saltos.map(k).join(', ')} se propone en la ${saltos.map((f) => k(nueva.get(f))).join(', ')} (las filas de esa tabla no tienen rótulo y van seguidas)`);
+  }
+  return { destino, aviso: movidas.length ? `${movidas.join('; ')}.` : null };
+}
+
+const UNIDAD_DE_PERIODO = [
+  [/\bT(\d{1,2})\b/g, 'trimestre'],
+  [/\btrimestre\s*(?:n[°º.]?\s*)?(\d{1,2})\b/gi, 'trimestre'],
+  [/\bmes\s*(?:n[°º.]?\s*)?(\d{1,2})\b/gi, 'mes'],
+  [/\bsemestre\s*(?:n[°º.]?\s*)?(\d{1,2})\b/gi, 'semestre'],
+  [/\bperiodo\s*(?:n[°º.]?\s*)?(\d{1,2})\b/gi, 'periodo'],
+];
+const unidadDeTipo = (t) => {
+  const k = clave(String(t ?? ''));
+  return /trimest/.test(k) ? 'trimestre' : /\bmes|mensual/.test(k) ? 'mes' : /semest/.test(k) ? 'semestre' : /\bano|anual/.test(k) ? 'ano' : null;
+};
+const numeroDePeriodo = (c) => {
+  const ultimo = String(c?.columna ?? '').split(' · ').pop().trim();
+  const m = /^(?:periodo\s+)?(\d{1,2})$/i.exec(ultimo);
+  return m ? Number(m[1]) : null;
+};
+
+/**
+ * Monto de un cronograma cuya cita nombra su periodo («D. Campañas de difusión: T10 28 500») puesto en la
+ * columna de otro periodo (el 12): va en la del periodo que dice la cita, en la misma fila. Solo si la cita
+ * nombra un único periodo y su unidad es la del tipo de periodo del cronograma (trimestres con «T10»).
+ * Cambia `porCampo` y devuelve los avisos.
+ */
+export function periodoNombrado(esquema, porCampo, actuales = new Map()) {
+  const avisos = [];
+  const cronogramaDe = (c) =>
+    (esquema.periodos ?? []).find((p) => {
+      const pref = (id) => (String(id).includes('!') ? String(id).split('!')[0] : '');
+      return pref(p.tipo) === pref(c.id) && (p.montos ?? []).some((r) => enRango(r, c.fila, c.col));
+    });
+  const tipoDe = (p) => {
+    const campo = esquema.porId.get(p.tipo);
+    return porCampo.get(p.tipo)?.[0]?.valor ?? (campo ? actuales.get(campo.hoja ?? esquema.hoja)?.get(campo.celda) : null);
+  };
+  for (const [id, opciones] of [...porCampo]) {
+    const c = esquema.porId.get(id);
+    const k = c && numeroDePeriodo(c);
+    const p = k && cronogramaDe(c);
+    if (!p) continue;
+    const unidad = unidadDeTipo(tipoDe(p));
+    for (const o of [...opciones]) {
+      for (const f of [...o.fuentes]) {
+        const nombrados = new Map();
+        for (const [re, u] of UNIDAD_DE_PERIODO) for (const m of String(f.cita ?? '').matchAll(re)) nombrados.set(Number(m[1]), u);
+        if (nombrados.size !== 1) continue;
+        const [[m, u]] = nombrados;
+        if (m === k || (u !== 'periodo' && u !== unidad)) continue;
+        const destino = esquema.campos.find((x) => x.hoja === c.hoja && x.fila === c.fila && x.id !== id && numeroDePeriodo(x) === m && cronogramaDe(x) === p);
+        if (!destino) continue;
+        o.fuentes.splice(o.fuentes.indexOf(f), 1);
+        if (!o.fuentes.length) opciones.splice(opciones.indexOf(o), 1);
+        const suyas = porCampo.get(destino.id) ?? [];
+        agregarOpcion(suyas, o.valor, f);
+        porCampo.set(destino.id, suyas);
+        avisos.push(`${c.seccion} «${corto(c.etiqueta || c.fila_texto || id, 60)}»: la cita dice el periodo ${m} («${corto(f.cita, 60)}»): se propone en ${destino.id}, no en ${id} (periodo ${k}).`);
+      }
+    }
+    if (!opciones.length) porCampo.delete(id);
+  }
+  return avisos;
+}
+
+const corto = (t, n) => {
+  const s = String(t ?? '').replace(/\s+/g, ' ').trim();
+  return s.length > n ? `${s.slice(0, n - 1)}…` : s;
+};
+
+export function marcasOpuestas(esquema, porCampo) {
+  const niveles = (c) => String(c?.columna ?? '').split(' · ').map((x) => clave(x.trim()));
+  const lado = (c) => (niveles(c).includes('si') ? 'si' : niveles(c).includes('no') ? 'no' : null);
+  // El resto del encabezado distingue dos preguntas Sí/No en la misma fila.
+  const pregunta = (c) => niveles(c).filter((x) => x !== 'si' && x !== 'no').join('|');
+  const conX = (id) => (porCampo.get(id) ?? []).find((o) => /^x$/i.test(String(o.valor ?? '').trim()));
+  const nombra = (c, o) => {
+    const palabras = palabrasDeRotulo(c);
+    return Math.max(0, ...o.fuentes.map((f) => {
+      const t = ` ${clave(f.cita ?? '').replace(/[^a-z0-9ñ]+/g, ' ')} `;
+      return palabras.filter((w) => t.includes(` ${w}`)).length;
+    }));
+  };
+  const filas = new Map(); // hoja|sección|fila → { si, no }
+  for (const id of porCampo.keys()) {
+    const c = esquema.porId.get(id);
+    const l = c && Number.isInteger(c.fila) && lado(c);
+    if (!l || !conX(id)) continue;
+    const k = `${c.hoja}|${c.seccion}|${c.fila}|${pregunta(c)}`;
+    if (!filas.has(k)) filas.set(k, {});
+    filas.get(k)[l] = c;
+  }
+  const avisos = [];
+  const quitarX = (c) => {
+    const resto = (porCampo.get(c.id) ?? []).filter((o) => !/^x$/i.test(String(o.valor ?? '').trim()));
+    if (resto.length) porCampo.set(c.id, resto);
+    else porCampo.delete(c.id);
+  };
+  const cita = (o) => corto(o.fuentes.map((f) => `${f.nombre ?? ''}: «${f.cita ?? ''}»`).join('; '), 160);
+  for (const { si, no } of filas.values()) {
+    if (!si || !no) continue;
+    const [a, b] = [nombra(si, conX(si.id)), nombra(no, conX(no.id))];
+    const rotulo = corto(esquema.nombre(si).split(' · ')[0], 70);
+    const dice = `un archivo marca «Sí» (${cita(conX(si.id))}) y otro «No» (${cita(conX(no.id))})`;
+    if (a === b) {
+      avisos.push(`${si.seccion} «${rotulo}»: ${dice}. No se marca ninguna: elige en la ficha.`);
+      quitarX(si);
+      quitarX(no);
+    } else {
+      const [queda, sale] = a > b ? [si, no] : [no, si];
+      avisos.push(`${si.seccion} «${rotulo}»: ${dice}. Se propone «${queda === si ? 'Sí' : 'No'}», la que responde esa pregunta.`);
+      quitarX(sale);
+    }
+  }
+  return avisos;
+}
+
+const NO_APLICA = /^\s*(no\s+aplica|no\s+corresponde|no\s+se\s+plante[aó]|no\s+se\s+consider[aó]|n\s*\/\s*a)\b/i;
+const CONDICIONAL = /\b(si\s+es\s+el\s+caso|de\s+ser\s+el\s+caso|si\s+corresponde|de\s+corresponder|alternativa\s+[23])\b/;
+
+/**
+ * «No aplica», «No se plantea una segunda alternativa…» en un campo que solo se llena si corresponde («18.5 Si
+ * es el caso, nombre de la organización privada…») o que es de la alternativa 2 o 3: dejarlo vacío ya dice
+ * eso, y un texto ahí hace creer al formato que hay algo (una segunda alternativa que evaluar). No se propone.
+ */
+export function noAplicaEnCondicional(campo, dato) {
+  if (campo.validacion || typeof dato.valor !== 'string' || !NO_APLICA.test(dato.valor)) return false;
+  return CONDICIONAL.test(clave([campo.etiqueta, campo.fila_texto, campo.columna].filter(Boolean).join(' ')));
+}
+
+/**
+ * «-» en una casilla X / - es dejarla sin marcar: solo es un dato si la cita nombra esa opción y la descarta
+ * («Bajo nivel del servicio educativo: No», una celda «-»). Si la cita habla de otra cosa, la IA lo dedujo; si
+ * la nombra sin descartarla («Modalidad de ejecución del expediente técnico: Administración indirecta - Obras
+ * por Impuestos»), la cita dice lo contrario.
+ */
+const DESCARTA = /(?:^|[^a-z0-9ñ])(?:no|ni|sin|ningun[oa]?|tampoco|descart\w*|nada)(?:[^a-z0-9ñ]|$)/;
+const CELDA_GUION = /(?:^|[|\t;])\s*[-–—]\s*(?:$|[|\t;])/;
+export function guionSinNombrar(campo, dato) {
+  const valores = campo.validacion?.tipo === 'lista' ? campo.validacion.valores ?? [] : [];
+  if (String(dato.valor ?? '').trim() !== '-' || !valores.includes('X') || !valores.includes('-')) return false;
+  const palabras = palabrasDeRotulo(campo);
+  if (!palabras.length) return false;
+  const cita = ` ${clave(dato.cita ?? '').replace(/[^a-z0-9ñ]+/g, ' ')} `;
+  if (palabras.filter((w) => cita.includes(` ${w}`)).length * 2 < palabras.length) return true;
+  return !DESCARTA.test(clave(dato.cita ?? '')) && !CELDA_GUION.test(String(dato.cita ?? ''));
+}
+
+/**
+ * «No» en una pregunta de si se adjunta un documento («¿Se adjunta Informe Técnico sobre el diagnóstico…?») cuya
+ * cita no habla de adjuntar ni nombra ese documento («MINUTA DE DONACIÓN DE TERRENO»): la IA lo dedujo de que no
+ * lo vio entre los archivos. Lo que se adjunta lo decide quien presenta la ficha; si los documentos no lo dicen,
+ * queda vacío (como faltante). Un «No» citado («¿Se adjunta acta de compromiso con plazos? No») sí es un dato.
+ */
+export function adjuntoSinDecir(campo, dato) {
+  if (!/^no$/i.test(String(dato.valor ?? '').trim()) || !/\bse\s+adjunt/.test(clave(campo.etiqueta || campo.fila_texto || ''))) return false;
+  const cita = clave(dato.cita ?? '');
+  if (/adjunt|anex/.test(cita)) return false;
+  const t = ` ${cita.replace(/[^a-z0-9ñ]+/g, ' ')} `;
+  return palabrasDeRotulo(campo).filter((w) => t.includes(` ${w}`)).length < 2;
+}
+
+export function palabrasDeRotulo(c) {
+  const rotulo = String(c.etiqueta || c.fila_texto || c.columna || c.nombre || '').split(' · ')[0];
+  return [...new Set(clave(rotulo).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4 && !GENERICAS.has(w)))];
+}
+
 export function respaldo(o, opciones) {
   const n = typeof o.valor === 'string' ? numeroDe(o.valor) : null;
   if (n === null) return o.fuentes.length;
@@ -106,17 +792,19 @@ function claves(tabla, filas, valorDe) {
  * Un monto que la ficha pide y el documento da como porcentaje ("GG 10 %"): el campo declara en la plantilla
  * `porcentajeDe` (la celda base, p. ej. el costo directo "J745" o "Hoja!J745") y aquí se calcula el monto con
  * el valor que la ficha tiene en esa celda. Si la base aún está vacía (las tablas todavía no se llenan), el
- * dato se deja para la próxima vez y se avisa.
+ * dato se deja para la próxima vez, se avisa y el campo va a `esperan`: el panel, al terminar de escribir y
+ * verificar, vuelve a pedir la propuesta y escribe esos montos en una segunda vuelta (fill.service.ts).
  * @returns {object|null} el dato (convertido si hacía falta) o null si no se puede usar todavía
  */
-function enMonto(campo, d, actuales, avisos) {
+function enMonto(campo, d, actuales, avisos, esperan) {
   const m = campo?.porcentajeDe && /^\s*(-?[\d.]+)\s*%\s*$/.exec(String(d.valor));
   if (!m) return d;
   const [hojaBase, celdaBase] = campo.porcentajeDe.includes('!') ? campo.porcentajeDe.split('!') : [campo.hoja, campo.porcentajeDe];
   const base = actuales.get(hojaBase)?.get(celdaBase);
   const pct = Number(m[1]);
   if (typeof base !== 'number' || !base) {
-    avisos.push(`${campo.etiqueta ?? campo.id}: el documento da ${pct} %; se calculará el monto cuando la ficha tenga el costo base (${celdaBase}). Llena primero las tablas y vuelve a abrir el llenado.`);
+    avisos.push(`${campo.etiqueta ?? campo.id}: el documento da ${pct} %; el monto se calcula con el costo base de la ficha (${celdaBase}), que aún está vacío. Al llenar las tablas se escribe solo, en una segunda vuelta.`);
+    esperan?.add(campo.id);
     return null;
   }
   const monto = Math.round(base * pct) / 100;
@@ -154,32 +842,99 @@ function lugarDeBloque(esquema, b) {
  *   calculan?: (hoja: string, fila: number, cols: string[]) => string[],   columnas con las que calcula una fila (mapa.mjs)
  * }} p
  */
-export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, decisivas = new Map(), calculan = null }) {
+export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = null, actuales, decisivas = new Map(), calculan = null }) {
   const porCampo = new Map(); // id → [{ valor, fuentes: [] }]
   const porTabla = new Map(); // id → [{ clave, valores: { col: opciones[] } }] en orden de aparición
   const porControl = new Map(); // id de control → opciones (totales que declaran los documentos)
   const archivos = [];
   const avisos = [];
+  const esperan = new Set(); // montos en % de una base que la ficha aún no tiene (ver enMonto)
   const rechazados = []; // datos que no cumplen la regla deducida de las fórmulas (ver deducida())
+  // Primero se leen todos los análisis (y el texto de cada archivo, si lo hay): algunas reglas comparan un
+  // archivo con los demás (filasCorridas) o miran lo que dicen todos (una sola alternativa).
+  const leidos = new Map();
+  for (const a of adjuntos) {
+    if ((a.analisis?.estado ?? null) !== 'listo') continue;
+    let texto = null;
+    try {
+      texto = textoDe ? await textoDe(a) : null;
+    } catch {
+      texto = null;
+    }
+    leidos.set(a.id, { r: await datosDe(a.id), texto });
+  }
+  const valoresDe = new Map(); // campo → adjunto → valores (clave) que propone ese archivo
+  for (const [id, { r }] of leidos)
+    for (const d of r?.datos ?? []) {
+      if (!valoresDe.has(d.campo)) valoresDe.set(d.campo, new Map());
+      const m = valoresDe.get(d.campo);
+      if (!m.has(id)) m.set(id, new Set());
+      m.get(id).add(clave(String(d.valor ?? '')));
+    }
+  const todosLosDatos = [...leidos.values()].flatMap(({ r }) => r?.datos ?? []);
+  const unaSola = dicenUnaSola(adjuntos.filter((a) => leidos.has(a.id)).map((a) => ({ nombre: a.nombre, texto: leidos.get(a.id).texto })));
+  let deOtraAlternativa = 0;
   for (const a of adjuntos) {
     const est = a.analisis?.estado ?? null;
-    const r = est === 'listo' ? await datosDe(a.id) : null;
+    const { r = null, texto = null } = leidos.get(a.id) ?? {};
     archivos.push({
       id: a.id,
       nombre: a.nombre,
       estado: est,
       campos: a.analisis?.campos ?? 0,
-      // Analizado antes de que se mapearan los anexos: hay que volver a analizarlo para llenarlos.
-      desactualizado: !!r && (r.version ?? 1) < VERSION_ESQUEMA,
+      // Analizado antes de que se mapearan los anexos, un Word antes de que se leyeran sus imágenes (un cuadro
+      // pegado como captura) o una hoja de cálculo leída con una celda por línea (las tablas anchas perdían
+      // filas): hay que volver a analizarlo para sacar esos datos.
+      desactualizado:
+        !!r &&
+        ((r.version ?? 1) < VERSION_ESQUEMA ||
+          (!!Adjuntos.tipo(a.ext)?.imagenes && !!a.texto && !Array.isArray(a.imagenes)) ||
+          (Adjuntos.tipo(a.ext)?.salida === 'html' && !!a.texto && (a.versionTexto ?? 1) < VERSION_TEXTO_HOJA)),
     });
     if (!r) continue;
-    for (const dato of r.datos ?? []) {
-      if (!esquema.porId.has(dato.campo)) continue;
+    const copias = copiasEntreGrupos(esquema, r.datos ?? []);
+    const sinNombrar = marcasSinNombrar(esquema, r.datos ?? [], todosLosDatos);
+    const dosFilas = lineaEnDosFilas(esquema, r.datos ?? []);
+    for (const i of lineaEnOtroCuadro(esquema, r.datos ?? [])) dosFilas.add(i);
+    for (const i of gemelasDeOtraLinea(esquema, r.datos ?? [], texto)) dosFilas.add(i);
+    for (const i of marcaEnOtraColumna(esquema, r.datos ?? [], texto)) dosFilas.add(i);
+    for (const i of grupoSinTitulo(esquema, r.datos ?? [], texto)) dosFilas.add(i);
+    for (const i of totalDeVariasFilas(esquema, r.datos ?? [])) dosFilas.add(i);
+    for (const i of retoqueDeLaAlternativa1(esquema, r.datos ?? [])) dosFilas.add(i);
+    const otraAlt = mismaLineaEnDosAlternativas(esquema, r.datos ?? [], texto);
+    avisos.push(...otraAlt.avisos);
+    const otros = (campo) => {
+      const m = valoresDe.get(campo);
+      if (!m) return null;
+      const set = new Set([...m].filter(([id]) => id !== a.id).flatMap(([, v]) => [...v]));
+      return set.size ? set : null;
+    };
+    const corridas = filasCorridas(esquema, r.datos ?? [], otros);
+    if (corridas.aviso) avisos.push(`${a.nombre}: ${corridas.aviso}`);
+    for (let [i, dato] of (r.datos ?? []).entries()) {
+      if (!esquema.porId.has(dato.campo) || copias.has(i) || sinNombrar.has(i) || dosFilas.has(i) || otraAlt.fuera.has(i)) continue;
+      if (corridas.destino.has(i)) dato = { ...dato, campo: corridas.destino.get(i) };
       const campo = esquema.porId.get(dato.campo);
+      // Los archivos dicen que hay una sola alternativa: un dato de la alternativa 2 (o 3) es de la 1 mal puesto.
+      if (unaSola && (alternativaDe(esquema, campo) ?? 1) >= 2) {
+        deOtraAlternativa++;
+        continue;
+      }
+      // El rótulo de la fila copiado como dato, o un valor que la propia IA dice que dedujo o que no está
+      // explícito (análisis anteriores a esas reglas): no se propone. Tampoco un dato sin cita ni nota: no hay
+      // de dónde sale (un «No» de un escaneado sin nada escrito al lado).
+      if (campo.validacion?.tipo !== 'lista' && esRotulo(campo, dato.valor)) continue;
+      if (!String(dato.cita ?? '').trim() && !String(dato.nota ?? '').trim()) continue;
+      if (notaDudosa(dato.nota) || negativoPorAusencia(dato.valor, dato.nota) || sinDato(String(dato.valor ?? '')) || sinDato(dato.cita) || codigoSinCita(dato.valor, dato.cita, texto)) continue;
+      if (socialSinRespaldo(campo, { texto, resumen: r.resumen ?? '', cita: dato.cita, nota: dato.nota })) continue;
+      if (texto && typeof dato.valor === 'string') dato = { ...dato, valor: comoEnDocumento(dato.valor, texto) };
+      const enUnidad = cantidadEnUnidad(campo, dato.valor);
+      if (enUnidad !== null) dato = { ...dato, valor: enUnidad };
+      if (guionSinNombrar(campo, dato) || noAplicaEnCondicional(campo, dato) || adjuntoSinDecir(campo, dato)) continue;
       // Regla deducida de las fórmulas (tipos.mjs): el archivo pudo analizarse antes de tenerla.
       const ok = deducida(campo, dato.valor, dato.cita, `${campo.celda}`, rechazados);
       if (!ok) continue;
-      const d = enMonto(campo, ok === true ? dato : { ...dato, valor: ok.valor }, actuales, avisos);
+      const d = enMonto(campo, ok === true ? dato : { ...dato, valor: ok.valor }, actuales, avisos, esperan);
       if (!d) continue;
       const opciones = porCampo.get(d.campo) ?? [];
       agregarOpcion(opciones, d.valor, fuenteDe(a, d, r.corrige));
@@ -217,6 +972,12 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, dec
     }
   }
 
+  if (deOtraAlternativa)
+    avisos.push(
+      `Los archivos dicen que el proyecto tiene una sola alternativa (${unaSola.nombre}: «${unaSola.cita}»): no se ${deOtraAlternativa === 1 ? 'propone 1 dato' : `proponen ${deOtraAlternativa} datos`} de la alternativa 2.`,
+    );
+  avisos.push(...periodoNombrado(esquema, porCampo, actuales));
+
   // Desempate: un número que también aparece en otros campos de la ficha está corroborado (ej. la población
   // afectada 325 coincide con la capacidad actual y los beneficiarios; 318 no aparece en otro lado).
   const camposDeNumero = new Map(); // número → ids de campos donde aparece
@@ -234,28 +995,151 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, dec
     return ids ? ids.size - (ids.has(id) ? 1 : 0) : 0;
   };
 
+  // Desempate: un valor que llega con el resto de su fila (el archivo trae la tabla: total, existentes, a
+  // demoler) pesa más que una mención suelta ("2 aulas de madera inhabitables" no es el total de aulas).
+  // Cuentan los pares valor-cita distintos: la misma frase copiada en dos celdas de la fila (alternativa 1 y 2)
+  // no es una fila completa; dos marcas con su propia cita sí son dos datos.
+  const porFila = new Map(); // "adjunto|hoja|fila" → pares valor|cita distintos que trae ese archivo para esa fila
+  for (const [id, opciones] of porCampo) {
+    const c = esquema.porId.get(id);
+    if (!Number.isInteger(c?.fila)) continue;
+    for (const o of opciones)
+      for (const f of o.fuentes) {
+        const k = `${f.adjunto}|${c.hoja}|${c.fila}`;
+        if (!porFila.has(k)) porFila.set(k, new Set());
+        porFila.get(k).add(`${clave(String(o.valor))}|${clave(String(f.cita ?? ''))}`);
+      }
+  }
+  const conSuFila = (c, o) => Math.max(0, ...o.fuentes.map((f) => (porFila.get(`${f.adjunto}|${c.hoja}|${c.fila}`)?.size ?? 1) - 1));
+
+  // Desempate: en un campo que pide un documento (acta, resolución, oficio…), el valor que lo identifica
+  // (número o fecha) responde mejor que una mención genérica («según el documento de estructuración»). Lo que
+  // pide el campo es su rótulo o el último nivel de su columna: «PARTIDA REGISTRAL · DOCUMENTO DE ARREGLO
+  // INSTITUCIONAL · Pasos a seguir, cronograma…» pide los pasos, no un documento.
+  const pide = (c) => String(c.etiqueta || String(c.columna ?? '').split(' · ').pop() || c.nombre || esquema.nombre(c) || '');
+  const identifica = (c, o) =>
+    typeof o.valor === 'string' && PIDE_DOCUMENTO.test(clave(pide(c))) && IDENTIFICA_DOCUMENTO.test(o.valor) ? 1 : 0;
+
+  // Desempate: en un campo que pide una descripción («Descripción y características del terreno»), la que trae
+  // más datos concretos (dirección, lote, área, códigos: lo que lleva cifras) responde mejor que una frase
+  // general («Terreno nuevo en el distrito de Pachacámac…»). Solo textos libres largos.
+  const DESCRIBE = /descripci|caracteristic|detall|explic|sustent|justific/;
+  const detalla = (c, o) => {
+    if (c.validacion || typeof o.valor !== 'string' || o.valor.length < 60) return 0;
+    if (!DESCRIBE.test(clave([c.etiqueta, c.columna, c.fila_texto, esquema.nombre(c)].filter(Boolean).join(' ')))) return 0;
+    return new Set(o.valor.match(/\S*\d\S*/g) ?? []).size;
+  };
+
+  // Desempate: la cita que nombra el campo lo responde de forma directa («número de periodos: 12»); un
+  // valor sacado de otra frase («fase de ejecución de 23 meses») es una lectura indirecta.
+  const nombra = (c, o) => {
+    const palabras = palabrasDeRotulo(c);
+    if (!palabras.length) return 0;
+    return Math.max(0, ...o.fuentes.map((f) => {
+      const cita = ` ${clave(sinSiglas(f.cita ?? '')).replace(/[^a-z0-9ñ]+/g, ' ')} `;
+      return palabras.filter((w) => cita.includes(` ${w}`)).length;
+    }));
+  };
+
+  // Desempate: en un texto libre, el valor que dice lo mismo que otro y algo más («Portada de Manchay» frente
+  // a «Manchay») lo precisa: va primero. No en las listas: «MEJORAMIENTO Y AMPLIACIÓN» no precisa a
+  // «AMPLIACIÓN», es otra opción.
+  const palabrasDe = (v) => new Set(clave(String(v)).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 3));
+  const precisa = (c, o, opciones) => {
+    if (c.validacion || typeof o.valor !== 'string') return 0;
+    const mias = palabrasDe(o.valor);
+    return opciones.filter((x) => {
+      if (x === o || typeof x.valor !== 'string') return false;
+      const otras = palabrasDe(x.valor);
+      return otras.size > 0 && otras.size < mias.size && [...otras].every((w) => mias.has(w));
+    }).length;
+  };
+
+  // Desempate: en un texto libre, el valor que dice lo que trae su cita (sus palabras, por su raíz, están en
+  // ella) va antes que uno que la IA armó con más de lo que la cita dice: «Inscribir la transferencia del predio
+  // a favor del MINSA; la partida aún figura a nombre de la municipalidad», citando solo «la partida aún figura a
+  // nombre de la municipalidad», frente a «Inscribir la transferencia… ante SUNARP en 6 meses», con su cita. Se
+  // cuenta en décimos, para que dos valores casi igual de respaldados no se desempaten por una palabra.
+  const raices = (v) => new Set([...palabrasDe(v)].filter((w) => w.length >= 4).map((w) => w.slice(0, 6)));
+  const apoyada = (c, o) => {
+    if (c.validacion || typeof o.valor !== 'string' || o.valor.length < 20) return 0;
+    const mias = [...raices(o.valor)];
+    if (mias.length < 3) return 0;
+    return Math.max(0, ...o.fuentes.map((f) => {
+      const cita = raices(f.cita ?? '');
+      return Math.floor((mias.filter((w) => cita.has(w)).length / mias.length) * 10);
+    }));
+  };
+
+  // Un texto sin cifras de un archivo que corrige a otros (fe de erratas) solo pasa delante si ninguna otra opción
+  // lo precisa: «Acta de Compromiso de O&M», nombrada de paso en el correo que corrige el monto anual, no
+  // corrige el documento «Acta de Compromiso N° 027-2026-DIRIS-LS/DG».
+  const contiene = (x, o) => {
+    if (typeof x.valor !== 'string' || typeof o.valor !== 'string') return false;
+    const mias = palabrasDe(o.valor);
+    const suyas = palabrasDe(x.valor);
+    return mias.size > 0 && mias.size < suyas.size && [...mias].every((w) => suyas.has(w));
+  };
+  const corrigeEste = (c, o, opciones) => {
+    if (!corrigeAqui(o, opciones)) return 0;
+    if (typeof o.valor !== 'string' || numeroDe(o.valor) !== null) return 1;
+    const otra = opciones.some((x) => x !== o && !corrige(x) && ((identifica(c, x) && !identifica(c, o)) || contiene(x, o)));
+    return otra ? 0 : 1;
+  };
+
+  // Desempate: en un campo de una alternativa, la opción cuya línea es de esa alternativa (la nombra o está bajo
+  // su título: «Cronograma de la alternativa 2: inicio 01/04/2027») va antes que una que no dice de cuál es, y
+  // esta antes que una de otra alternativa.
+  const altDeFuente = new Map();
+  const deSuAlternativa = (c, o) => {
+    const n = alternativaDe(esquema, c);
+    if (!n) return 0;
+    let r = 0;
+    for (const f of o.fuentes) {
+      const k = `${f.adjunto}|${f.cita ?? ''}`;
+      if (!altDeFuente.has(k)) altDeFuente.set(k, alternativaDeLinea(leidos.get(f.adjunto)?.texto ?? null, f.cita ?? ''));
+      const a = altDeFuente.get(k);
+      if (a === n) return 1;
+      if (typeof a === 'number') r = -1;
+    }
+    return r;
+  };
+
   const campos = [];
   let yaIguales = 0;
 
   /** Agrega una celda a la propuesta si su valor no está ya escrito. */
   function proponer(c, opciones, extra = {}, { ordenar = true } = {}) {
-    // Primero la de un archivo que corrige a otros (fe de erratas), luego la más respaldada; a igual
-    // respaldo, la corroborada por otros campos.
+    // Primero la de un archivo que corrige a otros (fe de erratas); luego la de la alternativa del campo; luego la que identifica el documento
+    // que se pide o precisa a otra (una mención genérica no la contradice: «Acta de compromiso (archivo 10)»
+    // frente a «Acta de Compromiso N.° 018-2026…»); luego la más respaldada; a igual respaldo, la descripción
+    // con más datos, el texto que dice lo que trae su cita, la que llega con el resto de su fila y después la
+    // corroborada por otros campos.
     if (ordenar)
       opciones.sort(
         (x, y) =>
-          corrige(y) - corrige(x) || respaldo(y, opciones) - respaldo(x, opciones) || eco(c.id, y) - eco(c.id, x),
+          corrigeEste(c, y, opciones) - corrigeEste(c, x, opciones) ||
+          deSuAlternativa(c, y) - deSuAlternativa(c, x) ||
+          identifica(c, y) - identifica(c, x) ||
+          precisa(c, y, opciones) - precisa(c, x, opciones) ||
+          respaldo(y, opciones) - respaldo(x, opciones) ||
+          detalla(c, y) - detalla(c, x) ||
+          apoyada(c, y) - apoyada(c, x) ||
+          conSuFila(c, y) - conSuFila(c, x) ||
+          nombra(c, y) - nombra(c, x) ||
+          eco(c.id, y) - eco(c.id, x),
       );
     const actual = actuales.get(c.hoja)?.get(c.celda);
+    // Vacío también si conserva el valor que trae el formato en blanco (0, "-", un texto de ejemplo).
+    const esVacia = vacia(actual) || (c.ejemplo && iguales(actual, c.ejemplo)) || (actual === 0 && !c.ejemplo);
     // La celda ya dice lo que trae alguna opción: está resuelta. Salvo que la primera sea de un archivo
-    // que corrige a otros (fe de erratas) y la celda conserve el valor que ese archivo reemplaza.
-    const corregir = actual !== undefined && corrige(opciones[0]) && !iguales(opciones[0].valor, actual);
-    if (actual !== undefined && !corregir && opciones.some((o) => iguales(o.valor, actual))) {
+    // que corrige a otros (fe de erratas) y la celda conserve el valor que ese archivo reemplaza, o que lo
+    // que dice sea lo del formato en blanco ("SALUD" de ejemplo) y los archivos no coincidan: nadie eligió.
+    const corregir = actual !== undefined && corrigeEste(c, opciones[0], opciones) && !iguales(opciones[0].valor, actual);
+    if (actual !== undefined && !corregir && opciones.some((o) => iguales(o.valor, actual)) && !(esVacia && opciones.length > 1)) {
       yaIguales++;
       return false;
     }
-    // Vacío también si conserva el valor que trae el formato en blanco (0, "-", un texto de ejemplo).
-    const esVacia = vacia(actual) || (c.ejemplo && iguales(actual, c.ejemplo)) || (actual === 0 && !c.ejemplo);
     campos.push({
       id: c.id,
       hoja: c.hoja,
@@ -281,6 +1165,8 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, dec
   // (la opción i de cada fecha corresponde al escenario i). La fecha de inicio de 16.2 también lo sigue.
   const cfg = esquema.cronograma;
   const d = cfg ? derivarCronograma({ cfg, porCampo, hoja: actuales.get(esquema.hoja) ?? new Map(), porId: esquema.porId }) : null;
+
+  avisos.push(...marcasOpuestas(esquema, porCampo));
 
   for (const id of esquema.orden) {
     const opciones = porCampo.get(id);
@@ -318,6 +1204,10 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, dec
       });
     }
   }
+
+  avisos.push(...partesDeOtraLinea(esquema, campos, actuales));
+  avisos.push(...agruparPeriodos(esquema, campos, actuales));
+  avisos.push(...fueraDePeriodos(esquema, campos, actuales));
 
   for (const [id, filas] of porTabla) {
     const t = esquema.tablas.get(id);
@@ -450,8 +1340,181 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, actuales, dec
           `${rechazados.length === 1 ? 'Un dato' : `${rechazados.length} datos`} de tus archivos no se ${rechazados.length === 1 ? 'propone' : 'proponen'} porque ${rechazados.length === 1 ? 'es' : 'son'} texto donde la ficha calcula con un número: ${rechazados.slice(0, 4).join('; ')}${rechazados.length > 4 ? '…' : ''}.`,
         ]
       : avisos,
+    esperan: [...esperan],
     cuadres,
   };
+}
+
+const numeroDeCelda = (v) => (typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null);
+const lineaDe = (f) => `${f.adjunto ?? f.nombre}|${clave(f.cita ?? '').replace(/[^a-z0-9ñ]+/g, ' ').trim()}`;
+
+/**
+ * Filas con total y desglose (esquema.sumasDeFila, de los controles del formato): si con lo propuesto la fila
+ * no cuadra y las partes que vienen de la misma línea del documento que el total sí cuadran con él, las otras
+ * partes son de otra fila (la «única aula multiedad» que cayó en la fila de la dirección) y se quitan de la
+ * propuesta. Si no queda claro cuáles sobran, no se toca nada: la revisión mostrará el control.
+ * Quita de `campos` lo que sobra y devuelve los avisos.
+ */
+export function partesDeOtraLinea(esquema, campos, actuales) {
+  const avisos = [];
+  const propuesto = new Map(campos.map((c) => [c.id, c]));
+  const quitar = new Set();
+  for (const r of esquema.sumasDeFila ?? []) {
+    const t = propuesto.get(r.total);
+    const valorTotal = t ? numeroDeCelda(t.opciones[0]?.valor) : null;
+    if (valorTotal === null) continue;
+    const valor = (id) => {
+      const c = propuesto.get(id);
+      if (c) return numeroDeCelda(c.opciones[0]?.valor) ?? 0;
+      const campo = esquema.porId.get(id);
+      return numeroDeCelda(actuales.get(campo?.hoja ?? esquema.hoja)?.get(campo?.celda)) ?? 0;
+    };
+    const suma = r.partes.reduce((s, id) => s + valor(id), 0);
+    if (Math.abs(suma - valorTotal) < 1e-6) continue;
+    // Otra opción del total cuadra con el desglose y viene de la misma línea que las partes (la fila completa
+    // del cuadro, «10 | 0 | 0 | 4 | 0 | 6»): esa es la del total; la primera era una mención suelta («4 SS.HH.
+    // que se remodelan»). Va primero y no se quita ninguna parte.
+    const lineasPartes = new Set(r.partes.flatMap((id) => (propuesto.get(id)?.opciones[0]?.fuentes ?? []).map(lineaDe)));
+    const cuadra = t.opciones.findIndex(
+      (o, i) => i > 0 && Math.abs((numeroDeCelda(o.valor) ?? NaN) - suma) < 1e-6 && o.fuentes.some((f) => lineasPartes.has(lineaDe(f))),
+    );
+    if (cuadra > 0) {
+      const [o] = t.opciones.splice(cuadra, 1);
+      t.opciones.unshift(o);
+      const campo = esquema.porId.get(r.total);
+      avisos.push(
+        `${campo?.seccion ?? ''} «${String(campo?.etiqueta ?? r.total).slice(0, 60)}»: se propone primero ${r.total} = ${o.valor}, que cuadra con el desglose de su línea («${String(o.fuentes[0]?.cita ?? '').slice(0, 70)}»); ${valorTotal} queda como la otra opción.`,
+      );
+      continue;
+    }
+    const lineas = new Set((t.opciones[0]?.fuentes ?? []).map(lineaDe));
+    const otras = r.partes.filter((id) => {
+      const c = propuesto.get(id);
+      return c && valor(id) !== 0 && !(c.opciones[0]?.fuentes ?? []).some((f) => lineas.has(lineaDe(f)));
+    });
+    if (!otras.length) continue;
+    const sinOtras = r.partes.filter((id) => !otras.includes(id)).reduce((s, id) => s + valor(id), 0);
+    if (Math.abs(sinOtras - valorTotal) >= 1e-6) continue;
+    for (const id of otras) quitar.add(id);
+    const campo = esquema.porId.get(r.total);
+    const cita = String(propuesto.get(otras[0]).opciones[0]?.fuentes?.[0]?.cita ?? '').slice(0, 70);
+    avisos.push(
+      `${campo?.seccion ?? ''} «${String(campo?.etiqueta ?? r.total).slice(0, 60)}»: no se ${otras.length === 1 ? 'propone' : 'proponen'} ${otras.map((id) => `${id} = ${valor(id)}`).join(' y ')}. ${otras.length === 1 ? 'Viene' : 'Vienen'} de otra línea del documento${cita ? ` («${cita}»)` : ''} y con ${otras.length === 1 ? 'ese valor' : 'esos valores'} la fila no cuadra con su total (${r.total} = ${valorTotal}), que sí cuadra con lo demás de su línea.`,
+    );
+  }
+  if (quitar.size)
+    for (let i = campos.length - 1; i >= 0; i--) if (quitar.has(campos[i].id)) campos.splice(i, 1);
+  return avisos;
+}
+
+const enRango = (rango, fila, col) => {
+  const [a, b = a] = rango.split(':');
+  const pa = /^([A-Z]+)(\d+)$/.exec(a);
+  const pb = /^([A-Z]+)(\d+)$/.exec(b);
+  return !!pa && !!pb && fila >= +pa[2] && fila <= +pb[2] && col >= colNum(pa[1]) && col <= colNum(pb[1]);
+};
+
+/**
+ * Cronograma más largo que las columnas del formato (plantilla.json → llenado.periodos): el documento da 17
+ * meses y el formato tiene 12 columnas de periodos. Se propone en la unidad mayor (trimestres: 6), que es lo
+ * que pide el instructivo («tipo de periodo: mes o trimestre»), con la cuenta a la vista. No se agrupa si
+ * también hay montos por periodo propuestos (habría que sumarlos de tres en tres): eso lo avisa la revisión.
+ * Cambia `campos` y devuelve los avisos.
+ */
+export function agruparPeriodos(esquema, campos, actuales) {
+  const avisos = [];
+  const porId = new Map(campos.map((c) => [c.id, c]));
+  for (const p of esquema.periodos ?? []) {
+    const cn = porId.get(p.numero);
+    const n = cn ? numeroDeCelda(cn.opciones[0]?.valor) : null;
+    if (n === null || n <= p.max) continue;
+    const campoTipo = esquema.porId.get(p.tipo);
+    if (!campoTipo) continue;
+    const ct = porId.get(p.tipo);
+    const tipo = ct ? ct.opciones[0]?.valor : actuales.get(campoTipo.hoja ?? esquema.hoja)?.get(campoTipo.celda);
+    const regla = p.agrupar?.[clave(String(tipo ?? '')).trim()];
+    if (!regla?.en || !regla.de) continue;
+    const m = Math.ceil(n / regla.de);
+    if (m > p.max) continue;
+    const hoja = esquema.porId.get(p.numero)?.hoja ?? esquema.hoja;
+    const conMontos = campos.some((c) => !c.tabla && c.hoja === hoja && (p.montos ?? []).some((r) => enRango(r, c.fila, c.col)));
+    if (conMontos) continue;
+    const nota = `El documento da ${n} ${tipo}, pero el cronograma del formato tiene ${p.max} columnas de periodos: se expresa en ${regla.en}, ${m} (${n} ÷ ${regla.de}, redondeado hacia arriba).`;
+    const conNota = (fuentes) => fuentes.map((f) => ({ ...f, nota: f.nota ? `${nota} ${f.nota}` : nota }));
+    // Cada opción del número de periodos que no entra pasa a la unidad mayor (las que ya caben se quedan).
+    const opciones = [];
+    for (const o of cn.opciones) {
+      const v = numeroDeCelda(o.valor);
+      const nuevo = v !== null && v > p.max ? { valor: Math.ceil(v / regla.de), fuentes: conNota(o.fuentes) } : o;
+      const igual = opciones.find((x) => iguales(x.valor, nuevo.valor));
+      if (igual) igual.fuentes.push(...nuevo.fuentes);
+      else opciones.push(nuevo);
+    }
+    cn.opciones = opciones;
+    cn.conflicto = opciones.length > 1;
+    const fuentes = conNota(cn.opciones[0].fuentes);
+    if (ct) {
+      ct.opciones = [{ valor: regla.en, fuentes }];
+      ct.conflicto = false;
+    } else {
+      const actual = actuales.get(campoTipo.hoja ?? esquema.hoja)?.get(campoTipo.celda);
+      campos.push({
+        id: campoTipo.id,
+        hoja: campoTipo.hoja ?? esquema.hoja,
+        celda: campoTipo.celda,
+        rango: campoTipo.rango,
+        fila: campoTipo.fila,
+        col: campoTipo.col,
+        filaFin: campoTipo.filaFin,
+        colFin: campoTipo.colFin,
+        seccion: campoTipo.seccion,
+        nombre: campoTipo.nombre ?? esquema.nombre(campoTipo),
+        opciones: [{ valor: regla.en, fuentes }],
+        actual: vacia(actual) ? null : actual,
+        estado: vacia(actual) ? 'nuevo' : 'distinto',
+        conflicto: false,
+      });
+    }
+    avisos.push(`${campoTipo.seccion}: ${nota}`);
+  }
+  return avisos;
+}
+
+/**
+ * Monto en un periodo que el cronograma no tiene (plantilla.json → llenado.periodos): el documento da 10
+ * periodos y la IA puso un monto en la columna del periodo 12 (leyó mal la columna de una imagen o de un
+ * cuadro). No se propone y se avisa. El periodo sale del rótulo de la columna («· 12», «· Periodo 12»); el
+ * número de periodos, de la propuesta (el mayor si hay varias opciones) o de la ficha. Si es mayor que las
+ * columnas del formato, de eso se ocupa agruparPeriodos. Cambia `campos` y devuelve los avisos.
+ */
+export function fueraDePeriodos(esquema, campos, actuales) {
+  const avisos = [];
+  const periodoDe = (campo) => {
+    const m = /^(?:periodo\s*)?(\d{1,2})$/i.exec(String(campo?.columna ?? '').split(' · ').pop().trim());
+    return m ? Number(m[1]) : null;
+  };
+  for (const p of esquema.periodos ?? []) {
+    const campoN = esquema.porId.get(p.numero);
+    if (!campoN) continue;
+    const hoja = campoN.hoja ?? esquema.hoja;
+    const cn = campos.find((c) => c.id === p.numero);
+    const valores = cn ? cn.opciones.map((o) => numeroDeCelda(o.valor)) : [numeroDeCelda(actuales.get(hoja)?.get(campoN.celda))];
+    if (!valores.length || valores.some((v) => v === null || v < 1 || !Number.isInteger(v))) continue;
+    const n = Math.max(...valores);
+    if (n >= p.max) continue;
+    const fuera = [];
+    for (let i = campos.length - 1; i >= 0; i--) {
+      const c = campos[i];
+      if (c.tabla || c.hoja !== hoja || !(p.montos ?? []).some((r) => enRango(r, c.fila, c.col))) continue;
+      const k = periodoDe(esquema.porId.get(c.id));
+      if (k === null || k <= n) continue;
+      fuera.unshift(`${c.id} (periodo ${k})`);
+      campos.splice(i, 1);
+    }
+    if (fuera.length)
+      avisos.push(`${campoN.seccion}: el cronograma tiene ${n} periodos y los archivos dan montos en un periodo mayor (${fuera.join(', ')}). No se proponen: revisa en qué periodo van.`);
+  }
+  return avisos;
 }
 
 /**

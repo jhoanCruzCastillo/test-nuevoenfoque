@@ -1144,9 +1144,9 @@
   "filaFin": 107,
   "colFin": 12,
   "seccion": "5.2",
-  "etiqueta": "Distrito",
+  "etiqueta": "",
   "columna": "Se interviene con el Proyecto de Inversión (Si o No)",
-  "fila_texto": "Distrito",
+  "fila_texto": "",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -4298,12 +4298,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Total de activos existentes",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "I285",
@@ -4316,12 +4318,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "K285",
@@ -4334,12 +4338,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "L285",
@@ -4352,12 +4358,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "M285",
@@ -4370,12 +4378,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "N285",
@@ -4388,12 +4398,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "O285",
@@ -4406,9 +4418,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "P285",
@@ -4421,9 +4435,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Inicial",
   "columna": "Comentarios",
-  "fila_texto": "Aula de Educación Inicial",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Aula de Educación Inicial",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "G286",
@@ -4436,12 +4452,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Total de activos existentes",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "I286",
@@ -4454,12 +4472,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "K286",
@@ -4472,12 +4492,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "L286",
@@ -4490,12 +4512,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "M286",
@@ -4508,12 +4532,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "N286",
@@ -4526,12 +4552,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "O286",
@@ -4544,9 +4572,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "P286",
@@ -4559,9 +4589,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Psicomotricidad",
   "columna": "Comentarios",
-  "fila_texto": "Sala de Psicomotricidad",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Psicomotricidad",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "G287",
@@ -4574,12 +4606,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Total de activos existentes",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "I287",
@@ -4592,12 +4626,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "K287",
@@ -4610,12 +4646,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "L287",
@@ -4628,12 +4666,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "M287",
@@ -4646,12 +4686,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "N287",
@@ -4664,12 +4706,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "O287",
@@ -4682,9 +4726,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "P287",
@@ -4697,9 +4743,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Comentarios",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL INICIAL · Sala de Usos Múltiples",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL INICIAL",
+  "grupoCelda": "D284"
  },
  {
   "id": "G289",
@@ -4712,12 +4760,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Total de activos existentes",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "I289",
@@ -4730,12 +4780,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "K289",
@@ -4748,12 +4800,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "L289",
@@ -4766,12 +4820,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "M289",
@@ -4784,12 +4840,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "N289",
@@ -4802,12 +4860,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "O289",
@@ -4820,12 +4880,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "P289",
@@ -4838,9 +4900,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Primaria",
   "columna": "Comentarios",
-  "fila_texto": "Aula de Educación Primaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Educación Primaria",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "G290",
@@ -4853,12 +4917,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Total de activos existentes",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "I290",
@@ -4871,12 +4937,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "K290",
@@ -4889,12 +4957,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "L290",
@@ -4907,12 +4977,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "M290",
@@ -4925,12 +4997,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "N290",
@@ -4943,12 +5017,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "O290",
@@ -4961,12 +5037,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "P290",
@@ -4979,9 +5057,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Comentarios",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "G291",
@@ -4994,12 +5074,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Total de activos existentes",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "I291",
@@ -5012,12 +5094,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "K291",
@@ -5030,12 +5114,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "L291",
@@ -5048,12 +5134,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "M291",
@@ -5066,12 +5154,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "N291",
@@ -5084,12 +5174,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "O291",
@@ -5102,12 +5194,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "P291",
@@ -5120,9 +5214,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Comentarios",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "G292",
@@ -5135,12 +5231,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Total de activos existentes",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "I292",
@@ -5153,12 +5251,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "K292",
@@ -5171,12 +5271,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "L292",
@@ -5189,12 +5291,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "M292",
@@ -5207,12 +5311,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "N292",
@@ -5225,12 +5331,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "O292",
@@ -5243,12 +5351,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "P292",
@@ -5261,9 +5371,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Comentarios",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Biblioteca Escolar",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "G293",
@@ -5276,12 +5388,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Total de activos existentes",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "I293",
@@ -5294,12 +5408,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "K293",
@@ -5312,12 +5428,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "L293",
@@ -5330,12 +5448,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "M293",
@@ -5348,12 +5468,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "N293",
@@ -5366,12 +5488,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "O293",
@@ -5384,9 +5508,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "P293",
@@ -5399,9 +5525,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Comentarios",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Auditorio",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "G294",
@@ -5414,12 +5542,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Total de activos existentes",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "I294",
@@ -5432,12 +5562,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "K294",
@@ -5450,12 +5582,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "L294",
@@ -5468,12 +5602,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "M294",
@@ -5486,12 +5622,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "N294",
@@ -5504,12 +5642,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "O294",
@@ -5522,9 +5662,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "P294",
@@ -5537,9 +5679,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Comentarios",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA · Sala de Usos Múltiples",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL PRIMARIA",
+  "grupoCelda": "D288"
  },
  {
   "id": "G296",
@@ -5552,12 +5696,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Total de activos existentes",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "I296",
@@ -5570,12 +5716,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "K296",
@@ -5588,12 +5736,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "L296",
@@ -5606,12 +5756,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "M296",
@@ -5624,12 +5776,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "N296",
@@ -5642,12 +5796,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "O296",
@@ -5660,12 +5816,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "P296",
@@ -5678,9 +5836,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Educación Secundaria",
   "columna": "Comentarios",
-  "fila_texto": "Aula de Educación Secundaria",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Educación Secundaria",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "G297",
@@ -5693,12 +5853,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Total de activos existentes",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "I297",
@@ -5711,12 +5873,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "K297",
@@ -5729,12 +5893,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "L297",
@@ -5747,12 +5913,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "M297",
@@ -5765,12 +5933,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "N297",
@@ -5783,12 +5953,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "O297",
@@ -5801,12 +5973,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "P297",
@@ -5819,9 +5993,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Aula de Innovación Pedagógica",
   "columna": "Comentarios",
-  "fila_texto": "Aula de Innovación Pedagógica",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Aula de Innovación Pedagógica",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "G298",
@@ -5834,12 +6010,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Total de activos existentes",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "I298",
@@ -5852,12 +6030,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "K298",
@@ -5870,12 +6050,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "L298",
@@ -5888,12 +6070,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "M298",
@@ -5906,12 +6090,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "N298",
@@ -5924,12 +6110,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "O298",
@@ -5942,12 +6130,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "P298",
@@ -5960,9 +6150,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Laboratorios y/o Talleres",
   "columna": "Comentarios",
-  "fila_texto": "Laboratorios y/o Talleres",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Laboratorios y/o Talleres",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "G299",
@@ -5975,12 +6167,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Total de activos existentes",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "I299",
@@ -5993,12 +6187,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "K299",
@@ -6011,12 +6207,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "L299",
@@ -6029,12 +6227,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "M299",
@@ -6047,12 +6247,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "N299",
@@ -6065,12 +6267,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "O299",
@@ -6083,12 +6287,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "P299",
@@ -6101,9 +6307,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Biblioteca Escolar",
   "columna": "Comentarios",
-  "fila_texto": "Biblioteca Escolar",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Biblioteca Escolar",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "G300",
@@ -6116,12 +6324,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Total de activos existentes",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "I300",
@@ -6134,12 +6344,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "K300",
@@ -6152,12 +6364,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "L300",
@@ -6170,12 +6384,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "M300",
@@ -6188,12 +6404,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "N300",
@@ -6206,12 +6424,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "O300",
@@ -6224,9 +6444,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "P300",
@@ -6239,9 +6461,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Auditorio",
   "columna": "Comentarios",
-  "fila_texto": "Auditorio",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Auditorio",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "G301",
@@ -6254,12 +6478,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Total de activos existentes",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "I301",
@@ -6272,12 +6498,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "K301",
@@ -6290,12 +6518,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "L301",
@@ -6308,12 +6538,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "M301",
@@ -6326,12 +6558,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "N301",
@@ -6344,12 +6578,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "O301",
@@ -6362,9 +6598,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "P301",
@@ -6377,9 +6615,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Sala de Usos Múltiples",
   "columna": "Comentarios",
-  "fila_texto": "Sala de Usos Múltiples",
+  "fila_texto": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA · Sala de Usos Múltiples",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES BÁSICOS DEL NIVEL SECUNDARIA",
+  "grupoCelda": "D295"
  },
  {
   "id": "G303",
@@ -6392,12 +6632,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Total de activos existentes",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "I303",
@@ -6410,12 +6652,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "K303",
@@ -6428,12 +6672,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "L303",
@@ -6446,12 +6692,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "M303",
@@ -6464,12 +6712,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "N303",
@@ -6482,12 +6732,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "O303",
@@ -6500,12 +6752,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "P303",
@@ -6518,9 +6772,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Administración y/o Gestión Pedagógica",
   "columna": "Comentarios",
-  "fila_texto": "Ambiente de Administración y/o Gestión Pedagógica",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Administración y/o Gestión Pedagógica",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "G304",
@@ -6533,12 +6789,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Total de activos existentes",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "I304",
@@ -6551,12 +6809,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "K304",
@@ -6569,12 +6829,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "L304",
@@ -6587,12 +6849,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "M304",
@@ -6605,12 +6869,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "N304",
@@ -6623,12 +6889,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "O304",
@@ -6641,12 +6909,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "P304",
@@ -6659,9 +6929,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de preparación y expendio de alimentos",
   "columna": "Comentarios",
-  "fila_texto": "Ambiente de preparación y expendio de alimentos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de preparación y expendio de alimentos",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "G305",
@@ -6674,12 +6946,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Total de activos existentes",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "I305",
@@ -6692,12 +6966,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "K305",
@@ -6710,12 +6986,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "L305",
@@ -6728,12 +7006,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "M305",
@@ -6746,12 +7026,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "N305",
@@ -6764,12 +7046,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "O305",
@@ -6782,12 +7066,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "P305",
@@ -6800,9 +7086,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambientes de servicios generales",
   "columna": "Comentarios",
-  "fila_texto": "Ambientes de servicios generales",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambientes de servicios generales",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "G306",
@@ -6815,12 +7103,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Total de activos existentes",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "I306",
@@ -6833,12 +7123,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "K306",
@@ -6851,12 +7143,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "L306",
@@ -6869,12 +7163,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "M306",
@@ -6887,12 +7183,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "N306",
@@ -6905,12 +7203,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "O306",
@@ -6923,9 +7223,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "P306",
@@ -6938,9 +7240,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Depósitos",
   "columna": "Comentarios",
-  "fila_texto": "Depósitos",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Depósitos",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "G307",
@@ -6953,12 +7257,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Total de activos existentes",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "I307",
@@ -6971,12 +7277,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "K307",
@@ -6989,12 +7297,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "L307",
@@ -7007,12 +7317,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "M307",
@@ -7025,12 +7337,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "N307",
@@ -7043,12 +7357,14 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "O307",
@@ -7061,9 +7377,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "P307",
@@ -7076,9 +7394,11 @@
   "seccion": "8.2.4",
   "etiqueta": "Ambiente de Residencia",
   "columna": "Comentarios",
-  "fila_texto": "Ambiente de Residencia",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · Ambiente de Residencia",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "G308",
@@ -7091,12 +7411,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Total de activos existentes",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "I308",
@@ -7109,12 +7431,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Nro. Activos que NO requieren intervención (i)",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "K308",
@@ -7127,12 +7451,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Nro. Activos que requieren intervención (ii) · Construcción",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "L308",
@@ -7145,12 +7471,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Nro. Activos que requieren intervención (ii) · Reforzamiento estructural",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "M308",
@@ -7163,12 +7491,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Nro. Activos que requieren intervención (ii) · Remodelación",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "N308",
@@ -7181,12 +7511,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Nro. Activos que requieren intervención (ii) · Reparación",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "O308",
@@ -7199,12 +7531,14 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Nro. Activos que se requieren demoler (iii)",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
    "detalle": "Número entero entre 0 y 100"
-  }
+  },
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "P308",
@@ -7217,9 +7551,11 @@
   "seccion": "8.2.4",
   "etiqueta": "SS.HH. y/o Vestidores",
   "columna": "Comentarios",
-  "fila_texto": "SS.HH. y/o Vestidores",
+  "fila_texto": "AMBIENTES COMPLEMENTARIOS · SS.HH. y/o Vestidores",
   "ejemplo": "",
-  "validacion": null
+  "validacion": null,
+  "grupo": "AMBIENTES COMPLEMENTARIOS",
+  "grupoCelda": "D302"
  },
  {
   "id": "G321",
@@ -8234,7 +8570,7 @@
   "seccion": "8.3",
   "etiqueta": "Sismos",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Sismos · Aulas",
+  "fila_texto": "Sismos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8255,7 +8591,7 @@
   "seccion": "8.3",
   "etiqueta": "Sismos",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Sismos · Aulas",
+  "fila_texto": "Sismos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8278,7 +8614,7 @@
   "seccion": "8.3",
   "etiqueta": "Sismos",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Sismos · Aulas",
+  "fila_texto": "Sismos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8299,7 +8635,7 @@
   "seccion": "8.3",
   "etiqueta": "Sismos",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Sismos · Aulas",
+  "fila_texto": "Sismos",
   "ejemplo": "",
   "validacion": null
  },
@@ -8314,7 +8650,7 @@
   "seccion": "8.3",
   "etiqueta": "Sismos",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Sismos · Aulas",
+  "fila_texto": "Sismos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8335,7 +8671,7 @@
   "seccion": "8.3",
   "etiqueta": "Sismos",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Sismos · Aulas",
+  "fila_texto": "Sismos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8355,8 +8691,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Aulas",
-  "columna": "(Sí/No)",
-  "fila_texto": "Sismos · Aulas",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Aulas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8377,7 +8713,7 @@
   "seccion": "8.3",
   "etiqueta": "Tsunamis",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "fila_texto": "Tsunamis",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8398,7 +8734,7 @@
   "seccion": "8.3",
   "etiqueta": "Tsunamis",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "fila_texto": "Tsunamis",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8421,7 +8757,7 @@
   "seccion": "8.3",
   "etiqueta": "Tsunamis",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "fila_texto": "Tsunamis",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8442,7 +8778,7 @@
   "seccion": "8.3",
   "etiqueta": "Tsunamis",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "fila_texto": "Tsunamis",
   "ejemplo": "",
   "validacion": null
  },
@@ -8457,7 +8793,7 @@
   "seccion": "8.3",
   "etiqueta": "Tsunamis",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "fila_texto": "Tsunamis",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8478,7 +8814,7 @@
   "seccion": "8.3",
   "etiqueta": "Tsunamis",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "fila_texto": "Tsunamis",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8498,8 +8834,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Ambiente con Computadoras",
-  "columna": "(Sí/No)",
-  "fila_texto": "Tsunamis · Ambiente con Computadoras",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Ambiente con Computadoras",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8520,7 +8856,7 @@
   "seccion": "8.3",
   "etiqueta": "Heladas",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "fila_texto": "Heladas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8541,7 +8877,7 @@
   "seccion": "8.3",
   "etiqueta": "Heladas",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "fila_texto": "Heladas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8564,7 +8900,7 @@
   "seccion": "8.3",
   "etiqueta": "Heladas",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "fila_texto": "Heladas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8585,7 +8921,7 @@
   "seccion": "8.3",
   "etiqueta": "Heladas",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "fila_texto": "Heladas",
   "ejemplo": "",
   "validacion": null
  },
@@ -8600,7 +8936,7 @@
   "seccion": "8.3",
   "etiqueta": "Heladas",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "fila_texto": "Heladas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8621,7 +8957,7 @@
   "seccion": "8.3",
   "etiqueta": "Heladas",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "fila_texto": "Heladas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8641,8 +8977,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Ambiente administrativo",
-  "columna": "(Sí/No)",
-  "fila_texto": "Heladas · Ambiente administrativo",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Ambiente administrativo",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8663,7 +8999,7 @@
   "seccion": "8.3",
   "etiqueta": "Friajes",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "fila_texto": "Friajes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8684,7 +9020,7 @@
   "seccion": "8.3",
   "etiqueta": "Friajes",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "fila_texto": "Friajes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8707,7 +9043,7 @@
   "seccion": "8.3",
   "etiqueta": "Friajes",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "fila_texto": "Friajes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8728,7 +9064,7 @@
   "seccion": "8.3",
   "etiqueta": "Friajes",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "fila_texto": "Friajes",
   "ejemplo": "",
   "validacion": null
  },
@@ -8743,7 +9079,7 @@
   "seccion": "8.3",
   "etiqueta": "Friajes",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "fila_texto": "Friajes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8764,7 +9100,7 @@
   "seccion": "8.3",
   "etiqueta": "Friajes",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "fila_texto": "Friajes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8784,8 +9120,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Otros Ambientes",
-  "columna": "(Sí/No)",
-  "fila_texto": "Friajes · Otros Ambientes",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Otros Ambientes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8806,7 +9142,7 @@
   "seccion": "8.3",
   "etiqueta": "Erupciones volcánicas",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "fila_texto": "Erupciones volcánicas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8827,7 +9163,7 @@
   "seccion": "8.3",
   "etiqueta": "Erupciones volcánicas",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "fila_texto": "Erupciones volcánicas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8850,7 +9186,7 @@
   "seccion": "8.3",
   "etiqueta": "Erupciones volcánicas",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "fila_texto": "Erupciones volcánicas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8871,7 +9207,7 @@
   "seccion": "8.3",
   "etiqueta": "Erupciones volcánicas",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "fila_texto": "Erupciones volcánicas",
   "ejemplo": "",
   "validacion": null
  },
@@ -8886,7 +9222,7 @@
   "seccion": "8.3",
   "etiqueta": "Erupciones volcánicas",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "fila_texto": "Erupciones volcánicas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8907,7 +9243,7 @@
   "seccion": "8.3",
   "etiqueta": "Erupciones volcánicas",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "fila_texto": "Erupciones volcánicas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8927,8 +9263,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Redes Exteriores",
-  "columna": "(Sí/No)",
-  "fila_texto": "Erupciones volcánicas · Redes Exteriores",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Redes Exteriores",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8949,7 +9285,7 @@
   "seccion": "8.3",
   "etiqueta": "Sequías",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "fila_texto": "Sequías",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8970,7 +9306,7 @@
   "seccion": "8.3",
   "etiqueta": "Sequías",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "fila_texto": "Sequías",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -8993,7 +9329,7 @@
   "seccion": "8.3",
   "etiqueta": "Sequías",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "fila_texto": "Sequías",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9014,7 +9350,7 @@
   "seccion": "8.3",
   "etiqueta": "Sequías",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "fila_texto": "Sequías",
   "ejemplo": "",
   "validacion": null
  },
@@ -9029,7 +9365,7 @@
   "seccion": "8.3",
   "etiqueta": "Sequías",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "fila_texto": "Sequías",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9050,7 +9386,7 @@
   "seccion": "8.3",
   "etiqueta": "Sequías",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "fila_texto": "Sequías",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9070,8 +9406,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Cerco Perimétrico",
-  "columna": "(Sí/No)",
-  "fila_texto": "Sequías · Cerco Perimétrico",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Cerco Perimétrico",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9092,7 +9428,7 @@
   "seccion": "8.3",
   "etiqueta": "Granizadas",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "fila_texto": "Granizadas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9113,7 +9449,7 @@
   "seccion": "8.3",
   "etiqueta": "Granizadas",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "fila_texto": "Granizadas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9136,7 +9472,7 @@
   "seccion": "8.3",
   "etiqueta": "Granizadas",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "fila_texto": "Granizadas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9157,7 +9493,7 @@
   "seccion": "8.3",
   "etiqueta": "Granizadas",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "fila_texto": "Granizadas",
   "ejemplo": "",
   "validacion": null
  },
@@ -9172,7 +9508,7 @@
   "seccion": "8.3",
   "etiqueta": "Granizadas",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "fila_texto": "Granizadas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9193,7 +9529,7 @@
   "seccion": "8.3",
   "etiqueta": "Granizadas",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "fila_texto": "Granizadas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9213,8 +9549,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Mobiliarios",
-  "columna": "(Sí/No)",
-  "fila_texto": "Granizadas · Mobiliarios",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Mobiliarios",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9235,7 +9571,7 @@
   "seccion": "8.3",
   "etiqueta": "Lluvias intensas",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "fila_texto": "Lluvias intensas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9256,7 +9592,7 @@
   "seccion": "8.3",
   "etiqueta": "Lluvias intensas",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "fila_texto": "Lluvias intensas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9279,7 +9615,7 @@
   "seccion": "8.3",
   "etiqueta": "Lluvias intensas",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "fila_texto": "Lluvias intensas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9300,7 +9636,7 @@
   "seccion": "8.3",
   "etiqueta": "Lluvias intensas",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "fila_texto": "Lluvias intensas",
   "ejemplo": "",
   "validacion": null
  },
@@ -9315,7 +9651,7 @@
   "seccion": "8.3",
   "etiqueta": "Lluvias intensas",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "fila_texto": "Lluvias intensas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9336,7 +9672,7 @@
   "seccion": "8.3",
   "etiqueta": "Lluvias intensas",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "fila_texto": "Lluvias intensas",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9356,8 +9692,8 @@
   "colFin": 17,
   "seccion": "8.3",
   "etiqueta": "Equipamientos",
-  "columna": "(Sí/No)",
-  "fila_texto": "Lluvias intensas · Equipamientos",
+  "columna": "Zona(s) afectada(s) en el local educativo · (Sí/No)",
+  "fila_texto": "Equipamientos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9500,7 +9836,7 @@
   "seccion": "8.3",
   "etiqueta": "Flujos de lodo (huaycos)",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Flujos de lodo (huaycos) · Antecedentes de afectación",
+  "fila_texto": "Flujos de lodo (huaycos)",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9521,7 +9857,7 @@
   "seccion": "8.3",
   "etiqueta": "Flujos de lodo (huaycos)",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Flujos de lodo (huaycos) · Antecedentes de afectación",
+  "fila_texto": "Flujos de lodo (huaycos)",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9544,7 +9880,7 @@
   "seccion": "8.3",
   "etiqueta": "Flujos de lodo (huaycos)",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Flujos de lodo (huaycos) · Antecedentes de afectación",
+  "fila_texto": "Flujos de lodo (huaycos)",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9565,7 +9901,7 @@
   "seccion": "8.3",
   "etiqueta": "Flujos de lodo (huaycos)",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Flujos de lodo (huaycos) · Antecedentes de afectación",
+  "fila_texto": "Flujos de lodo (huaycos)",
   "ejemplo": "",
   "validacion": null
  },
@@ -9580,7 +9916,7 @@
   "seccion": "8.3",
   "etiqueta": "Flujos de lodo (huaycos)",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Flujos de lodo (huaycos) · Antecedentes de afectación",
+  "fila_texto": "Flujos de lodo (huaycos)",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9601,7 +9937,7 @@
   "seccion": "8.3",
   "etiqueta": "Flujos de lodo (huaycos)",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Flujos de lodo (huaycos) · Antecedentes de afectación",
+  "fila_texto": "Flujos de lodo (huaycos)",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9622,7 +9958,7 @@
   "seccion": "8.3",
   "etiqueta": "Deslizamientos",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Deslizamientos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9643,7 +9979,7 @@
   "seccion": "8.3",
   "etiqueta": "Deslizamientos",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Deslizamientos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9666,7 +10002,7 @@
   "seccion": "8.3",
   "etiqueta": "Deslizamientos",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Deslizamientos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9687,7 +10023,7 @@
   "seccion": "8.3",
   "etiqueta": "Deslizamientos",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Deslizamientos",
   "ejemplo": "",
   "validacion": null
  },
@@ -9702,7 +10038,7 @@
   "seccion": "8.3",
   "etiqueta": "Deslizamientos",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Deslizamientos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9723,7 +10059,7 @@
   "seccion": "8.3",
   "etiqueta": "Deslizamientos",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Deslizamientos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9744,7 +10080,7 @@
   "seccion": "8.3",
   "etiqueta": "¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
   "columna": "Antecedentes de afectación",
-  "fila_texto": "Deslizamientos · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9765,7 +10101,7 @@
   "seccion": "8.3",
   "etiqueta": "Erosión",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Erosión · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Erosión",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9786,7 +10122,7 @@
   "seccion": "8.3",
   "etiqueta": "Erosión",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Erosión · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Erosión",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9809,7 +10145,7 @@
   "seccion": "8.3",
   "etiqueta": "Erosión",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Erosión · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Erosión",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9830,7 +10166,7 @@
   "seccion": "8.3",
   "etiqueta": "Erosión",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Erosión · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Erosión",
   "ejemplo": "",
   "validacion": null
  },
@@ -9845,7 +10181,7 @@
   "seccion": "8.3",
   "etiqueta": "Erosión",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Erosión · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Erosión",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9866,7 +10202,7 @@
   "seccion": "8.3",
   "etiqueta": "Erosión",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Erosión · ¿El local educativo fue afectado por el Fenómeno del Niño? (Si/No)",
+  "fila_texto": "Erosión",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9887,7 +10223,7 @@
   "seccion": "8.3",
   "etiqueta": "Inundaciones",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Inundaciones",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9908,7 +10244,7 @@
   "seccion": "8.3",
   "etiqueta": "Inundaciones",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Inundaciones",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9931,7 +10267,7 @@
   "seccion": "8.3",
   "etiqueta": "Inundaciones",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Inundaciones",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9952,7 +10288,7 @@
   "seccion": "8.3",
   "etiqueta": "Inundaciones",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Inundaciones",
   "ejemplo": "",
   "validacion": null
  },
@@ -9967,7 +10303,7 @@
   "seccion": "8.3",
   "etiqueta": "Inundaciones",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Inundaciones",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -9988,7 +10324,7 @@
   "seccion": "8.3",
   "etiqueta": "Inundaciones",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Inundaciones",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10009,7 +10345,7 @@
   "seccion": "8.3",
   "etiqueta": "¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
   "columna": "Antecedentes de afectación",
-  "fila_texto": "Inundaciones · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10038,7 +10374,7 @@
   "seccion": "8.3",
   "etiqueta": "Vientos fuertes",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Vientos fuertes · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Vientos fuertes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10059,7 +10395,7 @@
   "seccion": "8.3",
   "etiqueta": "Vientos fuertes",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Vientos fuertes · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Vientos fuertes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10082,7 +10418,7 @@
   "seccion": "8.3",
   "etiqueta": "Vientos fuertes",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Vientos fuertes · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Vientos fuertes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10103,7 +10439,7 @@
   "seccion": "8.3",
   "etiqueta": "Vientos fuertes",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Vientos fuertes · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Vientos fuertes",
   "ejemplo": "",
   "validacion": null
  },
@@ -10118,7 +10454,7 @@
   "seccion": "8.3",
   "etiqueta": "Vientos fuertes",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Vientos fuertes · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Vientos fuertes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10139,7 +10475,7 @@
   "seccion": "8.3",
   "etiqueta": "Vientos fuertes",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Vientos fuertes · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Vientos fuertes",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10160,7 +10496,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Urbanos",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Incendios Urbanos · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Incendios Urbanos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10181,7 +10517,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Urbanos",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Incendios Urbanos · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Incendios Urbanos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10204,7 +10540,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Urbanos",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Incendios Urbanos · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Incendios Urbanos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10225,7 +10561,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Urbanos",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Incendios Urbanos · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Incendios Urbanos",
   "ejemplo": "",
   "validacion": null
  },
@@ -10240,7 +10576,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Urbanos",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Incendios Urbanos · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Incendios Urbanos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10261,7 +10597,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Urbanos",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Incendios Urbanos · ¿Cuál ha sido el peligro que ha causado la mayor afectación al local educativo a causa del FEN?",
+  "fila_texto": "Incendios Urbanos",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10282,7 +10618,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Forestales",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "Incendios Forestales",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10303,7 +10639,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Forestales",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "Incendios Forestales",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10326,7 +10662,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Forestales",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "Incendios Forestales",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10347,7 +10683,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Forestales",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "Incendios Forestales",
   "ejemplo": "",
   "validacion": null
  },
@@ -10362,7 +10698,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Forestales",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "Incendios Forestales",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10383,7 +10719,7 @@
   "seccion": "8.3",
   "etiqueta": "Incendios Forestales",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "Incendios Forestales",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10404,7 +10740,7 @@
   "seccion": "8.3",
   "etiqueta": "¿En qué año se ha producido?",
   "columna": "Antecedentes de afectación",
-  "fila_texto": "Incendios Forestales · ¿En qué año se ha producido?",
+  "fila_texto": "¿En qué año se ha producido?",
   "ejemplo": "",
   "validacion": {
    "tipo": "numero",
@@ -10422,7 +10758,7 @@
   "seccion": "8.3",
   "etiqueta": "Radiación Solar",
   "columna": "¿Existe este peligro en la zona? · (Sí/No)",
-  "fila_texto": "Radiación Solar · ¿En qué año se ha producido?",
+  "fila_texto": "Radiación Solar",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10443,7 +10779,7 @@
   "seccion": "8.3",
   "etiqueta": "Radiación Solar",
   "columna": "¿Cuál es nivel de peligro? · (Bajo, Medio, Alto, Muy Alto)",
-  "fila_texto": "Radiación Solar · ¿En qué año se ha producido?",
+  "fila_texto": "Radiación Solar",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10466,7 +10802,7 @@
   "seccion": "8.3",
   "etiqueta": "Radiación Solar",
   "columna": "¿Existen antecedentes de ocurrencia? · (Sí/No)",
-  "fila_texto": "Radiación Solar · ¿En qué año se ha producido?",
+  "fila_texto": "Radiación Solar",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10487,7 +10823,7 @@
   "seccion": "8.3",
   "etiqueta": "Radiación Solar",
   "columna": "¿Según el nivel de peligro, indicar el año de ocurrencia? · (Especificar)",
-  "fila_texto": "Radiación Solar · ¿En qué año se ha producido?",
+  "fila_texto": "Radiación Solar",
   "ejemplo": "",
   "validacion": null
  },
@@ -10502,7 +10838,7 @@
   "seccion": "8.3",
   "etiqueta": "Radiación Solar",
   "columna": "¿El local educativo ha sido afectado? · (Sí/No)",
-  "fila_texto": "Radiación Solar · ¿En qué año se ha producido?",
+  "fila_texto": "Radiación Solar",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10523,7 +10859,7 @@
   "seccion": "8.3",
   "etiqueta": "Radiación Solar",
   "columna": "¿Se puede mitigar el riesgo? · (Sí/No)",
-  "fila_texto": "Radiación Solar · ¿En qué año se ha producido?",
+  "fila_texto": "Radiación Solar",
   "ejemplo": "",
   "validacion": {
    "tipo": "lista",
@@ -10542,9 +10878,9 @@
   "filaFin": 357,
   "colFin": 4,
   "seccion": "8.3",
-  "etiqueta": "",
+  "etiqueta": "Otros peligros naturales relacionados a los efectos del cambio climático (especificar)",
   "columna": "Incendios Forestales · Radiación Solar · Otros peligros naturales relacionados a los efectos del cambio climático (especificar)",
-  "fila_texto": "",
+  "fila_texto": "especificación de «Otros peligros naturales relacionados a los efectos del cambio climático (especificar)»",
   "ejemplo": "Contaminación Ambiental",
   "validacion": null
  },
@@ -14476,9 +14812,9 @@
   "filaFin": 521,
   "colFin": 16,
   "seccion": "14.1",
-  "etiqueta": "Descripción de los principales supuestos utilizados",
+  "etiqueta": "Otros supuestos asumidos (Especificar)",
   "columna": "Marcar con (X) y especificar los supuestos considerados en el proyecto",
-  "fila_texto": "Descripción de los principales supuestos utilizados",
+  "fila_texto": "Descripción de los principales supuestos utilizados · especificación de «Otros supuestos asumidos (Especificar)»",
   "ejemplo": "",
   "validacion": null
  },
@@ -26631,6 +26967,63 @@
   "fila_texto": "",
   "ejemplo": "",
   "validacion": null
+ },
+ {
+  "id": "U765",
+  "celda": "U765",
+  "rango": "U765",
+  "fila": 765,
+  "col": 21,
+  "filaFin": 765,
+  "colFin": 21,
+  "seccion": "16.1",
+  "etiqueta": "Corrección por redondeo",
+  "columna": "",
+  "fila_texto": "IGV",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número (puede ser negativo): la diferencia que pide el control"
+  },
+  "ajuste": true
+ },
+ {
+  "id": "U775",
+  "celda": "U775",
+  "rango": "U775",
+  "fila": 775,
+  "col": 21,
+  "filaFin": 775,
+  "colFin": 21,
+  "seccion": "16.1",
+  "etiqueta": "Corrección por redondeo",
+  "columna": "",
+  "fila_texto": "IGV",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número (puede ser negativo): la diferencia que pide el control"
+  },
+  "ajuste": true
+ },
+ {
+  "id": "U788",
+  "celda": "U788",
+  "rango": "U788",
+  "fila": 788,
+  "col": 21,
+  "filaFin": 788,
+  "colFin": 21,
+  "seccion": "16.1",
+  "etiqueta": "Corrección por redondeo",
+  "columna": "",
+  "fila_texto": "IGV",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número (puede ser negativo): la diferencia que pide el control"
+  },
+  "ajuste": true
  },
  {
   "id": "K801",

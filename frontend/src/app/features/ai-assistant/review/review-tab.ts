@@ -1,13 +1,12 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DotSphere } from '../../../shared/dot-sphere/dot-sphere';
 import { Icon } from '../../../shared/icon/icon';
-import { EditorBridge } from '../collabora/editor-bridge';
 import { AssistantStore } from '../assistant.store';
 import { FillService } from '../fill/fill.service';
 import { AttachmentsService, analysisProblem } from '../files/attachments.service';
 import { GuideService } from '../guide.service';
-import { Adjunto, Ajuste, CeldaMapa, LugarRevision, Observacion } from '../models';
+import { Adjunto, CeldaMapa, LugarRevision, Observacion } from '../models';
+import { ReviewPoint } from './review-point';
 import { ReviewService } from './review.service';
 
 /**
@@ -17,19 +16,16 @@ import { ReviewService } from './review.service';
 @Component({
   selector: 'app-review-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, DotSphere, NgTemplateOutlet],
+  imports: [Icon, DotSphere, ReviewPoint],
   templateUrl: './review-tab.html',
-  styleUrl: './review-tab.css',
+  // review-point.css: las decisiones de la ficha usan sus .chip-cell.
+  styleUrls: ['./review-tab.css', './review-point.css'],
 })
 export class ReviewTab {
   protected readonly review = inject(ReviewService);
   protected readonly fill = inject(FillService);
   private readonly store = inject(AssistantStore);
   private readonly guide = inject(GuideService);
-  private readonly bridge = inject(EditorBridge);
-
-  /** El editor está listo para escribir (para aplicar un ajuste). */
-  protected readonly ready = this.bridge.ready;
 
   /** Totales que no cuadran con los documentos (del último análisis de los archivos). */
   protected readonly mismatches = this.fill.mismatches;
@@ -113,32 +109,6 @@ export class ReviewTab {
     this.store.select(campo);
     this.fill.goTo(o);
     this.store.ask(`La revisión de la ficha dice: «${o.mensaje}» ¿Qué debo poner o corregir aquí?`);
-  }
-
-  protected fixLabel(a: Ajuste) {
-    return a.tipo === 'directo' ? `Aplicar ${a.celda} = ${a.valor.toLocaleString('es-PE')}` : 'Probar el ajuste';
-  }
-
-  protected goCell(hoja: string, celda: string) {
-    this.fill.goTo({ hoja, celda });
-  }
-
-  /** "K795" en la hoja del punto; "Anexo 2 H786" en otra. */
-  protected cellName(hoja: string, celda: string, de: string) {
-    return hoja === de ? celda : `${this.sheetShort(hoja)} ${celda}`;
-  }
-
-  /** Último texto copiado (para mostrar "Copiado" en su botón). */
-  protected readonly copied = signal<string | null>(null);
-
-  protected async copy(texto: string) {
-    try {
-      await navigator.clipboard.writeText(texto);
-      this.copied.set(texto);
-      setTimeout(() => this.copied() === texto && this.copied.set(null), 2000);
-    } catch {
-      /* sin permiso para el portapapeles: el texto sigue a la vista para copiarlo a mano */
-    }
   }
 
   /** Lugar al que lleva una celda del mapa (para el botón de ir a la celda). */

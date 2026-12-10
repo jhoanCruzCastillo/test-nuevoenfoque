@@ -5,6 +5,22 @@ import { leerInicio } from './cronograma.mjs';
 const sinTildes = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 export const clave = (v) => sinTildes(String(v ?? '')).toLowerCase().replace(/\s+/g, ' ').trim();
 
+// Siglas de uso común en las fichas de inversión pública (MEF, Invierte.pe): se distinguen por mayúsculas, para
+// no confundir «ES» con «es» ni «ET» con «et».
+const SIGLAS = [
+  [/\bE\.?T\.?(?=[\s,.;:)|]|$)/g, 'expediente técnico'],
+  [/\bP\.?I\.?(?=[\s,.;:)|]|$)/g, 'proyecto de inversión'],
+  [/\bO\s*(?:&|y)\s*M\b/g, 'operación y mantenimiento'],
+  [/\bI\.\s?E\.|\bIIEE\b|\bIE\b/g, 'institución educativa'],
+  [/\bE\.\s?S\.|\bEESS\b|\bES\b/g, 'establecimiento de salud'],
+  [/\bUF\b/g, 'unidad formuladora'],
+  [/\bUEI\b/g, 'unidad ejecutora de inversiones'],
+  [/\bUPSS\b/g, 'unidad productora de servicios de salud'],
+  [/\bSS\.\s?HH\.?|\bSSHH\b/g, 'servicios higiénicos'],
+];
+/** «Contratación del ET» → «Contratación del expediente técnico»: para comparar una cita con el rótulo de un campo. */
+export const sinSiglas = (t) => SIGLAS.reduce((s, [re, largo]) => s.replace(re, largo), String(t ?? ''));
+
 /** "4,850.00 m2" → 4850 ; "0,38" → 0.38 ; 12 → 12. Devuelve null si no hay número. */
 export function aNumero(v) {
   if (typeof v === 'number') return Number.isFinite(v) ? v : null;
@@ -52,13 +68,172 @@ function reglaNumero(detalle = '') {
   return r;
 }
 
+const DUDA =
+  /\bno se (?:la |lo |le )?(?:identifica|indica|precisa|especifica|menciona|declara|dice|señala|confirma)\b[^.;]{0,40}\b(?:expresamente|explícitamente|explicitamente)\b|\b(?:no|ni) (?:la |lo |le )?(?:identifica|indica|precisa|declara|dice|señala|confirma)\b[^.;]{0,30}\b(?:expresamente|explícitamente|explicitamente)\b|\bse infiere\b|\binferid[oa]s?\b|\bse deduce\b|\bdeducid[oa]s?\b|\bse asume\b|\basumiendo\b|\bse supone\b|\bsuponiendo\b|\bprobablemente\b|\bposiblemente\b|\baparentemente\b|\bse omite\s*\.?\s*$|\bno (?:aparece|está|esta|figura|se encuentra)\b[^.;]{0,30}\b(?:entre|en) (?:las |la |los )?(?:opciones|lista|valores permitidos)\b|\bopci[oó]n m[aá]s (?:cercana|parecida|similar|pr[oó]xima|aproximada)\b/i;
+
+/**
+ * ¿La nota de la IA dice que el valor no está explícito en el documento (lo dedujo, lo supone, «no se
+ * identifica expresamente como…»), que el campo se omite o que lo que dice el documento no está entre las
+ * opciones de la lista (y eligió otra, «la más cercana»)? Entonces no es un dato del documento: no se propone
+ * y el campo queda como faltante, para que lo decida quien llena.
+ */
+export function notaDudosa(nota) {
+  return DUDA.test(String(nota ?? ''));
+}
+
+/**
+ * Un «No» (o «-») que la nota de la IA explica por lo que el documento no nombra («no se nombra una tercera
+ * institución intervenida», «solo se menciona la I.E. N° 16327»): lo dedujo de una ausencia y no es un dato. Si
+ * el documento no lo dice, la casilla queda vacía (como faltante) en vez de responder «No». Solo las respuestas
+ * negativas: una altitud con la nota «no se indica altitud diferenciada por nivel» sí es un dato.
+ */
+const POR_AUSENCIA =
+  /\b(?:no|solo|sólo|únicamente|unicamente) se (?:la |lo |le |los |las )?(?:nombra|menciona|indica|cita|registra|lista|enumera|describe|señala|identifica)n?\b/i;
+export function negativoPorAusencia(valor, nota) {
+  return /^(?:no|-)$/i.test(String(valor ?? '').trim()) && POR_AUSENCIA.test(String(nota ?? ''));
+}
+
+// Valor que dice que el documento no trae el dato («No especificada», «Sin información», «No se indica en el
+// documento», «S/D»): no es un dato. La IA lo escribe a veces para no dejar vacía una columna. Lo mismo una
+// «cita» que solo dice que el dato no se menciona.
+const SIN_DATO =
+  /^(?:no\s+(?:se\s+)?(?:especific|indic|precis|consign|mencion|detall|identific|encuentr)\w*|sin\s+(?:datos?|informacion|especificar|precisar|indicar)\b|(?:datos?|informacion)\s+no\s+disponible|no\s+(?:hay|existe|tiene|figura)\s+(?:datos?|informacion)\b|no\s+disponible|s\s*\/\s*d|n\s*\/\s*d|desconocid[oa]|no\s+determinad[oa])\b/;
+export const sinDato = (t) => typeof t === 'string' && t.trim().length <= 120 && SIN_DATO.test(clave(t));
+
+/**
+ * La IA a veces parte una palabra al copiarla («Puesto de Salud Lic líconga» por «Liclíconga»). Dos palabras del
+ * valor que en el documento van juntas, como una sola palabra, y separadas en ninguna parte, se escriben como en
+ * el documento. Sin el texto del documento (una imagen) no se toca.
+ */
+let normalizado = { texto: null, plano: '', palabras: new Set() };
+const LETRAS = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/;
+export function comoEnDocumento(valor, texto) {
+  if (typeof valor !== 'string' || !texto || !/\S \S/.test(valor)) return valor;
+  if (normalizado.texto !== texto) {
+    const plano = ` ${clave(texto).replace(/[^a-z0-9ñ]+/g, ' ')} `;
+    normalizado = { texto, plano, palabras: new Set(plano.split(' ').filter((w) => w.length >= 6)) };
+  }
+  const { plano: doc, palabras } = normalizado;
+  const partes = valor.split(/( +)/);
+  for (let i = 0; i + 2 < partes.length; i += 2) {
+    const [a, b] = [partes[i], partes[i + 2]];
+    if (!LETRAS.test(a) || !LETRAS.test(b)) continue;
+    const junta = clave(a + b);
+    if (!palabras.has(junta) || doc.includes(` ${clave(a)} ${clave(b)} `)) continue;
+    partes.splice(i, 3, a + b);
+    i -= 2;
+  }
+  return partes.join('');
+}
+
+/**
+ * Un campo «a precios sociales» con un valor de un documento que no habla de precios sociales (ni de factores de
+ * corrección, ni de precios de cuenta): el monto es a precios de mercado y es de otro campo («Costo anual de
+ * operación y mantenimiento incremental: S/ 1 082 190» no es el costo de O&M a precios sociales). De una imagen,
+ * sin texto, se mira lo que la IA dijo del documento (su resumen), la cita y la nota.
+ */
+const PIDE_SOCIAL = /precios? social/;
+const HABLA_SOCIAL = /precios?\s+social|costos?\s+social|factor(?:es)?\s+de\s+correcci|precios?\s+de\s+cuenta|valor(?:es)?\s+social/;
+export function socialSinRespaldo(campo, { texto = null, resumen = '', cita = '', nota = '' } = {}) {
+  if (!PIDE_SOCIAL.test(clave([campo?.etiqueta, campo?.fila_texto, campo?.columna].filter(Boolean).join(' ')))) return false;
+  return !HABLA_SOCIAL.test(clave(texto ?? [resumen, cita, nota].join(' ')));
+}
+
+/**
+ * ¿Un código (cifras con ceros a la izquierda, como un RENIPRESS «00006092» o un código modular) que no está
+ * en su cita? La IA lo tomó de otra línea: «el C.S. referirá a su vez a la zona sanitaria» no dice qué
+ * establecimiento va en esa fila. Vale también escrito sin los ceros («RENIPRESS 6092»), y en un cuadro, si la
+ * cita es un tramo de celdas de una fila del documento que trae el código en otra celda («Puesto de Salud
+ * Matibamba | I-1 | 21.4 | 75» de «5 | 00004499 | Puesto de Salud Matibamba | I-1 | 21.4 | 75»). Sin el texto
+ * (una imagen), un tramo de celdas no se puede comprobar y se deja pasar. Una cita recortada («…») no cuenta.
+ */
+const celdasDe = (t) => String(t).split(/\s*\|\s*|\t/).map((x) => clave(x)).filter(Boolean);
+export function codigoSinCita(valor, cita, texto = null) {
+  const v = String(valor ?? '').trim();
+  const c = String(cita ?? '').trim();
+  if (!/^0\d{5,}$/.test(v) || !c.length || /…$|\.\.\.$/.test(c) || c.replace(/\D/g, '').includes(v)) return false;
+  if (new RegExp(`(?<!\\d)${v.replace(/^0+/, '')}(?!\\d)`).test(c)) return false;
+  const deCita = celdasDe(c);
+  if (deCita.length < 2) return true;
+  if (!texto) return false;
+  for (const l of String(texto).split(/\r?\n/)) {
+    if (!l.includes(v)) continue;
+    const fila = celdasDe(l);
+    if (fila.length < 3 || !fila.includes(v)) continue;
+    for (let k = 0; k + deCita.length <= fila.length; k++)
+      if (deCita.every((x, n) => fila[k + n] === x || (n === deCita.length - 1 && fila[k + n].startsWith(x)))) return false;
+  }
+  return true;
+}
+
+// Cantidad con su unidad en una columna que ya la dice («N° Meses»): «10 años (120 meses)» → 120. Solo si el
+// texto da un único número con esa unidad.
+const UNIDAD_DE_COLUMNA = /^(?:n°|nº|nro\.?|numero de|cantidad de)\s*(mes|ano|dia|semana|trimestre|semestre|hora)(?:es|s)?\b/;
+export function cantidadEnUnidad(campo, valor) {
+  if (typeof valor !== 'string' || campo.validacion) return null;
+  const u = UNIDAD_DE_COLUMNA.exec(clave(String(campo.columna ?? '').split(' · ').pop()));
+  if (!u) return null;
+  const re = new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*${u[1]}(?:es|s)?\\b`, 'g');
+  const numeros = [...new Set([...clave(valor).matchAll(re)].map((m) => m[1].replace(',', '.')))];
+  return numeros.length === 1 ? Number(numeros[0]) : null;
+}
+
+const COLUMNA_DE_CANTIDAD = /^(cantidad|cant\.?|n°|nº|nro\.?|numero de\b|monto|costo|precio|importe)/;
+
+/**
+ * ¿El valor es el rótulo de su propia fila («Consultorio» en la cantidad de consultorios, «Exclusivo» en
+ * «Funcional con» de un ambiente exclusivo) o un texto sin números en una columna de cantidad? La IA copia a
+ * veces el rótulo en vez del dato. Un campo con lista no pasa por aquí: su lista decide.
+ */
+export function esRotulo(campo, valor) {
+  if (typeof valor !== 'string' || /\d/.test(valor)) return false;
+  const v = clave(valor);
+  if (!v) return false;
+  const rotulos = [campo.etiqueta, campo.fila_texto].filter(Boolean).map((t) => clave(String(t).split(' · ')[0]));
+  if (rotulos.includes(v)) return true;
+  return COLUMNA_DE_CANTIDAD.test(clave(String(campo.columna ?? '').split(' · ').pop()));
+}
+
+/**
+ * Opción de la lista de un campo que el documento dice entera, cuando la IA la copió a medias: el PDF parte la
+ * línea («… RESOLUCIÓN ADMINISTRATIVA DE» / «TRANSFERENCIA (Acuerdo…») y la IA copia la primera parte, con «…»
+ * o sin él. Si lo copiado es el comienzo de opciones de la lista y, juntando las líneas del documento, lo sigue
+ * una sola de ellas entera, es esa. null si no hay texto, si lo copiado ya es una opción o si no se sabe cuál.
+ */
+export function opcionDelTexto(campo, valor, texto) {
+  const v = campo?.validacion;
+  if (v?.tipo !== 'lista' || !texto || typeof valor !== 'string') return null;
+  const p = clave(valor.trim().replace(/\s*(?:…|\.\.\.)$/, ''));
+  if (p.length < 10 || v.valores.some((x) => clave(x) === p)) return null;
+  const empiezan = v.valores.filter((x) => clave(x).startsWith(p));
+  if (!empiezan.length) return null;
+  const corrido = clave(String(texto).replace(/\s*\r?\n\s*/g, ' '));
+  const dichas = new Set();
+  for (let i = corrido.indexOf(p); i >= 0; i = corrido.indexOf(p, i + 1)) {
+    const sigue = corrido.slice(i, i + p.length + 400);
+    for (const x of empiezan) {
+      const k = clave(x);
+      // La opción entera, y que no siga una palabra pegada («TRANSFERENCIAS»).
+      if (sigue.startsWith(k) && !/^[a-z0-9ñ]/.test(sigue.slice(k.length))) dichas.add(x);
+    }
+  }
+  // Si el documento dice más de una y una es el comienzo de la otra («… DE TRANSFERENCIA» y «… DE
+  // TRANSFERENCIA DE DOMINIO»), vale la más larga; si dice dos distintas, no se sabe cuál.
+  const lista = [...dichas].sort((a, b) => b.length - a.length);
+  if (!lista.length) return null;
+  return lista.slice(1).every((x) => clave(lista[0]).startsWith(clave(x))) ? lista[0] : null;
+}
+
 /**
  * Ajusta un valor a la regla del campo.
  * @returns {{ ok: true, valor: string|number } | { ok: false, motivo: string }}
  */
 export function validar(campo, valor, cita = '') {
   if (valor === null || valor === undefined || String(valor).trim() === '') return { ok: false, motivo: 'vacío' };
+  if (sinDato(String(valor))) return { ok: false, motivo: 'dice que el documento no trae el dato' };
+  if (sinDato(cita)) return { ok: false, motivo: 'la cita dice que el dato no se menciona' };
   const v = campo.validacion;
+  if (v?.tipo !== 'lista' && esRotulo(campo, valor)) return { ok: false, motivo: 'es el rótulo de la fila o un texto en una columna de cantidad, no un dato' };
   if (v?.tipo === 'lista') {
     const k = clave(valor);
     const exacto = v.valores.find((x) => clave(x) === k);
@@ -98,6 +273,8 @@ export function validar(campo, valor, cita = '') {
     const f = fechaTexto(valor);
     return f ? { ok: true, valor: f } : { ok: false, motivo: 'no es una fecha completa (dd/mm/aaaa)' };
   }
+  const enUnidad = cantidadEnUnidad(campo, valor);
+  if (enUnidad !== null) return { ok: true, valor: enUnidad };
   const texto = String(valor).trim();
   return { ok: true, valor: typeof valor === 'number' ? valor : texto.slice(0, 2000) };
 }

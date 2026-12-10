@@ -1,10 +1,12 @@
 // Llenado de la ficha con los datos extraídos de los adjuntos.
 //
 //   GET  /api/files/:id/llenado            propuesta: campos con valor sugerido, conflictos, numerales sin datos
+//   GET  /api/files/:id/llenado/avance     campos llenos / campos de ingreso (el de la revisión, con caché)
 //   GET  /api/files/:id/llenado/revision   revisión del estado de la ficha: numerales sin llenar y errores
 //                                          por subsanar (ver llenado/revision.mjs)
 //   POST /api/files/:id/llenado/buscar     búsqueda dirigida en los archivos para un numeral que la revisión marca
 //                                          (falta llenar o no cuadra): lo nuevo entra en la propuesta
+//                                          y la respuesta dice qué quedó por llenar (`pendientes`, hallazgos.mjs)
 //   GET  /api/files/:id/llenado/ajuste     ?hoja&celda: ajuste propuesto para un control del formato (ajuste.mjs)
 //   POST /api/files/:id/llenado/ajuste-ia  { hoja, celda, mensaje }: la IA explica el control y propone cambios
 //                                          con su razón (ajuste.mjs → ajusteConIA); no escribe nada
@@ -12,6 +14,7 @@
 //                                          posterior a `desde` (para probar un ajuste en la ficha abierta)
 //   GET  /api/files/:id/llenado/impacto    ?hoja&celda: qué decisiones y controles del formato mueve un campo y,
 //                                          si es una lista, qué provoca cada opción (impacto.mjs)
+//   …    /api/files/:id/llenado/analisis   análisis completo de la ficha, con guía de la IA (rutas/analisis.mjs)
 //   POST /api/files/:id/llenado/registro   registro de un llenado hecho en el editor: el servidor espera a que
 //                                          Collabora guarde, relee las celdas y anota las que no quedaron bien
 //
@@ -27,9 +30,11 @@ import { consecuenciasDeOpciones, contextoDe, impactoDeCampo } from '../llenado/
 import { bloquesDeCeldas } from '../llenado/dependencias.mjs';
 import { mapaDe } from '../llenado/mapa.mjs';
 import { armarPropuesta } from '../llenado/propuesta.mjs';
+import { resumirBusqueda } from '../llenado/hallazgos.mjs';
 import { revisarFicha } from '../llenado/revision.mjs';
 import { iguales } from '../llenado/valores.mjs';
 import { celdasTexto, leerHojas } from '../xlsx-celdas.mjs';
+import { rutasAnalisis } from './analisis.mjs';
 
 const ESPERA_GUARDADO_MS = 30_000; // lo que se espera a que llegue el guardado de Collabora (PutFile)
 const MAX_ITEMS = 2000;
@@ -46,10 +51,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * }} deps
  */
 export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nombreExcel, dirLogs }) {
-  async function propuesta(res, idExcel) {
-    const plantilla = plantillaDe(idExcel);
-    if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
-    const esquema = await esquemaListo(plantilla);
+  /**
+   * La propuesta de llenado con lo que la ficha tiene guardado ahora y lo que traen los análisis: la misma
+   * para la pantalla de llenado y para decir qué dejó una búsqueda (así nunca dicen cosas distintas).
+   */
+  async function armar(idExcel, plantilla, esquema) {
     let actuales = new Map();
     try {
       actuales = await leerHojas(rutaExcel(idExcel), esquema.hojas);
@@ -57,14 +63,28 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
       console.warn('[llenado] no se pudieron leer los valores actuales:', e.message);
     }
     const mapa = await mapaDe(plantilla, esquema);
-    const p = await armarPropuesta({
+    return armarPropuesta({
       esquema,
       adjuntos: await adjuntos.listar(idExcel),
       datosDe: (id) => analizador.datos(idExcel, id),
+      // El texto de cada archivo (si se pudo extraer): para saber de qué alternativa habla una línea.
+      textoDe: async (a) => {
+        const ruta = adjuntos.rutaTexto(idExcel, a);
+        return ruta ? fsp.readFile(ruta, 'utf8') : null;
+      },
       actuales,
       decisivas: mapa.prioridad,
       calculan: mapa.calculan,
     });
+  }
+
+  const manejarAnalisis = rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, armar });
+
+  async function propuesta(res, idExcel) {
+    const plantilla = plantillaDe(idExcel);
+    if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
+    const esquema = await esquemaListo(plantilla);
+    const p = await armar(idExcel, plantilla, esquema);
     // Celdas con formato Texto: el editor las teclea sin el apóstrofo que conserva los ceros a la izquierda
     // (en ellas Calc lo guardaría como parte del valor).
     try {
@@ -84,6 +104,26 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
         console.warn('[llenado] consecuencias de las opciones:', e.message);
       }
     return sendJson(res, 200, p);
+  }
+
+  /** Avance de la ficha (campos llenos / campos de ingreso), el mismo de la revisión; se recalcula solo si cambió el archivo. */
+  const avances = new Map(); // idExcel → { mtimeMs, avance }
+  async function avance(res, idExcel) {
+    const plantilla = plantillaDe(idExcel);
+    if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
+    try {
+      const ruta = rutaExcel(idExcel);
+      const { mtimeMs } = await fsp.stat(ruta);
+      const previo = avances.get(idExcel);
+      if (previo?.mtimeMs === mtimeMs) return sendJson(res, 200, previo.avance);
+      const { resumen } = await revisarFicha({ plantilla, esquema: await esquemaListo(plantilla), ruta });
+      const r = { llenos: resumen.llenos, campos: resumen.campos, porcentaje: resumen.campos ? Math.round((resumen.llenos / resumen.campos) * 100) : 0 };
+      avances.set(idExcel, { mtimeMs, avance: r });
+      return sendJson(res, 200, r);
+    } catch (e) {
+      console.warn('[avance]', e.message);
+      return sendJson(res, 500, { error: 'No se pudo leer la ficha' });
+    }
   }
 
   async function revision(res, idExcel) {
@@ -159,7 +199,18 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
           ? ` Depende de: ${entradas.slice(0, 6).map(describir).join('; ')}.`
           : '');
     try {
-      return sendJson(res, 200, await analizador.buscar(idExcel, bloques, foco));
+      // Lo que cuenta para el usuario no es cuántos datos extrajo la IA, sino qué quedó por llenar: se compara
+      // la propuesta de antes con la de después (un dato leído puede estar ya escrito en la ficha).
+      const antes = await armar(idExcel, plantilla, esquema).catch(() => null);
+      const r = await analizador.buscar(idExcel, bloques, foco);
+      const despues = await armar(idExcel, plantilla, esquema);
+      const punto = { numeral: String(body.numeral ?? ''), hoja: String(body.hoja ?? esquema.hoja), celda: String(body.celda ?? '') };
+      const { hallazgos, ...resto } = r;
+      const pendientes = resumirBusqueda({ esquema, punto, entradas, antes, despues, hallazgos });
+      console.log(
+        `[llenado] búsqueda para ${punto.numeral || punto.hoja} ${punto.celda}: por llenar ${pendientes.punto} del punto y ${pendientes.otros} de otros lugares; ${pendientes.yaEscritos} ya estaban escritos`,
+      );
+      return sendJson(res, 200, { ...resto, pendientes });
     } catch (e) {
       console.warn('[llenado] búsqueda:', e.message);
       return sendJson(res, 500, { error: e.message });
@@ -351,12 +402,14 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
   return async function manejar(req, res, parts, idExcel) {
     const q = new URL(req.url, 'http://x').searchParams;
     if (parts.length === 4 && req.method === 'GET') return propuesta(res, idExcel);
+    if (parts[4] === 'analisis') return manejarAnalisis(req, res, parts, idExcel);
     if (parts.length === 5 && parts[4] === 'buscar' && req.method === 'POST') return buscar(req, res, idExcel);
     if (parts.length === 5 && parts[4] === 'ajuste' && req.method === 'GET') return ajuste(res, idExcel, q);
     if (parts.length === 5 && parts[4] === 'celda' && req.method === 'GET') return celda(res, idExcel, q);
     if (parts.length === 5 && parts[4] === 'impacto' && req.method === 'GET') return impacto(res, idExcel, q);
     if (parts.length === 5 && parts[4] === 'ajuste-ia' && req.method === 'POST') return ajusteIA(req, res, idExcel);
     if (parts.length === 5 && parts[4] === 'revision' && req.method === 'GET') return revision(res, idExcel);
+    if (parts.length === 5 && parts[4] === 'avance' && req.method === 'GET') return avance(res, idExcel);
     if (parts.length === 5 && parts[4] === 'registro' && req.method === 'POST') return registro(req, res, idExcel);
     return sendJson(res, 404, { error: 'No encontrado' });
   };

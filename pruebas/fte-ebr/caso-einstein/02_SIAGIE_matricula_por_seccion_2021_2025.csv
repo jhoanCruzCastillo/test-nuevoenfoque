@@ -1,0 +1,218 @@
+﻿CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE EBR (no es un documento oficial)
+Reporte de matrícula SIAGIE por sección - corte al 31/10 - código de local 325221
+Anio;Cod_local;Cod_modular;Nivel_modalidad;Grado_ciclo;Seccion;Turno;Matriculados;Hombres;Mujeres
+2021;325221;0339697;Primaria;1er Grado;A;Mañana;35;17;18
+2021;325221;0339697;Primaria;1er Grado;B;Mañana;35;18;17
+2021;325221;0339697;Primaria;1er Grado;C;Mañana;34;17;17
+2021;325221;0339697;Primaria;2do Grado;A;Mañana;35;18;17
+2021;325221;0339697;Primaria;2do Grado;B;Mañana;34;17;17
+2021;325221;0339697;Primaria;2do Grado;C;Mañana;34;18;16
+2021;325221;0339697;Primaria;3er Grado;A;Mañana;34;17;17
+2021;325221;0339697;Primaria;3er Grado;B;Mañana;34;17;17
+2021;325221;0339697;Primaria;3er Grado;C;Mañana;33;16;17
+2021;325221;0339697;Primaria;4to Grado;A;Mañana;34;17;17
+2021;325221;0339697;Primaria;4to Grado;B;Mañana;33;16;17
+2021;325221;0339697;Primaria;4to Grado;C;Mañana;33;17;16
+2021;325221;0339697;Primaria;5to Grado;A;Mañana;33;16;17
+2021;325221;0339697;Primaria;5to Grado;B;Mañana;33;17;16
+2021;325221;0339697;Primaria;5to Grado;C;Mañana;32;17;15
+2021;325221;0339697;Primaria;6to Grado;A;Mañana;33;17;16
+2021;325221;0339697;Primaria;6to Grado;B;Mañana;32;17;15
+2021;325221;0339697;Primaria;6to Grado;C;Mañana;32;17;15
+2021;325221;0556449;Secundaria;1er Grado;A;Tarde;34;18;16
+2021;325221;0556449;Secundaria;1er Grado;B;Tarde;34;17;17
+2021;325221;0556449;Secundaria;1er Grado;C;Tarde;34;18;16
+2021;325221;0556449;Secundaria;2do Grado;A;Tarde;34;18;16
+2021;325221;0556449;Secundaria;2do Grado;B;Tarde;33;16;17
+2021;325221;0556449;Secundaria;2do Grado;C;Tarde;33;16;17
+2021;325221;0556449;Secundaria;3er Grado;A;Tarde;33;16;17
+2021;325221;0556449;Secundaria;3er Grado;B;Tarde;33;17;16
+2021;325221;0556449;Secundaria;3er Grado;C;Tarde;32;16;16
+2021;325221;0556449;Secundaria;4to Grado;A;Tarde;32;16;16
+2021;325221;0556449;Secundaria;4to Grado;B;Tarde;32;17;15
+2021;325221;0556449;Secundaria;4to Grado;C;Tarde;32;17;15
+2021;325221;0556449;Secundaria;5to Grado;A;Tarde;32;16;16
+2021;325221;0556449;Secundaria;5to Grado;B;Tarde;32;17;15
+2021;325221;0556449;Secundaria;5to Grado;C;Tarde;31;15;16
+2021;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Inicial;A;Noche;30;16;14
+2021;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Intermedio;A;Noche;38;19;19
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;A;Noche;28;14;14
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;B;Noche;27;13;14
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;A;Noche;26;14;12
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;B;Noche;26;13;13
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;A;Noche;25;12;13
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;B;Noche;24;12;12
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;A;Noche;24;12;12
+2021;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;B;Noche;23;11;12
+2022;325221;0339697;Primaria;1er Grado;A;Mañana;36;19;17
+2022;325221;0339697;Primaria;1er Grado;B;Mañana;36;18;18
+2022;325221;0339697;Primaria;1er Grado;C;Mañana;35;18;17
+2022;325221;0339697;Primaria;2do Grado;A;Mañana;35;17;18
+2022;325221;0339697;Primaria;2do Grado;B;Mañana;35;18;17
+2022;325221;0339697;Primaria;2do Grado;C;Mañana;35;18;17
+2022;325221;0339697;Primaria;3er Grado;A;Mañana;35;18;17
+2022;325221;0339697;Primaria;3er Grado;B;Mañana;35;17;18
+2022;325221;0339697;Primaria;3er Grado;C;Mañana;34;17;17
+2022;325221;0339697;Primaria;4to Grado;A;Mañana;34;18;16
+2022;325221;0339697;Primaria;4to Grado;B;Mañana;34;17;17
+2022;325221;0339697;Primaria;4to Grado;C;Mañana;34;18;16
+2022;325221;0339697;Primaria;5to Grado;A;Mañana;34;17;17
+2022;325221;0339697;Primaria;5to Grado;B;Mañana;34;17;17
+2022;325221;0339697;Primaria;5to Grado;C;Mañana;33;16;17
+2022;325221;0339697;Primaria;6to Grado;A;Mañana;33;16;17
+2022;325221;0339697;Primaria;6to Grado;B;Mañana;33;16;17
+2022;325221;0339697;Primaria;6to Grado;C;Mañana;33;17;16
+2022;325221;0556449;Secundaria;1er Grado;A;Tarde;36;19;17
+2022;325221;0556449;Secundaria;1er Grado;B;Tarde;35;18;17
+2022;325221;0556449;Secundaria;1er Grado;C;Tarde;35;17;18
+2022;325221;0556449;Secundaria;2do Grado;A;Tarde;35;18;17
+2022;325221;0556449;Secundaria;2do Grado;B;Tarde;34;17;17
+2022;325221;0556449;Secundaria;2do Grado;C;Tarde;34;17;17
+2022;325221;0556449;Secundaria;3er Grado;A;Tarde;34;18;16
+2022;325221;0556449;Secundaria;3er Grado;B;Tarde;34;17;17
+2022;325221;0556449;Secundaria;3er Grado;C;Tarde;33;16;17
+2022;325221;0556449;Secundaria;4to Grado;A;Tarde;33;16;17
+2022;325221;0556449;Secundaria;4to Grado;B;Tarde;33;17;16
+2022;325221;0556449;Secundaria;4to Grado;C;Tarde;33;17;16
+2022;325221;0556449;Secundaria;5to Grado;A;Tarde;33;17;16
+2022;325221;0556449;Secundaria;5to Grado;B;Tarde;32;17;15
+2022;325221;0556449;Secundaria;5to Grado;C;Tarde;32;17;15
+2022;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Inicial;A;Noche;28;14;14
+2022;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Intermedio;A;Noche;36;19;17
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;A;Noche;29;15;14
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;B;Noche;28;15;13
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;A;Noche;27;13;14
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;B;Noche;26;13;13
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;A;Noche;25;12;13
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;B;Noche;25;13;12
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;A;Noche;24;13;11
+2022;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;B;Noche;24;13;11
+2023;325221;0339697;Primaria;1er Grado;A;Mañana;37;19;18
+2023;325221;0339697;Primaria;1er Grado;B;Mañana;36;18;18
+2023;325221;0339697;Primaria;1er Grado;C;Mañana;36;19;17
+2023;325221;0339697;Primaria;2do Grado;A;Mañana;36;18;18
+2023;325221;0339697;Primaria;2do Grado;B;Mañana;36;19;17
+2023;325221;0339697;Primaria;2do Grado;C;Mañana;36;19;17
+2023;325221;0339697;Primaria;3er Grado;A;Mañana;36;19;17
+2023;325221;0339697;Primaria;3er Grado;B;Mañana;35;17;18
+2023;325221;0339697;Primaria;3er Grado;C;Mañana;35;18;17
+2023;325221;0339697;Primaria;4to Grado;A;Mañana;35;18;17
+2023;325221;0339697;Primaria;4to Grado;B;Mañana;35;18;17
+2023;325221;0339697;Primaria;4to Grado;C;Mañana;35;17;18
+2023;325221;0339697;Primaria;5to Grado;A;Mañana;35;18;17
+2023;325221;0339697;Primaria;5to Grado;B;Mañana;34;18;16
+2023;325221;0339697;Primaria;5to Grado;C;Mañana;34;17;17
+2023;325221;0339697;Primaria;6to Grado;A;Mañana;34;18;16
+2023;325221;0339697;Primaria;6to Grado;B;Mañana;34;17;17
+2023;325221;0339697;Primaria;6to Grado;C;Mañana;34;17;17
+2023;325221;0556449;Secundaria;1er Grado;A;Tarde;36;18;18
+2023;325221;0556449;Secundaria;1er Grado;B;Tarde;36;18;18
+2023;325221;0556449;Secundaria;1er Grado;C;Tarde;36;18;18
+2023;325221;0556449;Secundaria;2do Grado;A;Tarde;36;18;18
+2023;325221;0556449;Secundaria;2do Grado;B;Tarde;35;18;17
+2023;325221;0556449;Secundaria;2do Grado;C;Tarde;35;17;18
+2023;325221;0556449;Secundaria;3er Grado;A;Tarde;35;17;18
+2023;325221;0556449;Secundaria;3er Grado;B;Tarde;35;18;17
+2023;325221;0556449;Secundaria;3er Grado;C;Tarde;34;18;16
+2023;325221;0556449;Secundaria;4to Grado;A;Tarde;34;18;16
+2023;325221;0556449;Secundaria;4to Grado;B;Tarde;34;18;16
+2023;325221;0556449;Secundaria;4to Grado;C;Tarde;34;18;16
+2023;325221;0556449;Secundaria;5to Grado;A;Tarde;34;17;17
+2023;325221;0556449;Secundaria;5to Grado;B;Tarde;33;17;16
+2023;325221;0556449;Secundaria;5to Grado;C;Tarde;33;16;17
+2023;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Inicial;A;Noche;27;14;13
+2023;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Intermedio;A;Noche;37;19;18
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;A;Noche;28;14;14
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;B;Noche;28;15;13
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;A;Noche;28;14;14
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;B;Noche;27;13;14
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;A;Noche;24;12;12
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;B;Noche;24;13;11
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;A;Noche;25;13;12
+2023;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;B;Noche;24;13;11
+2024;325221;0339697;Primaria;1er Grado;A;Mañana;37;18;19
+2024;325221;0339697;Primaria;1er Grado;B;Mañana;37;18;19
+2024;325221;0339697;Primaria;1er Grado;C;Mañana;37;19;18
+2024;325221;0339697;Primaria;2do Grado;A;Mañana;37;18;19
+2024;325221;0339697;Primaria;2do Grado;B;Mañana;36;19;17
+2024;325221;0339697;Primaria;2do Grado;C;Mañana;36;19;17
+2024;325221;0339697;Primaria;3er Grado;A;Mañana;36;19;17
+2024;325221;0339697;Primaria;3er Grado;B;Mañana;36;18;18
+2024;325221;0339697;Primaria;3er Grado;C;Mañana;36;18;18
+2024;325221;0339697;Primaria;4to Grado;A;Mañana;36;18;18
+2024;325221;0339697;Primaria;4to Grado;B;Mañana;35;18;17
+2024;325221;0339697;Primaria;4to Grado;C;Mañana;35;18;17
+2024;325221;0339697;Primaria;5to Grado;A;Mañana;35;17;18
+2024;325221;0339697;Primaria;5to Grado;B;Mañana;35;18;17
+2024;325221;0339697;Primaria;5to Grado;C;Mañana;35;18;17
+2024;325221;0339697;Primaria;6to Grado;A;Mañana;35;18;17
+2024;325221;0339697;Primaria;6to Grado;B;Mañana;35;18;17
+2024;325221;0339697;Primaria;6to Grado;C;Mañana;34;18;16
+2024;325221;0556449;Secundaria;1er Grado;A;Tarde;37;18;19
+2024;325221;0556449;Secundaria;1er Grado;B;Tarde;37;19;18
+2024;325221;0556449;Secundaria;1er Grado;C;Tarde;37;18;19
+2024;325221;0556449;Secundaria;2do Grado;A;Tarde;36;18;18
+2024;325221;0556449;Secundaria;2do Grado;B;Tarde;36;18;18
+2024;325221;0556449;Secundaria;2do Grado;C;Tarde;36;18;18
+2024;325221;0556449;Secundaria;3er Grado;A;Tarde;36;19;17
+2024;325221;0556449;Secundaria;3er Grado;B;Tarde;35;17;18
+2024;325221;0556449;Secundaria;3er Grado;C;Tarde;35;18;17
+2024;325221;0556449;Secundaria;4to Grado;A;Tarde;35;18;17
+2024;325221;0556449;Secundaria;4to Grado;B;Tarde;35;17;18
+2024;325221;0556449;Secundaria;4to Grado;C;Tarde;34;18;16
+2024;325221;0556449;Secundaria;5to Grado;A;Tarde;35;18;17
+2024;325221;0556449;Secundaria;5to Grado;B;Tarde;34;18;16
+2024;325221;0556449;Secundaria;5to Grado;C;Tarde;34;17;17
+2024;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Inicial;A;Noche;29;14;15
+2024;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Intermedio;A;Noche;35;17;18
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;A;Noche;29;14;15
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;B;Noche;29;15;14
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;A;Noche;27;14;13
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;B;Noche;27;14;13
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;A;Noche;26;14;12
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;B;Noche;25;13;12
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;A;Noche;24;12;12
+2024;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;B;Noche;23;11;12
+2025;325221;0339697;Primaria;1er Grado;A;Mañana;38;19;19
+2025;325221;0339697;Primaria;1er Grado;B;Mañana;37;19;18
+2025;325221;0339697;Primaria;1er Grado;C;Mañana;37;18;19
+2025;325221;0339697;Primaria;2do Grado;A;Mañana;37;18;19
+2025;325221;0339697;Primaria;2do Grado;B;Mañana;37;19;18
+2025;325221;0339697;Primaria;2do Grado;C;Mañana;36;19;17
+2025;325221;0339697;Primaria;3er Grado;A;Mañana;37;19;18
+2025;325221;0339697;Primaria;3er Grado;B;Mañana;36;19;17
+2025;325221;0339697;Primaria;3er Grado;C;Mañana;36;19;17
+2025;325221;0339697;Primaria;4to Grado;A;Mañana;36;18;18
+2025;325221;0339697;Primaria;4to Grado;B;Mañana;36;18;18
+2025;325221;0339697;Primaria;4to Grado;C;Mañana;36;19;17
+2025;325221;0339697;Primaria;5to Grado;A;Mañana;36;19;17
+2025;325221;0339697;Primaria;5to Grado;B;Mañana;35;18;17
+2025;325221;0339697;Primaria;5to Grado;C;Mañana;35;17;18
+2025;325221;0339697;Primaria;6to Grado;A;Mañana;35;18;17
+2025;325221;0339697;Primaria;6to Grado;B;Mañana;35;17;18
+2025;325221;0339697;Primaria;6to Grado;C;Mañana;35;17;18
+2025;325221;0556449;Secundaria;1er Grado;A;Tarde;38;19;19
+2025;325221;0556449;Secundaria;1er Grado;B;Tarde;38;19;19
+2025;325221;0556449;Secundaria;1er Grado;C;Tarde;37;18;19
+2025;325221;0556449;Secundaria;2do Grado;A;Tarde;37;18;19
+2025;325221;0556449;Secundaria;2do Grado;B;Tarde;37;18;19
+2025;325221;0556449;Secundaria;2do Grado;C;Tarde;36;18;18
+2025;325221;0556449;Secundaria;3er Grado;A;Tarde;36;18;18
+2025;325221;0556449;Secundaria;3er Grado;B;Tarde;36;19;17
+2025;325221;0556449;Secundaria;3er Grado;C;Tarde;36;18;18
+2025;325221;0556449;Secundaria;4to Grado;A;Tarde;36;19;17
+2025;325221;0556449;Secundaria;4to Grado;B;Tarde;35;17;18
+2025;325221;0556449;Secundaria;4to Grado;C;Tarde;35;17;18
+2025;325221;0556449;Secundaria;5to Grado;A;Tarde;35;18;17
+2025;325221;0556449;Secundaria;5to Grado;B;Tarde;35;17;18
+2025;325221;0556449;Secundaria;5to Grado;C;Tarde;35;17;18
+2025;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Inicial;A;Noche;28;15;13
+2025;325221;0556647;Básica Alternativa - Inicial e Intermedio;Ciclo Intermedio;A;Noche;36;19;17
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;A;Noche;29;15;14
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 1er Grado;B;Noche;29;14;15
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;A;Noche;27;13;14
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 2do Grado;B;Noche;27;14;13
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;A;Noche;25;13;12
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 3er Grado;B;Noche;25;12;13
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;A;Noche;25;12;13
+2025;325221;0607598;Básica Alternativa - Avanzado;Ciclo Avanzado 4to Grado;B;Noche;24;13;11

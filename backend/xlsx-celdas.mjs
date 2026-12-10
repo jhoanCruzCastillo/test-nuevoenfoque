@@ -38,7 +38,12 @@ export async function leerHojas(filePath, hojas) {
  * @returns {Promise<{ nombres: string[], hoja: (nombre: string) => (Map<string, string|number> & { formulas: Set<string>, formula: (c: string) => string|undefined }) | null }>}
  */
 export async function abrirLibro(filePath) {
-  const entries = readZip(await fsp.readFile(filePath));
+  return libroDe(await fsp.readFile(filePath));
+}
+
+/** Igual que `abrirLibro`, sobre el libro ya leído (síncrono). */
+export function libroDe(buf) {
+  const entries = readZip(buf);
   const parte = (n) => {
     const e = entries.find((x) => x.name === n);
     return e ? inflate(e).toString('utf8') : null;

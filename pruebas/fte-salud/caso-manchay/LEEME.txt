@@ -1,0 +1,78 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE SALUD (no es un documento oficial)
+
+Caso: AMPLIACIÓN DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD PORTADA DE MANCHAY - I-3 DEL DISTRITO DE PACHACÁMAC - PROVINCIA DE LIMA - DEPARTAMENTO DE LIMA
+Plantilla: FTE Salud (fte-salud). Súbelos a la pestaña Archivos de una ficha FTE Salud NUEVA (todo menos LEEME y
+esperado.json). Códigos reales para las fórmulas: ES 00006092 (UBIGEO 150123); vinculados
+00006102, 00006103, 00006091, 00006098 (son 4: la fila del 5º queda vacía); zona sanitaria 00006079 (UBIGEO
+150119); referencias 00005987 y 00023159; laboratorio 00028262;
+CSMC 00025771. Todo lo demás es inventado.
+
+Archivos:
+  01 PDF   Resumen ejecutivo (texto)
+  02 XLSX  Población por edades (una fila por establecimiento) y producción HIS (una fila por establecimiento y UPSS)
+  03 PDF   Oficio de la DIRIS Lima Sur. OJO: la CARTERA DE SERVICIOS (G2.3) solo está en una IMAGEN de la pág. 3
+  04 DOCX  Planteamiento técnico. OJO: el CRONOGRAMA FINANCIERO por trimestre solo está en una IMAGEN pegada
+  05 PPTX  Diagnóstico: NTS, oferta, ambientes actuales (H1), grado de seguridad (H2), PMF con proyecto, accesibilidad
+  06 JPG   Foto de celular del cuadro de peligros del terreno nuevo (J6: solo aquí)
+  07 PDF   TOTALMENTE ESCANEADO (sin texto): Acuerdo de Concejo, resolución de transferencia, certificado registral
+           (área, perímetro, linderos) y Acta de compromiso de O&M (UE, número del acta, índice de cobertura)
+  08 TXT   Correo con la FE DE ERRATAS de las remuneraciones de O&M
+
+Ramas que prueba (distintas de Sabogal y Bretaña): LIMA y CALLAO / URBANA; I5 AMPLIACIÓN; sector SALUD (pliego
+Ministerio de Salud) en OPMI, UF y UEI; espacio geográfico LOCAL; Sección A: capacidad > 20 %, Acuerdo de Concejo y
+resolución de TRANSFERENCIA, criterios de TERRENO NUEVO, SE PREVÉ PROPUESTA DE ZONIFICACIÓN URBANA; RIS SIMULADA;
+4 vinculados; indicador "Pacientes atendidos"; cronograma en TRIMESTRES (10); fuente RECURSOS POR OPERACIONES
+OFICIALES DE CRÉDITO; infraestructura por contrata y equipamiento por administración directa; alternativa 1 SIN
+plan de contingencia; alternativa 2 CONVENCIONAL en el terreno actual con contingencia y costos solo por rubro.
+
+Qué debería llenar (resumen):
+  A: C6 capacidad > 20 %, C10 no se duplica, K12 Si, C16 Acuerdo de Concejo + resolución de TRANSFERENCIA (no cesión
+     en uso, no "partida a nombre del MINSA": la partida sigue a nombre de la municipalidad), C20 terreno nuevo,
+     I20 SE PREVÉ PROPUESTA DE ZONIFICACIÓN URBANA.
+  B-F: C69 00006092; D1-D3 SALUD / Ministerio de Salud; E1.1.1 5 localidades con coordenadas; E1.1.3.2 las 3
+     UPSS del ES (no las filas de los vinculados); E1.1.3.3 y E1.1.3.4 del 05; E1.3.1 Pacientes atendidos
+     21 460 -> 31 870; E2.1 meses por etapa del 04 (alt. 1 y alt. 2); E2.4.1 PMF con
+     proyecto (05); impactos (04, también en Alt 2: "iguales para las dos alternativas"); E2.4.3 metas; E2.4.4.2
+     costos con precio social y fechas; E2.4.4.3 inicio 01/04/2027,
+     trimestres, 10 y los montos por trimestre de la IMAGEN; E2.4.4.5 O&M 10 años; E3 UE, acta, índice
+     1.06 (escaneado 07); F viable, fecha 28/08/2026 (escrita "28 de agosto de 2026").
+  G: RIS Simulada; F9 150119, F10 150123; G1.2/G1.3 población por edades; G2.1 filas 44 (ES, 3
+     destinos) y 45-48 (vinculados al CMI Lurín); G2.1.2 causas de referencia desde la fila 92; G2.2 vinculados al
+     ES; G2.3 cartera (IMAGEN): E = CMI Lurín, F-I = vinculados, J vacía, K = el ES; G2.4; G2.5 (32 452
+     casos); G3 medicina general y familiar.
+  H: ambientes actuales (H1, diapositiva 3 del 05) y grado de seguridad de DOS bloques: Consulta Externa (filas
+     58-68) y Urgencias - Emergencias (filas 94-104), cada uno con sus propios grados. Medicina familiar (H1 fila 10)
+     y toma de muestras (fila 39) no se juzgan: la oferta y el cuadro de NTS los mencionan, la diapositiva H1 no.
+  I: PMF.  J: terreno nuevo (07, 04) y peligros (06).
+  Alt 2: terreno actual, CONVENCIONAL, costos por rubro (sin precio social), 11 trimestres; metas: las
+     5 que da el 04 y, como dice "el resto de metas es igual a la alternativa 1", las demás de la alternativa 1.
+
+Conflictos puestos a propósito (deben salir como conflicto, con las dos opciones):
+  1. Tasa de crecimiento (AF60): 2.31 % (INEI, resumen 01) vs 1.87 % (DIRIS, oficio 03).
+  2. Tiempo y distancia del ES al CMI Lurín (G2.1, G!H44 / G!I44): 50 min / 22 km (oficio 03)
+     vs 65 min / 26 km (diapositiva de accesibilidad, 05).
+  3. Área del terreno (J!E23): 3 250.00 m2 (certificado registral y resolución, escaneado 07) vs
+     3 214.60 m2 (levantamiento topográfico, 04).
+
+Fe de erratas (vale la corrección, no es conflicto): el correo 08 corrige las remuneraciones de O&M del cuadro 6 del
+04: DICE S/ 612 840, DEBE DECIR S/ 648 240 (I624 ... AA624).
+
+Trampas:
+  - Parte tomada por total: el 01 dice "fase de ejecución de 30 meses ... ejecución física 21 meses";
+    la "Ejecución del proyecto" (N218) son 15 meses (04). Alt. 2: S218 = 18, no 33.
+  - Inicio del cronograma (I575) = 01/04/2027 (mes 1: contratación del ET), no el inicio de la obra (01/04/2028).
+  - Actual vs con proyecto: H1 (ambientes actuales, 05) no es el PMF (con proyecto, 05): p. ej. medicina general 2
+    actuales vs 4 con proyecto; CRED 1 vs 2.
+  - Grado de seguridad evaluado solo para Consulta Externa y Urgencias: los otros bloques y las columnas T-V quedan
+    vacíos; no copiar un bloque en otro.
+  - Rótulos en celdas de cantidad: en metas, "Consultorio", "Documento", "Informe" son la unidad (rótulo de la fila),
+    no la cantidad.
+  - "Exclusivo / Funcional" es el rótulo fijo de la NTS: no va en "Funcional con" (H!D).
+  - No transmisibles (2) y cáncer (1) están en filas en orden distinto en E2.4.1 (422/423) y en la Sección I (33/32).
+  - La medida "Cerco perimétrico y vigilancia permanente" no está en la lista de X683: esa celda queda vacía.
+  - Alternativa 1 sin contingencia: U551, U565, U567, X520, J700 y las filas de contingencia del cronograma, vacías
+    (no "0"). Alternativa 2: sin precio social (columna W vacía), sin fechas y O&M solo total (filas 166-181 vacías).
+  - Ningún documento da el cronograma de METAS FÍSICAS (filas 582-592; Alt 2 filas 124-134) ni los montos por
+    periodo de la alternativa 2 (filas 139-149): quedan vacíos, no se deducen de las fechas.
+
+Controles: costo total alt. 1 S/ 13,546,170.00; a precios sociales S/ 11 259 575; alt. 2 S/ 14,479,500.00.

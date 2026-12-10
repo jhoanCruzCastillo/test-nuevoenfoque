@@ -171,7 +171,33 @@
       "O882": "Costo anual de MANTENIMIENTO CON proyecto en este periodo del horizonte. Si el documento da un solo costo anual, repítelo en cada periodo. Las tablas de O&M suelen traer dos columnas: sin proyecto y con proyecto.",
       "P882": "Costo anual de MANTENIMIENTO CON proyecto en este periodo del horizonte. Si el documento da un solo costo anual, repítelo en cada periodo. Las tablas de O&M suelen traer dos columnas: sin proyecto y con proyecto.",
       "Q882": "Costo anual de MANTENIMIENTO CON proyecto en este periodo del horizonte. Si el documento da un solo costo anual, repítelo en cada periodo. Las tablas de O&M suelen traer dos columnas: sin proyecto y con proyecto.",
-      "F161": "población afectada = los estudiantes que hoy usan el servicio de la I.E. (matrícula o nómina actual), en número y con breve descripción; NO es la población del área de influencia (esa va en 6.2 y 14)"
+      "F161": "población afectada = los estudiantes que hoy usan el servicio de la I.E. (matrícula o nómina actual), en número y con breve descripción; NO es la población del área de influencia (esa va en 6.2 y 14)",
+      "M372": "Área inscrita en la partida registral (SUNARP) del predio. Si el predio no está inscrito o el documento no da su partida, queda vacía: el área de una minuta de donación, una constancia o un plano no es el área registrada.",
+      "M373": "Área inscrita en la partida registral (SUNARP) del predio. Si el predio no está inscrito o el documento no da su partida, queda vacía: el área de una minuta de donación, una constancia o un plano no es el área registrada.",
+      "M374": "Área inscrita en la partida registral (SUNARP) del predio. Si el predio no está inscrito o el documento no da su partida, queda vacía: el área de una minuta de donación, una constancia o un plano no es el área registrada.",
+      "A2!M728": "Solo si el documento da gastos generales del mobiliario y equipamiento (en una línea o columna del mobiliario, del equipo o del total de ambos). Los porcentajes de gastos generales y utilidad de los costos unitarios de obra (S/ por m²) o de la infraestructura no son del mobiliario: si el documento da el mobiliario o el equipo solo con IGV, sin gastos generales, este campo no lleva dato.",
+      "A2!M730": "Solo si el documento da utilidad del mobiliario y equipamiento (en una línea o columna del mobiliario, del equipo o del total de ambos). Los porcentajes de gastos generales y utilidad de los costos unitarios de obra (S/ por m²) o de la infraestructura no son del mobiliario: si el documento da el mobiliario o el equipo solo con IGV, sin utilidad, este campo no lleva dato.",
+      "A2!K728": "Las obras de contingencia son obras: si el documento da el % de gastos generales de las obras o de sus costos unitarios (costo directo + GG + utilidad + IGV) y no da uno propio para las obras de contingencia, es el mismo. Si da uno propio de la contingencia, va ese.",
+      "A2!K730": "Las obras de contingencia son obras: si el documento da la utilidad de las obras o de sus costos unitarios (costo directo + GG + utilidad + IGV) y no da uno propio para las obras de contingencia, es el mismo. Si da uno propio de la contingencia, va ese."
+    },
+    "notasNumeral": {
+      "5.2": "Una fila por cada institución educativa del local: el formato escribe su nombre a partir del código de local (H100), en el orden del padrón (fila 1 = la primera I.E.). Llena «Se interviene» solo en las filas de las instituciones que el documento nombra; si el local tiene una sola institución educativa, solo la fila 1 (L106). Según el instructivo, 5.2 son las instituciones educativas del local (la UP) y 5.3 sus áreas productivas, una por código modular: un nivel (inicial, primaria, secundaria) o un código modular de la misma institución no es otra institución, va en 5.3 y no en otra fila de 5.2.",
+      "5.3": "Cada ítem es un código modular (nivel) del local, en el orden del padrón. La altitud es la del local: si el documento da una sola altitud y el local tiene varios niveles, va en cada ítem que se interviene; «Se interviene» va en cada nivel que el proyecto atiende.",
+      "8.2.4": "Activos que EXISTEN hoy en el local (diagnóstico): el total existente, cuántos no requieren intervención, cuántos requieren cada tipo de intervención y cuántos se demuelen. Los ambientes nuevos del programa arquitectónico del proyecto no son activos existentes.",
+      "8.2.5": "«¿En la IE se cuenta con dicho activo?» es lo que hay hoy en el local; una obra exterior nueva del proyecto no hace que el activo exista. El tipo de intervención (construcción, reforzamiento, remodelación, reparación) es lo que el proyecto hará con él. Una obra exterior que el proyecto construye se marca con «X» en «Construcción» de la fila de su tipo de activo, aunque hoy no exista. Si reemplaza a otro activo de otra fila (un cerco de malla que se cambia por uno de albañilería, por ejemplo), la «X» va en la fila del activo nuevo, no en la del que se reemplaza. Si un cuadro del documento da el tipo de activo de cada obra exterior, esa es su fila.",
+      "10": "Matriz de involucrados del estudio: grupos y entidades que participan o se ven afectados por el proyecto (estudiantes, APAFA, municipalidad, UGEL, empresa…), con su ámbito, posición, intereses y contribución. Las personas que solo firman o envían un oficio, un acta o un correo no son involucrados.",
+      "15.1": "En cada nivel (inicial, primaria, secundaria), la fila «Oferta Optimizada de aulas» es el NÚMERO DE AULAS existentes que se mantienen (las «aulas optimizadas»: 0, 1, 2…), no la oferta en estudiantes (30, 35…) del balance oferta-demanda; «Máx. estudiantes x aula» es el máximo por aula y «Nro. Secciones turno mañana», las secciones de la mañana.",
+      "A2.4": "Solo si el documento explica por qué la propuesta tiene menos (o más) aulas que la demanda estimada (aulas existentes que se mantienen, tamaño del terreno, plazas docentes…): escribe esa justificación con lo que dice el documento. Si no lo explica, omite el campo; no copies el texto de ejemplo del formato.",
+      "4.2": "«Espacio geográfico» es el ámbito territorial al que pertenece el valor del indicador de brecha (instructivo 4.2). Va solo si el documento da el indicador con su ámbito (o el diagnóstico de brechas que usa); la ubicación del local o el nombre de su distrito no lo responde.",
+      "18.2": "«¿Este peligro afecta al local educativo?» es si el local está expuesto a ese peligro: el instructivo pide «los peligros identificados por fenómenos naturales que afectan al local educativo y sus niveles de peligro». Si el documento dice que el peligro existe en la zona del local y le da un nivel, va «Sí». Una columna «¿Afectó al local?» o los antecedentes hablan de daños pasados: no responden esta columna.",
+      "9.2.1": "Según el instructivo, el saneamiento físico legal es que el predio esté inscrito en SUNARP a favor del MINEDU (o que el MINEDU tenga un derecho inscrito). Si el documento dice que el predio NO está inscrito (una minuta o constancia sin inscripción, una búsqueda catastral con «predio no inscrito»): ¿El MINEDU es titular registral? = No; ¿El Terreno esta Saneado a favor del MINEDU? = No; ¿Se tiene problemas de titularidad del predio? = Sí. ¿Quién es la Entidad titular registral? va solo si el documento nombra al titular (personas naturales o una empresa → (C) Privados; la municipalidad → (A2) Municipalidad). ¿Qué acción se requiere? es la que recomienda el documento («inscripción y/o aclaración de dominio»).",
+      "14.2.1": "Periodo 1 a 10 son los años del horizonte con proyecto: la oferta optimizada y la demanda efectiva proyectadas de cada año, como las trae el estudio de mercado. La matrícula actual (la del año base, del SIAGIE o la que corrige un correo) no es la demanda del periodo 1.",
+      "14.2.2": "Periodo 1 a 10 son los años del horizonte con proyecto: la oferta optimizada y la demanda efectiva proyectadas de cada año, como las trae el estudio de mercado. La matrícula actual (la del año base, del SIAGIE o la que corrige un correo) no es la demanda del periodo 1.",
+      "14.2.3": "Periodo 1 a 10 son los años del horizonte con proyecto: la oferta optimizada y la demanda efectiva proyectadas de cada año, como las trae el estudio de mercado. La matrícula actual (la del año base, del SIAGIE o la que corrige un correo) no es la demanda del periodo 1.",
+      "9.2.3": "La disponibilidad física (C1, y la (iii) de la verificación) es que el predio esté libre para ejecutar el proyecto, y el instructivo pide «describir el documento que acredita la disponibilidad física» (acta de libre disponibilidad, constancia de posesión…). Que el predio no esté inscrito en SUNARP no dice nada de su disponibilidad física: si ningún documento habla de ella, C1 y (iii) quedan vacíos. (i) es el saneamiento físico legal de 9.2.1 y (ii) los arreglos institucionales de 9.2.2.",
+      "8.3": "La tabla de la derecha (columnas N a Q, «Zona(s) afectada(s) en el local educativo») es otra pregunta: qué zonas del local fueron afectadas por los peligros. «Sí» solo si un documento dice que esa zona sufrió daño o afectación («el sismo desplazó las aulas de madera»); que un activo exista, se reemplace o se mejore no es estar afectado. Una zona que los documentos no dan por afectada queda vacía.",
+      "A3.1": "Cantidad de kits: solo los kits que el proyecto lista (su cuadro de kits o el presupuesto de mobiliario y equipamiento), con la cantidad que dice ese cuadro. Un ambiente nombrado de paso en una lista («2 AIP, biblioteca, administración y tópico») no es un kit: puede ir dentro de otro (otros espacios, administración).",
+      "3": "«Nombre de la UEP» es la Unidad Ejecutora Presupuestal que ejecuta la inversión del proyecto (en el cuadro de la institucionalidad, la fila «UEP»). La unidad ejecutora que asume la operación y el mantenimiento (actas de compromiso de O&M, «UGEL … (operación)») no es la UEP del proyecto: va en 18.4, no aquí."
     },
     "cronograma": {
       "seccion": "15.2",
@@ -203,7 +229,23 @@
         "hoja": "FICHA",
         "celda": "K815",
         "bloque": "16",
-        "nombre": "Costo total de inversión viable, a precios de mercado, en S/"
+        "nombre": "Costo TOTAL de inversión viable, a precios de mercado, en S/: incluye el costo de control concurrente (el formato suma costo de inversión viable + control concurrente). Si el documento da el «costo de inversión viable» y aparte el control concurrente, va el total de los dos (su «costo total de inversión»), no el costo viable solo"
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "H823",
+        "numero": "H824",
+        "max": 12,
+        "montos": [
+          "E830:Q841"
+        ],
+        "agrupar": {
+          "meses": {
+            "en": "trimestres",
+            "de": 3
+          }
+        }
       }
     ]
   },
@@ -212,7 +254,8 @@
       "1.2",
       "23.3",
       "23.4",
-      "A2.otros"
+      "A2.otros",
+      "A2.4"
     ],
     "condicionales": {
       "14.2.1": {
@@ -233,20 +276,267 @@
       }
     },
     "reglas": [
-      {"id": "programa", "tipo": "unaMarca", "numeral": "1.4", "celdas": ["L20", "N20"], "min": 1, "max": 1, "texto": "1.4: marca solo Sí o solo No.", "textoVacio": "1.4: marca si el proyecto pertenece a un programa de inversión (Sí o No)."},
-      {"id": "servicios", "tipo": "unaMarca", "numeral": "4.1", "celdas": ["K70:K73"], "min": 1, "max": 4, "textoVacio": "4.1: marca al menos un servicio con brecha (inicial, primaria, secundaria o básica alternativa)."},
-      {"id": "tipo-brecha", "tipo": "unaMarca", "numeral": "4.1", "celdas": ["P70", "P72"], "min": 1, "max": 2, "textoVacio": "4.1: marca el tipo de brecha que se interviene (calidad y/o cobertura)."},
-      {"id": "causas", "tipo": "unaMarca", "numeral": "11.2", "celdas": ["G457:G459"], "min": 1, "max": 3, "textoVacio": "11.2: marca al menos una causa principal."},
-      {"id": "efectos", "tipo": "unaMarca", "numeral": "11.2", "celdas": ["O457:O459"], "min": 1, "max": 3, "textoVacio": "11.2: marca al menos un efecto."},
-      {"id": "benef-inicial", "tipo": "siEntonces", "numeral": "14.3", "nivel": "aviso", "si": {"celda": "K70", "es": "X"}, "entonces": {"o": [{"celda": "K602", "mayorQue": 0}, {"celda": "K603", "mayorQue": 0}]}, "texto": "4.1 marca educación inicial, pero 14.3 no tiene beneficiarios de inicial: revisa el balance de 14.2.1."},
-      {"id": "benef-primaria", "tipo": "siEntonces", "numeral": "14.3", "nivel": "aviso", "si": {"celda": "K71", "es": "X"}, "entonces": {"celda": "K604", "mayorQue": 0}, "texto": "4.1 marca educación primaria, pero 14.3 no tiene beneficiarios de primaria: revisa el balance de 14.2.2."},
-      {"id": "benef-secundaria", "tipo": "siEntonces", "numeral": "14.3", "nivel": "aviso", "si": {"celda": "K72", "es": "X"}, "entonces": {"celda": "K605", "mayorQue": 0}, "texto": "4.1 marca educación secundaria, pero 14.3 no tiene beneficiarios de secundaria: revisa el balance de 14.2.3."},
-      {"id": "modalidad-et", "tipo": "unaMarca", "numeral": "19", "celdas": ["K974:K979"], "min": 1, "max": 1, "texto": "19: marca una sola modalidad de ejecución para el expediente técnico.", "textoVacio": "19: falta marcar la modalidad de ejecución del expediente técnico."},
-      {"id": "modalidad-obra", "tipo": "unaMarca", "numeral": "19", "celdas": ["M974:M979"], "min": 1, "max": 1, "texto": "19: marca una sola modalidad de ejecución para la obra.", "textoVacio": "19: falta marcar la modalidad de ejecución de la obra."},
-      {"id": "fuente", "tipo": "unaMarca", "numeral": "20", "celdas": ["K984:K988"], "min": 1, "max": 5, "textoVacio": "20: marca al menos una fuente de financiamiento."},
-      {"id": "elaboracion", "tipo": "unaMarca", "numeral": "21.1", "celdas": ["K995:K996"], "min": 1, "max": 1, "texto": "21.1: marca una sola modalidad de elaboración de la ficha.", "textoVacio": "21.1: falta marcar la modalidad de elaboración de la ficha."},
-      {"id": "dni", "tipo": "formato", "numeral": "21.2", "nivel": "aviso", "celdas": ["G1001:G1005"], "patron": "^\\d{8}$", "texto": "El DNI debe tener 8 dígitos (si empieza en 0, revisa que no se haya perdido el cero)"},
-      {"id": "codigo-local", "tipo": "formato", "numeral": "5.2", "celdas": ["H100"], "patron": "^\\d{6}$", "texto": "El código de local debe tener 6 dígitos"}
+      {
+        "id": "programa",
+        "tipo": "unaMarca",
+        "numeral": "1.4",
+        "celdas": [
+          "L20",
+          "N20"
+        ],
+        "min": 1,
+        "max": 1,
+        "texto": "1.4: marca solo Sí o solo No.",
+        "textoVacio": "1.4: marca si el proyecto pertenece a un programa de inversión (Sí o No)."
+      },
+      {
+        "id": "servicios",
+        "tipo": "unaMarca",
+        "numeral": "4.1",
+        "celdas": [
+          "K70:K73"
+        ],
+        "min": 1,
+        "max": 4,
+        "textoVacio": "4.1: marca al menos un servicio con brecha (inicial, primaria, secundaria o básica alternativa)."
+      },
+      {
+        "id": "tipo-brecha",
+        "tipo": "unaMarca",
+        "numeral": "4.1",
+        "celdas": [
+          "P70",
+          "P72"
+        ],
+        "min": 1,
+        "max": 2,
+        "textoVacio": "4.1: marca el tipo de brecha que se interviene (calidad y/o cobertura)."
+      },
+      {
+        "id": "causas",
+        "tipo": "unaMarca",
+        "numeral": "11.2",
+        "celdas": [
+          "G457:G459"
+        ],
+        "min": 1,
+        "max": 3,
+        "textoVacio": "11.2: marca al menos una causa principal."
+      },
+      {
+        "id": "efectos",
+        "tipo": "unaMarca",
+        "numeral": "11.2",
+        "celdas": [
+          "O457:O459"
+        ],
+        "min": 1,
+        "max": 3,
+        "textoVacio": "11.2: marca al menos un efecto."
+      },
+      {
+        "id": "benef-inicial",
+        "tipo": "siEntonces",
+        "numeral": "14.3",
+        "nivel": "aviso",
+        "si": {
+          "celda": "K70",
+          "es": "X"
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "K602",
+              "mayorQue": 0
+            },
+            {
+              "celda": "K603",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "4.1 marca educación inicial, pero 14.3 no tiene beneficiarios de inicial: revisa el balance de 14.2.1."
+      },
+      {
+        "id": "benef-primaria",
+        "tipo": "siEntonces",
+        "numeral": "14.3",
+        "nivel": "aviso",
+        "si": {
+          "celda": "K71",
+          "es": "X"
+        },
+        "entonces": {
+          "celda": "K604",
+          "mayorQue": 0
+        },
+        "texto": "4.1 marca educación primaria, pero 14.3 no tiene beneficiarios de primaria: revisa el balance de 14.2.2."
+      },
+      {
+        "id": "benef-secundaria",
+        "tipo": "siEntonces",
+        "numeral": "14.3",
+        "nivel": "aviso",
+        "si": {
+          "celda": "K72",
+          "es": "X"
+        },
+        "entonces": {
+          "celda": "K605",
+          "mayorQue": 0
+        },
+        "texto": "4.1 marca educación secundaria, pero 14.3 no tiene beneficiarios de secundaria: revisa el balance de 14.2.3."
+      },
+      {
+        "id": "modalidad-et",
+        "tipo": "unaMarca",
+        "numeral": "19",
+        "celdas": [
+          "K974:K979"
+        ],
+        "min": 1,
+        "max": 1,
+        "texto": "19: marca una sola modalidad de ejecución para el expediente técnico.",
+        "textoVacio": "19: falta marcar la modalidad de ejecución del expediente técnico."
+      },
+      {
+        "id": "modalidad-obra",
+        "tipo": "unaMarca",
+        "numeral": "19",
+        "celdas": [
+          "M974:M979"
+        ],
+        "min": 1,
+        "max": 1,
+        "texto": "19: marca una sola modalidad de ejecución para la obra.",
+        "textoVacio": "19: falta marcar la modalidad de ejecución de la obra."
+      },
+      {
+        "id": "fuente",
+        "tipo": "unaMarca",
+        "numeral": "20",
+        "celdas": [
+          "K984:K988"
+        ],
+        "min": 1,
+        "max": 5,
+        "textoVacio": "20: marca al menos una fuente de financiamiento."
+      },
+      {
+        "id": "elaboracion",
+        "tipo": "unaMarca",
+        "numeral": "21.1",
+        "celdas": [
+          "K995:K996"
+        ],
+        "min": 1,
+        "max": 1,
+        "texto": "21.1: marca una sola modalidad de elaboración de la ficha.",
+        "textoVacio": "21.1: falta marcar la modalidad de elaboración de la ficha."
+      },
+      {
+        "id": "dni",
+        "tipo": "formato",
+        "numeral": "21.2",
+        "nivel": "aviso",
+        "celdas": [
+          "G1001:G1005"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "El DNI debe tener 8 dígitos (si empieza en 0, revisa que no se haya perdido el cero)"
+      },
+      {
+        "id": "codigo-local",
+        "tipo": "formato",
+        "numeral": "5.2",
+        "celdas": [
+          "H100"
+        ],
+        "patron": "^\\d{6}$",
+        "texto": "El código de local debe tener 6 dígitos"
+      },
+      {
+        "id": "periodos",
+        "tipo": "rango",
+        "numeral": "16.2",
+        "celdas": [
+          "H824"
+        ],
+        "min": 1,
+        "max": 12,
+        "texto": "16.2: el número de periodos es {valor}, pero el cronograma del formato tiene {max} columnas de periodos (16.2 y 16.3): no entra. Usa trimestres (o revisa el cronograma) para que quepa en {max} periodos, y llena el tipo de periodo de acuerdo con eso."
+      }
     ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "C13",
+        "nombre": "Nombre del proyecto (la ficha lo arma sola con 1.1 y los servicios marcados en 4.1)"
+      },
+      {
+        "celda": "L16",
+        "nombre": "Código del proyecto"
+      },
+      {
+        "celda": "H100",
+        "nombre": "Código de local"
+      }
+    ],
+    "alcance": [
+      {
+        "id": "servicios",
+        "numeral": "4.1",
+        "pregunta": "¿Qué servicios (niveles) educativos interviene ESTE proyecto de inversión?",
+        "pista": "Un programa de inversión o una resolución puede listar varios proyectos de otras instituciones educativas, y una I.E. puede tener niveles que el proyecto no interviene: solo cuenta lo que el propio proyecto interviene (su nombre, sus metas, su estudio de mercado).",
+        "opciones": [
+          {
+            "id": "inicial",
+            "nombre": "Educación Inicial",
+            "celda": "K70",
+            "marca": "X",
+            "numerales": [
+              "14.2.1"
+            ],
+            "reglas": [
+              "benef-inicial"
+            ]
+          },
+          {
+            "id": "primaria",
+            "nombre": "Educación Primaria",
+            "celda": "K71",
+            "marca": "X",
+            "numerales": [
+              "14.2.2"
+            ],
+            "reglas": [
+              "benef-primaria"
+            ]
+          },
+          {
+            "id": "secundaria",
+            "nombre": "Educación Secundaria",
+            "celda": "K72",
+            "marca": "X",
+            "numerales": [
+              "14.2.3"
+            ],
+            "reglas": [
+              "benef-secundaria"
+            ]
+          },
+          {
+            "id": "eba",
+            "nombre": "Educación Básica Alternativa",
+            "celda": "K73",
+            "marca": "X",
+            "numerales": [],
+            "reglas": []
+          }
+        ]
+      }
+    ],
+    "consulta": "contenido mínimo de la ficha técnica estándar, consistencia de la información, criterios de viabilidad y aprobación del proyecto de inversión"
   }
 }

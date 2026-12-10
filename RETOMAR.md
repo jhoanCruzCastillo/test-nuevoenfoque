@@ -432,6 +432,296 @@ Extracción e2e: 22 de 23 campos clave bien (US$0.0245). Arreglos genéricos:
   - `Adjuntos.releer()` + POST /adjuntos/:adj/analizar con el archivo en error: se vuelve a leer y, si sale, se analiza.
   - Prueba sin IA ni archivos del usuario: `node run/prueba-reintentos.mjs` (9/9, ~30 s).
 
+### Mejora automática del llenado con 4 casos: 2 de EBR y 2 de Salud (08/12/2026, Rise, sin commit)
+Pedido de dev-jhoan: mejorar el llenado solo, con auditoría de cada mejora y soluciones generales (vendrán más
+fichas), casos armados según la ficha y las normas del MEF, llenar hasta que quede bien, al menos dos casos por
+ficha, gastando menos de US$ 2.
+
+**Casos** (cada uno con su generador, LEEME y esperado.json; LEEME y esperado.json no se suben):
+- EBR: `pruebas/fte-ebr/caso-cajaruro` (ya estaba) y `caso-einstein` (nuevo: Lima urbana, Gobierno Nacional, PRONIED, primaria + secundaria + EBA, solo brecha de calidad, alternativa única, 10 archivos con escaneados, foto, CSV, PPTX y fe de erratas).
+- Salud: `pruebas/fte-salud/caso-sabogal` (ya estaba) y `caso-manchay` (nuevo: I-3 de 12 h en Lima Sur, ampliación en terreno nuevo, RIS simulada, cronograma en trimestres, alternativa 2 sin precio social, 8 archivos).
+- El esperado de Sabogal tenía G2.1.2 desde la fila 93 (igual que el error de la propuesta, por eso «pasaba»). El formato tiene el encabezado en la 91 y los datos desde la 92: se corrigió.
+
+**Resultados** (proyecto nuevo por caso, análisis completo, llenado desde el navegador con «Todos»):
+- Ronda 2 (VERSION 16): Cajaruro 99 % (MAL 0, FALSOS 0), Sabogal 99 % (MAL 0, FALSOS 1), Einstein 96 % (MAL 16: 14.2.3 corrido un año), Manchay 95 % (FALSOS 36).
+- Con las reglas nuevas de la propuesta, sin volver a analizar: Manchay 99 % (FALSOS 0, FALTAN 46 → 12), Einstein sin FALSOS.
+- Ronda 3 (VERSION 17, proyectos nuevos):
+  - Einstein 100 % (MAL 0, FALSOS 0).
+  - Cajaruro 99 % (MAL 2, FALSOS 3).
+  - Manchay 99 % (MAL 1, FALSOS 11, casi todos de la segunda lectura de la foto de peligros).
+  - Sabogal 95 %: la IA repitió una fila de G1.3 y se perdió la última, y faltó la vía de acceso de G2.1.
+- Ronda 3 con las reglas de la VERSION 18, sin volver a analizar:
+  - Einstein 620/620.
+  - Manchay 99 % (MAL 0, FALSOS 5, que salen de la foto analizada con el código anterior).
+- Ronda 4 (VERSION 18, proyectos nuevos):
+  - Einstein 98 % (MAL 15): la IA citó la demanda de 14.2.3 como «Demanda 2do Grado: 111 (año 1)» y el número salió corrido un año. Además, L203 conservó el área con el error que corrige la fe de erratas, porque la fe de erratas solo llegó al 9.1.
+  - Manchay 100 % (1055/1060; FALTAN 5, FALSOS 5).
+  - Cajaruro 99 % (MAL 0, FALSOS 0): G539 y K976 con la opción mala primero, y faltó la titularidad del 9.2.1.
+  - Sabogal 100 % (856/857; MAL 1: «Lic líconga» por «Liclíconga»).
+- Ronda 4 con las reglas de la VERSION 19, sin volver a analizar: Sabogal 857/857, Manchay 1056/1060 (FALSOS 1), Cajaruro 461/466 (K976 bien).
+- Ronda 5 (VERSION 19, proyectos nuevos):
+  - Einstein 620/620 (FALSOS 1: L107, la secundaria tomada como otra institución en 5.2).
+  - Manchay 1048/1060 (99 %): G2.1 fila 44 con las UPSS del destino 2 en el destino 1 (el PDF parte la celda en varias líneas), metas de la alternativa 2 sin copiar («el resto de metas es igual a la alternativa 1»), W541 repetido de la fila vecina y la fecha de inicio de la alternativa 2 con la opción mala primero.
+  - Cajaruro 466/466 (FALSOS 1: G435, la disponibilidad física deducida de «no inscrito»). La nota de 9.2.1 sacó toda la titularidad.
+  - Sabogal 854/857: G!C62 descartado por la regla del código (la cita recortaba la fila), J!E14 con el número de la partida (el esperado pedía el texto «Partida») y la fecha de la alternativa 2.
+- Ajustes tras la ronda 5, sin volver a analizar: Einstein 620/620, Cajaruro 466/466, Sabogal 856/857, Manchay 1049/1060 (W541 y la fecha de la alternativa 2 bien).
+- Volviendo a analizar solo los archivos que tocaban las notas y reglas nuevas (Einstein 04, Cajaruro 07, Sabogal 03, Manchay 03 y 04): Einstein 620/620 y Cajaruro 466/466 sin FALSOS. Sabogal recuperó G!C62, pero dejó vacío «Celular del ES» en J50 y S50 (se amplió `opcionesSinUsar` a filas con datos). Manchay quedó en 1059/1060, pero copió la frase de las vías de acceso del destino 1 también en el destino 2 (S63, S64, W64), y se aclaró en las notas de G2.1/G2.2.
+- Otra vez Sabogal 03 y Manchay 03, con notas de G2.1/G2.2 y `opcionesSinUsar` en filas con datos:
+  - Manchay 1060/1060 (FALSOS 1: U187).
+  - Sabogal perdió las vías de acceso de G2.1 (filas 49-50). La frase nueva de la nota de G2.1 confundía a la IA y se quitó; la de G2.2 se quedó.
+  - Sabogal también puso las UPSS del destino 2 en el destino 1 (K44, N44). Para eso se agregó la regla `gemelasDeOtraLinea`.
+- Ronda 6 (VERSION 20, proyectos nuevos):
+  - Einstein 620/620 (FALSOS 0).
+  - Manchay 1049/1060 (FALSOS 6).
+  - Cajaruro 465/466 (FALSOS 1).
+  - Sabogal 849/857 (MAL 1, FALSOS 1).
+- Ronda 6 con las reglas de después, sin volver a analizar: Einstein 620/620, Cajaruro 465/466, Manchay 1055/1060 y Sabogal 849/857 (MAL 1). Ninguno con FALSOS.
+- Ronda 6, volviendo a analizar Manchay 01 y Sabogal 02 (opción partida y fila por edades): Manchay 1056/1060 (A!C16 y J!B17 bien) y Sabogal 850/857 (G!V27 bien). Ninguno con MAL ni FALSOS. Faltan: en Manchay, ALT2!N29, ALT2!T71, ALT2!T72 y X602; en Sabogal, la fila 106 de H1, I!N52 y H!D19; en Cajaruro, O308.
+- Ronda 6 llenada desde el navegador con «Todos» y evaluada sobre el Excel guardado (`--final`):
+  - Einstein (O4JLGneQzy3L7NLi): 1389/1389 escritos y verificados; 620/620, nada distinto.
+  - Manchay (UwhWU5IWQ8PEx4NA): 1088/1088; 1057/1060 (faltan X602, ALT2!T71 y ALT2!T72; ninguno mal).
+  - Cajaruro (3LaT1w0T5v-zg5V1): 954/954; 465/466 (falta O308).
+  - Sabogal (DYtsFelP6LVv9Mrb): 934/934; 850/857 (faltan O106-S106 de H1, I!N52 y H!D19).
+
+**Cambios generales** (ninguno es propio de una ficha):
+- Extracción (`extractor.mjs`, `valores.mjs`, `esquema.mjs`):
+  - Se descarta lo que la IA dice que dedujo o que no está explícito (`notaDudosa`), y el prompt le pide omitirlo.
+  - Las líneas sin usar cuentan una fila de tabla a medias; los valores rechazados por ser el rótulo de la fila se piden otra vez con la lista.
+  - Un numeral largo partido en varias llamadas: cada parte sabe qué celdas van en las otras.
+  - **«fila k de N»**: las filas sin rótulo de una misma columna dicen cuál son. G2.1.2 de Salud repetía «N°, causa, cantidad» ocho veces y la IA corría la tabla una fila.
+  - **Cuadros anchos**: el número se toma de la columna cuyo encabezado trae el código de la columna del campo («I4 = …»), alineado por la derecha aunque el encabezado venga partido. La IA había tomado la I2 por la I4.
+  - **Escaneados e imágenes**: la parte de un numeral que vino vacía se pide una vez más. La partida escaneada de Cajaruro dio 23 datos en un análisis y 2 en otro.
+- Propuesta (`propuesta.mjs`):
+  - Orden de las opciones en un conflicto:
+    1. La fe de erratas, solo si corrige ese dato (su número está entre la mitad y el doble del de los demás). El correo «usen 18 para 3 años» ya no pasa delante del total de inicial (47) ni de la población afectada.
+    2. El valor que identifica el documento pedido. Este desempate no funcionaba cuando el rótulo estaba en la columna (C964 «Documento»).
+    3. En texto libre, el que precisa a otro: «Portada de Manchay» antes que «Manchay», y la descripción completa del anexo antes que la mención corta del resumen.
+  - Marcas:
+    - No se propone una «X» que una misma línea pone en tres filas o más sin nombrar ninguna («Cargas y gravámenes: ninguno.» marcaba siete variables del terreno).
+    - Si una fila tiene «Sí» y «No» marcadas, se queda la que responde la pregunta. Si ninguna, no va ninguna y se avisa.
+  - «No aplica» o «No se plantea…» no se propone en un campo condicional («Si es el caso…») ni de la alternativa 2 o 3.
+  - Una misma línea del documento no llena dos subtablas iguales (`copiasEntreGrupos`).
+  - **Totales de fila del formato** (`IF(G303=SUM(I303:O303),…)`, leídos solos en `tipos.mjs`): una parte que viene de otra línea y descuadra la fila no se propone.
+  - **Periodos** (`llenado.periodos`): 17 meses con 12 columnas → 6 trimestres, con la cuenta en la nota.
+- Plantillas:
+  - EBR:
+    - Generador: numerales lado a lado (`LADO_A_LADO`: L107 ya no se llama «Distrito», que es del 5.1).
+    - Generador: cuadro «especificar» con su opción (F520, C357).
+    - Campos de ajuste «Corrección por redondeo» (U765, U775, U788).
+    - Recuadro de justificación de aulas del Anexo 2 (E588, opcional).
+    - Notas de 5.2 y A2.4.
+    - Control de costo total: dice que incluye el control concurrente.
+  - Salud:
+    - Subtablas con su grupo (H2) y periodos.
+    - Notas de H1, H2, E2.4.3, G2.1 (causas desde la fila 92) y G2.3 (columna K, nombre en K103).
+- Revisión y «Ajustar» (`revision.mjs`, `ajuste.mjs`, `diagnostico.mjs`):
+  - #DIV/0! con un divisor calculado que da 0 con todos sus datos llenos: aviso que explica la fórmula, no «llena ese dato».
+  - Aviso del formato con recuadro de justificación cerca: dice dónde justificarlo. Solo cuenta un recuadro de texto libre «Justificación…», no una pregunta «¿Se sustenta…?».
+  - Redondeos de 16.1:
+    - «Ajustar» propone la corrección (U788 = −0.01).
+    - Si esa corrección mueve otro total, dice cuál sigue (U765 y luego U775).
+    - U797 explica los 18,644 de «Otros factores productivos» aunque queden céntimos por corregir.
+- Llenado (`cell-writer.ts`, `fill.service.ts`): 1.2 s de espera tras la última celda antes de guardar. Si la verificación encuentra celdas vacías o distintas, se guarda otra vez y se vuelve a verificar.
+- Evaluador (`evaluar.mjs`): un «-» de una casilla sin marcar y una celda con fórmula cuentan como vacías.
+- `VERSION_ESQUEMA` = 16 (luego 17 y 18, abajo): los archivos analizados antes salen con «volver a analizar».
+- Pruebas sin IA:
+  - `node pruebas/unidad/propuesta.mjs` (73/73; nuevas: desempates, erratas, filas sin rótulo, cuadro ancho, marcas, Sí/No, «No aplica»).
+  - `analisis` 30/30, `formulas` 14/14, `hallazgos` 20/20, `texto-hojas` 7/7.
+
+**Lo que el sistema dice y no puede llenar (no es un error del llenado):**
+- U797 (EBR) no puede decir OK si hay «Otros factores productivos»: T797 no los suma. Hay que justificarlo.
+- 16.2/16.3 de Cajaruro: los documentos no traen montos por periodo, y la revisión lo dice.
+- Sabogal: los conflictos de población diseñada y de costo de infraestructura no tienen una celda propia en la ficha, así que no aparecen como conflicto de celda.
+
+**Después de la ronda 2 (VERSION_ESQUEMA 17):**
+- Extracción: columna de periodo en cuadros por años (`valorDePeriodo`); una línea repetida de otra alternativa ya no cuenta como usada; «46 000» cuenta como cifra; en imágenes y escaneados se completan una vez los campos vacíos de los numerales que dieron datos.
+- Propuesta:
+  - `alternativas.mjs`: «una sola alternativa» y misma línea en dos alternativas.
+  - `filasCorridas` y `periodoNombrado` («T10» va al periodo 10).
+  - `lineaEnDosFilas` y siglas (`sinSiglas`).
+  - Desempates: descripción con más detalle; total de fila que cuadra con su línea.
+  - Subtablas: una sola línea en común no es copia.
+- Plantillas:
+  - EBR: 8.3 con su cuadro lateral; «(Especificar)» de encabezado.
+  - Salud: `periodos.montos` corregidos; notas de G2.1/G2.2 (filas por destino), J!B17 y J!E23.
+  - Control de costo total de EBR con el control concurrente.
+- Pruebas: `propuesta` 113/113, `analisis` 30/30, `formulas` 14/14, `hallazgos` 20/20, `texto-hojas` 7/7.
+- Límites conocidos: la IA a veces se salta filas sueltas de tablas largas (H1 «Funcional con:») y lo que está solo en fotos o escaneados varía entre análisis.
+
+**Después de la ronda 3 (VERSION_ESQUEMA 18):**
+- Extracción (`extractor.mjs`, `valores.mjs`):
+  - No cuentan «No especificada», «Sin información», «S/D»…, ni una cita que solo dice que el dato no se menciona (`sinDato`).
+  - «10 años (120 meses)» en una columna «N° Meses» es 120 (`cantidadEnUnidad`).
+  - La vuelta que completa no copia un texto que ya está en otra columna de la fila (la foto de Manchay ponía la medida también en «Características»).
+  - Fila repetida de una tabla sin rótulos: se quita y las de abajo suben antes de completar (`correrFilasRepetidas`), así la última queda libre.
+  - Línea ya citada con la opción de lista de un campo vacío (`opcionesSinUsar`: «Afirmado», «Celular del ES» en G2.1 de Sabogal): ese numeral se completa con esa línea.
+  - `valorDePeriodo` también para columnas de un número solo (edades de G1.3) y reconociendo la línea por un tramo de sus celdas.
+- Propuesta:
+  - Un texto sin cifras de una fe de erratas no pasa delante de la opción que lo precisa o identifica el documento (T673).
+  - `lineaEnDosFilas` solo quita copias: filas hermanas (mismas columnas en el formato) con algún valor igual. Antes quitaba las fechas del ET (Y538, AA538) y el tipo de periodo (ALT2!I118).
+- Plantillas (con el instructivo y el formato del MEF):
+  - EBR: notas de 4.2 (espacio geográfico del indicador), 9.1 (área registrada = la de la partida) y 18.2 («afecta al local» = está expuesto).
+  - Salud: nota de J6 (las cuatro columnas de «Medidas de Mitigación», según las notas al pie del formato).
+- Esperado de Manchay: J!E13 acepta también «… libre de ocupantes…», que es lo que dice el documento.
+- Pruebas: `propuesta` 135/135, `analisis` 30/30, `formulas` 14/14, `hallazgos` 20/20, `texto-hojas` 7/7.
+
+**Después de la ronda 4 (VERSION_ESQUEMA 19):**
+- Extracción:
+  - En una fe de erratas, todas sus líneas con cifras pasan por la repesca, aunque ya se hayan usado (`repescar(…, corrige)`). Así el área corregida llega también a 8.2 (L203) y no solo a 9.1.
+  - Citas «rótulo: número (año k)» en los cuadros por años: el rótulo es lo que va antes de los dos puntos (`valorDePeriodo`).
+  - Una palabra que la IA partió se escribe como en el documento (`comoEnDocumento`).
+  - Un campo a precios sociales pide un documento que hable de precios sociales (`socialSinRespaldo`). De una imagen se miran el resumen, la cita y la nota.
+- Propuesta:
+  - Un código con ceros a la izquierda que no está en su cita no va (`codigoSinCita`, RENIPRESS de G2.2).
+  - Una línea de un cuadro con rótulos no llena también una fila libre de otro numeral (`lineaEnOtroCuadro`: los impactos ambientales de E2.4.1 copiados en la gestión del riesgo de E2.4.2).
+  - Un «-» cuya cita nombra la opción sin descartarla no va (`guionSinNombrar`, K976).
+  - La misma línea bajo las dos alternativas es de las dos (`alternativaDeLinea` mira todas las líneas; ALT2!U103).
+- Plantillas, con el instructivo:
+  - EBR: 9.2.1 (predio no inscrito → MINEDU no es titular, no está saneado, hay problemas de titularidad) y 14.2.1-14.2.3 (los periodos son años proyectados, no la matrícula actual).
+  - Salud: E1.1.1 (una localidad por fila; la zona sanitaria no es una localidad) y G2.2 (vías de acceso, comunicación y traslado dichos en una frase).
+- Después de la ronda 5 (dentro de la VERSION 19):
+  - `codigoSinCita` sale de `validar` y mira el texto: vale un tramo de celdas de la fila del cuadro que trae el código (G!C62 de Sabogal).
+  - `lineaEnDosFilas` reconoce la línea por su rótulo, porque la IA la cita entera en una fila y recortada en otra (W541 de Manchay).
+  - Desempate por alternativa: en un campo de la alternativa 2 va primero la opción cuya línea es de la alternativa 2 (ALT2!I117 de los dos casos de Salud).
+  - Notas de EBR 5.2 (un nivel o código modular no es otra institución) y 9.2.3 (no inscrito no dice nada de la disponibilidad física).
+  - Esperado de Sabogal: J!E14 pide el número de la partida (11028745), con o sin el texto delante, como el de Manchay.
+
+**Después de la ronda 5 y con la ronda 6 (VERSION_ESQUEMA 20):**
+- Extracción:
+  - `opcionesSinUsar` también en filas con datos, si un dato de esa fila cita la línea con la opción («Celular del ES» junto a la modalidad de traslado ya llenada).
+  - Una opción de lista copiada a medias porque el PDF parte la línea («… RESOLUCIÓN ADMINISTRATIVA DE» / «TRANSFERENCIA (…)») se completa con el texto, si una sola opción sigue entera (`opcionDelTexto`; A!C16 de Manchay).
+  - En un cuadro por años o edades, la línea se reconoce también por su código y nombre aunque la IA haya copiado mal sus números (`valorDePeriodo`; edad 13 de Huagal en G1.3 de Sabogal).
+- Propuesta (valen sin volver a analizar):
+  - `gemelasDeOtraLinea`: la misma marca en dos columnas gemelas de una fila (la UPSS «Internamiento» del destino 1 y la del 2) va en el grupo cuyo dato de la izquierda es de la misma línea.
+  - `marcaEnOtraColumna`: una línea de cuadro con una sola «X» marca una sola columna. Se queda la del encabezado marcado («Bajo»), y ninguna si no se sabe cuál (H2 de Manchay).
+  - `grupoSinTitulo`: la misma cita en dos grupos de columnas (dos UPSS) se queda en los que nombra el título de esa parte del documento (H!U102).
+  - `totalDeVariasFilas`: un número que la línea da para dos filas hermanas juntas («mobiliario clínico y administrativo | 412») no va en una sola (T525 de Sabogal).
+  - `marcasSinNombrar`: las marcas de la alternativa 2 citadas con «iguales para las dos alternativas» se quedan si su gemelo de la alternativa 1 está marcado con una línea propia (`gemeloDeAlternativa`). La línea es propia si dice la mitad de las palabras del rótulo, o dos de un rótulo largo del formato: «Molestias por ruido de la obra» para «Molestía por ruido por acondicionamiento del terreno, empleo de maquinarias…» (ALT2!N29 de Manchay).
+  - `fueraDePeriodos`: un monto en un periodo mayor que el número de periodos (10 periodos y un monto en el 12) no se propone y se avisa (AB602 de Manchay, leído de una imagen).
+  - No se propone un dato sin cita ni nota (G435 de Cajaruro), ni uno cuya nota dice que lo del documento no está entre las opciones (X683 de Manchay, `notaDudosa`).
+  - Desempates: `identifica` mira lo que pide el campo (su rótulo o el último nivel de su columna), no los encabezados de arriba. Además, en texto libre va primero la opción que dice lo que trae su cita (`apoyada`). En J!B17 de Manchay, «Inscribir la transferencia…» con la partida pasaba delante de los pasos, el plazo y el responsable que da el acuerdo de concejo.
+- Plantillas:
+  - Salud: notas de Alt2 E2.4.3 (metas «iguales a la alternativa 1» cuando el documento lo dice) y de G2.2 (cada frase de vías, comunicación y traslado llena solo el destino que nombra).
+- Auditoría: cada regla de la propuesta se corrió sobre los 12 proyectos de prueba de las rondas 4, 5 y 6, sin IA, y se miró qué quita. La primera versión de `totalDeVariasFilas` quitaba filas buenas del cuadro de ambientes H1: contaba «1 | 11.0» como un solo número y tomaba la columna «Funcional con: Salud mental» como otra fila. Se corrigió para contar bien los números y pedir que las dos filas estén en la misma celda. Ahora solo quita los datos falsos.
+- Pruebas: `propuesta` 202/202, `analisis` 30/30, `formulas` 14/14, `hallazgos` 20/20, `texto-hojas` 7/7.
+
+**Gasto** (de `storage/logs/ia.jsonl`, desde el pedido):
+- Hasta la ronda 3 incluida: US$ 0.82.
+- Ronda 4: 0.25.
+- Ronda 5: 0.26.
+- Reanálisis de archivos sueltos: 0.06.
+- Ronda 6 con sus reanálisis: 0.26.
+- Auditoría y ronda 7 (09/12/2026): 0.03.
+- Segunda vuelta, GG del mobiliario y ronda 8 (09/12/2026): 0.0319.
+- Total: US$ 1.71 en 3551 llamadas (límite pedido: US$ 2). Los llenados desde el navegador y las evaluaciones no usan la IA.
+
+### Auditoría de lo que el llenado escribe y los casos no revisan (09/12/2026, Rise, sin commit)
+- Qué se hizo: de cada llenado de la ronda 6 se tomaron las celdas escritas que el caso no revisa (Einstein 773, Cajaruro 489, Sabogal 84, Manchay 28). Cada valor se comparó con su cita, se leyeron a mano los que no salen tal cual de ella y se buscaron los hechos en los documentos y en los generadores de los casos. Script: `auditoria/auditar-escritos.mjs` en el scratchpad de la sesión (arma la propuesta sin IA).
+- Falsos encontrados, todos corregidos con reglas generales:
+  - Cajaruro L107 y L108 = «No» (filas de 5.2 sin institución). La nota de la IA decía «no se nombra una tercera institución». Regla nueva `negativoPorAusencia`, en la extracción y en la propuesta: un «No» o «-» que la nota explica por lo que el documento no nombra no es un dato.
+  - Cajaruro K323 = X (construcción de «Espacios Deportivos - sin cobertura») con la cita «Losa deportiva multiusos con cobertura metálica». `lineaEnDosFilas` no decidía porque los dos rótulos solo se distinguen por «sin» y «con», que son palabras cortas. Ahora, si ninguna palabra larga distingue las filas, cuentan los pares de palabras seguidas («con cobertura»).
+  - Cajaruro Q343 y Q344 = «Sí» (zonas afectadas) con citas que decían que el cerco y las redes existen y se reemplazan. La IA veía la columna solo como «(Sí/No)». `generar.py` de EBR: en un cuadro lateral, una columna cuyo encabezado es solo «(…)» lleva delante el encabezado de la columna de rótulos («Zona(s) afectada(s) en el local educativo · (Sí/No)»), en Q339-Q346 (los demás 1797 campos salen iguales). Además hay nota de 8.3 y se volvió a analizar el 04 de Cajaruro.
+  - Cajaruro H364 = «No» («¿Se adjunta Informe Técnico…?») con la cita «MINUTA DE DONACIÓN DE TERRENO». Regla nueva `adjuntoSinDecir`: un «No» a «¿Se adjunta…?» cuya cita no habla de adjuntar ni nombra el documento no va.
+  - Sabogal AB185 («Clasificación de Acciones» de la alternativa 2) decía «…en concreto armado, sistema no convencional», citando «estructura metálica liviana con paneles termoacústicos». Regla nueva `retoqueDeLaAlternativa1` (`alternativas.mjs`): un texto de la alternativa 2 que repite el de su par de la 1 con una palabra cambiada y no dice nada de su cita no va. `parDeLaAlternativa1` busca el par también en la misma fila («ALTERNATIVA 2 · …» → «ALTERNATIVA 1 · …»).
+  - Einstein A3!I50 y A3!I69 = 1 (kits de tópico) por la línea «2 AIP, biblioteca, administración y tópico (pabellón C)». El cuadro de kits del caso no trae kit de tópico. Se agregó una nota A3.1 en la plantilla EBR (solo los kits del cuadro de kits del proyecto) y se volvió a analizar el 04 de Einstein.
+- Medición de cada regla en los 27 proyectos de prueba guardados, sin IA (`medir/propuestas.mjs` en el scratchpad: propuesta antes y después contra cada `esperado.json`). Las cuatro reglas solo quitan los datos falsos. Además, `lineaEnDosFilas` quitó en dos rondas viejas de Einstein la copia de «SS.HH. y/o vestidores (SS.HH.)» en la fila «SS.HH. y/o vestidores» (A1!F46), que también estaba mal. Se descartaron otras reglas que tumbaban datos buenos:
+  - «texto que no comparte palabras con su cita»: quitaba «Gobierno Local» sacado de «Municipalidad Provincial…» y los nombres de los responsables;
+  - «No cuya cita no nombra la pregunta»: 128 casos, casi todos bien;
+  - `negativoPorAusencia` sin limitarse a respuestas negativas: quitaba la altitud 520, que estaba bien.
+- Revisado y correcto, aunque no salga tal cual de la cita:
+  - paráfrasis de descripciones;
+  - «IP» y «PS» de «I/P» y «P/S»;
+  - marcas de peligros, de intervenciones y de anexos (F3.1.4 acepta «Documento emitido por la DIRESA», que es el oficio de Sabogal);
+  - datos del escaneado de Cajaruro (los donantes y el N° de búsqueda catastral están en la minuta);
+  - el monto de «Servicios generales y administración» de Sabogal en la fila de ambientes administrativos. El formato no tiene una fila que junte los dos; queda como aproximación de la IA, con su nota.
+- Casos: `esperado_caso_cajaruro.py` y `esperado_caso_einstein.py` revisan ahora lo encontrado. Cajaruro: L107, L108, K323, H364 y Q340-Q346 vacías; K324 = X; Q339 = Sí; sus 8 kits y los demás kits vacíos. Einstein: los kits que su cuadro no trae, vacíos. Los LEEME lo dicen.
+- VERSION_ESQUEMA 21.
+- Pruebas: `propuesta` 215/215, `analisis` 30/30, `formulas` 14/14, `hallazgos` 20/20, `texto-hojas` 7/7.
+- Notas: EBR 3 («Nombre de la UEP» no es la unidad que asume la O&M, que va en 18.4). Al volver a analizar el 04 de Einstein, la línea «UGEL 05 … (operación)» del PPTX se metía también en I63 y pasaba delante de «1253 - ME - PRONIED» por tener dos fuentes. Con la nota, el 04 y el 10 dejan la UGEL 05 solo en 18.4.
+- Ronda 7: copias de las fichas de la ronda 6 con sus análisis (`evaluar.mjs --copiar-de`, sin IA), llenadas desde el navegador con «Todos» y evaluadas sobre el Excel guardado (`--final`):
+  - Einstein (48BLebQWbo0U-oDS): 1387/1387 escritos y verificados; 620/620, nada distinto.
+  - Manchay (Uvp68RpEFNLCt8sg): 1088/1088; 1057/1060 (faltan X602, ALT2!T71 y ALT2!T72, como antes).
+  - Cajaruro (AyGWCXTYSOdyB5fz): 950/950; 476/476 con las celdas nuevas del caso (antes faltaba O308; volvió con el reanálisis del 04).
+  - Sabogal (_047wm3uCoMNFJcK): 933/933; 850/857 (faltan la fila 106 de H1, I!N52 y H!D19, como antes).
+  - Ninguna celda mal. Los falsos de la auditoría ya no se escriben. Los demás valores sin revisar son los mismos de la ronda 6, salvo tres textos de 18.x en Einstein (C921, G965, G966), que dicen lo de sus citas.
+  - La revisión de la ficha sigue marcando lo ya conocido: céntimos en U766, U789 y U797 (se corrigen con el ajuste asistido); 16.2 y 16.3, porque los documentos no dan los montos por mes; N582 en Cajaruro (falta justificar la variación de aulas); y K171 en Salud (#DIV/0!, porque ningún documento da F171:J171).
+- Gasto de esta parte: US$ 0.03 (tres reanálisis: Einstein 04 dos veces y 10, Cajaruro 04). Total desde el pedido: US$ 1.67 en 3485 llamadas.
+- **Segunda vuelta del llenado (montos en % de una base):** el control del costo total de Cajaruro seguía «pendiente»: la ficha daba S/ 2,357,611.78 y el Word 08, S/ 2,546,129.79. La diferencia, S/ 188,518.01, es la que ya estaba explicada (GG faltante, demolición con naturaleza 5 y utilidad del mobiliario del generador del caso), sin los 18,644 de intangibles, que ya se llenan. El GG sí se leía («GG 10 %» en A2!J728, K728 y M728, dos fuentes), pero es un monto en % de una base (J745/J760/J776) que en la ficha en blanco está vacía, así que el primer «Llenar» no lo escribía. Con la ficha ya llena, la propuesta sí lo da (155,718.02; 2,592; 4,530.27). El caso no lo notaba porque no revisa ninguna celda de A2.
+  - Arreglo general: `armarPropuesta` devuelve `esperan` (los campos que `enMonto` dejó por falta de base) y `fill.service.ts`, tras verificar, vuelve a pedir la propuesta y escribe esos montos en una segunda vuelta (una sola vez; el resultado suma las dos, función `sumar`). El aviso ya no dice «vuelve a abrir el llenado».
+  - `llenar2.mjs` del scratchpad espera a que el panel quede quieto 20 s, para ver la segunda vuelta.
+  - Prueba (Cajaruro gbNtIDTvmMISfxeM): 950 en la primera vuelta y 3 GG en la segunda, 953/953 verificados; el costo total pasó a S/ 2,549,763.33.
+- **Falso del GG y la utilidad del mobiliario (Cajaruro):** la ficha quedó S/ 3,633.54 por encima del Word 08. El Word da «Infraestructura (GG 10 %, utilidad 8 %, IGV)» y «Mobiliario (inc. IGV)», y el 10 % / 8 % del Excel 09 son de su hoja de costos unitarios de obra (S/ por m²). La IA los copiaba también a A2!M728 y M730 (mobiliario y equipamiento). Esto antes se atribuyó al caso («utilidad 8 % aplicada al mobiliario»), pero era un falso positivo de la herramienta.
+  - Notas por campo en la plantilla EBR: A2!M728 y M730 solo si el documento da GG o utilidad del mobiliario; A2!K728 y K730 (obras de contingencia) llevan el % de las obras si el documento no da uno propio. Esta última hacía falta porque la nota del mobiliario hizo que la IA soltara también la contingencia.
+  - Nota de 8.2.5: una obra exterior nueva se marca en «Construcción» de la fila de su tipo de activo; si reemplaza a otro, en la fila del nuevo. En un reanálisis el 09 dejó de dar K324.
+  - Caso: A2!M728 y A2!M730 vacías en `esperado_caso_cajaruro.py` (476 celdas, 74 vacías).
+  - Reanálisis del 09 de Cajaruro: J728/K728 = 10 %, J730/K730 = 0.08, sin M728/M730; K321, K324, K325 y K326 = X (el 09 da naturaleza 1 y el tipo de activo de cada obra exterior), sin K323. Einstein, con el 04 y el 08 reanalizados, sigue dando los seis valores de GG y utilidad (el mobiliario sí está en sus documentos) y queda en 620/620.
+  - Lo que queda en el control de Cajaruro es la demolición: el formato, con naturaleza 5, cobra solo una parte (5,376 × 1.18² × 0.8 = 5,988.40), y el generador del caso la cuenta entera en el Word. Es del caso, no de la herramienta.
+  - Ronda 8 (copias en blanco con los análisis nuevos, llenadas desde el navegador):
+    - Cajaruro (Q-PxqwIiASGsFZZ_): 951 en la primera vuelta y 2 en la segunda (J728 y K728), 953/953 verificados; 476/476. Costo total S/ 2,540,141.03 frente a 2,546,129.79: la diferencia (5,988.76) es la demolición del caso.
+    - Einstein (vVAM-p-l6zyiZZ4E): una sola vuelta (sus GG vienen en soles), 1387/1387; 620/620; costo total «ok» (13,460,415.20, igual al documento).
+  - Gasto de esta parte: US$ 0.0319 (cuatro reanálisis: Cajaruro 09 tres veces, Einstein 04 y 08). Total desde el pedido: US$ 1.7065 en 3551 llamadas.
+- **Limpieza (09/12/2026, a pedido de dev-jhoan):** se borraron por la API (DELETE /api/files/<id>) los 32 proyectos «PRUEBA caso-…» de las rondas anteriores. Quedan los cuatro finales: Einstein vVAM-p-l6zyiZZ4E, Cajaruro Q-PxqwIiASGsFZZ_, Manchay Uvp68RpEFNLCt8sg y Sabogal _047wm3uCoMNFJcK. Los demás ids de esta sección ya no existen; sus registros siguen en storage/logs.
+
+### La hoja «dormida» descartaba todo el llenado (09/12/2026, Rise, sin commit)
+- Síntoma: al pulsar «Llenar» después de revisar más de 5 minutos en el panel salía «1389 de 1389 escritos · 0 verificados · 1389 con observación (quedó vacía)» y «Collabora no confirmó el guardado en 30 s». Collabora no llamó ni una vez a PutFile, porque el documento nunca cambió.
+- Causa: Collabora 26.04 (`app.idleHandler`) «atenúa» la hoja a los 5 minutos de perder el foco (`per_view.out_of_focus_timeout_secs` = 300) o a los 15 sin actividad en ella (`per_view.idle_timeout_secs` = 900). Desde entonces descarta en silencio lo que se le manda («Ignore outgoing message due to inactivity»): celdas, cambios de hoja y el guardado. El panel está fuera del iframe, así que lo que se hace en él no cuenta como actividad. Medido justo antes de pulsar «Llenar»: `activa: false, atenuada: true, sinActividad_s: 351`.
+- Solo pasa si la hoja tuvo el foco y lo perdió (el usuario hace clic en la hoja y luego trabaja en el panel). Por eso una prueba que nunca toca la hoja no la duerme.
+- Arreglo (`editor-bridge.ts`, `cell-writer.ts`):
+  - Cada comando del asistente (`uno`, `save`) llama a `app.idleHandler.notifyActive()`, lo mismo que hace Collabora con una tecla o el ratón en la hoja.
+  - `writeCells` despierta la hoja antes de escribir (`ensureActive`). Si no se puede porque el servidor cerró el documento tras una hora sin uso, no escribe nada y avisa que hay que pasar el ratón por la hoja para recargarla. Si eso pasa a mitad del llenado, se detiene y lo dice en las observaciones.
+  - Si el iframe no se alcanza (otro origen u otra versión de Collabora), queda el mensaje oficial `Grab_Focus`.
+  - `saveAndWait` no espera 30 s si la hoja sigue dormida, y la pestaña Revisión muestra el error en vez de quedarse en «trabajando».
+- Prueba: Einstein (ronda 6) con 7 minutos en el panel antes de llenar. Quedaron 1389/1389 escritos, guardados y verificados.
+- Evaluador (`evaluar.mjs --final`): una celda que el caso espera vacía también cuenta como vacía si tiene lo que trae el formato en blanco (I902 = 0 en la base de EBR).
+
+### I867 (16.3) «falta llenar»: fórmulas que el formato no traía, imágenes de los Word, periodos y un dato mal leído (08/12/2026, Rise, sin commit)
+- Pregunta del usuario: en «FTE EBR - caso racuay» (m5yQ9lNxP06aq3K3), «Buscar en mis archivos» para I867 decía que ningún archivo trae el dato. Leí los 21 archivos con Claude: es cierto (ningún archivo da montos por mes del 16.2 ni metas físicas del 16.3; OpenAI sacó lo mismo). Pero el punto no debía pedirse: el 16.3 se calcula del 16.2 y el formato oficial del MINEDU (también `conocimiento/fuentes/minedu/…`) no trae la fórmula en I867, K867 y L867 (periodos 5-7 de Intangibles).
+- **Fórmulas que el formato olvidó** (`backend/xlsx-formulas.mjs`, general para cualquier ficha): un hueco es una celda vacía entre dos celdas de la misma línea con la misma fórmula copiada, cuando la línea vecina de la misma tabla (con la misma fórmula copiada también entre líneas) sí la lleva en esa posición. Filas y columnas. `Plantilla.ponerFormulasFaltantes()` la pone en la ficha en blanco al cargar (solo en celdas que son campos) y quita esos campos; `formulasFaltantes` + `firmaFormulas` guardan la lista (campos de campos.json cuya celda ya tiene fórmula en la base). `server.mjs → ensureFormulas(f)` la pone en cada ficha en GetFile (como `ensureVisibleRows`), solo si la celda sigue vacía, y marca `needsLock`; se reinicia en PutFile. Calc calcula al abrir una fórmula sin resultado guardado (probado con Collabora); `fullCalcOnLoad` es para Excel. En la FTE EBR encuentra solo I867, K867, L867; en Salud, nada. `base.xlsx` queda modificado por esto (igual que con `mostrarFilas`). Arranque: ~1 s más (lee la base).
+- **Imágenes dentro de Word/ODT/RTF/DOC** (`adjuntos.mjs`, `imagenes: true` en TIPOS): el texto sigue saliendo de Collabora en txt y, aparte, Collabora pasa el documento a PDF, se sacan sus imágenes grandes con `imagenesPdf` y se borra el PDF (`imagenesDeDocumento`). Los ya subidos se sacan al analizarlos (`contenido`) y la propuesta los marca `desactualizado` (aviso «Volver a analizar») si no tienen `imagenes`. Caso: el archivo 05 trae el balance y el tamaño de secundaria solo como capturas; ahora salen la demanda por grado y año (14.2.3) y las secciones del turno mañana (2, 1, 1, 1, 1).
+- **Regla `rango`** en la revisión (`revision.mjs`, con `{valor}`, `{min}`, `{max}`) y regla `periodos` (1 a 12) en las dos plantillas (EBR H824, Salud I577; Salud no tenía sección `revision`). En el caso racuay: «el número de periodos es 19, pero el cronograma del formato tiene 12 columnas…».
+- **Dato mal leído por OpenAI**: en 15.1 «Oferta optimizada de aulas» de primaria había puesto 30 (estudiantes) en G647, I647, L647; el documento dice aulas optimizadas 1, 1, 1, 1, 0, 0. Se agregó una regla general en el prompt de extracción (tomar la fila que mide lo mismo: fíjate en la unidad) y `llenado.notasNumeral["15.1"]` en la plantilla EBR. Al volver a analizar el 05 sale 1. Corregí G647, I647, L647 = 1 en la ficha del usuario con el llenado de la app (solo esas tres, v26 «Prueba Claude»); la brecha de aulas de primaria queda 0, 0, 0, 0, -1, -1.
+- Volví a analizar en racuay los archivos 05, 14, 06 y 17 (respaldo de sus .datos.json anteriores en el scratchpad de la sesión). En «FTE EBR - Test» (h40KeXtlWkXxddJT) quedan 2 Word con el aviso «Volver a analizar» (no los toqué).
+- Pruebas: `pruebas/unidad/formulas.mjs` (14/14), más analisis 30/30 y hallazgos 20/20.
+
+### Tras «Buscar en mis archivos», los datos encontrados no aparecían hasta recargar la página (08/12/2026, Rise, sin commit)
+- Caso: la búsqueda decía «Hay N datos por llenar aquí» y «Ver en el llenado», pero en la ventana del Análisis la pestaña Nuevos seguía con la cuenta de antes (0 si no había nada) y sin esos datos; el resumen «Tus archivos» de Revisión tampoco cambiaba. Recargando, aparecían.
+- Causa: la búsqueda agrega los datos a la propuesta en el servidor, pero la pantalla seguía con la propuesta que había cargado. Desde Revisión, «Ver en el llenado» abre el llenado y este recarga al abrirse (por eso ahí sí se veían); en el Análisis, el botón solo cambia a la pestaña Nuevos y mostraba la propuesta vieja.
+- Arreglo (en la búsqueda, para cualquier pantalla): `ReviewService.search` recarga la propuesta (`fill.load()`) antes de mostrar el resultado, y cuenta las búsquedas en `searches`; con la ventana del Análisis abierta, `AnalysisService` vuelve a comprobar las observaciones sin volver a cargar la propuesta (`refresh(false, false)`). La pestaña Nuevos del Análisis dice «Cargando los datos de tus archivos…» mientras carga, en lugar de «no traen datos nuevos».
+- Probado en el navegador (copia del caso racuay, sin los datos del numeral 19 para que la búsqueda los vuelva a encontrar): en el Análisis, Nuevos pasa de 828 a 831 y la lista baja al numeral 19; en Revisión, «Tus archivos» pasa de 827 a 829.
+
+### Presentaciones (.pptx, .ppt, .odp) se leían con error (08/12/2026, Rise, sin commit)
+- Caso: en «FTE EBR - caso racuay» (m5yQ9lNxP06aq3K3), `13_Presentacion_Alternativas_Riesgo_Cronograma.pptx` quedaba en «No se pudo leer el contenido: Collabora respondió 500». Causa: Impress no tiene exportación a texto (`convert-to/txt` da `saveas … savefailed`); Writer y Calc sí, por eso Word y Excel funcionaban.
+- Arreglo (`backend/adjuntos.mjs`): las presentaciones llevan `aPdf: true` en TIPOS. Collabora las pasa a PDF (`<id>.pdf`, campo `pdf` del adjunto) y se leen con el mismo camino de los PDF: texto por página (una página = una diapositiva, se avisa al inicio del texto), tablas en columnas e imágenes grandes de cada diapositiva aparte. Si casi no tienen texto, la IA abre la copia en PDF (`rutaDirecta`). `rutaPdf` sirve para el texto, las imágenes y la relectura por `VERSION_TEXTO_PDF`; `quitar` borra la copia. Se agregó `.ppt`.
+- Resultado: la presentación del caso dio 7 diapositivas, 2 imágenes (pág. 4 y 6) y 86 datos; el cronograma, que solo está como imagen en la diapositiva 6, salió (inicio marzo 2027, obra 8-17, mobiliario 16-17). Probado también con .odp. La vista previa de presentaciones sigue sin estar (igual que Word).
+
+### Pestaña «Análisis»: todo lo que hay que resolver, en orden y con guía de la IA (08/12/2026, Rise, sin commit)
+- Qué es: quinta pestaña del asistente. «Analizar ahora» revisa la ficha, los archivos del usuario, el instructivo y los documentos de la plataforma, y abre una ventana (sobre el panel, con la hoja a la vista) con tres pestañas: **Observaciones** (lo que hay que resolver, numerado en el orden en que conviene, obligatorio), **Nuevos** (datos de los archivos que la ficha no tiene) y **Todos**. «Terminar» con observaciones pendientes pregunta «¿Estás seguro de continuar?» con la lista (cada una lleva a su observación).
+- No repite lógica: las observaciones salen de `revisarFicha` (sin llenar, errores, avisos, controles) y de `armarPropuesta` (datos que la ficha tiene distintos, totales que no cuadran) más el estado de los archivos; las correcciones son las de la revisión y «Nuevos» es la pantalla de llenado incrustada.
+- Servidor:
+  - `backend/llenado/analisis.mjs`: `observacionesDe` (una por cosa que resolver, con `id` estable y `firma`; `enArchivos` dice si la propuesta de llenado trae datos para el punto, con `delPunto` de hallazgos.mjs), `ordenar` (topológico: un control va después del «falta llenar» del que depende; un total, después de su numeral; archivos primero; lo demás en el orden de la ficha) y `guiar` (IA: una llamada por numeral con `plantilla.contextoChat` —instructivo y biblioteca, igual que el chat—, `instruccionesSistema` de la plataforma y la ficha, valores actuales y lo que dicen los archivos; responde JSON con resumen, pasos y dónde conseguir el dato).
+  - La IA aquí guía, no propone valores a ciegas: lo dice su instrucción (`REGLAS_ANALISIS`) y los valores que se ofrecen salen de la propuesta de llenado (con cita), del ajuste con fórmulas (`proponerAjuste`, se calcula para cada control en el análisis) o de «Proponer con IA» (se comprueba con las fórmulas).
+  - `backend/rutas/analisis.mjs`: GET `/llenado/analisis` (estado de ahora, sin IA, con lo guardado), POST (análisis completo en segundo plano; el avance se lee con GET) y POST `/descartar` («la ficha está bien» en un dato que no concuerda). Guarda guías y ajustes en `storage/adjuntos/<id>/analisis.json` por id de observación y firma: lo que no cambió no se vuelve a pedir a la IA.
+- Navegador:
+  - `analysis/analysis.service.ts` (estado, sondeo del avance, comprobar de nuevo, terminar), `analysis-tab` (pestaña) y `analysis-review` (ventana). Con la ventana abierta, aplicar un ajuste o llenar datos vuelve a comprobar la lista sola; lo resuelto pasa a «Resueltas».
+  - `review/review-point` (nuevo): «Por qué» y la corrección asistida de un punto salieron de review-tab a un componente que usan la revisión y el análisis (su CSS, a `review-point.css`). El estado de cada corrección sigue en ReviewService: es el mismo en las dos pantallas. `ReviewService.setAdjust` muestra un ajuste ya calculado.
+  - `fill-review` acepta `[embedded]`: solo la lista y el botón de llenar (que incrustado llena solo lo que se ve). Las pestañas del panel se compactan en un panel angosto (sin iconos) y nunca lo ensanchan.
+- Medidas (proyecto «FTE EBR - Test»): 22 observaciones, 15 guías en 9 llamadas, 10 ajustes, 40 s. Ficha vacía: 74 observaciones, 74 guías en 56 llamadas, 104 s. «Comprobar de nuevo» (sin IA) ~9 s.
+- Pruebas: `node pruebas/unidad/analisis.mjs` (30/30) y `node pruebas/unidad/hallazgos.mjs` (20/20), sobre todas las plantillas. En el navegador: análisis completo, las tres pestañas, «Verlos en Nuevos» (lleva al grupo), llenar y ver bajar las observaciones solas (74 → 64, 11 resueltas), «la ficha está bien» y deshacer, aviso al terminar, preguntar a la IA; la pestaña Revisión sigue igual.
+- Pendiente / a decidir: el bundle inicial pasó el aviso de 500 kB (549 kB; el error es a 1 MB); la guía de «no concuerda» es fija (comparar y elegir), sin IA.
+
+### «Buscar en mis archivos» decía que encontró datos y el llenado salía vacío (08/12/2026, Rise, sin commit)
+- Caso (proyecto «FTE EBR - Test», h40KeXtlWkXxddJT): la revisión marca 4.3 (O80) sin llenar; «Buscar en mis archivos» respondía «Encontré 2 dato(s)…» y «Ver en el llenado» abría la pestaña «Nuevos» vacía.
+- Causa: la búsqueda se hace por bloque (el 4) y `analizador.buscar` cuenta lo que suma al análisis de cada archivo (campos que ese archivo no tenía). Eran casillas de 4.1 (K70, K71, P70…) que la ficha ya tenía marcadas: la propuesta no las muestra («ya coinciden»). Ningún documento trae los porcentajes de 4.3. El panel hablaba de lo que leyó la IA, no de lo que quedaba por llenar.
+- Arreglo (genérico, sin nada propio de una ficha):
+  - `backend/llenado/hallazgos.mjs` (nuevo): `resumirBusqueda` compara la propuesta de antes con la de después de buscar y devuelve `pendientes` = { punto, otros, nuevos, distintos, secciones, yaEscritos }. `delPunto` decide si un campo propuesto es del punto: por sus celdas (la del punto y las `entradas` de «Por qué»), por su numeral o subnumeral, o por una tabla de ese numeral (`seccion` o `id` de la tabla).
+  - `rutas/llenado.mjs`: `armar()` es la única forma de armar la propuesta (la usa GET /llenado y la búsqueda), así nunca dicen cosas distintas. POST /buscar responde además `pendientes`.
+  - `analizador.buscar` devuelve `hallazgos` (ids de campos y tablas que sumó) para contar los que ya estaban escritos.
+  - Panel (`review.service.search`): el mensaje sale de `pendientes`. Tres casos: hay datos por llenar (del punto o de otras partes) → «Ver en el llenado»; la IA leyó datos pero ya están en la ficha → lo dice y no ofrece el botón; no leyó nada → como antes.
+  - `fill.openReview(pestaña, secciones)`: abre en la pestaña que corresponde (Nuevos / Reemplazan datos / Todos), lleva la lista al grupo del punto y lo resalta; con la propuesta ya al día, si la pestaña pedida está vacía y hay datos en otra pasa a «Todos» (vale para todos los que abren el llenado). `fill.count()` es el único conteo por pestaña.
+  - Llenado vacío: si todo lo de los archivos ya está en la ficha, lo dice («N datos coinciden») en lugar de pedir que se suban archivos.
+- Pruebas: `node pruebas/unidad/hallazgos.mjs` (20/20, corre sobre todas las plantillas de conocimiento/plantillas). En el navegador, con el caso real: «Revisé 11 archivo(s) en el numeral 4. Lo que traen de ahí ya está escrito en la ficha (4 datos coinciden), y ninguno trae lo que falta aquí: tendrás que llenarlo tú.», sin botón. Con un dato para O80: «Hay 1 dato por llenar aquí: revísalo en el llenado.» y el llenado abre en «Nuevos» con 4.3 a la vista.
+- Rise: el servidor corre con `bash arrancar.sh`; Collabora usa la instalación sin root de `../collabora-rise` (lanzador `coolwsd-rise.sh`, rutas en `.env`).
+
 ### Código de acceso y prueba en el navegador (08/12/2026, sin commit)
 - Variable `ACCESS_CODE` (ver .env.example). Vacía = sin código (local sigue abierto). Con valor: toda la API pide una cookie firmada `ne_acceso` (HttpOnly, SameSite=Lax, Secure en https), que dura `ACCESS_DIAS` (30) días y se renueva sola. Si cambias el código, se cierran todas las sesiones. Hay 8 intentos fallidos por dirección cada 15 min, y cada fallo tarda 0,6 s en responder. Quedan abiertos `/api/health`, `/api/acceso`, WOPI (que usa su propio token por archivo) y los archivos de la página.
   - Backend: `backend/acceso.mjs` y su uso en `handleApi` de server.mjs.
@@ -445,3 +735,63 @@ Extracción e2e: 22 de 23 campos clave bien (US$0.0245). Arreglos genéricos:
   - Un archivo que no se pudo leer ahora dice qué hacer si vuelve a fallar.
   - popstate ya no deja errores sin atrapar.
 - Visto y NO cambiado: la FTE EBR muestra «Este documento tiene enlaces para contenido externo · Conceder» (vínculos a otros libros dentro del formato del MINEDU). Conviene que los usuarios no pulsen «Conceder».
+
+## Integración con ProyectaFácil (Plantillas D1, 2026-12-09)
+
+- `backend/pf.mjs`: con `PF_SECRET` en el .env, ProyectaFácil crea y borra fichas por `/api/pf/fichas` (cabecera `X-PF-Secret`)
+  y abre el editor en un iframe con `/api/pf/entrar?t=<token>`; queda una cookie `ne_pf_<id>` (12 h) que solo deja usar
+  ese archivo, la guía y el chat de su tipo de ficha. Sin el código de acceso, no ve la lista ni otros archivos.
+- `GET /api/files/:id/llenado/avance`: campos llenos / campos (el de la revisión), con caché por mtime.
+- Modo incrustado (`frontend/src/app/core/embed.ts`, `features/editor/d1-marco.ts`): sin pantallas de código ni nombre,
+  asistente en ventana flotante (arrastrar, agrandar por la esquina, pegar a la izquierda, cerrar), sin la pestaña
+  Revisión; mensajes con ProyectaFácil documentados en embed.ts.
+
+### Aviso rojo falso al subir archivos (2026-12-09)
+Al subir, la pestaña Archivos mostraba «N archivos no se analizaron por completo» antes de que empezara el
+análisis: el archivo quedaba «listo» (leído) en una escritura del índice y recién en otra pasaba a «en cola»,
+y la pantalla toma «leído sin análisis» como fallido. Ahora `Adjuntos.analisisInicial` (lo pone server.mjs con
+`analizador.estadoInicial`) deja el «en cola» (o «sin-plantilla») en la misma escritura que el «listo», también
+en la respuesta de la subida de imágenes. Solo backend; el aviso sigue saliendo para fallas reales.
+
+### Bordes que cambiaban al guardar (2026-12-09)
+Las fichas descargadas tenían bordes distintos al formato (grueso→delgado, lados que faltan o sobran). No era
+el llenado: Collabora (LibreOffice) reescribe los estilos en cada guardado y cambia bordes aunque no se escriba
+nada (convertir la plantilla dos veces con /cool/convert-to/xlsx ya da ~8.400 celdas distintas). Ahora
+`backend/xlsx-bordes.mjs` (`restaurarBordes`) devuelve a cada celda el borde del libro de referencia después
+de cada PutFile (en segundo plano, en la cola del archivo `enCola`), y la descarga y el GetFile esperan esa cola
+(`sinTrabajos`, que además restaura las versiones que aún no lo tuvieron: `f.bordesVersion`).
+Referencia: `f.bordesDe = 'plantilla'` (creadas desde el tipo de ficha, y las de ProyectaFácil por `f.pf`) →
+formato base; `'original'` (subidas) → copia en `storage/originales/<id>.<ext>`. Registros anteriores sin
+ninguna de las dos no se tocan. Solo cambia el borde (se clona el xf con otro borderId): datos, fórmulas,
+rellenos, letras y protección quedan como los guardó Collabora. Hoja con otras celdas combinadas → se omite.
+Prueba: `diferenciasDeBordes(archivo, base)` debe dar 0 por hoja.
+
+### Análisis rápido y análisis profundo (2026-12-09)
+La pestaña Análisis tiene dos botones:
+- **Rápido:** es el análisis de siempre: observaciones, ajustes y guías.
+- **Profundo** (`POST …/llenado/analisis {modo:'profundo'}`, `backend/llenado/profundo.mjs`):
+  1. **Alcance:** una llamada a la IA con esfuerzo medio decide, por cada pregunta de `plantilla.json → profundo.alcance`
+     (EBR: niveles educativos que interviene el proyecto, K70–K73), si/no/sin-datos con archivo y cita. La cita se
+     verifica contra el texto del archivo o las citas de sus datos leídos; si no está, queda «sin-datos» y no se
+     deja fuera nada.
+  2. **Efectos, sin IA** (`efectosDelAlcance`, se recalculan en cada GET con los valores actuales):
+     - observación `clase:'alcance'` si la marca de la ficha contradice el alcance, con `accion` quitar/marcar,
+       que el botón escribe con `writeCells`; un texto vacío borra la celda, probado;
+     - `fueraDeAlcance` en las faltas de los `numerales` y en los avisos de las `reglas` de lo que no interviene.
+       No cuentan como pendientes; se muestran aparte en «No aplican a tu proyecto».
+  3. **Veredicto:** una llamada con las observaciones pendientes y sus guías, el avance por numeral, lo escrito, los
+     resúmenes de los archivos y la biblioteca (`profundo.consulta`). Devuelve:
+     - `estado` lista/casi/no-lista. Queda forzado a no-lista si queda algo duro: falta, error, archivo o alcance;
+     - `bloqueantes`;
+     - `hallazgos`, siempre con fuente;
+     - `noAplican`, que solo cuentan con `completa:true` y fuente, y son una sugerencia que decide el usuario.
+       Se exige `completa:true` para que una observación con una parte que sí aplica no salga de los pendientes.
+  - Los id internos se limpian de los textos (`sinIds`).
+  - Se guarda en `analisis.json → profundo`, con su `firma` de pendientes, para avisar «veredicto de antes de tus
+    cambios».
+Caso de prueba: _V7pkb5K6j4ils0O («Prueba de servicio nuevo caso de prueba»).
+- K70 = X salió de `02_RER…` (un programa con otra I.E. de inicial).
+- El profundo dice inicial: no, con la cita de `01_Datos_Generales…`, propone quitar la X y deja fuera 14.2.1 y el
+  aviso `benef-inicial`.
+- Costo ≈ US$ 0.002 por corrida.
+Pendiente: configurar `profundo` en fte-salud.

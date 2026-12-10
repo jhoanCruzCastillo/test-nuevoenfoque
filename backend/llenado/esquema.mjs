@@ -30,7 +30,38 @@
 import { VIRTUALES, celdasDerivadas } from './cronograma.mjs';
 
 /** Sube cuando cambia lo que se extrae (los análisis anteriores quedan desactualizados). */
-export const VERSION_ESQUEMA = 13;
+// 14 (08/12/2026): sumas revisadas en código, reglas de situación actual / total y parte / Sí-No sin deducir /
+// listas sin firmantes, y la repesca vuelve sobre los bloques sin datos y completa los que quedaron a medias.
+// 15 (08/12/2026): se descarta lo que la IA dice que dedujo o que no está explícito (notaDudosa); las líneas sin
+// usar cuentan las filas de tabla a medias; se reintentan los valores rechazados por ser el rótulo; cada parte de
+// un numeral largo sabe qué celdas van en otras llamadas; subtablas con su grupo (H2 de Salud, 8.2.4 de EBR);
+// notas por numeral nuevas (H1, H2, E2.4.3, A2.4) y el recuadro de justificación de aulas del Anexo 2.
+// 16 (08/12/2026): «fila k de N» en las filas sin rótulo (G2.1.2, G2.2, 5.2); rótulos de fila que no cruzan a
+// un numeral vecino (EBR 5.1 | 5.2) y el cuadro «especificar» con su opción (F520); notas de G2.1, G2.3 y 5.2;
+// en escaneados se relee la parte que vino vacía; el número de un cuadro ancho sale de la columna con su código.
+// 17 (08/12/2026): el número de un cuadro por años sale de la columna de su periodo («Periodo 1» ⇄ «1»); una
+// línea repetida en otra alternativa ya no cuenta como usada; en escaneados e imágenes se completan una vez los
+// campos vacíos de los numerales que dieron datos; rótulos del cuadro lateral de 8.3 (EBR) y notas de las vías
+// de acceso de G2.1/G2.2, J2 y J3 (Salud).
+// 18 (09/12/2026): «No especificada» y citas que dicen que el dato no está no cuentan; «10 años (120 meses)» en
+// «N° Meses» es 120; la vuelta que completa no copia un texto en otra columna de la fila y llena la opción de una
+// lista que quedó en una línea ya citada; una fila repetida sube las de abajo antes de completar; el número de
+// una columna de edad sale de su columna; notas de EBR 4.2, 9.1 y 18.2 y de Salud J6.
+// 19 (09/12/2026): en una fe de erratas todas sus líneas con cifras pasan por la repesca (un valor corregido puede
+// ir en varios numerales); citas «rótulo: número (año k)» en los cuadros por años; una palabra que la IA partió
+// se escribe como en el documento; un campo a precios sociales pide un documento que hable de precios sociales;
+// un código con ceros a la izquierda que no está en su cita (ni en la fila del cuadro que la cita recorta) no va;
+// notas de EBR 5.2, 9.2.1, 9.2.3 y 14.2.x y de Salud E1.1.1 y G2.2.
+// 20 (09/12/2026): la vuelta que completa llena también la opción de una lista en una fila que ya tiene datos, si
+// un dato de esa fila cita la línea que la trae; una opción de lista copiada a medias porque el documento parte la
+// línea se completa con el texto; en un cuadro por años o edades la línea se reconoce por su código y nombre;
+// notas de Salud Alt2 E2.4.3 (metas «iguales a la alternativa 1» cuando el documento lo dice) y G2.2 (cada frase
+// de vías, comunicación y traslado llena solo el destino que nombra).
+// 21 (09/12/2026): un «No» que la IA explica por lo que el documento no nombra no cuenta; la columna «(Sí/No)» del
+// cuadro lateral de 8.3 (EBR) lleva su pregunta («Zona(s) afectada(s) en el local educativo»); notas de EBR 8.3
+// (afectada no es existir ni reemplazarse) y A3.1 (solo los kits del cuadro de kits del proyecto), y de EBR 3 (la UEP
+// no es la unidad que asume la operación y el mantenimiento).
+export const VERSION_ESQUEMA = 21;
 
 const corto = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
 
@@ -60,6 +91,8 @@ export class Esquema {
     this.notas = op.notas ?? {};
     this.notasNumeral = op.notasNumeral ?? {};
     this.pistas = op.pistas ?? {};
+    /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */
+    this.periodos = (op.periodos ?? []).filter((p) => p?.tipo && p.numero && p.max);
     /** Totales que se cuadran contra los documentos (ver "controles" arriba). */
     this.controles = (op.controles ?? []).filter((k) => k?.id && k.hoja && k.celda && k.bloque);
     const omitir = op.omitir ?? [];
@@ -93,7 +126,9 @@ export class Esquema {
     // los datos virtuales del cronograma.
     this.cronograma = op.cronograma ?? null;
     const derivadas = this.cronograma ? celdasDerivadas(this.cronograma) : new Set();
-    for (const c of principal) if (!derivadas.has(c.id)) agregar(bloqueDe(c.seccion, c.seccion.split('.')[0]), c);
+    // Los campos de ajuste (una «Corrección por redondeo» que suma una fórmula) no se le piden a la IA: ningún
+    // documento los trae. Quedan en el esquema para que la revisión y el ajuste asistido los usen.
+    for (const c of principal) if (!derivadas.has(c.id) && !c.ajuste) agregar(bloqueDe(c.seccion, c.seccion.split('.')[0]), c);
     const virtuales = this.cronograma
       ? VIRTUALES.map((v) => ({
           ...v,
@@ -136,6 +171,23 @@ export class Esquema {
     this.campos = [...principal, ...virtuales, ...anexos];
     this.porId = new Map(this.campos.map((c) => [c.id, c]));
 
+    // Filas sin rótulo de una misma columna (G2.1.2: «N°», «Principales referencias», «Cantidad» ocho veces;
+    // 5.2: una fila por institución del local): sin su número de fila la IA no sabe en cuál va cada dato y
+    // corría la tabla una fila. «fila k de N» cuenta las filas de esa columna en el numeral, de arriba abajo.
+    this.ordinal = new Map();
+    const sinRotulo = new Map();
+    for (const c of this.campos) {
+      if (c.virtual || c.etiqueta || c.fila_texto || !Number.isInteger(c.fila)) continue;
+      const k = `${c.hoja}|${c.seccion}|${c.col}|${c.columna ?? ''}|${c.grupoCelda ?? ''}`;
+      if (!sinRotulo.has(k)) sinRotulo.set(k, []);
+      sinRotulo.get(k).push(c);
+    }
+    for (const lista of sinRotulo.values()) {
+      if (lista.length < 2) continue;
+      lista.sort((a, b) => a.fila - b.fila);
+      lista.forEach((c, i) => this.ordinal.set(c.id, `fila ${i + 1} de ${lista.length}`));
+    }
+
     // Orden de escritura: primero las celdas de las que dependen fórmulas; luego la hoja principal de
     // arriba a abajo y después cada anexo en el orden del libro. Las filas de las tablas se ordenan al
     // armar la propuesta (ver posicion()).
@@ -163,7 +215,8 @@ export class Esquema {
   nombre(c) {
     const partes = [c.etiqueta, c.columna && c.columna !== c.etiqueta ? c.columna : ''].filter(Boolean);
     if (!partes.length && c.fila_texto) partes.push(c.fila_texto);
-    return corto(partes.join(' · ') || this.titulos.get(c.seccion) || c.celda, 140);
+    const n = corto(partes.join(' · ') || this.titulos.get(c.seccion) || c.celda, 140);
+    return this.ordinal?.has(c.id) ? `${n} (${this.ordinal.get(c.id)})` : n;
   }
 
   /** Índice de bloques para que la IA diga qué cubre un documento (pocas líneas). */
@@ -186,7 +239,12 @@ export class Esquema {
 
   /** Una línea por campo: celda | numeral | qué es | regla. Compacto para gastar pocos tokens. */
   linea(c) {
-    const que = [c.etiqueta, c.columna && c.columna !== c.etiqueta ? `[col: ${c.columna}]` : '', c.fila_texto ? `(fila: ${corto(c.fila_texto, 120)})` : '']
+    const que = [
+      c.etiqueta,
+      c.columna && c.columna !== c.etiqueta ? `[col: ${c.columna}]` : '',
+      c.fila_texto ? `(fila: ${corto(c.fila_texto, 120)})` : '',
+      this.ordinal.has(c.id) ? `(${this.ordinal.get(c.id)})` : '',
+    ]
       .filter(Boolean)
       .join(' ') || `cuadro de texto: ${this.titulos.get(c.seccion) ?? c.seccion}`;
     let nota = this.notas[c.id] ? ` NOTA: ${this.notas[c.id]}` : '';
@@ -295,6 +353,25 @@ export class Esquema {
         n++;
       }
     }
+    // Un bloque partido en varias llamadas: cada parte dice qué trae ella y qué traen las otras, para que la IA
+    // no ponga en las celdas que ve un dato que va en otras que no ve (la evaluación de la 1ª UPSS en la 3ª).
+    const describir = (p, b) => {
+      const cs = (this.bloques.get(b) ?? []).filter((c) => p.ids.has(c.id));
+      const rango = (lista) => {
+        const filas = lista.map((c) => c.fila).filter(Number.isInteger);
+        return filas.length ? `filas ${Math.min(...filas)} a ${Math.max(...filas)}` : '';
+      };
+      const grupos = new Map();
+      for (const c of cs) if (c.grupo) grupos.set(`${c.grupo}|${c.grupoCelda ?? ''}`, [...(grupos.get(`${c.grupo}|${c.grupoCelda ?? ''}`) ?? []), c]);
+      if (grupos.size) return [...grupos.values()].map((g) => `${g[0].grupo} (${rango(g)})`).join(', ');
+      const hoja = cs[0]?.hoja && cs[0].hoja !== this.hoja ? ` de la hoja ${cs[0].hoja}` : '';
+      return cs.length ? `${rango(cs)}${hoja}` : '';
+    };
+    for (const p of out)
+      for (const b of p.bloques) {
+        const otras = out.filter((q) => q !== p && q.bloques.includes(b)).map((q) => describir(q, b)).filter(Boolean);
+        if (otras.length) (p.partido ??= []).push({ bloque: b, aqui: describir(p, b), otras });
+      }
     return out;
   }
 

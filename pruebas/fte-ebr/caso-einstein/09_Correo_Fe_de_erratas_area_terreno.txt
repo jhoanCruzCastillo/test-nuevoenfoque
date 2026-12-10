@@ -1,0 +1,18 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE EBR (no es un documento oficial)
+
+De: Ing. Raúl Ernesto Paredes Gamarra (especialista en topografía de la UGEO - PRONIED, ficticio)
+Para: Arq. Sandra Patricia Olivares Huertas - Unidad Gerencial de Estudios y Obras
+Fecha: 04/11/2026
+Asunto: FE DE ERRATAS - área del terreno en el diagnóstico de infraestructura (archivo 07)
+
+Arquitecta, buenos días:
+
+En el informe "Diagnóstico de la infraestructura, el terreno y los servicios" (archivo 07), punto 2, el área del
+terreno según el levantamiento topográfico dice 6,542.09 m2. Es un error de digitación: el área
+correcta del levantamiento es 6,524.09 m2, como figura en el plano perimétrico firmado.
+El área útil (6,413.04 m2) y el perímetro (328.80 m) están bien.
+
+Por favor usen 6,524.09 m2 en la ficha.
+
+Saludos,
+Raúl Paredes

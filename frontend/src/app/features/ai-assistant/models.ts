@@ -224,11 +224,13 @@ export interface Propuesta {
   /** Numerales sin datos en los archivos, con la celda donde empiezan (para ir a ella). */
   sinDatos: ({ id: string; titulo: string; hoja?: string; celda?: string } & Partial<CeldaGeo>)[];
   avisos?: string[];
+  /** Montos que el documento da en % de una base que la ficha aún no tiene: se escriben en una segunda vuelta. */
+  esperan?: string[];
   /** Totales que declaran los documentos frente a los que calcula la ficha. */
   cuadres?: Cuadre[];
 }
 
-export type Pestana = 'guia' | 'chat' | 'archivos' | 'revision';
+export type Pestana = 'guia' | 'chat' | 'archivos' | 'revision' | 'analisis';
 
 // ---- Revisión del estado de la ficha (GET /api/files/:id/llenado/revision)
 
@@ -360,6 +362,22 @@ export interface Busqueda {
   filas: number;
   conDatos: string[];
   fallas: string[];
+  /**
+   * Qué quedó por llenar tras la búsqueda, según la propuesta de llenado (lo que la IA leyó puede estar ya
+   * escrito en la ficha): ver backend/llenado/hallazgos.mjs.
+   */
+  pendientes?: {
+    /** Datos por llenar del punto que se buscó. */
+    punto: number;
+    /** Datos por llenar que la búsqueda trajo para otros lugares de la ficha. */
+    otros: number;
+    nuevos: number;
+    distintos: number;
+    /** Grupos de la pantalla de llenado donde están (primero los del punto). */
+    secciones: string[];
+    /** Campos que la búsqueda leyó y la ficha ya tiene con ese valor. */
+    yaEscritos: number;
+  };
 }
 
 type LugarEfecto = { hoja: string; celda: string; rotulo: string };
@@ -425,8 +443,8 @@ export interface Arreglo {
   texto: string;
   /** Ajuste calculado listo para aplicar. */
   ajuste?: Extract<Ajuste, { tipo: 'directo' | 'probar' }>;
-  /** La búsqueda trajo datos: se pueden ver en el llenado. */
-  verLlenado?: boolean;
+  /** La búsqueda dejó datos por llenar: en qué pestaña y en qué grupos del llenado están. */
+  llenado?: { filtro: 'todos' | 'nuevos' | 'reemplazos'; secciones: string[] };
   /** Propuesta de la IA, con las celdas ya aplicadas. */
   ia?: AjusteIA;
   aplicadas?: string[];
@@ -438,3 +456,102 @@ export interface Arreglo {
 }
 
 export type AccionArreglo = 'buscar' | 'ajustar' | 'ia';
+
+// ---- Análisis de la ficha (GET/POST /api/files/:id/llenado/analisis): ver backend/llenado/analisis.mjs
+
+/** Guía de la IA para resolver una observación, hecha con el instructivo, los documentos y los archivos. */
+export interface GuiaAnalisis {
+  resumen: string;
+  pasos: string[];
+  /** Dónde se consigue el dato si no está en la ficha ni en los archivos. */
+  fuente: string;
+  /** Documentos de la biblioteca que se le dieron a la IA (se pueden abrir). */
+  fuentes: Fuente[];
+}
+
+/**
+ * Algo que hay que resolver en la ficha. Las de la revisión (falta, error, aviso) traen además sus campos
+ * (entradas, decisiones, tipo…) y usan sus mismas correcciones.
+ *   archivo: un archivo no se pudo leer o analizar · falta: numeral sin llenar · error / aviso: de la revisión
+ *   cuadre: un total no cuadra con el documento · distinto: la ficha y un archivo dicen cosas distintas
+ */
+export interface PuntoAnalisis extends LugarRevision, Partial<Pick<Observacion, 'tipo' | 'entradas' | 'decisiones' | 'consecuencias' | 'camino'>> {
+  id: string;
+  clase: 'archivo' | 'falta' | 'error' | 'aviso' | 'cuadre' | 'distinto' | 'alcance';
+  mensaje: string;
+  /** Cambia si cambia lo que dice la observación (para guardar una decisión sobre ella). */
+  firma: string;
+  /** Orden en que conviene resolverla (1 = primero) y las que conviene resolver antes. */
+  paso: number;
+  antes: string[];
+  /** Datos de los archivos listos para llenar en este punto, según la propuesta de llenado. */
+  enArchivos?: { datos: number; nuevos: number; distintos: number; secciones: string[] };
+  guia: GuiaAnalisis | null;
+  /** La observación cambió desde que la IA escribió la guía. */
+  guiaAnterior: boolean;
+  /** Ajuste calculado con las fórmulas (controles del formato). */
+  ajuste: Ajuste | null;
+  /** El usuario decidió dejar la ficha como está. */
+  descartada: boolean;
+  /** archivo: id del adjunto · distinto: id del campo propuesto · cuadre: de dónde sale el total. */
+  archivo?: string;
+  campo?: string;
+  fuente?: FuenteDato | null;
+  campos?: number;
+  tabla?: boolean;
+  /** alcance: lo que hay que escribir en la ficha para que concuerde con el proyecto, y de dónde sale. */
+  accion?: { tipo: 'quitar' | 'marcar'; hoja: string; celda: string; valor: string };
+  alcance?: { opcion: string; archivo: string | null; adjunto: string | null; cita: string; motivo: string };
+  /** No aplica al proyecto según su alcance (análisis profundo): no cuenta como pendiente. */
+  fueraDeAlcance?: { opcion: string; motivo: string; por: string | null } | null;
+  /** La IA sugiere (análisis profundo) que no aplica al proyecto: decide el usuario. */
+  noAplica?: { motivo: string; fuente: string } | null;
+}
+
+export interface OpcionAlcance {
+  id: string;
+  nombre: string;
+  atiende: 'si' | 'no' | 'sin-datos';
+  archivo: string | null;
+  adjunto: string | null;
+  cita: string;
+  motivo: string;
+}
+
+export interface VeredictoFicha {
+  estado: 'lista' | 'casi' | 'no-lista';
+  titulo: string;
+  resumen: string;
+  bloqueantes: { id: string | null; numeral: string; motivo: string }[];
+  hallazgos: { numeral: string; titulo: string; detalle: string; accion: string; fuente: string }[];
+  recomendaciones: string[];
+  fuentes: Fuente[];
+  duras: number;
+}
+
+/** Último análisis profundo: el alcance del proyecto y el veredicto de la IA. */
+export interface AnalisisProfundo {
+  generado: string | null;
+  alcance: { id: string; numeral: string; resumen: string; opciones: OpcionAlcance[] }[];
+  veredicto: VeredictoFicha | null;
+  /** false: la ficha cambió desde el veredicto (otras observaciones pendientes). */
+  vigente: boolean;
+  archivosCambiaron: boolean;
+  error: string | null;
+}
+
+export interface AnalisisFicha {
+  estado: 'nunca' | 'analizando' | 'listo';
+  progreso?: { paso: string; hechos: number; total: number };
+  modo?: 'rapido' | 'profundo';
+  error?: string;
+  /** Cuándo se hizo el último análisis completo (con IA) y cuándo se comprobó la ficha. */
+  generado: string | null;
+  revisado: string;
+  ia: boolean;
+  observaciones: PuntoAnalisis[];
+  /** Estaban en el último análisis y ya no: se resolvieron. */
+  resueltas: { id: string; clase: PuntoAnalisis['clase']; numeral: string; titulo: string; mensaje: string }[];
+  resumen: { pendientes: number; descartadas: number; fueraDeAlcance?: number; sinGuia: number; nuevos: number; archivos: number; campos: number; llenos: number };
+  profundo?: AnalisisProfundo | null;
+}

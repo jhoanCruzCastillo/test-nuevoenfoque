@@ -24,6 +24,11 @@ from openpyxl.utils import column_index_from_string, get_column_letter
 warnings.filterwarnings('ignore')
 
 SALIDA = Path(__file__).resolve().parent
+EXTRA_CAMPOS = {
+    'A2!J728': {'porcentajeDe': 'J745'},
+    'A2!K728': {'porcentajeDe': 'J760'},
+    'A2!M728': {'porcentajeDe': 'J776'},
+}
 XLSX = SALIDA.parent.parent / 'fuentes/minedu/1_FORMATO_FTE_EBR_MINEDU_2.xlsx'
 
 ENTERO0 = {'tipo': 'numero', 'detalle': 'Número entero ≥ 0'}
@@ -82,6 +87,11 @@ def main():
                 {'id': 'A2.1', 'titulo': 'Edificaciones de la propuesta', 'campos': [
                     ('O19', 'Número de edificaciones (pabellones o bloques) de la propuesta', {'tipo': 'numero', 'detalle': 'Número entero entre 1 y 20'}),
                 ]},
+                # Paso 4: si las aulas de la propuesta no son las de la demanda estimada (N581:N583 dice
+                # «Incrementar…» o «Eliminar…»), el formato pide justificar la variación en este recuadro.
+                {'id': 'A2.4', 'titulo': 'Aulas de la propuesta frente a la demanda estimada', 'campos': [
+                    ('E588', 'Justificación de la variación entre las aulas de la demanda estimada y las de la propuesta técnica', None),
+                ]},
                 {'id': 'A2.5', 'titulo': 'Resumen de obras exteriores (una fila por activo)',
                  'filas': [('D', 599, 603, 'N° de piso · {J}', ENTERO0),
                            ('E', 599, 604, 'Naturaleza de acción · {J}', NATURALEZA),
@@ -128,6 +138,7 @@ def main():
                               ('L', 'Niveles educativos', NIVELES), ('M', 'Costo unitario directo (S/)', NUM0)]},
                 {'id': 'A2.otros', 'titulo': 'Costos de inversión de otros factores productivos', 'filaIni': 786, 'filaFin': 788,
                  'clave': ['E'],
+                 'nota': 'Inversiones que no son infraestructura, mobiliario ni equipo (intangibles): capacitación, gestión del riesgo, plan de mantenimiento, estudios u otros que el proyecto justifique. Una fila por concepto, con su monto a precios de mercado (incluye IGV).',
                  'columnas': [('E', 'Descripción', None), ('H', 'Monto total a precios de mercado (S/)', NUM0)]},
             ],
         },
@@ -226,6 +237,11 @@ def main():
         total_tablas += len(hoja_out['tablas'])
         salida['hojas'].append(hoja_out)
 
+    # Datos extra de algunos campos (ver propuesta.mjs, enMonto): el documento suele dar los gastos generales
+    # como un % del costo directo y la celda pide el monto; porcentajeDe es esa celda base.
+    for h in salida['hojas']:
+        for c in h['campos']:
+            c.update(EXTRA_CAMPOS.get(c['id'], {}))
     (SALIDA / 'anexos.json').write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'anexos: {len(salida["hojas"])} hojas · {total_campos} campos fijos · {total_tablas} tablas')
     for h in salida['hojas']:

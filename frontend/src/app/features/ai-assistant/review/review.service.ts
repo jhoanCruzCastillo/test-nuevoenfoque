@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { saveAndWait, writeCells } from '../collabora/cell-writer';
+import { CellWrite, saveAndWait, writeCells } from '../collabora/cell-writer';
 import { EditorBridge } from '../collabora/editor-bridge';
 import { AttachmentsService } from '../files/attachments.service';
 import { FillService } from '../fill/fill.service';
-import { AccionArreglo, Ajuste, AjusteIA, Arreglo, Busqueda, EntradaRevision, LugarRevision, Observacion, Revision } from '../models';
+import { AccionArreglo, Ajuste, AjusteIA, Arreglo, Busqueda, EntradaRevision, LugarRevision, Revision } from '../models';
 
 /**
  * Revisión del estado de la ficha abierta: qué numerales faltan y qué errores u observaciones hay, y cómo
@@ -25,6 +25,12 @@ export class ReviewService {
   readonly current = this.result.asReadonly();
   readonly errores = computed(() => this.current()?.errores.filter((e) => e.nivel === 'error') ?? []);
   readonly avisos = computed(() => this.current()?.errores.filter((e) => e.nivel !== 'error') ?? []);
+
+  /**
+   * Cuenta las búsquedas en los archivos que terminaron: lo que encuentran cambia la propuesta de llenado en
+   * el servidor, y quien muestra algo armado con ella (el análisis de la ficha) se vuelve a comprobar.
+   */
+  readonly searches = signal(0);
 
   /** Correcciones de cada punto (clave: ver key()), una por acción: buscar, ajustar, proponer con IA. */
   readonly fixes = signal<Record<string, Partial<Record<AccionArreglo, Arreglo>>>>({});
@@ -49,13 +55,24 @@ export class ReviewService {
     this.fixes.update((m) => ({ ...m, [k]: { ...m[k], [accion]: a } }));
   }
 
+  /** Escribe en la ficha abierta; devuelve el motivo si Collabora no lo aceptó (hoja cerrada por inactividad). */
+  private async escribir(items: CellWrite[]): Promise<string | null> {
+    try {
+      await writeCells(this.bridge, items);
+      return null;
+    } catch (e) {
+      return (e as Error).message || 'No se pudo escribir en la ficha.';
+    }
+  }
+
   private url(sufijo: string) {
     return `/api/files/${encodeURIComponent(this.attachments.excelId ?? '')}/llenado/${sufijo}`;
   }
 
   /**
    * Tipo 1: vuelve a leer los archivos solo para el numeral de este punto, con lo que marca la revisión
-   * como motivo. Lo nuevo entra en la propuesta de llenado (nada se escribe en la ficha).
+   * como motivo. Lo nuevo entra en la propuesta de llenado (nada se escribe en la ficha) y el mensaje dice
+   * qué quedó por llenar, no cuánto leyó la IA.
    */
   async search(p: LugarRevision & { mensaje?: string; entradas?: EntradaRevision[] }) {
     if (!this.attachments.excelId) return;
@@ -73,27 +90,52 @@ export class ReviewService {
           entradas: (p.entradas ?? []).map((e) => ({ hoja: e.hoja, celda: e.celda, nombre: e.nombre, filaRotulo: e.filaRotulo ?? null, valor: e.valor, falta: !!e.falta })),
         }),
       );
-      const n = r.datos + r.filas;
+      // Lo encontrado ya está en la propuesta del servidor, pero no en la que tiene la pantalla: se vuelve a
+      // cargar antes de decir nada, para que «Ver en el llenado», la pestaña Nuevos y los contadores lo
+      // muestren sin recargar la página.
+      await this.fill.load();
+      this.searches.update((n) => n + 1);
+      // Lo que la IA leyó (r.datos, r.filas) no es lo que queda por llenar: un dato leído puede estar ya escrito
+      // en la ficha o ser de otro lugar. Lo que se le dice al usuario sale de la propuesta de llenado
+      // (r.pendientes), que es lo que verá si abre el llenado.
+      const leidos = r.datos + r.filas;
+      const q = r.pendientes ?? { punto: 0, otros: leidos, nuevos: leidos, distintos: 0, secciones: [], yaEscritos: 0 };
+      const porLlenar = q.punto + q.otros;
+      const datos = (n: number) => `${n} dato${n === 1 ? '' : 's'}`;
       // Un archivo que falla (la IA respondió algo ilegible o se cortó) no es definitivo: volver a buscar lo
       // reintenta, y lo que ya se encontró se conserva.
       const fallas = r.fallas.length
         ? ` No se pudo leer ${r.fallas.join(', ')} esta vez: pulsa "Volver a buscar" para intentarlo de nuevo.`
         : '';
+      const cierre = r.fallas.length ? '.' + fallas : ': tendrás que llenarlo tú.';
       if (!r.archivos) this.setFix(p, 'buscar', { estado: 'listo', texto: 'No hay archivos analizados. Súbelos en la pestaña Archivos.' });
-      else if (!n)
+      else if (porLlenar) {
+        const aqui = q.punto
+          ? `Hay ${datos(q.punto)} por llenar aquí${q.otros ? ` y ${q.otros} más para otras partes de la ficha` : ''}`
+          : `No encontré datos para esto, pero sí ${datos(q.otros)} para otras partes de la ficha`;
+        const reemplazan = !q.distintos
+          ? ''
+          : q.distintos === porLlenar
+            ? ` ${porLlenar === 1 ? 'Reemplazaría un valor' : 'Reemplazarían valores'} que ya ${porLlenar === 1 ? 'está escrito' : 'están escritos'}: ${porLlenar === 1 ? 'viene' : 'vienen'} sin marcar.`
+            : ` ${q.distintos === 1 ? 'Uno reemplazaría' : `${q.distintos} reemplazarían`} un valor ya escrito (sin marcar).`;
+        this.setFix(p, 'buscar', {
+          estado: 'listo',
+          texto: `Busqué en ${this.donde(r.bloques)}. ${aqui}: ${porLlenar === 1 ? 'revísalo' : 'revísalos'} en el llenado.${reemplazan}${fallas}`,
+          llenado: { filtro: !q.distintos ? 'nuevos' : !q.nuevos ? 'reemplazos' : 'todos', secciones: q.secciones },
+        });
+      } else if (leidos)
+        // La IA leyó datos, pero ninguno queda por llenar: ya están en la ficha (o no sirven para estas celdas).
         this.setFix(p, 'buscar', {
           estado: 'listo',
           texto:
-            `Revisé ${r.archivos} archivo(s) en ${this.donde(r.bloques)} y no encontré datos nuevos para esto` +
-            (r.fallas.length ? '.' + fallas : ': tendrás que llenarlo tú.'),
+            `Revisé ${r.archivos} archivo(s) en ${this.donde(r.bloques)}. Lo que traen de ahí ` +
+            (q.yaEscritos ? `ya está escrito en la ficha (${datos(q.yaEscritos)} ${q.yaEscritos === 1 ? 'coincide' : 'coinciden'})` : 'no sirve para estas celdas') +
+            `, y ninguno trae lo que falta aquí${cierre}`,
         });
       else
         this.setFix(p, 'buscar', {
           estado: 'listo',
-          texto:
-            `Busqué en ${this.donde(r.bloques)}. Encontré ${r.datos ? `${r.datos} dato(s)` : ''}${r.datos && r.filas ? ' y ' : ''}${r.filas ? `${r.filas} fila(s) de tabla` : ''} en ${r.conDatos.join(', ')}.` +
-            fallas,
-          verLlenado: true,
+          texto: `Revisé ${r.archivos} archivo(s) en ${this.donde(r.bloques)} y no encontré datos nuevos para esto${cierre}`,
         });
     } catch (e: any) {
       this.setFix(p, 'buscar', { estado: 'error', texto: e?.error?.error ?? 'No se pudo buscar en los archivos.' });
@@ -107,27 +149,31 @@ export class ReviewService {
     return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : (xs[0] ?? 'tus archivos');
   }
 
+  /** Muestra en el punto un ajuste ya calculado (el que pide proposeFix o el que trae el análisis de la ficha). */
+  setAdjust(o: LugarRevision, a: Ajuste) {
+    if (a.tipo === 'ninguno') this.setFix(o, 'ajustar', { estado: 'listo', texto: a.motivo, diagnostico: a.diagnostico, pendientes: a.pendientes });
+    else if (a.tipo === 'directo')
+      this.setFix(o, 'ajustar', { estado: 'listo', texto: `${a.motivo} Propuesta: poner ${a.valor.toLocaleString('es-PE')} en ${a.celda}.`, ajuste: a });
+    else
+      this.setFix(o, 'ajustar', {
+        estado: 'listo',
+        texto: `${a.motivo} Puedo probar a mover un céntimo ${a.candidatos.map((c) => `${c.celda}${c.nombre ? ` (${c.nombre})` : ''}`).join(' o ')} hasta que cuadre.`,
+        ajuste: a,
+      });
+  }
+
   /** Tipo 2: pide al servidor el ajuste que haría cuadrar este control del formato. */
-  async proposeFix(o: Observacion) {
+  async proposeFix(o: LugarRevision) {
     this.setFix(o, 'ajustar', { estado: 'trabajando', texto: 'Calculando el ajuste…' });
     try {
-      const a = await firstValueFrom(this.http.get<Ajuste>(this.url(`ajuste?hoja=${encodeURIComponent(o.hoja)}&celda=${encodeURIComponent(o.celda)}`)));
-      if (a.tipo === 'ninguno') this.setFix(o, 'ajustar', { estado: 'listo', texto: a.motivo, diagnostico: a.diagnostico, pendientes: a.pendientes });
-      else if (a.tipo === 'directo')
-        this.setFix(o, 'ajustar', { estado: 'listo', texto: `${a.motivo} Propuesta: poner ${a.valor.toLocaleString('es-PE')} en ${a.celda}.`, ajuste: a });
-      else
-        this.setFix(o, 'ajustar', {
-          estado: 'listo',
-          texto: `${a.motivo} Puedo probar a mover un céntimo ${a.candidatos.map((c) => `${c.celda}${c.nombre ? ` (${c.nombre})` : ''}`).join(' o ')} hasta que cuadre.`,
-          ajuste: a,
-        });
+      this.setAdjust(o, await firstValueFrom(this.http.get<Ajuste>(this.url(`ajuste?hoja=${encodeURIComponent(o.hoja)}&celda=${encodeURIComponent(o.celda)}`))));
     } catch (e: any) {
       this.setFix(o, 'ajustar', { estado: 'error', texto: e?.error?.error ?? 'No se pudo calcular el ajuste.' });
     }
   }
 
   /** Pide a la IA que explique el control y proponga cambios con su razón (no escribe nada). */
-  async proposeWithAI(o: Observacion) {
+  async proposeWithAI(o: LugarRevision & { mensaje?: string }) {
     this.setFix(o, 'ia', { estado: 'trabajando', texto: 'La IA está revisando de qué depende este control…' });
     try {
       const r = await firstValueFrom(this.http.post<AjusteIA>(this.url('ajuste-ia'), { hoja: o.hoja, celda: o.celda, mensaje: o.mensaje }));
@@ -143,17 +189,18 @@ export class ReviewService {
   }
 
   /** Escribe en la ficha abierta los cambios elegidos de la propuesta de la IA (Ctrl+Z los deshace). */
-  async applyAI(o: Observacion, celdas?: string[]) {
+  async applyAI(o: LugarRevision, celdas?: string[]) {
     const f = this.fix(o, 'ia');
     if (!f?.ia || !this.bridge.ready()) return;
     const hechas = new Set(f.aplicadas ?? []);
     const items = f.ia.propuestas.filter((p) => !hechas.has(`${p.hoja}!${p.celda}`) && (!celdas || celdas.includes(`${p.hoja}!${p.celda}`)));
     if (!items.length) return;
     this.setFix(o, 'ia', { ...f, estado: 'trabajando' });
-    await writeCells(
-      this.bridge,
-      items.map((p) => ({ hoja: p.hoja, celda: p.celda, valor: p.valor })),
-    );
+    const fallo = await this.escribir(items.map((p) => ({ hoja: p.hoja, celda: p.celda, valor: p.valor })));
+    if (fallo) {
+      this.setFix(o, 'ia', { ...f, estado: 'error', texto: fallo });
+      return;
+    }
     this.setFix(o, 'ia', { ...f, estado: 'listo', aplicadas: [...hechas, ...items.map((p) => `${p.hoja}!${p.celda}`)] });
     await this.run();
   }
@@ -162,7 +209,7 @@ export class ReviewService {
    * Escribe en la ficha abierta el texto que justifica un control que no puede cuadrar. Si el comentario ya
    * tiene texto, se agrega al final (Ctrl+Z lo deshace).
    */
-  async applyJustification(o: Observacion) {
+  async applyJustification(o: LugarRevision) {
     const f = this.fix(o, 'ajustar');
     const j = f?.diagnostico?.justificacion;
     if (!f || !j || f.justificada || !this.bridge.ready()) return;
@@ -172,17 +219,25 @@ export class ReviewService {
       return;
     }
     this.setFix(o, 'ajustar', { ...f, estado: 'trabajando' });
-    await writeCells(this.bridge, [{ hoja: j.hoja, celda: j.celda, valor: previo ? `${previo} ${j.texto}` : j.texto }]);
+    const fallo = await this.escribir([{ hoja: j.hoja, celda: j.celda, valor: previo ? `${previo} ${j.texto}` : j.texto }]);
+    if (fallo) {
+      this.setFix(o, 'ajustar', { ...f, estado: 'error', texto: fallo });
+      return;
+    }
     this.setFix(o, 'ajustar', { ...f, estado: 'listo', justificada: true });
   }
 
   /** Aplica el ajuste propuesto en la ficha abierta (se escribe como si se tecleara: Ctrl+Z lo deshace). */
-  async applyFix(o: Observacion) {
+  async applyFix(o: LugarRevision) {
     const a = this.fix(o, 'ajustar')?.ajuste;
     if (!a || !this.bridge.ready()) return;
     if (a.tipo === 'directo') {
       this.setFix(o, 'ajustar', { estado: 'trabajando', texto: `Escribiendo ${a.valor.toLocaleString('es-PE')} en ${a.celda}…` });
-      await writeCells(this.bridge, [{ hoja: a.hoja, celda: a.celda, valor: a.valor }]);
+      const fallo = await this.escribir([{ hoja: a.hoja, celda: a.celda, valor: a.valor }]);
+      if (fallo) {
+        this.setFix(o, 'ajustar', { estado: 'error', texto: fallo, ajuste: a });
+        return;
+      }
       this.setFix(o, 'ajustar', { estado: 'listo', texto: `Listo: ${a.celda} = ${a.valor.toLocaleString('es-PE')}. Puedes deshacerlo con Ctrl+Z.` });
       await this.run();
       return;
@@ -195,7 +250,11 @@ export class ReviewService {
         ),
       );
     const escribirYGuardar = async (hoja: string, celda: string, valor: number) => {
-      await writeCells(this.bridge, [{ hoja, celda, valor }]);
+      const fallo = await this.escribir([{ hoja, celda, valor }]);
+      if (fallo) {
+        this.setFix(o, 'ajustar', { estado: 'error', texto: fallo, ajuste: a });
+        return null;
+      }
       const desde = Date.now();
       await saveAndWait(this.bridge, 20_000);
       return leerControl(desde);
@@ -204,6 +263,7 @@ export class ReviewService {
       for (const v of c.pruebas) {
         this.setFix(o, 'ajustar', { estado: 'trabajando', texto: `Probando ${c.celda} = ${v.toLocaleString('es-PE')}…` });
         const r = await escribirYGuardar(c.hoja, c.celda, v);
+        if (!r) return;
         if (r.guardado && String(r.valor ?? '').trim() !== String(a.control.alerta ?? '').trim()) {
           this.setFix(o, 'ajustar', {
             estado: 'listo',
@@ -214,7 +274,7 @@ export class ReviewService {
         }
       }
       // Ese candidato no sirvió: vuelve a su valor original antes de probar el siguiente.
-      await escribirYGuardar(c.hoja, c.celda, c.actual);
+      if (!(await escribirYGuardar(c.hoja, c.celda, c.actual))) return;
     }
     this.setFix(o, 'ajustar', {
       estado: 'listo',

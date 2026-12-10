@@ -1,0 +1,1957 @@
+{
+ "plantilla": "fte-ebr",
+ "caso": "Einstein (I.E. N° 1181 Albert Einstein, San Juan de Lurigancho)",
+ "celdas": {
+  "H100": "325221",
+  "L18": "MEJORAMIENTO",
+  "N20": "X",
+  "G31": "0105 Educación Secundaria",
+  "I39": "Gobierno Nacional",
+  "I40": {
+   "~": "Ministerio de Educación"
+  },
+  "I41": [
+   {
+    "~": "Programación Multianual"
+   },
+   {
+    "~": "OPMI"
+   }
+  ],
+  "I42": {
+   "~": "Gustavo Adolfo Medina Salazar"
+  },
+  "I47": "Gobierno Nacional",
+  "I48": {
+   "~": "Ministerio de Educación"
+  },
+  "I49": {
+   "~": "Unidad Gerencial de Estudios y Obras"
+  },
+  "I50": {
+   "~": "Sandra Patricia Olivares Huertas"
+  },
+  "I55": "Gobierno Nacional",
+  "I56": {
+   "~": "Ministerio de Educación"
+  },
+  "I57": [
+   {
+    "~": "Programa Nacional de Infraestructura Educativa"
+   },
+   {
+    "~": "PRONIED"
+   }
+  ],
+  "I58": {
+   "~": "Ricardo Manuel Castañeda Ibarra"
+  },
+  "I63": [
+   {
+    "~": "1253"
+   },
+   {
+    "~": "Programa Nacional de Infraestructura Educativa"
+   },
+   {
+    "~": "PRONIED"
+   }
+  ],
+  "K71": "X",
+  "K72": "X",
+  "K73": "X",
+  "P70": "X",
+  "I81": "Nacional",
+  "L81": 2024,
+  "M81": [
+   89.75,
+   0.8975
+  ],
+  "O81": 1,
+  "I82": "Nacional",
+  "L82": 2024,
+  "M82": [
+   84.48,
+   0.8448
+  ],
+  "O82": 1,
+  "I83": "Nacional",
+  "L83": 2024,
+  "M83": [
+   89.54,
+   0.8954
+  ],
+  "O83": 2,
+  "L106": "Sí",
+  "K118": 212,
+  "L118": "Sí",
+  "K119": 212,
+  "L119": "Sí",
+  "K120": 212,
+  "L120": "Sí",
+  "K121": 212,
+  "L121": "Sí",
+  "N144": {
+   "~": "Las Flores de Primavera"
+  },
+  "N145": {
+   "~": "Canto Chico"
+  },
+  "N146": {
+   "~": "15 de Enero"
+  },
+  "D152": "*",
+  "F161": "*",
+  "E178": "Sí",
+  "G178": "Sí",
+  "E179": "Sí",
+  "G179": "Sí",
+  "E180": "Sí",
+  "G180": "Sí",
+  "E181": "Sí",
+  "G181": "Sí",
+  "E182": "Sí",
+  "G182": "Sí",
+  "E183": "Sí",
+  "G183": "Sí",
+  "E184": "Sí",
+  "G184": "Sí",
+  "E185": "Sí",
+  "G185": "No",
+  "K185": "Sí",
+  "M185": "(1) Balón de Gas",
+  "F203": "Sí",
+  "L203": 6524.09,
+  "N203": 6413.04,
+  "P203": [
+   328.8,
+   {
+    "~": "328.8"
+   }
+  ],
+  "F209": "Sí",
+  "L212": 280762.3,
+  "O212": 8672078.77,
+  "F216": "(1) Si cuenta - completo",
+  "F222": "(2) Irregular",
+  "M219": "X",
+  "F231": "SI",
+  "L232": "X",
+  "F237": 2.5,
+  "H241": {
+   "~": "Hugo César Llanos Ferrer"
+  },
+  "P241": {
+   "~": "98745"
+  },
+  "F251": "*",
+  "F275": "*",
+  "F276": "*",
+  "F277": "*",
+  "F331": "*",
+  "F332": "*",
+  "G289": 18,
+  "I289": 0,
+  "O289": 18,
+  "G290": 1,
+  "I290": 0,
+  "O290": 1,
+  "G292": 1,
+  "I292": 0,
+  "O292": 1,
+  "G294": 1,
+  "I294": 0,
+  "O294": 1,
+  "G296": 15,
+  "I296": 0,
+  "O296": 15,
+  "G298": 1,
+  "I298": 0,
+  "O298": 1,
+  "G303": 4,
+  "I303": 0,
+  "O303": 4,
+  "G304": 1,
+  "I304": 0,
+  "O304": 1,
+  "G306": 3,
+  "I306": 0,
+  "O306": 3,
+  "G308": 10,
+  "I308": 0,
+  "O308": 6,
+  "M308": 4,
+  "G321": "Sí",
+  "I321": "Sí",
+  "G322": "No",
+  "I322": "No",
+  "G323": "Sí",
+  "I323": "Sí",
+  "G324": "No",
+  "I324": "Sí",
+  "G325": "Sí",
+  "I325": "Sí",
+  "G326": "Sí",
+  "I326": "Sí",
+  "O323": "X",
+  "K324": "X",
+  "E339": "Sí",
+  "F339": "Alto",
+  "G339": "Sí",
+  "K339": "No",
+  "L339": "Sí",
+  "H339": 2007,
+  "E348": "Sí",
+  "F348": "Medio",
+  "G348": "No",
+  "K348": "No",
+  "L348": "Sí",
+  "E349": "Sí",
+  "F349": "Bajo",
+  "G349": "No",
+  "K349": "No",
+  "L349": "Sí",
+  "E355": "Sí",
+  "F355": "Alto",
+  "G355": "Sí",
+  "K355": "Sí",
+  "L355": "Sí",
+  "E340": "No",
+  "E341": "No",
+  "E342": "No",
+  "E351": "No",
+  "Q349": "No",
+  "H364": "Sí",
+  "F372": "Sí",
+  "K372": {
+   "~": "Lima"
+  },
+  "M372": 6936.63,
+  "F380": 6524.09,
+  "M380": "No",
+  "O380": "Sí",
+  "F387": "Sí",
+  "H387": 1501320051,
+  "K387": "No",
+  "E401": "Sí",
+  "I401": "Sí",
+  "K401": "No",
+  "E410": "No",
+  "H410": "Sí",
+  "I410": "Sí",
+  "K410": {
+   "~": "rectificaci"
+  },
+  "L410": "Sí",
+  "M410": "DISAFIL",
+  "N410": "No",
+  "P410": "Sí",
+  "D428": "Sí",
+  "G433": "Sí",
+  "G435": "Sí",
+  "D442": {
+   "~": "Estudiantes"
+  },
+  "F442": "Local",
+  "G442": {
+   "~": "1181"
+  },
+  "I442": "Beneficiario",
+  "L442": "*",
+  "N442": "*",
+  "D443": {
+   "~": "APAFA"
+  },
+  "F443": "Local",
+  "G443": {
+   "~": "APAFA"
+  },
+  "I443": "Cooperante",
+  "L443": "*",
+  "N443": "*",
+  "D444": {
+   "~": "UGEL 05"
+  },
+  "F444": "Local",
+  "G444": {
+   "~": "Lima Metropolitana"
+  },
+  "I444": "Cooperante",
+  "L444": "*",
+  "N444": "*",
+  "D445": {
+   "~": "PRONIED"
+  },
+  "F445": "Nacional",
+  "G445": [
+   {
+    "~": "Ministerio de Educación"
+   },
+   {
+    "~": "MINEDU"
+   }
+  ],
+  "I445": "Cooperante",
+  "L445": "*",
+  "N445": "*",
+  "G457": "X",
+  "G458": "X",
+  "G459": "X",
+  "O457": "X",
+  "O458": "X",
+  "G473": "X",
+  "G474": "X",
+  "G475": "X",
+  "O473": "X",
+  "O474": "X",
+  "L489": 3,
+  "L490": 6,
+  "L491": 2,
+  "L496": 3,
+  "L497": 14,
+  "L498": 2,
+  "F510": "*",
+  "F513": "*",
+  "F516": "X",
+  "F517": "X",
+  "F518": "X",
+  "F519": "X",
+  "F520": {
+   "~": "CEBA"
+  },
+  "G554": 0,
+  "H554": 0,
+  "I554": 0,
+  "K554": 0,
+  "L554": 0,
+  "M554": 0,
+  "N554": 0,
+  "O554": 0,
+  "P554": 0,
+  "Q554": 0,
+  "G555": 112,
+  "H555": 113,
+  "I555": 113,
+  "K555": 114,
+  "L555": 114,
+  "M555": 115,
+  "N555": 115,
+  "O555": 116,
+  "P555": 116,
+  "Q555": 117,
+  "G557": 0,
+  "H557": 0,
+  "I557": 0,
+  "K557": 0,
+  "L557": 0,
+  "M557": 0,
+  "N557": 0,
+  "O557": 0,
+  "P557": 0,
+  "Q557": 0,
+  "G558": 110,
+  "H558": 111,
+  "I558": 111,
+  "K558": 112,
+  "L558": 112,
+  "M558": 113,
+  "N558": 113,
+  "O558": 114,
+  "P558": 114,
+  "Q558": 114,
+  "G560": 0,
+  "H560": 0,
+  "I560": 0,
+  "K560": 0,
+  "L560": 0,
+  "M560": 0,
+  "N560": 0,
+  "O560": 0,
+  "P560": 0,
+  "Q560": 0,
+  "G561": 109,
+  "H561": 110,
+  "I561": 110,
+  "K561": 111,
+  "L561": 111,
+  "M561": 112,
+  "N561": 112,
+  "O561": 113,
+  "P561": 113,
+  "Q561": 113,
+  "G563": 0,
+  "H563": 0,
+  "I563": 0,
+  "K563": 0,
+  "L563": 0,
+  "M563": 0,
+  "N563": 0,
+  "O563": 0,
+  "P563": 0,
+  "Q563": 0,
+  "G564": 108,
+  "H564": 109,
+  "I564": 109,
+  "K564": 110,
+  "L564": 110,
+  "M564": 111,
+  "N564": 111,
+  "O564": 112,
+  "P564": 112,
+  "Q564": 112,
+  "G566": 0,
+  "H566": 0,
+  "I566": 0,
+  "K566": 0,
+  "L566": 0,
+  "M566": 0,
+  "N566": 0,
+  "O566": 0,
+  "P566": 0,
+  "Q566": 0,
+  "G567": 106,
+  "H567": 107,
+  "I567": 107,
+  "K567": 108,
+  "L567": 108,
+  "M567": 109,
+  "N567": 109,
+  "O567": 109,
+  "P567": 110,
+  "Q567": 110,
+  "G569": 0,
+  "H569": 0,
+  "I569": 0,
+  "K569": 0,
+  "L569": 0,
+  "M569": 0,
+  "N569": 0,
+  "O569": 0,
+  "P569": 0,
+  "Q569": 0,
+  "G570": 105,
+  "H570": 106,
+  "I570": 106,
+  "K570": 107,
+  "L570": 107,
+  "M570": 108,
+  "N570": 108,
+  "O570": 108,
+  "P570": 109,
+  "Q570": 109,
+  "G579": 0,
+  "H579": 0,
+  "I579": 0,
+  "K579": 0,
+  "L579": 0,
+  "M579": 0,
+  "N579": 0,
+  "O579": 0,
+  "P579": 0,
+  "Q579": 0,
+  "G580": 113,
+  "H580": 114,
+  "I580": 114,
+  "K580": 115,
+  "L580": 115,
+  "M580": 116,
+  "N580": 116,
+  "O580": 117,
+  "P580": 117,
+  "Q580": 118,
+  "G582": 0,
+  "H582": 0,
+  "I582": 0,
+  "K582": 0,
+  "L582": 0,
+  "M582": 0,
+  "N582": 0,
+  "O582": 0,
+  "P582": 0,
+  "Q582": 0,
+  "G583": 110,
+  "H583": 111,
+  "I583": 111,
+  "K583": 112,
+  "L583": 112,
+  "M583": 113,
+  "N583": 113,
+  "O583": 114,
+  "P583": 114,
+  "Q583": 114,
+  "G585": 0,
+  "H585": 0,
+  "I585": 0,
+  "K585": 0,
+  "L585": 0,
+  "M585": 0,
+  "N585": 0,
+  "O585": 0,
+  "P585": 0,
+  "Q585": 0,
+  "G586": 108,
+  "H586": 109,
+  "I586": 109,
+  "K586": 110,
+  "L586": 110,
+  "M586": 111,
+  "N586": 111,
+  "O586": 112,
+  "P586": 112,
+  "Q586": 112,
+  "G588": 0,
+  "H588": 0,
+  "I588": 0,
+  "K588": 0,
+  "L588": 0,
+  "M588": 0,
+  "N588": 0,
+  "O588": 0,
+  "P588": 0,
+  "Q588": 0,
+  "G589": 106,
+  "H589": 107,
+  "I589": 107,
+  "K589": 108,
+  "L589": 108,
+  "M589": 109,
+  "N589": 109,
+  "O589": 109,
+  "P589": 110,
+  "Q589": 110,
+  "G591": 0,
+  "H591": 0,
+  "I591": 0,
+  "K591": 0,
+  "L591": 0,
+  "M591": 0,
+  "N591": 0,
+  "O591": 0,
+  "P591": 0,
+  "Q591": 0,
+  "G592": 105,
+  "H592": 106,
+  "I592": 106,
+  "K592": 107,
+  "L592": 107,
+  "M592": 108,
+  "N592": 108,
+  "O592": 108,
+  "P592": 109,
+  "Q592": 109,
+  "H604": "Estudiantes",
+  "H605": "Estudiantes",
+  "H606": "Estudiantes",
+  "K606": 275,
+  "N606": 2750,
+  "H616": 0,
+  "I616": 30,
+  "L616": 24,
+  "M616": 30,
+  "F617": 542,
+  "H617": 0,
+  "I617": 30,
+  "L617": 20,
+  "M617": 30,
+  "F618": 275,
+  "H618": 0,
+  "I618": 30,
+  "L618": 10,
+  "M618": 30,
+  "E647": 0,
+  "E649": 30,
+  "E651": 2,
+  "G647": 0,
+  "G649": 30,
+  "G651": 2,
+  "I647": 0,
+  "I649": 30,
+  "I651": 2,
+  "L647": 0,
+  "L649": 30,
+  "L651": 2,
+  "N647": 0,
+  "N649": 30,
+  "N651": 2,
+  "P647": 0,
+  "P649": 30,
+  "P651": 2,
+  "E661": 0,
+  "E663": 30,
+  "E665": 2,
+  "G661": 0,
+  "G663": 30,
+  "G665": 2,
+  "I661": 0,
+  "I663": 30,
+  "I665": 2,
+  "L661": 0,
+  "L663": 30,
+  "L665": 2,
+  "N661": 0,
+  "N663": 30,
+  "N665": 2,
+  "K801": 161577.41,
+  "K802": 371029.6,
+  "K803": 801902.68,
+  "K804": 23937.39,
+  "K812": 133271.44,
+  "H823": "trimestres",
+  "H824": 10,
+  "I872": "01/03/2030",
+  "I873": 10,
+  "G878": 2412600.0,
+  "H878": 2412600.0,
+  "I878": 2412600.0,
+  "K878": 2412600.0,
+  "L878": 2412600.0,
+  "M878": 2412600.0,
+  "N878": 2412600.0,
+  "O878": 2412600.0,
+  "P878": 2412600.0,
+  "Q878": 2412600.0,
+  "G879": 12800.0,
+  "H879": 12800.0,
+  "I879": 12800.0,
+  "K879": 12800.0,
+  "L879": 12800.0,
+  "M879": 12800.0,
+  "N879": 12800.0,
+  "O879": 12800.0,
+  "P879": 12800.0,
+  "Q879": 12800.0,
+  "G881": 2436900.0,
+  "H881": 2436900.0,
+  "I881": 2436900.0,
+  "K881": 2436900.0,
+  "L881": 2436900.0,
+  "M881": 2436900.0,
+  "N881": 2436900.0,
+  "O881": 2436900.0,
+  "P881": 2436900.0,
+  "Q881": 2436900.0,
+  "G882": 152862.16,
+  "H882": 152862.16,
+  "I882": 152862.16,
+  "K882": 152862.16,
+  "L882": 152862.16,
+  "M882": 152862.16,
+  "N882": 152862.16,
+  "O882": 152862.16,
+  "P882": 152862.16,
+  "Q882": 152862.16,
+  "E931": "Sí",
+  "F931": "Alto",
+  "G931": "Alto",
+  "H931": "Alto",
+  "P931": "Sí",
+  "E947": "Sí",
+  "F947": "Alto",
+  "G947": "Medio",
+  "H947": "Medio",
+  "P947": "Sí",
+  "K931": {
+   "~": "030"
+  },
+  "K947": {
+   "~": "aislamiento"
+  },
+  "M957": {
+   "~": "UGEL 05"
+  },
+  "C964": {
+   "~": "018-2026"
+  },
+  "G964": {
+   "~": "UGEL 05"
+  },
+  "K975": "X",
+  "M975": "X",
+  "K984": "X",
+  "K995": "X",
+  "F1022": "X",
+  "C1001": {
+   "~": "Carmen Rosa Villanueva Ticona"
+  },
+  "G1001": 41258963,
+  "N1001": "CAP 15872",
+  "C1002": {
+   "~": "Luis Alberto Quiroz Mendívil"
+  },
+  "G1002": 7418526,
+  "N1002": "CEP 08214",
+  "C1003": {
+   "~": "Diana Milagros Espinoza Rojas"
+  },
+  "G1003": 45896321,
+  "N1003": "CIP 142587",
+  "A1!B13": {
+   "~": "PRONIED"
+  },
+  "A1!B19": "15/09/2026",
+  "A1!I15": 0.1,
+  "A1!I17": 0.1,
+  "A1!I19": 0.18,
+  "A1!F26": 2729.5,
+  "A1!F27": 2729.5,
+  "A1!F29": 3038.5,
+  "A1!F32": 3069.4,
+  "A1!F33": 3038.5,
+  "A1!F35": 3038.5,
+  "A1!F36": 2729.5,
+  "A1!F37": 4058.2,
+  "A1!F39": 3038.5,
+  "A1!F40": 4892.5,
+  "A1!F41": 3069.4,
+  "A1!F42": 3069.4,
+  "A1!F44": 5150.0,
+  "A2!O19": 5,
+  "A2!J728": 481000.0,
+  "A2!J730": 0.1,
+  "A2!K728": 21500.0,
+  "A2!K730": 0.05,
+  "A2!M728": 48600.0,
+  "A2!M730": 0.1,
+  "A3!I41": 12,
+  "A3!I42": 10,
+  "A3!I44": 2,
+  "A3!I45": 1,
+  "A3!I49": 1,
+  "A3!I52": 3,
+  "A3!I60": 12,
+  "A3!I61": 10,
+  "A3!I63": 2,
+  "A3!I64": 1,
+  "A3!I68": 1,
+  "A3!I71": 2,
+  "A3!F78": 0.03,
+  "A5!F7": 0.08,
+  "A5!D8": 0.79,
+  "A5!F8": 0.1,
+  "A5!D9": 0.75
+ },
+ "conflictos": {
+  "H372": [
+   "P11094537",
+   "P11094573"
+  ],
+  "F616": [
+   650,
+   662
+  ],
+  "H822": [
+   "01/04/2027",
+   "01/05/2027"
+  ]
+ },
+ "vacias": [
+  "A1!F25",
+  "A1!F28",
+  "A3!I40",
+  "A3!I43",
+  "A3!I46",
+  "A3!I47",
+  "A3!I48",
+  "A3!I50",
+  "A3!I51",
+  "A3!I59",
+  "A3!I62",
+  "A3!I65",
+  "A3!I66",
+  "A3!I67",
+  "A3!I69",
+  "A3!I70",
+  "A5!J18",
+  "A5!L18",
+  "C1004",
+  "C1011",
+  "D147",
+  "D446",
+  "E633",
+  "E635",
+  "E637",
+  "E670",
+  "F1024",
+  "F401",
+  "F410",
+  "F479",
+  "F614",
+  "F615",
+  "G1004",
+  "G1011",
+  "G147",
+  "G410",
+  "G446",
+  "G538",
+  "G539",
+  "G633",
+  "G635",
+  "G637",
+  "H178",
+  "H179",
+  "H180",
+  "H181",
+  "H182",
+  "H183",
+  "H184",
+  "H185",
+  "H602",
+  "H603",
+  "I147",
+  "I178",
+  "I179",
+  "I180",
+  "I181",
+  "I182",
+  "I183",
+  "I184",
+  "I185",
+  "I446",
+  "I633",
+  "I635",
+  "I637",
+  "I80",
+  "I88",
+  "I89",
+  "I90",
+  "I902",
+  "I91",
+  "K1011",
+  "K122",
+  "K70",
+  "K974",
+  "K976",
+  "K988",
+  "L107",
+  "L108",
+  "L122",
+  "L147",
+  "L20",
+  "L23",
+  "L492",
+  "L499",
+  "L614",
+  "L615",
+  "L633",
+  "L635",
+  "L637",
+  "L80",
+  "L88",
+  "L89",
+  "L90",
+  "L91",
+  "M178",
+  "M179",
+  "M180",
+  "M181",
+  "M182",
+  "M183",
+  "M184",
+  "M80",
+  "M88",
+  "M89",
+  "M90",
+  "M91",
+  "M959",
+  "M974",
+  "M976",
+  "N1011",
+  "N147",
+  "N633",
+  "N635",
+  "N637",
+  "O410",
+  "O459",
+  "O475",
+  "O80",
+  "O88",
+  "O89",
+  "O90",
+  "O91",
+  "P633",
+  "P635",
+  "P637",
+  "P72",
+  "Q351",
+  "Q354"
+ ],
+ "prohibidos": {
+  "I63": {
+   "~": "UGEL"
+  },
+  "L203": [
+   6542.09,
+   6936.63
+  ],
+  "G289": 12,
+  "G296": 10,
+  "G324": "Sí",
+  "F380": [
+   6542.09,
+   6936.63
+  ],
+  "F616": [
+   1479,
+   1467
+  ],
+  "F617": [
+   1479,
+   1467
+  ],
+  "K996": "X"
+ },
+ "tablas": {
+  "A2.edif": [
+   {
+    "O": {
+     "~": "Pabellón A"
+    },
+    "M": 3,
+    "N": "P"
+   },
+   {
+    "O": {
+     "~": "Pabellón B"
+    },
+    "M": 3,
+    "N": "S"
+   },
+   {
+    "O": {
+     "~": "Pabellón C"
+    },
+    "M": 2,
+    "N": "PS"
+   },
+   {
+    "O": {
+     "~": "Pabellón D"
+    },
+    "M": 1,
+    "N": "PS"
+   },
+   {
+    "O": {
+     "~": "Bloque E"
+    },
+    "M": 1,
+    "N": "PS"
+   }
+  ],
+  "A2.amb": [
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 01"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 02"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 03"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 04"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón A"
+    },
+    "H": 62,
+    "J": "Espacios de circulación interior",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 05"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 06"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 07"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 08"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón A"
+    },
+    "H": 62,
+    "J": "Espacios de circulación interior",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 09"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 10"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 11"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de primaria 12"
+    },
+    "H": 58,
+    "J": "Aula de Educación Primaria",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón A"
+    },
+    "H": 62,
+    "J": "Espacios de circulación interior",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Escalera de evacuación del pabellón"
+    },
+    "H": 34,
+    "J": "Espacios de circulación interior (escalera)",
+    "L": "P"
+   },
+   {
+    "C": 1,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "SS.HH. de estudiantes de primaria"
+    },
+    "H": 42,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "P"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 01"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 02"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 03"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón B"
+    },
+    "H": 64,
+    "J": "Espacios de circulación interior",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 04"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 05"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 06"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 07"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón B"
+    },
+    "H": 64,
+    "J": "Espacios de circulación interior",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 08"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 09"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Aula de secundaria 10"
+    },
+    "H": 60,
+    "J": "Aula de Educación Secundaria",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón B"
+    },
+    "H": 64,
+    "J": "Espacios de circulación interior",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Laboratorio de ciencias"
+    },
+    "H": 96,
+    "J": "Laboratorios y/o Talleres",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Escalera de evacuación del pabellón"
+    },
+    "H": 34,
+    "J": "Espacios de circulación interior (escalera)",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "SS.HH. de estudiantes de secundaria"
+    },
+    "H": 42,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "S"
+   },
+   {
+    "C": 2,
+    "D": 3,
+    "E": "1",
+    "F": {
+     "~": "AIP de secundaria"
+    },
+    "H": 72,
+    "J": "Aula de Innovación Pedagógica",
+    "L": "S"
+   },
+   {
+    "C": 3,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Dirección"
+    },
+    "H": 68,
+    "J": "Ambiente de Administración y/o Gestión Pedagógica",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Sala de docentes"
+    },
+    "H": 52,
+    "J": "Ambiente de Administración y/o Gestión Pedagógica",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Tópico y psicología"
+    },
+    "H": 28,
+    "J": "Ambiente de Administración y/o Gestión Pedagógica",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Depósito de material educativo"
+    },
+    "H": 18,
+    "J": "Depósito",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Escalera del pabellón C"
+    },
+    "H": 30,
+    "J": "Espacios de circulación interior (escalera)",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "SS.HH. de docentes y administrativos"
+    },
+    "H": 20,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Biblioteca escolar"
+    },
+    "H": 120,
+    "J": "Biblioteca Escolar",
+    "L": "PS"
+   },
+   {
+    "C": 3,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "AIP de primaria"
+    },
+    "H": 72,
+    "J": "Aula de Innovación Pedagógica",
+    "L": "P"
+   },
+   {
+    "C": 3,
+    "D": 2,
+    "E": "1",
+    "F": {
+     "~": "Corredor del pabellón C"
+    },
+    "H": 36,
+    "J": "Espacios de circulación interior",
+    "L": "PS"
+   },
+   {
+    "C": 4,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Sala de usos múltiples"
+    },
+    "H": 190,
+    "J": "Sala de Usos Múltiples",
+    "L": "PS"
+   },
+   {
+    "C": 4,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Cocina y cafetín escolar"
+    },
+    "H": 64,
+    "J": "Ambiente de preparación y expendio de alimentos",
+    "L": "PS"
+   },
+   {
+    "C": 4,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Depósito de alimentos"
+    },
+    "H": 12,
+    "J": "Depósito",
+    "L": "PS"
+   },
+   {
+    "C": 4,
+    "D": 1,
+    "E": "1",
+    "F": {
+     "~": "Guardianía"
+    },
+    "H": 34,
+    "J": "Ambientes de Servicios Generales",
+    "L": "PS"
+   },
+   {
+    "C": 5,
+    "D": 1,
+    "E": "3",
+    "F": {
+     "~": "SS.HH. existente 1 del bloque"
+    },
+    "H": 26,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "PS"
+   },
+   {
+    "C": 5,
+    "D": 1,
+    "E": "3",
+    "F": {
+     "~": "SS.HH. existente 2 del bloque"
+    },
+    "H": 26,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "PS"
+   },
+   {
+    "C": 5,
+    "D": 1,
+    "E": "3",
+    "F": {
+     "~": "SS.HH. existente 3 del bloque"
+    },
+    "H": 26,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "PS"
+   },
+   {
+    "C": 5,
+    "D": 1,
+    "E": "3",
+    "F": {
+     "~": "SS.HH. existente 4 del bloque"
+    },
+    "H": 26,
+    "J": "SS.HH. y/o vestidores (SS.HH.)",
+    "L": "PS"
+   }
+  ],
+  "A2.ext": [
+   {
+    "B": "1",
+    "D": {
+     "~": "Cerco perimétrico de albañilería"
+    },
+    "H": 328.8,
+    "I": "ml",
+    "J": "Cercos y/o Portadas",
+    "L": "PS",
+    "M": 540
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Losa deportiva multiusos con"
+    },
+    "H": 640,
+    "I": "m2",
+    "J": "Espacios Deportivos - con cobertura",
+    "L": "PS",
+    "M": 395
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Patio de formación"
+    },
+    "H": 1480,
+    "I": "m2",
+    "J": "Espacios Exteriores",
+    "L": "PS",
+    "M": 138
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Áreas verdes"
+    },
+    "H": 610,
+    "I": "m2",
+    "J": "Espacios Exteriores",
+    "L": "PS",
+    "M": 52
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Redes exteriores de agua"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": "Instalaciones exteriores de Servicios Básicos",
+    "L": "PS",
+    "M": 186500
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Redes exteriores eléctricas"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": "Instalaciones exteriores de Servicios Básicos",
+    "L": "PS",
+    "M": 148200
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Cisterna de 60 m3"
+    },
+    "H": 1,
+    "I": "und",
+    "J": "Instalaciones exteriores de Servicios Básicos",
+    "L": "PS",
+    "M": 112400
+   }
+  ],
+  "A2.prov": [
+   {
+    "B": "1",
+    "D": {
+     "~": "Cartel de obra de"
+    },
+    "H": 1,
+    "I": "und",
+    "J": "otros",
+    "L": "PS",
+    "M": 4850
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Almacén"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": "otros",
+    "L": "PS",
+    "M": 39800
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Demoliciones de los bloques"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": "otros",
+    "L": "PS",
+    "M": 286400
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Trazo"
+    },
+    "H": 3150,
+    "I": "m2",
+    "J": "otros",
+    "L": "PS",
+    "M": 2.4
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Seguridad y salud en"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": "otros",
+    "L": "PS",
+    "M": 98600
+   },
+   {
+    "B": "1",
+    "D": {
+     "~": "Mitigación de impactos ambientales"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": "otros",
+    "L": "PS",
+    "M": 26500
+   }
+  ],
+  "A2.cont": [
+   {
+    "D": {
+     "~": "Aulas provisionales prefabricadas"
+    },
+    "H": 18,
+    "I": "amb",
+    "J": 1008,
+    "K": "m2",
+    "L": "PS",
+    "M": 430
+   },
+   {
+    "D": {
+     "~": "SS.HH. provisionales prefabricados"
+    },
+    "H": 4,
+    "I": "amb",
+    "J": 48,
+    "K": "m2",
+    "L": "PS",
+    "M": 1180
+   },
+   {
+    "D": {
+     "~": "Cerco provisional entre la"
+    },
+    "H": 1,
+    "I": "est",
+    "J": 185,
+    "K": "ml",
+    "L": "PS",
+    "M": 96
+   },
+   {
+    "D": {
+     "~": "Traslado e instalación del"
+    },
+    "H": 1,
+    "I": "glb",
+    "J": 1,
+    "K": "glb",
+    "L": "PS",
+    "M": 18500
+   }
+  ],
+  "A2.otros": [],
+  "A3.det": [
+   {
+    "B": "Aula de Educación Primaria",
+    "D": {
+     "~": "Mesa unipersonal para primaria"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 12,
+    "I": 30,
+    "K": 285
+   },
+   {
+    "B": "Aula de Educación Primaria",
+    "D": {
+     "~": "Silla unipersonal para primaria"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 12,
+    "I": 30,
+    "K": 145
+   },
+   {
+    "B": "Aula de Educación Primaria",
+    "D": {
+     "~": "Pizarra acrílica de 3.60"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 12,
+    "I": 1,
+    "K": 620
+   },
+   {
+    "B": "Aula de Educación Primaria",
+    "D": {
+     "~": "Escritorio y silla para"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 12,
+    "I": 1,
+    "K": 890
+   },
+   {
+    "B": "Aula de Educación Primaria",
+    "D": {
+     "~": "Proyector multimedia con ecran"
+    },
+    "E": "Si",
+    "F": "E",
+    "G": 12,
+    "I": 1,
+    "K": 3150
+   },
+   {
+    "B": "Aula de Educación Secundaria",
+    "D": {
+     "~": "Mesa unipersonal para secundaria"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 10,
+    "I": 30,
+    "K": 310
+   },
+   {
+    "B": "Aula de Educación Secundaria",
+    "D": {
+     "~": "Silla unipersonal para secundaria"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 10,
+    "I": 30,
+    "K": 160
+   },
+   {
+    "B": "Aula de Educación Secundaria",
+    "D": {
+     "~": "Pizarra acrílica de 3.60"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 10,
+    "I": 1,
+    "K": 620
+   },
+   {
+    "B": "Aula de Educación Secundaria",
+    "D": {
+     "~": "Escritorio y silla para"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 10,
+    "I": 1,
+    "K": 890
+   },
+   {
+    "B": "Aula de Educación Secundaria",
+    "D": {
+     "~": "Proyector multimedia con ecran"
+    },
+    "E": "Si",
+    "F": "E",
+    "G": 10,
+    "I": 1,
+    "K": 3150
+   },
+   {
+    "B": "Aula de Innovación Pedagógica",
+    "D": {
+     "~": "Mesa para computadora"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 2,
+    "I": 30,
+    "K": 420
+   },
+   {
+    "B": "Aula de Innovación Pedagógica",
+    "D": {
+     "~": "Computadora de escritorio"
+    },
+    "E": "Si",
+    "F": "E",
+    "G": 2,
+    "I": 30,
+    "K": 3600
+   },
+   {
+    "B": "Laboratorio",
+    "D": {
+     "~": "Mesa de laboratorio con"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 1,
+    "I": 8,
+    "K": 4200
+   },
+   {
+    "B": "Laboratorio",
+    "D": {
+     "~": "Banco de laboratorio"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 1,
+    "I": 32,
+    "K": 210
+   },
+   {
+    "B": "Laboratorio",
+    "D": {
+     "~": "Kit de ciencias con"
+    },
+    "E": "Si",
+    "F": "E",
+    "G": 1,
+    "I": 1,
+    "K": 28500
+   },
+   {
+    "B": "Cocina",
+    "D": {
+     "~": "Cocina industrial de 3"
+    },
+    "E": "Si",
+    "F": "E",
+    "G": 1,
+    "I": 1,
+    "K": 3400
+   },
+   {
+    "B": "Cocina",
+    "D": {
+     "~": "Mesa de trabajo de"
+    },
+    "E": "Si",
+    "F": "M",
+    "G": 1,
+    "I": 2,
+    "K": 1950
+   },
+   {
+    "B": "Otros Espacios",
+    "D": {
+     "~": "Estantería metálica para biblioteca"
+    },
+    "E": "No",
+    "F": "M",
+    "G": 1,
+    "I": 12,
+    "K": 980
+   },
+   {
+    "B": "Otros Espacios",
+    "D": {
+     "~": "Juego de mesa y"
+    },
+    "E": "No",
+    "F": "M",
+    "G": 1,
+    "I": 10,
+    "K": 1650
+   },
+   {
+    "B": "Otros Espacios",
+    "D": {
+     "~": "Silla apilable para el"
+    },
+    "E": "No",
+    "F": "M",
+    "G": 1,
+    "I": 200,
+    "K": 95
+   },
+   {
+    "B": "Otros Espacios",
+    "D": {
+     "~": "Equipo de sonido para"
+    },
+    "E": "No",
+    "F": "E",
+    "G": 1,
+    "I": 1,
+    "K": 6800
+   },
+   {
+    "B": "Otros Espacios",
+    "D": {
+     "~": "Escritorios"
+    },
+    "E": "No",
+    "F": "M",
+    "G": 1,
+    "I": 1,
+    "K": 14500
+   },
+   {
+    "B": "Otros Espacios",
+    "D": {
+     "~": "Computadoras e impresoras de"
+    },
+    "E": "No",
+    "F": "E",
+    "G": 1,
+    "I": 1,
+    "K": 16800
+   }
+  ]
+ },
+ "controles": {
+  "costo-total": 13460415.2
+ }
+}

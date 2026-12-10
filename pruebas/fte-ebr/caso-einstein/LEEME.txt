@@ -1,0 +1,93 @@
+CASO DE PRUEBA FICTICIO - FTE EBR - I.E. N° 1181 Albert Einstein, AA.HH. Las Flores, San Juan de Lurigancho, Lima
+Código de local: 325221 (real, del padrón: EBA Inicial e Intermedio 0556647, Primaria 0339697,
+EBA Avanzado 0607598 y Secundaria 0556449; todo lo demás es inventado).
+Basado en el ejemplo oficial de llenado del MINEDU (misma I.E., institucionalidad y estructura).
+
+Archivos (súbelos a la pestaña Archivos de una ficha EBR NUEVA):
+  01  PDF   Resumen ejecutivo: datos generales, institucionalidad, brechas, área de influencia, población afectada,
+            involucrados (+ logo decorativo)
+  02  CSV   SIAGIE 2021-2025: UNA FILA POR SECCIÓN (primaria mañana, secundaria tarde y CEBA noche; punto y coma)
+  03  WORD  Estudio de mercado y planteamiento. OJO: el TAMAÑO DE SECUNDARIA (15.1) solo está en una IMAGEN
+  04  PPTX  Propuesta técnica, costos (16.1), plazos (13), cronograma (16.2), O&M (16.4), riesgos (18.2),
+            ejecución y financiamiento (18.4, 19, 20, 21.1), responsables (21.2) y conclusión (23.1)
+  05  JPG   Foto de celular del informe de riesgo de la Municipalidad de SJL (PELIGROS 8.3: solo aquí)
+  06  PDF   TOTALMENTE ESCANEADO: partida registral + informe de saneamiento físico legal (9: solo aquí, salvo
+            el área del levantamiento y la partida mal copiada del 07)
+  07  PDF   Diagnóstico: servicios (8.1), terreno (8.2.1, con el ÁREA ERRADA), suelos (8.2.2), especialidades
+            (8.2.3), activos existentes (8.2.4), complementarios (8.2.5), mobiliario (8.2.6) (+ foto decorativa)
+  08  XLSX  Anexos: costos unitarios (A1), edificaciones, ambientes, exteriores, provisionales, contingencia,
+            resumen con GG en soles y utilidad en % (A2), mobiliario (A3), evaluación (A5), cronograma
+  09  TXT   Correo con la FE DE ERRATAS del área del terreno del 07
+  10  PDF   TOTALMENTE ESCANEADO: ACTA DE COMPROMISO N° 018-2026-MINEDU/VMGI-DRELM-UGEL.05
+
+Qué debería pasar:
+  - H100 = 325221: las fórmulas llenan ubigeo 150132, la I.E. 1181 ALBERT EINSTEIN y los 4 códigos
+    modulares. 5.3: altitud 212 y «Se interviene» = Sí en los 4 ítems (el CEBA también es parte del proyecto).
+  - 1.3 = MEJORAMIENTO; 1.4 = No; grupo funcional 0105 Educación Secundaria.
+  - Sección 3: Gobierno Nacional, Ministerio de Educación; OPMI del MINEDU; UF = Unidad Gerencial de Estudios y
+    Obras - PRONIED; UEI = PRONIED; UEP = 1253 - ME - Programa Nacional de Infraestructura Educativa (NO la UGEL).
+  - 4.1: primaria, secundaria y básica alternativa, solo brecha de CALIDAD. 4.2: Nacional, 2024,
+    89.75, 84.48, 89.54 %; 4.3: 1, 1, 2.
+  - 6.1: tres localidades de San Juan de Lurigancho (la 4.ª no cabe y la fila 147 queda vacía: es el mismo distrito).
+  - 8.1: todo con red pública y conexión, salvo gas natural (red en la localidad, I.E. sin conexión, (1) Balón de Gas).
+  - 8.2.1: área 6,524.09 (fe de erratas), útil 6,413.04, perímetro 328.80, UTM
+    X 280762.3 / Y 8672078.77; cerco (1) completo; forma (2) Irregular; llano. 8.2.2: SI, grava, 2.5 kg/cm2.
+  - 8.2.4 (existentes, NO lo del proyecto): 55 activos, todos a demoler salvo 4 SS.HH.
+    que se remodelan; primaria 18 aulas y secundaria 15.
+  - 8.2.5: la losa CON cobertura hoy NO existe (se construye); la losa sin cobertura existe y se demuele.
+  - 8.3 (solo FOTO 05): sismos Alto (2007, no afectó), huaycos Medio, deslizamientos Bajo, radiación solar Alto
+    (afectó); tsunamis, heladas, friajes e inundaciones No; Fenómeno El Niño = No.
+  - 9 (ESCANEADO 06): partida P11094537, Lima, 6,936.63 m2; MINEDU titular y saneado; Margesí
+    1501320051; sin búsqueda catastral; área no compatible y rectificación conveniente (DISAFIL); disponibilidad Sí.
+  - 10: 4 involucrados (estudiantes, APAFA, UGEL 05, PRONIED); los firmantes del acta, del correo, de la partida o
+    del informe de riesgo NO son involucrados (la fila 446 queda vacía).
+  - 11.2 y 12.2: las 3 causas y los 3 medios; efectos y fines de riesgo y de nivel; NO el de cobertura.
+  - 12.3: alternativa única (alternativa 2, 17.2 y anexo 5 alternativa 2 vacíos).
+  - 13: expediente 3 + 6 + 2 meses; obra 3 + 14 + 2 meses.
+  - 14.2: demanda por grado (primaria 112, 110, 109, 108, 106, 105... en el periodo 1), oferta 0.
+  - 14.3 EBA: 275 y 2,750. 14.4: primaria 650 / 0 / 30 /
+    24 / 30; secundaria 542 / 0 / 30 / 20 / 30; EBA 275 / 0 / 30 / 10 / 30.
+  - 15.1: aulas optimizadas 0, máximo 30, 2 secciones en la mañana por grado (secundaria: solo en la
+    IMAGEN del Word 03); la I.E. no es JEC.
+  - 16.1: gestión 161,577.41, expediente 371,029.60, supervisión 801,902.68,
+    liquidación 23,937.39, control concurrente 133,271.44 (solo en el PPTX).
+  - 16.2: inicio en conflicto (ver abajo), trimestres, 10. 16.4: inicio de operaciones 01/03/2030,
+    10 años, O&M constantes.
+  - 18.2: sismos y radiación solar. 18.4: UGEL 05 San Juan de Lurigancho - El Agustino; 18.6: el acta escaneada (N° 018-2026).
+  - 19: expediente y obra POR CONTRATA (K975, M975). 20: recursos ordinarios. 21.1: Administración Directa (la
+    FTE la hizo la UF); 21.3 vacío. 21.2: DNI 41258963, 07418526, 45896321 (uno con cero inicial).
+  - 23.1: VIABLE.
+
+Anexos:
+  - Anexo 01: fuente PRONIED +3 %, fecha 15/09/2026, GG 0.1 / U 0.1 / IGV 0.18, CU total de
+    13 activos.
+  - Anexo 02: 5 edificaciones, 51 ambientes (4 con naturaleza 3 =
+    remodelación), 7 obras exteriores, 6 provisionales y 4 de
+    contingencia. GG en soles: obras 481,000.00, contingencia 21,500.00, mobiliario 48,600.00;
+    utilidad 0.1 / 0.05 / 0.1. Sin intangibles.
+  - Anexo 03: 12 kits, 23 artículos, transporte 0.03. Sin kit de tópico: el tópico del pabellón C va en otros espacios.
+  - Anexo 05: tasa 0.08, factor de inversión 0.79, valor residual 0.1, factor de O&M 0.75; sin alternativa 2.
+
+Conflictos puestos a propósito (la revisión debería mostrarlos):
+  - Matrícula actual de primaria (14.4, F616): 650 (SIAGIE: CSV 02 y Word 03) vs 662 (nómina, PDF 01).
+  - Inicio de la ejecución (16.2, H822): abril de 2027 (PPTX 04) vs 01/05/2027 (Excel 08).
+  - N° de partida registral (9, H372): P11094537 (partida ESCANEADA 06) vs P11094573 (PDF 07, mal copiada).
+
+Fe de erratas:
+  - Área del levantamiento topográfico (8.2.1 L203 y 9 F380): el 07 dice 6,542.09; el correo 09 la
+    corrige a 6,524.09. Debe proponerse 6,524.09 primero (y nunca el área registral
+    6,936.63).
+
+Trampas:
+  - Total por nivel: el 01 da el total del local (1,479) y el CSV trae una fila por SECCIÓN; en 14.4
+    va la matrícula de cada nivel (y la del CEBA aparte), no el total.
+  - Proyecto vs situación actual: el PPTX dice 12 aulas de primaria y 10 de secundaria (con proyecto);
+    en 8.2.4 van las existentes (18 y 15). La losa con cobertura es del proyecto.
+  - La UGEL 05 asume la O&M (18.4), no es la UEP (3.4). La FTE es por administración directa aunque el expediente
+    y la obra sean por contrata.
+  - Firmantes que no son involucrados (registrador, especialista de la DISAFIL, evaluadora del riesgo, autor del
+    correo, firmantes del acta).
+
+Análisis (cuadre): costo total de inversión = S/ 13,460,415.20 (K815 = viable 13,327,143.76 + control concurrente
+133,271.44). Metas físicas S/ 11,968,696.68: infraestructura 10,326,310.41, contingencia
+677,505.26, mobiliario y equipamiento 964,881.01.

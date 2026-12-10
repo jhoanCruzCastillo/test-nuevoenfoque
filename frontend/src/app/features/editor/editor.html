@@ -25,6 +25,22 @@
   <input type="hidden" name="access_token_ttl" [value]="session()?.accessTokenTtl ?? 0" />
 </form>
 
+@if (embebido) {
+  <!-- Dentro de ProyectaFácil: la hoja a todo el ancho y el asistente en una ventana (ver d1-marco.ts). -->
+  <app-d1-marco class="workspace">
+    <app-ai-panel asistente class="side" />
+    <div hoja class="sheet">
+      <iframe
+        #frame
+        appFieldMarkers
+        name="collabora-frame"
+        class="frame"
+        title="Editor de hoja de cálculo"
+        allow="clipboard-read; clipboard-write"
+      ></iframe>
+    </div>
+  </app-d1-marco>
+} @else {
 <app-split-pane
   class="workspace"
   storageKey="ne.layout.aiWidth"
@@ -56,3 +72,4 @@
     }
   </div>
 </app-split-pane>
+}

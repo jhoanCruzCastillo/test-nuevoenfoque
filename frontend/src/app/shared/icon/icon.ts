@@ -25,6 +25,9 @@ const PATHS = {
   'chevron-right': 'M9 5l7 7-7 7',
   download: 'M12 4v12M7 11l5 5 5-5M4 20h16',
   refresh: 'M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4',
+  // Panel pegado a la izquierda / ventana flotante (asistente dentro de ProyectaFácil).
+  'panel-left': 'M4 4h16v16H4zM10 4v16M6.5 8h1M6.5 11h1',
+  window: 'M5 7h12v12H5zM8 4h12v12',
 } as const;
 
 export type IconName = keyof typeof PATHS;

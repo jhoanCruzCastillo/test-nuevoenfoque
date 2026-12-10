@@ -3,13 +3,16 @@
 //   storage/adjuntos/<idExcel>/index.json     lista de adjuntos
 //   storage/adjuntos/<idExcel>/<id>.<ext>     archivo original
 //   storage/adjuntos/<idExcel>/<id>.txt       texto extraído (PDF, Word, Excel, presentaciones), si se pudo
+//   storage/adjuntos/<idExcel>/<id>.pdf       copia en PDF de una presentación (la que se lee)
 //   storage/adjuntos/<idExcel>/<id>.p<N>-<k>.png imágenes grandes de un PDF con texto (página N)
 //   storage/adjuntos/<idExcel>/<id>.datos.json datos para la ficha que la IA extrajo del archivo
 //
 // Imágenes y texto plano no se convierten: la IA los lee tal cual. Los PDF se pasan a texto con pdf.js
 // (si son escaneados y no tienen texto, la IA los abre como imagen; si tienen texto, sus imágenes grandes
-// —tablas escaneadas, partidas, capturas— se guardan aparte como PNG y la IA las ve junto al texto). Word, Excel y presentaciones se
-// pasan a texto con Collabora (el mismo servicio del editor). Cuando un archivo queda listo se avisa a
+// —tablas escaneadas, partidas, capturas— se guardan aparte como PNG y la IA las ve junto al texto). Word y
+// Excel se pasan a texto con Collabora (el mismo servicio del editor), y de los Word se sacan también sus
+// imágenes grandes (un cuadro pegado como captura); las presentaciones, Collabora las pasa a PDF y se leen
+// como un PDF (cada página es una diapositiva). Cuando un archivo queda listo se avisa a
 // `alListo` (el análisis para llenar la ficha).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -21,6 +24,11 @@ import { VERSION_TEXTO_PDF, imagenesPdf, textoPdf } from './pdf-texto.mjs';
 // Extensión → { tipo de contenido, cómo lo lee la IA }.
 //   directo: la IA lo lee tal cual (PDF, imágenes, texto plano)
 //   texto:   se convierte a texto (pdf: con pdf.js; el resto con Collabora, en el formato indicado)
+//   aPdf:    Collabora lo pasa primero a PDF y se lee como un PDF (texto por página e imágenes grandes).
+//            Para las presentaciones: Collabora no las exporta a texto (responde 500) y en el PDF quedan
+//            las tablas en columnas y las imágenes de cada diapositiva (un cronograma, una foto, un plano).
+//   imagenes: el texto sale del documento y, además, sus imágenes grandes se sacan de una copia en PDF
+//            (que luego se borra). Para Word: un cuadro pegado como captura no está en el texto.
 const TIPOS = {
   pdf: { mime: 'application/pdf', lectura: 'texto', salida: 'pdf', clase: 'pdf' },
   png: { mime: 'image/png', lectura: 'directo', clase: 'imagen' },
@@ -36,12 +44,13 @@ const TIPOS = {
   xlsm: { mime: 'application/vnd.ms-excel.sheet.macroEnabled.12', lectura: 'texto', salida: 'html', clase: 'hoja' },
   xls: { mime: 'application/vnd.ms-excel', lectura: 'texto', salida: 'html', clase: 'hoja' },
   ods: { mime: 'application/vnd.oasis.opendocument.spreadsheet', lectura: 'texto', salida: 'html', clase: 'hoja' },
-  docx: { mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', lectura: 'texto', salida: 'txt', clase: 'documento' },
-  doc: { mime: 'application/msword', lectura: 'texto', salida: 'txt', clase: 'documento' },
-  odt: { mime: 'application/vnd.oasis.opendocument.text', lectura: 'texto', salida: 'txt', clase: 'documento' },
-  rtf: { mime: 'application/rtf', lectura: 'texto', salida: 'txt', clase: 'documento' },
-  pptx: { mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', lectura: 'texto', salida: 'txt', clase: 'documento' },
-  odp: { mime: 'application/vnd.oasis.opendocument.presentation', lectura: 'texto', salida: 'txt', clase: 'documento' },
+  docx: { mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', lectura: 'texto', salida: 'txt', clase: 'documento', imagenes: true },
+  doc: { mime: 'application/msword', lectura: 'texto', salida: 'txt', clase: 'documento', imagenes: true },
+  odt: { mime: 'application/vnd.oasis.opendocument.text', lectura: 'texto', salida: 'txt', clase: 'documento', imagenes: true },
+  rtf: { mime: 'application/rtf', lectura: 'texto', salida: 'txt', clase: 'documento', imagenes: true },
+  pptx: { mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', lectura: 'texto', salida: 'pdf', aPdf: true, clase: 'documento' },
+  ppt: { mime: 'application/vnd.ms-powerpoint', lectura: 'texto', salida: 'pdf', aPdf: true, clase: 'documento' },
+  odp: { mime: 'application/vnd.oasis.opendocument.presentation', lectura: 'texto', salida: 'pdf', aPdf: true, clase: 'documento' },
 };
 
 export const EXTENSIONES_ADJUNTOS = Object.keys(TIPOS);
@@ -63,23 +72,47 @@ async function renombrar(de, a, intentos = 8) {
   }
 }
 
-/** Tabla HTML de Collabora → texto con tabuladores (una línea por fila, cada hoja con su título). */
-function htmlATexto(html) {
-  return html
-    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
-    .replace(/<h\d[^>]*>/gi, '\n## ')
-    .replace(/<\/(td|th)>/gi, '\t')
-    .replace(/<\/(tr|p|div|h\d)>|<br\s*\/?>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+/**
+ * Versión del armado de texto de las hojas de cálculo. 2: una línea por fila (antes cada celda quedaba en su
+ * propia línea, porque el HTML de Collabora trae saltos entre celdas, y la IA perdía qué valor iba con qué
+ * fila en las tablas anchas: población por edades, oferta por servicio). Las leídas antes se releen.
+ */
+export const VERSION_TEXTO_HOJA = 2;
+
+/**
+ * Tabla HTML de Collabora → texto con tabuladores: una línea por fila (las celdas de una fila separadas por
+ * tabuladores; una celda combinada deja los tabuladores de las columnas que ocupa) y cada hoja con su título.
+ */
+export function htmlATexto(html) {
+  const sinMarcas = (t) =>
+    t
+      .replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&amp;/g, '&');
+  const celda = (atributos, contenido) => {
+    const texto = sinMarcas(contenido.replace(/<br\s*\/?>|<\/p>/gi, ' ')).replace(/\s+/g, ' ').trim().replace(/\t/g, ' ');
+    const span = Number(/\bcolspan\s*=\s*"?(\d+)/i.exec(atributos)?.[1] ?? 1);
+    return texto + '\t'.repeat(Math.max(1, Math.min(span, 50)));
+  };
+  return (
+    html
+      .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
+      // Los saltos y sangrías del código HTML no son del contenido: si se quedan, parten cada fila en líneas.
+      .replace(/\s+/g, ' ')
+      .replace(/<(td|th)\b([^>]*)>([\s\S]*?)<\/\1>/gi, (_, _t, atr, cont) => celda(atr, cont))
+      .replace(/<h\d[^>]*>/gi, '\n## ')
+      .replace(/<\/(tr|p|div|h\d|table)>|<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .split('\n')
+      .map((l) => sinMarcas(l).replace(/ *\t */g, '\t').replace(/[ \t]+$/, '').replace(/^ +/, ''))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+  );
 }
 
 export class Adjuntos {
@@ -89,6 +122,12 @@ export class Adjuntos {
   constructor({ dir, collaboraUrl, maxMb, maxPorArchivo }) {
     /** @type {((idExcel: string, rec: any) => void) | null} se llama cuando un archivo queda listo */
     this.alListo = null;
+    /**
+     * @type {((idExcel: string) => any) | null} estado del análisis con que queda un archivo al estar listo
+     * (p. ej. «en cola»). Va en la misma escritura que el «listo»: así la lista nunca muestra un archivo
+     * leído pero sin análisis, que la pantalla tomaría por uno que falló.
+     */
+    this.analisisInicial = null;
     this.dir = dir;
     this.collaboraUrl = collaboraUrl;
     this.maxMb = maxMb;
@@ -118,6 +157,29 @@ export class Adjuntos {
 
   ruta(idExcel, a) {
     return path.join(this.carpeta(idExcel), `${a.id}.${a.ext}`);
+  }
+
+  /** El PDF que se lee: el propio archivo o, si se convirtió (presentaciones), la copia en PDF. */
+  rutaPdf(idExcel, a) {
+    return a.pdf ? path.join(this.carpeta(idExcel), a.pdf) : a.ext === 'pdf' ? this.ruta(idExcel, a) : null;
+  }
+
+  /** Lo que la IA abre si lee el archivo tal cual (lectura "directo"): la copia en PDF si la hay. */
+  rutaDirecta(idExcel, a) {
+    return a.pdf ? path.join(this.carpeta(idExcel), a.pdf) : this.ruta(idExcel, a);
+  }
+
+  /** Collabora pasa el archivo a PDF; queda junto al original como <id>.pdf. */
+  async convertirAPdf(idExcel, rec) {
+    const fd = new FormData();
+    fd.append('data', await fs.openAsBlob(this.ruta(idExcel, rec)), `${rec.id}.${rec.ext}`);
+    const res = await fetch(`${this.collaboraUrl}/cool/convert-to/pdf`, { method: 'POST', body: fd, signal: AbortSignal.timeout(180_000) });
+    if (!res.ok) throw new Error(`Collabora respondió ${res.status} al pasarlo a PDF`);
+    const archivo = `${rec.id}.pdf`;
+    const destino = path.join(this.carpeta(idExcel), archivo);
+    await fsp.writeFile(destino + '.part', Buffer.from(await res.arrayBuffer()));
+    await renombrar(destino + '.part', destino);
+    return archivo;
   }
 
   rutaTexto(idExcel, a) {
@@ -185,6 +247,7 @@ export class Adjuntos {
       texto: false,
       origen: origen === 'chat' ? 'chat' : 'archivos', // por dónde se subió
     };
+    if (rec.estado === 'listo') this.conAnalisis(idExcel, rec);
     await this.cambiar(idExcel, (lista) => lista.push(rec));
     if (tipo.lectura === 'texto') this.extraer(idExcel, rec, tipo).catch(() => {});
     else this.alListo?.(idExcel, rec);
@@ -208,7 +271,7 @@ export class Adjuntos {
     else {
       const listo = await this.cambiar(idExcel, (lista) => {
         const x = lista.find((r) => r.id === id);
-        if (x) x.estado = 'listo';
+        if (x) this.conAnalisis(idExcel, Object.assign(x, { estado: 'listo' }));
         return x;
       });
       if (listo) this.alListo?.(idExcel, listo);
@@ -221,35 +284,35 @@ export class Adjuntos {
     let cambio;
     try {
       if (tipo.salida === 'pdf') {
-        const { texto, paginas } = await textoPdf(this.ruta(idExcel, rec));
-        // Menos de ~80 letras por página: PDF escaneado. La IA lo abre como imagen.
-        if (texto.replace(/--- Página \d+ ---|\s/g, '').length < 80 * paginas) {
-          cambio = { estado: 'listo', lectura: 'directo', texto: false };
-          console.log(`[adjuntos] ${rec.nombre}: PDF sin texto (escaneado), la IA lo leerá como imagen`);
+        const pdf = tipo.aPdf ? await this.convertirAPdf(idExcel, rec) : null;
+        const leido = pdf ? { ...rec, pdf } : rec;
+        const { texto: crudo, paginas } = await textoPdf(this.rutaPdf(idExcel, leido));
+        // En una presentación cada página del PDF es una diapositiva: se avisa, y la IA cita ese número.
+        const texto = pdf ? `[Presentación pasada a PDF: cada página es una diapositiva.]\n\n${crudo}` : crudo;
+        // Menos de ~80 letras por página: PDF escaneado (o diapositivas que son solo imágenes). La IA lo abre
+        // como imagen (una presentación, en su copia en PDF).
+        if (crudo.replace(/--- Página \d+ ---|\s/g, '').length < 80 * paginas) {
+          cambio = { estado: 'listo', lectura: 'directo', texto: false, ...(pdf ? { pdf } : {}) };
+          console.log(`[adjuntos] ${rec.nombre}: ${pdf ? 'presentación casi sin texto' : 'PDF sin texto (escaneado)'}, la IA lo leerá como imagen`);
         } else {
           await fsp.writeFile(path.join(this.carpeta(idExcel), `${rec.id}.txt`), texto);
-          const imagenes = await this.imagenes(idExcel, rec);
-          cambio = { estado: 'listo', texto: true, imagenes, versionTexto: VERSION_TEXTO_PDF };
+          const imagenes = await this.imagenes(idExcel, leido);
+          cambio = { estado: 'listo', texto: true, imagenes, versionTexto: VERSION_TEXTO_PDF, ...(pdf ? { pdf } : {}) };
           console.log(
-            `[adjuntos] ${rec.nombre}: ${paginas} páginas, ${texto.length} caracteres de texto` +
+            `[adjuntos] ${rec.nombre}: ${pdf ? `pasado a PDF, ${paginas} diapositivas` : `${paginas} páginas`}, ${texto.length} caracteres de texto` +
               `${imagenes.length ? `, ${imagenes.length} imágenes (págs. ${[...new Set(imagenes.map((i) => i.pagina))].join(', ')})` : ''} (${Date.now() - t0} ms)`,
           );
         }
       } else {
-        const fd = new FormData();
-        fd.append('data', await fs.openAsBlob(this.ruta(idExcel, rec)), `${rec.id}.${rec.ext}`);
-        const res = await fetch(`${this.collaboraUrl}/cool/convert-to/${tipo.salida}`, {
-          method: 'POST',
-          body: fd,
-          signal: AbortSignal.timeout(180_000),
-        });
-        if (!res.ok) throw new Error(`Collabora respondió ${res.status}`);
-        const crudo = await res.text();
-        const texto = tipo.salida === 'html' ? htmlATexto(crudo) : crudo.trim();
+        const texto = await this.textoDeHoja(idExcel, rec, tipo);
         if (!texto) throw new Error('el archivo no tiene texto');
         await fsp.writeFile(path.join(this.carpeta(idExcel), `${rec.id}.txt`), texto);
-        cambio = { estado: 'listo', texto: true };
-        console.log(`[adjuntos] ${rec.nombre}: ${texto.length} caracteres de texto (${Date.now() - t0} ms)`);
+        const imagenes = tipo.imagenes ? await this.imagenesDeDocumento(idExcel, rec) : null;
+        cambio = { estado: 'listo', texto: true, ...(imagenes ? { imagenes } : {}), ...(tipo.salida === 'html' ? { versionTexto: VERSION_TEXTO_HOJA } : {}) };
+        console.log(
+          `[adjuntos] ${rec.nombre}: ${texto.length} caracteres de texto` +
+            `${imagenes?.length ? `, ${imagenes.length} imágenes (págs. ${[...new Set(imagenes.map((i) => i.pagina))].join(', ')})` : ''} (${Date.now() - t0} ms)`,
+        );
       }
     } catch (e) {
       // Una falla del conversor suele ser pasajera (Collabora ocupado o reiniciándose): se intenta otra vez.
@@ -264,19 +327,58 @@ export class Adjuntos {
     const a = await this.cambiar(idExcel, (lista) => {
       const a = lista.find((x) => x.id === rec.id);
       if (a) Object.assign(a, cambio);
+      if (a?.estado === 'listo') this.conAnalisis(idExcel, a);
       return a;
     });
     if (a?.estado === 'listo') this.alListo?.(idExcel, a);
   }
 
+  /** Le pone a un archivo recién leído el estado inicial de su análisis (ver `analisisInicial`). */
+  conAnalisis(idExcel, rec) {
+    const analisis = this.analisisInicial?.(idExcel);
+    if (analisis) rec.analisis = analisis;
+    return rec;
+  }
+
+  /** Texto de un archivo que Collabora convierte (hoja de cálculo → HTML → texto; Word → texto). */
+  async textoDeHoja(idExcel, rec, tipo) {
+    const fd = new FormData();
+    fd.append('data', await fs.openAsBlob(this.ruta(idExcel, rec)), `${rec.id}.${rec.ext}`);
+    const res = await fetch(`${this.collaboraUrl}/cool/convert-to/${tipo.salida}`, {
+      method: 'POST',
+      body: fd,
+      signal: AbortSignal.timeout(180_000),
+    });
+    if (!res.ok) throw new Error(`Collabora respondió ${res.status}`);
+    const crudo = await res.text();
+    return tipo.salida === 'html' ? htmlATexto(crudo) : crudo.trim();
+  }
+
   /** Imágenes grandes de un PDF con texto, guardadas como PNG: [{ pagina, archivo }]. Si falla, ninguna. */
   async imagenes(idExcel, rec) {
     try {
-      const lista = await imagenesPdf(this.ruta(idExcel, rec), path.join(this.carpeta(idExcel), rec.id));
+      const lista = await imagenesPdf(this.rutaPdf(idExcel, rec), path.join(this.carpeta(idExcel), rec.id));
       return lista.map((i) => ({ pagina: i.pagina, archivo: path.basename(i.ruta) }));
     } catch (e) {
       console.warn(`[adjuntos] ${rec.nombre}: no se pudieron sacar las imágenes:`, e.message);
       return [];
+    }
+  }
+
+  /**
+   * Imágenes grandes de un documento de texto (Word, ODT): Collabora lo pasa a PDF y de ahí se sacan, como
+   * las de un PDF; la copia en PDF se borra. Si falla, ninguna (el texto ya está).
+   */
+  async imagenesDeDocumento(idExcel, rec) {
+    let pdf = null;
+    try {
+      pdf = await this.convertirAPdf(idExcel, rec);
+      return await this.imagenes(idExcel, { ...rec, pdf });
+    } catch (e) {
+      console.warn(`[adjuntos] ${rec.nombre}: no se pudieron sacar las imágenes:`, e.message);
+      return [];
+    } finally {
+      if (pdf) await fsp.rm(path.join(this.carpeta(idExcel), pdf), { force: true });
     }
   }
 
@@ -296,20 +398,33 @@ export class Adjuntos {
   /** Contenido para analizar: el texto (si lo hay) o la ruta del archivo para que la IA lo abra. */
   async contenido(idExcel, a) {
     const tipo = TIPOS[a.ext];
-    const base = { nombre: a.nombre, clase: a.clase, mime: tipo?.mime, ruta: this.ruta(idExcel, a) };
+    const base = a.pdf
+      ? { nombre: a.nombre, clase: a.clase, mime: 'application/pdf', ruta: this.rutaDirecta(idExcel, a) }
+      : { nombre: a.nombre, clase: a.clase, mime: tipo?.mime, ruta: this.ruta(idExcel, a) };
+    const esPdf = a.ext === 'pdf' || !!a.pdf;
     if (a.texto) {
-      // PDF subido antes de que se sacaran las imágenes: se sacan ahora (una sola vez).
-      if (a.ext === 'pdf' && !Array.isArray(a.imagenes)) {
-        const imagenes = await this.imagenes(idExcel, a);
+      // PDF (o Word) subido antes de que se sacaran las imágenes: se sacan ahora (una sola vez).
+      if ((esPdf || tipo?.imagenes) && !Array.isArray(a.imagenes)) {
+        const imagenes = esPdf ? await this.imagenes(idExcel, a) : await this.imagenesDeDocumento(idExcel, a);
         await this.actualizar(idExcel, a.id, { imagenes });
         a = { ...a, imagenes };
       }
       // PDF leído con una versión anterior del armado de texto (p. ej. tablas sin columnas): se relee.
-      if (a.ext === 'pdf' && (a.versionTexto ?? 1) < VERSION_TEXTO_PDF) {
+      if (esPdf && (a.versionTexto ?? 1) < VERSION_TEXTO_PDF) {
         try {
-          const { texto } = await textoPdf(base.ruta);
+          const { texto: crudo } = await textoPdf(this.rutaPdf(idExcel, a));
+          const texto = a.pdf ? `[Presentación pasada a PDF: cada página es una diapositiva.]\n\n${crudo}` : crudo;
           await fsp.writeFile(this.rutaTexto(idExcel, a), texto);
           await this.actualizar(idExcel, a.id, { versionTexto: VERSION_TEXTO_PDF });
+        } catch (e) {
+          console.warn(`[adjuntos] ${a.nombre}: no se pudo releer el texto:`, e.message);
+        }
+      }
+      // Hoja de cálculo leída con el armado anterior (una celda por línea): se vuelve a pasar a texto.
+      if (tipo?.salida === 'html' && (a.versionTexto ?? 1) < VERSION_TEXTO_HOJA) {
+        try {
+          await fsp.writeFile(this.rutaTexto(idExcel, a), await this.textoDeHoja(idExcel, a, tipo));
+          await this.actualizar(idExcel, a.id, { versionTexto: VERSION_TEXTO_HOJA });
         } catch (e) {
           console.warn(`[adjuntos] ${a.nombre}: no se pudo releer el texto:`, e.message);
         }
@@ -328,6 +443,7 @@ export class Adjuntos {
     });
     if (!a) return false;
     await fsp.rm(this.ruta(idExcel, a), { force: true });
+    if (a.pdf) await fsp.rm(path.join(this.carpeta(idExcel), a.pdf), { force: true });
     await fsp.rm(path.join(this.carpeta(idExcel), `${a.id}.txt`), { force: true });
     await fsp.rm(this.rutaDatos(idExcel, a.id), { force: true });
     for (const i of a.imagenes ?? []) await fsp.rm(path.join(this.carpeta(idExcel), i.archivo), { force: true });
@@ -351,8 +467,8 @@ export class Adjuntos {
         {
           nombre: a.nombre,
           clase: a.clase,
-          mime: TIPOS[a.ext]?.mime ?? 'application/octet-stream',
-          ruta: a.lectura === 'texto' ? this.rutaTexto(idExcel, a) : this.ruta(idExcel, a),
+          mime: a.pdf && a.lectura !== 'texto' ? 'application/pdf' : (TIPOS[a.ext]?.mime ?? 'application/octet-stream'),
+          ruta: a.lectura === 'texto' ? this.rutaTexto(idExcel, a) : this.rutaDirecta(idExcel, a),
           original: this.ruta(idExcel, a),
         },
         // Las imágenes de un PDF con texto van aparte, para que la IA también las vea.

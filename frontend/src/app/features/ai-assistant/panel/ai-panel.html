@@ -1,3 +1,5 @@
+<!-- Dentro de ProyectaFácil la ventana del asistente ya lleva su título. -->
+@if (!embebido) {
 <header class="head">
   <span class="logo"><app-icon name="sparkle" [filled]="true" /></span>
   <div class="titles">
@@ -9,6 +11,7 @@
     }
   </div>
 </header>
+}
 
 <nav class="tabs" role="tablist">
   <button
@@ -41,6 +44,8 @@
       <span class="count">{{ files.items().length }}</span>
     }
   </button>
+  <!-- Revisión no se ofrece dentro de ProyectaFácil (plantillas D1). -->
+  @if (!embebido) {
   <button
     role="tab"
     [class.on]="store.tab() === 'revision'"
@@ -52,9 +57,23 @@
       <span class="count bad" [title]="review.errores().length + ' por corregir'">{{ review.errores().length }}</span>
     }
   </button>
+  }
+  <button
+    role="tab"
+    [class.on]="store.tab() === 'analisis'"
+    [attr.aria-selected]="store.tab() === 'analisis'"
+    (click)="store.tab.set('analisis')"
+  >
+    <app-icon name="sparkle" /> Análisis
+    @if (analysis.running()) {
+      <span class="dot" title="La IA está analizando la ficha"></span>
+    } @else if (analysis.result()?.generado && analysis.pending().length) {
+      <span class="count bad" [title]="analysis.pending().length + ' por resolver'">{{ analysis.pending().length }}</span>
+    }
+  </button>
 </nav>
 
-@if (store.tab() !== 'archivos' && store.tab() !== 'revision' && store.field(); as f) {
+@if (store.tab() !== 'archivos' && store.tab() !== 'revision' && store.tab() !== 'analisis' && store.field(); as f) {
   <app-field-card [field]="f" [section]="store.section()" (dismiss)="store.clear()" />
 }
 
@@ -72,8 +91,16 @@
     @case ('revision') {
       <app-review-tab />
     }
+    @case ('analisis') {
+      <app-analysis-tab />
+    }
   }
 </div>
+
+<!-- Resultados del análisis; el llenado, si se abre desde ahí, queda encima. -->
+@if (analysis.open()) {
+  <app-analysis-review />
+}
 
 @if (fill.open()) {
   <app-fill-review />

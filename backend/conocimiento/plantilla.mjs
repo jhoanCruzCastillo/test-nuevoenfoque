@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Biblioteca } from './biblioteca.mjs';
 import { mejorCita } from './buscador.mjs';
+import { libroDe } from '../xlsx-celdas.mjs';
 import { mostrarFilasEnSync, ocultasDe } from '../xlsx-filas.mjs';
+import { huecosDeFormula, ponerFormulasEnSync } from '../xlsx-formulas.mjs';
 
 /** Numeral y sus padres: "8.2.1" → ["8.2.1", "8.2", "8"]. */
 function cadenaDe(id) {
@@ -36,6 +38,12 @@ export class Plantilla {
     this.mostrarFilas = m.mostrarFilas ?? [];
     this.firmaVisibles = this.mostrarFilas.length ? JSON.stringify(this.mostrarFilas.map(({ hoja, filas }) => [hoja, filas])) : null;
     this.omitidos = this.quitarOcultos();
+    // Fórmulas que el formato oficial olvidó (ver xlsx-formulas.mjs): van en la ficha en blanco y en cada
+    // ficha antes de abrirla; sus celdas dejan de ser campos.
+    this.formulasFaltantes = this.ponerFormulasFaltantes();
+    this.firmaFormulas = this.formulasFaltantes.length
+      ? JSON.stringify(this.formulasFaltantes.map(({ hoja, celda, formula }) => [hoja, celda, formula]))
+      : null;
     // Campos de la guía: los de la hoja principal y los fijos de los anexos, cada uno con su hoja.
     this.camposGuia = [
       ...this.campos.map((c) => ({ ...c, hoja: m.hojaPrincipal })),
@@ -90,6 +98,48 @@ export class Plantilla {
       console.warn(`[plantillas] ${this.id}: no se pudo leer qué está oculto en la ficha base: ${e.message}`);
     }
     return r;
+  }
+
+  /**
+   * Pone en la ficha en blanco las fórmulas que el formato oficial olvidó en celdas que son campos (lo que el
+   * formato bloquea nadie lo llena a mano, así que no se toca) y quita esos campos: con su fórmula, la ficha
+   * los calcula. Devuelve las fórmulas de todos los campos quitados así, puestas ahora o en una carga
+   * anterior, para ponerlas también en cada ficha.
+   * @returns {{ hoja: string, celda: string, formula: string }[]}
+   */
+  ponerFormulasFaltantes() {
+    if (!this.rutaBase) return [];
+    try {
+      const principal = this.manifiesto.hojaPrincipal;
+      const grupos = [{ hoja: principal, lista: () => this.campos, poner: (l) => (this.campos = l) }];
+      for (const h of this.anexos.hojas) grupos.push({ hoja: h.hoja, lista: () => h.campos, poner: (l) => (h.campos = l) });
+      const libro = libroDe(fs.readFileSync(this.rutaBase));
+      const pedidos = [];
+      const puestas = [];
+      for (const g of grupos) {
+        const m = libro.hoja(g.hoja);
+        if (!m) continue;
+        const celdas = new Set(g.lista().map((c) => c.celda));
+        for (const x of huecosDeFormula(m)) if (celdas.has(x.celda)) pedidos.push({ hoja: g.hoja, celda: x.celda, formula: x.formula });
+        // Campos que ya tienen fórmula en la ficha en blanco (puesta en una carga anterior) o que la tendrán.
+        const nuevas = new Set(pedidos.filter((p) => p.hoja === g.hoja).map((p) => p.celda));
+        g.poner(
+          g.lista().filter((c) => {
+            const f = m.formulas.has(c.celda) ? m.formula(c.celda) : null;
+            if (f) puestas.push({ hoja: g.hoja, celda: c.celda, formula: f });
+            return !f && !nuevas.has(c.celda);
+          }),
+        );
+      }
+      if (pedidos.length) {
+        const escritas = ponerFormulasEnSync(this.rutaBase, pedidos);
+        console.log(`[plantillas] ${this.id}: el formato no traía la fórmula de ${escritas.join(', ')}; se puso en la ficha en blanco`);
+      }
+      return [...puestas, ...pedidos].sort((a, b) => a.hoja.localeCompare(b.hoja) || a.celda.localeCompare(b.celda, 'en', { numeric: true }));
+    } catch (e) {
+      console.warn(`[plantillas] ${this.id}: no se pudieron revisar las fórmulas de la ficha base: ${e.message}`);
+      return [];
+    }
   }
 
   /** Cuántas de las hojas pedidas por `reconocer.hojas` tiene el libro (0 si falta alguna). */

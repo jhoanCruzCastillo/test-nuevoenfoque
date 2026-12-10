@@ -212,10 +212,13 @@ export async function proponerAjuste({ plantilla = null, esquema, ruta, hoja, ce
             continue;
           }
           const v = valor(hh, cc);
-          // Montos de ingreso (no tasas ni cantidades pequeñas): son los que admiten un ajuste de céntimos.
-          if (ingreso.has(k) && typeof v === 'number' && Math.abs(v) >= 100) {
-            const x = hallados.get(k) ?? { hoja: hh, celda: cc, actual: v, profundidad: prof, lados: new Set() };
-            x.profundidad = Math.min(x.profundidad, prof);
+          // Montos de ingreso (no tasas ni cantidades pequeñas): son los que admiten un ajuste de céntimos. Una
+          // celda de ajuste del formato («Corrección por redondeo», que una fórmula suma) va primero, aunque
+          // esté vacía: es la que el formato pide llenar con la diferencia.
+          const deAjuste = ingreso.get(k)?.ajuste && (v === undefined || v === null || v === '' || typeof v === 'number');
+          if (deAjuste || (ingreso.has(k) && typeof v === 'number' && Math.abs(v) >= 100)) {
+            const x = hallados.get(k) ?? { hoja: hh, celda: cc, actual: typeof v === 'number' ? v : 0, profundidad: deAjuste ? 0 : prof, lados: new Set() };
+            x.profundidad = Math.min(x.profundidad, deAjuste ? 0 : prof);
             x.lados.add(lado);
             hallados.set(k, x);
           }
@@ -257,6 +260,47 @@ export async function proponerAjuste({ plantilla = null, esquema, ruta, hoja, ce
             efecto: efectoPublico(e),
           };
         }
+    // Una corrección por redondeo puede mover otro total que lee al primero (el de contingencias lee el de
+    // infraestructura): se busca la otra celda de ajuste que lo vuelve a cuadrar, comprobado con las fórmulas.
+    // Se propone la primera y se dice cuál sigue; al aplicarla, la revisión propone la segunda por sí sola.
+    if (ctx) {
+      const deAjuste = [...ingreso.entries()].filter(([, c]) => c.ajuste);
+      const arreglaEste = (e) => e.arregla.some((x) => x.hoja === hoja && x.celda === celda);
+      for (const c of candidatos.filter((x) => ingreso.get(`${x.hoja}!${x.celda}`)?.ajuste))
+        for (const v of c.pruebas) {
+          const k1 = `${c.hoja}!${c.celda}`;
+          const e = efectos(ctx, new Map([[k1, v]]));
+          if (e.dudoso || !e.rompe.length || !arreglaEste(e)) continue;
+          let segundo = null;
+          for (const [k2, c2] of deAjuste) {
+            if (k2 === k1 || segundo) continue;
+            const h2 = c2.hoja ?? esquema.hoja;
+            const actual2 = valor(h2, c2.celda);
+            const base = typeof actual2 === 'number' ? actual2 : 0;
+            for (const d of [0.01, -0.01, 0.02, -0.02]) {
+              const v2 = Math.round((base + d) * 100) / 100;
+              const e2 = efectos(ctx, new Map([[k1, v], [k2, v2]]));
+              if (!e2.dudoso && !e2.rompe.length && arreglaEste(e2)) {
+                segundo = { hoja: h2, celda: c2.celda, nombre: c2.etiqueta ?? '', valor: v2, efecto: e2 };
+                break;
+              }
+            }
+          }
+          if (!segundo) continue;
+          const n = (x) => x.toLocaleString('es-PE');
+          return {
+            tipo: 'directo',
+            hoja: c.hoja,
+            celda: c.celda,
+            nombre: c.nombre,
+            actual: c.actual,
+            valor: v,
+            motivo: `${desc(par.izq)} y ${desc(par.der)} difieren en ${Math.abs(dif).toFixed(2)} por redondeo. Con ${c.celda} = ${n(v)} deja de avisar ${celda}, pero ${e.rompe.length > 1 ? `${e.rompe.map((x) => x.celda).join(', ')} pasan` : `${e.rompe[0].celda} pasa`} a avisar por un céntimo: después pon ${segundo.celda} = ${n(segundo.valor)} («${segundo.nombre}»). Comprobado con las fórmulas de la ficha: con los dos, ${resumenEfecto(segundo.efecto)}, sin romper otro control.`,
+            efecto: efectoPublico(e),
+            luego: [{ hoja: segundo.hoja, celda: segundo.celda, nombre: segundo.nombre, valor: segundo.valor }],
+          };
+        }
+    }
     if (candidatos.length)
       return {
         tipo: 'probar',

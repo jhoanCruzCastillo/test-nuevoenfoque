@@ -246,7 +246,11 @@ def leer_hoja(wb, ws, x14, encabezados, wsv=None):
 
     def encabezado(r, c1, c2):
         """Niveles del encabezado de la columna, de arriba a abajo (sube por filas bloqueadas sin fórmula)."""
-        niveles, vacias, ultimo = [], 0, None
+        return ' · '.join(reversed(niveles_encabezado(r, c1, c2)[0]))[:200]
+
+    def niveles_encabezado(r, c1, c2):
+        """Niveles del encabezado (de abajo a arriba) y la fila del más alto."""
+        niveles, vacias, ultimo, tope = [], 0, None, None
         for rr in range(r - 1, max(r - 40, 0), -1):
             v, libre = None, False
             for cc in range(c1, c2 + 1):
@@ -280,9 +284,32 @@ def leer_hoja(wb, ws, x14, encabezados, wsv=None):
             if t != ultimo:
                 niveles.append(t[:90])
                 ultimo = t
+                tope = rr
             if len(niveles) >= 3:
                 break
-        return ' · '.join(reversed(niveles))[:200]
+        return niveles, tope
+
+    def titulo_subtabla(r, c1, c2):
+        """Título de la subtabla del campo: el texto más cercano hacia la izquierda en la fila de encima de su
+        encabezado (Sección H, H2: "Consulta Externa", "Urgencias - Emergencias"…, un bloque por UPSS)."""
+        niveles, tope = niveles_encabezado(r, c1, c2)
+        if not niveles or tope is None:
+            return ''
+        for rr in (tope - 1, tope - 2):
+            if rr < 1:
+                return ''
+            # La fila donde empieza el numeral: su texto es el título del numeral ("G2.1 …"), salvo en los
+            # numerales armados a mano (H2 empieza en la fila del título de su primera subtabla).
+            sec = next((h for h in encabezados if h[0] == rr), None)
+            for cc in range(c1, 0, -1):
+                a, b = combinada.get((rr, cc), (rr, cc, rr, cc))[:2]
+                v = ws.cell(a, b).value
+                if rotulo(v):
+                    t = texto(v)
+                    return '' if sec and (t.startswith(sec[2]) or t == sec[3]) else (t[:90], f'{get_column_letter(b)}{a}')
+            if sec:
+                return ''
+        return ''
 
     def seccion_de(r, c):
         mejor = None
@@ -331,6 +358,25 @@ def leer_hoja(wb, ws, x14, encabezados, wsv=None):
                 'ejemplo': texto(c.value) if c.value is not None else '',
                 'validacion': regla or regla_por_formato(c.number_format),
             })
+
+    # Numeral con varias subtablas iguales, cada una con su título (H2: el grado de seguridad de cada UPSS):
+    # sus celdas se ven idénticas (mismo rótulo y columna) y la IA no sabía de qué UPSS era cada una (copiaba
+    # la evaluación de una en todas). En esos numerales, cada campo lleva arriba el título de su subtabla.
+    grupos = {}
+    for x in campos:
+        grupos.setdefault((x['seccion'], x['etiqueta'], x['columna'], x['fila_texto']), []).append(x)
+    # "grupo" = título de la subtabla y "grupoCelda" = dónde está (dos subtablas pueden llamarse igual): el motor
+    # no deja que una misma línea del documento llene el mismo criterio en dos subtablas (propuesta.mjs).
+    con_subtablas = set()
+    for (sec, *_), g in grupos.items():
+        if len(g) > 1 and len({t[0] for t in (titulo_subtabla(x['fila'], x['col'], x['colFin']) for x in g) if t}) > 1:
+            con_subtablas.add(sec)
+    for x in campos:
+        if x['seccion'] in con_subtablas:
+            t = titulo_subtabla(x['fila'], x['col'], x['colFin'])
+            if t:
+                x['columna'] = f"{t[0]} · {x['columna']}"[:200] if x['columna'] else t[0]
+                x['grupo'], x['grupoCelda'] = t
 
     while True:
         celdas = {(r, cc) for x in campos for r in range(x['fila'], x['filaFin'] + 1)
@@ -500,6 +546,25 @@ def main():
     for c in campos:
         if c['seccion'] == 'E1.1.3.4' and c['columna'] in variables:
             c['columna'] = variables[c['columna']]
+
+    # Celda sin encabezado de columna dentro de una tabla (filas seguidas con las mismas columnas): el de la
+    # misma columna en la fila de arriba. Pasa cuando el encabezado no se alcanza subiendo (Sección H, filas de
+    # Desinfección y Esterilización): sin él, la IA ponía la cantidad donde va el área.
+    def heredar_columnas(lista):
+        por_fila = {}
+        for c in lista:
+            por_fila.setdefault((c['seccion'], c['fila']), {})[c['col']] = c
+        for (sec, fila), de_la_fila in sorted(por_fila.items(), key=lambda x: (x[0][0], x[0][1])):
+            arriba = por_fila.get((sec, fila - 1))
+            if len(de_la_fila) < 2 or not arriba or set(arriba) != set(de_la_fila):
+                continue
+            for col, c in de_la_fila.items():
+                if not c.get('columna') and arriba[col].get('columna'):
+                    c['columna'] = arriba[col]['columna']
+
+    heredar_columnas(campos)
+    for h in hojas:
+        heredar_columnas(h['campos'])
 
     # Campo sin rótulo propio (el rótulo es el título del numeral, encima): usar ese título.
     tit = dict(titulos)

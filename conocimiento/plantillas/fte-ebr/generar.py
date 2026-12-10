@@ -132,6 +132,15 @@ CRONOGRAMA_15_2 = {
 }
 
 
+# Numerales uno al lado del otro en las mismas filas: numeral de la izquierda → (primera columna del de la
+# derecha, numeral de la derecha, ¿las filas son las mismas?). En 4.2 | 4.3 cada fila es el mismo indicador en
+# los dos (el rótulo de la izquierda vale para ambos); en 5.1 | 5.2 no («Distrito» es del 5.1, no de la
+# institución que el 5.2 tiene en esa fila). Un mismo numeral puede tener su propio cuadro al lado: en 8.3 las
+# «Zona(s) afectada(s)» y «¿El local fue afectado por el Fenómeno del Niño?» (columnas N a Q) no son de la fila
+# del peligro que tienen a la izquierda (Q349 no es de «Deslizamientos»).
+LADO_A_LADO = {'4.2': (14, '4.3', True), '5.1': (7, '5.2', False), '8.3': (14, '8.3', False)}
+
+
 def leer_ficha(ids_validos):
     wb = openpyxl.load_workbook(XLSX)
     ws = wb['FICHA']
@@ -257,8 +266,8 @@ def leer_ficha(ids_validos):
                 return False
         return True
 
-    def etiqueta_izquierda(r, c):
-        for cc in range(c - 1, 1, -1):
+    def etiqueta_izquierda(r, c, desde=2):
+        for cc in range(c - 1, desde - 1, -1):
             v = ws.cell(r, cc).value
             if v is not None and not es_formula(v) and texto(v) not in ('X', '-'):
                 return texto(v)
@@ -365,10 +374,10 @@ def leer_ficha(ids_validos):
                     break
         return out[:200]
 
-    def texto_fila(r, c1, c2):
+    def texto_fila(r, c1, c2, desde=2, hasta=17):
         """Textos fijos de la fila (fuera del campo): dan contexto a etiquetas cortas como "Sí" o "1"."""
         vistos, out = set(), []
-        for cc in range(2, 18):
+        for cc in range(desde, hasta + 1):
             if c1 <= cc <= c2:
                 continue
             a, b = combinada.get((r, cc), (r, cc, r, cc))[:2]
@@ -423,10 +432,31 @@ def leer_ficha(ids_validos):
             columna = encabezado_completo(r1, c1, c2) or encabezado_arriba(r1, c1, c2)
             if sec == '15.2' and 16 <= c1 <= 19:
                 columna = CRONOGRAMA_15_2[c1]
-            if sec == '4.2' and c1 >= 14:
-                sec = '4.3'
-            if sec == '5.1' and c1 >= 7:
-                sec = '5.2'
+            # Numerales lado a lado en las mismas filas (4.2 | 4.3, 5.1 | 5.2): cada uno es dueño de sus columnas
+            # y el rótulo de un campo no se busca en el bloque del otro (L107 no es «Distrito», que es del 5.1).
+            desde, hasta = 2, 17
+            if sec in LADO_A_LADO:
+                corte, derecha, mismas_filas = LADO_A_LADO[sec]
+                if c1 >= corte:
+                    sec = derecha
+                    if not mismas_filas:
+                        desde = corte
+                        # «(Sí/No)» solo dice cómo se responde: la pregunta es el encabezado de la columna de
+                        # rótulos del cuadro lateral (8.3: «Zona(s) afectada(s) en el local educativo»). Sin ella
+                        # la IA respondía si la zona existe («cerco perimétrico (existe, se reemplaza)»).
+                        if c1 > corte and re.fullmatch(r'\(.*\)', (columna or '').strip()):
+                            for rr in range(r1 - 1, max(r1 - 40, 1), -1):
+                                a, b = combinada.get((rr, c1), (rr, c1, 0, 0))[:2]
+                                v = ws.cell(a, b).value
+                                if not (isinstance(v, str) and texto(v) == columna.strip()):
+                                    continue
+                                a, b = combinada.get((rr, corte), (rr, corte, 0, 0))[:2]
+                                v = ws.cell(a, b).value
+                                if isinstance(v, str) and not es_formula(v) and texto(v):
+                                    columna = f'{texto(v)} · {columna}'
+                                break
+                elif not mismas_filas:
+                    hasta = corte - 1
             if not sec:
                 continue
             celda = f'{get_column_letter(c1)}{r1}'
@@ -437,9 +467,9 @@ def leer_ficha(ids_validos):
                 'rango': rango,
                 'fila': r1, 'col': c1, 'filaFin': r2, 'colFin': c2,
                 'seccion': sec,
-                'etiqueta': etiqueta_izquierda(r1, c1),
+                'etiqueta': etiqueta_izquierda(r1, c1, desde),
                 'columna': columna,
-                'fila_texto': texto_fila(r1, c1, c2),
+                'fila_texto': texto_fila(r1, c1, c2, desde, hasta),
                 'ejemplo': texto(c.value) if c.value is not None else '',
                 'validacion': validacion_de(celda),
             })
@@ -454,6 +484,87 @@ def leer_ficha(ids_validos):
         if len(quedan) == len(campos):
             break
         campos = quedan
+
+    # Cuadro de texto que especifica la opción de la fila de arriba (14.1: F520 debajo de «Otros supuestos
+    # asumidos (Especificar)»): sin rótulo propio, la IA lo llenaba con cualquier frase del numeral.
+    for x in campos:
+        if x['validacion'] or x['etiqueta'] != x['fila_texto'] and x['fila_texto']:
+            continue
+        for cc in range(max(x['col'] - 1, 2), x['colFin'] + 2):
+            a, b = combinada.get((x['fila'] - 1, cc), (x['fila'] - 1, cc, 0, 0))[:2]
+            v = ws.cell(a, b).value
+            t = texto(v) if isinstance(v, str) and not es_formula(v) else ''
+            # La fila de arriba no puede ser la de encabezados de la tabla (varios textos en la fila): el
+            # «(Especificar)» de 8.3 encabeza la columna «año de ocurrencia» de H339 a H357.
+            textos_arriba = sum(1 for k in range(2, 18) if isinstance(ws.cell(x['fila'] - 1, k).value, str)
+                                and texto(ws.cell(x['fila'] - 1, k).value))
+            if t and re.search(r'especifi', t, re.I) and textos_arriba < 3:
+                x['fila_texto'] = f"{x['fila_texto']} · especificación de «{t}»" if x['fila_texto'] else f'especificación de «{t}»'
+                x['etiqueta'] = t
+                break
+
+    # Celdas de ajuste fuera de las columnas de la ficha: libres, vacías y leídas por una fórmula de la hoja
+    # (16.1: «Corrección por redondeo» en U765, U775 y U788, que K765 = ROUND(I765*K764,2)+U765 suma al IGV
+    # y que el control vecino pide con «Ingresar diferencia»). Son campos de ajuste: no se le piden a la IA
+    # (ningún documento los trae), pero la revisión y el ajuste asistido los usan para cuadrar un control.
+    leidas = set()
+    for fila_ws in ws.iter_rows(min_row=1, max_row=1082):
+        for c in fila_ws:
+            if es_formula(c.value):
+                # Solo referencias a esta hoja: lo que va después de «!» es de otra.
+                for m in re.finditer(r"(?<![A-Za-z!'$])\$?([A-Z]{1,2})\$?(\d+)(?![\d(])", str(c.value)):
+                    leidas.add(f'{m.group(1)}{m.group(2)}')
+    ocupadas = {(r, cc) for x in campos for r in range(x['fila'], x['filaFin'] + 1) for cc in range(x['col'], x['colFin'] + 1)}
+    for fila_ws in ws.iter_rows(min_row=1, max_row=1082, min_col=ULTIMA_COL + 1, max_col=min(ws.max_column, 40)):
+        for c in fila_ws:
+            if c.protection.locked or c.value is not None or (c.row, c.column) in ocupadas or (c.row, c.column) in combinada:
+                continue
+            if c.coordinate not in leidas or oculta(c.column):
+                continue
+            sec = seccion_de(c.row)
+            et = etiqueta_izquierda(c.row, c.column)
+            if not sec or not et:
+                continue
+            campos.append({
+                'id': c.coordinate, 'celda': c.coordinate, 'rango': c.coordinate,
+                'fila': c.row, 'col': c.column, 'filaFin': c.row, 'colFin': c.column,
+                'seccion': sec, 'etiqueta': et, 'columna': '', 'fila_texto': texto_fila(c.row, c.column, c.column),
+                'ejemplo': '',
+                'validacion': {'tipo': 'numero', 'detalle': 'Número (puede ser negativo): la diferencia que pide el control'},
+                'ajuste': True,
+            })
+
+    # Filas de grupo dentro de una tabla (8.2.4: "AMBIENTES BÁSICOS DEL NIVEL INICIAL", "… PRIMARIA"…): las
+    # filas que siguen se repiten en cada grupo (Sala de Usos Múltiples) y la IA no distinguía la de un nivel
+    # de la de otro. En los numerales con campos así, la fila de cada campo lleva delante el título de su grupo
+    # ("grupo" y "grupoCelda": el motor no deja que una misma línea del documento llene dos grupos).
+    con_campo = {x['fila'] for x in campos}
+
+    def grupo_de(x):
+        base = seccion_de(x['fila'])
+        for rr in range(x['fila'] - 1, max(x['fila'] - 40, 0), -1):
+            if seccion_de(rr) != base:
+                return None
+            if rr in con_campo:
+                continue
+            for cc in range(2, x['col']):
+                a, b = combinada.get((rr, cc), (rr, cc, rr, cc))[:2]
+                v = ws.cell(a, b).value
+                if isinstance(v, str) and not es_formula(v) and texto(v):
+                    return texto(v)[:90], f'{get_column_letter(b)}{a}'
+        return None
+
+    parecidos = {}
+    for x in campos:
+        parecidos.setdefault((x['seccion'], x['etiqueta'], x['columna'], x['fila_texto']), []).append(x)
+    con_grupos = {k[0] for k, g in parecidos.items()
+                  if len(g) > 1 and len({t[0] for t in (grupo_de(x) for x in g) if t}) > 1}
+    for x in campos:
+        if x['seccion'] in con_grupos:
+            t = grupo_de(x)
+            if t:
+                x['fila_texto'] = f"{t[0]} · {x['fila_texto']}"[:220] if x['fila_texto'] else t[0]
+                x['grupo'], x['grupoCelda'] = t
 
     # Campos predefinidos (bloqueados, con valor fijo) del numeral 2.
     for celda, fila in (('G27', 27), ('G29', 29), ('G33', 33)):

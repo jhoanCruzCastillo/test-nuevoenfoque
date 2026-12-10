@@ -1,3 +1,4 @@
+@if (!embedded()) {
 <header class="head">
   <div class="title">
     <span class="badge"><app-icon name="sparkle" [filled]="true" /></span>
@@ -19,6 +20,7 @@
     <app-icon name="close" />
   </button>
 </header>
+}
 
 @if (files.analyzing()) {
   <p class="notice">
@@ -44,6 +46,7 @@
   <p class="notice err">{{ fill.error() }}</p>
 }
 
+@if (!embedded()) {
 <nav class="filters" role="tablist">
   @for (f of filters; track f.id) {
     <button
@@ -58,6 +61,7 @@
     </button>
   }
 </nav>
+}
 
 <div class="list">
   @if (fill.filter() === 'analisis') {
@@ -105,7 +109,7 @@
     @for (g of fill.groups(); track g.seccion) {
       @for (c of g.campos; track c.id) {
         @let o = c.opciones[fill.idx(c)]!;
-        <article class="swap" [class.on]="fill.isOn(c.id)">
+        <article class="swap" [class.on]="fill.isOn(c.id)" [attr.data-seccion]="g.seccion">
           <header class="swap-head">
             <input
               type="checkbox"
@@ -162,7 +166,7 @@
     }
   } @else {
   @for (g of fill.groups(); track g.seccion) {
-    <section class="group">
+    <section class="group" [attr.data-seccion]="g.seccion">
       <label class="group-head">
         <input
           type="checkbox"
@@ -271,6 +275,12 @@
       } @else if (files.analyzing()) {
         <app-dot-sphere class="ia" [size]="56" label="La IA está leyendo tus archivos" />
         <p>La IA todavía está leyendo tus archivos.</p>
+      } @else if (fill.proposal()?.resumen?.yaIguales; as iguales) {
+        <p>
+          No hay datos pendientes para llenar: lo que traen tus archivos ya está en la ficha
+          ({{ iguales }} {{ iguales === 1 ? 'dato coincide' : 'datos coinciden' }}). Lo que falta no está en
+          ellos: llénalo tú o sube el documento que lo tenga.
+        </p>
       } @else {
         <p>
           No hay datos pendientes para llenar. Sube informes, estudios o fotos del local por el chat
@@ -281,7 +291,7 @@
   }
   }
 
-  @if (fill.proposal()?.sinDatos?.length && fill.filter() === 'todos') {
+  @if (fill.proposal()?.sinDatos?.length && fill.filter() === 'todos' && !embedded()) {
     <details class="missing">
       <summary>
         Numerales sin datos en tus archivos ({{ fill.proposal()!.sinDatos.length }})
@@ -352,9 +362,9 @@
         }
       </div>
     }
-    <button class="primary" [disabled]="!fill.selectedCount()" (click)="fill.apply()">
+    <button class="primary" [disabled]="!toFill()" (click)="applyFill()">
       <app-icon name="sparkle" [filled]="true" />
-      Llenar {{ fill.selectedCount() }} campo{{ fill.selectedCount() === 1 ? '' : 's' }}
+      Llenar {{ toFill() }} campo{{ toFill() === 1 ? '' : 's' }}
     </button>
     <p>Se escriben en la ficha como si los teclearas: puedes deshacer con Ctrl+Z.</p>
   }

@@ -1,4 +1,4 @@
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
   ElementRef,
@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { ApiService, EditSession, FileItem } from '../../core/api.service';
 import { copyText } from '../../core/clipboard';
+import { avisarPf, embebido, mensajePf } from '../../core/embed';
 import { prefs } from '../../core/prefs';
 import { SplitPane } from '../../shared/split-pane/split-pane';
 import {
@@ -21,7 +22,9 @@ import {
   EditorBridge,
   FieldMarkers,
 } from '../ai-assistant';
+import { saveAndWait } from '../ai-assistant/collabora/cell-writer';
 import { simplifyCollaboraUi } from './collabora-ui';
+import { D1Marco } from './d1-marco';
 import { Viewer, initials, toViewer, viewerColor, viewerTitle } from './viewers';
 
 type SaveState = 'cargando' | 'guardado' | 'sin-guardar' | 'guardando' | 'error';
@@ -40,7 +43,7 @@ const SAVE_LABELS: Record<SaveState, string> = {
  */
 @Component({
   selector: 'app-editor',
-  imports: [SplitPane, AiPanel, FieldMarkers],
+  imports: [SplitPane, AiPanel, FieldMarkers, D1Marco],
   providers: [ASSISTANT_PROVIDERS],
   templateUrl: './editor.html',
   styleUrl: './editor.css',
@@ -49,6 +52,10 @@ export class Editor implements OnDestroy {
   private api = inject(ApiService);
   private assistant = inject(AssistantStore);
   private bridge = inject(EditorBridge);
+  private http = inject(HttpClient);
+  protected readonly embebido = embebido;
+  private avanceTimer: ReturnType<typeof setInterval> | undefined;
+  private avanceEspera: ReturnType<typeof setTimeout> | undefined;
   readonly file = input.required<FileItem>();
   readonly userName = input.required<string>();
   readonly close = output<void>();
@@ -84,6 +91,8 @@ export class Editor implements OnDestroy {
   }
 
   ngOnDestroy() {
+    clearInterval(this.avanceTimer);
+    clearTimeout(this.avanceEspera);
     window.removeEventListener('message', this.onMessage);
     this.bridge.detach();
   }
@@ -141,8 +150,45 @@ export class Editor implements OnDestroy {
     );
   }
 
-  // Mensajes de Collabora (PostMessage API de WOPI).
+  // ---- Dentro de ProyectaFácil (plantillas D1)
+
+  /** Porcentaje de llenado (el de la revisión) para la cabecera de ProyectaFácil. Se pide tras cada guardado. */
+  private avisarAvance(demora = 1500) {
+    if (!embebido) return;
+    clearTimeout(this.avanceEspera);
+    this.avanceEspera = setTimeout(() => {
+      const id = this.file().id;
+      this.http.get<{ llenos: number; campos: number; porcentaje: number }>(`/api/files/${encodeURIComponent(id)}/llenado/avance`).subscribe({
+        next: (a) => this.file().id === id && avisarPf({ tipo: 'progreso', ...a }),
+        error: () => {},
+      });
+    }, demora);
+  }
+
+  /** Descarga la ficha como está: primero guarda lo que Collabora tenga sin guardar. */
+  private async descargar() {
+    avisarPf({ tipo: 'descarga', estado: 'preparando' });
+    try {
+      if (this.bridge.ready()) await saveAndWait(this.bridge, 20_000);
+      const a = document.createElement('a');
+      a.href = `/api/files/${encodeURIComponent(this.file().id)}/download?t=${Date.now()}`;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      avisarPf({ tipo: 'descarga', estado: 'lista' });
+    } catch {
+      avisarPf({ tipo: 'descarga', estado: 'error' });
+    }
+  }
+
+  // Mensajes de Collabora (PostMessage API de WOPI) y, dentro de ProyectaFácil, de su página.
   private handleMessage(e: MessageEvent) {
+    const pf = mensajePf(e);
+    if (pf) {
+      if (pf.tipo === 'descargar') void this.descargar();
+      return;
+    }
     if (e.origin !== window.location.origin) return;
     if (e.source !== this.frame().nativeElement.contentWindow) return;
     let msg: { MessageId?: string; Values?: any };
@@ -163,14 +209,23 @@ export class Editor implements OnDestroy {
           simplifyCollaboraUi(this.frame().nativeElement, (m) => this.post(m));
           // El asistente ya puede escribir en la ficha.
           this.bridge.attach(this.frame().nativeElement);
+          if (embebido) {
+            avisarPf({ tipo: 'listo' });
+            this.avisarAvance(0);
+            clearInterval(this.avanceTimer);
+            // Respaldo por si un guardado no avisa (el servidor solo recalcula si el archivo cambió).
+            this.avanceTimer = setInterval(() => this.avisarAvance(0), 60_000);
+          }
         }
         if (v.Status === 'Failed') this.save.set('error');
         break;
       case 'Doc_ModifiedStatus':
         this.save.set(v.Modified ? 'sin-guardar' : 'guardado');
+        if (!v.Modified) this.avisarAvance();
         break;
       case 'Action_Save_Resp':
         this.save.set(v.success === false ? 'error' : 'guardado');
+        if (v.success !== false) this.avisarAvance();
         break;
       case 'Get_Views_Resp':
         if (Array.isArray(v)) this.viewers.set(v.map(toViewer));
@@ -185,7 +240,7 @@ export class Editor implements OnDestroy {
         this.viewers.update((l) => l.filter((x) => x.ViewId !== String(v.ViewId)));
         break;
       case 'UI_Close':
-        this.close.emit();
+        if (!embebido) this.close.emit();
         break;
     }
   }

@@ -10,6 +10,7 @@ export interface CellWrite {
 
 const PAUSA_MS = 60; // entre celdas: Collabora procesa los comandos en orden (y se alcanza a ver el avance)
 const PAUSA_HOJA_MS = 450; // al pasar a otra hoja
+const PAUSA_FINAL_MS = 1200; // tras la última celda, antes de que quien llama guarde
 
 /** Referencia absoluta de Calc: "$FICHA.$L$18", "$'Anexo 1'.$C$5". */
 export function cellRef(hoja: string, celda: string): string {
@@ -47,23 +48,39 @@ export interface WriteHooks {
   onDone?: (i: number, texto: string) => void;
   /** Se consulta antes de cada celda: true detiene el llenado (lo escrito se queda). */
   stop?: () => boolean;
+  /** Collabora dejó de aceptar lo que se escribe a mitad del llenado: se detiene (lo escrito se queda). */
+  onAbort?: (motivo: string) => void;
 }
+
+/** Collabora cerró la hoja por inactividad: lo que se le mande se pierde hasta que se recargue. */
+export const HOJA_INACTIVA =
+  'Collabora cerró la hoja por inactividad y no recibe lo que se escribe: pasa el ratón o haz clic sobre la ' +
+  'hoja para recargarla y vuelve a intentarlo.';
 
 /**
  * Escribe celdas en el documento abierto, como si se tecleara (queda en el historial: Ctrl+Z deshace).
  * Cada celda lleva su hoja: GoToCell con la referencia completa cambia de hoja sola.
  * No guarda: eso lo hace quien llama (ver saveAndWait).
- * Devuelve cuántas se escribieron.
+ * Devuelve cuántas se escribieron. Si la hoja no se puede despertar, lanza HOJA_INACTIVA sin escribir nada.
  */
 export async function writeCells(
   bridge: EditorBridge,
   items: CellWrite[],
   hooks: WriteHooks = {},
 ): Promise<number> {
+  // Mientras se revisa en el panel la hoja se duerme y Collabora descarta en silencio lo que se le manda:
+  // se despierta antes de escribir.
+  if (items.length && !(await bridge.ensureActive())) throw new Error(HOJA_INACTIVA);
   const locale = bridge.locale();
   let hechos = 0;
   for (let i = 0; i < items.length; i++) {
     if (hooks.stop?.()) break;
+    // Cada comando la mantiene despierta (EditorBridge.uno); si aun así el servidor la cerró, no se sigue
+    // escribiendo en el vacío.
+    if (bridge.isActive() === false && !(await bridge.ensureActive())) {
+      hooks.onAbort?.(HOJA_INACTIVA);
+      break;
+    }
     const { hoja, celda, valor, texto: comoTexto } = items[i]!;
     hooks.onStart?.(i);
     const texto = cellText(valor, locale, comoTexto);
@@ -75,7 +92,9 @@ export async function writeCells(
     hechos++;
     hooks.onDone?.(i, texto);
   }
-  await sleep(300);
+  // Collabora aplica cada EnterString un poco después de recibirlo: si se guarda enseguida, la última celda
+  // puede quedar fuera del archivo guardado (se vio con un texto largo al final de la hoja).
+  await sleep(PAUSA_FINAL_MS);
   return hechos;
 }
 
@@ -94,6 +113,8 @@ export function saveAndWait(bridge: EditorBridge, timeoutMs = 30_000): Promise<b
     const dejar = bridge.listen((m) => {
       if (m.MessageId === 'Action_Save_Resp') fin(m.Values?.['success'] !== false);
     });
-    bridge.save();
+    bridge.save(); // despierta la hoja si duerme
+    // Si sigue dormida (el servidor la cerró por inactividad), Collabora descarta el guardado: no se espera.
+    if (bridge.isActive() === false) fin(false);
   });
 }

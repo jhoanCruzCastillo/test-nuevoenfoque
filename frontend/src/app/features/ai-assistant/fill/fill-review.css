@@ -787,3 +787,50 @@ input[type='radio'] {
 .swap .note {
   margin: 8px 0 0;
 }
+
+/* Grupo al que se llegó desde la revisión ("Ver en el llenado"): se resalta un momento. */
+.group.spot,
+.swap.spot {
+  border-radius: 12px;
+  animation: destaca 2.4s ease-out;
+}
+
+@keyframes destaca {
+  0%,
+  35% {
+    box-shadow: 0 0 0 2px var(--ai);
+    background: color-mix(in srgb, var(--ai) 8%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 2px transparent;
+    background: transparent;
+  }
+}
+
+/* Incrustada en el análisis de la ficha: se acomoda en el flujo de esa pantalla, que es la que se desplaza. */
+:host(.embedded) {
+  position: static;
+  z-index: auto;
+  display: block;
+  background: transparent;
+  animation: none;
+}
+
+:host(.embedded) .list {
+  overflow: visible;
+  padding: 0;
+}
+
+:host(.embedded) .notice {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+:host(.embedded) .foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 10px;
+  padding: 10px 0 4px;
+  background: var(--surface);
+}

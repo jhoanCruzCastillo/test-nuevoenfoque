@@ -12,8 +12,11 @@ import Busboy from 'busboy';
 import httpProxy from 'http-proxy';
 import { initSheetPassword, lockFormulas } from './xlsx-lock.mjs';
 import { mostrarFilasEn } from './xlsx-filas.mjs';
+import { ponerFormulasEn } from './xlsx-formulas.mjs';
+import { restaurarBordes } from './xlsx-bordes.mjs';
 import { readJsonBody, sendJson } from './http.mjs';
 import { crearAcceso } from './acceso.mjs';
+import { crearPf } from './pf.mjs';
 import { crearProveedor, registrarUsoEn } from './ia.mjs';
 import { Registro } from './conocimiento/registro.mjs';
 import { rutasPlantillas } from './rutas/plantillas.mjs';
@@ -42,6 +45,8 @@ const CONOCIMIENTO_DIR = path.resolve(ROOT, env.CONOCIMIENTO_DIR || 'conocimient
 
 const FILES_DIR = path.join(STORAGE_DIR, 'files');
 const ADJUNTOS_DIR = path.join(STORAGE_DIR, 'adjuntos');
+// Copia de cada archivo tal como se subió: de ahí salen sus bordes originales (ver xlsx-bordes.mjs).
+const ORIGINALES_DIR = path.join(STORAGE_DIR, 'originales');
 const INDEX_PATH = path.join(STORAGE_DIR, 'index.json');
 const SECRET_PATH = path.join(STORAGE_DIR, '.secret');
 
@@ -66,6 +71,8 @@ function loadSecret() {
 const SECRET = loadSecret();
 // Código de acceso compartido (vacío = sin código). Ver acceso.mjs.
 const acceso = crearAcceso({ codigo: env.ACCESS_CODE, secreto: SECRET, dias: Number(env.ACCESS_DIAS) || 30 });
+// Integración con ProyectaFácil (plantillas D1): secreto compartido con su backend. Ver pf.mjs.
+const pf = crearPf({ secreto: env.PF_SECRET });
 // Contraseña de protección de hojas. Vacía = aleatoria: nadie puede quitar la protección
 // desde el editor (las fórmulas quedan bloqueadas siempre).
 initSheetPassword(env.SHEET_PASSWORD || '');
@@ -186,6 +193,61 @@ async function convertToXlsx(src, dest) {
   await pipeline(res.body, fs.createWriteStream(dest));
 }
 
+// Trabajos que reescriben el archivo (bloqueo, bordes): uno a la vez por archivo, en orden.
+const trabajosArchivo = new Map();
+function enCola(f, fn) {
+  const previo = trabajosArchivo.get(f.id) ?? Promise.resolve();
+  const job = previo.catch(() => {}).then(fn);
+  const fin = job.catch(() => {});
+  trabajosArchivo.set(f.id, fin);
+  fin.then(() => trabajosArchivo.get(f.id) === fin && trabajosArchivo.delete(f.id));
+  return job;
+}
+/**
+ * Antes de entregar el archivo: espera los trabajos pendientes y, si esta versión todavía no tiene sus bordes
+ * originales (fichas guardadas antes de esta regla), los restaura.
+ */
+function sinTrabajos(f) {
+  if (f.bordesVersion !== f.version) restaurarBordesDe(f);
+  return trabajosArchivo.get(f.id) ?? Promise.resolve();
+}
+
+const rutaOriginal = (f) => path.join(ORIGINALES_DIR, `${f.id}.${f.ext}`);
+/**
+ * Libro con los bordes que debe tener la ficha: el archivo tal como se subió, o el formato base de su tipo si
+ * se creó desde la plantilla (las de ProyectaFácil también). null si no hay con qué comparar (archivos
+ * anteriores a esta regla).
+ */
+async function referenciaDeBordes(f) {
+  if (f.bordesDe === 'original') return (await fsp.stat(rutaOriginal(f)).catch(() => null)) ? rutaOriginal(f) : null;
+  if (f.bordesDe === 'plantilla' || f.pf) return (f.plantilla && registro?.get(f.plantilla)?.rutaBase) || null;
+  return null;
+}
+
+/**
+ * Collabora cambia bordes al guardar (ver xlsx-bordes.mjs): después de cada guardado cada celda vuelve a
+ * tener el borde de la referencia. Solo el borde; los datos quedan como se guardaron.
+ */
+function restaurarBordesDe(f) {
+  return enCola(f, async () => {
+    const version = f.version;
+    const ref = await referenciaDeBordes(f);
+    if (!ref) {
+      f.bordesVersion = version;
+      return;
+    }
+    const t = Date.now();
+    const r = await restaurarBordes(filePath(f), ref);
+    if (r.corregidas) f.size = (await fsp.stat(filePath(f))).size;
+    f.bordesVersion = version;
+    await persistIndex();
+    console.log(
+      `[bordes] ${f.name}: ${r.corregidas ? `se devolvió el borde original a ${r.corregidas} celdas` : 'sin cambios'} (${Date.now() - t} ms)` +
+        (r.omitidas.length ? `; hojas con otras celdas combinadas, sin tocar: ${r.omitidas.join(', ')}` : ''),
+    );
+  }).catch((e) => console.error(`[bordes] ${f.name}: no se pudieron restaurar:`, e.message));
+}
+
 // Un bloqueo a la vez por archivo.
 const lockJobs = new Map();
 function ensureLocked(f) {
@@ -193,7 +255,7 @@ function ensureLocked(f) {
   if (lockJobs.has(f.id)) return lockJobs.get(f.id);
   const job = (async () => {
     const t = Date.now();
-    const r = await lockFormulas(filePath(f));
+    const r = await enCola(f, () => lockFormulas(filePath(f)));
     f.size = (await fsp.stat(filePath(f))).size;
     f.needsLock = false;
     await persistIndex();
@@ -215,6 +277,23 @@ async function ensureVisibleRows(f) {
   f.filasVisibles = p.firmaVisibles;
   await persistIndex();
   console.log(`[filas] ${f.name}: ${n ? `se mostraron ${n} filas que el formato ocultaba` : 'ya estaban visibles'}`);
+}
+
+/**
+ * Fórmulas que el formato oficial olvidó en celdas que son campos (ver xlsx-formulas.mjs): se ponen en cada
+ * ficha antes de abrirla, solo donde la celda sigue vacía. Se hace una vez por ficha y por configuración.
+ */
+async function ensureFormulas(f) {
+  const p = f.plantilla ? registro?.get(f.plantilla) : null;
+  if (!p?.firmaFormulas || f.formulasPuestas === p.firmaFormulas) return;
+  const escritas = await ponerFormulasEn(filePath(f), p.formulasFaltantes);
+  if (escritas.length) {
+    f.size = (await fsp.stat(filePath(f))).size;
+    f.needsLock = true; // las fórmulas nuevas se bloquean como las demás
+  }
+  f.formulasPuestas = p.firmaFormulas;
+  await persistIndex();
+  console.log(`[formulas] ${f.name}: ${escritas.length ? `se puso la fórmula que el formato no traía en ${escritas.join(', ')}` : 'ya las tenía (o la celda tiene un dato)'}`);
 }
 
 // ---------------------------------------------------------------- API
@@ -263,6 +342,8 @@ function handleUpload(req, res) {
         }
         const r = await lockFormulas(finalDest);
         console.log(`[bloqueo] ${finalName}: ${r.formulas} fórmulas bloqueadas`);
+        await fsp.mkdir(ORIGINALES_DIR, { recursive: true });
+        await fsp.copyFile(finalDest, path.join(ORIGINALES_DIR, `${id}.${finalExt}`));
       } catch (e) {
         await fsp.rm(tmp, { force: true });
         await fsp.rm(finalDest, { force: true });
@@ -273,7 +354,7 @@ function handleUpload(req, res) {
       const { size } = await fsp.stat(finalDest);
       const now = new Date().toISOString();
       const plantilla = (await registro?.reconocer(finalDest)) ?? null;
-      const rec = { id, name: finalName, ext: finalExt, size, created: now, modified: now, version: 1, needsLock: false, plantilla };
+      const rec = { id, name: finalName, ext: finalExt, size, created: now, modified: now, version: 1, needsLock: false, plantilla, bordesDe: 'original' };
       index.files.push(rec);
       await persistIndex();
       return rec;
@@ -300,11 +381,21 @@ function handleUpload(req, res) {
 //   POST /api/files  { plantilla: "fte-ebr", nombre: "IEI 310 Soritor" }  (application/json)
 async function handleNuevoProyecto(req, res) {
   const body = await readJsonBody(req);
-  const p = registro?.get(body.plantilla);
-  if (!p) return sendJson(res, 400, { error: 'Tipo de ficha desconocido' });
-  if (!p.rutaBase) return sendJson(res, 409, { error: `La ficha ${p.info().nombreCorto} no tiene un formato base configurado` });
-  const titulo = String(body.nombre || '').trim().slice(0, 150);
-  if (!titulo) return sendJson(res, 400, { error: 'Falta el nombre del proyecto' });
+  try {
+    return sendJson(res, 201, publicFile(await crearProyecto(body.plantilla, body.nombre)));
+  } catch (e) {
+    return sendJson(res, e.status || 500, { error: e.message });
+  }
+}
+
+/** Crea el proyecto (copia en blanco del formato de la plantilla). Lanza un error con `status` si no se puede. */
+async function crearProyecto(plantillaId, nombre, extra = {}) {
+  const falla = (status, message) => Object.assign(new Error(message), { status });
+  const p = registro?.get(plantillaId);
+  if (!p) throw falla(400, 'Tipo de ficha desconocido');
+  if (!p.rutaBase) throw falla(409, `La ficha ${p.info().nombreCorto} no tiene un formato base configurado`);
+  const titulo = String(nombre || '').trim().slice(0, 150);
+  if (!titulo) throw falla(400, 'Falta el nombre del proyecto');
 
   const ext = path.extname(p.rutaBase).slice(1).toLowerCase();
   const name = sanitizeName(`${p.info().nombreCorto} - ${titulo}.${ext}`);
@@ -317,15 +408,88 @@ async function handleNuevoProyecto(req, res) {
   } catch (e) {
     await fsp.rm(dest + '.part', { force: true });
     console.error('[proyecto] no se pudo crear:', e);
-    return sendJson(res, 500, { error: `No se pudo crear el proyecto: ${e.message}` });
+    throw falla(500, `No se pudo crear el proyecto: ${e.message}`);
   }
   const { size } = await fsp.stat(dest);
   const now = new Date().toISOString();
-  const rec = { id, name, ext, size, created: now, modified: now, version: 1, needsLock: false, plantilla: p.id };
+  const rec = { id, name, ext, size, created: now, modified: now, version: 1, needsLock: false, plantilla: p.id, bordesDe: 'plantilla', ...extra };
   index.files.push(rec);
   await persistIndex();
   console.log(`[proyecto] ${name} -> ${id} (copia de ${path.basename(p.rutaBase)})`);
-  return sendJson(res, 201, publicFile(rec));
+  return rec;
+}
+
+async function borrarArchivo(f) {
+  index.files = index.files.filter((x) => x.id !== f.id);
+  await persistIndex();
+  await fsp.rm(filePath(f), { force: true });
+  await fsp.rm(rutaOriginal(f), { force: true });
+  await adjuntos.quitarTodos(f.id);
+  console.log(`[delete] ${f.name} (${f.id})`);
+}
+
+// ---------------------------------------------------------------- ProyectaFácil (plantillas D1), ver pf.mjs
+//   GET    /api/pf/entrar?t=<token>       el iframe de ProyectaFácil: deja la cookie del archivo y abre el editor
+//   POST   /api/pf/fichas {plantilla, nombre, usuario}   (X-PF-Secret) crea la ficha
+//   GET    /api/pf/fichas/<id>            (X-PF-Secret) datos del archivo
+//   DELETE /api/pf/fichas/<id>            (X-PF-Secret) la borra con sus adjuntos
+async function manejarPf(req, res, parts, url) {
+  if (!pf.activo) return sendJson(res, 404, { error: 'No encontrado' });
+  const method = req.method;
+  if (parts[2] === 'entrar' && parts.length === 3 && method === 'GET') {
+    const d = pf.entrar(req, res, url.searchParams.get('t'));
+    const f = d && findFile(d.f);
+    if (!f) {
+      res.writeHead(d ? 404 : 401, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(
+        `<!doctype html><meta charset="utf-8"><p style="font:15px system-ui;padding:24px;color:#444">${
+          d ? 'Esta ficha ya no existe.' : 'El enlace venció o no es válido. Vuelve a abrir la ficha desde ProyectaFácil.'
+        }</p>`,
+      );
+    }
+    res.writeHead(302, { Location: `/?doc=${encodeURIComponent(f.id)}&pf=1&n=${encodeURIComponent(d.n)}`, 'Cache-Control': 'no-store' });
+    return res.end();
+  }
+  if (parts[2] !== 'fichas') return sendJson(res, 404, { error: 'No encontrado' });
+  if (!pf.esServidor(req)) return sendJson(res, 401, { error: 'Falta la clave de ProyectaFácil' });
+  if (parts.length === 3 && method === 'POST') {
+    const body = await readJsonBody(req);
+    try {
+      const rec = await crearProyecto(body.plantilla, body.nombre, { pf: { usuario: String(body.usuario ?? '') } });
+      return sendJson(res, 201, publicFile(rec));
+    } catch (e) {
+      return sendJson(res, e.status || 500, { error: e.message });
+    }
+  }
+  const f = parts.length === 4 ? findFile(parts[3]) : null;
+  if (!f) return sendJson(res, 404, { error: 'Archivo no encontrado' });
+  if (method === 'GET') return sendJson(res, 200, publicFile(f));
+  if (method === 'DELETE') {
+    await borrarArchivo(f);
+    return sendJson(res, 200, { ok: true });
+  }
+  return sendJson(res, 405, { error: 'Método no permitido' });
+}
+
+/**
+ * Lo que puede pedir un navegador que entró desde ProyectaFácil (sin el código de acceso): solo sus archivos,
+ * y la guía y el chat de sus tipos de ficha. Devuelve null si se permite, o la respuesta de rechazo.
+ */
+function rechazoPf(parts, method, archivos) {
+  const no = (error) => ({ status: 403, body: { error } });
+  if (parts[1] === 'plantillas') {
+    if (parts.length === 2) return method === 'GET' ? null : no('No permitido');
+    const tipos = new Set([...archivos.keys()].map((id) => findFile(id)?.plantilla).filter(Boolean));
+    if (!tipos.has(decodeURIComponent(parts[2] ?? ''))) return no('No tienes acceso a este tipo de ficha.');
+    return method === 'GET' || parts[3] === 'chat' ? null : no('No permitido');
+  }
+  if (parts[1] === 'files') {
+    if (parts.length === 2) return method === 'GET' ? null : no('Desde ProyectaFácil no se suben ni crean archivos aquí.');
+    if (!archivos.has(parts[2])) return no('No tienes acceso a esta ficha.');
+    if (parts.length === 3 && method !== 'GET') return no('La ficha se borra o cambia desde ProyectaFácil.');
+    return null;
+  }
+  return no('No permitido');
 }
 
 async function handleApi(req, res, url) {
@@ -335,10 +499,16 @@ async function handleApi(req, res, url) {
   if (parts[1] === 'health' && method === 'GET') {
     return sendJson(res, 200, { ok: true, collabora: await collaboraOk() });
   }
+  if (parts[1] === 'pf') return manejarPf(req, res, parts, url);
 
   // Código de acceso: /api/acceso para entrar y salir; todo lo demás de la API lo exige.
   if (parts[1] === 'acceso' && parts.length === 2) {
-    if (method === 'GET') return sendJson(res, 200, acceso.estado(req));
+    if (method === 'GET') {
+      const est = acceso.estado(req);
+      // Quien entró desde ProyectaFácil usa la app sin código, limitado a su ficha.
+      if (!est.ok && pf.archivos(req).size) return sendJson(res, 200, { ...est, ok: true, pf: true });
+      return sendJson(res, 200, est);
+    }
     if (method === 'POST') {
       const body = await readJsonBody(req, 4096);
       const r = acceso.entrar(req, res, body?.codigo);
@@ -351,7 +521,13 @@ async function handleApi(req, res, url) {
     }
     return sendJson(res, 405, { error: 'Método no permitido' });
   }
-  if (!acceso.permite(req, res)) return sendJson(res, 401, { error: 'Hace falta el código de acceso.', acceso: true });
+  // Sin el código de acceso, un navegador que entró desde ProyectaFácil sigue limitado a sus archivos.
+  const pfArchivos = acceso.permite(req, res) ? null : pf.archivos(req);
+  if (pfArchivos && !pfArchivos.size) return sendJson(res, 401, { error: 'Hace falta el código de acceso.', acceso: true });
+  if (pfArchivos) {
+    const r = rechazoPf(parts, method, pfArchivos);
+    if (r) return sendJson(res, r.status, r.body);
+  }
 
   if (parts[1] === 'plantillas') return manejarPlantillas(req, res, parts);
 
@@ -359,7 +535,10 @@ async function handleApi(req, res, url) {
 
   if (parts.length === 2) {
     if (method === 'GET') {
-      const list = [...index.files].sort((a, b) => b.modified.localeCompare(a.modified)).map(publicFile);
+      const list = [...index.files]
+        .filter((x) => !pfArchivos || pfArchivos.has(x.id))
+        .sort((a, b) => b.modified.localeCompare(a.modified))
+        .map(publicFile);
       return sendJson(res, 200, { files: list, maxMb: MAX_MB });
     }
     if (method === 'POST') {
@@ -384,11 +563,7 @@ async function handleApi(req, res, url) {
       return sendJson(res, 200, publicFile(f));
     }
     if (method === 'DELETE') {
-      index.files = index.files.filter((x) => x.id !== f.id);
-      await persistIndex();
-      await fsp.rm(filePath(f), { force: true });
-      await adjuntos.quitarTodos(f.id);
-      console.log(`[delete] ${f.name} (${f.id})`);
+      await borrarArchivo(f);
       return sendJson(res, 200, { ok: true });
     }
     return sendJson(res, 405, { error: 'Método no permitido' });
@@ -398,6 +573,7 @@ async function handleApi(req, res, url) {
   if (parts[3] === 'llenado') return manejarLlenado(req, res, parts, f.id);
 
   if (parts[3] === 'download' && method === 'GET') {
+    await sinTrabajos(f); // recién guardado: que salga con sus bordes originales
     res.writeHead(200, {
       'Content-Type': 'application/octet-stream',
       'Content-Length': f.size,
@@ -471,10 +647,16 @@ async function handleWopi(req, res, url) {
   // GetFile: Collabora carga el documento (nadie lo tiene abierto). Si hubo guardados desde la
   // última vez, se vuelven a bloquear las fórmulas nuevas antes de entregarlo.
   if (contents && req.method === 'GET') {
+    await sinTrabajos(f);
     try {
       await ensureVisibleRows(f);
     } catch (e) {
       console.error(`[filas] ${f.name}: no se pudieron mostrar las filas:`, e.message);
+    }
+    try {
+      await ensureFormulas(f);
+    } catch (e) {
+      console.error(`[formulas] ${f.name}: no se pudieron poner las fórmulas:`, e.message);
     }
     try {
       await ensureLocked(f);
@@ -498,7 +680,8 @@ async function handleWopi(req, res, url) {
     const tmp = `${dest}.${newId()}.part`;
     try {
       await pipeline(req, fs.createWriteStream(tmp));
-      await fsp.rename(tmp, dest);
+      // En la cola del archivo: si se están restaurando los bordes del guardado anterior, no lo pisa.
+      await enCola(f, () => fsp.rename(tmp, dest));
     } catch (e) {
       await fsp.rm(tmp, { force: true });
       console.error('[wopi] PutFile falló:', e);
@@ -510,9 +693,12 @@ async function handleWopi(req, res, url) {
     f.version += 1;
     f.needsLock = true; // fórmulas escritas en esta sesión: se bloquean en la próxima carga
     f.filasVisibles = null; // Collabora pudo guardar una copia cargada antes: se revisa en la próxima carga
+    f.formulasPuestas = null; // ídem
     await persistIndex();
     console.log(`[wopi] guardado ${f.name} v${f.version} por ${tok.n}`);
-    return sendJson(res, 200, { LastModifiedTime: f.modified });
+    sendJson(res, 200, { LastModifiedTime: f.modified });
+    restaurarBordesDe(f); // después de responder: Collabora no espera; la descarga y la próxima carga sí
+    return;
   }
 
   return sendJson(res, 405, {});
@@ -553,6 +739,7 @@ const analizador = new Analizador({
   plantillaDe,
   simultaneos: Number(env.IA_EXTRACCIONES_SIMULTANEAS) || 2,
 });
+adjuntos.analisisInicial = (idExcel) => analizador.estadoInicial(idExcel);
 adjuntos.alListo = (idExcel, rec) => analizador.encolar(idExcel, rec).catch((e) => console.error('[llenado]', e));
 analizador.reanudar(index.files.map((f) => f.id)).catch((e) => console.error('[llenado] reanudar:', e));
 const manejarAdjuntos = rutasAdjuntos({ adjuntos, analizar: adjuntos.alListo });

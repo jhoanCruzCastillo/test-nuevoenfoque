@@ -1,0 +1,253 @@
+<!-- Un punto de la revisión (falta llenar, error o aviso): por qué pasa y cómo corregirlo. -->
+@let o = punto();
+
+<!-- Por qué: de qué depende un control (sus entradas y decisiones) y qué otros avisos provoca. -->
+@if (showWhy()) {
+  @if (o.entradas?.length || o.decisiones?.length || o.consecuencias?.length || o.camino?.length) {
+    <details class="why">
+      <summary>
+        Por qué
+        @if (o.consecuencias?.length) {
+          <span class="why-n">· provoca {{ o.consecuencias!.length }} aviso(s) más</span>
+        }
+      </summary>
+      @if (o.decisiones?.length) {
+        <div class="why-row">
+          <span class="why-k">Viene de</span>
+          @for (x of o.decisiones; track x.hoja + x.celda) {
+            <span class="why-v"><button class="chip-cell" (click)="go(place(x))">{{ x.celda }}</button> {{ show(x.valor) }}</span>
+          }
+        </div>
+      }
+      @if (o.entradas?.length) {
+        <div class="why-row">
+          <span class="why-k">Depende de</span>
+          @for (x of o.entradas; track x.hoja + x.celda) {
+            <span class="why-v" [class.blank]="x.valor === null || x.valor === ''">
+              <button class="chip-cell" (click)="go(place(x))">{{ x.hoja === o.hoja ? x.celda : sheetShort(x.hoja) + ' ' + x.celda }}</button>
+              {{ x.nombre }}@if (x.filaRotulo) { <span class="why-fila">(fila «{{ x.filaRotulo }}»)</span>}: <b>{{ show(x.valor) }}</b>
+            </span>
+          }
+        </div>
+      }
+      @if (o.camino?.length) {
+        <div class="why-row">
+          <span class="why-k">Camino del error</span>
+          <span class="why-v why-path">
+            @for (x of o.camino; track $index; let last = $last) {
+              @if (x.mas) {
+                <span class="why-more">… {{ x.mas }} paso(s) más</span>
+              } @else if (x.enFicha) {
+                <button class="chip-cell" (click)="go(place(x))">{{ x.hoja === o.hoja ? x.celda : sheetShort(x.hoja) + ' ' + x.celda }}</button>
+                <b>{{ show(x.valor) }}</b>
+              } @else {
+                <span class="chip-cell off" title="Hoja de cálculo interna del formato">{{ sheetShort(x.hoja) }} {{ x.celda }}</span>
+                <b>{{ show(x.valor) }}</b>
+              }
+              @if (!last) {
+                <span class="why-arrow">→</span>
+              }
+            }
+          </span>
+        </div>
+      }
+      @if (o.consecuencias?.length) {
+        <div class="why-row">
+          <span class="why-k">También provoca</span>
+          @for (x of o.consecuencias; track x.hoja + x.celda) {
+            <span class="why-v">
+              <button class="chip-cell" (click)="go(place(x))">{{ x.hoja === o.hoja ? x.celda : sheetShort(x.hoja) + ' ' + x.celda }}</button>
+              «{{ x.valor }}»
+            </span>
+          }
+        </div>
+      }
+    </details>
+  }
+}
+
+<!-- Corrección asistida: buscar el dato en los archivos, ajustar un control o pedir una propuesta a la IA.
+     Cada acción guarda su propio resultado: usar una no esconde las otras. -->
+@let b = review.fix(o, 'buscar');
+@let a = review.fix(o, 'ajustar');
+@let ia = review.fix(o, 'ia');
+@for (f of [b, a]; track $index) {
+  @if (f) {
+    <p class="fix-msg" [attr.data-s]="f.estado">
+      @if (f.estado === 'trabajando') {
+        <app-dot-sphere [size]="14" [count]="40" label="Trabajando" />
+      }
+      {{ f.texto }}
+    </p>
+  }
+}
+@if (a?.diagnostico; as d) {
+  <div class="diag">
+    <div class="why-row">
+      <span class="why-k">Explica la diferencia</span>
+      @for (x of d.terminos; track x.hoja + x.celda) {
+        <span class="why-v">
+          <button class="chip-cell" (click)="goCell(x.hoja, x.celda)">{{ cellName(x.hoja, x.celda, o.hoja) }}</button>
+          {{ x.rotulo }}: <b>{{ show(x.valor) }}</b>
+        </span>
+      }
+    </div>
+    @if (d.ingresos.length) {
+      <div class="why-row">
+        <span class="why-k">Sale de</span>
+        @for (x of d.ingresos; track x.hoja + x.celda) {
+          <span class="why-v">
+            <button class="chip-cell" (click)="goCell(x.hoja, x.celda)">{{ cellName(x.hoja, x.celda, o.hoja) }}</button>
+            {{ x.nombre }}: <b>{{ show(x.valor) }}</b>
+          </span>
+        }
+      </div>
+    }
+    @if (d.cuadran.length) {
+      <div class="why-row">
+        <span class="why-k">Ya cuadran entre sí</span>
+        @for (g of d.cuadran; track $index) {
+          <span class="why-v">
+            @for (x of g; track x.hoja + x.celda; let last = $last) {
+              <button class="chip-cell" (click)="goCell(x.hoja, x.celda)">{{ cellName(x.hoja, x.celda, o.hoja) }}</button>{{ last ? '' : ' = ' }}
+            }
+            {{ g[0].rotulo }}
+          </span>
+        }
+      </div>
+    }
+    @if (d.justificacion; as j) {
+      <p class="diag-k">
+        Texto para justificarlo en
+        <button class="chip-cell" (click)="goCell(j.hoja, j.celda)">{{ cellName(j.hoja, j.celda, o.hoja) }}</button>
+        {{ j.nombre }}
+      </p>
+      <blockquote class="diag-txt">{{ j.texto }}</blockquote>
+      <div class="fix-acts">
+        @if (a!.justificada) {
+          <span class="done"><app-icon name="check" /> Escrito en {{ j.celda }}</span>
+        } @else {
+          <button class="fix-btn on" (click)="review.applyJustification(o)" [disabled]="!ready() || a!.estado === 'trabajando'">
+            <app-icon name="check" /> {{ j.actual ? 'Agregar a ' : 'Escribir en ' }}{{ j.celda }}
+          </button>
+        }
+        <button class="fix-btn" (click)="copy(j.texto)"><app-icon name="copy" /> {{ copied() === j.texto ? 'Copiado' : 'Copiar' }}</button>
+      </div>
+    }
+  </div>
+}
+@if (a?.pendientes?.length) {
+  <div class="diag">
+    <div class="why-row">
+      <span class="why-k">Faltan llenar</span>
+      @for (g of a!.pendientes!; track g.hoja + g.nombre) {
+        <span class="why-v blank">
+          <button class="chip-cell" (click)="goCell(g.hoja, g.celdas[0])">{{ cellName(g.hoja, g.celdas[0], o.hoja) }}</button>
+          {{ g.nombre || 'sin rótulo' }}{{ g.celdas.length > 1 ? ' (' + g.celdas.length + ' celdas)' : '' }}
+        </span>
+      }
+    </div>
+  </div>
+}
+@if (ia) {
+  <div class="fix-msg ia" [attr.data-s]="ia.estado">
+    <span class="ia-head"><app-icon name="sparkle" /> Propuesta de la IA</span>
+    @if (ia.estado === 'trabajando' && !ia.ia) {
+      <span class="ia-wait"><app-dot-sphere [size]="14" [count]="40" label="Pensando" /> {{ ia.texto }}</span>
+    } @else {
+      <p class="ia-txt">{{ ia.texto }}</p>
+      @if (ia.ia?.propuestas?.length) {
+        <ul class="ia-list">
+          @for (p of ia.ia!.propuestas; track p.hoja + p.celda) {
+            <li>
+              <div>
+                <b class="mono">{{ p.celda }}</b>
+                @if (p.nombre) {
+                  <span class="ia-name">{{ p.nombre }}</span>
+                }
+                <span class="ia-val">{{ show(p.actual) }} → <b>{{ show(p.valor) }}</b></span>
+                @if (p.razon) {
+                  <small>{{ p.razon }}</small>
+                }
+                @if (p.efecto) {
+                  <ng-container *ngTemplateOutlet="efectoTpl; context: { $implicit: p.efecto }" />
+                }
+              </div>
+              @if (ia.aplicadas?.includes(p.hoja + '!' + p.celda)) {
+                <span class="done"><app-icon name="check" /> Aplicado</span>
+              } @else {
+                <button class="fix-btn on" (click)="review.applyAI(o, [p.hoja + '!' + p.celda])" [disabled]="!ready() || ia.estado === 'trabajando'">
+                  Aplicar
+                </button>
+              }
+            </li>
+          }
+        </ul>
+        @if (ia.ia!.conjunto) {
+          <div class="ef-all">
+            <span>Aplicando todo:</span>
+            <ng-container *ngTemplateOutlet="efectoTpl; context: { $implicit: ia.ia!.conjunto }" />
+          </div>
+        }
+        @if (ia.ia!.propuestas.length > 1 && (ia.aplicadas?.length ?? 0) < ia.ia!.propuestas.length) {
+          <button class="fix-btn on" (click)="review.applyAI(o)" [disabled]="!ready() || ia.estado === 'trabajando'">
+            <app-icon name="check" /> Aplicar todo
+          </button>
+        }
+      }
+    }
+  </div>
+}
+<div class="fix-acts">
+  @if (b?.llenado; as ll) {
+    <button class="fix-btn on" (click)="openFill(ll)"><app-icon name="external" /> Ver en el llenado</button>
+  }
+  @if (a?.ajuste && a?.estado !== 'trabajando') {
+    <button class="fix-btn on" (click)="review.applyFix(o)" [disabled]="!ready()"><app-icon name="check" /> {{ fixLabel(a!.ajuste!) }}</button>
+  }
+  @if (b?.estado !== 'trabajando') {
+    <button class="fix-btn" (click)="review.search(o)" title="Vuelve a leer tus archivos para este numeral y para los datos de los que depende (los de «Por qué»)">
+      <app-icon name="folder" /> {{ b ? 'Volver a buscar' : 'Buscar en mis archivos' }}
+    </button>
+  }
+  @if (ajustable() && a?.estado !== 'trabajando' && !a?.ajuste) {
+    <button class="fix-btn" (click)="review.proposeFix(o)" title="Calcula qué valor hace cuadrar este control">
+      <app-icon name="cell" /> {{ a ? 'Volver a calcular' : 'Ajustar' }}
+    </button>
+  }
+  @if (ajustable() && ia?.estado !== 'trabajando') {
+    <button class="fix-btn" (click)="review.proposeWithAI(o)" title="La IA explica por qué no cuadra y propone cambios con su razón">
+      <app-icon name="sparkle" /> {{ ia ? 'Volver a proponer' : 'Proponer con IA' }}
+    </button>
+  }
+</div>
+
+<!-- Qué provoca un cambio, comprobado con las fórmulas de la ficha. -->
+<ng-template #efectoTpl let-e>
+  <ul class="ef">
+    @if (e.dudoso) {
+      <li class="ef-unk" title="Alguna fórmula del formato usa funciones que no se pueden anticipar">No se pudo comprobar con las fórmulas de la ficha</li>
+    } @else if (!e.arregla.length && !e.rompe.length && !e.cambia.length) {
+      <li class="ef-unk">Según las fórmulas, no cambia ningún control</li>
+    }
+    @if (e.arregla.length) {
+      <li class="ef-ok">
+        <app-icon name="check" /> Deja de avisar:
+        @for (x of e.arregla; track x.hoja + x.celda; let last = $last) {
+          <span [title]="x.hoja">{{ x.celda }}{{ x.rotulo ? ' «' + x.rotulo + '»' : '' }}</span>{{ last ? '' : ', ' }}
+        }
+      </li>
+    }
+    @if (e.rompe.length) {
+      <li class="ef-bad">
+        <app-icon name="alert" /> Pasa a avisar:
+        @for (x of e.rompe; track x.hoja + x.celda; let last = $last) {
+          <span [title]="x.hoja">{{ x.celda }}{{ x.rotulo ? ' «' + x.rotulo + '»' : '' }}</span>{{ last ? '' : ', ' }}
+        }
+      </li>
+    }
+    @for (x of e.cambia; track x.hoja + x.celda) {
+      <li class="ef-chg" [title]="x.hoja">Cambia {{ x.celda }}{{ x.rotulo ? ' «' + x.rotulo + '»' : '' }} a «{{ show(x.despues) }}»</li>
+    }
+  </ul>
+</ng-template>

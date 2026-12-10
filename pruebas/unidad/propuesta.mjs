@@ -1,0 +1,965 @@
+// Pruebas de las reglas generales de la propuesta y de la revisión de lo que devuelve la IA:
+// sumas revisadas en código y desempates de un conflicto (fila completa, cita que nombra el campo).
+// Sin IA: corre sobre la plantilla fte-ebr con datos armados aquí.
+//   node pruebas/unidad/propuesta.mjs
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Registro } from '../../backend/conocimiento/registro.mjs';
+import { Extractor, corregirSuma, lineasSinUsar, opcionesSinUsar, palabrasDistintivas, sumaDeclarada, valorDeColumna, valorDePeriodo } from '../../backend/llenado/extractor.mjs';
+import { adjuntoSinDecir, armarPropuesta, copiasEntreGrupos, agruparPeriodos, guionSinNombrar, marcasOpuestas, noAplicaEnCondicional, marcasSinNombrar, palabrasDeRotulo, partesDeOtraLinea, filasCorridas, periodoNombrado, lineaEnDosFilas, lineaEnOtroCuadro, gemelasDeOtraLinea, fueraDePeriodos, marcaEnOtraColumna, grupoSinTitulo, totalDeVariasFilas } from '../../backend/llenado/propuesta.mjs';
+import { esquemaListo } from '../../backend/llenado/tipos.mjs';
+import { alternativaDe, alternativaDeLinea, dicenUnaSola, mismaLineaEnDosAlternativas, parDeLaAlternativa1, retoqueDeLaAlternativa1 } from '../../backend/llenado/alternativas.mjs';
+import { negativoPorAusencia } from '../../backend/llenado/valores.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const log = console.log;
+console.log = () => {};
+const registro = Registro.cargar(path.join(ROOT, 'conocimiento'));
+console.log = log;
+
+let ok = 0;
+let mal = 0;
+const igual = (nombre, a, b) => {
+  const bien = JSON.stringify(a) === JSON.stringify(b);
+  bien ? ok++ : mal++;
+  log(`${bien ? '  ok ' : 'FALLA'} ${nombre}${bien ? '' : `\n        esperado ${JSON.stringify(b)}\n        obtenido ${JSON.stringify(a)}`}`);
+};
+
+log('sumas');
+igual('toma la expresión con más sumandos', sumaDeclarada('suma: 28 + 29 + 25 + 28 + 27 + 26 (aulas 3 + 2)')?.total, 163);
+igual('sin "+" no hay suma', sumaDeclarada('total de 163 estudiantes'), null);
+igual('suma mal hecha por la IA: vale la de código', corregirSuma(198, 'Suma explícita de los grados: 28+29+25+28+27+26')?.valor, 163);
+igual('suma bien hecha: no se toca', corregirSuma(163, 'suma: 28 + 29 + 25 + 28 + 27 + 26'), null);
+igual('nota sin "suma"/"total": no se toca', corregirSuma(7, 'dato de la fila 3 + 4'), null);
+igual('porcentajes: no se tocan', corregirSuma(0.18, 'suma: 8 % + 10 %'), null);
+igual('miles con separador', corregirSuma(5000, 'total: 1,250.50 + 2,000 + 1,749.50')?.valor ?? null, null);
+igual('miles con separador, mal sumado', corregirSuma(5100, 'total: 1,250.50 + 2,000 + 1,749.50')?.valor, 5000);
+igual('el valor en otra escala (fracción) cuenta como bien sumado', corregirSuma(0.5, 'suma: 20 + 30'), null);
+
+log('\nrótulos');
+igual('palabras del rótulo de la fila, sin genéricas', palabrasDeRotulo({ etiqueta: 'Ejecución del proyecto', columna: 'N° Meses' }), ['ejecucion', 'proyecto']);
+igual('sin etiqueta usa la columna', palabrasDeRotulo({ columna: 'Número de periodos' }), ['periodos']);
+
+// Propuesta con dos archivos que se contradicen, sobre campos reales de la ficha EBR.
+const esquema = await esquemaListo(registro.get('fte-ebr'));
+const fila289 = [...esquema.porId.values()].filter((c) => c.hoja === esquema.hoja && c.fila === 289 && ['G', 'I', 'O'].includes(c.celda.replace(/\d+/, '')));
+const [G289, I289, O289] = ['G', 'I', 'O'].map((l) => fila289.find((c) => c.celda === `${l}289`));
+const H822 = esquema.porId.get('H822') ?? null;
+const propuesta = async (datosPorArchivo) => {
+  const adjuntos = Object.keys(datosPorArchivo).map((id) => ({ id, nombre: `${id}.pdf`, analisis: { estado: 'listo' } }));
+  return armarPropuesta({
+    esquema,
+    adjuntos,
+    datosDe: async (id) => ({ version: 99, datos: datosPorArchivo[id] }),
+    actuales: new Map(),
+  });
+};
+const primera = (p, id) => p.campos.find((c) => c.id === id)?.opciones?.[0]?.valor;
+
+log('\ndesempates');
+if (G289 && I289 && O289) {
+  // a (primero en orden) da una mención suelta; b trae la fila entera de la tabla.
+  const p = await propuesta({
+    a: [{ campo: G289.id, valor: 2, pagina: 1, cita: '2 aulas de madera inhabitables' }],
+    b: [
+      { campo: G289.id, valor: 6, pagina: 3, cita: 'Aula primaria | 6 | 4 | 2' },
+      { campo: I289.id, valor: 4, pagina: 3, cita: 'Aula primaria | 6 | 4 | 2' },
+      { campo: O289.id, valor: 2, pagina: 3, cita: 'Aula primaria | 6 | 4 | 2' },
+    ],
+  });
+  igual('el valor que llega con su fila completa va primero', primera(p, G289.id), 6);
+  igual('y el conflicto queda marcado', p.campos.find((c) => c.id === G289.id)?.conflicto, true);
+} else igual('la ficha EBR tiene la fila 289 (G, I, O)', false, true);
+
+const L20 = esquema.porId.get('H824');
+if (L20) {
+  // H824 «Número de periodos»: la cita que lo nombra gana a la deducción de otra frase.
+  const p = await propuesta({
+    a: [{ campo: L20.id, valor: 23, pagina: 2, cita: 'fase de ejecución de 23 meses' }],
+    b: [{ campo: L20.id, valor: 12, pagina: 5, cita: 'número de periodos: 12' }],
+  });
+  igual(`la cita que nombra el campo va primero (${L20.id}: ${palabrasDeRotulo(L20).join(', ')})`, primera(p, L20.id), 12);
+} else igual('la ficha EBR tiene H824', false, true);
+
+log('\nrótulo copiado como dato');
+const { esRotulo, validar } = await import('../../backend/llenado/valores.mjs');
+igual('el rótulo de la fila no es un dato', esRotulo({ etiqueta: 'Consultorio', columna: 'Unidad Física · Cantidad' }, 'Consultorio'), true);
+igual('un texto sin números en una columna de cantidad no es un dato', esRotulo({ etiqueta: 'Equipos', columna: 'Cantidad' }, 'Equipo'), true);
+igual('un número en una columna de cantidad sí', esRotulo({ etiqueta: 'Consultorio', columna: 'Cantidad' }, '17'), false);
+igual('un texto en una columna de texto sí', esRotulo({ etiqueta: 'Funcional', columna: 'Funcional con:' }, 'Salud mental'), false);
+igual('un nombre con números sí (aunque la columna sea de cantidad)', esRotulo({ etiqueta: 'Partida', columna: 'N° de partida' }, 'P11028745'), false);
+igual('validar lo rechaza', validar({ etiqueta: 'Ambiente', columna: 'Cantidad' }, 'Ambiente').ok, false);
+igual('una lista decide sola (su opción puede llamarse como la fila)', validar({ etiqueta: 'Sí', validacion: { tipo: 'lista', valores: ['Sí', 'No'] } }, 'Sí').ok, true);
+
+log('\ncasillas X / -');
+const G459 = esquema.porId.get('G459');
+if (G459) {
+  igual('«-» deducido de otra frase: no se propone', guionSinNombrar(G459, { valor: '-', cita: 'Inicial: brecha de COBERTURA (no hay aula para los niños de 3 años)' }), true);
+  igual('«-» cuando la cita nombra la opción: sí', guionSinNombrar(G459, { valor: '-', cita: 'Insuficiente e inadecuado equipo educativo: No' }), false);
+  igual('«X» no se toca', guionSinNombrar(G459, { valor: 'X', cita: 'otra cosa' }), false);
+  igual('«-» con una celda «-» en la fila: sí', guionSinNombrar(G459, { valor: '-', cita: 'Insuficiente e inadecuado equipo educativo | - | X' }), false);
+  const K976 = esquema.porId.get('K976');
+  igual('«-» cuando la cita nombra la opción y la afirma: no se propone', guionSinNombrar(K976, { valor: '-', cita: 'Modalidad de ejecución del expediente técnico: Administración indirecta - Obras por Impuestos' }), true);
+  igual('«-» cuando la cita la descarta: sí', guionSinNombrar(K976, { valor: '-', cita: 'No se ejecutará por Administración indirecta - Obras por Impuestos' }), false);
+  // Dos marcas «X» de un mismo archivo en la fila, cada una con su cita, son dos datos (no una frase copiada).
+  const O459 = esquema.porId.get('O459');
+  const p = await propuesta({
+    a: [
+      { campo: G459.id, valor: 'X', pagina: 1, cita: 'Insuficiente e inadecuado equipo educativo\tSí' },
+      { campo: O459.id, valor: 'X', pagina: 1, cita: 'Baja cobertura del servicio educativo\tSí' },
+    ],
+    b: [{ campo: G459.id, valor: '-', pagina: 2, cita: 'Insuficiente e inadecuado equipo educativo: no' }],
+  });
+  igual('dos marcas con su cita pesan como fila completa', primera(p, G459.id), 'X');
+} else igual('la ficha EBR tiene G459', false, true);
+
+log('\nsubtablas de la ficha de salud (H2: una por UPSS)');
+const salud = await esquemaListo(registro.get('fte-salud'));
+{
+  const criterios = ['Materiales constructivos | X | |', 'Zonificación sísmica | X | |', 'Antigüedad | X | |', 'Tipo de cimentación | X | |'];
+  const ce = criterios.map((cita, i) => ({ campo: `H!G${58 + i}`, valor: 0, pagina: 1, cita }));
+  // La copia cita la misma fila con otro texto (la IA no cita igual en cada llamada).
+  const copia = criterios.slice(0, 3).map((cita, i) => ({ campo: `H!G${94 + i}`, valor: 0, pagina: 1, cita: cita.replace(' | X | |', ' | Bajo | X') }));
+  igual('la misma evaluación copiada en otra UPSS se descarta', [...copiasEntreGrupos(salud, [...ce, ...copia])], [4, 5, 6]);
+  const otra = criterios.slice(0, 3).map((cita, i) => ({ campo: `H!G${94 + i}`, valor: 0, pagina: 2, cita: `Urgencias: ${cita}` }));
+  igual('otra evaluación (otras líneas) de otra UPSS se queda', [...copiasEntreGrupos(salud, [...ce, ...otra])], []);
+  const partes = salud.partes(['H2']);
+  igual('H2 se pide en partes y cada una dice qué va en las otras', partes.length > 1 && partes.every((p) => p.partido?.[0]?.otras?.length > 0), true);
+  igual('la parte nombra sus subtablas', /Urgencias - Emergencias \(filas 94 a 104\)/.test(partes.map((p) => p.partido?.[0]?.aqui).join(' ')), true);
+}
+
+log('\nlíneas sin usar');
+{
+  const texto = [
+    'Servicio | Oferta | H1 | H2',
+    'Control Pre Natal | 3787 | 1 | 1578',
+    'Consultorio CRED | 3787 | 1 | 1578',
+    'Odontología | 2120 | 1 | 1578',
+    'Actividad de pruebas rápidas | NTS 113 | 1 | 0 | Ambiente improvisado',
+    'Atención de urgencia | NTS 113 | 2 | 0 | Tópico compartido',
+    'Atención de medicamentos | NTS 113 | 1 | 0 | Farmacia de 8 m2',
+  ].join('\n');
+  const e = {
+    datos: [
+      { c: 'M140', v: 3787, cita: 'Control Pre Natal | 3787' },
+      { c: 'M146', v: 2120, cita: 'Odontología | 2120' },
+      { c: 'O93', v: 2, cita: 'Atención de urgencia | NTS 113 | 2 | 0 | Tópico compartido' },
+    ],
+    filas: [],
+  };
+  const l = lineasSinUsar(texto, e, false);
+  igual('la fila con los mismos números que otra ya usada sigue sin usar', l.some((x) => x.startsWith('Consultorio CRED')), true);
+  igual('la fila de conteos chicos y un código repetido sigue sin usar', l.some((x) => x.startsWith('Actividad de pruebas')), true);
+  igual('la fila citada está usada', l.some((x) => x.startsWith('Atención de urgencia')), false);
+  igual('la fila con su rótulo citado está usada', l.some((x) => x.startsWith('Control Pre Natal')), false);
+  const dos = [
+    'Costos de inversión de la alternativa 1',
+    'Plan de mantenimiento de infraestructura y equipamiento\t46 000\t38 235',
+    'Costos de inversión de la alternativa 2',
+    'Plan de mantenimiento de infraestructura y equipamiento\t46 000',
+  ].join('\n');
+  const usadaAlt1 = { datos: [{ c: 'U561', v: 46000, cita: 'Plan de mantenimiento de infraestructura y equipamiento\t46 000\t38 235' }], filas: [] };
+  igual('la línea repetida de la otra alternativa (prefijo de la ya citada) sigue sin usar', lineasSinUsar(dos, usadaAlt1, false), ['Plan de mantenimiento de infraestructura y equipamiento 46 000']);
+}
+
+log('\nnotas de duda');
+const { notaDudosa } = await import('../../backend/llenado/valores.mjs');
+for (const [nota, esperado] of [
+  ['Área explícita del predio; no se identifica expresamente como área de levantamiento topográfico.', true],
+  ['No se indica explícitamente la modalidad; se omite.', true],
+  ['Se infiere intervención en el nivel de inicial por la demolición del aula.', true],
+  ['No se declara explícitamente la disponibilidad física; se usa el resultado de búsqueda catastral', true],
+  ['Solución técnica explícita; el documento no la identifica expresamente como MRR ni precisa su presupuesto.', true],
+  ['Se omite el cero inicial del DNI al expresarlo como número.', false],
+  ['Se marca «Otros supuestos»; los demás supuestos de la lista no están afirmados explícitamente.', false],
+  ['El supuesto explícito para primaria corresponde al máximo por aula con proyecto.', false],
+  ['Monto del presupuesto de obra; suma: 1200 + 300', false],
+  ['', false],
+]) igual(`${esperado ? 'dudosa' : 'no dudosa'}: «${nota.slice(0, 60)}»`, notaDudosa(nota), esperado);
+
+log('\nfilas con total y desglose (control del formato «total = suma de las partes»)');
+{
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  igual('se leen del formato (8.2.4: G303 = SUM(I303:O303))', e.sumasDeFila.find((r) => r.total === 'G303')?.partes, ['I303', 'K303', 'L303', 'M303', 'N303', 'O303']);
+  const fuente = (cita, adjunto = 'a4') => ({ adjunto, nombre: '04_Diagnostico.docx', cita });
+  const linea = '1 | 0 | 1 | Dirección de madera';
+  const campo = (id, valor, cita, adjunto) => ({ id, hoja: 'FICHA', celda: id, opciones: [{ valor, fuentes: [fuente(cita, adjunto)] }] });
+  const caso = () => [
+    campo('G303', 1, linea),
+    campo('I303', 0, linea),
+    campo('K303', 1, 'se construyen 3 aulas de inicial (hoy hay una sola aula multiedad de madera)', 'a1'),
+    campo('N303', 1, 'hoy hay una sola aula multiedad de madera', 'a1'),
+    campo('O303', 1, linea),
+  ];
+  let campos = caso();
+  const avisos = partesDeOtraLinea(e, campos, new Map());
+  igual('quita las partes de otra línea si sin ellas la fila cuadra con su total', campos.map((c) => c.id), ['G303', 'I303', 'O303']);
+  igual('y lo avisa', avisos.length === 1 && /K303 = 1 y N303 = 1/.test(avisos[0]), true);
+  campos = caso().filter((c) => c.id !== 'O303');
+  partesDeOtraLinea(e, campos, new Map());
+  igual('si sin ellas tampoco cuadra, no toca nada', campos.map((c) => c.id), ['G303', 'I303', 'K303', 'N303']);
+  campos = [campo('G289', 3, 'Aulas de primaria: 3'), campo('K289', 2, 'se construyen 2 aulas', 'a1'), campo('O289', 1, 'se demuele 1 aula', 'a1')];
+  partesDeOtraLinea(e, campos, new Map());
+  igual('una fila que ya cuadra no se toca', campos.length, 3);
+}
+
+log('\ncronograma más largo que las columnas del formato');
+{
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  const fuente = (cita) => ({ adjunto: 'a9', nombre: '09_Anexos.xlsx', cita });
+  const caso = () => [
+    { id: 'H823', hoja: 'FICHA', celda: 'H823', fila: 823, col: 8, opciones: [{ valor: 'meses', fuentes: [fuente('Tipo de periodo | meses')] }] },
+    { id: 'H824', hoja: 'FICHA', celda: 'H824', fila: 824, col: 8, opciones: [{ valor: 17, fuentes: [fuente('Número de periodos | 17')] }] },
+  ];
+  let campos = caso();
+  const avisos = agruparPeriodos(e, campos, new Map());
+  igual('17 meses no caben en 12 columnas: 6 trimestres', campos.map((c) => c.opciones[0].valor), ['trimestres', 6]);
+  igual('con la cuenta en la nota y un aviso', /17 ÷ 3/.test(campos[1].opciones[0].fuentes[0].nota) && avisos.length === 1, true);
+  campos = caso();
+  campos[1].opciones[0].valor = 10;
+  agruparPeriodos(e, campos, new Map());
+  igual('10 meses caben: no se toca', campos.map((c) => c.opciones[0].valor), ['meses', 10]);
+  campos = [...caso(), { id: 'E830', hoja: 'FICHA', celda: 'E830', fila: 830, col: 5, opciones: [{ valor: 120000, fuentes: [fuente('Mes 1 | 120000')] }] }];
+  agruparPeriodos(e, campos, new Map());
+  igual('con montos por mes propuestos no se agrupa (lo avisa la revisión)', campos.map((c) => c.opciones[0].valor), ['meses', 17, 120000]);
+  campos = caso().slice(1);
+  agruparPeriodos(e, campos, new Map([['FICHA', new Map([['H823', 'meses']])]]));
+  igual('el tipo ya escrito en la ficha se propone cambiar', campos.map((c) => [c.id, c.opciones[0].valor, c.estado ?? '']), [['H824', 6, ''], ['H823', 'trimestres', 'distinto']]);
+}
+
+log('\nfila del cuadro con su total');
+{
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  const fila07 = (cita) => ({ adjunto: 'd07', nombre: '07_Diagnostico.pdf', cita });
+  const linea = '10 | 0 | 0 | 4 | 0 | 6';
+  const campos = [
+    { id: 'G308', opciones: [{ valor: 4, fuentes: [{ adjunto: 'd04', nombre: '04.pptx', cita: 'Remodelación de 4 SS.HH.' }, { adjunto: 'd08', nombre: '08.xlsx', cita: 'SS.HH. existente 1; SS.HH. existente 2' }] }, { valor: 10, fuentes: [fila07(linea)] }] },
+    { id: 'I308', opciones: [{ valor: 0, fuentes: [fila07(linea)] }] },
+    { id: 'M308', opciones: [{ valor: 4, fuentes: [fila07(linea)] }] },
+    { id: 'O308', opciones: [{ valor: 6, fuentes: [fila07(linea)] }] },
+  ];
+  const avisos = partesDeOtraLinea(e, campos, new Map());
+  igual('el total que cuadra con su fila va primero (10, no la mención suelta 4)', campos[0].opciones.map((o) => o.valor), [10, 4]);
+  igual('y no se quita ninguna parte', [campos.length, /cuadra con el desglose/.test(avisos[0] ?? '')], [4, true]);
+  const s1 = (campo, valor, cita) => ({ campo, valor, cita });
+  const numeros = [s1('I289', 0, '18 | 0 | 0 | 0 | 0 | 0 | 18'), s1('O289', 18, '18 | 0 | 0 | 0 | 0 | 0 | 18'), s1('I298', 0, '1 | 0 | 0 | 0 | 0 | 0 | 1'), s1('O298', 1, '1 | 0 | 0 | 0 | 0 | 0 | 1'), s1('I290', 0, '1 | 0 | 0 | 0 | 0 | 0 | 1')];
+  igual('citas de solo números no hacen pasar una subtabla por copia de otra', copiasEntreGrupos(e, numeros).size, 0);
+  const niveles = [
+    s1('G289', 18, 'Aula de Educación Primaria | 18'), s1('I289', 0, '18 | 0 | 0 | 0 | 0 | 0 | 18'), s1('G290', 1, 'Laboratorios y/o Talleres | 1'),
+    s1('G296', 15, 'Aula de Educación Secundaria | 15'), s1('G298', 1, 'Laboratorios y/o Talleres | 1'),
+  ].map((d) => ({ ...d, pagina: 3 }));
+  igual('una línea en común y otra que nombra «secundaria»: no es copia', copiasEntreGrupos(e, niveles).size, 0);
+}
+
+log('\nalternativas');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  igual('campo del numeral con gemelo «(Alternativa 2)» es de la 1', alternativaDe(salud, salud.porId.get('X520')), 1);
+  igual('campo de la hoja de la alternativa 2', alternativaDe(salud, salud.porId.get('ALT2!X61')), 2);
+  igual('rótulo «· alternativa 2» (anexo EBR)', [alternativaDe(ebr, ebr.porId.get('A5!L18')), alternativaDe(ebr, ebr.porId.get('A5!F7'))], [2, 1]);
+  igual('campo común a todas', alternativaDe(ebr, ebr.porId.get('C964')), null);
+  igual('«No hay alternativa 2.» dice que hay una sola', dicenUnaSola([{ nombre: 'a.xlsx', texto: 'Valor residual\t0.1\nNo hay alternativa 2.' }])?.cita, 'No hay alternativa 2.');
+  igual('«Básica Alternativa» o «alternativa 1 y 2» no', dicenUnaSola([{ nombre: 'b', texto: 'CEBA: Básica Alternativa 275\nCostos de la alternativa 1 y la alternativa 2' }]), null);
+  const texto = [
+    '7. Impactos ambientales (iguales para las dos alternativas)',
+    'Deterioro del suelo\tEjecución\tNegativo\tSí',
+    '8. Alternativa 2',
+    'Metas de infraestructura de la alternativa 2 (el resto de metas es igual a la alternativa 1): Consulta Externa: 28 ambientes; Plan de contingencia: 420 m2',
+    'Plan de mantenimiento de infraestructura y equipamiento\t46 000',
+  ].join('\n');
+  igual('la línea nombra primero la alternativa 2', alternativaDeLinea(texto, 'Plan de contingencia: 420 m2'), 2);
+  igual('una línea bajo «8. Alternativa 2»', alternativaDeLinea(texto, 'Plan de mantenimiento de infraestructura y equipamiento | 46 000'), 2);
+  igual('bajo un título «iguales para las dos alternativas»', alternativaDeLinea(texto, 'Deterioro del suelo | Ejecución | Negativo'), 'comun');
+  const datos = [
+    { campo: 'X520', valor: 420, cita: 'Plan de contingencia: 420 m2' },
+    { campo: 'ALT2!X61', valor: 420, cita: 'Plan de contingencia: 420 m2' },
+  ];
+  const r = mismaLineaEnDosAlternativas(salud, datos, texto);
+  igual('la misma línea en las dos alternativas: se queda la que nombra', [...r.fuera], [0]);
+  igual('sin texto del archivo no se decide', [...mismaLineaEnDosAlternativas(salud, datos, null).fuera], []);
+  const dosVeces = [
+    '4. Costos de la alternativa 1',
+    'Rubro\tPrecio de mercado (S/)\tPrecio social (S/)',
+    'Plan de mantenimiento de infraestructura y equipamiento\t46 000\t38 235',
+    '8. Alternativa 2',
+    'Costos de inversión de la alternativa 2 (solo por rubro, a precios de mercado):',
+    'Plan de mantenimiento de infraestructura y equipamiento\t46 000',
+  ].join('\n');
+  igual('la línea está bajo las dos alternativas: es de las dos', alternativaDeLinea(dosVeces, 'Plan de mantenimiento de infraestructura y equipamiento 46 000'), null);
+  const plan = [
+    { campo: 'U561', valor: 46000, cita: 'Plan de mantenimiento de infraestructura y equipamiento 46 000' },
+    { campo: 'ALT2!U103', valor: 46000, cita: 'Plan de mantenimiento de infraestructura y equipamiento 46 000' },
+  ];
+  igual('y se quedan los dos datos', [...mismaLineaEnDosAlternativas(salud, plan, dosVeces).fuera], []);
+  igual('con la línea solo en la 1, el de la 2 sale', [...mismaLineaEnDosAlternativas(salud, plan, dosVeces.split('\n').slice(0, 3).join('\n')).fuera], [1]);
+  const adjuntos = [{ id: 'd04', nombre: '04.pptx', texto: true, analisis: { estado: 'listo' } }, { id: 'd08', nombre: '08.xlsx', texto: true, analisis: { estado: 'listo' } }];
+  const textos = { d04: 'Mantenimiento | 12,800.00 | 152,862.16', d08: 'Factor de corrección de O&M\t0.75\nNo hay alternativa 2.' };
+  const p = await armarPropuesta({
+    esquema: ebr,
+    adjuntos,
+    datosDe: async (id) => ({ version: 99, datos: id === 'd04' ? [{ campo: 'A5!L18', valor: 152862.16, cita: 'Mantenimiento | 12,800.00 | 152,862.16' }, { campo: 'A5!D9', valor: 0.75, cita: 'Factor de corrección de O&M 0.75' }] : [] }),
+    textoDe: async (a) => textos[a.id],
+    actuales: new Map(),
+  });
+  igual('«una sola alternativa»: no se propone el dato de la alternativa 2, sí el de la 1', p.campos.map((c) => c.id).sort(), ['A5!D9']);
+  igual('y se avisa', p.avisos.some((a) => /una sola alternativa/.test(a) && /No hay alternativa 2/.test(a)), true);
+  const fechas = await armarPropuesta({
+    esquema: salud,
+    adjuntos: [{ id: 'd01', nombre: '01.pdf', texto: true, analisis: { estado: 'listo' } }, { id: 'd04', nombre: '04.docx', texto: true, analisis: { estado: 'listo' } }],
+    datosDe: async (id) => ({ version: 99, datos: id === 'd01' ? [{ campo: 'ALT2!I117', valor: '01/04/2028', cita: 'Inicio previsto de la obra: abril de 2028.' }] : [{ campo: 'ALT2!I117', valor: '01/04/2027', cita: 'Cronograma de la alternativa 2: inicio 01/04/2027' }] }),
+    textoDe: async (a) => (a.id === 'd01' ? 'Resumen ejecutivo\nInicio previsto de la obra: abril de 2028.' : '8. Alternativa 2\nCronograma de la alternativa 2: inicio 01/04/2027, 11 periodos trimestrales.'),
+    actuales: new Map(),
+  });
+  igual('en un campo de la alternativa 2 va primero la fecha de una línea de la alternativa 2', fechas.campos.find((c) => c.id === 'ALT2!I117')?.opciones.map((o) => o.valor), ['01/04/2027', '01/04/2028']);
+}
+
+log('\nfilas seguidas en una tabla sin rótulos');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const fila = (f, codigo, n) => [{ campo: `G!C${f}`, valor: codigo, cita: `${codigo} P.S.` }, { campo: `G!I${f}`, valor: n, cita: `${codigo} P.S. ${n}` }];
+  const datos = [...fila(24, '00006102', 173), ...fila(25, '00006103', 129), ...fila(26, '00006091', 112), ...fila(28, '00006098', 87)];
+  const otroDice = (v) => (id) => (id === 'G!C27' ? new Set([v]) : null);
+  const r = filasCorridas(salud, datos, otroDice('00006098'));
+  igual('filas 1, 2, 3 y 5: la 5 va en la 4', [...r.destino.values()], ['G!C27', 'G!I27']);
+  igual('con aviso', /saltó la fila 4 de 5/.test(r.aviso ?? ''), true);
+  igual('si otro archivo dice otra cosa en la fila 4, no se mueve', filasCorridas(salud, datos, otroDice('00009999')).destino.size, 0);
+  igual('un archivo que empieza más abajo (sigue la lista de otro) no se mueve', filasCorridas(salud, [...fila(27, '00006098', 87), ...fila(28, '00006099', 50)]).destino.size, 0);
+  igual('filas seguidas: nada que mover', filasCorridas(salud, [...fila(24, 'a', 1), ...fila(25, 'b', 2)]).destino.size, 0);
+}
+
+log('\nuna línea en dos filas');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const linea = 'Construcción de ambientes de patología clínica\tAmbiente\t3\t92 m2';
+  const datos = [
+    { campo: 'X509', valor: 92, cita: linea.replace(/\t/g, ' | ') },
+    { campo: 'X510', valor: 92, cita: linea },
+    { campo: 'T510', valor: 3, cita: linea },
+  ];
+  igual('la línea nombra «patología clínica»: sale la fila de anatomía patológica', [...lineaEnDosFilas(salud, datos)], [1, 2]);
+  const ambas = [{ campo: 'X509', valor: 92, cita: 'Patología clínica y anatomía patológica: 92 m2 cada una' }, { campo: 'X510', valor: 92, cita: 'Patología clínica y anatomía patológica: 92 m2 cada una' }];
+  igual('si nombra las dos, se quedan', lineaEnDosFilas(salud, ambas).size, 0);
+  const ninguna = [{ campo: 'X509', valor: 92, cita: 'Ambientes nuevos: 92 m2 en total' }, { campo: 'X510', valor: 92, cita: 'Ambientes nuevos: 92 m2 en total' }];
+  igual('si no nombra ninguna, no se toca', lineaEnDosFilas(salud, ninguna).size, 0);
+  const tipoYNumero = [{ campo: 'ALT2!I118', valor: 'trimestres', cita: '11 periodos trimestrales' }, { campo: 'ALT2!I119', valor: 11, cita: '11 periodos trimestrales' }];
+  igual('datos distintos de una misma línea (tipo y número de periodos) se quedan', lineaEnDosFilas(salud, tipoYNumero).size, 0);
+  const et = 'Expediente técnico: 01/07/2027 a 31/12/2027';
+  const dosCuadros = [{ campo: 'Y538', valor: '01/07/2027', cita: et }, { campo: 'AA538', valor: '31/12/2027', cita: et }, { campo: 'U564', valor: 412600, cita: et }, { campo: 'AC564', valor: '01/07/2027', cita: et }];
+  igual('la misma línea en el cronograma físico y en el resumen financiero (otro cuadro) se queda', lineaEnDosFilas(salud, dosCuadros).size, 0);
+  igual('siglas: «Contratación del ET 2» nombra «Contratación del Expediente Técnico»', primera(await armarPropuesta({
+    esquema: salud,
+    adjuntos: ['a', 'b'].map((id) => ({ id, nombre: `${id}.pdf`, analisis: { estado: 'listo' } })),
+    datosDe: async (id) => ({ version: 99, datos: id === 'a' ? [{ campo: 'N212', valor: 7, cita: 'fase de ejecución de 23 meses (expediente técnico 7 meses y ejecución física 16 meses)' }] : [{ campo: 'N212', valor: 2, cita: 'Contratación del ET 2' }] }),
+    actuales: new Map(),
+  }), 'N212'), 2);
+}
+
+log('\ndescripción con más detalle');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const general = 'Terreno nuevo en el distrito de Pachacámac, transferido en donación por la Municipalidad Distrital de Pachacámac al MINSA.';
+  const detallada = 'Predio municipal ubicado en la Mz. K, Lote 1, Av. Víctor Malásquez km 4.5, sector Portada II. Área inscrita: 3 250.00 m².';
+  const p = await armarPropuesta({
+    esquema: salud,
+    adjuntos: ['a', 'b'].map((id) => ({ id, nombre: `${id}.pdf`, analisis: { estado: 'listo' } })),
+    datosDe: async (id) => ({ version: 99, datos: [{ campo: 'J!B8', valor: id === 'a' ? general : detallada, cita: id === 'a' ? 'El terreno cumple con criterios de localización.' : 'Área inscrita: 3 250.00 m2' }] }),
+    actuales: new Map(),
+  });
+  igual('en una descripción va primero la que trae la dirección, el lote y el área', primera(p, 'J!B8'), detallada);
+}
+
+log('\nperiodo que nombra la cita');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const fuente = { adjunto: 'd04', nombre: '04.docx', cita: 'D. Campañas de difusión: T10 28 500' };
+  const conTipo = (tipo) => {
+    const porCampo = new Map([['AB602', [{ valor: 28500, fuentes: [{ ...fuente }] }]]]);
+    if (tipo) porCampo.set('I576', [{ valor: tipo, fuentes: [{ adjunto: 'd04', nombre: '04.docx', cita: `Tipo de periodo: ${tipo}` }] }]);
+    const avisos = periodoNombrado(salud, porCampo);
+    return { ids: [...porCampo.keys()].filter((id) => id !== 'I576'), avisos };
+  };
+  const t = conTipo('Trimestral');
+  igual('«T10» en la columna del periodo 12: va al periodo 10', t.ids, ['X602']);
+  igual('con aviso', /periodo 10/.test(t.avisos[0] ?? ''), true);
+  igual('sin tipo de periodo conocido no se mueve', conTipo(null).ids, ['AB602']);
+  igual('tipo mensual y la cita en trimestres: no se mueve', conTipo('Mensual').ids, ['AB602']);
+}
+
+log('\nqué opción va primero en un conflicto');
+{
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  const armar = (porArchivo, corrigen = []) =>
+    armarPropuesta({
+      esquema: e,
+      adjuntos: Object.keys(porArchivo).map((id) => ({ id, nombre: `${id}.pdf`, analisis: { estado: 'listo' } })),
+      datosDe: async (id) => ({ version: 99, datos: porArchivo[id], ...(corrigen.includes(id) ? { corrige: true } : {}) }),
+      actuales: new Map(),
+    });
+  let p = await armar({
+    r1: [{ campo: 'C964', valor: 'Acta de compromiso (archivo 10)', cita: '(acta de compromiso en el archivo 10)' }],
+    r2: [{ campo: 'C964', valor: 'Acta de compromiso (archivo 10)', cita: 'ver acta de compromiso' }],
+    a10: [{ campo: 'C964', valor: 'Acta de Compromiso N.° 018-2026-MINEDU/VMGI-DRELM-UGEL.05', cita: 'ACTA DE COMPROMISO N° 018-2026' }],
+  });
+  igual('el documento identificado (con su número) antes que dos menciones genéricas', primera(p, 'C964'), 'Acta de Compromiso N.° 018-2026-MINEDU/VMGI-DRELM-UGEL.05');
+  p = await armar({
+    r1: [{ campo: 'N144', valor: 'Las Flores', cita: 'AA.HH. Las Flores' }],
+    r2: [{ campo: 'N144', valor: 'Las Flores', cita: 'Las Flores' }],
+    r3: [{ campo: 'N144', valor: 'Las Flores de Primavera', cita: 'localidad Las Flores de Primavera' }],
+  });
+  igual('el texto que precisa a otro va primero («Las Flores de Primavera» frente a «Las Flores»)', primera(p, 'N144'), 'Las Flores de Primavera');
+  p = await armar(
+    {
+      d07: [{ campo: 'L203', valor: 6542.09, cita: 'Área del levantamiento: 6,542.09 m2' }],
+      d09: [{ campo: 'L203', valor: 6524.09, cita: 'debe decir 6,524.09 m2' }],
+    },
+    ['d09'],
+  );
+  igual('la fe de erratas que corrige ese dato va primero', primera(p, 'L203'), 6524.09);
+  p = await armar(
+    {
+      d02: [{ campo: 'F615', valor: 47, cita: 'Inicial: 47' }],
+      d03: [{ campo: 'F615', valor: 47, cita: 'Estudiantes de inicial: 47' }],
+      d10: [{ campo: 'F615', valor: 18, cita: 'Por favor usen 18 para 3 años' }],
+    },
+    ['d10'],
+  );
+  igual('un correo que corrige OTRO dato (18 niños de 3 años) no pasa delante del total (47)', primera(p, 'F615'), 47);
+}
+
+log('\nmarcas que una línea general pone en muchas filas');
+{
+  const s2 = await esquemaListo(registro.get('fte-salud'));
+  const datos = ['J!I80', 'J!I81', 'J!I82', 'J!I83'].map((campo) => ({ campo, valor: 'X', cita: 'Cargas y gravámenes: ninguno.' }));
+  igual('«Cargas y gravámenes: ninguno.» no marca cuatro variables del terreno', [...marcasSinNombrar(s2, datos)], [0, 1, 2, 3]);
+  const conNombre = [...datos, { campo: 'J!I84', valor: 'X', cita: 'Cargas y gravámenes: ninguno.' }];
+  conNombre[0] = { ...conNombre[0], cita: 'Suelos que presentan fenómenos de licuefacción: no' };
+  igual('si la línea nombra la fila, esa marca queda', marcasSinNombrar(s2, conNombre).has(0), false);
+  igual('dos filas con la misma línea no bastan para descartar', marcasSinNombrar(s2, datos.slice(0, 2)).size, 0);
+}
+
+log('\nfila con «Sí» y «No» marcadas');
+{
+  const s2 = await esquemaListo(registro.get('fte-salud'));
+  const f = (nombre, cita) => ({ adjunto: nombre, nombre, cita });
+  let porCampo = new Map([
+    ['J!H40', [{ valor: 'X', fuentes: [f('01', 'hoy tiene zonificación residencial RDM')] }]],
+    ['J!I40', [{ valor: 'X', fuentes: [f('04', 'Zonificación compatible para salud: NO (zonificación vigente RDM)')] }]],
+  ]);
+  let avisos = marcasOpuestas(s2, porCampo);
+  igual('se queda la marca cuya cita responde la pregunta de la fila', [...porCampo.keys()], ['J!I40']);
+  igual('y se avisa', avisos.length === 1 && /Se propone «No»/.test(avisos[0]), true);
+  porCampo = new Map([
+    ['J!H40', [{ valor: 'X', fuentes: [f('01', 'sí')] }]],
+    ['J!I40', [{ valor: 'X', fuentes: [f('04', 'no')] }]],
+  ]);
+  avisos = marcasOpuestas(s2, porCampo);
+  igual('si ninguna responde mejor, ninguna se propone', [porCampo.size, /elige en la ficha/.test(avisos[0] ?? '')], [0, true]);
+}
+
+log('\n«No aplica» en un campo condicional');
+{
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  igual('18.5 «Si es el caso…»: «No aplica» no se propone', noAplicaEnCondicional(e.porId.get('M959'), { valor: 'No aplica (I.E. pública de gestión directa)' }), true);
+  igual('alternativa 2: «No se plantea una segunda alternativa» no se propone', noAplicaEnCondicional(e.porId.get('F479'), { valor: 'No se plantea una segunda alternativa: el terreno no lo permite' }), true);
+  igual('un dato de verdad en ese campo sí', noAplicaEnCondicional(e.porId.get('M959'), { valor: 'Asociación Educativa Los Andes' }), false);
+  igual('en un campo que no es condicional, «No aplica» queda (lo decide la revisión)', noAplicaEnCondicional(e.porId.get('G31') ?? { etiqueta: 'Responsabilidad funcional' }, { valor: 'No aplica' }), false);
+}
+
+log('\ncolumna de un cuadro ancho');
+{
+  const texto = [
+    'Servicio | Oferta',
+    'sin PI',
+    'H1 | H2 | H3 | H4 | H5 | I1 | I2 | I3 | I4 | E1 | E2 | E3 | E4',
+    'Medicina General | 29 952 | 6 | 1 560 | 0.8 | 1 248 | 4 | 3 | 12 | 3 744 | 4 | 3 | 12 | 3 744 | 4',
+    'Odontología General | 4 992 | 2 | 1 560 | 0.8 | 1 248 | 2 | 1 | 12 | 3 744 | 2 | 1 | 12 | 3 744 | 2',
+  ].join('\n');
+  const cita = 'Odontología General | 4 992 | 2 | 1 560 | 0.8 | 1 248 | 2 | 1…';
+  igual('I4 sale de la columna I4 aunque el encabezado venga partido', valorDeColumna(texto, { columna: 'I4 = estándar de rendimiento del ambiente' }, cita), { valor: 2, codigo: 'I4' });
+  igual('E1 también', valorDeColumna(texto, { columna: 'E1 = cantidad de ambientes equipados' }, cita)?.valor, 1);
+  igual('sin código en la columna no se toca', valorDeColumna(texto, { columna: 'Atenciones' }, cita), null);
+  igual('una fila que no está en el texto no se toca', valorDeColumna(texto, { columna: 'I4 = x' }, 'Pediatría | 1 | 2'), null);
+}
+
+log('\ncolumna de un periodo en un cuadro por años');
+{
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  const fila = (r, ...n) => [r, ...n].join('\t');
+  const texto = [
+    'Educación Primaria: demanda efectiva por grado (año 0 = 2025)',
+    fila('Grado / Año', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
+    fila('Demanda 2do Grado', 110, 110, 111, 111, 112, 112, 113, 113, 114, 114, 114),
+    fila('Demanda 3er Grado', 109, 109, 110, 110, 111, 111, 112, 112, 113, 113, 113),
+    '',
+    'Educación Secundaria: demanda efectiva por grado (año 0 = 2025)',
+    fila('Grado / Año', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
+    fila('Demanda 2do Grado', 110, 110, 111, 111, 112, 112, 113, 113, 114, 114, 114),
+    fila('Demanda 3er Grado', 108, 108, 109, 109, 110, 110, 111, 111, 112, 112, 112),
+  ].join('\n');
+  const sec = { distintivas: palabrasDistintivas(e.titulos, '14.2.3') };
+  const p1 = { columna: 'Periodo 1', seccion: '14.2.3' };
+  igual('palabras propias de 14.2.3 frente a 14.2.1 y 14.2.2', sec.distintivas, ['secundaria']);
+  igual('cita corrida (saltó el año 0 y el 1): Periodo 1 = la columna «1»', valorDeColumna(texto, p1, 'Demanda 2do Grado 111 111 112 112 113 113 114 114 114 114', sec), { valor: 110, codigo: 'Periodo 1' });
+  igual('dos cuadros con el mismo rótulo y números distintos: el del título del numeral', valorDeColumna(texto, { ...p1, columna: 'Periodo 3' }, 'Demanda 3er Grado 109 109 110 110 111 111 112 112 112 112', sec)?.valor, 109);
+  igual('sin palabras que los distingan, no se toca', valorDeColumna(texto, p1, 'Demanda 3er Grado 109 109 110 110', {}), null);
+  igual('cita tal cual y unidad distinta (Año / Periodo): se respeta la lectura', valorDeColumna(texto, p1, 'Demanda 2do Grado 110 110 111 111 112', sec), null);
+  const meses = [fila('Componente', 'Mes 1', 'Mes 2', 'Mes 3', 'Mes 4'), fila('Infraestructura', 100, 200, 300, 400)].join('\n');
+  igual('encabezado en meses y columna «Periodo»: no se toca', valorDeColumna(meses, p1, 'Infraestructura 600 400', {}), null);
+  igual('montos de un cronograma con tipo de periodo variable: no se toca', valorDeColumna(texto, p1, 'Demanda 2do Grado 111 111 112', { ...sec, variable: true }), null);
+  const anos = [fila('Rubro', 'Año 1', 'Año 2', 'Año 3', 'Año 4'), fila('Mantenimiento', 1000, 1100, 1200, 1300)].join('\n');
+  igual('misma unidad («Año 2» ⇄ «Año 2»): se corrige aunque la cita sea literal', valorDeColumna(anos, { columna: 'Año 2' }, 'Mantenimiento | 1000 | 1100 | 1200', {}), { valor: 1100, codigo: 'Año 2' });
+}
+
+log('\nfilas sin rótulo');
+{
+  const s = await esquemaListo(registro.get('fte-salud'));
+  igual('G2.1.2: cada fila dice cuál es', ['G!B92', 'G!C93', 'G!E99'].map((id) => s.nombre(s.porId.get(id))), ['N° (fila 1 de 8)', 'Principales referencias (fila 2 de 8)', 'Cantidad (fila 8 de 8)']);
+  const e = await esquemaListo(registro.get('fte-ebr'));
+  igual('5.2: el rótulo de la fila no viene del 5.1 de al lado', ['L106', 'L107', 'L108'].map((id) => e.nombre(e.porId.get(id)).replace(/^.*\(/, '(')), ['(fila 1 de 3)', '(fila 2 de 3)', '(fila 3 de 3)']);
+}
+
+log('\nvalores que dicen que no hay dato');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const k48 = salud.porId.get('J!K48');
+  const d48 = salud.porId.get('J!D48');
+  igual('«No especificada» no es un dato', validar(k48, 'No especificada').ok, false);
+  igual('«Sin información» tampoco', validar(k48, 'Sin información').ok, false);
+  igual('una cita que dice que el dato no se menciona no respalda nada', validar(d48, 'No', 'No se menciona en el documento').ok, false);
+  igual('«No» en una lista Sí/No sí es un dato', validar(d48, 'No', 'Heladas | No | - | -').ok, true);
+  igual('«Ninguno» sigue siendo una respuesta', validar(k48, 'Ninguno').ok, true);
+  const { codigoSinCita } = await import('../../backend/llenado/valores.mjs');
+  const prosa = 'horas con rol de Puerta de Entrada, RENIPRESS 00006092); el C.S. referirá a su vez a la zona sanitaria,';
+  igual('un RENIPRESS que no está en su cita no va (aunque esté en la misma línea de texto corrido)', codigoSinCita('00006092', 'el C.S. referirá a su vez a la zona sanitaria', prosa), true);
+  igual('con el código en la cita, sí', codigoSinCita('00006092', 'C.S. Portada de Manchay | 00006092', prosa), false);
+  igual('la cita sin los ceros de la izquierda, también', codigoSinCita('00006092', 'C.S. Portada de Manchay (RENIPRESS 6092)'), false);
+  igual('otro número que contiene las cifras no cuenta', codigoSinCita('00006092', 'Población asignada: 160921'), true);
+  igual('una cita recortada no se puede comparar: se queda', codigoSinCita('00006092', 'Con el proyecto, los cuatro puestos vinculados referirán al C.S. Portada de Manchay (destino…'), false);
+  const cuadro = 'N° | RENIPRESS | Establecimiento | Categoría | Distancia | Tiempo\n5 | 00004499 | Puesto de Salud Matibamba | I-1 | 21.4 | 75';
+  igual('un tramo de celdas de la fila que trae el código en otra celda: sí', codigoSinCita('00004499', 'Puesto de Salud Matibamba | I-1 | 21.4 | 75', cuadro), false);
+  igual('un tramo de celdas de otra fila: no', codigoSinCita('00004498', 'Puesto de Salud Matibamba | I-1 | 21.4 | 75', cuadro + '\n4 | 00004498 | Puesto de Salud Huagal | I-1 | 9.8 | 30'), true);
+  igual('de una imagen, un tramo de celdas no se puede comprobar: se queda', codigoSinCita('00004499', 'Puesto de Salud Matibamba | I-1 | 21.4 | 75', null), false);
+  const p = await armarPropuesta({
+    esquema: salud,
+    adjuntos: [{ id: 'a', nombre: 'foto.jpg', analisis: { estado: 'listo' } }],
+    datosDe: async () => ({ version: 99, datos: [{ campo: 'J!K48', valor: 'No especificada', cita: 'Diseño sismorresistente según la norma E.030' }, { campo: 'J!O48', valor: 'Diseño sismorresistente según la norma E.030', cita: 'Diseño sismorresistente según la norma E.030' }] }),
+    actuales: new Map(),
+  });
+  igual('un análisis anterior con «No especificada» no la propone', [primera(p, 'J!K48'), primera(p, 'J!O48')], [undefined, 'Diseño sismorresistente según la norma E.030']);
+}
+
+log('\ncantidad con su unidad');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const n221 = salud.porId.get('N221');
+  igual('«10 años (120 meses)» en «N° Meses» es 120', validar(n221, '10 años (120 meses)').valor, 120);
+  igual('«10 años» solo no se convierte', validar(n221, '10 años').valor, '10 años');
+  const p = await armarPropuesta({
+    esquema: salud,
+    adjuntos: ['a', 'b'].map((id) => ({ id, nombre: `${id}.pdf`, analisis: { estado: 'listo' } })),
+    datosDe: async (id) => ({ version: 99, datos: [{ campo: 'N221', valor: id === 'a' ? '10 años (120 meses)' : '120', cita: id === 'a' ? 'fase de funcionamiento de 10 años (120 meses)' : 'Fase de funcionamiento\t120' }] }),
+    actuales: new Map(),
+  });
+  const n = p.campos.find((x) => x.id === 'N221');
+  igual('los dos archivos dicen lo mismo: una sola opción, sin conflicto', [n?.opciones.length, n?.conflicto], [1, false]);
+}
+
+log('\nfe de erratas que nombra el documento de paso');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const dos = (deFe, deOtro) =>
+    armarPropuesta({
+      esquema: salud,
+      adjuntos: ['fe', 'otro'].map((id) => ({ id, nombre: `${id}.pdf`, analisis: { estado: 'listo' } })),
+      datosDe: async (id) => ({ version: 99, corrige: id === 'fe', datos: [{ campo: 'T673', valor: id === 'fe' ? deFe : deOtro, cita: id === 'fe' ? deFe : deOtro }] }),
+      actuales: new Map(),
+    });
+  igual('va primero el documento con su número, no la mención de paso del correo', primera(await dos('Acta de Compromiso de O&M', 'Acta de Compromiso N° 027-2026-DIRIS-LS/DG'), 'T673'), 'Acta de Compromiso N° 027-2026-DIRIS-LS/DG');
+  igual('si nada la precisa, la fe de erratas sigue primero', primera(await dos('Convenio con la DIRIS Lima Sur', 'Acta de la Municipalidad de Pachacámac'), 'T673'), 'Convenio con la DIRIS Lima Sur');
+}
+
+log('\nfila repetida en una tabla sin rótulos');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const ex = new Extractor({ proveedor: null, ficha: 'FTE Salud' });
+  const fila = (f, cod, nums) => {
+    const cita = `${cod} Puesto de Salud ${nums.join(' ')}`;
+    return [{ c: `G!C${f}`, v: cod, cita }, ...nums.map((n, j) => ({ c: `G!${'IJK'[j]}${f}`, v: n, cita }))];
+  };
+  const e = { datos: [...fila(24, '00004497', [30, 33, 31]), ...fila(25, '00004498', [26, 27, 25]), ...fila(26, '00004496', [17, 19, 18]), ...fila(27, '00004496', [17, 19, 18]), ...fila(28, '00004495', [20, 21, 21])], filas: [], totales: [] };
+  ex.correrFilasRepetidas(salud, ['G1.3'], e, Date.now());
+  const r = ex.revisar(salud, ['G1.3'], e, { resumen: '', t0: Date.now() });
+  const de = (id) => r.datos.find((d) => d.campo === id)?.valor;
+  igual('sale la repetida y la de abajo sube: la última queda libre', [de('G!C26'), de('G!C27'), de('G!I27'), de('G!C28')], ['00004496', '00004495', 20, undefined]);
+  igual('la repetida queda anotada como descartada', r.descartados.filter((d) => d.motivo === 'fila repetida de otra fila').length, 4);
+  const sin = { datos: [...fila(24, '00004497', [30, 33, 31]), ...fila(26, '00004496', [17, 19, 18])], filas: [], totales: [] };
+  ex.correrFilasRepetidas(salud, ['G1.3'], sin, Date.now());
+  igual('sin fila repetida no se mueve nada aquí (lo decide la propuesta, con los demás archivos)', sin.datos.filter((d) => d.c === 'G!C26').length, 1);
+}
+
+log('\nla vuelta que completa no copia un texto en otra columna de la fila');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const ex = new Extractor({ proveedor: null, ficha: 'FTE Salud' });
+  const medida = 'Diseño sismorresistente según la norma E.030';
+  ex.extraerBloques = async () => ({
+    datos: [{ c: 'J!I48', v: medida, cita: medida }, { c: 'J!I57', v: 'Muro de contención y canal de derivación', cita: 'Muro de contención y canal de derivación' }, { c: 'J!E57', v: 'Medio', cita: 'Flujos de lodo | Sí | Medio' }],
+    filas: [], totales: [], incompletos: [], falla: null,
+  });
+  const e = { datos: [{ c: 'J!O48', v: medida, cita: medida }, { c: 'J!D48', v: 'Sí', cita: 'Sismos | Sí' }], filas: [], totales: [] };
+  const r = await ex.completarBloques(salud, ['J6'], null, null, [], e, [], true);
+  igual('la medida ya puesta en O48 no se copia en I48; lo nuevo sí entra', r.datos.map((d) => d.c), ['J!I57', 'J!E57']);
+}
+
+log('\ncolumna de un número solo (edades) en un cuadro ancho');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const n27 = salud.porId.get('G!N27'); // columna «5» (5 años)
+  const texto = [
+    'Población asignada por establecimiento y edad – 2026',
+    'RENIPRESS\tEstablecimiento\tRol\t0\t1\t2\t3\t4\t5\tTOTAL',
+    '00004496\tPuesto de Salud Tinyayoc\tVinculado\t17\t19\t19\t19\t19\t18\t111',
+    '00004495\tPuesto de Salud Huagal\tVinculado\t20\t21\t21\t21\t20\t19\t122',
+  ].join('\n');
+  igual('la cita copia la línea sin el código: el 5 sale de la columna «5»', valorDePeriodo(texto, n27, 'Puesto de Salud Huagal\tVinculado\t20\t21\t21')?.valor, 19);
+  igual('también si la cita empieza por el código', valorDePeriodo(texto, n27, '00004495\tPuesto de Salud Huagal\tVinculado\t20')?.valor, 19);
+  const enMeses = texto.replace('\t0\t1\t2\t3\t4\t5\t', '\tMes 0\tMes 1\tMes 2\tMes 3\tMes 4\tMes 5\t');
+  igual('un encabezado en meses no responde una columna de un número solo', valorDePeriodo(enMeses, n27, 'Puesto de Salud Huagal\tVinculado\t20\t21\t21'), null);
+}
+
+log('\ncita «rótulo: número (año k)» en un cuadro por años');
+{
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  const texto = ['Educación Secundaria: demanda efectiva por grado (año 0 = 2025)', 'Grado / Año\t0\t1\t2\t3\t4\t5', 'Demanda 2do Grado\t110\t110\t111\t111\t112\t112'].join('\n');
+  igual('«Demanda 2do Grado: 111 (año 1)» con el valor del año 2: va el del año 1', valorDePeriodo(texto, ebr.porId.get('G583'), 'Demanda 2do Grado: 111 (año 1)')?.valor, 110);
+  igual('si ya es el de su año, no cambia', valorDePeriodo(texto, ebr.porId.get('H583'), 'Demanda 2do Grado: 111 (año 2)')?.valor, 111);
+}
+
+log('\nfe de erratas: todas sus líneas con cifras van a la repesca');
+{
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  const ex = new Extractor({ proveedor: null, ficha: 'FTE EBR' });
+  let pedido = '';
+  ex.pedir = async (prompt) => ((pedido = prompt), { numerales: ['8', '9'] });
+  const texto = 'Asunto: FE DE ERRATAS\nEl área correcta del levantamiento es 6,524.09 m2, como figura en el plano.\nPor favor usen 6,524.09 m2 en la ficha.';
+  const e = { datos: [{ c: 'F380', v: 6524.09, cita: 'el área correcta es 6,524.09 m2' }], filas: [], totales: [] };
+  await ex.repescar(ebr, { texto }, null, ['9'], e, null, false);
+  igual('sin fe de erratas, la línea ya usada no va a la repesca', /6,524\.09/.test(pedido), false);
+  const con = await ex.repescar(ebr, { texto }, null, ['9'], e, null, true);
+  igual('con fe de erratas, va también la línea usada y sale el numeral que faltaba', [con.bloques, /6,524\.09/.test(pedido), /corrige datos de otros archivos/.test(pedido)], [['8'], true, true]);
+}
+
+log('\nla misma marca en dos columnas gemelas de una fila');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const texto = [
+    'ES de referencia | RENIPRESS | Tiempo | Distancia | Vía | Comunicación | Traslado | UPSS que refiere',
+    'C.S. San Marcos (I-4) | 00004501 | 1 h 40 min | 48 km | Afirmado | Celular del ES | Ambulancia ES | Partos, emergencias, ecografía, rayos X',
+    'Hospital Regional Docente de Cajamarca (II-2) | 00004535 | 3 h 30 min | 112 km | Pista | Celular del ES | Ambulancia ES | Especialidades, internamiento',
+  ].join('\n');
+  const datos = [
+    { campo: 'G!H44', valor: '1 h 40 min', cita: '1 h 40 min | 48 km' },
+    { campo: 'G!M44', valor: 'X', cita: 'Partos, emergencias, ecografía, rayos X' },
+    { campo: 'G!Q44', valor: '3 h 30 min', cita: '3 h 30 min | 112 km' },
+    { campo: 'G!T44', valor: 'X', cita: 'Especialidades, internamiento' },
+    { campo: 'G!W44', valor: 'X', cita: 'Especialidades, internamiento' },
+    { campo: 'G!K44', valor: 'X', cita: 'Especialidades, internamiento' },
+    { campo: 'G!N44', valor: 'X', cita: 'Especialidades, internamiento' },
+  ];
+  igual('las UPSS del destino 2 copiadas en el destino 1 salen; las del destino 2 se quedan', [...gemelasDeOtraLinea(salud, datos, texto)].sort(), [5, 6]);
+  igual('sin texto no se decide', gemelasDeOtraLinea(salud, datos, null).size, 0);
+  igual('si la cita está en dos líneas, tampoco', gemelasDeOtraLinea(salud, datos, texto + '\nOtro | Especialidades, internamiento').size, 0);
+}
+
+log('\nla misma línea citada entera en una fila y recortada en otra');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const datos = [
+    { campo: 'U540', valor: 768310, cita: 'Construcción Patología Clínica\t768 310' },
+    { campo: 'W540', valor: 638619, cita: 'Construcción Patología Clínica\t768 310\t638 619' },
+    { campo: 'W541', valor: 638619, cita: 'Construcción Patología Clínica 638 619' },
+    { campo: 'U541', valor: 412000, cita: 'Construcción Anatomía Patológica\t412 000' },
+  ];
+  igual('el monto recortado en la fila vecina sale; el de su fila y el de la vecina con su línea se quedan', [...lineaEnDosFilas(salud, datos)], [2]);
+}
+
+log('\nuna línea de un cuadro con rótulos no llena una fila libre de otro numeral');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const linea = 'Deterioro del suelo\tEjecución\tNegativo\tSí';
+  const ruido = 'Molestias por ruido de la obra\tEjecución\tNegativo\tSí';
+  const datos = [
+    { campo: 'N486', valor: 'X', cita: linea },
+    { campo: 'O486', valor: 'Negativo', cita: linea },
+    { campo: 'G497', valor: 'Deterioro del suelo', cita: 'Deterioro del suelo' },
+    { campo: 'S497', valor: 'Sí', cita: linea.replace(/\t/g, ' | ') },
+    { campo: 'N488', valor: 'X', cita: ruido },
+    { campo: 'G498', valor: 'Molestias por ruido de la obra', cita: ruido },
+    { campo: 'G499', valor: 'Deslizamiento de material en el talud', cita: 'Deslizamiento de material en el talud | Media | Alto' },
+  ];
+  igual('los impactos ambientales no van también en la gestión del riesgo; el riesgo propio se queda', [...lineaEnOtroCuadro(salud, datos)].sort(), [2, 3, 5]);
+  igual('sin la fila con rótulo, la fila libre se queda', lineaEnOtroCuadro(salud, datos.filter((d) => !/^[NO]4/.test(d.campo))).size, 0);
+}
+
+log('\nuna palabra que la IA partió al copiarla');
+{
+  const { comoEnDocumento } = await import('../../backend/llenado/valores.mjs');
+  const texto = 'Malat (-7.14, -78.06), Liclíconga (-7.27, -77.91), Tinyayoc (-7.19, -78.04)\nPuesto de Salud Liclíconga | I-2';
+  igual('«Lic líconga» se escribe como en el documento', comoEnDocumento('Lic líconga', texto), 'Liclíconga');
+  igual('dentro de un nombre más largo', comoEnDocumento('Puesto de Salud Lic líconga', texto), 'Puesto de Salud Liclíconga');
+  igual('dos palabras que el documento trae separadas no se juntan', comoEnDocumento('Puesto de Salud', texto + '\nPuestodeSalud'), 'Puesto de Salud');
+  igual('sin texto (una imagen) no se toca', comoEnDocumento('Lic líconga', null), 'Lic líconga');
+  igual('números con espacios de miles no se tocan', comoEnDocumento('1 480 m2', '1480 m2'), '1 480 m2');
+}
+
+log('\nun campo a precios sociales sin respaldo');
+{
+  const { socialSinRespaldo } = await import('../../backend/llenado/valores.mjs');
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const i663 = salud.porId.get('I663');
+  const w538 = salud.porId.get('W538');
+  igual('de una imagen que no habla de precios sociales: no va', socialSinRespaldo(i663, { resumen: 'Acuerdo de concejo y acta de compromiso de O&M', cita: 'Costo anual de operación y mantenimiento incremental: S/ 1 082 190.' }), true);
+  igual('de un documento con su columna «Precio social»: sí', socialSinRespaldo(w538, { texto: 'Rubro\tPrecio de mercado (S/)\tPrecio social (S/)\nObra\t4 120 000\t3 479 835' }), false);
+  igual('un campo que no es a precios sociales no se mira', socialSinRespaldo(salud.porId.get('U561'), { texto: 'Plan de mantenimiento 46 000' }), false);
+}
+
+log('\nopciones de un campo vacío en una línea ya citada');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const linea = 'C.S. San Marcos (I-4) | 00004501 | 1 h 40 min | 48 km | Afirmado | Celular del ES | Ambulancia ES | Partos, emergencias';
+  const texto = ['Referencias actuales del C.S. (G2.1)', 'ES de referencia | RENIPRESS | Tiempo | Distancia | Vía de acceso | Comunicación | Traslado | UPSS', linea].join('\n');
+  const validos = { datos: [{ campo: 'G!J42', valor: '00004501', cita: 'C.S. San Marcos (I-4) | 00004501' }, { campo: 'G!H44', valor: '1 h 40 min', cita: 'C.S. San Marcos (I-4) | 00004501 | 1 h 40 min | 48 km' }] };
+  const r = opcionesSinUsar(salud, texto, ['G2.1', 'G2.2'], validos);
+  igual('la vía de acceso y la comunicación quedaron vacías: G2.1 se completa con esa línea', [r.bloques, r.lineas.length, /«Afirmado», «Celular del ES», «Ambulancia ES»/.test(r.lineas[0] ?? '')], [['G2.1'], 1, true]);
+  const lleno = { datos: [...validos.datos, { campo: 'G!J49', valor: 'Afirmado', cita: 'Afirmado' }, { campo: 'G!J50', valor: 'Celular del ES', cita: 'Celular del ES' }, { campo: 'G!N50', valor: 'Ambulancia ES', cita: 'Ambulancia ES' }] };
+  igual('si ya se usaron, no hay nada que completar', opcionesSinUsar(salud, texto, ['G2.1'], lleno).bloques, []);
+  // La fila del medio de comunicación ya tiene la modalidad de traslado, citada con «Celular del ES» al lado.
+  const aMedias = { datos: [...validos.datos, { campo: 'G!J49', valor: 'Afirmado', cita: linea }, { campo: 'G!N50', valor: 'Ambulancia ES', cita: 'Celular del ES | Ambulancia ES' }] };
+  const r2 = opcionesSinUsar(salud, texto, ['G2.1'], aMedias);
+  igual('en una fila con datos, si un dato de esa fila cita la opción: se completa', [r2.bloques, /«Celular del ES»/.test(r2.lineas[0] ?? '')], [['G2.1'], true]);
+  const otraFila = { datos: [...validos.datos, { campo: 'G!J49', valor: 'Afirmado', cita: 'Afirmado' }, { campo: 'G!N50', valor: 'Ambulancia ES', cita: 'Ambulancia ES por la carretera' }] };
+  igual('si ningún dato de la fila cita la línea, no', opcionesSinUsar(salud, texto, ['G2.1'], otraFila).bloques, []);
+}
+
+log('\nopción de lista que el documento parte en dos líneas');
+{
+  const { opcionDelTexto } = await import('../../backend/llenado/valores.mjs');
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const c16 = salud.porId.get('A!C16');
+  const texto = 'Tenencia del terreno nuevo: ACUERDO DE CONCEJO MUNICIPAL Y RESOLUCIÓN ADMINISTRATIVA DE\nTRANSFERENCIA (Acuerdo de Concejo N° 048-2026-MDP y Resolución de Gerencia Municipal N° 112-2026).';
+  const corto = 'ACUERDO DE CONCEJO MUNICIPAL Y RESOLUCIÓN ADMINISTRATIVA DE…';
+  igual('con «…»: la línea siguiente dice cuál', opcionDelTexto(c16, corto, texto), 'ACUERDO DE CONCEJO MUNICIPAL Y RESOLUCIÓN ADMINISTRATIVA DE TRANSFERENCIA');
+  igual('sin «…» también', opcionDelTexto(c16, corto.replace('…', ''), texto), 'ACUERDO DE CONCEJO MUNICIPAL Y RESOLUCIÓN ADMINISTRATIVA DE TRANSFERENCIA');
+  igual('sin texto no se completa', opcionDelTexto(c16, corto, null), null);
+  igual('si el documento dice las dos, no se sabe cuál', opcionDelTexto(c16, corto, `${texto}\nAntes: ACUERDO DE CONCEJO MUNICIPAL Y RESOLUCIÓN ADMINISTRATIVA DE CESIÓN EN USO.`), null);
+  igual('una opción entera no se toca', opcionDelTexto(c16, 'CESIÓN EN USO', texto), null);
+  igual('y lo que no es comienzo de ninguna, tampoco', opcionDelTexto(c16, 'Terreno donado por la comunidad', texto), null);
+}
+
+log('\nnota que dice que la opción no está en la lista');
+igual('«no aparece entre las opciones permitidas»', notaDudosa('La medida se registra literalmente en la descripción, pero no aparece entre las opciones permitidas de esta lista.'), true);
+igual('«la opción más cercana»', notaDudosa('Se eligió la opción más cercana a lo que dice el documento.'), true);
+igual('una nota común no', notaDudosa('Dato de la tabla de costos, fila de campañas.'), false);
+
+log('\nmonto en un periodo que el cronograma no tiene');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const campo = (id, valor) => {
+    const c = salud.porId.get(id);
+    return { id, hoja: c.hoja ?? salud.hoja, celda: c.celda, fila: c.fila, col: c.col, seccion: c.seccion, opciones: [{ valor, fuentes: [] }] };
+  };
+  const armar = (n) => [...(n === null ? [] : [campo('I577', n)]), campo('V601', 46000), campo('X602', 9000), campo('AB602', 28500)];
+  const diez = armar(10);
+  const avisos = fueraDePeriodos(salud, diez, new Map());
+  igual('10 periodos: el monto del periodo 12 sale y se avisa', [diez.map((c) => c.id), avisos.length, /AB602 \(periodo 12\)/.test(avisos[0] ?? '')], [['I577', 'V601', 'X602'], 1, true]);
+  const doce = armar(12);
+  igual('12 periodos: todo se queda', [fueraDePeriodos(salud, doce, new Map()).length, doce.length], [0, 4]);
+  const dudoso = armar(10);
+  dudoso[0].opciones.push({ valor: 12, fuentes: [] });
+  igual('si el número de periodos está en conflicto (10 o 12), vale el mayor', [fueraDePeriodos(salud, dudoso, new Map()).length, dudoso.length], [0, 4]);
+  const ficha = armar(null);
+  const hoja = salud.porId.get('I577').hoja ?? salud.hoja;
+  igual('el número de periodos también puede venir de la ficha', [fueraDePeriodos(salud, ficha, new Map([[hoja, new Map([['I577', 10]])]])).length, ficha.map((c) => c.id)], [1, ['V601', 'X602']]);
+}
+
+log('\nmarcas «iguales para las dos alternativas»');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const comun = 'Impactos ambientales (iguales para las dos alternativas)';
+  const datos = [
+    { campo: 'ALT2!N27', valor: 'X', cita: comun },
+    { campo: 'ALT2!N28', valor: 'X', cita: comun },
+    { campo: 'ALT2!N29', valor: 'X', cita: comun },
+  ];
+  const n27 = salud.porId.get('ALT2!N27');
+  const gemelo = (id) => salud.campos.find((c) => c.id !== id && c.fila_texto === salud.porId.get(id).fila_texto && c.columna === salud.porId.get(id).columna);
+  const g27 = gemelo('ALT2!N27');
+  const g28 = gemelo('ALT2!N28');
+  const todos = [...datos,
+    { campo: g27.id, valor: 'X', cita: `${g27.etiqueta} | Ejecución | Negativo | Sí` },
+    { campo: g28.id, valor: 'X', cita: `${g28.etiqueta} | Ejecución | Negativo | Sí` }];
+  igual('se quedan las de la alternativa 2 cuyo gemelo de la 1 está marcado y nombrado', [...marcasSinNombrar(salud, datos, todos)], [2]);
+  igual('sin los datos de la alternativa 1, salen todas', [...marcasSinNombrar(salud, datos)].length, 3);
+  const otra = datos.map((d) => ({ ...d, cita: 'Impactos ambientales de la obra' }));
+  igual('si la línea no dice que son iguales, salen todas', [...marcasSinNombrar(salud, otra, [...otra, ...todos.slice(3)])].length, 3);
+  igual('el gemelo de ALT2!N27 es el de la alternativa 1', [g27.id, n27.seccion !== g27.seccion], ['N486', true]);
+  // Rótulo largo del formato: «Molestía por ruido por acondicionamiento del terreno, empleo de maquinarias…».
+  const g29 = gemelo('ALT2!N29');
+  const ruido = [...datos, { campo: g29.id, valor: 'X', cita: 'Molestias por ruido de la obra | Ejecución | Negativo | Sí' }];
+  igual('el gemelo con su propia línea (dos palabras de un rótulo largo) también cuenta', [...marcasSinNombrar(salud, datos, ruido)].sort(), [0, 1]);
+}
+
+log('\nfila de un cuadro por edades que la IA copió con un número de menos');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const texto = [
+    'RENIPRESS\tEstablecimiento\tRol\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\t13\t14\t15',
+    '00004497\tPuesto de Salud Malat\tVinculado\t30\t33\t33\t32\t32\t32\t31\t31\t31\t31\t30\t30\t30\t29\t29\t29',
+    '00004495\tPuesto de Salud Huagal\tVinculado\t20\t21\t21\t21\t20\t20\t20\t20\t20\t19\t19\t19\t19\t19\t18\t18',
+  ].join('\n');
+  // La IA copió cuatro «19» en vez de cinco: el tramo ya no está en el documento.
+  const mal = '00004495\tPuesto de Salud Huagal\tVinculado\t20\t21\t21\t21\t20\t20\t20\t20\t20\t19\t19\t19\t19\t18';
+  igual('la línea se reconoce por su código y su nombre: edad 13 → 19', valorDePeriodo(texto, salud.porId.get('G!V27'), mal)?.valor, 19);
+  igual('y la edad 14 → 18', valorDePeriodo(texto, salud.porId.get('G!W27'), `${mal}\t18`)?.valor, 18);
+  igual('sin nombre (solo números) no se reconoce', valorDePeriodo(texto, salud.porId.get('G!V27'), '20\t21\t21\t21\t20\t20\t20\t20\t20\t19\t19\t19\t19\t18'), null);
+}
+
+log('\nuna sola marca en la línea: una sola columna');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const texto = [
+    '4. Grado de seguridad – bloque de Consulta Externa',
+    'Criterio | Bajo | Medio | Alto',
+    'Materiales constructivos | X |  | ',
+    'Servicios generales |  | X | ',
+  ].join('\n');
+  const datos = [
+    { campo: 'H!G58', valor: 0, cita: 'Materiales constructivos | X |  |' },
+    { campo: 'H!H58', valor: 0.5, cita: 'Materiales constructivos | X |  |' },
+    { campo: 'H!G60', valor: 0, cita: 'Antigüedad | X |  |' },
+  ];
+  igual('se queda la del encabezado marcado (Bajo) y sale la otra (Medio)', [...marcaEnOtraColumna(salud, datos, texto)], [1]);
+  igual('sin el encabezado no se sabe cuál: salen las dos', [...marcaEnOtraColumna(salud, datos, texto.split('\n').filter((l) => !l.startsWith('Criterio')).join('\n'))].sort(), [0, 1]);
+  igual('una sola columna por línea no se toca', [...marcaEnOtraColumna(salud, datos.slice(0, 1), texto)], []);
+}
+
+log('\nla misma línea en dos grupos de columnas: el que nombra el título');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const texto = [
+    '4. Grado de seguridad – bloque de Consulta Externa (evaluación de la UPSS Consulta Externa)',
+    'Criterio | Bajo | Medio | Alto',
+    'Confort |  | X | ',
+    '5. Grado de seguridad – bloque de Urgencias y Emergencias (evaluación de la UPSS)',
+    'Criterio | Bajo | Medio | Alto',
+    'Confort |  | X | ',
+  ].join('\n');
+  const datos = [
+    { campo: 'H!H102', valor: 0.5, cita: 'Confort |  | X |' },
+    { campo: 'H!U102', valor: 0.5, cita: 'Confort |  | X |' },
+  ];
+  igual('sale la UPSS que ningún título nombra', [...grupoSinTitulo(salud, datos, texto)], [1]);
+  igual('si ningún título nombra un grupo, se quedan todos', [...grupoSinTitulo(salud, datos, texto.replace(/– bloque de .*$/gm, ''))], []);
+}
+
+log('\nun total de dos filas hermanas puesto en una sola');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const datos = [
+    { campo: 'T525', valor: 412, cita: 'Adquisición de mobiliario clínico y administrativo | Mobiliario | 412' },
+    { campo: 'T524', valor: 35, cita: 'Adquisición de instrumental | Equipamiento | 35' },
+    { campo: 'V601', valor: 46000, cita: 'Plan de mantenimiento de infraestructura y equipamiento 46 000' },
+  ];
+  igual('el mobiliario clínico y administrativo junto no va en la fila del clínico', [...totalDeVariasFilas(salud, datos)], [0]);
+  igual('si la línea da un número para cada fila, no se toca', [...totalDeVariasFilas(salud, [{ ...datos[0], cita: 'Mobiliario clínico 300 y administrativo 112' }])], []);
+  igual('si la misma cita llenó las dos filas, es un dato de las dos', [...totalDeVariasFilas(salud, [...datos, { campo: 'T526', valor: 412, cita: datos[0].cita }])], []);
+  // Cuadro de ambientes (H1): la otra fila aparece en la columna «Funcional con», no junto a la suya.
+  const ambientes = [
+    { campo: 'H!E8', valor: 1, cita: 'Medicina general | Funcional | Salud mental | 1 | 11.0' },
+    { campo: 'H!E9', valor: 1, cita: 'Salud mental | Funcional | Medicina general | 1' },
+  ];
+  igual('la otra fila en la columna de otra cosa no es un total de las dos', [...totalDeVariasFilas(salud, ambientes)], []);
+}
+
+log('\nun campo que pide pasos y plazos no prefiere el valor con el número de un documento');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  const p = await armarPropuesta({
+    esquema: salud,
+    adjuntos: [{ id: 'd01', nombre: '01.pdf', texto: true, analisis: { estado: 'listo' } }, { id: 'd07', nombre: '07.pdf', texto: true, analisis: { estado: 'listo' } }],
+    datosDe: async (id) => ({ version: 99, datos: id === 'd01'
+      ? [{ campo: 'J!B17', valor: 'Inscribir la transferencia del predio a favor del MINSA; la partida N° 03216574 aún figura a nombre de la municipalidad.', cita: 'la partida N° 03216574 aún figura a nombre de la municipalidad' }]
+      : [{ campo: 'J!B17', valor: 'Inscribir la transferencia a favor del MINSA ante SUNARP en un plazo de 6 meses; responsable: la Oficina de Patrimonio.', cita: 'la Oficina de Patrimonio inscribirá la transferencia a favor del MINSA ante SUNARP en un plazo de 6 meses.' }] }),
+    textoDe: async (a) => (a.id === 'd01' ? 'la partida N° 03216574 aún figura a nombre de la municipalidad' : 'la Oficina de Patrimonio inscribirá la transferencia a favor del MINSA ante SUNARP en un plazo de 6 meses.'),
+    actuales: new Map(),
+  });
+  const b17 = p.campos.find((c) => c.id === 'J!B17');
+  igual('J!B17 (pasos, plazo, responsable): no va primero la que trae el número de partida', /SUNARP/.test(b17?.opciones?.[0]?.valor ?? ''), true);
+}
+
+log('\n«No» por ausencia');
+igual('«No» explicado por lo que no se nombra: no es un dato', negativoPorAusencia('No', 'El padrón registra dos instituciones educativas en el local; no se nombra una tercera institución intervenida.'), true);
+igual('«No» explicado por lo único que se nombra: tampoco', negativoPorAusencia('No', 'solo se nombra la I.E. N° 16327 como intervenida, correspondiente a la fila 1.'), true);
+igual('un número con esa nota sí es un dato', negativoPorAusencia(520, 'Corresponde al local educativo; no se indica altitud diferenciada por nivel.'), false);
+igual('un «No» que el documento dice se queda', negativoPorAusencia('No', 'El informe indica que el local no fue afectado.'), false);
+
+log('\nfilas que solo distingue una palabra corta');
+{
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  const cita = 'Losa deportiva multiusos con cobertura metálica';
+  const datos = [
+    { campo: 'K323', valor: 'X', cita },
+    { campo: 'K324', valor: 'X', cita },
+    { campo: 'K321', valor: 'X', cita: 'Cerco perimétrico de albañilería con portada' },
+  ];
+  igual('«con cobertura» en la línea: sale la marca de «sin cobertura»', [...lineaEnDosFilas(ebr, datos)], [0]);
+  const ambas = [{ campo: 'K323', valor: 'X', cita: 'Losa sin cobertura y losa con cobertura' }, { campo: 'K324', valor: 'X', cita: 'Losa sin cobertura y losa con cobertura' }];
+  igual('si la línea dice las dos, se quedan', lineaEnDosFilas(ebr, ambas).size, 0);
+}
+
+log('\nalternativa 2 retocada desde la 1');
+{
+  const salud = await esquemaListo(registro.get('fte-salud'));
+  igual('par de la alternativa 1 en la misma fila', parDeLaAlternativa1(salud, salud.porId.get('AB185'))?.id, 'Q185');
+  const datos = [
+    { campo: 'Q185', valor: 'Demolición de los bloques de adobe y construcción de dos bloques de dos niveles en concreto armado, sistema convencional.', cita: 'demolición de los bloques de adobe y construcción de dos bloques de dos niveles en concreto armado, sistema CONVENCIONAL' },
+    { campo: 'AB185', valor: 'Demolición de los bloques de adobe y construcción de dos bloques de dos niveles en concreto armado, sistema no convencional.', cita: 'estructura metálica liviana con paneles termoacústicos' },
+    { campo: 'AB186', valor: 'Edificación temporal en el terreno actual, como plan de contingencia.', cita: 'edificación temporal en el terreno actual' },
+  ];
+  igual('la 1 con una palabra cambiada y nada de su cita: sale', [...retoqueDeLaAlternativa1(salud, datos)], [1]);
+  const propia = [datos[0], { ...datos[1], valor: 'Demolición de los bloques de adobe y construcción de dos bloques con estructura metálica liviana con paneles termoacústicos.' }];
+  igual('si dice lo de su cita, se queda', retoqueDeLaAlternativa1(salud, propia).size, 0);
+  const copia = [datos[0], { ...datos[1], valor: datos[0].valor, cita: 'mismas acciones que la alternativa 1' }];
+  igual('una copia exacta de la 1 se queda', retoqueDeLaAlternativa1(salud, copia).size, 0);
+}
+
+log('\n¿se adjunta?');
+{
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  const h364 = ebr.porId.get('H364');
+  igual('«No» con una cita que no habla de adjuntar ni del informe: no va', adjuntoSinDecir(h364, { valor: 'No', cita: 'MINUTA DE DONACIÓN DE TERRENO' }), true);
+  igual('«No» citado se queda', adjuntoSinDecir(h364, { valor: 'No', cita: '¿Se adjunta informe técnico del saneamiento? No' }), false);
+  igual('«Sí» no se toca', adjuntoSinDecir(h364, { valor: 'Sí', cita: 'MINUTA DE DONACIÓN DE TERRENO' }), false);
+}
+
+log('\ndato sin cita ni nota');
+{
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  const p = await armarPropuesta({
+    esquema: ebr,
+    adjuntos: [{ id: 'd11', nombre: '11_Oficio.pdf', texto: true, analisis: { estado: 'listo' } }],
+    datosDe: async () => ({ version: 99, datos: [
+      { campo: 'G435', valor: 'No', cita: '' },
+      { campo: 'G433', valor: 'No', cita: '   ' },
+      { campo: 'G434', valor: 'Sí', cita: '', nota: 'Leído del sello de la partida escaneada.' },
+      { campo: 'O308', valor: 0, cita: 'SS.HH. y vestidores: 0 por demoler' },
+    ] }),
+    textoDe: async () => 'SS.HH. y vestidores: 0 por demoler',
+    actuales: new Map(),
+  });
+  igual('sin cita ni nota no va; con nota o con cita, sí', p.campos.map((c) => c.id).sort(), ['G434', 'O308']);
+}
+
+log(`\n${ok}/${ok + mal}`);
+if (mal) process.exitCode = 1;

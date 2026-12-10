@@ -1,0 +1,190 @@
+<div class="top">
+  <div>
+    <b>Análisis de la ficha</b>
+    <small>
+      @if (analysis.result()?.generado; as g) {
+        Último análisis: {{ when(g) }}.
+      } @else {
+        La IA revisa toda la ficha y te dice qué resolver, en orden y paso a paso.
+      }
+    </small>
+  </div>
+</div>
+
+<!-- Dos análisis: el rápido (observaciones y guías) y el profundo (además alcance del proyecto y veredicto). -->
+<div class="modes">
+  <button class="mode" (click)="analysis.run('rapido')" [disabled]="analysis.running() || analysis.checking()">
+    @if (analysis.running() && analysis.mode() === 'rapido') {
+      <app-dot-sphere [size]="16" [count]="50" label="Analizando" />
+    } @else {
+      <app-icon name="sparkle" />
+    }
+    <span><b>Análisis rápido</b><small>Qué falta, qué corregir y cómo, paso a paso.</small></span>
+  </button>
+  <button class="mode deep" (click)="analysis.run('profundo')" [disabled]="analysis.running() || analysis.checking()">
+    @if (analysis.running() && analysis.mode() === 'profundo') {
+      <app-dot-sphere [size]="16" [count]="50" label="Analizando" />
+    } @else {
+      <app-icon name="sparkle" [filled]="true" />
+    }
+    <span
+      ><b>Análisis profundo</b
+      ><small>Además ve qué interviene tu proyecto, qué no le aplica y te da un veredicto: si la ficha está lista o qué le falta. Tarda más.</small></span
+    >
+  </button>
+</div>
+
+@if (analysis.error(); as e) {
+  <p class="msg err">{{ e }}</p>
+}
+
+@if (analysis.running()) {
+  <div class="work" role="status">
+    <app-dot-sphere class="ia" [size]="44" [count]="160" label="La IA está analizando la ficha" />
+    <p class="paso">{{ analysis.progress()?.paso ?? 'Analizando' }}…</p>
+    @if (percent() !== null) {
+      <div class="bar"><span [style.width.%]="percent()"></span></div>
+      <small>{{ analysis.progress()!.hechos }} de {{ analysis.progress()!.total }}</small>
+    }
+    <small>
+      {{ analysis.mode() === 'profundo' ? 'El análisis profundo puede tardar dos a cuatro minutos.' : 'Puede tardar uno o dos minutos.' }} Puedes seguir trabajando en
+      la ficha mientras tanto.
+    </small>
+  </div>
+} @else if (analysis.result(); as r) {
+  @if (r.estado === 'nunca') {
+    <p class="note">
+      Todavía no se hizo el análisis completo. Por ahora la ficha tiene
+      <b>{{ r.resumen.pendientes }}</b> {{ r.resumen.pendientes === 1 ? 'observación' : 'observaciones' }}
+      @if (analysis.news()) {
+        y tus archivos traen <b>{{ analysis.news() }}</b> {{ analysis.news() === 1 ? 'dato nuevo' : 'datos nuevos' }}
+      }
+      . Elige un análisis para que la IA prepare la guía de cada una.
+    </p>
+  } @else {
+    @if (analysis.deep(); as d) {
+      @if (d.veredicto; as v) {
+        <section class="verdict" [attr.data-k]="v.estado">
+          <header>
+            <span class="v-ico"><app-icon [name]="v.estado === 'lista' ? 'check' : 'alert'" /></span>
+            <div>
+              <small>Veredicto del análisis profundo · {{ when(d.generado) }}</small>
+              <b>{{ v.titulo }}</b>
+            </div>
+          </header>
+          @if (!d.vigente || d.archivosCambiaron) {
+            <p class="stale">
+              {{ d.archivosCambiaron ? 'Tus archivos cambiaron' : 'La ficha cambió' }} desde este veredicto: «Análisis profundo» lo pone al día.
+            </p>
+          }
+          @if (v.resumen) {
+            <p class="v-sum">{{ v.resumen }}</p>
+          }
+          @if (v.bloqueantes.length) {
+            <p class="v-h">Lo que impide que esté lista</p>
+            <ol class="v-list">
+              @for (b of v.bloqueantes; track $index) {
+                <li>
+                  @if (b.numeral) {
+                    <b>{{ b.numeral }}</b>
+                  }
+                  {{ b.motivo }}
+                </li>
+              }
+            </ol>
+          }
+          @if (v.hallazgos.length) {
+            <p class="v-h">Además, la IA encontró</p>
+            <ul class="v-list">
+              @for (h of v.hallazgos; track $index) {
+                <li>
+                  <b>{{ h.numeral }} {{ h.titulo }}</b> {{ h.detalle }}
+                  @if (h.accion) {
+                    <span class="v-do">{{ h.accion }}</span>
+                  }
+                  <small class="v-src">Fuente: {{ h.fuente }}</small>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+      @if (d.alcance.length) {
+        <section class="scope">
+          @for (p of d.alcance; track p.id) {
+            <p>
+              <b>Tu proyecto{{ p.numeral ? ' (' + p.numeral + ')' : '' }}:</b>
+              @for (o of p.opciones; track o.id) {
+                <span class="op" [attr.data-k]="o.atiende" [title]="o.cita ? '«' + o.cita + '» — ' + o.archivo : 'Tus archivos no lo dicen'">
+                  {{ o.atiende === 'si' ? '✓' : o.atiende === 'no' ? '✕' : '?' }} {{ o.nombre }}
+                </span>
+              }
+            </p>
+          }
+          @if (r.resumen.fueraDeAlcance) {
+            <small>{{ r.resumen.fueraDeAlcance }} {{ r.resumen.fueraDeAlcance === 1 ? 'observación no aplica' : 'observaciones no aplican' }} a tu proyecto: no cuentan como pendientes.</small>
+          }
+        </section>
+      }
+      @if (d.error) {
+        <p class="msg err">{{ d.error }}</p>
+      }
+    }
+    @if (!analysis.pending().length && !analysis.news()) {
+      <div class="ok"><app-icon name="check" /> No quedan observaciones por resolver ni datos nuevos por llenar.</div>
+    } @else {
+      <div class="chips">
+        <span class="chip" [attr.data-k]="analysis.pending().length ? 'error' : 'ok'">
+          <b>{{ analysis.pending().length }}</b> {{ analysis.pending().length === 1 ? 'observación por resolver' : 'observaciones por resolver' }}
+        </span>
+        <span class="chip" data-k="nuevo"><b>{{ analysis.news() }}</b> {{ analysis.news() === 1 ? 'dato nuevo' : 'datos nuevos' }}</span>
+        @if (r.resueltas.length) {
+          <span class="chip" data-k="ok"><b>{{ r.resueltas.length }}</b> {{ r.resueltas.length === 1 ? 'resuelta' : 'resueltas' }}</span>
+        }
+      </div>
+      @if (analysis.pending().length) {
+        <ul class="kinds">
+          @if (counts().archivos) {
+            <li data-k="error"><b>{{ counts().archivos }}</b> {{ counts().archivos === 1 ? 'archivo que no se pudo analizar' : 'archivos que no se pudieron analizar' }}</li>
+          }
+          @if (counts().faltan) {
+            <li data-k="falta"><b>{{ counts().faltan }}</b> {{ counts().faltan === 1 ? 'numeral sin llenar' : 'numerales sin llenar' }}</li>
+          }
+          @if (counts().corregir) {
+            <li data-k="error"><b>{{ counts().corregir }}</b> por corregir</li>
+          }
+          @if (counts().revisar) {
+            <li data-k="aviso"><b>{{ counts().revisar }}</b> por revisar</li>
+          }
+          @if (counts().noCuadra) {
+            <li data-k="aviso"><b>{{ counts().noCuadra }}</b> {{ counts().noCuadra === 1 ? 'dato que no concuerda' : 'datos que no concuerdan' }} con tus archivos</li>
+          }
+        </ul>
+      }
+    }
+    @if (r.resumen.sinGuia) {
+      <p class="note">
+        La ficha cambió desde el último análisis: {{ r.resumen.sinGuia }}
+        {{ r.resumen.sinGuia === 1 ? 'observación no tiene' : 'observaciones no tienen' }} la guía al día. Un nuevo análisis la actualiza.
+      </p>
+    }
+    <button class="open" (click)="analysis.show()">
+      <app-icon name="external" /> {{ analysis.pending().length || analysis.news() ? 'Ver y resolver' : 'Ver el detalle' }}
+    </button>
+  }
+  @if (!r.ia) {
+    <p class="note">No hay un proveedor de IA configurado: el análisis lista las observaciones, pero sin la guía paso a paso.</p>
+  }
+} @else if (analysis.checking()) {
+  <p class="wait"><app-dot-sphere [size]="16" [count]="50" label="Cargando" /> Mirando cómo está la ficha…</p>
+}
+
+@if (!analysis.running()) {
+  <ul class="intro">
+    <li><b>Qué mira:</b> lo que tiene la ficha ahora, lo que traen tus {{ files.items().length || '' }} archivos, el instructivo y los documentos oficiales de la plataforma.</li>
+    <li><b>Observaciones:</b> lo que falta llenar, lo que el formato marca mal y lo que no concuerda con tus archivos, en el orden en que conviene resolverlo y con una guía paso a paso.</li>
+    <li><b>Nuevos:</b> datos que tus archivos traen y la ficha todavía no tiene, listos para llenar.</li>
+    <li><b>Sin datos a ciegas:</b> un valor solo se propone si sale de tus archivos o de las fórmulas de la ficha; si un dato no está, te lo dice.</li>
+    <li><b>Profundo:</b> lo que no aplica a tu proyecto (por ejemplo, un nivel educativo que no interviene) se deja fuera solo si un archivo tuyo lo dice, con la frase que lo prueba.</li>
+  </ul>
+}

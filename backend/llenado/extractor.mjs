@@ -11,7 +11,8 @@
 // con su motivo. El resultado se guarda y no se vuelve a pedir a la IA para ese archivo.
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { conReintentos } from './reintentos.mjs';
-import { aNumero, validar } from './valores.mjs';
+import { filasCorridas, tablaOrdinal } from './propuesta.mjs';
+import { aNumero, clave, codigoSinCita, comoEnDocumento, negativoPorAusencia, notaDudosa, opcionDelTexto, socialSinRespaldo, validar } from './valores.mjs';
 
 /** Espera `ms` (antes si se cancela la tarea). */
 const sleep = (ms, signal) =>
@@ -27,6 +28,185 @@ const DOC_CORTO = 12_000; // caracteres: en un documento corto la repesca revisa
 const MAX_LINEAS_REPESCA = 80;
 
 /** Suma a `e` los datos, filas y totales de una respuesta de extracción. */
+/**
+ * Valor de la columna del cuadro del documento que lleva el mismo código que la columna del campo («I4 = …»).
+ * La IA cuenta mal las columnas de un cuadro ancho: en «Odontología General | 4 992 | 2 | 1 560 | 0.8 | …»
+ * tomó la I2 (12) por la I4 (2). Solo si el campo tiene un código corto (letras y número), la fila citada se
+ * encuentra una sola vez en el texto y su encabezado trae ese código una sola vez. El encabezado se alinea
+ * por la derecha con la fila: puede venir partido en varias líneas («Servicio | Oferta» / «sin PI» / «H1 | …»).
+ * @returns {{ valor: number, codigo: string } | null}
+ */
+export function valorDeColumna(texto, campo, cita, opciones = {}) {
+  const codigo = /^([A-Z]{1,3}\d{1,2})\s*=/.exec(String(campo?.columna ?? ''))?.[1];
+  if (!codigo) return valorDePeriodo(texto, campo, cita, opciones);
+  if (!texto || !cita) return null;
+  const celdas = (l) => String(l).split(/\||\t/).map((x) => clave(x.trim()).replace(/\s+/g, ' '));
+  const sinEspacios = (x) => x.replace(/\s/g, '');
+  const pedazo = celdas(cita).slice(0, 3).filter((x) => x && !x.endsWith('…'));
+  if (pedazo.length < 2 || pedazo[0].length < 3) return null;
+  const lineas = String(texto).split('\n');
+  const candidatas = [];
+  lineas.forEach((l, i) => {
+    if (!/\||\t/.test(l)) return;
+    const c = celdas(l);
+    if (c.length >= 4 && pedazo.every((x, k) => sinEspacios(c[k] ?? '') === sinEspacios(x))) candidatas.push(i);
+  });
+  if (candidatas.length !== 1) return null;
+  const i = candidatas[0];
+  const fila = celdasDeLinea(lineas[i]);
+  for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
+    const enc = celdasDeLinea(lineas[j]);
+    const k = enc.indexOf(codigo);
+    if (k < 0) continue;
+    if (enc.filter((x) => x === codigo).length !== 1 || enc.length > fila.length) return null;
+    const n = numeroDeCelda(fila[k + fila.length - enc.length]);
+    return n === null ? null : { valor: n, codigo };
+  }
+  return null;
+}
+
+const celdasDeLinea = (l) => String(l ?? '').split(/\||\t/).map((x) => x.trim());
+/** «29 952» → 29952; «1,248.50» → 1248.5; lo que no es un número → null. */
+function numeroDeCelda(x) {
+  const v = String(x ?? '').replace(/\s/g, '').replace(/,(?=\d{3}(?!\d))/g, '');
+  const n = Number(v);
+  return /^-?\d/.test(v) && Number.isFinite(n) ? n : null;
+}
+const UNIDADES = { periodo: 'periodo', periodos: 'periodo', ano: 'ano', anos: 'ano', mes: 'mes', meses: 'mes', trimestre: 'trimestre', trimestres: 'trimestre', semestre: 'semestre', semestres: 'semestre', bimestre: 'bimestre', bimestres: 'bimestre' };
+const unidadDe = (t) => {
+  const m = /\b(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?)\b/.exec(clave(t));
+  return m ? UNIDADES[m[1]] : null;
+};
+
+/**
+ * Columna de un periodo («Periodo 3», «Año 3») en un cuadro por años o periodos. El número sale de la línea del
+ * documento con el mismo rótulo de fila («Demanda 2do Grado»), en la columna del encabezado con ese número
+ * («Grado / Año | 0 | 1 | 2 | 3 …»). La IA dio «111 111 112 112…» por «110 110 111 111 112…»: saltó el año 0 y el
+ * 1, y cada periodo quedó con el valor del siguiente.
+ *
+ * Solo se corrige si la cita de la IA no es esa línea tal cual (la leyó mal) o si el encabezado usa la misma
+ * unidad que el formato («Año 3» ⇄ «Año»). Nunca si el encabezado cuenta otra unidad (meses contra periodos de
+ * un cronograma en trimestres), ni en los montos de un cronograma cuyo tipo de periodo elige la ficha
+ * (`opciones.variable`). Si dos cuadros tienen el mismo rótulo de fila (primaria y secundaria) y dan números
+ * distintos, se toma el que el título del cuadro relaciona con el numeral del campo (`opciones.distintivas`:
+ * palabras de su título que no tienen los numerales hermanos, como «secundaria»); si no, no se toca.
+ */
+export function valorDePeriodo(texto, campo, cita, { variable = false, distintivas = [] } = {}) {
+  const col = String(campo?.columna ?? '').split(' · ').pop().trim();
+  // «Periodo 3», «Año 3» o un número solo («13»: la edad en un cuadro de población por edades).
+  const p = /^(?:(periodo|ano|mes|trimestre|semestre|bimestre)s?\s+)?(\d{1,2})$/.exec(clave(col));
+  if (!p || variable || !texto || !cita) return null;
+  const [unidad, k] = [p[1] ? UNIDADES[p[1]] : null, p[2]];
+  const conSeparador = /\||\t/.test(cita);
+  // «Demanda 2do Grado: 111 (año 1)»: el rótulo va antes de los dos puntos, y el «(año 1)» es de la IA.
+  const sinPeriodo = String(cita).replace(/\s*\((?:periodo|a[ñn]o|mes|trimestre|semestre)s?\s*\d{1,2}\)\s*$/i, '');
+  const antesDeDosPuntos = /^(.*?[a-záéíóúñ].*?):\s*-?\d/i.exec(sinPeriodo)?.[1];
+  const rotulo = (conSeparador ? celdasDeLinea(cita)[0] : (antesDeDosPuntos ?? sinPeriodo.replace(/(\s+-?\d[\d.,]*)+\s*…?\s*$/, ''))).trim();
+  // La cita copia un tramo de la línea, celda por celda («Puesto de Salud Huagal | Vinculado | 20 | 21 …», sin
+  // el código de la primera celda): esa es la línea, aunque no empiece por su rótulo.
+  const deCita = conSeparador ? celdasDeLinea(cita).map((x) => clave(x.replace(/…$/, ''))).filter(Boolean) : [];
+  const tramo = (fila) => {
+    const a = fila.map(clave);
+    if (deCita.length < 3) return false;
+    for (let s = 0; s + deCita.length <= a.length; s++)
+      if (deCita.every((x, j) => a[s + j] === x || (j === deCita.length - 1 && a[s + j].startsWith(x)))) return true;
+    return false;
+  };
+  // Las primeras celdas de la cita, hasta la primera cifra después de un texto («00004495 | Puesto de Salud
+  // Huagal | Vinculado»): reconocen la línea aunque la IA haya copiado mal sus números (se saltó un «19» y el
+  // tramo ya no está en el documento).
+  const crudas = conSeparador ? celdasDeLinea(cita).map((x) => clave(x.replace(/…$/, ''))) : [];
+  const finCabeza = crudas.findIndex((x, i) => i > 0 && numeroDeCelda(x) !== null && crudas.slice(0, i).some((y) => /[a-zñ]{3}/.test(y)));
+  const cabeza = finCabeza > 0 ? crudas.slice(0, finCabeza) : [];
+  const conCabeza = cabeza.length >= 2 && cabeza.every(Boolean) && cabeza.some((y) => (y.match(/[a-zñ]/g) ?? []).length >= 3);
+  const conEsaCabeza = (fila) => {
+    if (!conCabeza) return false;
+    const a = fila.map(clave);
+    for (let s = 0; s + cabeza.length <= a.length; s++) if (cabeza.every((x, j) => a[s + j] === x)) return true;
+    return false;
+  };
+  const conRotulo = (clave(rotulo).match(/[a-zñ]/g) ?? []).length >= 3;
+  if (!conRotulo && deCita.length < 3) return null;
+  const resto = conSeparador ? celdasDeLinea(cita).slice(1) : String(cita).slice(rotulo.length).trim().split(/\s+/);
+  const leidos = resto.map(numeroDeCelda).filter((n) => n !== null);
+  const lineas = String(texto).split('\n');
+  const numeroDeEncabezado = (x) => {
+    const m = /^(?:(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?)\s*)?(\d{1,2})$/.exec(clave(x));
+    return m ? { n: +m[2], unidad: m[1] ? UNIDADES[m[1]] : null } : null;
+  };
+  const encabezadoDe = (i) => {
+    for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
+      const enc = celdasDeLinea(lineas[j]);
+      if (enc.length < 4) continue;
+      const nums = enc.map(numeroDeEncabezado);
+      const conNumero = nums.map((x, idx) => (x ? idx : -1)).filter((idx) => idx >= 0);
+      // Un encabezado de periodos: sus números son consecutivos (0 1 2 … 10), no una fila de datos.
+      if (conNumero.length < 3 || conNumero.some((idx, m) => m > 0 && nums[idx].n !== nums[conNumero[m - 1]].n + 1)) continue;
+      const kIdx = conNumero.find((idx) => nums[idx].n === +k);
+      if (kIdx === undefined) return null;
+      const suya = nums[kIdx].unidad ?? unidadDe(enc.filter((_, idx) => !nums[idx]).join(' '));
+      return { j, enc, kIdx, unidad: suya };
+    }
+    return null;
+  };
+  const candidatas = [];
+  lineas.forEach((l, i) => {
+    const fila = celdasDeLinea(l);
+    const enTramo = tramo(fila);
+    if (fila.length < 4 || !((conRotulo && clave(fila[0]) === clave(rotulo)) || enTramo || conEsaCabeza(fila))) return;
+    const e = encabezadoDe(i);
+    if (!e || e.enc.length > fila.length) return;
+    const valor = numeroDeCelda(fila[e.kIdx + fila.length - e.enc.length]);
+    if (valor === null) return;
+    const numeros = fila.slice(1).map(numeroDeCelda).filter((n) => n !== null);
+    const literal = enTramo || (leidos.length >= 3 && numeros.some((_, a) => leidos.every((n, b) => numeros[a + b] === n)));
+    const titulo = clave(lineas.slice(Math.max(0, e.j - 3), e.j).join(' '));
+    candidatas.push({ valor, literal, unidad: e.unidad, titulo });
+  });
+  if (!candidatas.length) return null;
+  let elegida = candidatas.every((c) => c.valor === candidatas[0].valor) ? candidatas[0] : null;
+  if (!elegida) {
+    const nombran = candidatas.filter((c) => distintivas.some((w) => new RegExp(`\\b${w}\\b`).test(c.titulo)));
+    if (nombran.length !== 1) return null;
+    elegida = nombran[0];
+  }
+  const compatible = !elegida.unidad || elegida.unidad === unidad || (unidad === 'periodo' && elegida.unidad === 'ano');
+  if (!compatible || (elegida.literal && elegida.unidad !== unidad)) return null;
+  return { valor: elegida.valor, codigo: col };
+}
+
+/** ¿El campo es un monto de un cronograma cuyo tipo de periodo (meses, trimestres) elige la ficha? */
+function enMontosDePeriodos(esquema, campo) {
+  const col = (l) => [...l].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+  return (esquema.periodos ?? []).some((p) =>
+    (p.montos ?? []).some((r) => {
+      const [a, b = a] = String(r).split(':');
+      const [pa, pb] = [/^([A-Z]+)(\d+)$/.exec(a), /^([A-Z]+)(\d+)$/.exec(b)];
+      // Mismo prefijo de hoja que la celda del tipo de periodo («ALT2!I118» → campos «ALT2!L124»).
+      const prefijo = (id) => (String(id).includes('!') ? String(id).split('!')[0] : '');
+      return !!pa && !!pb && prefijo(p.tipo) === prefijo(campo.id) && campo.fila >= +pa[2] && campo.fila <= +pb[2] && campo.col >= col(pa[1]) && campo.col <= col(pb[1]);
+    }),
+  );
+}
+
+/** Palabras del título de un numeral que no tienen sus hermanos (14.2.3 «… secundaria» frente a 14.2.2 «… primaria»). */
+export function palabrasDistintivas(titulos, seccion) {
+  const padre = String(seccion ?? '').replace(/\.[^.]+$/, '');
+  if (!titulos || padre === seccion) return [];
+  const palabras = (t) => new Set(clave(t).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4));
+  const mias = palabras(titulos.get(seccion));
+  const hermanas = [...titulos.keys()].filter((s) => s !== seccion && s.startsWith(`${padre}.`) && !s.slice(padre.length + 1).includes('.'));
+  if (!hermanas.length) return [];
+  const otras = new Set(hermanas.flatMap((s) => [...palabras(titulos.get(s))]));
+  return [...mias].filter((w) => !otras.has(w));
+}
+
+/** Cuántos datos trae una respuesta de extracción. */
+const cuenta = (r) => (r?.datos?.length ?? 0) + (r?.filas?.length ?? 0) + (r?.totales?.length ?? 0);
+
+const RELEER =
+  'según su índice el documento podría traer datos de estos campos, pero la primera lectura no encontró ninguno. Léelo otra vez completo, página por página (texto, tablas, sellos y anotaciones), y extrae los que estén escritos; si de verdad no están, responde la lista vacía.';
+
 function juntar(e, r) {
   if (Array.isArray(r?.datos)) e.datos.push(...r.datos);
   if (Array.isArray(r?.filas)) e.filas.push(...r.filas);
@@ -34,6 +214,35 @@ function juntar(e, r) {
 }
 
 const NUMERO = /-?\d[\d.,]*\d|\d/g;
+const SUMA = /-?\d[\d.,]*(?:\s*\+\s*-?\d[\d.,]*)+/g;
+
+/**
+ * La suma que la IA dice haber hecho ("28 + 29 + 25 + 28 + 27 + 26"), con su resultado calculado aquí: la IA
+ * se equivoca al sumar (dio 198 por 163). Se toma la expresión con más sumandos; null si no hay ninguna.
+ */
+export function sumaDeclarada(texto) {
+  let mejor = null;
+  for (const m of String(texto ?? '').matchAll(SUMA)) {
+    const nums = m[0].split('+').map((x) => aNumero(x.trim()));
+    if (nums.length < 2 || nums.some((n) => n === null)) continue;
+    if (!mejor || nums.length > mejor.sumandos) mejor = { sumandos: nums.length, total: nums.reduce((a, b) => a + b, 0), texto: m[0].trim() };
+  }
+  return mejor;
+}
+
+/**
+ * Si la IA sumó valores del documento (lo dice en la nota) y el resultado no cuadra con sus sumandos, vale la
+ * suma hecha aquí. No toca porcentajes ni cifras en otra escala (8 % + 10 % = 0.18).
+ */
+export function corregirSuma(valor, nota) {
+  if (typeof valor !== 'number' || !/sum|total/i.test(String(nota ?? '')) || /%/.test(String(nota))) return null;
+  const s = sumaDeclarada(nota);
+  if (!s) return null;
+  const total = Math.round(s.total * 1e6) / 1e6;
+  const cerca = (a, b) => Math.abs(a - b) <= 0.005 + Math.abs(b) * 1e-9;
+  if (cerca(total, valor) || cerca(total / 100, valor) || cerca(total * 100, valor)) return null;
+  return { valor: total, nota: `${String(nota).trim()} [suma revisada: ${s.texto} = ${total}; la IA había puesto ${valor}]` };
+}
 const normTexto = (s) =>
   String(s ?? '')
     .normalize('NFD')
@@ -41,6 +250,9 @@ const normTexto = (s) =>
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
+// Para comparar una cita con una línea: sin separadores de celda (la IA cita "1 | Pabellón A | 1" lo que en
+// la hoja es "1<tab>Pabellón A<tab>1"; un CSV usa ";").
+const plano = (s) => normTexto(String(s ?? '').replace(/[|;\t]/g, ' '));
 
 /**
  * Líneas del documento cuyo contenido no aparece en ningún dato extraído (ni en su valor ni en su cita).
@@ -59,35 +271,118 @@ export function lineasSinUsar(texto, e, corto = String(texto).length <= DOC_CORT
       for (const x of [n, n * 100, n / 100]) numeros.add(Math.round(x * 100) / 100);
     }
   };
-  for (const d of e.datos) anotar(d.v), anotar(d.cita), d.cita && citas.push(normTexto(d.cita));
+  // Los sumandos que la IA escribió en la nota ("suma: 28 + 29 + 25") también se usaron.
+  for (const d of e.datos) anotar(d.v), anotar(d.cita), anotar(d.nota), d.cita && citas.push(plano(d.cita));
   for (const f of e.filas) {
     for (const v of Object.values(f.v ?? {})) anotar(v);
     anotar(f.cita);
-    if (f.cita) citas.push(normTexto(f.cita));
+    if (f.cita) citas.push(plano(f.cita));
   }
   for (const t of e.totales ?? []) anotar(t.v), anotar(t.cita);
 
+  // «46 000» o «9 846 300» (miles separados por espacio) también es una cifra que importa.
   const importa = (l) =>
+    /(?<![\d.,])\d{1,3}(?:[ \u00a0]\d{3})+(?![\d.,]?\d)/.test(l) ||
     [...l.matchAll(NUMERO)].some((m) => {
       const n = aNumero(m[0]);
       const despues = l.slice(m.index + m[0].length, m.index + m[0].length + 3);
       return n !== null && (/[.,]\d/.test(m[0]) || Math.abs(n) >= 100 || /^\s*%/.test(despues) || /S\/\s*$/.test(l.slice(0, m.index)));
     });
-  const usada = (l) => {
-    const nl = normTexto(l);
-    if (citas.some((c) => c.length >= 12 && (nl.includes(c.replace(/…$/, '')) || c.includes(nl)))) return true;
-    const nums = [...l.matchAll(NUMERO)].map((m) => aNumero(m[0])).filter((n) => n !== null && Math.abs(n) >= 1);
+  // Una línea se da por usada si sus números propios ya están en algún dato. No cuentan los conteos chicos
+  // (0, 1, 2…) ni los que se repiten en muchas líneas (el «NTS 113» de cada fila de una tabla): una fila
+  // hecha solo de esos ("… | NTS 113 | 1 | 0 | 0 | 1 | Ambiente improvisado") cuenta solo si una cita la nombra.
+  const lineas = String(texto).split(/\r?\n/);
+  const enLineas = new Map(); // número → en cuántas líneas aparece
+  for (const l of lineas)
+    for (const n of new Set([...l.matchAll(NUMERO)].map((m) => aNumero(m[0])).filter((x) => x !== null)))
+      enLineas.set(n, (enLineas.get(n) ?? 0) + 1);
+  const propio = (n) => (Math.abs(n) >= 10 || !Number.isInteger(n)) && (enLineas.get(n) ?? 0) < 3;
+  // Además, en una fila de tabla su rótulo (la primera celda con texto) tiene que estar en alguna cita: dos
+  // filas con los mismos números (dos servicios con la misma oferta) no son la misma fila.
+  // Una cita que es (parte de) una línea del documento es de esa línea: no da por usada otra línea con el mismo
+  // rótulo y números («Plan de mantenimiento … 46 000» de la alternativa 2 dentro de la cita de la línea de la
+  // alternativa 1 «Plan de mantenimiento … 46 000 38 235»).
+  const planas = lineas.map((x) => plano(x.replace(/\s+/g, ' ').trim()));
+  const lineasDeCita = new Map(citas.map((c) => [c, planas.flatMap((x, i) => (c.length >= 12 && x.includes(c.replace(/…$/, '')) ? [i] : []))]));
+  const deOtra = (c, i) => (lineasDeCita.get(c)?.length ?? 0) > 0 && !lineasDeCita.get(c).includes(i);
+  const usada = (l, cruda, i) => {
+    const nl = plano(l);
+    if (citas.some((c) => c.length >= 12 && (nl.includes(c.replace(/…$/, '')) || (!deOtra(c, i) && c.includes(nl))))) return true;
+    const celdas = cruda.split(/\t|\s\|\s|;/).map((x) => x.trim()).filter(Boolean);
+    const rotulo = celdas.length > 1 ? celdas.find((x) => (x.match(/[a-záéíóúñ]/gi) ?? []).length >= 4) : null;
+    if (rotulo && !citas.some((c) => !deOtra(c, i) && c.includes(plano(rotulo)))) return false;
+    const nums = [...l.matchAll(NUMERO)].map((m) => aNumero(m[0])).filter((n) => n !== null && propio(n));
     return nums.length > 0 && nums.every((n) => numeros.has(Math.round(n * 100) / 100));
   };
   const out = [];
-  for (const cruda of String(texto).split(/\r?\n/)) {
+  for (const [i, cruda] of lineas.entries()) {
     const l = cruda.replace(/\s+/g, ' ').trim();
-    if (l.length < 4 || usada(l)) continue;
+    if (l.length < 4 || usada(l, cruda, i)) continue;
     const conDato = importa(l) || (corto && /[:\t]|\s{2,}/.test(cruda) && /[a-záéíóúñ]{3,}/i.test(l));
     if (conDato) out.push(l.length > 220 ? `${l.slice(0, 219)}…` : l);
     if (out.length >= MAX_LINEAS_REPESCA) break;
   }
   return out;
+}
+
+/**
+ * Valores del documento que son una opción de la lista de un campo vacío, en una fila de la ficha que quedó sin
+ * ningún dato, de un numeral que sí dio datos: «Afirmado», «Celular del ES» y «Ambulancia ES» en la línea del
+ * ES de referencia, que se citó para el tiempo y la distancia, mientras la vía de acceso y el medio de
+ * comunicación quedaron vacíos. Esa línea ya se usó (no sale en lineasSinUsar), pero no del todo. Devuelve los
+ * numerales a completar y esas líneas, con las opciones que traen. Las opciones cortas o de marcar (Sí, No, X)
+ * no cuentan: salen en cualquier línea.
+ */
+export function opcionesSinUsar(esquema, texto, numerales, validos) {
+  const llenos = new Set(validos.datos.map((d) => d.campo));
+  const filaDe = (c) => `${c.hoja}|${c.fila}`;
+  const filasConDatos = new Set(validos.datos.map((d) => esquema.porId.get(d.campo)).filter(Boolean).map(filaDe));
+  const usados = new Set(validos.datos.map((d) => clave(String(d.valor ?? ''))));
+  const conDatos = new Set(validos.datos.map((d) => esquema.bloqueDe(d.campo)).filter(Boolean));
+  // opción → { numeral → filas }: la fila es null si quedó sin ningún dato (vale que el numeral cite la línea);
+  // en una fila con datos, la línea tiene que estar citada por un dato de esa misma fila («Celular del ES |
+  // Ambulancia ES» en la modalidad de traslado, con el medio de comunicación vacío al lado).
+  const dondeVa = new Map();
+  for (const b of numerales) {
+    if (!conDatos.has(b)) continue;
+    for (const c of esquema.bloques.get(b) ?? []) {
+      if (c.validacion?.tipo !== 'lista' || llenos.has(c.id)) continue;
+      const fila = filasConDatos.has(filaDe(c)) ? filaDe(c) : null;
+      for (const v of c.validacion.valores) {
+        const k = clave(v);
+        if ((k.match(/[a-zñ]/g) ?? []).length < 4 || /^(si|no)$/.test(k) || usados.has(k)) continue;
+        if (!dondeVa.has(k)) dondeVa.set(k, new Map());
+        if (!dondeVa.get(k).has(b)) dondeVa.get(k).set(b, new Set());
+        dondeVa.get(k).get(b).add(fila);
+      }
+    }
+  }
+  const bloques = new Set();
+  const lineas = [];
+  if (!dondeVa.size) return { bloques: [], lineas };
+  // Solo cuenta para el numeral cuyos datos citan esa línea: la línea del ES de referencia actual no llena la
+  // vía de acceso de las referencias proyectadas (otro cuadro, otro numeral).
+  const citas = validos.datos
+    .filter((d) => String(d.cita ?? '').length >= 12 && esquema.porId.has(d.campo))
+    .map((d) => ({ cita: plano(d.cita).replace(/…$/, ''), bloque: esquema.bloqueDe(d.campo), fila: filaDe(esquema.porId.get(d.campo)) }));
+  for (const cruda of String(texto).split(/\r?\n/)) {
+    const celdas = celdasDeLinea(cruda);
+    if (celdas.length < 3) continue;
+    const opciones = [...new Set(celdas.filter((x) => dondeVa.has(clave(x))))];
+    if (!opciones.length) continue;
+    const nl = plano(cruda);
+    const quienes = citas.filter((x) => nl.includes(x.cita));
+    const suyos = new Set();
+    for (const x of opciones)
+      for (const [b, filas] of dondeVa.get(clave(x)))
+        if (quienes.some((q) => q.bloque === b && (filas.has(null) || filas.has(q.fila)))) suyos.add(b);
+    if (!suyos.size) continue;
+    for (const b of suyos) bloques.add(b);
+    const l = cruda.replace(/\s+/g, ' ').trim();
+    lineas.push(`${opciones.map((x) => `«${x}»`).join(', ')}: ${l.length > 200 ? `${l.slice(0, 199)}…` : l}`);
+    if (lineas.length >= 20) break;
+  }
+  return { bloques: [...bloques], lineas };
 }
 
 const SISTEMA = [
@@ -239,12 +534,15 @@ function sinFilasRepetidas(esquema, datos, descartados) {
     if (!vistas.has(firma)) vistas.add(firma);
     else for (const x of f.celdas) fuera.add(x.d);
   }
-  if (!fuera.size) return;
+  if (!fuera.size) return [];
+  const quitados = [];
   for (let i = datos.length - 1; i >= 0; i--)
     if (fuera.has(datos[i])) {
       descartados.push({ campo: datos[i].campo, valor: datos[i].valor, motivo: 'fila repetida de otra fila' });
+      quitados.push(datos[i]);
       datos.splice(i, 1);
     }
+  return quitados;
 }
 
 /**
@@ -341,7 +639,7 @@ export class Extractor {
     const incompletos = [];
     let falla = null;
     if (numerales.length) {
-      const r1 = await this.extraerBloques(esquema, numerales, f, signal);
+      const r1 = await this.extraerBloques(esquema, numerales, f, signal, '', esquema.partes(numerales), doc.texto == null);
       // Si no salió ninguna parte, es un error del análisis entero.
       if (r1.falla && r1.incompletos.length >= numerales.length) throw r1.falla;
       juntar(e, r1);
@@ -352,22 +650,56 @@ export class Extractor {
     // 3. Repesca: líneas del documento cuyo contenido no se usó en ningún dato. La IA dice a qué numerales
     //    van; si son numerales que no se revisaron, se extraen. Así un numeral que la clasificación pasó
     //    por alto no se pierde en silencio, sea cual sea el documento.
-    const recuperados = await this.repescar(esquema, doc, f, numerales, e, signal).catch((err) => {
+    const pesca = await this.repescar(esquema, doc, f, numerales, e, signal, corrige).catch((err) => {
       if (signal?.aborted) throw err;
       console.warn(`[llenado] ${doc.nombre}: repesca omitida (${err.message})`);
-      return [];
+      return { bloques: [], parciales: [], lineas: [] };
     });
+    const recuperados = pesca.bloques;
     if (recuperados.length) {
-      const r2 = await this.extraerBloques(esquema, recuperados, f, signal);
+      const foco = `estas líneas del documento todavía no se usaron en ningún dato; revisa si traen datos de estos campos:\n${pesca.lineas.map((l) => `- ${l}`).join('\n')}`;
+      const r2 = await this.extraerBloques(esquema, recuperados, f, signal, foco);
       juntar(e, r2);
       incompletos.push(...r2.incompletos);
       falla ??= r2.falla;
-      numerales.push(...recuperados);
+      for (const b of recuperados) if (!numerales.includes(b)) numerales.push(b);
+    }
+    this.correrFilasRepetidas(esquema, numerales, e, t0);
+    // Valores rechazados por ser el rótulo de su fila o de su columna: la IA leyó mal la columna (puso
+    // "Consultorio" donde va cuántos consultorios). Sus bloques también se completan, diciéndole qué se rechazó.
+    const rechazos = numerales.length
+      ? this.revisar(esquema, numerales, e, { resumen: '', t0 }).descartados.filter((d) => /rótulo/.test(d.motivo ?? ''))
+      : [];
+    // Escaneados e imágenes: no hay líneas que repescar, pero la IA lee el cuadro y se salta la frase de abajo
+    // («El local NO fue afectado por el Fenómeno El Niño» debajo del cuadro de peligros de una foto). Los
+    // numerales que ya dieron datos se completan una vez: solo sus campos vacíos.
+    const deImagen =
+      doc.texto == null && numerales.length
+        ? [...new Set(this.revisar(esquema, numerales, e, { resumen: '', t0 }).datos.map((d) => esquema.bloqueDe(d.campo)).filter(Boolean))]
+        : [];
+    // Líneas ya citadas que traen la opción de un campo que quedó vacío (ver opcionesSinUsar).
+    const sueltas =
+      doc.texto != null && numerales.length
+        ? opcionesSinUsar(esquema, doc.texto, numerales, this.revisar(esquema, numerales, e, { resumen: '', t0 }))
+        : { bloques: [], lineas: [] };
+    const completados = [...new Set([...(pesca.parciales ?? []), ...rechazos.map((d) => esquema.bloqueDe(d.campo)).filter(Boolean), ...deImagen, ...sueltas.bloques])];
+    if (completados.length) {
+      const r3 = await this.completarBloques(esquema, completados, f, signal, pesca.lineas, e, rechazos, doc.texto == null, sueltas.lineas).catch((err) => {
+        if (signal?.aborted) throw err;
+        console.warn(`[llenado] ${doc.nombre}: completar omitido (${err.message})`);
+        return null;
+      });
+      if (r3) {
+        juntar(e, r3);
+        incompletos.push(...r3.incompletos);
+        falla ??= r3.falla;
+      }
     }
 
     if (!numerales.length) return { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos: [], filas: [], descartados: [], ms: Date.now() - t0 };
-    const r = this.revisar(esquema, numerales, e, { resumen, corrige, t0 });
+    const r = this.revisar(esquema, numerales, e, { resumen, corrige, t0, texto: doc.texto ?? null });
     if (recuperados.length) r.recuperados = recuperados;
+    if (completados.length) r.completados = completados;
     if (incompletos.length) Object.assign(r, { incompletos: [...new Set(incompletos)], errorParcial: falla.message.slice(0, 300) });
     return r;
   }
@@ -389,8 +721,7 @@ export class Extractor {
    * llamadas a la vez; el resultado se junta en el orden de las partes. Si una parte falla (aun con sus
    * reintentos), se guarda lo que sí salió y sus bloques van en `incompletos`, para volver a analizar.
    */
-  async extraerBloques(esquema, bloques, f, signal, foco = '') {
-    const partes = esquema.partes(bloques);
+  async extraerBloques(esquema, bloques, f, signal, foco = '', partes = esquema.partes(bloques), releerVacias = false) {
     const res = new Array(partes.length);
     const fallidas = [];
     let falla = null;
@@ -424,6 +755,21 @@ export class Extractor {
         }
       }
     }
+    // Escaneados e imágenes: la IA a veces devuelve vacía una parte de un numeral que el documento sí trae (la
+    // partida escaneada dio 23 datos en un análisis y 2 en otro). No hay texto para repescar líneas, así que la
+    // parte vacía se pide una vez más.
+    if (releerVacias && !signal?.aborted) {
+      const vacias = res.map((r, i) => (r && !fallidas.includes(i) && !cuenta(r) ? i : -1)).filter((i) => i >= 0);
+      await Promise.all(
+        vacias.map(async (i) => {
+          try {
+            res[i] = await this.extraerParte(esquema, partes[i], f, signal, foco || RELEER);
+          } catch (err) {
+            if (signal?.aborted) throw err;
+          }
+        }),
+      );
+    }
     const incompletos = fallidas.flatMap((i) => partes[i].bloques);
     if (!incompletos.length) falla = null;
     const e = { datos: [], filas: [], totales: [] };
@@ -433,30 +779,127 @@ export class Extractor {
 
   /**
    * Busca en el texto del documento las líneas que no se usaron (ver lineasSinUsar) y le pregunta a la IA a
-   * qué numerales van. Devuelve solo los numerales que aún no se revisaron. Solo para documentos con texto:
-   * en una imagen o un escaneado no hay líneas que comparar.
+   * qué numerales van. Devuelve los numerales que aún no se revisaron y los revisados que no dieron ningún
+   * dato (la IA pudo saltárselos: p. ej. la hoja de evaluación de un Excel con muchas tablas), con esas
+   * líneas. Solo para documentos con texto: en una imagen o un escaneado no hay líneas que comparar.
    */
-  async repescar(esquema, doc, f, revisados, e, signal) {
-    if (doc.texto == null) return [];
-    const lineas = lineasSinUsar(doc.texto, e);
-    if (!lineas.length) return [];
+  async repescar(esquema, doc, f, revisados, e, signal, corrige = false) {
+    const nada = { bloques: [], lineas: [] };
+    if (doc.texto == null) return nada;
+    // Un archivo que corrige a otros (fe de erratas) es corto, y un mismo valor corregido puede ir en más de un
+    // numeral (el área del terreno en el diagnóstico y en el saneamiento): van todas sus líneas con cifras,
+    // aunque ya se hayan usado en otro numeral.
+    const lineas = corrige ? lineasSinUsar(doc.texto, { datos: [], filas: [], totales: [] }) : lineasSinUsar(doc.texto, e);
+    if (!lineas.length) return nada;
+    const validos = this.revisar(esquema, revisados, e, { resumen: '', t0: Date.now() });
+    const conDatos = new Set([...validos.datos.map((d) => d.campo), ...validos.filas.map((x) => x.tabla)].map((id) => esquema.bloqueDe(id)).filter(Boolean));
     const c = await this.pedir(
       [
         `Ficha a llenar: ${this.ficha}. Estos son sus numerales (bloque. título — subnumerales):`,
         esquema.catalogo(),
         '',
-        `Ya se extrajeron datos del documento de arriba para los numerales: ${revisados.join(', ') || 'ninguno'}.`,
-        'Estas líneas del documento NO se usaron en ningún dato:',
-        ...lineas.map((l) => `- ${l}`),
-        '',
-        '¿Alguna trae un valor concreto para un campo de la ficha (un monto, un porcentaje, una cantidad, un nombre, una fecha…) que corresponda a un numeral distinto de los ya extraídos? Piensa también en los anexos de costos y presupuesto.',
+        `Ya se extrajeron datos del documento de arriba para los numerales: ${[...conDatos].join(', ') || 'ninguno'}.`,
+        ...(corrige
+          ? ['El documento corrige datos de otros archivos (fe de erratas). Sus líneas con cifras:', ...lineas.map((l) => `- ${l}`), '', '¿En qué numerales de la ficha va cada valor que corrige? Un mismo valor puede ir en varios numerales (el área del terreno, por ejemplo, en el diagnóstico del terreno y en el saneamiento): lístalos todos, también los que ya tienen datos.']
+          : [
+              'Estas líneas del documento NO se usaron en ningún dato:',
+              ...lineas.map((l) => `- ${l}`),
+              '',
+              '¿Alguna trae un valor concreto para un campo de la ficha (un monto, un porcentaje, una cantidad, un nombre, una fecha…) que no esté entre los datos ya extraídos? Di a qué numerales van. Piensa también en los anexos de costos, presupuesto y evaluación.',
+            ]),
+        'Una fila de una tabla cuenta aunque su numeral ya tenga datos: si la línea no se usó, esa fila quedó sin sacar (el numeral quedó a medias) y hay que listarlo.',
         'Responde con este JSON: {"numerales": ["<id del bloque tal como aparece al inicio de cada línea del índice>"]}. Lista vacía si ninguna línea sirve para la ficha (títulos, texto general, datos que ya están).',
       ].join('\n'),
       f,
       signal,
     );
-    const ya = new Set(revisados);
-    return [...new Set((c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n)))].filter((b) => !ya.has(b));
+    // Se vuelven a extraer los que no se revisaron y los revisados sin ningún dato. Los que ya dieron datos se
+    // completan: solo sus campos vacíos (una tabla ancha de la que la IA sacó algunas filas y no otras).
+    const todos = [...new Set((c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n)))];
+    const bloques = todos.filter((b) => !conDatos.has(b));
+    const parciales = todos.filter((b) => conDatos.has(b));
+    return bloques.length || parciales.length ? { bloques, parciales, lineas } : nada;
+  }
+
+  /**
+   * Segunda vuelta sobre bloques que ya dieron datos: se piden solo sus campos vacíos, con las líneas del
+   * documento que no se usaron y lo que ya se sacó de cada fila (para que un elemento no quede en dos filas).
+   * Lo que devuelve la IA para un campo ya lleno se descarta: lo de la primera vuelta no cambia.
+   */
+  async completarBloques(esquema, bloques, f, signal, lineas, e, rechazos = [], imagen = false, conOpciones = []) {
+    const vacio = { datos: [], filas: [], totales: [], incompletos: [], falla: null };
+    const validos = this.revisar(esquema, bloques, e, { resumen: '', t0: Date.now() });
+    const llenos = new Set(validos.datos.map((d) => d.campo));
+    const partes = esquema
+      .partes(bloques)
+      .map((p) => ({ ...p, ids: new Set([...p.ids].filter((id) => !llenos.has(id))), tablas: new Set(), sinControles: true }))
+      .filter((p) => p.ids.size);
+    if (!partes.length) return vacio;
+    const porFila = new Map();
+    for (const d of validos.datos) {
+      const c = esquema.porId.get(d.campo);
+      if (!c) continue;
+      const k = `${c.hoja}|${c.fila}`;
+      if (!porFila.has(k)) porFila.set(k, []);
+      porFila.get(k).push(`${c.id}=${recortar(String(d.valor), 40)}`);
+    }
+    const ya = [...porFila.values()].slice(0, 60).map((v) => `- ${v.slice(0, 4).join(', ')}${v.length > 4 ? ', …' : ''}`);
+    const foco = [
+      'completar los campos que quedaron vacíos. Del documento ya se sacaron estos datos (uno por fila de la ficha; no los repitas, sirven para saber qué elemento ya está en qué fila):',
+      ...ya,
+      ...(lineas.length ? ['Estas líneas del documento todavía no se usaron en ningún dato:', ...lineas.map((l) => `- ${l}`)] : []),
+      ...(conOpciones.length
+        ? [
+            'Estas líneas ya se usaron, pero traen valores (entre «») que son opciones de la lista de campos que quedaron vacíos; ponlos en el campo que les toca (la misma fila o columna del elemento de la línea):',
+            ...conOpciones.map((l) => `- ${l}`),
+          ]
+        : []),
+      ...(imagen
+        ? ['El documento es una imagen o un escaneado: léelo otra vez completo, también el texto fuera de los cuadros (frases debajo o encima de las tablas, notas al pie, sellos y anotaciones). Solo lo que esté escrito; si un campo no está, no lo pongas.']
+        : []),
+      ...(rechazos.length
+        ? [
+            'Estos valores se rechazaron porque son el rótulo de la fila o de la columna, no el dato (la ficha ya trae ese rótulo); en esas celdas va lo que el documento da para ellas (la cantidad, el nombre, el texto):',
+            ...rechazos.slice(0, 30).map((d) => `- ${d.campo}: «${recortar(String(d.valor ?? ''), 40)}»`),
+          ]
+        : []),
+      'Llena los campos de abajo que el documento responde. Un elemento que ya está en una fila no va en otra; una fila que quedó a medias se completa con la misma línea del documento.',
+    ].join('\n');
+    const r = await this.extraerBloques(esquema, bloques, f, signal, foco, partes);
+    const pedidos = new Set(partes.flatMap((p) => [...p.ids]));
+    const prefijos = [...new Set([...pedidos].filter((id) => id.includes('!')).map((id) => id.split('!')[0]))];
+    const idDe = (c) => {
+      const x = String(c ?? '').trim().toUpperCase();
+      if (pedidos.has(x)) return x;
+      const con = prefijos.map((p) => `${p}!${x}`).filter((id) => pedidos.has(id));
+      return con.length === 1 ? con[0] : null;
+    };
+    // Un mismo texto en dos columnas de una fila es una copia: la IA lo repite para no dejar vacía la columna de
+    // al lado (la medida de mitigación del cuadro de peligros también en «Características»). Se queda el de
+    // la primera lectura; de esta vuelta no entra.
+    const textoLibre = (v) => (typeof v === 'string' && v.trim().length >= 12 && /[a-zñ]{4}/i.test(v) ? clave(v) : null);
+    const enFila = new Map(); // hoja|fila → textos ya puestos en esa fila
+    const anotar = (c, t) => {
+      const k = `${c.hoja}|${c.fila}`;
+      if (!enFila.has(k)) enFila.set(k, new Set());
+      enFila.get(k).add(t);
+    };
+    for (const d of validos.datos) {
+      const c = esquema.porId.get(d.campo);
+      const t = textoLibre(d.valor);
+      if (c && t && !c.validacion) anotar(c, t);
+    }
+    const datos = (r.datos ?? []).filter((d) => {
+      const id = idDe(d.c);
+      if (!id) return false;
+      const c = esquema.porId.get(id);
+      const t = textoLibre(d.v);
+      if (!c || !t || c.validacion) return true;
+      if (enFila.get(`${c.hoja}|${c.fila}`)?.has(t)) return false;
+      anotar(c, t);
+      return true;
+    });
+    return { ...r, datos, filas: [], totales: [] };
   }
 
   /**
@@ -477,7 +920,7 @@ export class Extractor {
     const conTablas = parte.tablas.size > 0;
     // Totales que el formato calcula solo (no se escriben): se pide el que declara el documento para
     // compararlo con lo que suma la ficha.
-    const controles = esquema.controlesDe(parte.bloques);
+    const controles = parte.sinControles ? [] : esquema.controlesDe(parte.bloques);
     const campos = esquema.texto(parte.bloques, parte);
     const formato = conTablas
       ? '{"datos": [{"c": "<celda>", "v": <valor>, "p": <página o null>, "cita": "<texto literal, máx. 90 caracteres>", "nota": "<opcional>"}], "filas": [{"t": "<id de tabla>", "v": {"<columna>": <valor>}, "p": <página o null>, "cita": "<texto literal, máx. 90 caracteres>"}]'
@@ -490,6 +933,11 @@ export class Extractor {
         '',
         campos,
         '',
+        ...(parte.partido ?? []).map(
+          (x) =>
+            `PARTE DE UN NUMERAL LARGO: el numeral ${x.bloque} se pide en varias llamadas. En esta van: ${x.aqui}. En otras van: ${x.otras.join('; ')}. Si un dato del documento va en una celda que no está aquí, omítelo: no lo pongas en otra que se le parezca (cada dato va en un solo lugar).`,
+        ),
+        ...(parte.partido?.length ? [''] : []),
         ...(foco
           ? [
               `MOTIVO DE ESTA BÚSQUEDA: ${foco}`,
@@ -498,8 +946,14 @@ export class Extractor {
             ]
           : []),
         'Reglas (para el documento de arriba):',
-        '- Solo valores que el documento dice de forma explícita. No inventes ni supongas. No calcules, salvo quitar unidades o separadores, o sumar valores explícitos cuando el campo pide un total y el documento lo da desglosado (ej. aulas por edad → total del nivel); dilo en "nota".',
+        '- Solo valores que el documento dice de forma explícita. No inventes ni supongas. No calcules, salvo quitar unidades o separadores, o sumar valores explícitos cuando el campo pide un total y el documento lo da desglosado (ej. aulas por edad → total del nivel); dilo en "nota" con la suma completa (ej. "suma: 28 + 29 + 25"). Si el valor no está explícito o tendrías que deducirlo, omite el campo: no lo pongas con una nota que lo explique.',
         '- Lee la NOTA de cada campo: aclara qué va en él cuando el rótulo de la hoja confunde.',
+        '- Toma el valor de la fila (o columna) del documento que mide lo mismo que el campo, aunque otra tenga un nombre más parecido: fíjate en la unidad (aulas, secciones, estudiantes, m², S/, %). Ej.: en «Oferta optimizada de aulas» va el número de aulas («aulas optimizadas»), no la oferta en estudiantes.',
+        '- Distingue la situación actual de la situación con proyecto: lo que hoy existe (diagnóstico, oferta actual, activos existentes, cómo está el local) no se llena con lo que el proyecto construirá o comprará (programa arquitectónico, metas, presupuesto), ni al revés.',
+        '- Un campo de total (total existente, número total de…) va con el total que el documento da para ese concepto; no pongas una parte (los que se demuelen, los nuevos) como si fuera el total. Y al revés: el campo de una etapa, un rubro o un componente va con el valor de esa parte, no con un total que la incluye (si el documento solo da el total de la fase, deja la etapa vacía).',
+        '- Preguntas de Sí/No o de una condición: respóndelas solo si el documento responde esa misma pregunta. No las deduzcas de otro dato (ej. que un predio no esté inscrito no dice si tiene disponibilidad física).',
+        '- Listas de elementos (involucrados, localidades, compromisos, profesionales…): pon solo los que el documento presenta como parte de esa lista; quien firma o envía el documento no es un elemento más.',
+        '- Un dato o una evaluación que el documento da para un elemento (un ambiente, una UPSS, un bloque, un nivel, un servicio) va solo en ese elemento; no lo copies a otros elementos de la ficha si el documento no dice que también vale para ellos.',
         '- Campos con lista: usa exactamente uno de los valores de la lista.',
         ...(campos.includes('DECIDE el camino')
           ? ['- Campos que dicen "DECIDE el camino de la ficha": su opción cambia el resto del formato (tipo de inversión, si procede…). Elígela solo si el documento la respalda con claridad y di en "nota" en qué te basas; si el documento no lo dice, omite el campo. No elijas una opción para que la ficha "proceda".']
@@ -535,7 +989,7 @@ export class Extractor {
   }
 
   /** Valida lo que devolvió la IA contra los campos pedidos y arma el resultado que se guarda. */
-  revisar(esquema, numerales, e, { resumen, corrige = false, t0 }) {
+  revisar(esquema, numerales, e, { resumen, corrige = false, t0, texto = null }) {
     const datos = [];
     const descartados = [];
     const vistos = new Set();
@@ -550,26 +1004,58 @@ export class Extractor {
       const conPrefijo = prefijos.map((p) => `${p}!${id}`).filter((x) => pedidos.has(x));
       return conPrefijo.length === 1 ? esquema.porId.get(conPrefijo[0]) : directo;
     };
-    for (const d of Array.isArray(e.datos) ? e.datos : []) {
+    for (let d of Array.isArray(e.datos) ? e.datos : []) {
+      const crudo = d;
       const campo = campoDe(d?.c);
       if (!campo) {
         descartados.push({ campo: d?.c ?? null, valor: d?.v ?? null, motivo: 'celda desconocida' });
         continue;
       }
       if (vistos.has(campo.id)) continue;
+      if (texto && (typeof d.v === 'string' || typeof d.cita === 'string')) d = { ...d, v: comoEnDocumento(d.v, texto), cita: comoEnDocumento(d.cita, texto) };
+      // Las revisiones intermedias (sin texto ni resumen) no tienen con qué mirarlo: solo la final.
+      if ((texto || resumen) && socialSinRespaldo(campo, { texto, resumen, cita: d.cita, nota: d.nota })) {
+        descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: 'el campo es a precios sociales y el documento no habla de precios sociales' });
+        continue;
+      }
+      // Número leído de un cuadro ancho o por periodos: se toma el de la columna que lleva el código o el número
+      // de periodo del campo (valorDeColumna, valorDePeriodo).
+      const col = texto && /^\s*-?[\d\s.,]+\s*$/.test(String(d.v ?? ''))
+        ? valorDeColumna(texto, campo, d.cita, { variable: enMontosDePeriodos(esquema, campo), distintivas: palabrasDistintivas(esquema.titulos, campo.seccion) })
+        : null;
+      const leido = col && aNumero(d.v) !== col.valor ? col : null;
+      if (leido) d = { ...d, v: leido.valor, nota: `${d.nota ? `${d.nota} ` : ''}(columna ${leido.codigo} del cuadro; la lectura decía ${d.v})` };
+      // Opción de la lista copiada a medias porque el documento parte la línea: se completa con el texto.
+      const entera = opcionDelTexto(campo, d.v, texto);
+      if (entera) d = { ...d, v: entera };
       const r = validar(campo, d.v, d.cita);
       if (!r.ok) {
         descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: r.motivo });
         continue;
       }
+      if ((texto || resumen) && codigoSinCita(d.v, d.cita, texto)) {
+        descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: 'el código no está en su cita' });
+        continue;
+      }
+      if (notaDudosa(d.nota) || negativoPorAusencia(r.valor, d.nota)) {
+        descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: `no está explícito en el documento (nota: ${String(d.nota).slice(0, 120)})` });
+        continue;
+      }
       vistos.add(campo.id);
-      datos.push({
-        campo: campo.id,
-        valor: r.valor,
-        pagina: Number.isInteger(d.p) ? d.p : null,
-        cita: String(d.cita ?? '').slice(0, 160),
-        ...(d.nota ? { nota: String(d.nota).slice(0, 300) } : {}),
-      });
+      const suma = corregirSuma(r.valor, d.nota);
+      const nota = suma ? suma.nota : d.nota;
+      datos.push(
+        conCrudo(
+          {
+            campo: campo.id,
+            valor: suma ? suma.valor : r.valor,
+            pagina: Number.isInteger(d.p) ? d.p : null,
+            cita: String(d.cita ?? '').slice(0, 160),
+            ...(nota ? { nota: String(nota).slice(0, 400) } : {}),
+          },
+          crudo,
+        ),
+      );
     }
 
     // Filas de tablas: cada valor se valida contra la regla de su columna; la fila se queda si tiene
@@ -583,7 +1069,7 @@ export class Extractor {
       }
       const valores = {};
       for (const col of tabla.columnas) {
-        const crudo = f.v[col.col] ?? f.v[col.col.toLowerCase()];
+        const crudo = comoEnDocumento(f.v[col.col] ?? f.v[col.col.toLowerCase()], texto);
         if (crudo === undefined || crudo === null || String(crudo).trim() === '') continue;
         const r = validar(col, crudo, f.cita);
         if (r.ok) valores[col.col] = r.valor;
@@ -597,7 +1083,17 @@ export class Extractor {
         cita: String(f.cita ?? '').slice(0, 160),
       });
     }
-    sinFilasRepetidas(esquema, datos, descartados);
+    const repetidas = sinFilasRepetidas(esquema, datos, descartados);
+    // La IA repitió una fila de una tabla sin rótulos y corrió las de abajo una fila (el ES 4 en la fila 5 y el 5
+    // fuera de la tabla). Quitada la repetida, las de abajo suben: así la última queda libre para lo que faltó.
+    const corridas = [];
+    const tablas = new Set(repetidas.map((d) => tablaOrdinal(esquema, d.campo)).filter(Boolean));
+    if (tablas.size)
+      for (const [i, id] of filasCorridas(esquema, datos).destino)
+        if (tablas.has(tablaOrdinal(esquema, id))) {
+          corridas.push([datos[i].crudo, id]);
+          datos[i] = conCrudo({ ...datos[i], campo: id }, datos[i].crudo);
+        }
 
     // Totales declarados por el documento (ver Esquema.controles): un número por control, el primero.
     const totales = [];
@@ -607,6 +1103,29 @@ export class Extractor {
       if (!k || n === null || totales.some((x) => x.control === k.id)) continue;
       totales.push({ control: k.id, valor: n, pagina: Number.isInteger(t.p) ? t.p : null, cita: String(t.cita ?? '').slice(0, 160) });
     }
-    return { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos, filas, totales, descartados, ms: Date.now() - t0 };
+    descartados.push(...(e.descartadosPrevios ?? []));
+    const res = { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos, filas, totales, descartados, ms: Date.now() - t0 };
+    // Para corregir la extracción antes de completarla (ver correrFilasRepetidas); no se guarda.
+    return Object.defineProperty(res, 'filasRepetidas', { value: { fuera: new Set(repetidas.map((d) => d.crudo)), corridas } });
   }
+
+  /**
+   * Aplica a lo extraído (`e`) lo que la revisión corrige de las filas: quita las filas repetidas y sube las
+   * de abajo. Antes de completar, para que la vuelta que completa vea libre la última fila de la tabla y la
+   * llene con la línea del documento que no se usó (no la fila que la IA dejó vacía al repetir).
+   */
+  correrFilasRepetidas(esquema, numerales, e, t0) {
+    if (!numerales.length) return;
+    const r = this.revisar(esquema, numerales, e, { resumen: '', t0 });
+    const { fuera, corridas } = r.filasRepetidas;
+    if (!corridas.length) return;
+    const a = new Map(corridas);
+    e.descartadosPrevios = [...(e.descartadosPrevios ?? []), ...r.descartados.filter((d) => d.motivo === 'fila repetida de otra fila')];
+    e.datos = e.datos.filter((d) => !fuera.has(d)).map((d) => (a.has(d) ? { ...d, c: a.get(d) } : d));
+  }
+}
+
+/** Guarda en el dato, sin que se escriba en el análisis, el dato tal como lo dio la IA. */
+function conCrudo(dato, crudo) {
+  return Object.defineProperty(dato, 'crudo', { value: crudo });
 }

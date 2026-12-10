@@ -6,6 +6,7 @@ import { FilePreviewService } from './files/file-preview.service';
 import { SourceViewerService } from './files/source-viewer';
 import { AttachmentsService } from './files/attachments.service';
 import { GuideService } from './guide.service';
+import { AnalysisService } from './analysis/analysis.service';
 import { ReviewService } from './review/review.service';
 import { Campo, Pestana } from './models';
 
@@ -19,6 +20,7 @@ export class AssistantStore {
   private readonly chat = inject(ChatSession);
   private readonly attachments = inject(AttachmentsService);
   private readonly review = inject(ReviewService);
+  private readonly analysis = inject(AnalysisService);
 
   readonly selectedId = signal<string | null>(null);
   readonly tab = signal<Pestana>('guia');
@@ -40,6 +42,7 @@ export class AssistantStore {
     this.selectedId.set(null);
     this.chat.reset(true);
     this.review.reset();
+    this.analysis.reset();
     this.guide.use(doc.plantilla);
     this.attachments.use(doc.id);
   }
@@ -68,6 +71,7 @@ export const ASSISTANT_PROVIDERS = [
   SourceViewerService,
   FillService,
   ReviewService,
+  AnalysisService,
   ChatSession,
   AssistantStore,
 ];

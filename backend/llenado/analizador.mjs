@@ -49,6 +49,15 @@ export class Analizador {
     this.activos = 0;
   }
 
+  /**
+   * Con qué estado de análisis queda un archivo recién leído, antes de que encolar() lo tome: el mismo
+   * que encolar() le va a poner. null si no hay IA (entonces no se analiza).
+   */
+  estadoInicial(idExcel) {
+    if (!this.proveedor) return null;
+    return { estado: this.plantillaDe(idExcel) ? 'en-cola' : 'sin-plantilla' };
+  }
+
   /** Pone un adjunto en la cola (si ya está, no lo duplica). */
   async encolar(idExcel, rec) {
     if (!this.proveedor) return;
@@ -139,7 +148,9 @@ export class Analizador {
    * Búsqueda dirigida en todos los archivos ya analizados: se vuelven a leer solo para `bloques`, con el
    * motivo (`foco`). Lo nuevo se suma al análisis guardado de cada archivo, sin borrar nada: un campo que
    * ya tenía dato lo conserva; en una tabla que ya tenía filas solo se completan las celdas vacías de una fila
-   * ya leída (la misma clave), y una fila que otro archivo ya trae igual no se agrega. Devuelve qué se encontró.
+   * ya leída (la misma clave), y una fila que otro archivo ya trae igual no se agrega. Devuelve qué se encontró:
+   * `datos` y `filas` cuentan lo que se sumó a los análisis (no lo que queda por llenar: eso lo dice la
+   * propuesta, ver hallazgos.mjs) y `hallazgos` dice qué campos y tablas fueron.
    */
   async buscar(idExcel, bloques, foco) {
     const plantilla = this.plantillaDe(idExcel);
@@ -148,7 +159,9 @@ export class Analizador {
     const esquema = await esquemaConConsecuencias(plantilla);
     const extractor = new Extractor({ proveedor: this.proveedor, modelo: this.modelo, ficha: plantilla.manifiesto.nombre });
     const lista = (await this.adjuntos.listar(idExcel)).filter((a) => a.estado === 'listo' && a.analisis?.estado === 'listo');
-    const resultado = { bloques, archivos: lista.length, datos: 0, filas: 0, conDatos: [], fallas: [] };
+    const resultado = { bloques, archivos: lista.length, datos: 0, filas: 0, conDatos: [], fallas: [], hallazgos: { campos: [], tablas: [] } };
+    const camposHallados = new Set();
+    const tablasHalladas = new Set();
     // Filas de tablas que ya leyó algún archivo (antes de buscar): una fila igual que no trae nada nuevo no se
     // guarda ni se cuenta (sería la misma fila leída de otro documento).
     const leidas = new Map();
@@ -179,7 +192,10 @@ export class Analizador {
           for (const f of r.filas) {
             const ya = previas.get(f.tabla);
             if (!ya?.length) {
-              if (aporta(f)) filas.push(f);
+              if (aporta(f)) {
+                filas.push(f);
+                tablasHalladas.add(f.tabla);
+              }
               continue;
             }
             const igual = ya.find((p) => mismaFila(esquema.tablas.get(f.tabla), p, f));
@@ -191,12 +207,14 @@ export class Analizador {
               n++;
             }
             if (n && f.cita && !String(igual.cita ?? '').includes(f.cita)) igual.cita = [igual.cita, f.cita].filter(Boolean).join(' | ').slice(0, 1200);
+            if (n) tablasHalladas.add(f.tabla);
             completadas += n;
           }
           const conTotal = new Set((previo.totales ?? []).map((t) => t.control));
           const totales = (r.totales ?? []).filter((t) => !conTotal.has(t.control));
           if (!nuevos.length && !filas.length && !totales.length && !completadas) continue;
           previo.datos.push(...nuevos);
+          for (const d of nuevos) camposHallados.add(d.campo);
           previo.filas = [...(previo.filas ?? []), ...filas];
           previo.totales = [...(previo.totales ?? []), ...totales];
           previo.numerales = [...new Set([...(previo.numerales ?? []), ...bloques])];
@@ -211,6 +229,7 @@ export class Analizador {
       }
     };
     await Promise.all(Array.from({ length: Math.min(3, lista.length) }, trabajador));
+    resultado.hallazgos = { campos: [...camposHallados], tablas: [...tablasHalladas] };
     console.log(
       `[llenado] búsqueda (bloques ${bloques.join(', ')}) en ${lista.length} archivos: ${resultado.datos} datos y ${resultado.filas} filas nuevas` +
         (resultado.fallas.length ? ` · fallaron ${resultado.fallas.join(', ')}` : ''),

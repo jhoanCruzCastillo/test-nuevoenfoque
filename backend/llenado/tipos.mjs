@@ -144,7 +144,7 @@ export function tiposDe(plantilla, esquema) {
           for (let f = t.filaIni; f <= t.filaFin && !r; f++) r = reglaDeducida(numericas, formato, t.hoja, `${col.col}${f}`);
           if (r) (col.validacion = r), columnas++;
         }
-      return { campos, columnas };
+      return { campos, columnas, sumas: sumasDeFila(libro, esquema) };
     })();
     cache.set(
       plantilla.id,
@@ -160,6 +160,54 @@ export function tiposDe(plantilla, esquema) {
 /** Esquema de la plantilla con las reglas deducidas ya puestas. */
 export async function esquemaListo(plantilla) {
   const esquema = esquemaDe(plantilla);
-  await tiposDe(plantilla, esquema);
+  const t = await tiposDe(plantilla, esquema);
+  esquema.sumasDeFila ??= t.sumas ?? [];
   return esquema;
+}
+
+const REF_SUMA = String.raw`\$?([A-Z]{1,3})\$?(\d+)`;
+const TOTAL_PRIMERO = new RegExp(String.raw`^\s*[+=]?\s*IF\(\s*${REF_SUMA}\s*=\s*SUM\(\s*${REF_SUMA}\s*:\s*${REF_SUMA}\s*\)\s*[,;]`, 'i');
+const SUMA_PRIMERO = new RegExp(String.raw`^\s*[+=]?\s*IF\(\s*SUM\(\s*${REF_SUMA}\s*:\s*${REF_SUMA}\s*\)\s*=\s*${REF_SUMA}\s*[,;]`, 'i');
+const numCol = (letras) => [...letras].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+const letrasCol = (n) => {
+  let s = '';
+  for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+  return s;
+};
+
+/**
+ * Filas con total y desglose: el formato controla que el total sea la suma de las partes de la misma fila
+ * (8.2.4: IF(G303=SUM(I303:O303),"","Verificar (no coincide con el total)")). Solo cuenta si el total y al
+ * menos dos partes son campos que llena el usuario.
+ * @returns {{ hoja: string, total: string, partes: string[] }[]}  ids de campo
+ */
+export function sumasDeFila(libro, esquema) {
+  const campoDe = new Map();
+  for (const c of esquema.campos) if (c.celda && !c.virtual) campoDe.set(`${c.hoja ?? esquema.hoja}!${c.celda}`, c);
+  const out = [];
+  const vistas = new Set();
+  for (const [hoja, m] of libro) {
+    for (const celda of m.formulas ?? []) {
+      const f = m.formula(celda);
+      let total, ini, fin;
+      let x = TOTAL_PRIMERO.exec(f);
+      if (x) [total, ini, fin] = [[x[1], +x[2]], [x[3], +x[4]], [x[5], +x[6]]];
+      else if ((x = SUMA_PRIMERO.exec(f))) [ini, fin, total] = [[x[1], +x[2]], [x[3], +x[4]], [x[5], +x[6]]];
+      else continue;
+      if (total[1] !== ini[1] || ini[1] !== fin[1]) continue;
+      const t = campoDe.get(`${hoja}!${total[0]}${total[1]}`);
+      if (!t) continue;
+      const partes = [];
+      for (let col = numCol(ini[0]); col <= numCol(fin[0]); col++) {
+        const c = campoDe.get(`${hoja}!${letrasCol(col)}${ini[1]}`);
+        if (c && c.id !== t.id) partes.push(c.id);
+      }
+      const k = `${t.id}|${partes.join(',')}`;
+      if (partes.length >= 2 && !vistas.has(k)) {
+        vistas.add(k);
+        out.push({ hoja, total: t.id, partes });
+      }
+    }
+  }
+  return out;
 }

@@ -1,0 +1,22 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE SALUD (no es un documento oficial)
+
+De: Econ. Diana Patricia Loayza Ccori <formulacion.ficticia@example.org>
+Para: UF DIRIS Lima Sur <uf.ficticia@example.org>
+Fecha: 02/09/2026 09:14
+Asunto: FE DE ERRATAS - Planteamiento técnico (doc. 04), costos de O&M
+
+Buenos días, Ing. Mendívil:
+
+Al revisar el Word del planteamiento técnico (04) encontré un error en el cuadro 6 "Costos de operación y
+mantenimiento incrementales":
+
+  DICE:        Remuneraciones   S/ 612 840 por año (años 1 a 10)
+  DEBE DECIR:  Remuneraciones   S/ 648 240 por año (años 1 a 10)
+
+Se había omitido un técnico de farmacia para el turno de la tarde. Los demás rubros del cuadro no cambian.
+El monto anual del Acta de Compromiso de O&M y el índice de cobertura (1.06) ya consideran el monto
+corregido. Por favor, usen el valor corregido al llenar la ficha.
+
+Saludos,
+Econ. Diana Patricia Loayza Ccori
+Equipo formulador

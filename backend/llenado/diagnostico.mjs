@@ -105,15 +105,17 @@ function igualdades(ctx, comparar, propio) {
   };
   const enlace = new Map();
   for (const n of ctx.mapa.nodos.values()) {
-    if (avisa(ctx.guardado(n.hoja, n.celda))) continue;
     const p = comparar(n.hoja, n.celda);
     if (!p || `${p.hoja}!${p.celda}` === propio) continue;
     const [x, y] = [unaRef(p.izq, p.hoja), unaRef(p.der, p.hoja)];
     if (!x || !y || x === y) continue;
+    // Un control que avisa por céntimos (CORREGIR GG por 0.01) iguala sus dos lados para explicar otra
+    // diferencia: se anota como redondeo pendiente, no como OK.
     if (Math.abs(num(ctx.guardado(...separar(x))) - num(ctx.guardado(...separar(y)))) > TOLERANCIA) continue;
     const control = clave(n.hoja, n.celda);
-    if (!enlace.has(x)) enlace.set(x, { otro: y, control });
-    if (!enlace.has(y)) enlace.set(y, { otro: x, control });
+    const redondeo = avisa(ctx.guardado(n.hoja, n.celda));
+    if (!enlace.has(x)) enlace.set(x, { otro: y, control, redondeo });
+    if (!enlace.has(y)) enlace.set(y, { otro: x, control, redondeo });
     const [rx, ry] = [raiz(x), raiz(y)];
     if (rx !== ry) padre.set(rx, ry);
   }
@@ -307,7 +309,7 @@ export function diagnosticarControl({ ctx, comparar, par, hoja, celda, a, b }) {
     return { hoja: h, celda: c, rotulo: rotuloFila(ctx, h, c), valor: num(ctx.guardado(h, c)) };
   };
   const terminos = r.terminos.map((t) => lugar(t.k));
-  const cuadran = r.cuadran.slice(0, 4).map((ks) => ks.map((k) => ({ ...lugar(k), control: eq.enlace.get(k)?.control ?? null })));
+  const cuadran = r.cuadran.slice(0, 4).map((ks) => ks.map((k) => ({ ...lugar(k), control: eq.enlace.get(k)?.control ?? null, redondeo: !!eq.enlace.get(k)?.redondeo })));
   const ingresos = ingresosDe(ctx, r.terminos.map((t) => t.k)).map((k) => {
     const [h, c] = separar(k);
     return { hoja: h, celda: c, nombre: rotuloFila(ctx, h, c) || ctx.mapa.ingreso.get(k)?.etiqueta || '', valor: num(ctx.guardado(h, c)) };
@@ -327,9 +329,15 @@ export function diagnosticarControl({ ctx, comparar, par, hoja, celda, a, b }) {
   const ref = (x) => (x.hoja === par.hoja ? x.celda : `${x.hoja}!${x.celda}`);
   const nombreT = (t) => `${ref(t)}${t.rotulo ? ` «${t.rotulo.slice(0, 90)}»` : ''} = ${fmt(t.valor)}`;
   const listaT = terminos.slice(0, 4).map(nombreT).join(', ');
-  const listaC = cuadran.map((g) => `${g.map(ref).join(' = ')}${g.find((x) => x.control) ? ` (${separar(g.find((x) => x.control).control)[1]} dice OK)` : ''}`).join(', ');
+  const centimos = Math.abs(Math.abs(dif) - Math.abs(r.terminos.reduce((s, t) => s + t.c * t.v, 0)));
+  const listaC = cuadran
+    .map((g) => {
+      const c = g.find((x) => x.control);
+      return `${g.map(ref).join(' = ')}${c ? ` (${separar(c.control)[1]} ${c.redondeo ? 'difiere solo por céntimos de redondeo: corrígelo primero' : 'dice OK'})` : ''}`;
+    })
+    .join(', ');
   const motivo = [
-    `${desc(par.izq)} = ${fmt(a)} y ${desc(par.der)} = ${fmt(b)}: la diferencia (${fmt(Math.abs(dif))}) es exactamente ${listaT}, que ${conMonto} suma y ${sinMonto} no considera.`,
+    `${desc(par.izq)} = ${fmt(a)} y ${desc(par.der)} = ${fmt(b)}: la diferencia (${fmt(Math.abs(dif))}) es ${centimos >= 0.005 ? '' : 'exactamente '}${listaT}${centimos >= 0.005 ? ` (más ${fmt(centimos)} de redondeo)` : ''}, que ${conMonto} suma y ${sinMonto} no considera.`,
     `Lo demás ya cuadra entre sí: ${listaC}.`,
     `Con esos controles en OK, este solo puede decir OK si ese monto es 0${comprobado ? ' (comprobado con las fórmulas de la ficha)' : ''}: no es un dato mal puesto, parece una limitación del control del formato.`,
     `Si el monto es correcto, déjalo y justifícalo${justificar ? ` en ${justificar.celda} «${justificar.nombre.slice(0, 70)}»` : ' en los comentarios de la ficha'}.`,

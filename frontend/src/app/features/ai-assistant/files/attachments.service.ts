@@ -29,7 +29,7 @@ export function claseDe(nombre: string): Adjunto['clase'] {
   if (ext === 'pdf') return 'pdf';
   if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) return 'imagen';
   if (['xlsx', 'xlsm', 'xls', 'ods', 'csv'].includes(ext)) return 'hoja';
-  if (['docx', 'doc', 'odt', 'rtf', 'pptx', 'odp'].includes(ext)) return 'documento';
+  if (['docx', 'doc', 'odt', 'rtf', 'pptx', 'ppt', 'odp'].includes(ext)) return 'documento';
   return 'texto';
 }
 

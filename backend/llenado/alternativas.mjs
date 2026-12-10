@@ -1,0 +1,213 @@
+// Alternativas de solución: a qué alternativa pertenece un campo, de qué alternativa habla una línea del
+// documento y si los documentos dicen que hay una sola. Sirve para cualquier ficha: se lee de los títulos de
+// los numerales y de los rótulos («… · alternativa 2», «METAS FISICAS (Alternativa 2)»), no de celdas fijas.
+
+import { clave } from './valores.mjs';
+
+// «alternativa 2», «alternativa N° 2», «alt. 2», «segunda alternativa» (no «alternativas», ni «Básica
+// Alternativa 275»: el número es de una sola cifra).
+const ALT = /\balternativa\s*(?:n[°º.]?\s*)?(\d)(?!\d)|\balt\.?\s*(\d)(?!\d)|\b(segunda|tercera)\s+alternativa\b/;
+const COMUN = /\b(ambas|las\s+dos|dos|todas\s+las)\s+alternativas\b|\biguales?\s+para\s+(?:las\s+)?(?:dos|ambas|todas)\b/;
+const numero = (m) => (m ? Number(m[1] ?? m[2] ?? (m[3] === 'segunda' ? 2 : 3)) : null);
+
+/** Primera alternativa que nombra un texto (2 en «Metas de la alternativa 2 (el resto igual a la alternativa 1)»). */
+export const alternativaDeTexto = (t) => numero(ALT.exec(clave(t ?? '')));
+
+const gemelos = new WeakMap(); // esquema → títulos de numeral que tienen un gemelo «(Alternativa N)»
+function titulosConGemelo(esquema) {
+  if (!gemelos.has(esquema)) {
+    const set = new Set();
+    for (const t of esquema.titulos?.values?.() ?? []) {
+      const m = /^(.*?)\s*\(\s*alternativa\s*\d\s*\)?\s*$/.exec(clave(t ?? ''));
+      if (m && m[1]) set.add(m[1].trim());
+    }
+    gemelos.set(esquema, set);
+  }
+  return gemelos.get(esquema);
+}
+
+/**
+ * Alternativa de un campo: la que nombran su columna, su fila, su rótulo o el título de su numeral
+ * («Tasa social de descuento · alternativa 2» → 2); 1 si su numeral tiene un gemelo de otra alternativa
+ * («METAS FISICAS» frente a «METAS FISICAS (Alternativa 2)»); null si es común a todas.
+ */
+export function alternativaDe(esquema, campo) {
+  if (!campo) return null;
+  for (const t of [campo.columna, campo.fila_texto, campo.etiqueta, esquema.titulos?.get(campo.seccion)]) {
+    const n = alternativaDeTexto(t);
+    if (n) return n;
+  }
+  const titulo = clave(esquema.titulos?.get(campo.seccion) ?? '');
+  return titulo && titulosConGemelo(esquema).has(titulo) ? 1 : null;
+}
+
+// «Iguales para las dos alternativas», «es igual a la alternativa 1», «los mismos que en la alternativa 1».
+const IGUAL_A_LA_1 = /\b(?:igual(?:es)?|mism[oa]s?)\s+(?:a|que|de)\s+(?:en\s+)?(?:(?:la|las|los|el|lo)\s+)?(?:de\s+)?(?:la\s+)?alternativa\s*(?:n[°º.]?\s*)?1(?!\d)/;
+
+/** ¿El texto dice que algo es igual en las dos alternativas, o igual al de la alternativa 1? */
+export const dicenIgualParaLasDos = (t) => {
+  const k = clave(t ?? '');
+  return COMUN.test(k) || IGUAL_A_LA_1.test(k);
+};
+
+const gemelosDeCampo = new WeakMap(); // esquema → «fila|columna» → campos con esa fila y columna
+/**
+ * Gemelo de la alternativa 1 de un campo de la alternativa 2: el único campo de otro numeral con la misma fila y
+ * columna en el formato que no es de la alternativa 2 (ALT2!N27 «Fase de Ejecución · Deterioro del suelo ·
+ * Marcar» → N486). null si no hay uno solo.
+ */
+export function gemeloDeAlternativa(esquema, campo) {
+  if (!campo?.fila_texto) return null;
+  if (!gemelosDeCampo.has(esquema)) {
+    const m = new Map();
+    for (const c of esquema.campos ?? []) {
+      if (!c.fila_texto) continue;
+      const k = `${clave(c.fila_texto)}|${clave(c.columna ?? '')}`;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(c);
+    }
+    gemelosDeCampo.set(esquema, m);
+  }
+  const otros = (gemelosDeCampo.get(esquema).get(`${clave(campo.fila_texto)}|${clave(campo.columna ?? '')}`) ?? [])
+    .filter((c) => c.id !== campo.id && c.seccion !== campo.seccion && alternativaDe(esquema, c) !== 2);
+  return otros.length === 1 ? otros[0] : null;
+}
+
+const UNA_SOLA =
+  /\b(alternativa\s+unica|unica\s+alternativa|no\s+hay\s+(?:una\s+)?(?:segunda\s+alternativa|alternativa\s*2|otra\s+alternativa)|no\s+se\s+plantea(?:n)?\s+(?:una\s+)?(?:segunda|otra|otras)\s+alternativas?|solo\s+(?:se\s+plantea\s+)?una\s+alternativa|sin\s+alternativa\s*2)\b/;
+
+/**
+ * ¿Algún documento dice que el proyecto tiene una sola alternativa («Alternativa única», «No hay
+ * alternativa 2», «No se plantea una segunda alternativa»)? Devuelve { nombre, cita } del primero, o null.
+ * @param {{ nombre: string, texto: string | null }[]} textos
+ */
+export function dicenUnaSola(textos) {
+  for (const { nombre, texto } of textos) {
+    if (!texto) continue;
+    for (const linea of String(texto).split(/\r?\n/)) {
+      if (UNA_SOLA.test(clave(linea))) return { nombre, cita: linea.replace(/\s+/g, ' ').trim().slice(0, 120) };
+    }
+  }
+  return null;
+}
+
+const plano = (s) => clave(String(s ?? '').replace(/[|;\t]/g, ' ')).replace(/\s+/g, ' ').trim();
+const TITULO = /^\s*(?:\d+(?:\.\d+)*[.)]?|[ivxlc]+[.)])\s+\S/i;
+
+/**
+ * Alternativa de la que habla la línea del documento que contiene la cita: la primera que nombra esa línea o,
+ * si no nombra ninguna, el título más cercano encima («8. Alternativa 2»). 'comun' si ese título dice que es
+ * de todas («7. Impactos ambientales (iguales para las dos alternativas)»); null si no se sabe.
+ */
+export function alternativaDeLinea(texto, cita) {
+  const c = plano(cita).replace(/…$/, '').trim();
+  if (!texto || c.length < 10) return null;
+  const lineas = String(texto).split(/\r?\n/);
+  const de = (i) => {
+    const propia = alternativaDeTexto(lineas[i]);
+    if (propia) return propia;
+    if (COMUN.test(clave(lineas[i]))) return 'comun';
+    for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
+      const l = lineas[j].trim();
+      if (!l || l.length > 120 || !TITULO.test(l)) continue;
+      if (COMUN.test(clave(l))) return 'comun';
+      return alternativaDeTexto(l);
+    }
+    return null;
+  };
+  const todas = lineas.flatMap((l, i) => (plano(l).includes(c) ? [de(i)] : []));
+  if (!todas.length) return null;
+  if (todas.includes('comun')) return 'comun';
+  // La misma línea está en las dos alternativas («Plan de mantenimiento … 46 000» en los costos de la 1 y en los
+  // de la 2): es de las dos.
+  const nums = [...new Set(todas.filter((x) => typeof x === 'number'))];
+  if (nums.length > 1) return null;
+  return todas[0] ?? nums[0] ?? null;
+}
+
+/**
+ * Una misma línea del documento (misma cita y mismo valor) llenó un campo de la alternativa 1 y su par de la
+ * alternativa 2: la IA no supo de cuál es. Se queda el de la alternativa que nombra la línea o su título
+ * («Metas de infraestructura de la alternativa 2 (…): … Plan de contingencia: 420 m2» → solo la alternativa 2);
+ * si la línea es de todas, si el documento la trae en las dos (una vez bajo cada alternativa) o si no se sabe,
+ * se quedan los dos. Devuelve los índices de `datos` que no se proponen.
+ */
+export function mismaLineaEnDosAlternativas(esquema, datos, texto) {
+  const fuera = new Set();
+  const avisos = [];
+  if (!texto) return { fuera, avisos };
+  const grupos = new Map();
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    const alt = c && alternativaDe(esquema, c);
+    if (!alt || !d.cita) return;
+    const k = `${plano(d.cita)}|${clave(String(d.valor ?? ''))}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push({ i, alt, c });
+  });
+  for (const g of grupos.values()) {
+    if (new Set(g.map((x) => x.alt)).size < 2) continue;
+    const n = alternativaDeLinea(texto, datos[g[0].i].cita);
+    if (typeof n !== 'number' || !g.some((x) => x.alt === n)) continue;
+    const salen = g.filter((x) => x.alt !== n);
+    for (const x of salen) fuera.add(x.i);
+    avisos.push(
+      `${salen.map((x) => x.c.id).join(', ')}: no se propone ${clave(String(datos[g[0].i].valor ?? ''))} — la línea «${String(datos[g[0].i].cita).slice(0, 70)}» es de la alternativa ${n} (se propone en ${g.filter((x) => x.alt === n).map((x) => x.c.id).join(', ')}).`,
+    );
+  }
+  return { fuera, avisos };
+}
+
+/**
+ * Par de la alternativa 1 de un campo de la alternativa 2 (o 3): su gemelo de otro numeral (gemeloDeAlternativa)
+ * o, en la misma fila, la columna que dice lo mismo con «alternativa 1» («ALTERNATIVA 2 · Clasificación de
+ * Acciones» → «ALTERNATIVA 1 · Clasificación de Acciones»). null si no hay uno solo.
+ */
+export function parDeLaAlternativa1(esquema, campo) {
+  const gemelo = gemeloDeAlternativa(esquema, campo);
+  if (gemelo) return gemelo;
+  const col = clave(campo?.columna ?? '');
+  const buscada = col.replace(/\balternativa\s*(?:n[°º.]?\s*)?[23](?!\d)/g, 'alternativa 1');
+  if (!col || buscada === col) return null;
+  const otros = (esquema.campos ?? []).filter((x) => x.hoja === campo.hoja && x.fila === campo.fila && x.id !== campo.id && clave(x.columna ?? '') === buscada);
+  return otros.length === 1 ? otros[0] : null;
+}
+
+const raicesDe = (t) => new Set(clave(String(t ?? '')).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4).map((w) => w.slice(0, 5)));
+const palabrasDe = (t) => new Set(clave(String(t ?? '')).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 2));
+
+/**
+ * Un texto de la alternativa 2 (o 3) que repite el de su par de la alternativa 1 con alguna palabra cambiada
+ * («…dos bloques de dos niveles en concreto armado, sistema no convencional» frente a «…, sistema convencional»)
+ * y que no dice nada de su propia cita («estructura metálica liviana con paneles termoacústicos»): la IA copió la
+ * alternativa 1 y la retocó, y lo que la alternativa 2 tiene de distinto no está en el valor. No se propone (queda
+ * como faltante). Una copia exacta no se toca («mismas acciones» la respalda), ni un texto que dice su cita.
+ * Devuelve los índices de `datos` que no se proponen.
+ */
+export function retoqueDeLaAlternativa1(esquema, datos) {
+  const fuera = new Set();
+  const porCampo = new Map();
+  datos.forEach((d, i) => {
+    if (d?.campo) porCampo.set(d.campo, [...(porCampo.get(d.campo) ?? []), i]);
+  });
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    if (!c || c.validacion || typeof d.valor !== 'string' || d.valor.length < 30 || (alternativaDe(esquema, c) ?? 1) < 2) return;
+    const propias = raicesDe(d.cita);
+    const enValor = raicesDe(d.valor);
+    if (propias.size < 3 || [...propias].filter((w) => enValor.has(w)).length * 3 >= propias.size) return;
+    const par = parDeLaAlternativa1(esquema, c);
+    const mias = palabrasDe(d.valor);
+    for (const j of (par && porCampo.get(par.id)) ?? []) {
+      const o = datos[j];
+      if (typeof o.valor !== 'string' || clave(o.valor) === clave(d.valor) || plano(o.cita ?? '') === plano(d.cita ?? '')) continue;
+      const suyas = palabrasDe(o.valor);
+      const comunes = [...mias].filter((w) => suyas.has(w)).length;
+      if (comunes / (mias.size + suyas.size - comunes) >= 0.7) {
+        fuera.add(i);
+        break;
+      }
+    }
+  });
+  return fuera;
+}

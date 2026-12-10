@@ -484,6 +484,10 @@
      "titulo": "Edificaciones de la propuesta"
     },
     {
+     "id": "A2.4",
+     "titulo": "Aulas de la propuesta frente a la demanda estimada"
+    },
+    {
      "id": "A2.5",
      "titulo": "Resumen de obras exteriores (una fila por activo)"
     },
@@ -533,6 +537,20 @@
       "tipo": "numero",
       "detalle": "Número entero entre 1 y 20"
      }
+    },
+    {
+     "id": "A2!E588",
+     "hoja": "Anexo 2. Presup. Infraestruct.",
+     "celda": "E588",
+     "rango": "E588:O588",
+     "fila": 588,
+     "col": 5,
+     "filaFin": 588,
+     "colFin": 15,
+     "seccion": "A2.4",
+     "etiqueta": "Justificación de la variación entre las aulas de la demanda estimada y las de la propuesta técnica",
+     "ejemplo": "Se verifica que la cantidad de aulas de la propuesta técnica del proyecto contempla la totalidad de la cantidad de aulas demandadas para el servicio de educación primaria y secundaria.",
+     "validacion": null
     },
     {
      "id": "A2!D599",
@@ -1014,12 +1032,12 @@
      "colFin": 10,
      "seccion": "A2.8",
      "etiqueta": "Monto de gastos generales de las obras civiles (S/)",
-     "porcentajeDe": "J745",
      "ejemplo": "",
      "validacion": {
       "tipo": "numero",
       "detalle": "Número ≥ 0"
-     }
+     },
+     "porcentajeDe": "J745"
     },
     {
      "id": "A2!K728",
@@ -1032,12 +1050,12 @@
      "colFin": 12,
      "seccion": "A2.8",
      "etiqueta": "Monto de gastos generales de las obras de contingencia (S/)",
-     "porcentajeDe": "J760",
      "ejemplo": "",
      "validacion": {
       "tipo": "numero",
       "detalle": "Número ≥ 0"
-     }
+     },
+     "porcentajeDe": "J760"
     },
     {
      "id": "A2!M728",
@@ -1050,12 +1068,12 @@
      "colFin": 14,
      "seccion": "A2.8",
      "etiqueta": "Monto de gastos generales del mobiliario y equipamiento (S/)",
-     "porcentajeDe": "J776",
      "ejemplo": "",
      "validacion": {
       "tipo": "numero",
       "detalle": "Número ≥ 0"
-     }
+     },
+     "porcentajeDe": "J776"
     },
     {
      "id": "A2!J730",
