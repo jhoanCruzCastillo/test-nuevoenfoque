@@ -1,0 +1,644 @@
+{
+  "id": "fte-adp",
+  "nombre": "FTE Apoyo al Desarrollo Productivo Agropecuario / Forestal Sostenible (MIDAGRI)",
+  "nombreCorto": "FTE Desarrollo productivo",
+  "sector": "Agricultura y riego",
+  "emisor": "MIDAGRI – OPMI",
+  "marco": "R.M. N° 0155-2021-MIDAGRI",
+  "descripcion": "Ficha Técnica Estándar para la formulación y evaluación de proyectos de inversión de mejoramiento del servicio de apoyo al desarrollo productivo agropecuario o forestal sostenible (cadenas productivas agrícolas, pecuarias o forestales).",
+  "hojaPrincipal": "DATOS GENERALES",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "DATOS GENERALES",
+      "AREA DE ESTUDIO",
+      "UNIDAD PRODUCTORA",
+      "PROBLEMA-OBJETIVO",
+      "ANALISIS TÉCNICO",
+      "COSTO TOTAL",
+      "EVALUACION SOCIAL"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "adp-instructivo-fte",
+    "adp-aprobacion-fte",
+    "adp-webinar-mef-2026",
+    "adp-webinar-fte-2023",
+    "adp-capacitacion-mef-2022",
+    "adp-niveles-servicio-2026",
+    "adp-formato04a-indicador",
+    "adp-indicadores-brecha-2024",
+    "guia-ex-ante",
+    "anexo02-clasificador",
+    "anexo11-parametros",
+    "precios-sociales",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "la Ficha Técnica Estándar (FTE) del MIDAGRI para proyectos de inversión de mejoramiento del servicio de apoyo al desarrollo productivo agropecuario y del servicio de apoyo al desarrollo productivo forestal sostenible (cadenas productivas), en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita el numeral del instructivo de donde sale cada indicación (por ejemplo: \"Instructivo, 5.02\" o \"Instructivo, 11.03\").",
+      "La ficha es un libro de varias hojas, una por sección: DATOS GENERALES (1), AREA DE ESTUDIO (2), UNIDAD PRODUCTORA (3), INVOLUCRADOS (4), PROBLEMA-OBJETIVO (5), HORIZONTE DE EVALUACIÓN (6), BRECHA DE SERVICIO (7), ANALISIS TÉCNICO (8), GESTIÓN (9), SOSTENIBILIDAD (10), COSTO TOTAL (11), EVALUACION SOCIAL (12), MARCO LOGICO (13), CONCLUSIONES (14), Anexo 01, Anexo 02, Protocolo final y las hojas de valor neto de la producción (Agricola, Pecuaria, Forestal). Di siempre en qué hoja está lo que explicas.",
+      "Cuándo se usa esta FTE (instructivo, criterios de aplicación): solo para proyectos de naturaleza MEJORAMIENTO, con monto de inversión a precios de mercado de hasta 675 UIT (S/ 3 712 500 con la UIT 2026 de S/ 5 500; el instructivo de 2021 dice S/ 2 970 000 porque usa la UIT de entonces). Por encima de ese monto corresponde un perfil.",
+      "El proyecto interviene UNA cadena productiva, y el costo de los módulos demostrativos no debe superar el 30 % del costo total del proyecto (MEF, webinar de enero de 2026). El costo directo por productor está estimado en 1.5 UIT (instructivo).",
+      "La ficha trabaja con listas: causas, medios, acciones, activos, tipos de riesgo y ubicación se eligen de las listas de cada celda, y las fórmulas buscan el texto exacto. Hay que escribir la opción tal como figura en la lista.",
+      "Las acciones del proyecto se definen una sola vez: los medios y acciones en 5.02, las alternativas en 5.03 y las metas físicas en 8.06. De ahí salen solas las filas de costos (11.01), de los cronogramas (11.03 y 11.04), de la evaluación social (12.02) y del marco lógico (13).",
+      "Los beneficios sociales (12.01) salen de la hoja de valor neto de la producción que corresponde al tipo de proyecto elegido en DATOS GENERALES (Agricola, Pecuaria o Forestal): se llenan los datos sin proyecto y con proyecto de cada producto y la ficha calcula el incremental.",
+      "Esta versión de la ficha muestra las alternativas 1 y 2 (el formato admite hasta 4) y no usa macros: los contadores de filas vienen fijos en su máximo.",
+      "El instructivo es de 2021 y cita normas que han cambiado: el Reglamento del D. Leg. 1252 vigente es el D.S. N° 140-2026-EF, y los indicadores de brecha del sector son los de la R.M. N° 0262-2024-MIDAGRI. Avísalo cuando sea pertinente."
+    ]
+  },
+  "llenado": {
+    "omitir": [
+      "PRO"
+    ],
+    "primero": [
+      "G37",
+      "M57",
+      "P44"
+    ],
+    "bloques": [
+      "2.01",
+      "2.02",
+      "2.04",
+      "2.05",
+      "3.05",
+      "3.08",
+      "3.09",
+      "5.01",
+      "5.02",
+      "5.03",
+      "8.03",
+      "8.06",
+      "9.01",
+      "9.02",
+      "9.03",
+      "9.05",
+      "11.01",
+      "11.02",
+      "11.03",
+      "11.04",
+      "12.01",
+      "12.02"
+    ],
+    "pistas": {
+      "1": "unidad formuladora (nivel de gobierno, entidad, UF y su responsable), tipología del proyecto (agropecuario o forestal), cadena productiva, tipo de proyecto (agrícola, pecuario o forestal) y contribución al cierre de brecha",
+      "2.01": "ubicación del área de estudio: departamento, provincia, distrito y centros poblados",
+      "2.02": "ubicación del área de influencia: departamento, provincia, distrito y centros poblados donde están los beneficiarios",
+      "2.04": "características del área: tipos de suelo y áreas, altitud, temperatura, humedad, precipitación, accesibilidad, servicios públicos, recursos e insumos, vías",
+      "2.05": "peligros del área de estudio (inundaciones, heladas, sequías, deslizamientos…): antecedentes, frecuencia, intensidad",
+      "S2": "fuente de información del croquis de ubicación",
+      "S3": "unidad productora: nombre y código, ubicación y coordenadas, procesos de producción, organización y gestión, operación y mantenimiento, croquis",
+      "3.05": "activos de la unidad productora (infraestructura, equipos, intangibles, vehículos) y su estado situacional",
+      "3.08": "exposición de la unidad productora a los peligros",
+      "3.09": "vulnerabilidad (fragilidad y resiliencia) de la unidad productora",
+      "S4": "involucrados: población afectada y objetivo (productores, familias), sus características, y matriz de agentes involucrados con sus intereses y compromisos",
+      "5.01": "problema central, causas directas e indirectas, efectos, con su sustento",
+      "5.02": "objetivo central, medios fundamentales y acciones (naturaleza y activo de cada acción), fines",
+      "5.03": "alternativas de solución: nombre de cada alternativa y las acciones que la componen",
+      "S6": "horizonte de evaluación: años de ejecución y de funcionamiento",
+      "S7": "servicio, demanda, oferta y brecha: productores o hectáreas sin atención, capacidad actual y optimizada, parámetros y supuestos",
+      "S8": "análisis técnico: tamaño, localización, tecnología, gestión del riesgo, criterios ambientales",
+      "8.03": "tecnología y descripción técnica de las acciones",
+      "8.06": "metas físicas de cada alternativa: acciones, activos y cantidades (número de módulos, equipos, capacitaciones, asistencias técnicas, pasantías)",
+      "9.01": "cronograma de gestión: duración de la ejecución y fechas de inicio y término de cada etapa (expediente técnico, ejecución, supervisión, liquidación), órgano responsable",
+      "9.02": "modalidad de ejecución (administración directa o indirecta)",
+      "9.03": "condiciones previas (saneamiento, factibilidades, permisos) y su estado",
+      "9.05": "fuente de financiamiento",
+      "S9": "requerimientos institucionales y normativos, entidad a cargo de la operación y mantenimiento",
+      "S10": "sostenibilidad: disponibilidad de recursos para operación y mantenimiento, arreglos institucionales, riesgos y medidas de mitigación",
+      "11.01": "presupuesto de inversión: costo unitario de cada acción, gastos generales, utilidad, IGV, gestión del proyecto, expediente técnico, supervisión, liquidación, costo total",
+      "11.02": "costos de operación y mantenimiento sin proyecto y con proyecto, por año y por alternativa (personal, bienes, servicios, otros, actividades de operación); también sus correcciones o fe de erratas",
+      "11.03": "cronograma de inversión financiera: fecha de inicio, tipo y número de periodos, monto por periodo de cada acción; aporte de los beneficiarios",
+      "11.04": "cronograma de metas físicas: porcentaje de avance físico de cada acción en cada periodo",
+      "12.01": "beneficios sociales: descripción y procedimiento de cálculo; beneficios indirectos, externalidades y otros por año",
+      "12.02": "costos a precios sociales: composición del costo de cada acción (bienes transables y no transables, mano de obra calificada, semicalificada y no calificada) y factores de corrección",
+      "S13": "marco lógico: indicadores, medios de verificación y supuestos del fin, propósito, componentes y acciones",
+      "S14": "conclusiones (atributos del proyecto, viabilidad) y recomendaciones",
+      "AN1": "representante de los beneficiarios: nombres, apellidos, DNI, cargo, organización, celular",
+      "AN2": "estructura de costos por componente: costo directo de cada componente, montos de gastos generales, utilidad e IGV, gestión del proyecto, expediente técnico, supervisión y liquidación",
+      "AGR": "producción agrícola sin y con proyecto por cultivo: número de productores, kilogramos por productor al año, porcentaje que se vende, costo de producción y precio de venta por kg",
+      "PEC": "producción pecuaria sin y con proyecto por crianza o producto: número de productores, unidades por productor al año, porcentaje de saca a venta, costo de producción y precio de venta",
+      "FOR": "producción forestal sin y con proyecto por especie o producto: hectáreas, kilogramos por hectárea al año, porcentaje que se vende, costo de producción y precio de venta"
+    },
+    "notas": {
+      "S4!B16": "Número de PERSONAS afectadas (habitantes). Si el documento da familias o productores y también su equivalente en habitantes, va el de habitantes, y la unidad de medida es «Habitantes».",
+      "G37": "Se escribe primero. Solo dos valores: el de la tipología agropecuaria o el de la forestal sostenible. De ella salen el servicio, el indicador de brecha y parte del nombre del proyecto.",
+      "M57": "AGRICOLA o PECUARIO si la tipología (G37) es la agropecuaria; FORESTAL si es la forestal. Decide de qué hoja de valor neto de la producción salen los beneficios de 12.01.",
+      "P44": "Solo la cadena productiva (ej. «PALTO», «CUYES», «TARA»): el formato arma el nombre completo del proyecto con la tipología y la localización.",
+      "M59": "Solo el número: la contribución del proyecto al cierre de la brecha en la unidad del indicador (productores que pasan a recibir el servicio, o hectáreas). Es la BRECHA que cubre el proyecto: población demandante menos la que ya cubre la oferta optimizada sin proyecto. No es el total de productores beneficiarios o atendidos, ni la población afectada, ni la brecha nacional o regional.",
+      "S11!F515": "Fecha en que empieza la ejecución (dd/mm/aaaa).",
+      "S11!F516": "Unidad de los periodos del cronograma: Mes, Bimestre, Trimestre, Semestre o Año.",
+      "S11!F517": "Cuántos periodos dura la ejecución (1 a 8: el cronograma tiene 8 columnas). Si la ejecución dura más de 8 meses, se expresa en una unidad mayor (bimestres, trimestres…).",
+      "S11!H584": "Monto en soles que aportan los beneficiarios (0 o vacío si no aportan); el resto se financia con fondos públicos.",
+      "S9!D15": "Años completos que dura la fase de ejecución («-» si dura menos de un año).",
+      "S9!E15": "Meses adicionales de la fase de ejecución."
+    },
+    "notasNumeral": {
+      "8.03": "Una fila por cada TECNOLOGÍA que el documento analiza para un activo del proyecto (proceso, factor productivo, activo, tipo de tecnología, factores condicionantes y sustento). Si el documento compara dos tecnologías para el mismo activo (por ejemplo, una por alternativa), cada una va en su propia fila y el activo se repite. No copies aquí el diagnóstico de los activos que hoy tiene la unidad productora (eso es 3.05).",
+      "7.04": "Capacidad actual y capacidad optimizada del servicio, en su unidad de medida (productores asistidos al año, o hectáreas), por cada activo que hoy aporta capacidad. Las acciones de optimización son las medidas para atender más SIN proyecto. Un activo que hoy no existe no tiene capacidad ni acciones de optimización: su fila queda vacía. No copies aquí las acciones sobre los activos de 3.05.",
+      "3.03": "Localización de la SEDE de la unidad productora (la entidad u órgano que presta el servicio): normalmente una sola fila, con sus coordenadas si el documento las da. No son los centros poblados de los beneficiarios ni los lugares donde se instalan módulos (eso va en 2.01 y 2.02): no agregues filas por cada centro poblado.",
+      "2.01": "Una fila por centro poblado del área de estudio (hasta 20). Departamento, provincia, distrito y centro poblado se escriben tal como figuran en la lista de la celda (cada lista depende de lo elegido a su izquierda): no se escribe el ubigeo.",
+      "2.02": "Una fila por centro poblado del área de influencia (hasta 16), con las mismas listas que 2.01.",
+      "2.05": "Cada fila es un peligro. En antecedentes y en ocurrencia se responde SI o NO; frecuencia e intensidad se califican Bajo, Medio, Alto o Muy Alto. Solo se llenan los peligros que el documento analiza.",
+      "3.05": "Una fila por activo de la unidad productora. Primero el tipo de factor productivo (Infraestructura, Equipo, Intangible o Vehículo) y luego el activo, que se elige de la lista de ese tipo (escríbelo igual que en la lista, con sus espacios).",
+      "3.06": "Arriba, «¿se dispone de un plan operativo aprobado?» son botones de opción (VERDADERO solo en el que corresponde). Luego una fila por activo, EN EL MISMO ORDEN de 3.05: la fila 1 es del 1.er activo de 3.05, la fila 2 del 2.º, etc. Los datos de mantenimiento de un activo van en SU fila; si un activo no recibe mantenimiento (o el documento no lo dice), su fila queda vacía y los demás NO se corren hacia arriba. El tipo de mantenimiento (rutinario, periódico, correctivo) son botones de opción: un solo VERDADERO por fila.",
+      "3.07": "Cantidad del servicio que la unidad productora brindó en cada uno de los últimos cinco años (productores asistidos u otra unidad del servicio): «Año -5» es el más antiguo y «Año -1» el último año completo.",
+      "3.08": "El nivel de exposición (Bajo, Medio, Alto, Muy Alto) son botones de opción: un solo VERDADERO por peligro, en el nivel que corresponde.",
+      "3.09": "El nivel de fragilidad y de resiliencia son botones de opción: un solo VERDADERO por fila, en el nivel que corresponde.",
+      "5.01": "Las causas directas, las causas indirectas y los efectos se eligen de las listas del formato (texto exacto de la lista). Las causas indirectas van debajo de su causa directa. El sustento es texto libre.",
+      "5.02": "Los medios salen solos de las causas elegidas en 5.01. Lo que se llena son las ACCIONES de cada medio fundamental: su naturaleza (Adquisicion o implementación, de la lista) y su activo (de la lista, texto exacto con sus espacios).",
+      "5.03": "Cada alternativa tiene un nombre (columna B) y sus acciones, que se eligen de la lista de acciones del formato (texto exacto de la lista, ej. «Adquisición de Modulos demostrativos», «Implementación de pasantías »): la lista es la misma en las dos alternativas. Las filas 99 a 108 son de la alternativa 1 y las 109 a 118 de la alternativa 2 (solo si el documento la desarrolla; si lleva las mismas acciones que la 1, se repiten). Excluyentes, independientes y complementarias van cada una en su columna. Esta parte es descriptiva: las metas y los costos de cada alternativa se llenan en 8.06 y 11.01.",
+      "8.06": "Metas físicas, igual en las dos alternativas (alternativa 1: filas 89 a 118; alternativa 2: filas 126 a 155, solo si el documento da sus metas). Una fila por cada META del cuadro de metas físicas (un activo con su cantidad), no por cada acción de 5.02 ni por los títulos de acción («Adquisición de …», «Implementación de …»): si el cuadro trae 7 metas, se llenan 7 filas. Cada fila lleva la naturaleza (Adquisicion o Implementación), el activo (de la lista, texto exacto con sus espacios) y la cantidad de la unidad física (I). La dimensión física (K, en metros) solo se llena si el activo es de infraestructura (almacén, empacadora, vivero, cerco, pediluvio…): no es el área de un módulo ni otra medida. El orden de estas filas es el orden de las acciones en costos y cronogramas: las de «Adquisicion» van a la tabla de infraestructura y equipos, y las de «Implementación» a la de intangibles. CUIDADO: en la lista de activos «Equipo de asistencia técnica» está dos veces y el formato lo trata como infraestructura (lo costea por metros de dimensión, no por cantidad, y su costo queda en 0 si no hay dimensión): para equipos usa el activo específico («Equipo de capacitación», «Kit de análisis de suelo portátil», «Equipos para fumigación»…).",
+      "9.01": "Cronograma de la fase de ejecución. Arriba, la duración total en años y meses. Luego, por cada etapa, la fecha de inicio y de término (dd/mm/aaaa) y el órgano responsable. El diagrama de barras de la derecha lo dibuja el formato.",
+      "9.02": "Modalidad de ejecución: son casillas. Se escribe VERDADERO solo en la modalidad que corresponde a cada alternativa.",
+      "9.03": "Condiciones previas: la casilla de cada condición vale VERDADERO si aplica al proyecto, y al lado va su estado situacional (texto corto).",
+      "9.05": "Fuente de financiamiento: son casillas. Se escribe VERDADERO en la fuente (o fuentes) de cada alternativa.",
+      "11.01": "Las filas de acciones las pone el formato con las metas de 8.06 de la misma alternativa. Hay DOS tablas y cada una se numera por separado desde su fila 1: la tabla «Infraestructura» lleva solo las metas de naturaleza «Adquisicion» (su 1.ª fila es la 1.ª meta de «Adquisicion» de 8.06, etc.) y la tabla «Intangibles» solo las de «Implementación» (su 1.ª fila es la 1.ª meta de «Implementación»). Una acción va en una sola tabla; las filas que sobran quedan vacías. De cada acción solo se escribe el COSTO UNITARIO a precios de mercado: el formato lo multiplica por la cantidad de 8.06 (por la dimensión en metros si el activo es de infraestructura). No va el costo total de la acción ni el costo con gastos generales. Gastos generales, utilidad e IGV de cada tabla y los otros costos (gestión del proyecto, expediente técnico, supervisión, liquidación) se escriben como MONTOS en soles, no como porcentajes. La alternativa 2 se llena igual, con sus propias metas y costos.",
+      "11.02": "Costos de operación y mantenimiento de cada año (años 1 a 10), sin proyecto y con proyecto, por alternativa. Las filas Personal, Bienes, Servicios y Otros son de MANTENIMIENTO; OPERACIÓN tiene una sola fila (Actividades). Si el documento da un monto ANUAL constante («S/ 48 000 por año», «cada año»), ese mismo monto se escribe en las 10 celdas de la fila (años 1 a 10), no solo en el año 1. Si un documento corrige un monto (fe de erratas), el monto corregido va en todos los años de esa fila y de esa alternativa. El incremental lo calcula el formato.",
+      "11.03": "Cronograma de inversión: fecha de inicio, tipo de periodo y número de periodos (máximo 8), y luego el MONTO en soles de cada acción en cada periodo. Las filas son las mismas de 11.01: la tabla «Infraestructura» lleva solo las metas de «Adquisicion» y la tabla «Intangibles» solo las de «Implementación», cada una numerada desde su fila 1; una acción va en UNA sola tabla (no repitas las de «Implementación» en las filas libres de la tabla Infraestructura). Solo se usan las columnas de los periodos que tiene el cronograma (si son 4 semestres, los periodos 1 a 4); en un periodo sin gasto la celda queda VACÍA: no escribas 0 ni guiones. La suma de los periodos de cada acción debe dar su costo de 11.01 con sus gastos generales, utilidad e IGV. Abajo, los otros costos por periodo y el aporte de los beneficiarios.",
+      "11.04": "Cronograma de metas físicas: el PORCENTAJE de avance físico de cada acción en cada periodo (mismos periodos, mismas tablas y mismo orden de filas que 11.03). Los porcentajes de una acción suman 100 %. Si el documento da cantidades por periodo, se convierten a porcentaje de la meta de 8.06. En un periodo sin avance la celda queda vacía: no escribas 0.",
+      "12.01": "Arriba se describe cada beneficio (tipo, descripción, procedimiento de cálculo y fuentes). En el flujo, la fila de beneficios por el incremento del valor neto de la producción la calcula el formato con la hoja Agricola, Pecuaria o Forestal; solo se escriben, si los hay, los beneficios indirectos, las externalidades y otros beneficios. Las columnas del flujo son el año 0 (C) y los años 1 a 10 (D a M).",
+      "12.02": "Por cada acción con costo se escribe qué porcentaje de su costo es cada tipo de insumo: los porcentajes de una acción suman 100 %. Las acciones van en el orden de 11.01: primero las de la tabla Infraestructura y luego las de la tabla Intangibles (alternativa 1 en las columnas C y E; alternativa 2 en H y J). Cada bloque de acción tiene SEIS filas fijas, en este orden: insumo no transable, insumo transable, mano de obra calificada, mano de obra semicalificada, mano de obra no calificada, combustibles. Cada porcentaje va en la fila del insumo que dice el ENCABEZADO DE SU COLUMNA en el cuadro del documento: en un cuadro con celdas vacías no los acomodes por orden (dos tabulaciones seguidas son una columna vacía); comprueba que cada acción sume 100 %. En la cita copia la FILA COMPLETA del cuadro (el nombre de la acción, su costo y sus porcentajes, tal como está), no solo el porcentaje: así se ubica la columna de cada uno. Los insumos sin porcentaje quedan vacíos. FACTOR DE CORRECCIÓN: en las filas de mano de obra y de combustibles que tengan porcentaje se escribe además el factor de corrección, eligiéndolo de la lista de su celda; es el del Anexo 11 para la región del proyecto y, si el documento trae un cuadro de factores por tipo de insumo, ese factor vale para TODAS las acciones y para la operación y mantenimiento (repítelo en cada fila con porcentaje). Los factores de los insumos transables y no transables los trae el formato. OPERACIÓN Y MANTENIMIENTO (filas 495 a 526): la misma composición, para cada concepto de costo incremental de O&M (mantenimiento: personal, bienes, servicios y otros; operación: actividades en general). Si el documento trae un cuadro de composición de los costos de O&M (aunque no dé montos), cada fila de ese cuadro va en el bloque de su concepto y cada porcentaje en la fila del insumo de su columna, en las dos alternativas si el documento no las distingue.",
+      "13.01": "Indicadores, medios de verificación y supuestos de cada nivel (fin, propósito, componentes y acciones). Los resúmenes narrativos los arma el formato.",
+      "14.01": "Cada celda trae un encabezado de fábrica: el texto se escribe debajo, conservando ese encabezado en la primera línea.",
+      "AGR.SP": "Situación SIN proyecto. Un producto (cultivo) por fila, hasta 10: su nombre en la columna B del primer bloque y, en la columna C de cada bloque, el dato del año 1 (productores, kilogramos por productor al año, porcentaje que se vende como número entre 0 y 1, costo de producción por kg y precio de venta por kg). El formato repite el dato en los demás años.",
+      "AGR.CP": "Situación CON proyecto. Los productos son los mismos de la situación sin proyecto (el formato copia sus nombres). En la columna C va el dato del año 1 con proyecto de cada producto: productores, kilogramos por productor y porcentaje que se vende. El costo de producción y el precio con proyecto solo se escriben para el producto 1; los demás productos toman los de la situación sin proyecto.",
+      "PEC.SP": "Situación SIN proyecto. Un producto pecuario por fila, hasta 10: su nombre en la columna B del primer bloque y, en la columna C de cada bloque, el dato del año 1 (productores, unidades por productor al año, porcentaje de saca a venta como número entre 0 y 1, costo de producción y precio de venta por unidad).",
+      "PEC.CP": "Situación CON proyecto, con los mismos productos. En la columna C va el dato del año 1 con proyecto. El costo de producción y el precio con proyecto solo se escriben para el producto 1; los demás toman los de la situación sin proyecto.",
+      "FOR.SP": "Situación SIN proyecto. Un producto forestal por fila, hasta 9: su nombre en la columna B del primer bloque y, en la columna C de cada bloque, el dato del año 1 (hectáreas, kilogramos por hectárea al año, porcentaje que se vende como número entre 0 y 1, costo de producción y precio de venta por kg).",
+      "FOR.CP": "Situación CON proyecto, con los mismos productos. En la columna C va el dato del año 1 con proyecto. El costo de producción y el precio con proyecto solo se escriben para el producto 1; los demás toman los de la situación sin proyecto.",
+      "AN2": "Estructura de costos de la alternativa seleccionada (alternativa 1), todo en MONTOS en soles: el costo directo de cada componente; gastos generales, utilidad e IGV (de cada uno, la suma de los montos de la tabla de infraestructura y de la tabla de intangibles de 11.01); y gestión del proyecto, expediente técnico, supervisión y liquidación. Los subtotales y el total los calcula el formato."
+    },
+    "controles": [
+      {
+        "id": "inversion-infraestructura",
+        "hoja": "COSTO TOTAL",
+        "celda": "M47",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión en infraestructura y equipos de la alternativa 1, con gastos generales, utilidad e IGV (S/)"
+      },
+      {
+        "id": "inversion-intangibles",
+        "hoja": "COSTO TOTAL",
+        "celda": "M92",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión en intangibles de la alternativa 1, con costos indirectos e impuestos (S/)"
+      },
+      {
+        "id": "inversion-otros",
+        "hoja": "COSTO TOTAL",
+        "celda": "M101",
+        "bloque": "11.01",
+        "nombre": "Subtotal de otros costos de inversión de la alternativa 1: gestión, expediente técnico, supervisión y liquidación (S/)"
+      },
+      {
+        "id": "inversion-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "M103",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión de la alternativa 1 a precios de mercado (S/)"
+      },
+      {
+        "id": "inversion-total-alt2",
+        "hoja": "COSTO TOTAL",
+        "celda": "M193",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión de la alternativa 2 a precios de mercado (S/)"
+      },
+      {
+        "id": "cronograma-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "L578",
+        "bloque": "11.03",
+        "nombre": "Costo total de la inversión según el cronograma de la alternativa 1 (S/): debe coincidir con el costo total de inversión"
+      },
+      {
+        "id": "cronograma-total-alt2",
+        "hoja": "COSTO TOTAL",
+        "celda": "L652",
+        "bloque": "11.03",
+        "nombre": "Costo total de la inversión según el cronograma de la alternativa 2 (S/)"
+      },
+      {
+        "id": "van-social",
+        "hoja": "EVALUACION SOCIAL",
+        "celda": "F648",
+        "bloque": "12.01",
+        "nombre": "Valor actual neto social (VAN) de la alternativa 1 (S/)"
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "S11!F516",
+        "numero": "S11!F517",
+        "max": 8,
+        "montos": [
+          "I524:P568",
+          "D573:K576",
+          "J818:Q862"
+        ],
+        "agrupar": {
+          "mes": {
+            "en": "Trimestre",
+            "de": 3
+          },
+          "bimestre": {
+            "en": "Semestre",
+            "de": 3
+          },
+          "trimestre": {
+            "en": "Año",
+            "de": 4
+          },
+          "semestre": {
+            "en": "Año",
+            "de": 2
+          }
+        }
+      },
+      {
+        "tipo": "S11!F590",
+        "numero": "S11!F591",
+        "max": 8,
+        "montos": [
+          "I598:P642",
+          "D647:K650",
+          "J872:Q916"
+        ],
+        "agrupar": {
+          "mes": {
+            "en": "Trimestre",
+            "de": 3
+          },
+          "bimestre": {
+            "en": "Semestre",
+            "de": 3
+          },
+          "trimestre": {
+            "en": "Año",
+            "de": 4
+          },
+          "semestre": {
+            "en": "Año",
+            "de": 2
+          }
+        }
+      }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "2.03",
+      "3.10",
+      "9.03",
+      "12.01",
+      "AN1",
+      "PRO"
+    ],
+    "condicionales": {
+      "AGR": {
+        "celda": "M57",
+        "es": "AGRICOLA"
+      },
+      "PEC": {
+        "celda": "M57",
+        "es": "PECUARIO"
+      },
+      "FOR": {
+        "celda": "M57",
+        "es": "FORESTAL"
+      }
+    },
+    "reglas": [
+      {
+        "id": "tope-inversion",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M103"
+        ],
+        "max": 3712500,
+        "texto": "11.01: el costo total de inversión (S/ {valor}) supera el tope de la ficha técnica estándar: 675 UIT = S/ {max} (UIT 2026). Con ese monto corresponde un perfil."
+      },
+      {
+        "id": "tope-inversion-alt2",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M193"
+        ],
+        "max": 3712500,
+        "nivel": "aviso",
+        "texto": "11.01: el costo total de inversión de la alternativa 2 (S/ {valor}) supera el tope de la ficha técnica estándar: 675 UIT = S/ {max} (UIT 2026)."
+      },
+      {
+        "id": "tipo-agropecuario",
+        "tipo": "siEntonces",
+        "numeral": "1.04",
+        "si": {
+          "celda": "G37",
+          "es": "APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO"
+        },
+        "entonces": {
+          "celda": "M57",
+          "es": [
+            "AGRICOLA",
+            "PECUARIO"
+          ]
+        },
+        "texto": "1.04: con la tipología de apoyo al desarrollo productivo agropecuario, el tipo de proyecto debe ser AGRICOLA o PECUARIO."
+      },
+      {
+        "id": "tipo-forestal",
+        "tipo": "siEntonces",
+        "numeral": "1.04",
+        "si": {
+          "celda": "G37",
+          "es": "APOYO AL DESARROLLO PRODUCTIVO FORESTAL SOSTENIBLE"
+        },
+        "entonces": {
+          "celda": "M57",
+          "es": "FORESTAL"
+        },
+        "texto": "1.04: con la tipología de apoyo al desarrollo productivo forestal sostenible, el tipo de proyecto debe ser FORESTAL."
+      },
+      {
+        "id": "modalidad",
+        "tipo": "siEntonces",
+        "hoja": "GESTIÓN",
+        "numeral": "9.02",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "XFD151",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD152",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD153",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD154",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD155",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            }
+          ]
+        },
+        "texto": "9.02: marca la modalidad de ejecución de la alternativa 1."
+      },
+      {
+        "id": "financiamiento",
+        "tipo": "siEntonces",
+        "hoja": "GESTIÓN",
+        "numeral": "9.05",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "XFD211",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD212",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD213",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD214",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD215",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            }
+          ]
+        },
+        "texto": "9.05: marca la fuente de financiamiento de la alternativa 1."
+      },
+      {
+        "id": "cronograma-vacio",
+        "tipo": "siEntonces",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.03",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "L578",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "texto": "11.03: falta el cronograma de inversión de la alternativa 1 (el total del cronograma está en cero)."
+      },
+      {
+        "id": "modulos-30",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "nivel": "aviso",
+        "celdas": [
+          "XFD2"
+        ],
+        "ver": "M103",
+        "max": 30,
+        "texto": "11.01: los módulos demostrativos son el {valor} % del costo total de inversión (con su parte de gastos generales, utilidad e IGV). El MEF indica que no deben superar el {max} % del costo total del proyecto."
+      },
+      {
+        "id": "estructura-costos",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "nivel": "aviso",
+        "celdas": [
+          "XFD3"
+        ],
+        "ver": "M103",
+        "min": 89.5,
+        "max": 90.5,
+        "texto": "11.01: los costos directos son el {valor} % del costo total de inversión. El instructivo recomienda esta estructura: 90 % de costos directos, 5 % de costos indirectos (gastos generales, utilidad e IGV) y 5 % de otros costos. Revisa los montos o sustenta la diferencia."
+      },
+      {
+        "id": "costo-por-productor",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "nivel": "aviso",
+        "celdas": [
+          "XFD6"
+        ],
+        "ver": "M103",
+        "max": 8250,
+        "texto": "11.01: el costo directo por productor es S/ {valor} (costo directo de la alternativa 1 entre los productores con proyecto de la hoja de valor neto de la producción). El instructivo lo estima en 1.5 UIT = S/ {max} (UIT 2026)."
+      },
+      {
+        "id": "metas-sin-dimension",
+        "tipo": "rango",
+        "hoja": "ANALISIS TÉCNICO",
+        "numeral": "8.06",
+        "celdas": [
+          "XFD89"
+        ],
+        "ver": "K89",
+        "max": 0,
+        "texto": "8.06: {valor} meta(s) de la alternativa 1 tienen un activo de infraestructura sin dimensión física (columna K): el formato las costea por la dimensión y su costo queda en 0. Si el activo es «Equipo de asistencia técnica» (está dos veces en la lista y el formato lo toma como infraestructura), elige el activo específico del equipo."
+      },
+      {
+        "id": "metas-sin-dimension-alt2",
+        "tipo": "rango",
+        "hoja": "ANALISIS TÉCNICO",
+        "numeral": "8.06",
+        "celdas": [
+          "XFD126"
+        ],
+        "ver": "K126",
+        "max": 0,
+        "texto": "8.06: {valor} meta(s) de la alternativa 2 tienen un activo de infraestructura sin dimensión física (columna K): el formato las costea por la dimensión y su costo queda en 0. Si el activo es «Equipo de asistencia técnica» (está dos veces en la lista y el formato lo toma como infraestructura), elige el activo específico del equipo."
+      }
+    ],
+    "prosa": [
+      "CONCLUSIONES!B6:B11"
+    ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "R19",
+        "nombre": "Entidad"
+      },
+      {
+        "celda": "R21",
+        "nombre": "Unidad formuladora"
+      },
+      {
+        "celda": "G37",
+        "nombre": "Tipología del proyecto"
+      },
+      {
+        "celda": "P44",
+        "nombre": "Cadena productiva"
+      },
+      {
+        "celda": "W44",
+        "nombre": "Localización (la arma la ficha con el área de influencia)"
+      }
+    ],
+    "alcance": [
+      {
+        "id": "tipologia",
+        "numeral": "1.02",
+        "pregunta": "¿De qué tipología es ESTE proyecto de inversión: apoyo al desarrollo productivo agropecuario o apoyo al desarrollo productivo forestal sostenible?",
+        "pista": "Lo dicen el nombre del proyecto, el servicio que mejora y la cadena productiva: cultivos y crianzas son de la tipología agropecuaria; especies forestales (maderables o no maderables, como tara o castaña) son de la forestal sostenible.",
+        "opciones": [
+          {
+            "id": "agropecuario",
+            "nombre": "Apoyo al desarrollo productivo agropecuario",
+            "celda": "G37",
+            "marca": "APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO",
+            "numerales": [],
+            "reglas": [
+              "tipo-agropecuario"
+            ]
+          },
+          {
+            "id": "forestal",
+            "nombre": "Apoyo al desarrollo productivo forestal sostenible",
+            "celda": "G37",
+            "marca": "APOYO AL DESARROLLO PRODUCTIVO FORESTAL SOSTENIBLE",
+            "numerales": [],
+            "reglas": [
+              "tipo-forestal"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tipo",
+        "numeral": "1.04",
+        "pregunta": "¿La cadena productiva que interviene ESTE proyecto es agrícola (un cultivo), pecuaria (una crianza) o forestal?",
+        "pista": "Solo cuenta la cadena productiva del propio proyecto (su nombre, sus metas, su población objetivo), no otras actividades de la zona que el diagnóstico menciona.",
+        "opciones": [
+          {
+            "id": "agricola",
+            "nombre": "Agrícola (cultivos)",
+            "celda": "M57",
+            "marca": "AGRICOLA",
+            "numerales": [
+              "AGR",
+              "AGR.SP",
+              "AGR.CP"
+            ],
+            "reglas": []
+          },
+          {
+            "id": "pecuario",
+            "nombre": "Pecuaria (crianzas)",
+            "celda": "M57",
+            "marca": "PECUARIO",
+            "numerales": [
+              "PEC",
+              "PEC.SP",
+              "PEC.CP"
+            ],
+            "reglas": []
+          },
+          {
+            "id": "forestal",
+            "nombre": "Forestal",
+            "celda": "M57",
+            "marca": "FORESTAL",
+            "numerales": [
+              "FOR",
+              "FOR.SP",
+              "FOR.CP"
+            ],
+            "reglas": []
+          }
+        ]
+      }
+    ],
+    "consulta": "criterios de aplicación de la ficha técnica estándar de apoyo al desarrollo productivo, contenido mínimo, consistencia de la información, módulos demostrativos, estructura de costos, criterios de viabilidad del proyecto de inversión"
+  }
+}

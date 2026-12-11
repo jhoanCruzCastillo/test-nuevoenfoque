@@ -235,6 +235,12 @@ export function validar(campo, valor, cita = '') {
   const v = campo.validacion;
   if (v?.tipo !== 'lista' && esRotulo(campo, valor)) return { ok: false, motivo: 'es el rótulo de la fila o un texto en una columna de cantidad, no un dato' };
   if (v?.tipo === 'lista') {
+    // Casilla (lista VERDADERO / FALSO): la IA a veces devuelve el booleano de JSON (true / false).
+    const logico = typeof valor === 'boolean' ? valor : /^(true|false)$/i.test(String(valor).trim()) ? /^true$/i.test(String(valor).trim()) : null;
+    if (logico !== null) {
+      const casilla = v.valores.find((x) => clave(x) === clave(logico ? 'VERDADERO' : 'FALSO'));
+      if (casilla !== undefined) return { ok: true, valor: casilla };
+    }
     const k = clave(valor);
     const exacto = v.valores.find((x) => clave(x) === k);
     if (exacto !== undefined) return { ok: true, valor: exacto };

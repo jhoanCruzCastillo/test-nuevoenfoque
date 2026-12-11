@@ -91,6 +91,28 @@ export function operandos(f, hoja, ops = '*/') {
   return out;
 }
 
+/**
+ * Celdas cuya fórmula redacta un párrafo con datos de la ficha (plantilla.json → revision.prosa: hojas o rangos
+ * «Hoja!B6:B11»): su texto puede traer palabras de aviso («debemos indicar que…») sin ser un control.
+ * @returns {(hoja: string, celda: string) => boolean}
+ */
+export function enProsa(prosa = []) {
+  const zonas = [].concat(prosa ?? []).map((p) => {
+    const i = String(p).lastIndexOf('!');
+    const hoja = i < 0 ? String(p) : String(p).slice(0, i);
+    const m = i < 0 ? null : /^\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$/.exec(String(p).slice(i + 1).toUpperCase());
+    const n = (l) => [...l].reduce((x, ch) => x * 26 + ch.charCodeAt(0) - 64, 0);
+    return m ? { hoja, c1: n(m[1]), f1: +m[2], c2: n(m[3] ?? m[1]), f2: +(m[4] ?? m[2]) } : { hoja };
+  });
+  if (!zonas.length) return () => false;
+  return (hoja, celda) => {
+    const m = /^([A-Z]+)(\d+)$/.exec(String(celda));
+    const col = m ? [...m[1]].reduce((x, ch) => x * 26 + ch.charCodeAt(0) - 64, 0) : 0;
+    const fila = m ? +m[2] : 0;
+    return zonas.some((z) => z.hoja === hoja && (z.c1 === undefined || (Math.min(z.c1, z.c2) <= col && col <= Math.max(z.c1, z.c2) && Math.min(z.f1, z.f2) <= fila && fila <= Math.max(z.f1, z.f2))));
+  };
+}
+
 /** ¿La fórmula puede escribir un aviso? (un literal que suena a aviso, o "X" frente a "OK"). */
 export function esControl(lits, alertas = null) {
   const t = lits.map((l) => l.trim()).filter(Boolean);
@@ -106,9 +128,11 @@ const posicion = (celda) => {
 /**
  * Arma el mapa a partir de los valores y fórmulas de un libro (el formato en blanco).
  * @param {Map<string, Map<string, any>>} libro  hoja → celdas (ver leerHojas: .formulas, .formula)
- * @param {{ ingreso?: Map<string, any>, alertas?: RegExp | null }} op  ingreso: "hoja!celda" → campo
+ * @param {{ ingreso?: Map<string, any>, alertas?: RegExp | null, prosa?: string[] }} op  ingreso: "hoja!celda" → campo;
+ *        prosa: celdas cuya fórmula redacta un párrafo (no avisan; ver enProsa)
  */
-export function armarMapa(libro, { ingreso = new Map(), alertas = null } = {}) {
+export function armarMapa(libro, { ingreso = new Map(), alertas = null, prosa = [] } = {}) {
+  const redacta = enProsa(prosa);
   const formula = (h, c) => libro.get(h)?.formula?.(c);
 
   // 1. Celdas por las que otra fórmula pregunta con un texto (IF(I6="IOARR";…)).
@@ -134,7 +158,7 @@ export function armarMapa(libro, { ingreso = new Map(), alertas = null } = {}) {
       if (!lits.length) continue;
       const key = `${hoja}!${celda}`;
       // avisa: puede escribir un aviso. decide: elige un texto y otra fórmula pregunta por él.
-      const avisa = esControl(lits, alertas);
+      const avisa = !redacta(hoja, celda) && esControl(lits, alertas);
       const decide = comparadas.has(key) && /\bIF\s*\(/i.test(f);
       if (!avisa && !decide) continue;
       nodos.set(key, {
@@ -306,9 +330,10 @@ export function mapaDe(plantilla, esquema) {
           });
     const extra = plantilla.manifiesto?.revision?.alertas ?? [];
     const alertas = extra.length ? new RegExp(extra.join('|'), 'i') : null;
+    const prosa = plantilla.manifiesto?.revision?.prosa ?? [];
     const p = plantilla.rutaBase
-      ? leerHojas(plantilla.rutaBase, esquema.hojas).then((libro) => armarMapa(libro, { ingreso, alertas }))
-      : Promise.resolve(armarMapa(new Map(), { ingreso, alertas }));
+      ? leerHojas(plantilla.rutaBase, esquema.hojas).then((libro) => armarMapa(libro, { ingreso, alertas, prosa }))
+      : Promise.resolve(armarMapa(new Map(), { ingreso, alertas, prosa }));
     cache.set(plantilla.id, p.catch((e) => {
       console.warn(`[mapa] ${plantilla.id}: ${e.message}`);
       return armarMapa(new Map());

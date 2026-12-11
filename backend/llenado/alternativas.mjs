@@ -109,7 +109,12 @@ export function alternativaDeLinea(texto, cita) {
     if (COMUN.test(clave(lineas[i]))) return 'comun';
     for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
       const l = lineas[j].trim();
-      if (!l || l.length > 120 || !TITULO.test(l)) continue;
+      // Título numerado («8. Alternativa 2») o un subtítulo sin número que nombra una alternativa («Metas físicas de
+      // la alternativa 2»): corto, sin celdas y sin punto final (no es una oración del texto).
+      const subtitulo = l.length <= 80 && !/[\t|]/.test(l) && !/[.;:,]$/.test(l) && alternativaDeTexto(l);
+      // Una fila de cuadro («4<tab>Adquisición<tab>…») no es un título aunque empiece por un número.
+      // Un título numerado puede ser largo («4. Costos de inversión … – Alternativa 1: módulos con riego …»).
+      if (!l || l.length > 200 || l.includes('\t') || !(TITULO.test(l) || subtitulo)) continue;
       if (COMUN.test(clave(l))) return 'comun';
       return alternativaDeTexto(l);
     }

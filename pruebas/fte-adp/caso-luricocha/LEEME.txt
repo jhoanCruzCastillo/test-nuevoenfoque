@@ -1,0 +1,106 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE ADP (no es un documento oficial)
+
+Caso: Palto - Luricocha (gobierno local, Huanta, Ayacucho). Cadena productiva de palto, 240 productores en
+      5 centros poblados, naturaleza MEJORAMIENTO, dos alternativas.
+Plantilla: FTE Apoyo al Desarrollo Productivo Agropecuario (fte-adp). Sube los 8 archivos de esta carpeta (no este
+           LEEME ni esperado.json) a una ficha nueva de ese formato.
+
+Archivos:
+  01 PDF con texto   Resumen ejecutivo: datos generales, localización, problema y causas, medios y acciones,
+                     alternativas, horizonte, resumen de costos, evaluación social, modalidad y marco lógico.
+  02 XLSX            Padrón por centro poblado, registro del Anexo 01, valor neto de la producción (hoja Agricola),
+                     beneficios por año y composición del costo a precios sociales.
+  03 PDF con texto   Oficio de la Agencia Agraria Huanta: suelos, clima, accesibilidad, servicios, recursos, vías.
+  04 DOCX            Brecha, análisis técnico, metas físicas, costos de las dos alternativas, Anexo 02, cronograma
+                     de inversión, plan de implementación y O&M.
+                     OJO: el cronograma de METAS FÍSICAS (% por semestre) está SOLO en una imagen.
+  05 PPTX            Unidad productora (procesos, activos, mantenimiento, producción), oferta optimizada,
+                     matriz de involucrados y riesgos.
+  06 JPG             Foto del cuadro de peligros del área de estudio (el dato SOLO está en la imagen).
+  07 PDF ESCANEADO   Acuerdo de concejo (fuente de financiamiento) y acta de compromiso de O&M (operador, órgano
+                     técnico, recursos, arreglos institucionales). Sin capa de texto.
+  08 TXT             Fe de erratas: temperatura del oficio 03 y personal de O&M del documento 04.
+
+Qué debería llenar (resumen):
+  - Datos generales: GOBIERNO LOCAL, Municipalidad Distrital de Luricocha, Subgerencia de Estudios y Proyectos, Ing. Rosa Elvira Quispe Huamán; tipología agropecuaria; cadena
+    Palto; tipo AGRICOLA; contribución al cierre de brecha 168.
+  - Área de estudio y de influencia: 5 localizaciones (Ayacucho / Huanta / Luricocha / Luricocha, Huayllay, Azangaro, Intay, San Pedro De Pampay);
+    2 suelos, clima, accesibilidad, 3 servicios, 2 recursos, 2 vías; peligros (foto 06).
+  - Unidad productora: Gerencia de Desarrollo Economico / Ayacucho / MUNICIPALIDAD DISTRITAL DE LURICOCHA; 1 localización con coordenadas; 3 procesos; 4 activos;
+    mantenimiento de 2 activos; productores asistidos 2021-2025.
+  - Involucrados: población afectada, población del distrito (5 172) y 4 agentes.
+  - Problema-objetivo: 4 causas directas con sustento y 8 indirectas, efectos, 10 acciones en 7 medios, 2 alternativas
+    con 2 acciones excluyentes, 2 independientes y 6 complementarias.
+  - Horizonte: 2 años de ejecución y 10 de funcionamiento.
+  - Brecha: definición del servicio, supuestos, capacidad actual 60 y optimizada 72.
+  - Análisis técnico: tamaño, localización, 3 tecnologías, medidas de riesgo, resumen de las 2 alternativas y metas
+    (las dos alternativas: 4 de adquisición y 3 de implementación, sin dimensión física).
+  - Gestión: plan de implementación de la alternativa 1 (23 actividades con fechas y órgano), 2 años; modalidad
+    por contrata; operador de O&M y fuente de financiamiento (escaneado 07).
+  - Sostenibilidad: 4 ítems de capacidad institucional (07) y 3 riesgos (05).
+  - Costos: costo unitario directo de las 7 metas de cada alternativa,
+    indirectos por bloque y otros costos de las dos alternativas;
+    O&M sin y con proyecto (10 años); cronograma de inversión y de metas físicas de la alternativa 1 (4 semestres).
+  - Evaluación social: composición del costo de cada
+    acción y factores de corrección de la sierra (0.79 / 0.60 / 0.42 / 0.735); hoja Agricola (sin y con proyecto).
+    Los beneficios directos de los años 1 a 10 (472 320) los calcula la ficha.
+  - Marco lógico (indicador, medio y supuesto del propósito; medio y supuesto del fin), Anexo 01 (un registro)
+    y Anexo 02 (3 componentes, indirectos y otros costos de la alternativa 1).
+
+Conflictos puestos a propósito (deben salir como conflicto, con las dos opciones):
+  1. Altitud promedio: 2 580 msnm en el oficio 03 (SENAMHI) vs 2 640 msnm en el resumen 01 (GPS).
+  2. Población afectada: 960 habitantes en el resumen 01 (INEI) vs 1 008 en el oficio 03 (padrón agrario).
+  3. Productores asistidos en 2025 (año -1): 60 en la presentación 05 (registro de la gerencia) vs
+     64 en el oficio 03 (registro de la Agencia Agraria).
+
+Fe de erratas (vale la corrección, no es conflicto):
+  - Temperatura promedio anual: 17.5 °C (el oficio 03 dice 27.5).
+  - Personal de O&M con proyecto, alternativa 1: S/ 48 000 por año, los 10 años (el documento 04 dice 42 000).
+    El personal SIN proyecto sigue en S/ 30 000.
+
+Trampas:
+  - Contribución al cierre de brecha = 168 (lo incremental), no los 240 productores atendidos ni los 960 habitantes.
+  - Costo unitario DIRECTO en los costos (módulos: 97 200); el cronograma lleva el costo con indirectos
+    (513 000 para los módulos). No poner el costo con indirectos ni el total como costo unitario.
+  - Alternativa 1 vs alternativa 2: módulos a 97 200 vs 115 200 por módulo; capacidad
+    humana a 24 750 vs 27 000. No cruzar los bloques.
+  - Hoja Agricola: producción por PRODUCTOR (4 800 y 5 520 kg), no por hectárea (8 000 y 9 200);
+    nº de productores (240), no de hectáreas (144). Las hojas Pecuaria y Forestal quedan vacías.
+  - Inicio del cronograma de inversión = 01/01/2027 (semestre 1: expediente técnico), no el 01/07/2027 (inicio de la
+    ejecución contractual). Inicio de operaciones = 01/01/2029.
+  - El Anexo 01 admite UN registro: el presidente de la asociación (Teodosio Huamán Ccorahua), no la muestra del padrón.
+  - La alternativa 2 no tiene fechas del plan de implementación ni cronogramas de inversión y de metas: quedan vacíos
+    (no se copian los de la alternativa 1). Sí tiene costos, O&M y su composición de precios sociales.
+  - El medio fundamental 8 no tiene acciones: sus filas quedan vacías. La UP tiene una sola localización.
+  - Los peligros que la foto no lista no se evaluaron; los 240 productores no son la población del distrito (5 172).
+  - Las UIT (1.5 UIT por productor, 675 UIT de tope) son reglas de control, no datos de celdas.
+
+Controles (totales que calcula la ficha):
+  costo total alt. 1 S/ 2,200,000.00 (directo 1 980 000 / indirectos 110 000 / otros 110 000);
+  costo total alt. 2 S/ 2,420,000.00; cronograma de inversión alt. 1 = S/ 2,200,000.00;
+  VAN social alt. 1 S/ 1 101 886 (TIR 20.19 %); alt. 2 S/ 880 944 (TIR 17.09 %).
+  Comprobado llenando la ficha en blanco de la plantilla con lo esperado y recalculándola (clave «final» de
+  esperado.json), para las dos alternativas.
+  Reglas propias del formato que el caso respeta:
+  - El activo «Equipo de asistencia técnica» está repetido en la lista de metas de 8.06 y el formato lo trata como
+    infraestructura (pide metros y no multiplica por la cantidad): por eso el caso usa «Equipo de capacitación».
+  - La ficha de la plataforma deja escribir las metas de la alternativa 2 (8.06) con las mismas listas que la
+    alternativa 1 (el formato oficial las armaba con el texto de 5.03 y una columna vacía, y no calculaba su costo).
+  - Los beneficios directos de 12.01 no se escriben: la ficha los trae de la hoja Agricola.
+
+Verificación del caso:
+  Alternativa 1
+    costo directo 1 980 000 + indirectos 110 000 + otros 110 000 = total 2 200 000 (400 UIT; tope 675 UIT = 3 712 500)
+    estructura 90.0 % / 5.0 % / 5.0 % (regla 90/5/5)
+    módulos demostrativos 486 000 = 22.1 % del costo total (máximo 30 %); 5 módulos en 5 centros poblados (mínimo por CP: 36 productores)
+    costo directo por productor 8 250 = 1.50 UIT (referencia 1.5 UIT)
+    inversión a precios sociales 1 804 183; O&M incremental social 39 230 por año; VAN (8 %) 1 101 886; TIR 20.19 %
+  Alternativa 2
+    costo directo 2 178 000 + indirectos 121 000 + otros 121 000 = total 2 420 000 (440 UIT; tope 675 UIT = 3 712 500)
+    estructura 90.0 % / 5.0 % / 5.0 % (regla 90/5/5)
+    módulos demostrativos 576 000 = 23.8 % del costo total (máximo 30 %); 5 módulos en 5 centros poblados (mínimo por CP: 36 productores)
+    costo directo por productor 9 075 = 1.65 UIT (referencia 1.5 UIT)
+    inversión a precios sociales 1 980 096; O&M incremental social 45 941 por año; VAN (8 %) 880 944; TIR 17.09 %
+  Cronograma financiero alt. 1 por semestre: 45 100, 867 050, 746 400, 541 450 = 2 200 000
+  VNP sin proyecto 1 382 400; con proyecto 1 854 720; beneficio incremental anual 472 320
+  Horizonte: 2 años de ejecución + 10 de funcionamiento = 12

@@ -1110,6 +1110,10 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
 
   /** Agrega una celda a la propuesta si su valor no está ya escrito. */
   function proponer(c, opciones, extra = {}, { ordenar = true } = {}) {
+    // Celda de prosa con encabezado de fábrica (campo con «encabezado»: true; el encabezado es su «ejemplo»): el
+    // texto va debajo del encabezado, en la misma celda, y el encabezado solo cuenta como celda vacía.
+    if (c.encabezado && typeof c.ejemplo === 'string' && c.ejemplo.trim())
+      for (const o of opciones) o.valor = conEncabezado(c.ejemplo, o.valor, c.nombre ?? esquema.nombre(c));
     // Primero la de un archivo que corrige a otros (fe de erratas); luego la de la alternativa del campo; luego la que identifica el documento
     // que se pide o precisa a otra (una mención genérica no la contradice: «Acta de compromiso (archivo 10)»
     // frente a «Acta de Compromiso N.° 018-2026…»); luego la más respaldada; a igual respaldo, la descripción
@@ -1524,6 +1528,20 @@ export function fueraDePeriodos(esquema, campos, actuales) {
       avisos.push(`${campoN.seccion}: el cronograma tiene ${n} periodos y los archivos dan montos en un periodo mayor (${fuera.join(', ')}). No se proponen: revisa en qué periodo van.`);
   }
   return avisos;
+}
+
+/**
+ * «Encabezado\ntexto», sin repetir el encabezado si el texto ya lo trae. Si la IA puso como primera línea el nombre
+ * del campo («Atributo 1 del proyecto\nMejoramiento del…»: el documento no lo dice), esa línea se quita.
+ */
+export function conEncabezado(encabezado, valor, nombre = '') {
+  let texto = String(valor ?? '').trim();
+  if (!texto) return valor;
+  const corto = clave(String(nombre).replace(/\s*\([^)]*\)\s*$/, '')).replace(/[:.]$/, '');
+  const [primera, ...resto] = texto.split('\n');
+  if (corto.length >= 6 && resto.join('').trim() && clave(primera).replace(/[:.]$/, '') === corto) texto = resto.join('\n').trim();
+  const cab = encabezado.trim();
+  return clave(texto).startsWith(clave(cab)) ? texto : `${cab}\n${texto}`;
 }
 
 /**

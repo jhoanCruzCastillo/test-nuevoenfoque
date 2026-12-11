@@ -137,15 +137,25 @@ export async function determinarAlcance({ plantilla, config, actuales, adjuntos,
   });
   const r = jsonDe(texto);
   const porNombre = new Map(pruebas.map((x) => [normal(x.nombre), x]));
+  // La respuesta puede venir como lista o como objeto por id ({"tipologia": {...}}), con el id o el nombre de la
+  // opción, y con «sí» acentuado: se aceptan esas formas, nunca una respuesta sin cita verificada.
+  const lista = (v) =>
+    Array.isArray(v) ? v : v && typeof v === 'object' ? Object.entries(v).map(([k, x]) => (x && typeof x === 'object' ? { id: k, ...x } : { id: k, atiende: x })) : [];
+  const dichos = lista(r.alcance);
   const alcance = config.alcance.map((p) => {
-    const dicho = (Array.isArray(r.alcance) ? r.alcance : []).find((x) => String(x?.id) === p.id);
+    const dicho = dichos.find((x) => String(x?.id) === p.id) ?? dichos.find((x) => clave(x?.id) === clave(p.id));
+    const dichas = lista(dicho?.opciones);
     return {
       id: p.id,
       numeral: p.numeral ?? '',
       resumen: corto(dicho?.resumen, 300),
       opciones: p.opciones.map((o) => {
-        const x = (Array.isArray(dicho?.opciones) ? dicho.opciones : []).find((y) => String(y?.id) === o.id);
-        let atiende = ['si', 'no'].includes(x?.atiende) ? x.atiende : 'sin-datos';
+        const x =
+          dichas.find((y) => String(y?.id) === o.id) ??
+          dichas.find((y) => [clave(o.id), clave(o.nombre)].includes(clave(y?.id)) || (y?.nombre && clave(y.nombre) === clave(o.nombre)));
+        if (dicho && !x) console.warn(`[profundo] alcance ${p.id}.${o.id}: la respuesta no trae esa opción (${corto(JSON.stringify(dicho.opciones ?? null), 200)})`);
+        const dice = clave(x?.atiende);
+        let atiende = dice === 'si' || dice === 'no' ? dice : 'sin-datos';
         const prueba = porNombre.get(normal(x?.archivo));
         // Sin una cita que esté de verdad en el archivo nombrado, no se decide nada.
         if (atiende !== 'sin-datos' && !citaValida(prueba, x?.cita)) {

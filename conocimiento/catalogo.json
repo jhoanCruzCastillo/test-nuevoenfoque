@@ -1,6 +1,6 @@
 {
   "descripcion": "Documentos de referencia para llenar la Ficha Técnica Estándar (FTE) de Educación Básica Regular (EBR) del MINEDU. 'archivo' es la copia local (fuentes/), 'texto' su texto extraído (texto/). 'secciones' son los numerales de la ficha donde más se usa.",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-11",
   "documentos": [
     {
       "id": "formato-fte",
@@ -424,6 +424,120 @@
       "secciones": [
         "A",
         "G"
+      ]
+    },
+    {
+      "id": "adp-formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar para proyectos de inversión de Apoyo al Desarrollo Productivo Agropecuario y Apoyo al Desarrollo Productivo Forestal Sostenible (libro Excel con macros)",
+      "emisor": "MIDAGRI – OPMI",
+      "norma": "R.M. N° 0155-2021-MIDAGRI",
+      "archivo": "fuentes/midagri/1_FORMATO_FTE_ADP_MIDAGRI.xlsm",
+      "texto": null,
+      "uso": "El formato oficial tal como lo publica el MIDAGRI. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-adp/preparar_base.py).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "adp-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar de Apoyo al Desarrollo Productivo Agropecuario / Forestal Sostenible",
+      "emisor": "MIDAGRI – OPMI",
+      "norma": "R.M. N° 0155-2021-MIDAGRI",
+      "archivo": "fuentes/midagri/2_INSTRUCTIVO_FTE_ADP_MIDAGRI.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_ADP_MIDAGRI.txt",
+      "uso": "Cómo se llena cada numeral de la ficha (secciones 1 a 13), criterios de aplicación de la FTE, ejemplos de las hojas de valor neto de la producción.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "adp-aprobacion-fte",
+      "titulo": "Resolución Ministerial que aprueba la Ficha Técnica Estándar de Apoyo al Desarrollo Productivo Agropecuario y Forestal Sostenible y su instructivo",
+      "emisor": "MIDAGRI",
+      "norma": "R.M. N° 0155-2021-MIDAGRI",
+      "archivo": "fuentes/midagri/3_RM_0155-2021-MIDAGRI.pdf",
+      "texto": "texto/3_RM_0155-2021-MIDAGRI.txt",
+      "uso": "Aprobación de la FTE y de su instructivo; ámbito de aplicación. El texto es una transcripción del PDF escaneado.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "adp-webinar-mef-2026",
+      "titulo": "Webinar MEF: proyectos de inversión de Apoyo al Desarrollo Productivo (enero 2026)",
+      "emisor": "MEF – DGPMI",
+      "norma": null,
+      "archivo": "fuentes/midagri/Webinar_MEF_PI_ADP_20260129.pdf",
+      "texto": "texto/Webinar_MEF_PI_ADP_20260129.txt",
+      "uso": "Criterios vigentes para formular proyectos de apoyo al desarrollo productivo: naturaleza (solo mejoramiento), cadena productiva, módulos demostrativos, estructura de costos, errores frecuentes.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "adp-webinar-fte-2023",
+      "titulo": "Webinar: Ficha Técnica Estándar de Apoyo al Desarrollo Productivo Agropecuario y Forestal (mayo 2023)",
+      "emisor": "MEF – DGPMI / MIDAGRI",
+      "norma": null,
+      "archivo": "fuentes/midagri/Webinar_FTE_ADP_20230518.pdf",
+      "texto": "texto/Webinar_FTE_ADP_20230518.txt",
+      "uso": "Recorrido por el llenado de la FTE sección por sección, con ejemplos.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "adp-capacitacion-mef-2022",
+      "titulo": "Capacitación MEF: formulación de proyectos de Apoyo al Desarrollo Productivo (mayo 2022)",
+      "emisor": "MEF – DGPMI",
+      "norma": null,
+      "archivo": "fuentes/midagri/Capacitacion_MEF_ADP_20220503.pdf",
+      "texto": "texto/Capacitacion_MEF_ADP_20220503.txt",
+      "uso": "Conceptos de la tipología: servicio de apoyo al desarrollo productivo, unidad productora, brecha, alternativas.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "adp-niveles-servicio-2026",
+      "titulo": "Niveles de servicio y estándares de calidad del servicio de apoyo al desarrollo productivo agropecuario (2026)",
+      "emisor": "MIDAGRI – OPMI",
+      "norma": null,
+      "archivo": "fuentes/midagri/Niveles_servicio_ADP_agropecuario_2026.pdf",
+      "texto": "texto/Niveles_servicio_ADP_agropecuario_2026.txt",
+      "uso": "Qué servicios comprende la tipología (asistencia técnica, capacitación, módulos demostrativos…), niveles de servicio y estándares que debe cumplir la alternativa.",
+      "secciones": [
+        "1.04",
+        "3.04",
+        "3.05",
+        "7.01",
+        "8.03"
+      ]
+    },
+    {
+      "id": "adp-formato04a-indicador",
+      "titulo": "Formato N° 04-A: indicador de brecha «Porcentaje de productores agropecuarios sin servicio de asistencia técnica»",
+      "emisor": "MIDAGRI – OPMI",
+      "norma": "Formato N° 04-A (Directiva N° 001-2019-EF/63.01)",
+      "archivo": "fuentes/midagri/Formato_04A_indicador_asistencia_tecnica.pdf",
+      "texto": "texto/Formato_04A_indicador_asistencia_tecnica.txt",
+      "uso": "Definición, método de cálculo, fuentes y valores del indicador de brecha al que se alinea el proyecto.",
+      "secciones": [
+        "1.04",
+        "7.02",
+        "7.06"
+      ]
+    },
+    {
+      "id": "adp-indicadores-brecha-2024",
+      "titulo": "Indicadores de brechas de infraestructura o de acceso a servicios del Sector Agrario y de Riego",
+      "emisor": "MIDAGRI",
+      "norma": "R.M. N° 0262-2024-MIDAGRI",
+      "archivo": "fuentes/midagri/RM_0262-2024-MIDAGRI_indicadores_brecha.pdf",
+      "texto": "texto/RM_0262-2024-MIDAGRI_indicadores_brecha.txt",
+      "uso": "Lista vigente de indicadores de brecha del sector: nombre exacto del indicador y del servicio para el numeral 1.04.",
+      "secciones": [
+        "1.04"
       ]
     }
   ],

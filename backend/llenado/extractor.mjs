@@ -66,6 +66,52 @@ export function valorDeColumna(texto, campo, cita, opciones = {}) {
 }
 
 const celdasDeLinea = (l) => String(l ?? '').split(/\||\t/).map((x) => x.trim());
+
+/**
+ * Cuadro del documento con los tipos en COLUMNAS («Acción | Costo | | Insumo no transable | Insumo transable |
+ * Mano de obra calificada …») cuando la ficha los tiene en FILAS («Acción 7 · Mano de obra calificada»). En una
+ * fila con celdas vacías la IA cuenta mal las columnas («Capacidad de articulación | 152000 | | 50% | | 50%»: el
+ * segundo 50 % es de mano de obra calificada y lo puso en combustibles). Devuelve la línea citada (si está una
+ * sola vez en el texto) partida en celdas y el encabezado de su cuadro: la línea con tabulaciones más cercana
+ * encima, en el mismo cuadro (sin una línea en blanco en medio), que tiene al menos tres textos y ninguna cifra.
+ * @returns {{ linea: number, fila: string[], encabezado: string[] } | null}
+ */
+export function filaConEncabezado(texto, cita) {
+  // Las celdas vacías no cuentan: la IA las salta en la cita («Capacidad de articulación | 152000 | 50% | 50%»).
+  const plana = (x) => clave(String(x ?? '').replace(/…$/, '').replace(/[|\t]/g, ' ')).replace(/\s+/g, ' ').trim();
+  const c = plana(cita);
+  if (!texto || c.length < 8 || !/[a-zñ]{3}/.test(c)) return null;
+  const lineas = String(texto).split('\n');
+  const candidatas = [];
+  lineas.forEach((l, i) => {
+    if (l.includes('\t') && plana(l).includes(c)) candidatas.push(i);
+  });
+  // La misma fila en dos cuadros iguales (una por alternativa, con los mismos números): da lo mismo cuál.
+  if (!candidatas.length || candidatas.some((k) => lineas[k] !== lineas[candidatas[0]])) return null;
+  const encabezadoDe = (i) => {
+    for (let j = i - 1; j >= Math.max(0, i - 30) && lineas[j].trim(); j--) {
+      if (!lineas[j].includes('\t')) continue;
+      const enc = celdasDeLinea(lineas[j]);
+      const textos = enc.filter((x) => /[a-zñ]{3}/i.test(x));
+      if (textos.length >= 3 && !enc.some((x) => numeroDeCelda(x.replace(/%$/, '')) !== null)) return enc;
+    }
+    return null;
+  };
+  const encs = candidatas.map(encabezadoDe);
+  // Con varias, los encabezados deben decir lo mismo después de su primera celda («Alternativa 1: acción» / «… 2»).
+  if (!encs[0] || encs.some((e) => !e || e.slice(1).join('\t') !== encs[0].slice(1).join('\t'))) return null;
+  return { linea: candidatas[0], fila: celdasDeLinea(lineas[candidatas[0]]), encabezado: encs[0] };
+}
+
+/** Columna del encabezado que es el rótulo del campo (la última parte de su etiqueta), si es una sola. */
+export function columnaDeRotulo(encabezado, campo) {
+  // Sin signos: el formato marca rótulos con asteriscos («Mano de obra no calificada***»).
+  const solo = (x) => clave(String(x ?? '')).replace(/[^a-z0-9ñ]+/g, ' ').trim();
+  const rotulo = solo(String(campo?.etiqueta ?? '').split(' · ').pop());
+  if ((rotulo.match(/[a-zñ]/g) ?? []).length < 4) return -1;
+  const ks = encabezado.flatMap((x, k) => (solo(x) === rotulo ? [k] : []));
+  return ks.length === 1 ? ks[0] : -1;
+}
 /** «29 952» → 29952; «1,248.50» → 1248.5; lo que no es un número → null. */
 function numeroDeCelda(x) {
   const v = String(x ?? '').replace(/\s/g, '').replace(/,(?=\d{3}(?!\d))/g, '');
@@ -77,6 +123,59 @@ const unidadDe = (t) => {
   const m = /\b(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?)\b/.exec(clave(t));
   return m ? UNIDADES[m[1]] : null;
 };
+
+/**
+ * Monto de un cronograma cuyo tipo de periodo elige la ficha (valorDePeriodo no los toca), cuando la cita de la
+ * IA nombra el periodo («Capacidad humana: Semestre 2 418 000») y es el mismo número de periodo del campo. Se
+ * relee en el documento la fila con ese rótulo, en la columna del encabezado que dice esa misma unidad y número
+ * («Semestre 2»). La IA se saltó el guion del semestre 1 («- | 261 250 | 418 000 | 365 750») y corrió cada monto
+ * un periodo. Devuelve `{ valor }` (número) o `{ vacia: true }` si esa celda es un guion o está vacía; null si no
+ * se puede ubicar sin dudas (rótulo en varios cuadros con montos distintos y ninguno de la alternativa del campo).
+ * @returns {{ valor?: number, vacia?: boolean, columna: string } | null}
+ */
+export function montoDePeriodoCitado(texto, campo, cita) {
+  const col = clave(String(campo?.columna ?? ''));
+  const k = /(?:^|· )periodo (\d{1,2})$/.exec(col)?.[1];
+  const m = /^(.*?[a-zñ].*?):\s*(periodo|ano|mes|trimestre|semestre|bimestre)s?\s+(\d{1,2})\s+-?\d/.exec(clave(cita));
+  if (!texto || !k || !m || m[3] !== k) return null;
+  const [rotulo, unidad] = [m[1].trim(), UNIDADES[m[2]] ?? m[2]];
+  if ((rotulo.match(/[a-zñ]/g) ?? []).length < 3) return null;
+  const alternativa = /alternativa (\d)/.exec(col)?.[1];
+  const lineas = String(texto).split('\n');
+  const esPeriodo = (x) => {
+    const p = /^(periodo|ano|mes|trimestre|semestre|bimestre)s?\s+(\d{1,2})$/.exec(clave(x));
+    return p ? { unidad: UNIDADES[p[1]] ?? p[1], n: p[2] } : null;
+  };
+  const candidatas = [];
+  lineas.forEach((l, i) => {
+    const fila = celdasDeLinea(l);
+    if (fila.length < 3 || clave(fila[0]) !== rotulo) return;
+    for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
+      const enc = celdasDeLinea(lineas[j]);
+      const ps = enc.map(esPeriodo);
+      if (ps.filter(Boolean).length < 2) continue;
+      // El primer encabezado de periodos encima de la fila: si no cuenta en la misma unidad, no se toca.
+      const idx = ps.findIndex((p) => p && p.unidad === unidad && p.n === k);
+      if (idx < 0 || ps.filter((p) => p && p.unidad === unidad && p.n === k).length !== 1 || enc.length !== fila.length) return;
+      const celda = String(fila[idx] ?? '').trim();
+      const titulo = clave(lineas.slice(Math.max(0, j - 4), j).join(' '));
+      const vacia = !celda || /^[-–—]+$/.test(celda);
+      const valor = vacia ? null : numeroDeCelda(celda);
+      if (!vacia && valor === null) return;
+      candidatas.push({ valor, vacia, titulo, columna: enc[idx] });
+      return;
+    }
+  });
+  if (!candidatas.length) return null;
+  const mismo = (a, b) => a.vacia === b.vacia && a.valor === b.valor;
+  let elegida = candidatas.every((c) => mismo(c, candidatas[0])) ? candidatas[0] : null;
+  if (!elegida && alternativa) {
+    const suyas = candidatas.filter((c) => c.titulo.includes(`alternativa ${alternativa}`));
+    if (suyas.length && suyas.every((c) => mismo(c, suyas[0]))) elegida = suyas[0];
+  }
+  if (!elegida) return null;
+  return elegida.vacia ? { vacia: true, columna: elegida.columna } : { valor: elegida.valor, columna: elegida.columna };
+}
 
 /**
  * Columna de un periodo («Periodo 3», «Año 3») en un cuadro por años o periodos. El número sale de la línea del
@@ -993,6 +1092,7 @@ export class Extractor {
     const datos = [];
     const descartados = [];
     const vistos = new Set();
+    const porEncabezado = []; // campos leídos de un cuadro con los tipos en columnas (filaConEncabezado)
     // Celdas de los bloques pedidos. Si la IA escribe una celda de anexo sin el prefijo de hoja ("N12" por
     // "I!N12"), se completa cuando solo un anexo pedido tiene esa celda.
     const pedidos = new Set(numerales.flatMap((b) => (esquema.bloques.get(b) ?? []).map((c) => c.id)));
@@ -1025,6 +1125,36 @@ export class Extractor {
         : null;
       const leido = col && aNumero(d.v) !== col.valor ? col : null;
       if (leido) d = { ...d, v: leido.valor, nota: `${d.nota ? `${d.nota} ` : ''}(columna ${leido.codigo} del cuadro; la lectura decía ${d.v})` };
+      // Monto de un cronograma con el periodo nombrado en la cita: se relee la celda de ese periodo (montoDePeriodoCitado).
+      if (!leido && texto && /^\s*-?[\d\s.,]+\s*$/.test(String(d.v ?? '')) && enMontosDePeriodos(esquema, campo)) {
+        const mp = montoDePeriodoCitado(texto, campo, d.cita);
+        if (mp?.vacia) {
+          descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: `la columna «${mp.columna}» de esa fila del cuadro no tiene monto` });
+          continue;
+        }
+        if (mp && aNumero(d.v) !== mp.valor) d = { ...d, v: mp.valor, nota: `${d.nota ? `${d.nota} ` : ''}(columna «${mp.columna}» del cuadro; la lectura decía ${d.v})` };
+      }
+      // Cuadro con los tipos en columnas (filaConEncabezado): el número va en la columna que nombra el rótulo del
+      // campo; si esa celda está vacía en la fila, el documento no da ese dato. Después se completan con la misma
+      // fila los campos hermanos (mismo bloque de la etiqueta, misma columna de la ficha) que la IA no puso.
+      if (texto && /^\s*-?[\d\s.,]+\s*%?\s*$/.test(String(d.v ?? '')) && campo.validacion?.tipo === 'numero') {
+        const fc = filaConEncabezado(texto, d.cita);
+        const k = fc ? columnaDeRotulo(fc.encabezado, campo) : -1;
+        if (k >= 0) {
+          const celda = fc.fila[k] ?? '';
+          if (!celda) {
+            descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: `la columna «${fc.encabezado[k]}» del cuadro está vacía en esa fila` });
+            // la fila sí está ubicada: sus otros tipos se completan igual
+            if (campo.validacion?.porcentaje) porEncabezado.push({ campo, fc, cita: d.cita, pagina: d.p });
+            continue;
+          }
+          const n = numeroDeCelda(celda.replace(/\s*%$/, ''));
+          const leidoN = aNumero(String(d.v).replace(/\s*%$/, ''));
+          const mismo = n !== null && leidoN !== null && (Math.abs(n - leidoN) < 1e-9 || (/%$/.test(celda) && Math.abs(n / 100 - leidoN) < 1e-9));
+          if (n !== null && !mismo) d = { ...d, v: celda, nota: `${d.nota ? `${d.nota} ` : ''}(columna «${fc.encabezado[k]}» del cuadro; la lectura decía ${d.v})` };
+          if (campo.validacion?.porcentaje) porEncabezado.push({ campo, fc, cita: d.cita, pagina: d.p });
+        }
+      }
       // Opción de la lista copiada a medias porque el documento parte la línea: se completa con el texto.
       const entera = opcionDelTexto(campo, d.v, texto);
       if (entera) d = { ...d, v: entera };
@@ -1056,6 +1186,51 @@ export class Extractor {
           crudo,
         ),
       );
+    }
+
+    // Hermanos de un campo leído de un cuadro con los tipos en columnas: los demás tipos de la misma fila.
+    for (const { campo, fc, cita, pagina } of porEncabezado) {
+      const bloque = String(campo.etiqueta ?? '').split(' · ').slice(0, -1).join(' · ');
+      if (!bloque) continue;
+      for (const h of esquema.campos) {
+        if (vistos.has(h.id) || !pedidos.has(h.id) || h.hoja !== campo.hoja || h.columna !== campo.columna) continue;
+        if (String(h.etiqueta ?? '').split(' · ').slice(0, -1).join(' · ') !== bloque) continue;
+        const k = columnaDeRotulo(fc.encabezado, h);
+        const celda = k >= 0 ? fc.fila[k] ?? '' : '';
+        if (!celda) continue;
+        const r = validar(h, celda, cita);
+        if (!r.ok) continue;
+        vistos.add(h.id);
+        datos.push({ campo: h.id, valor: r.valor, pagina: Number.isInteger(pagina) ? pagina : null, cita: String(cita ?? '').slice(0, 160), nota: `(columna «${fc.encabezado[k]}» de la misma fila del cuadro)` });
+      }
+    }
+
+    // En esas filas, una columna que depende solo del tipo de la fila (el factor de corrección de «Mano de obra no
+    // calificada» es el mismo en todas las acciones): si la IA lo dio en otra fila del mismo tipo y esta fila tiene
+    // su porcentaje, se repite aquí. Solo con un valor único para ese tipo en lo leído.
+    if (porEncabezado.length) {
+      const ultima = (x) => String(x?.etiqueta ?? '').split(' · ').pop();
+      const bloques = new Set(porEncabezado.map(({ campo }) => `${campo.hoja}|${String(campo.etiqueta ?? '').split(' · ').slice(0, -1).join(' · ')}`));
+      const porTipo = new Map(); // columna|rótulo → valores dados
+      for (const x of datos) {
+        const c = esquema.porId.get(x.campo);
+        if (!c || c.validacion?.porcentaje) continue;
+        const k = `${c.hoja}|${c.columna}|${ultima(c)}`;
+        porTipo.set(k, [...(porTipo.get(k) ?? []), x]);
+      }
+      for (const x of [...datos]) {
+        const c = esquema.porId.get(x.campo);
+        if (!c?.validacion?.porcentaje || !bloques.has(`${c.hoja}|${String(c.etiqueta ?? '').split(' · ').slice(0, -1).join(' · ')}`)) continue;
+        for (const g of esquema.campos) {
+          if (g.hoja !== c.hoja || g.fila !== c.fila || g.id === c.id || vistos.has(g.id) || !pedidos.has(g.id)) continue;
+          const dados = porTipo.get(`${g.hoja}|${g.columna}|${ultima(g)}`) ?? [];
+          if (!dados.length || new Set(dados.map((y) => String(y.valor))).size !== 1) continue;
+          const r = validar(g, dados[0].valor, dados[0].cita);
+          if (!r.ok) continue;
+          vistos.add(g.id);
+          datos.push({ campo: g.id, valor: r.valor, pagina: dados[0].pagina ?? null, cita: dados[0].cita, nota: `(el mismo valor que ${dados[0].campo}: depende solo del tipo de la fila)` });
+        }
+      }
     }
 
     // Filas de tablas: cada valor se valida contra la regla de su columna; la fila se queda si tiene

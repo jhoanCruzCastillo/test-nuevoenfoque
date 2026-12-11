@@ -10,6 +10,10 @@ import { adjuntoSinDecir, armarPropuesta, copiasEntreGrupos, agruparPeriodos, gu
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { alternativaDe, alternativaDeLinea, dicenUnaSola, mismaLineaEnDosAlternativas, parDeLaAlternativa1, retoqueDeLaAlternativa1 } from '../../backend/llenado/alternativas.mjs';
 import { negativoPorAusencia } from '../../backend/llenado/valores.mjs';
+import { controlesDelFormato } from '../../backend/llenado/revision.mjs';
+import { enProsa } from '../../backend/llenado/mapa.mjs';
+import { conEncabezado } from '../../backend/llenado/propuesta.mjs';
+import { filaConEncabezado, columnaDeRotulo, montoDePeriodoCitado } from '../../backend/llenado/extractor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const log = console.log;
@@ -968,6 +972,91 @@ log('\ndato sin cita ni nota');
     actuales: new Map(),
   });
   igual('sin cita ni nota no va; con nota o con cita, sí', p.campos.map((c) => c.id).sort(), ['G434', 'O308']);
+}
+
+log('\ncasillas, párrafos del formato y hojas omitidas');
+{
+  const casilla = { etiqueta: 'Por contrata — casilla', validacion: { tipo: 'lista', valores: ['VERDADERO', 'FALSO'] } };
+  igual('el booleano de JSON vale en una casilla (true → VERDADERO)', validar(casilla, true), { ok: true, valor: 'VERDADERO' });
+  igual('false → FALSO', validar(casilla, false), { ok: true, valor: 'FALSO' });
+  igual('«true» escrito como texto también', validar(casilla, 'true').valor, 'VERDADERO');
+  igual('un booleano no vale en una lista sin VERDADERO/FALSO', validar({ etiqueta: 'x', validacion: { tipo: 'lista', valores: ['Sí', 'No'] } }, true).ok, false);
+  // Un párrafo que arma el formato con datos de la ficha («… debemos indicar que …») no es un aviso.
+  const hoja = new Map([['B9', '4. Los costos … debemos indicar que la alternativa es rentable'], ['C3', 'CORREGIR GG']]);
+  hoja.formulas = ['B9', 'C3'];
+  hoja.formula = (c) => ({ B9: '"4. Los costos … debemos indicar que "&D9', C3: 'IF(D3>1,"CORREGIR GG","OK")' })[c];
+  const leer = (prosa) =>
+    controlesDelFormato({ actuales: new Map([['CONCLUSIONES', hoja]]), enBase: () => '', ocultas: new Map(), hojas: ['CONCLUSIONES'], prosa }).map((a) => a.celda).sort();
+  igual('sin «prosa», el párrafo sale como aviso (el caso que se corrige)', leer([]), ['B9', 'C3']);
+  igual('con «prosa» (rango), solo queda el control de verdad', leer(['CONCLUSIONES!B6:B11']), ['C3']);
+  igual('«prosa» de otra hoja no lo excluye', leer(['OTRA!B6:B11']), ['B9', 'C3']);
+  igual('«prosa» con la hoja entera', leer(['CONCLUSIONES']), []);
+  igual('enProsa: celda dentro y fuera del rango', [enProsa(['CONCLUSIONES!B6:B11'])('CONCLUSIONES', 'B11'), enProsa(['CONCLUSIONES!B6:B11'])('CONCLUSIONES', 'B12')], [true, false]);
+  // Celda de prosa con encabezado de fábrica: el texto va debajo, sin repetir el encabezado.
+  igual('encabezado + salto de línea + texto', conEncabezado('Otros aspectos:', 'El terreno está saneado.'), 'Otros aspectos:\nEl terreno está saneado.');
+  igual('si el texto ya trae el encabezado, no se repite', conEncabezado('Otros aspectos:', 'Otros aspectos: el terreno está saneado.'), 'Otros aspectos: el terreno está saneado.');
+  const nombreAtr = 'Atributo 1 del proyecto (escribe debajo del encabezado que trae la celda)';
+  igual('la IA antepuso el nombre del campo: se quita', conEncabezado('7. Atributo 1: alineado al cierre de brechas.', 'Atributo 1 del proyecto\nMejora el servicio.', nombreAtr), '7. Atributo 1: alineado al cierre de brechas.\nMejora el servicio.');
+  igual('una primera línea que no es el nombre se queda', conEncabezado('7. Atributo 1:', 'Cadena del palto\nMejora el servicio.', nombreAtr), '7. Atributo 1:\nCadena del palto\nMejora el servicio.');
+  igual('si solo trae el nombre, no se borra todo', conEncabezado('7. Atributo 1:', 'Atributo 1 del proyecto', nombreAtr), '7. Atributo 1:\nAtributo 1 del proyecto');
+  // Una hoja anexa omitida (un protocolo que llena quien evalúa) no entra al esquema de llenado.
+  for (const plantilla of registro.plantillas.values()) {
+    const omitir = plantilla.manifiesto.llenado?.omitir ?? [];
+    const esquema = await esquemaListo(plantilla);
+    const hojas = (plantilla.anexos?.hojas ?? []).filter((h) => omitir.includes(h.codigo));
+    for (const h of hojas) igual(`${plantilla.id}: la hoja omitida ${h.codigo} no tiene campos en el esquema`, [...esquema.porId.keys()].filter((id) => id.startsWith(`${h.codigo}!`)).length, 0);
+  }
+}
+
+log('\ncuadros con los tipos en columnas y subtítulos de alternativa');
+{
+  const texto = [
+    'Composición porcentual del costo',
+    '',
+    'Alternativa 1: acción\tCosto (S/)\t\tInsumo no transable\tInsumo transable\tMano de obra calificada\tMano de obra semicalificada\tMano de obra no calificada\tCombustibles',
+    'Módulos demostrativos\t513000\t\t55%\t15%\t10%\t\t20%',
+    'Capacidad de articulación\t152000\t\t50%\t\t50%',
+    '',
+    'Alternativa 2: acción\tCosto (S/)\t\tInsumo no transable\tInsumo transable\tMano de obra calificada\tMano de obra semicalificada\tMano de obra no calificada\tCombustibles',
+    'Capacidad de articulación\t171000\t\t50%\t\t50%',
+  ].join('\n');
+  const fc = filaConEncabezado(texto, 'Capacidad de articulación 152000 50% 50%');
+  igual('la fila citada (con espacios en vez de tabulaciones) y su encabezado', [fc?.linea, fc?.encabezado[5]], [4, 'Mano de obra calificada']);
+  const campo = (rotulo) => ({ etiqueta: `Acción 7 (la 7.ª acción con costo de 11.01) · ${rotulo}` });
+  igual('el rótulo del campo es una columna del encabezado', columnaDeRotulo(fc.encabezado, campo('Mano de obra calificada')), 5);
+  igual('rótulo con asteriscos del formato', columnaDeRotulo(fc.encabezado, campo('Mano de obra no calificada***')), 7);
+  igual('«Insumo transable» no es «Insumo no transable»', columnaDeRotulo(fc.encabezado, campo('Insumo transable')), 4);
+  igual('la celda de combustibles está vacía en esa fila', fc.fila[columnaDeRotulo(fc.encabezado, campo('Combustibles'))] ?? '', '');
+  igual('cita con «|» y sin las celdas vacías', filaConEncabezado(texto, 'Capacidad de articulación | 152000 | 50% | 50%')?.linea, 4);
+  igual('cita que está en las dos alternativas: no se sabe la fila', filaConEncabezado(texto, 'Capacidad de articulación'), null);
+  igual('la misma fila con los mismos números en los dos cuadros: vale la primera', filaConEncabezado(texto.replace('171000', '152000'), 'Capacidad de articulación 152000 50% 50%')?.linea, 4);
+  // Subtítulo sin número que nombra la alternativa, sobre un cuadro repetido.
+  const metas = ['3. Metas físicas de la alternativa 1', '1\tAdquisición\tMódulos demostrativos\t5', 'Metas físicas de la alternativa 2', 'La alternativa 2 tiene las mismas metas.', '1\tAdquisición\tMódulos demostrativos con microaspersión\t5'].join('\n');
+  igual('subtítulo sin número: la línea es de la alternativa 2', alternativaDeLinea(metas, 'Módulos demostrativos con microaspersión'), 2);
+  igual('un título numerado largo manda sobre un subtítulo anterior', alternativaDeLinea(['Metas de la alternativa 2', '1\tMódulos', '4. Costos de inversión a precios de mercado – Alternativa 1: módulos demostrativos con riego por goteo y escuelas de campo', 'Equipo de capacitación\t6\t18 000'].join('\n'), 'Equipo de capacitación 6 18 000'.replace(/ (?=6|18)/, '\t')), 1);
+  igual('una oración que nombra la alternativa no es un título', alternativaDeLinea(['3. Metas de la alternativa 1', 'Se compara con la alternativa 2.', 'Equipo de capacitación 6'].join('\n'), 'Equipo de capacitación 6'), 1);
+}
+{
+  // Cronograma con guion en el semestre 1: la IA corrió los montos un periodo, pero la cita nombra el semestre.
+  const texto = [
+    '7. Cronograma de inversión de la alternativa 1',
+    'Acción (activo)\tSemestre 1\tSemestre 2\tSemestre 3\tSemestre 4\tTotal (S/)',
+    'Módulos demostrativos\t-\t359 100\t153 900\t-\t513 000',
+    'Capacidad humana\t-\t261 250\t418 000\t365 750\t1 045 000',
+    '',
+    '8. Cronograma de inversión de la alternativa 2',
+    'Acción (activo)\tSemestre 1\tSemestre 2\tSemestre 3\tSemestre 4\tTotal (S/)',
+    'Capacidad humana\t-\t300 000\t440 000\t400 000\t1 140 000',
+  ].join('\n');
+  const campo = (alt, p) => ({ columna: `Cronograma de inversión, monto en soles · alternativa ${alt} · Periodo ${p}` });
+  igual('«Semestre 2 418 000» en el periodo 2: va el 261 250 del documento', montoDePeriodoCitado(texto, campo(1, 2), 'Capacidad humana: Semestre 2 418 000')?.valor, 261250);
+  igual('la alternativa 2 lee su propio cuadro', montoDePeriodoCitado(texto, campo(2, 2), 'Capacidad humana: Semestre 2 261 250')?.valor, 300000);
+  igual('semestre con guion: no hay monto', montoDePeriodoCitado(texto, campo(1, 1), 'Capacidad humana: Semestre 1 261 250')?.vacia, true);
+  igual('la cita nombra otro periodo que el del campo: no se toca', montoDePeriodoCitado(texto, campo(1, 3), 'Capacidad humana: Semestre 2 261 250'), null);
+  igual('sin el periodo en la cita: no se toca', montoDePeriodoCitado(texto, campo(1, 2), 'Capacidad humana: 418 000'), null);
+  igual('el documento cuenta en otra unidad: no se toca', montoDePeriodoCitado(texto.replace(/Semestre/g, 'Trimestre'), campo(1, 2), 'Capacidad humana: Semestre 2 418 000'), null);
+  igual('rótulo en dos cuadros sin la alternativa en el campo: no se toca', montoDePeriodoCitado(texto, { columna: 'Cronograma · Periodo 2' }, 'Capacidad humana: Semestre 2 418 000'), null);
+  igual('fila que está en un solo cuadro', montoDePeriodoCitado(texto, { columna: 'Cronograma · Periodo 3' }, 'Módulos demostrativos: Semestre 3 359 100')?.valor, 153900);
 }
 
 log(`\n${ok}/${ok + mal}`);

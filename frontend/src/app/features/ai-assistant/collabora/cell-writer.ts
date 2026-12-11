@@ -20,8 +20,13 @@ export function cellRef(hoja: string, celda: string): string {
   return `$${h}.$${m[1]}$${m[2]}`;
 }
 
+/** Un número decimal escrito como texto con punto: "0.735", las opciones de una lista de factores. */
+const DECIMAL_CON_PUNTO = /^-?\d+\.\d+$/;
+
 /**
  * Texto que se teclea en la celda: números con el separador del idioma; "080608" sigue siendo texto.
+ * Un decimal que llega como texto ("0.735", opción de una lista) también va con el separador del idioma
+ * y sus mismos decimales: tecleado tal cual, una hoja en español toma el punto por separador de miles (735).
  * En una celda con formato Texto no se antepone el apóstrofo: Calc lo guardaría como parte del valor.
  */
 export function cellText(valor: string | number, locale: string, texto = false): string {
@@ -30,6 +35,14 @@ export function cellText(valor: string | number, locale: string, texto = false):
     return new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 10 }).format(
       valor,
     );
+  }
+  if (DECIMAL_CON_PUNTO.test(valor)) {
+    const decimales = valor.length - valor.indexOf('.') - 1;
+    return new Intl.NumberFormat(locale, {
+      useGrouping: false,
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales,
+    }).format(Number(valor));
   }
   return /^0\d+$/.test(valor) || valor.startsWith('=') ? `'${valor}` : valor;
 }

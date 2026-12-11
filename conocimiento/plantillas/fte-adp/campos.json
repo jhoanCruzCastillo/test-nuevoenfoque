@@ -1,0 +1,146 @@
+[
+ {
+  "celda": "R17",
+  "rango": "R17:AA17",
+  "fila": 17,
+  "col": 18,
+  "filaFin": 17,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Nivel de gobierno",
+  "columna": "",
+  "fila_texto": "Nivel de gobierno",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "GOBIERNO NACIONAL",
+    "GOBIERNO REGIONAL",
+    "GOBIERNO LOCAL"
+   ]
+  },
+  "id": "R17"
+ },
+ {
+  "celda": "R19",
+  "rango": "R19:AA19",
+  "fila": 19,
+  "col": 18,
+  "filaFin": 19,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Entidad",
+  "columna": "",
+  "fila_texto": "Entidad",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "R19"
+ },
+ {
+  "celda": "R21",
+  "rango": "R21:AA21",
+  "fila": 21,
+  "col": 18,
+  "filaFin": 21,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Nombre de la UF: (Nombre de la Unidad Orgánica a la que pertenece la UF)",
+  "columna": "",
+  "fila_texto": "Nombre de la UF: (Nombre de la Unidad Orgánica a la que pertenece la UF)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "R21"
+ },
+ {
+  "celda": "R23",
+  "rango": "R23:AA23",
+  "fila": 23,
+  "col": 18,
+  "filaFin": 23,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Responsable de la UF",
+  "columna": "",
+  "fila_texto": "Responsable de la UF",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "R23"
+ },
+ {
+  "celda": "G37",
+  "rango": "G37:U37",
+  "fila": 37,
+  "col": 7,
+  "filaFin": 37,
+  "colFin": 21,
+  "seccion": "1.02",
+  "etiqueta": "Tipología de proyecto",
+  "columna": "Tipología (de ella salen el servicio, el indicador de brecha y el nombre del proyecto)",
+  "fila_texto": "Tipología de proyecto",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO",
+    "APOYO AL DESARROLLO PRODUCTIVO FORESTAL SOSTENIBLE"
+   ]
+  },
+  "id": "G37"
+ },
+ {
+  "celda": "P44",
+  "rango": "P44:U44",
+  "fila": 44,
+  "col": 16,
+  "filaFin": 44,
+  "colFin": 21,
+  "seccion": "1.03",
+  "etiqueta": "Nombre del proyecto · cadena productiva",
+  "columna": "Cadena productiva (el cultivo, la crianza o la especie forestal; el formato arma con ella el nombre: «Mejoramiento · servicio de … · cadena productiva · localización»)",
+  "fila_texto": "Nombre del proyecto · cadena productiva",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "P44"
+ },
+ {
+  "celda": "M57",
+  "rango": "M57:T57",
+  "fila": 57,
+  "col": 13,
+  "filaFin": 57,
+  "colFin": 20,
+  "seccion": "1.04",
+  "etiqueta": "Tipo de proyecto que se formula",
+  "columna": "Tipo de proyecto (AGRICOLA o PECUARIO en la tipología agropecuaria; FORESTAL en la forestal)",
+  "fila_texto": "Tipo de proyecto que se formula",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "AGRICOLA",
+    "PECUARIO",
+    "FORESTAL"
+   ],
+   "ayuda": "las opciones que ofrece la celda dependen de lo elegido antes en la misma fila o numeral"
+  },
+  "id": "M57"
+ },
+ {
+  "celda": "M59",
+  "rango": "M59:AA59",
+  "fila": 59,
+  "col": 13,
+  "filaFin": 59,
+  "colFin": 27,
+  "seccion": "1.04",
+  "etiqueta": "Contribución al cierre de brecha",
+  "columna": "Valor (cantidad de la unidad de medida del indicador: productores asistidos o hectáreas)",
+  "fila_texto": "Contribución al cierre de brecha",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "M59"
+ }
+]

@@ -9,7 +9,8 @@
 // propuesta las ubica en las primeras filas libres (ver propuesta.mjs).
 //
 // Opciones de la plantilla (plantilla.json → "llenado"):
-//   omitir:   numerales que no se extraen de documentos (ej. firmas)
+//   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
+//             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
 //             (ej. el código de local, que alimenta las fórmulas del padrón)
 //   notas:    aclaraciones por celda para la IA ({ "H100": "código de local de 6 dígitos…" })
@@ -155,8 +156,11 @@ export class Esquema {
       this.hojas.push(h.hoja);
       this.titulos.set(h.codigo, h.titulo);
       for (const b of h.bloques) this.titulos.set(b.id, b.titulo);
+      // Una hoja omitida (o un numeral suyo) no entra al llenado: ni se le pide a la IA ni se propone.
+      if (omitido(h.codigo)) continue;
       agregar(h.codigo, null);
       for (const c of h.campos) {
+        if (omitido(c.seccion)) continue;
         agregar(bloqueDe(c.seccion, h.codigo), c);
         anexos.push(c);
       }

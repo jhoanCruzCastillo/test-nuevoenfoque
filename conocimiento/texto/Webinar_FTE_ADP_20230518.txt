@@ -1,0 +1,1358 @@
+Webinar
+
+Ficha Técnica Estándar para la formulación y evaluación de
+proyectos de inversión de apoyo al desarrollo productivo
+agropecuario y apoyo al desarrollo productivo forestal
+sostenible
+
+                                                                     Dirección de Política y Estrategias de la Inversión Pública
+
+                                                       Dirección General de Programación Multianual de Inversiones
+                                                                       Ministerio de Economía y Finanzas
+Objetivo
+
+  Orientar a las Unidades Formuladoras de las entidades de los tres niveles de gobierno en el
+  uso y aplicación de la Ficha Técnica Estándar (FTE) para proyectos de inversión de apoyo al
+  desarrollo productivo agropecuario y apoyo al desarrollo productivo forestal sostenible
+FICHA TÉCNICA ESTANDAR
+ PARA LA FORMULACIÓN Y
+EVALUACIÓN DE APOYO AL
+DESARROLLO PRODUCTIVO
+
+       AGROPECUARIO Y
+   FORESTAL SOSTENIBLE
+
+                      OPMI - MIDAGRI
+    AGENDA
+
+1. ASPECTOS CONCEPTUALES DE LA TIPOLOGIA APOYO AL
+    DESARROLLO PRODUCTIVO
+
+2. FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE
+   APUNTES
+CONCEPTUALES
+• CONSIDERACIONES
+
+      Aprobado por la RM Nº 0155 – 2021 - MIDAGRI
+  • CONSIDERACIONES
+
+1. De acuerdo a la Directiva Nº 001-2019-EF/63.01, un proyecto de inversión corresponde a intervenciones
+      temporales que se financian, total o parcialmente, con recursos públicos, destinadas a la formación de
+      capital físico, humano, institucional, intelectual y/o natural, que tenga como propósito crear, ampliar, mejorar
+      o recuperar la capacidad de producción de bienes y/o servicios.
+
+2. Según la Ley N° 28846 – Ley para el Fortalecimiento de las Cadenas Productivas y Conglomerados, se
+      define como Cadena Productiva al sistema que agrupa a los actores económicos interrelacionados por el
+      mercado y que participan articuladamente en actividades que generan valor, alrededor de un bien o servicio,
+      en las fases de provisión de insumos, producción, conservación, transformación, industrialización,
+      comercialización y el consumo final en los mercados internos y externos.
+
+3. Respecto a los proyectos de inversión se deberá considerar lo siguiente:
+      a) Su ejecución puede realizarse en más de un año fiscal.
+      b) No son proyectos de inversión las IOARR, así como las intervenciones que constituyen gastos de
+            operación y mantenimiento
+
+4. La presente Ficha Técnica Estándar (FTE) se utiliza cuando una iniciativa de inversión cumple con lo
+      establecido en la Directiva Nº 001-2019-EF/63.01, y cuyo monto de inversión, a precios de mercado, sean
+      iguales o menores 3,022,200 soles UIT (675 UIT).
+ • CONSIDERACIONES
+
+5. La población objetivo de esta tipología de proyecto se caracteriza por corresponder al segmento denominado
+      agricultura familiar intermedia, la cual se caracteriza por una mayor dependencia de la producción propia,
+      mayor accesibilidad a tierras de mejores recursos, satisfaciendo los requerimientos de la producción agraria
+      familiar. También se tomará en cuenta aquellos agricultores promisorios que están en la segmentación de
+      subsistencia(caracterizados principalmente por el predominante uso de la fuerza de trabajo familiar, el acceso
+      limitado a los recursos tierra, agua y capital, la estrategia de supervivencia de ingresos múltiples y por su
+      heterogeneidad),de modo que puedan contar con oportunidades de acceso a mercados locales que les
+      permita diversificar sus ingresos económicos; así como mejorar su acceso a la seguridad alimentaria.
+
+6. El servicio de apoyo al desarrollo productivo agropecuario, consiste en la provisión de servicios especializados,
+    orientados a atender la demanda de los productores rurales y urbanos mediante:
+      • Capacitación a productores agropecuarios
+      • Asistencia técnica a productores agropecuarios
+      • Gestión del conocimiento, solo se debe considerar equipamiento estratégico para las UP (Dirección
+         Regional Agraria - DRA y Agencias Agrarias - AA, AGRORURAL, Proyectos Especiales, SERFOR, INIA,
+         SENASA).
+
+7. Servicio de apoyo al desarrollo productivo. Esta referido a la provisión de servicios públicos para fortalecer sus
+    capacidades técnicas de producción, procesos, comercialización y gestión empresarial que les permitan
+    generar niveles de producción crecientes y sostenibles, con valor agregado y diversificando con distintos
+    productos y nivel de procesamiento, a fin de insertarse eficiente y competitivamente al mercado.
+
+1. Estrategia Nacional de Agricultura Familiar 2015 – 2021- FAO - Ministerio de Agricultura y Riego 2015
+• CONSIDERACIONES
+
+                       Acceso a
+                   financiamiento
+
+                                     Infraestructura productiva
+
+Productores se       Paquetes        Equipamiento adecuado
+  insertan al      tecnológicos         Insumo de calidad
+   mercado          adecuados            Capacidad técnica
+
+                   Conectividad con      Información de mercado
+                      el mercado
+                                     Infraestructura y activos para la
+                                     distribución y comercialización
+
+                                           Capacidad asociativa
+
+                                     Gestión del negocio
+
+Fuente: ANEXO 01 LINEAMIENTOS BÁSICOS PARA LA FORMULACIÓN DE PROYECTOS DE INVERSIÓN PÚBLICA DE APOYO AL DESARROLLO PRODUCTIVO
+• CONSIDERACIONES
+
+8. Servicios específicos brindados a productores agropecuarios, entre los servicios específicos que se
+      brindan mediante esta tipología de proyecto tenemos los siguientes: a) Asistencia técnica , b) Capacitación
+      o entrenamiento, c) Gestión del conocimiento
+
+9. Para esta tipología de proyectos la inversión efectiva y costo directo al productor está estimado en 1.5 UIT
+      (costo directo del PI correspondiente a sus componentes), el cual está establecida en las capacitaciones,
+      asistencia técnica y activos comunes.
+
+10. Para la elaboración de esta ficha se ha tomado en cuenta el Anexo Nº 9: Lineamientos para la
+      estandarización de proyectos de inversión.
+
+11. La información a emplearse para el desarrollo de la FTE es de fuente secundaria (INEI, FAO, EICA,
+      CENAGRO, Portal web de DRA, Costos por Ha - portal DRA - Cantidad de productores - Nivel
+      socioeconómico de los productores -SIRTOD), base de datos disponibles, registros administrativos,
+      publicaciones especializadas, juicio de expertos, información sobre la formulación y ejecución de proyectos
+      similares, etc.), complementándose con fuente primaria (estudios técnicos preliminares, trabajo de campo,
+      etc.) en las variables que correspondan
+
+12. La información a consignar en la FTE corresponde a proyectos de inversión pública de la tipología de
+      apoyo al desarrollo productivo agropecuario y apoyo al desarrollo productivo forestal sostenible
+
+13. Con fines de mejorar las condiciones de productividad de los cultivos y crianzas el MIDAGRI a través de
+    una Resolución Ministerial dará las pautas y procedimientos para el uso y la afectación presupuestal para la
+    compra de insumos, por ejemplo, semillas.
+• SERVICIO DE ADP
+
+   • Consiste en el asesoramiento o consejo técnico proporcionado
+      al productor agropecuario (agrícola, pecuario) y forestal,
+      sobre la provisión de servicios públicos para fortalecer sus
+      capacidades técnicas de producción, procesos,
+      comercialización y gestión empresarial que les permitan
+      generar niveles de producción crecientes y sostenibles, con
+      valor agregado y diversificando con distintos productos y nivel
+      de procesamiento, a fin de insertarse eficiente y
+      competitivamente al mercado.
+• UNIDAD PRODUCTORA
+
+  o La unidad productora para la tipología de ADP – Agropecuario lo constituye las dependencias e
+      instituciones públicas de los tres niveles de gobierno (Sector MIDAGRI, Gobierno Regional y
+      Gobiernos Locales), que cuenten con las competencias para proveer el servicio de apoyo
+      productivo agropecuario (asistencia técnica y capacitación). Entre las UP vinculadas a este servicio
+      se puede citar:
+       a) Gobiernos Nacionales:
+            o UEI de las Sedes Desconcentradas de los programas y proyectos especiales del Ministerio
+               de Desarrollo Agrario y Riego (MIDAGRI)
+            o UEI de los Organismo Públicos adscritos al MIDAGRI (INIA, SENASA,SSE)
+
+       b) Gobiernos Regionales:
+            o Direcciones Regionales de Agencias Agrarias (DRAA)
+            o Agencias Agrarias (AA)
+
+       c) Gobiernos Locales:
+            o Gerencia de Desarrollo Económico (GDE)
+• UNIDAD PRODUCTORA
+
+            Dirección Regional Agraria (DRA) y Agencias Agrarias
+            • La Dirección Regional de Agricultura es un Órgano Desconcentrado del Gobierno Regional que promueve las actividades
+
+              productivas agrarias en el ámbito regional y depende técnica y funcionalmente de Ministerio de Agricultura
+
+            INIA
+            • Es un organismo del estado peruano creado en 1978 dedicado a la innovación agraria. Contribuye al crecimiento económico
+
+              equitativo, competitivo y sostenible a través de la provisión de servicios especializados en materia agrícola
+
+            SENASA
+            • Protege al país del ingreso de plagas y enfermedades, para preservar la riqueza agrícola y ganadera; permitiendo que
+
+              consumidores peruanos y del mundo puedan disfrutar de alimentos sanos e inocuos.
+
+            GOBIERNOS LOCALES
+            • Son entidades básicas de la organización territorial del Estado y canal inmediato de participación vecinal en los asuntos
+
+              públicos, que institucionaliza y gestiona con autonomía los intereses propios de las correspondientes colectividades.
+
+            AGRORURAL
+            • Es una unidad ejecutora adscrita al Viceministerio de Desarrollo e Infraestructura Agraria y Riego, que tiene por finalidad
+
+              promover el desarrollo agrario rural, a través del financiamiento de proyectos de inversión pública en zonas rurales de menor
+              grado de desarrollo económico.
+
+            Sierra y Selva Exportadora -SSE
+            • Es un organismo público adscrito al MIDAGRI que buscar impulsar la actividad económica de las zonas rurales de la sierra y
+
+              selva de nuestro país para lograr el acceso de los pequeños y medianos productores organizados a los mercados de manera
+              sostenible y competitiva.
+• UNIDAD PRODUCTORA
+
+ o Por otro lado, La tipología de ADP – Forestal Sostenible lo constituye las dependencias e
+     instituciones públicas de los tres niveles de gobierno (Sector MIDAGRI, Gobierno
+     Regional), que cuenten con las competencias para proveer el servicio de apoyo
+     productivo forestal sostenible (asistencia técnica y capacitación). Entre las UP vinculadas
+     a este servicio se puede citar:
+
+      a) Gobiernos Nacionales:
+           o UEI de los Organismo Públicos adscritos al MIDAGRI (SERFOR)
+
+      b) Gobiernos Regionales:
+           o Direcciones Regionales forestal
+• UNIDAD PRODUCTORA
+
+               SERFOR
+
+               • Es la Autoridad Nacional Forestal y de Fauna Silvestre y tiene como función principal promover
+                 la gestión sostenible de la flora y fauna silvestre del país.
+
+               Dirección Regional Forestal
+
+               • La Gerencia Regional Forestal y de Fauna Silvestre, es el órgano de línea de segundo nivel
+                 organizacional del Gobierno Regional encargada de definir las políticas, organizar, dirigir,
+                 controlar, fiscalizar, regular y ejercer las funciones en materia de recursos forestales y de fauna
+                 silvestre
+• PROCESOS DEL SERVICIO
+
+1                                                2                                                 3
+
+Asistencia técnica a productores                 Capacitación a productores                        Gestión del conocimiento
+
+La asistencia técnica es un proceso              Mediante la capacitación a los productores se     La gestión del conocimiento orientada a la agricultura
+fundamental para el desarrollo sostenible de     desarrolla la transferencia de conocimientos en   implica la optimización de los resultados obtenidos a
+las actividades productivas de los productores   tecnologías y técnicas adecuadas para fortalecer   todos los esfuerzos que las productores dedicadas a
+agrícolas, pecuarios y forestales, pues permite  sus capacidades técnica productivas, lo cual      este rubro llevan a cabo para mejorar su desempeño,
+un acompañamiento integral a los productores,    permitirá mejoras de los procesos productivos,    ya sea al adquirir nuevos conocimientos, aumentar la
+facilitando el incremento en sus índices de      una gestión eficiente del predio y acceso al       productividad, organizar de forma más eficiente las
+productividad y competitividad, para elevar la   mercado.                                           labores agrarias, el cual permitirá retroalimentar las
+competitividad y mejora la calidad de vida de                                                      medidas que promoverá y también aportar evidencias
+los productores.                                                                                   sobre su efectividad, con el objetivo de fortalecer las
+                                                                                                   capacidades de los productores que identificaran con
+
+                                                                                                            certeza la ciencia detrás de la práctica
+• ACTIVOS
+
+           Asistencia técnica a productores                                                        UNIDADES PRODUCTORAS
+                                                                                                   • Sector MIDAGRI, Gobierno Regional y
+           Equipo de asistencia técnica 1/
+           Módulos demostrativos                                                                      Gobiernos Locales
+                                                                                                   • Sedes desconcentradas de los programas
+                                          Capacitación a productores
+                                                                                                      y proyectos especiales del Ministerio de
+                                                            • Empacadora                              Desarrollo Agrario y Riego
+                                                            • Viveros comunales                    • Organismos Públicos adscritos al
+                                                            • Equipos para beneficio de ganado        MIDAGRI (INIA, SENASA,SSE)
+                                                            • Cercos                               • Las Direcciones Regionales Agrarias
+                                                            • Pediluvios                              (DRA) y Agencias Agrarias
+                                                            • Almacén                              • Gobierno de Desarrollo Económico (GDE)
+                                                            • Motos
+                                                            • Equipo para capacitación
+                                                            • Equipo para fumigación
+                                                            • Seleccionadora de semillas
+                                                            • Kit de análisis de suelo portátil
+                                                            • Equipo para inseminación artificial
+
+                 Gestión del conocimiento 3/
+
+                    Capacidad humana
+                    Capacidad organizacional
+• ACTIVOS
+
+ACTIVOS DEL SERVICIO DE APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO
+
+            Función        División Funcional     Grupo Funcional         Servicio Público     Tipología de inversión
+
+03: Planeamiento, Gestión     009: Ciencia y   0129: Transferencia de   Servicio de apoyo al      Apoyo al desarrollo
+        y Reserva de             Tecnología        Conocimientos y      desarrollo productivo  productivo agropecuario
+         Contingencia                                 Tecnologías
+                                                                             agropecuario
+
+                                     Proceso - Factor Productivo - Activo Estratégico
+
+                            Proceso                  Factor Productivo                   Activos Estratégicos **
+Asistencia técnica a productores               Equipo                   Equipo de asistencia técnica 1/
+Asistencia técnica a productores               Equipo                   Módulo demostrativo 5/
+Capacitación a productores                     Equipo                   Empacadora (demostrativa) 4/
+Capacitación a productores                     Infraestructura          Viveros comunales (demostrativa) 4/
+                                                                        Equipos para beneficio de ganado (demostrativa)
+Capacitación a productores                     Equipo                   4/
+                                                                        Cercos (demostrativa) 4/
+Capacitación a productores                     Mobiliario               Pediluvios (demostrativa) 4/
+Capacitación a productores                     Infraestructura          Almacén 4/
+Capacitación a productores                     Infraestructura          Motos
+Capacitación a productores                     Vehículo                 Equipo de capacitación (demostrativa) 2/
+Capacitación a productores                     Equipo
+• ACTIVOS
+
+            Proceso          Factor productivo                                   Activo
+Capacitación a productores           Equipo     Equipos para fumigación (demostrativa) 7/
+Capacitación a productores           Equipo     Seleccionadora de semillas (demostrativa) 4/
+Capacitación a productores           Equipo     Kit de análisis de suelo portátil (demostrativa) 4/
+Capacitación a productores           Equipo     Equipo para inseminación artificial (demostrativa) 6/
+Capacitación a productores           Equipo     Tanque de nitrógeno (demostrativa) 4/
+Gestión del conocimiento 3/                     Capacidad humana
+Gestión del conocimiento 3/        Intangible   Capacidad organizacional
+                                   Intangible
+
+1/ Contempla computadoras, proyectos, equipos multimedia, entre otros
+2/ Contempla computadoras, proyectos, equipos multimedia, entre otros
+3/ Las acciones vinculadas al proceso de Gestión de conocimiento (factor productivo intangible), no aplican para IOARR
+4/ Los activos estratégicos deben ser utilizados con fines demostrativos (de instrucción) que contribuya al fortalecimiento de
+capacidades de los productores agrícolas, por lo que no se deben realizar adquisiciones masivas de dichos activos, cuya
+propiedad es de la UP que eventualmente podrá transferir mediante la sesión de uso.
+5/ Cabe indicar que el módulo demostrativo podrá contener insumos: a) Agrícolas como semillas, b) Pecuario como Pajillas de
+semen y embriones.
+6/ Incluye Kit de inseminación artificial, dilatador, pistola de inseminación artificial, termo para descongelar pajillas, cortador de
+pajillas, guantes de palpación.
+7/ Incluye mochila fumigadora
+• ACTIVOS
+
+      ACTIVOS DEL SERVICIO DE APOYO AL DESARROLLO PRODUCTIVO FORESTAL SOSTENIBLE
+
+            Función         División Funcional                            Grupo Funcional                                 Servicio Público                  Tipología de inversión
+
+03: Planeamiento, Gestión      009: Ciencia y                          0129: Transferencia de                           Servicio de apoyo al                   Apoyo al desarrollo
+        y Reserva de              Tecnología                               Conocimientos y                              desarrollo productivo                  productivo forestal
+         Contingencia                                                         Tecnologías
+                                                                                                                         forestal sostenible                         sostenible
+
+                                  Proceso - Factor Productivo - Activo Estratégico
+
+Proceso                                                                Factor Productivo                                       Activos Estratégicos **
+
+Asistencia técnica a productores                                       Equipo                                           Equipo de asistencia técnica 1/
+
+Asistencia técnica a productores                                       Equipo                                           Módulo demostrativo 4/
+
+Capacitación a productores                                             Infraestructura                                  Vivero comunal forestal
+
+Capacitación a productores                                             Vehículo                                         Motos
+
+Capacitación a productores                                             Equipo                                           Maquinaria para cosecha para productos
+                                                                                                                        forestales no maderables 2/
+
+Capacitación a productores                                             Intangible 3/                                    Capacidad humana
+
+Capacitación a productores                                             Intangible 3/                                    Capacidad Organizacional
+
+1/ Contempla computadoras, proyectos, equipos multimedia, entre otros
+
+2/ Los activos estratégicos deben ser utilizados con fines demostrativos (de instrucción) que contribuya al fortalecimiento de capacidades de los productores agrícolas, por lo que no se deben realizar
+
+adquisiciones masivas de dichos activos, cuya propiedad es de la UP que eventualmente podrá transferir mediante la sesión de uso. Por ejemplo, motosierra.
+
+3/ Las acciones vinculadas al proceso de Gestión de conocimiento (factor productivo intangible), no aplican para IOARR
+
+4/ Cabe indicar que el módulo demostrativo podrá contener insumos de Forestal como Plantones."
+• ARBOL DE PROBLEMAS - CAUSAS
+
+LIMITADO ACCESO DE LOS PRODUCTORES A LOS SERVICIOS DE APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO PARA                                           Prob.
+  EL FORTALECIMIENTO DE LA CADENA PRODUCTIVA DE CAFE EN LA LOCALIDAD DE LA PERLA, DISTRITO DE ALGARROBAL,                                        Cent.
+                                            PROVINCIA DE ILO, DEPARTAMENTO DE MOQUEGUA.
+
+Limitado uso de tecnologías para        Deficiente tratamiento de la post   Inadecuado nivel de organización  Deficiente cobertura de servicios  CD
+   la producción agropecuario                producción agropecuaria          de productores agropecuarios        para el acceso al mercado
+
+Tecnología inadecuada e inaccesible en  Limitada Implementación de BPA y/o   Productores con inadecuada         Limitado Conocimiento y Acceso a
+          cultivos agropecuarios                     Certificaciones          organizados y formalizados      servicios de información de mercados
+
+        Productores con limitadas         Potenciamiento inadecuado de la      Productores limitado con                                                 CI
+     capacidades para la producción        Infraestructura y Equipamiento   conocimiento y capacidades en
+                                                                                                                  Colectivismo inadecuado en la
+                agropecuaria                          Agropecuario                 gestión empresarial            producción y comercialización
+• ARBOL DE PROBLEMAS - EFECTOS
+
+Retraso económico de las familias productoras agropecuarias , en la localidad de la Perla, distrito de Algarrobal, provincia  Efe.
+                                                      de Ilo, departamento de Moquegua                                        Final
+
+Ausencia de los productores agropecuarios para tecnificar la  Migración de los productores agropecuarios del campo a          EI
+
+producción                                                    la ciudad
+
+            Baja Productividad del Cultivo                               ED
+                      agropecuario
+
+LIMITADO ACCESO DE LOS PRODUCTORES A LOS SERVICIOS DE APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO
+   PARA EL FORTALECIMIENTO DE LA CADENA PRODUCTIVA DE CAFE EN LA LOCALIDAD DE LA PERLA, DISTRITO DE
+                              ALGARROBAL, PROVINCIA DE ILO, DEPARTAMENTO DE MOQUEGUA.
+• ARBOL DE OBJETIVOS – MEDIOS Y FINES
+
+Mejora económica de las familias productoras agropecuarias , en la localidad de la Perla, distrito de Algarrobal,
+                                         provincia de Ilo, departamento de Moquegua
+
+Permanencia de los productores agropecuarios en el campo                     Presencia de los productores para tecnificar la producción
+                                                                                                        agropecuario
+
+                                     Alta productividad del cultivo cadena
+                                                productiva del cafe
+
+Los productores tienen acceso a los servicios de apoyo al desarrollo productivo agropecuario para el fortalecimiento de la
+cadena productiva de café en la localidad de la Perla, distrito de Algarrobal, provincia de Ilo, departamento de Moquegua
+
+Adecuado uso de tecnologías para     Eficiente tratamiento de la post        Adecuado nivel de organización de   Cobertura de servicios para el
+    la producción agropecuario          producción agropecuario                  productores agropecuarios              acceso al mercado
+
+Tecnología adecuada y accesibilidad        Implementación de BPA y/o              Productores organizados y      Conocimiento y Acceso a servicios de
+              agropecuario                         Certificaciones                         formalizados                 información de mercados
+
+Productores con capacidades para la  Potenciamiento de la Infraestructura y    Productores con conocimiento y       Colectivismo en la producción y
+      producción agropecuario              Equipamiento Agropecuario         capacidades en gestión empresarial              comercialización
+• ACCIONES - AGRICOLA
+
+1. Tecnología adecuada    1. Adquisición de Módulos demostrativos ( abonos      5. Productores      1. Implementación de Registro de cooperativas
+y accesibilidad agrícola       , semillas)                                       organizados y      2. Implementación de capacidades para la organización y
+                                                                                  formalizados
+                          2. Implementación de paquetes tecnológicos.                                    formalización de productores.
+                                                                              6. Productores con    3. Implementación de Capacitación humana para la
+                          1. Implementación de capacidades para la              conocimiento y
+                                                                                capacidades en           asociatividad
+2. Productores con        adopción de paquetes tecnológicos.
+capacidades para la                                                          gestión empresarial    1. Implementación de capacitación a productores en
+producción agrícola       2. Implementación de Capacitación para la                                       instrumentos de gestión comercial
+                                                                              7. Conocimiento y
+                          generación de valor agregado.                      Acceso a servicios de  2. Implementación de capacitación en manejo de costos.
+                                                                                                    3. Implementación de capacitación para la participación
+                          3. Implementación  de          Capacidades            información de
+                                                                                    mercados              exitosa en eventos de promoción comercial
+                          organizacionales                                                          4. Implementación de capacitación en la organización de
+
+3. Implementación de      1. Implementación de buenas practicas agrícolas                                 eventos de articulación comercial
+BPA y/o Certificaciones   2. Implementación de certificaciones orgánicas.                           5. Implementación de capacitación en asociatividad
+
+                                                                                                          empresarial agrícola
+
+                                                                                                    1. Implementación de encuentros comerciales y ruedas de
+                                                                                                          negocios
+
+                                                                                                    2. Implementación de pasantías
+                                                                                                    3. Implementación de eventos de articulación comercial a
+
+                                                                                                          nivel nacional e internacional
+                                                                                                    4. Implementación de sistema de información de mercados
+                                                                                                    5. Adquisición de información para la toma de decisiones
+                                                                                                    6. Implementación de Capacitación para información de
+
+                                                                                                          mercado
+
+4. Potenciamiento de la   1. Implementación de planes de negocios en         8. Colectivismo en la  1. Implementación de Fondos de garantía.
+    Infraestructura y          infraestructura productiva y soporte para la      producción y       2. Implementación de Seguro agrícola.
+                               transformación, empaque y comercialización                           3. Implementación de capacitación en adecuación de
+Equipamiento Agrícola                                                          comercialización
+                          2. Adquisición de Equipos y Herramientas                                       la oferta agrícola a mercados.
+• ACCIONES - PECUARIO
+
+1. Tecnología adecuada    1. Implementación de paquetes tecnológicos         5. Productores         1. Implementación de Registro de cooperativas
+y accesibilidad pecuaria       pecuario                                      organizados y          2. Implementación de Capacitación humana para la
+                                                                              formalizados
+                          2. Implementación de Nutrición y alimentación                                  asociatividad.
+                               del ganado.                                                          3. Implementación de Capacitación organizacional para la
+
+                          3. Implementación de Manejo sanitario de                                       formalización
+                               crianzas.                                                            4. Implementación de organizaciones de productores.
+
+                          4. Implementación de Manejo reproductivo.
+
+ 2. Productores con       1. Implementación de capacitación para la          6. Productores con      1. Implementación de capacitación a productores en
+capacidades para la            adopción de paquetes tecnológicos.              conocimiento y             instrumentos de gestión comercial
+producción pecuaria                                                            capacidades en
+                          2. Implementación de Capacitación para la                                  2. Implementación de capacitación en manejo de costos.
+                               generación de valor agregado.                 gestión empresarial     3. Implementación de capacitación para la participación
+
+                          3. Implementación de Capacitación organizacional    7. Conocimiento y           exitosa en eventos de promoción comercial
+                                                                             Acceso a servicios de   4. Implementación de capacitación en la organización de
+3. Implementación de      1. Implementación de las condiciones de
+BPP y/o Certificaciones        almacenamiento de los alimentos para el          información de            eventos de articulación comercial
+                               ganado                                               mercados         5. Implementación de capacitación en asociatividad
+
+                          2. Adquisición de Titulación de la propiedad       8. Colectivismo en la        empresarial pecuario
+                               pecuaria, comunidades campesinas y nativas         producción y
+                                                                                                    1. Implementación de encuentros comerciales y ruedas de
+4. Potenciamiento de la   1. Implementación de planes de negocios en           comercialización           negocios
+    Infraestructura y          infraestructura productiva y soporte para la
+                               transformación, empaque y comercialización.                          2. Implementación de pasantías
+Equipamiento pecuario                                                                               3. Implementación de eventos de articulación comercial a
+                          2. Adquisición de Equipos y Herramientas
+                                                                                                          nivel nacional e internacional
+                                                                                                    4. Implementación de sistema de información de mercados
+                                                                                                    5. Adquisición de información para la toma de decisiones
+                                                                                                    6. Implementación de capacitación para información de
+
+                                                                                                          mercado.
+
+                                                                                                    1. Implementación de Fondos de garantía.
+                                                                                                    2. Implementación de Seguro agrícola.
+                                                                                                    3. Implementación de capacitación en adecuación de la
+
+                                                                                                         oferta agrícola a mercados.
+• ACCIONES – FORESTAL (NO MADERABLES)
+
+1. Tecnología adecuada y  1. Adquisición de semillas                                5. Productores         1. Implementación de Registro de cooperativas
+  accesibilidad forestal  2. Adquisición de los recursos forestales no maderables.  organizados y          2. Adquisición de títulos para los habilitantes de PFNM
+         sostenible       3. Implementación de paquetes tecnológicos                 formalizados          3. Implementación de Capacitación humana para la asociatividad
+                          4. Implementación de capacitación para la adopción de
+
+                               paquetes tecnológicos
+
+2. Productores con        1. Implementación de capacitación para la adopción de     6. Productores con     1. Implementación de capacitación a productores en
+capacidades para la            paquetes tecnológicos.                                 conocimiento y            instrumentos de gestión comercial
+producción forestal                                                                   capacidades en
+                          2. Implementación de Capacitación organizacional                                 2. Implementación de pasantías
+     sostenible           3. Implementación de Capacitación para la generación de   gestión empresarial    3. Implementación de capacitación en manejo de costos.
+                                                                                                           4. Implementación de capacitación para la participación exitosa
+                               valor agregado.
+                          4. Implementación de para el manejo de Productos                                      en eventos de promoción comercial
+                                                                                                           5. Implementación de capacitación en la organización de
+                               Forestales no Maderables (PFNM)
+                                                                                                                eventos de articulación comercial
+                                                                                                           6. Implementación de capacitación en asociatividad empresarial
+
+                                                                                                                Forestal no maderable
+
+3. Implementación de      1. Implementación de Producción y certificación de         7. Conocimiento y     1. Implementación de encuentros comerciales y ruedas de
+BPA y/o Certificaciones        pastos                                               Acceso a servicios de       negocios
+
+                          2. Implementación de pastos y cultivos forrajeros.           información de      2. Implementación de eventos de articulación comercial a nivel
+                          3. Titulación de la propiedad forestal, comunidades              mercados             nacional e internacional
+
+                               campesinas y nativas                                                        3. Implementación de sistema de información de mercados
+                          4. Implementación de programas de manejo forestal los                            4. Adquisición de información para la toma de decisiones
+
+                               aspectos de la conservación de la biodiversidad
+
+4. Potenciamiento de la   1. Implementación de planes de negocios                   8. Colectivismo en la  1. Implementación de Fondos de garantía.
+    Infraestructura y     2. Adquisición de Equipos y Herramientas                      producción y       2. Implementación de Seguro forestal no maderable
+                                                                                                           3. Implementación de capacitación en adecuación de la oferta
+Equipamiento forestal                                                                 comercialización
+        sostenible                                                                                              agrícola a mercados.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE
+
+   • DATOS GENERALES DEL PROYECTO
+
+         o Institucionalidad
+
+               En este punto corresponde llenar los datos de la Unidad Formuladora (UF) del proyecto de inversión
+               estándar, definiendo a que nivel de gobierno se desarrolla el proyecto, la entidad responsable, así
+               como el nombre y el responsable de dicha UF.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE
+
+   • DATOS GENERALES DEL PROYECTO
+
+         o Responsabilidad funcional
+
+               El segundo punto corresponde a la responsabilidad funcional y tipología del proyecto de inversión,
+               donde se establece la función, división funcional, grupo funcional, sector responsable y tipología del
+               proyecto de inversión.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE
+
+   • DATOS GENERALES DEL PROYECTO
+
+         o Nombre del proyecto de inversión
+
+               El tercer punto correspondiente al nombre del proyecto de inversión, donde comprende los siguientes
+               elementos fundamentales: - La naturaleza de la intervención: ¿Qué se va a hacer? - El objeto de la
+               intervención: ¿Cuál es el bien o servicio, o conjunto de servicios sobre los cuales se va a intervenir?,
+               y ¿Cuál es el nombre de la UP? - La localización: ¿Dónde se va a localiza la UP? y la cadena
+               productiva correspondiente.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE
+
+• DATOS GENERALES DEL PROYECTO
+
+      o Alineamiento y contribución al cierre de una brecha prioritaria
+
+            En este punto se muestra el servicio público y nombre del indicador, asimismo se consigna información
+            sobre la brecha prioritaria (vinculada al PMI) a la cual se contribuye a reducir con el proyecto de
+            inversión en un espacio geográfico determinado, en términos de la capacidad de producción que se
+            logrará alcanzar con la ejecución del proyecto dentro de su área de influencia. Así como también se
+            consigna el valor de la contribución del proyecto al cierre de brecha identificado y priorizado
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE – AREA DE
+   ESTUDIO
+
+      • IDENTIFICACIÓN
+
+            o Localización del área de influencia del proyecto
+
+                  Se denomina área de influencia al espacio geográfico donde se ubica la población afectada.
+
+                  En este punto el formulador deberá indicar el número de localizaciones a analizar donde se ubica el
+                  área de influencia del proyecto y seleccionar los campos como: Departamento, provincia, distrito y
+                  centro poblado. Sin embargo los campos Ubigeo y Dominio geográfico se llenan automáticamente
+                  luego de ingresar los datos previos.
+
+2.02 Localización del área de influencia del proyecto                                           Número de localizaciones a analizar 2  Continuar
+
+N°  Departamento     Provincia                            Distrito    Localidad/Centro poblado  Ubigeo Distrito  Ubigeo Localidad Dominio Geográfico
+                        Ilo                            El Algarrobal       India Muerta            180302
+1   Moquegua                                           San Ramón              La Perla             010611                              0007       Costa Sur
+                  Chanchamayo
+2   Junín                                                                                                                              0004       Selva
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – AREA DE ESTUDIO
+
+• IDENTIFICACIÓN
+
+o Análisis de las características (físicas, accesibilidad, disponibilidad de servicios, insumos, etc.)
+    que influirán en el diseño del proyecto, en la demanda, en los costos, etc.)
+
+                                                               Numero de suelos analizar                                                 2   Continuar
+
+                                                      Físicas
+
+                              Principales características del uso del suelo de la zona de interés (localización del espacio potencial )
+
+ Tipo de suelo     Área                                                   Descripción                                 Fuente de información
+ Suelos franco     (m2)                                                                                                        MIDAGRI
+                 2,500.00  Es el que tiene más arcilla de lo que se considera óptimo. La textura es algo más suave             MIDAGRI
+    arcillosos             que la del franco-arenoso, pero se diferencia de él por el color que es más oscuro, y por
+                 3,500.00  poder moldearlo.
+Suelos arenosos
+                           Un suelo arcilloso o uno limoso tienen más capacidad de reterner agua por lo que los
+                           cultivos no necesitan ser irrigados con mucha frecuencia. Como los suelos compactos
+                           reducen el espacio poroso para el agua y el aire tienen muy baja o menos capacidad de
+                           retener el agua.
+
+Altitud          Temperatura  Humedad  Precipitación           Fuente de información
+(msnm)                 (°C)       (%)       (mm)                        SENAMHI
+
+  850                   30         80       1500
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – UP
+
+     • IDENTIFICACIÓN
+
+          o Unidad Productora
+
+                 En esta sección el diagnóstico deberá enfocarse en analizar de forma integral las condiciones
+                 actuales bajo las cuales la Unidad Productora presta el servicio; entender objetivamente cómo el
+                 desempeño de la Unidad Productora, en términos de la producción de servicios, contribuye a la
+                 situación negativa que afecta a la población.
+                 En el diagnóstico de la Unidad Productora se debe verificar que su oferta cumple con el nivel de
+                 servicio requerido por la población afectada y que los principales activos que conforman sus factores
+                 de producción cumplen los estándares de calidad establecidos por el Sector, y si se cumple con el
+                 mantenimiento oportuno de los activos que comprende la Unidad Productora bajo análisis.
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – UP
+
+    • IDENTIFICACIÓN
+
+      o Nombre de la Unidad Productora
+
+              La UP del presente servicio de apoyo al desarrollo productivo agropecuario es la agencia agraria de
+              Junín. En esta sección se selecciona de un menú desplegable el nombre de la UP que brinda el servicio
+              en la situación sin el proyecto, y el cual se busca intervenir con el proyecto. Según la tipología de
+              proyecto se desplegará la UP correspondiente.
+
+Asimismo, una vez seleccionada el nombre de la UP de forma automática aparecerá su código
+correspondiente.
+
+3.02 Codigo de la Unidad Productora:  1204
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – UP
+
+    • IDENTIFICACIÓN
+
+o Diagnostico de los procesos de la UP
+
+   En este punto se consigna información del proceso de producción de la UP identificada, para ello se
+   selecciona el proceso de producción, el cual aparecerá previamente con su definición establecida y el
+   formulador deberá realizar una descripción de la situación actual del proceso seleccionado según su
+   proyecto.
+
+3.04 Diagnóstico de procesos de la Unidad Productora
+
+N°                                                                         Caracterización de los procesos de producción de la UP                                   Situación actual
+                        Nombre del proceso de producción  Descripción ¿En qué consiste el proceso?
+
+                                                          Comprende eventos específicos o programas continuos, pasantías, en temas relacionados con la              No existe un centro de propagación de material genético de calidad. En el levantamiento de
+
+1  Capacitación                                           mejora de procesos productivos (primarios, de transformación), acceso a mercados (manejo del              información primaria para el caso del café se resalta que específicamente en este cultivo no han
+
+                                                          productos, planes de negocio, información, asociatividad, negociación, entre otros), gestión del negocio  tenido atención concerniente a capacitación para mejorar la productividad.
+                                                                                                      (financiamiento, procesos, etc.).
+
+                                                          Comprende actividades de acompañamiento y entrenamiento a los productores en la sede del negocio,
+
+                                                          en la aplicación de tecnologías innovadoras (nuevas o mejoradas), en cualquiera de las fases de la
+
+2  Asistencia Técnica                                     cadena productiva, bajo la modalidad “aprender haciendo”; se podrá implementar módulos demostrativos      Se ha empleado campañas para mejorar la produccion de manera general pero no de forma
+                                                                      para aplicación de los conocimientos que se impartan durante la asistencia técnica.                                                     especifica para el café
+
+                                                          comprende actividades de acompañamiento y entrenamiento a los productores en la sede del negocio,
+
+                                                          en la aplicación de tecnologías innovadoras (nuevas o mejoradas), en cualquiera de las fases de la
+
+                                                          Permitirá retroalimentar las medidas que promoverá y también aportar evidencias sobre su efectividad,
+                                                          con el objetivo de fortalecer las capacidades de los productores y que a su vez permita identificar con No se lleva un registro documentado de las nuevas técnicas empleadas o descubiertas de forma
+3  Gestión del Conocimiento                                                                                                                                         empírica por los productores de café.
+
+                                                          certeza la ciencia detrás de la práctica
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – UP
+
+• IDENTIFICACIÓN
+
+o Evolución de la producción de servicio provisto a los usuarios
+
+En este punto, se ingresan datos sobre la evolución histórica de la producción del servicio de apoyo
+al desarrollo productivo agropecuarios, se ha definido la unidad de medida como productores
+asistidos.
+
+3.07 Evolución de la producción de servicio provisto a los usuarios
+
+                  Servicios  Unidad de Medida       Año -5  Año -4      Año -3  Año -2  Año -1
+
+APOYO AL DESARROLLO
+
+PRODUCTIVO                   Productores Asistidos  2                2  2       2       2
+
+AGROPECUARIO
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – INVOLUCRADOS
+
+    • IDENTIFICACIÓN
+
+          o Descripción de la población afectada
+
+                En este punto permite al usuario realizar una descripción analítica de la población afectada por la
+                situación negativa que se quiere resolver con el proyecto, para ello el formulador deberá de consignar
+                datos sobre la cantidad total de la población afectada, tipo de población (urbano, rural, urbano -rural),
+                en qué unidad de medida se expresa y la fuente de información empleada en las estimaciones de la
+                población.
+
+4.01 Descripción de la población afectada
+
+Total de la población  Tipo de población   Unidad de medida  Fuente de información
+        afectada                Rural            Habitantes      INEI y encuestas
+
+           5047
+• FTE – ADP AGROPECUARIO / FORESTAL
+   SOSTENIBLE – INVOLUCRADOS
+
+      • IDENTIFICACIÓN
+
+o Matriz de Involucrados
+
+El formulador deberá de identificar la cantidad de involucrados claves del proyecto de inversión, luego
+ingresar a la opción “involucrados”, consignar el número de involucrados y presionar el “Continuar” (la
+siguiente ventana permite crear filas para ingresar información).
+
+ 4.03 Matriz de involucrados
+
+Número de Involucrados a analizar:  1                Continuar
+
+Agente involucrado           Posición (Cooperante,   Problemas percibidos         Intereses o expectativas   Contribución
+                            Beneficiario, Oponente,
+
+                                    Perjudicado)
+
+Dirección Regional Agraria          Beneficiario     El sector agropecuario       El aprovechamiento         A través de lineamientos
+                                                     requiere elevar el nivel de  sostenible de los recurso  específicos y financiamiento
+                                                     competividad en el marco     naturales: agua, suelo,    del proyecto de inversión.
+                                                     de un desarrollo sostenible  bosque y su diversidad
+                                                     e inclusivo.                 biológica.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+    • IDENTIFICACIÓN
+
+          o Definición del problema, sus causas y efectos
+
+                Un punto importante del proyecto representa la definición del problema, las causas y efectos.
+
+                En esta ficha estándar, el problema central y sus características asociadas son llenadas
+                automáticamente de acuerdo a la tipología y naturaleza del proyecto
+
+5.01 DEFINICIÓN DEL PROBLEMA, SUS CAUSAS Y EFECTOS
+
+   Descripción del problema central                 Indicador                                Descripción del indicador                                        UM           Valor
+
+Los productores tienen limitado acceso a Los      PRODUCTORES AGROPECUARIOS SIN SERVICIO DE       Mide la brecha de cobertura existente de productores        Productores  885,452
+servicios de apoyo para el fortalecimiento de la                 ASISTENCIA TÉCNICA           agropecuarios no asistidos técnicamente para llevar adelante,    Asistidos
+                                                                                             los procesos estratégicos y ampliar las capacidades productivas
+           cadena productiva Café
+                                                                                                        y empresariales de la agricultura familiar
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+    • IDENTIFICACIÓN
+
+o Definición del problema, sus causas y efectos
+
+Por otro lado, el formulador deberá de seleccionar el numero de causas directas y consignar algún
+sustento que dé cuenta de la causa registrada. También, deberá seleccionar la causa indirecta
+relacionada a la causa directa seleccionada.
+
+Causas Directas (CD)                                 Sustento (evidencias)                                         Causas indirectas (CI)
+
+Seleccione el número de Causas Directas a analizar   4  Continuar
+
+                                                     La falta de tecnologia en la produccion genera que esta no Tecnologia inadecuada e inaccesible en cultivos
+
+Limitado uso de tecnologías para la producción       aumente y solo se mantenga constante durante los años que se
+
+                                                     traduce en perdida de capacidad de produccion.                Productores con limitadas capacidades para la produccion
+
+Deficiente tratamiento de la post producción         Se puede generar mayor valor a la produccion cafetera si se   Limitada implementación de BPA y/o certificaciones
+                                                     agrega valor agregado a la hora de comercializar el producto  Potenciamiento inadecuado de la infraestructura y equipamiento
+
+                                                                                      final.
+
+Inadecuado nivel de organización de productores      El bajo precio con el que se realiza la venta del producto es por Productores con inadecuada organización y formalizados
+                                                        una mala informacion de venta manejado al consumidor.
+                                                                                                                                   Productores limitados con conocimiento y capacidades en gestión empresarial
+
+Deficiente cobertura de servicios para el acceso al  La falta de información tócnica para la inserción a los mercados Colectivismo inadecuado en la producción y comercialización
+                         m ercado
+                                                     causa que el servicio no sea difundido de forma óptima.       Limitado Conocimiento y Acceso a servicios de información de mercados
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+      • IDENTIFICACIÓN
+
+           o Definición del problema, sus causas y efectos
+
+                 Asimismo, deberá de seleccionar el efecto directo e indirecto asociado al problema identificado y
+                 sustentarlo respectivamente.
+
+            Efectos Directos (ED)                    Sustento (evidencias)      Efectos Indirectos (EI)                         Sustento (evidencias)
+
+Baja productividad del cultivo     No se llega a la cuota de produccion anual.  Migración de los productores del campo a la ciudad La centralizacion del comercio.
+
+                                                                                Ausencia de los productores para tecnificar la  Bajo beneficio económico en los poblados.
+                                                                                producción
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+      • IDENTIFICACIÓN
+
+           o Definición de los objetivos del proyecto
+
+                 Como se mencionó anteriormente, el objetivo central representa la situación que se pretende lograr
+                 luego de la intervención con el proyecto.
+
+                 En la presente ficha técnica se han definido los objetivos relacionados a la tipología y naturaleza del
+                 proyecto.
+
+5.02 DEFINICIÓN DE LOS OBJETIVOS DEL PROYECTO
+
+       Descripción del objetivo central                                   Indicador*           Descripción del indicador*                                       UM*          Valor*
+                                                                                                                                                                             2,000
+Los productores tienen acceso a los servicios de    PRODUCTORES AGROPECUARIOS SIN SERVICIO DE        Mide la brecha de cobertura existente de productores       Productores
+para el fortalecimiento de la cadena productiva de                     ASISTENCIA TÉCNICA       agropecuarios no asistidos técnicamente para llevar adelante,    Asistidos
+                                                                                               los procesos estratégicos y ampliar las capacidades productivas
+                         Café
+                                                                                                            y empresariales de la agricultura familiar
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+      • IDENTIFICACIÓN
+
+           o Definición de los objetivos del proyecto
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+    • IDENTIFICACIÓN
+
+          o Definición de los objetivos del proyecto
+
+                Asimismo, deberá de seleccionar los fines directos e indirectos relacionado al objetivo central
+                identificado.
+
+         Fines directos (FD)                                                                       Fines Indirectos (FI)
+
+Alta productividad del cultivo de la cadena productivo Permanencia de los productores en el campo
+
+de Café                       Presencia de los productores para tecnificar la producción
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   PROBLEMA & OBJETIVO
+
+    • IDENTIFICACIÓN
+
+          o Descripción de las alternativas de solución al problema
+
+                Luego de identificar el objetivo central, al igual que los medios fundamentales y las acciones,
+                debemos de plantear las alternativas posibles de solución. Estas deben tener relación con el objetivo
+                central y ser técnicamente posibles, pertinentes y comparables
+
+5.03 DESCRIPCIÓN DE LAS ALTERNATIVAS DE SOLUCIÓN AL PROBLEMA                          Número de alternativas a analizar                       1  Continuar
+
+                 Alternativas           Acciones excluyentes (Ae)                            Acciones independientes (Ai)                        Acciones complementarias (Ac)
+ALTERNATIVA UNICA
+                                      a 1.1 Adquisicion Modulos demostrativos         a 2.1 implementación Capacidades para la generación de  a 3.1 implementación Buenas practicas agrícolas
+                                      a 1.2 Adquisicion Paquetes tecnológicos                             valor agregado.                        a 4.2 Adquisicion Equipos y Herramientas
+                               a 4.1 implementación Capacidades en manejo de costos.
+                                                                                        a 2.2 implementación Capacidades organizacionales
+
+                                                                                             a 5.1 implementación Fondos de garantía
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   HORIZONTE DE EVALUACIÓN
+
+    • FORMULACIÓN
+
+o Horizonte de evaluación
+
+Para fines de esta ficha que considera la tipología de apoyo al desarrollo productivo, se ha definido
+que el periodo de funcionamiento del proyecto comprende un total de 10 años.
+
+El formulador deberá tener en cuenta que el periodo de ejecución (inversión) puede abarcar más de
+un año, en tal caso se deberá de actualizar los flujos consideran el tiempo total que toma el periodo
+de ejecución. Se deberá tener en cuenta si existe un proyecto con un periodo de ejecución en meses
+se deberá redondear al año
+
+                           6.01 HORIZONTE DE EVALUACIÓN
+
+                                                                            Alternativa 1
+
+                           Periodo en años de la ejecución del proyecto     3
+
+                           Nota: Debe considerar los plazos del Estudios Definitivos (incluyendo los plazos de contratación) y la Ejecución Física (Incluye los plazos de contratación
+
+                           y liquidación)
+
+                           Periodo en años del funcionamiento del proyecto  10
+
+                           a) La vida útil de los activos principales:
+
+                               Infraestructura: Vida útil de diseño
+
+                           b) Tiempo esperado que durará la demanda por
+                              el bien o el servicio a proveer.
+
+                           Número de años del horizonte de evaluación       13
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE – BRECHA
+   DE SERVICIO
+
+      • FORMULACIÓN
+
+           o Definición y caracterización del servicio o de la cartera de servicios
+
+                 El primer paso para realizar el análisis de la demanda comprende la definición y caracterización del
+                 servicio a intervenir con el proyecto de inversión, este deberá de estar relacionado con el servicio
+                 definido previamente.
+                 Además, se orientan a facilitar la adopción y aplicación de tecnologías y conocimientos que mejoren
+                 la productividad y el manejo de los negocios, incluyendo innovaciones empresariales, comerciales,
+                 tecnológicas, de gestión y organizacionales, en las diferentes fases de la cadena productiva.
+
+             7.01 Definición y caracterización del servicio o de la cartera de servicios
+
+              La cartera de servicio consiste en el asesoramiento o consejo técnico proporcionado al productor agropecuario (agrícola, pecuario),
+              sobre las técnicas que debe emplear para mejorar el manejo de su explotación agraria, elevar el nivel de productividad y dotarlos de
+              capacidad de gestión y empresarial. Dicho servicio pretende aumentar la productividad final de las UP y la calidad del producto.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   BRECHA DE SERVICIO
+
+    • FORMULACIÓN
+
+          o Proyección de la demanda del servicio
+
+                    En este punto se proyecta la demanda del servicio calculado, en este caso se asume que la
+                    demanda del servicio se mantiene durante el horizonte de evaluación del proyecto.
+
+Aquí los datos salen por default al ingresar los datos del análisis de la demanda cuya unidad de
+medida es productores asistidos.
+
+7.03 Proyección de la demanda del servicio
+
+     Servicio  Descripción           Unidad de    Año 1 Año 2 Año 3 Año 4 Año 5 Año 6 Año 7 Año 8 Año 9 Año 10
+                                      Medida      2,000 2,000 2,000 2,000 2,000 2,000 2,000 2,000 2,000 2,000
+   APOYO AL
+ DESARROLLO          Requieren       Productores
+  PRODUCTIVO   capacitacion en tema   Asistidos
+AGROPECUARIO
+                      agricolas
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   BRECHA DE SERVICIO
+
+    • FORMULACIÓN
+
+          o Proyección de la oferta del servicio
+
+El siguiente punto es proyectar la oferta del servicio estimado, en este caso se asumirá que la
+oferta es la misma durante el horizonte de evaluación del proyecto.
+
+Continuando con el ejemplo anterior, se tiene la siguiente oferta durante el horizonte de
+evaluación del proyecto
+
+7.05 Proyección de la oferta del servicio
+
+Servicio      Descripción           Unidad de    Año 1  Año 2 Año 3 Año 4 Año 5 Año 6 Año 7 Año 8 Año 9 Año 10
+                                     Medida
+
+   APOYO AL         Requieren       Productores  1,800  1,800 1,800 1,800 1,800 1,800 1,800 1,800 1,800 1,800
+ DESARROLLO   capacitacion en tema
+  PRODUCTIVO                        Asistidos
+AGROPECUARIO  agricolas
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   BRECHA DE SERVICIO
+
+    • FORMULACIÓN
+
+          o Brecha del servicio
+
+                El paso final de esta sección comprende la estimación de la brecha del servicio a intervenir con el
+                proyecto, la brecha se calcula automáticamente en función a la oferta estimada proyectada y la
+                demanda estimada proyectada durante el horizonte de evaluación del proyecto.
+
+7.06 Brecha del servicio (balance oferta optimizada sin proyecto-demanda con proyecto)
+
+Servicios con brecha  Descripción  Unidad de            Año 1  Año 2 Año 3 Año 4 Año 5 Año 6 Año 7 Año 8 Año 9 Año 10
+                                     Medida
+
+APOYO AL              Requieren
+
+DESARROLLO            capacitacion en tema Productores  -200   -200 -200 -200 -200 -200 -200 -200 -200 -200
+
+PRODUCTIVO            agricolas    Asistidos
+
+AGROPECUARIO
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   ANALISIS TECNICO
+
+    • FORMULACIÓN
+
+         o Análisis de tamaño
+
+               Se entiende por tamaño a la capacidad de producción de bienes y servicios que proveerá la UP para
+               cubrir la brecha oferta-demanda durante el horizonte de evaluación.
+               Para la determinación del tamaño, es necesario tener en cuenta las normas o los criterios
+               establecidos por los diferentes sectores, según tipologías de proyectos y otras normas o prácticas
+               que resulten aplicables. En función de los factores condicionantes aplicables a un Proyecto de
+               Inversión se deberá recopilar información que permita definir el tamaño del proyecto
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   ANALISIS TECNICO
+
+    • FORMULACIÓN
+
+          o Análisis de localización
+
+                En este acápite se debe identificar y analizar las opciones de localización existentes, que
+                posteriormente serán seleccionadas de acuerdo a las exigencias de las normas correspondientes y el
+                saneamiento físico-legal. La información preliminar para este análisis se obtiene del diagnóstico del
+                área de estudio (módulo de Identificación) del proyecto.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   ANALISIS TECNICO
+
+• FORMULACIÓN
+
+o Análisis de tecnología
+
+                                                   8.03 ANÁLISIS DE TECNOLOGÍA (¿Cómo producir?)
+
+En una conceptualización general, se puede         Descripción del proceso de producción del servicio (con proyecto)
+entender la tecnología como la forma de hacer
+las cosas, es decir, el conjunto sistemático de    Procesos Tipo de Factor productivo                                                                                                           Activo                 Tipo de tecnología     Factores relevantes que   Sustento
+                                                                                                                                                                                                                                             condicionan la tecnología
+
+                                                                                                                                                                                                                                           Factor 1 Factor 2 Factor 3
+
+conocimientos, métodos, técnicas, instrumentos                                                                                                                                 Equipo            Equipo de asistencia
+                                                                                                                                                                               Equipo                  técnica
+y actividades cuya aplicación permita la Asistencia
+                                                                                                                                                                      Técnica                   Módulos demostrativos
+
+transformación de insumos en el bien o servicio
+
+deseado para el cumplimiento del objetivo                                                                                                                                      Infraestructura  Empacadora
+central del proyecto.
+
+                                                   Capacitación                                                                                                                Equipo           Seleccionadora de
+                                                                                                                                                                                                     semillas
+Para el análisis de tecnología se procede
+                                                                                                                                                                                                      Motos
+eligiendo los procesos, tipo de factor                                                                                                                                         Vehículo
+
+productivo, activos, tipo de tecnología, factores                                                                                                                              Intangible       Capacidad humana
+
+relevantes que condicionan la tecnología y el                                                                                                                                                       Capacidad
+                                                                                                                                                                                                  organizacional
+sustento  de   los  factores  relevantes  que Gestión del                                                                                                                      Intangible
+                                                            Conocimiento
+
+condicionan la tecnología que se esta                                                                                                                                          Intangible       Capacidad humana
+evaluando.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   ANALISIS TECNICO
+
+• FORMULACIÓN
+
+o Metas físicas de los activos que se buscan              8.06 METAS FISICAS DE LOS ACTIVOS QUE SE BUSCAN CREAR O INTERVENIR CON EL PROYECTO*
+    crear o intervenir con el proyecto
+                                                          ALTERNATIVA 1                                                               Unidad Física    Dimensión física
+          En este punto se deberá de consignar las                      Acción sobre el activo                                   Unidad de Cantidad  Unidad de Cantidad
+          metas físicas relacionadas a cada acción                                                                                medida              medida
+          que comprende el proyecto, las acciones se      Naturaleza de la acción               Activo     Factor de producción
+          muestra según componentes del proyecto
+          definidos previamente.                          Adquisicion              Modulos demostrativos   Equipos               Nro de equipos
+
+          En base a lo que previamente definió, en la     Adquisicion              Paquetes tecnológicos    Equipos              Nro de equipos
+          Descripción de las alternativas de solución al  implementación                                   Intangibles
+          problema, los valores que toman los campos      implementación           Capacidades en manejo   Intangibles               Nro de
+          de naturaleza de la acción y los activos se     implementación                 de costos.        Intangibles           capacitaciones
+          generan tomando en cuenta dichas                implementación                                   Intangibles
+          alternativas consignadas previamente, las       implementación            Capacidades para la    Intangibles               Nro de
+          cuales pueden ser (Excluyentes,                 Adquisicion                generación de valor    Equipos              capacitaciones
+          independientes y complementarias)
+                                                                                          agregado.                                  Nro de
+                                                                                        Capacidades                              capacitaciones
+                                                                                      organizacionales
+                                                                                                                                     Nro de
+                                                                                     Fondos de garantía                          capacitaciones
+
+                                                                                      Buenas practicas                               Nro de
+                                                                                          agrícolas                              capacitaciones
+
+                                                                                   Equipos y Herramientas                        Nro de equipos
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   GESTIÓN
+
+• FORMULACIÓN
+
+o Plan de implementación
+
+En el plan de implementación
+
+del proyecto se detallará las
+
+actividades y las tareas
+
+necesarias para el logro de las
+
+metas          de  productos,
+
+estableciendo la secuencia y la
+
+ruta crítica, la duración, los
+
+responsables y los recursos
+
+necesarios. Donde a su vez se
+
+considera los Factores
+
+Productivos Infraestructura,
+
+Equipos e Intangibles.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   COSTO TOTAL
+
+    • FORMULACIÓN
+
+           o Costo de ejecución física de las acciones
+
+                 En este punto se presenta los costos asociados a cada factor productivo identificada anteriormente
+                 por cada alternativa, asimismo, se registran otros costos de inversión tales como los costos indirectos,
+                 impuestos, costos de gestión de proyecto, gestión supervisión, entre otros.
+                 Cabe señalar que estas acciones fueron generadas automáticamente a partir de la sección de análisis
+                 técnico. El formulador deberá asignar un costo promedio por cada activo, además se está tomando en
+                 cuenta las actividades antes consignadas.
+                 .
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   COSTO TOTAL
+
+      • FORMULACIÓN
+
+             o Costo de ejecución física de las acciones
+
+                   Del mismo modo, se realiza el cálculo de forma automática de los Gastos Generales y las Utilidades.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE – COSTO
+   TOTAL
+
+      • FORMULACIÓN
+
+             o Costos de operación y mantenimiento con y sin proyecto
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   EVALUACIÓN SOCIAL
+
+      • EVALUACIÓN
+
+o Beneficios Sociales
+
+12.01 BENEFICIOS SOCIALES                                                                                                                              Número de Beneficios a Analizar  1     Continuar
+
+Procedencia de los beneficios             Tipo de beneficio  Descripción                                              Procedimiento de cálculo                        Fuentes de información
+
+                                                             Se ha considerado que los beneficios están
+
+                                                             determinados por los costos evitados por el impacto del
+
+                                                             peligro de la inunadación y erosión, ya que éste de
+
+                                                             acuerdo a los análisis realizados la ocurrencia de la
+
+                                                             inundación y la pérdida de suelo hará colapsar toda la
+
+Costo evitado por recuperación                               infraestructura existente en su área de impacto,         Cuantificación y sumatoria de costos unitarios
+(reconstrucción) de la Unidad Productora
+                                          Directo            alcanzando toda la zona agrícola de la/s localidad/es, probables por recuperación de UP.                 Fuente: Estimación a partir de costos unitarios locales
+
+                                                             según se ha determinado en el capítulo de Diagnóstico.
+
+                                                             Al perderse por inundación y erosión todo el terreno
+
+                                                             donde se han instalado las UP identificadas, estas se
+
+                                                             perderán totalmente, debiendo ser recuperadas
+
+                                                             (reconstruidas) incluyendo la necesidad de contar con
+
+                                                             el área de terreno donde serán instaladas.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   EVALUACIÓN SOCIAL
+
+      • EVALUACIÓN
+
+o Beneficios Sociales
+
+Los beneficios sociales se calculan para esta tipología de proyectos tomando en consideración tres
+subcategorías agrícola, pecuario y forestal, para el cálculo de este beneficio el formulador deberá dar
+clic en la macro correspondiente
+
+                                                  Cálculo del valor neto de la produccion
+
+                       AGRICOLA  PECUARIO  FORESTAL
+
+Luego, se despliega el formulario correspondiente a la determinación de los beneficios sociales sin
+proyecto, donde se debe consignar los valores según el tipo de proyecto.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   EVALUACIÓN SOCIAL
+
+      • EVALUACIÓN
+
+o Beneficios Sociales                                     Una vez situado en el formulario correspondiente a la
+                                                          determinación de los beneficios sociales sin proyecto,
+     En el formulario correspondiente a la determinación  el formulador deberá consignar los valores del
+     de los beneficios sociales con proyecto, el          número de productores, rendimientos de cultivo,
+     formulador deberá consignar los valores del número   costo de producción y precios de chacra. Asimismo,
+     de productores, rendimiento de cultivo y costo de    el formulador deberá dar clic en el botón “guardar
+     producción:                                          datos”, con el objetivo de guardar toda la información
+                                                          consignada
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   EVALUACIÓN SOCIAL
+
+    • EVALUACIÓN
+
+           o Costos sociales
+
+                       En este punto se corregirán los costos privados a precios sociales, para ello se deberá tomar en
+                       consideración el Anexo 11: Parámetros de Evaluación Social.
+                       A modo de ejemplo, en un proyecto de mejoramiento de la infraestructura de apoyo al desarrollo
+                       productivo en la Localidad de San Ramón- Chanchamayo, se ha corregido los costos como se
+                       muestran a continuación.
+                       Las acciones han sido seleccionados de forma automática a partir de la hoja “Problema –
+                       Objetivo”.
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   EVALUACIÓN SOCIAL
+
+      • EVALUACIÓN
+
+             o Costos sociales
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE –
+   EVALUACIÓN SOCIAL
+
+      • EVALUACIÓN
+
+             o Indicadores de rentabilidad
+
+                    En este punto se calculan los indicadores de rentabilidad social del proyecto de inversión, para
+                    ello se toma en consideración los flujos de caja a precios sociales de cada alternativa
+                    identificada.
+                    Continuando con el ejemplo del proyecto de mejoramiento de apoyo al desarrollo
+                    productivo se ha estimado los indicadores de rentabilidad, asimismo, dado que es la única
+                    alternativa se ha seleccionado la opción 1, como se muestra a continuación.
+
+                                                                           12.04 INDICADORES DE RENTABILIDAD SOCIAL
+
+        Tipo                         Criterio de elección**  Alternativa 1
+Costo / Beneficio*                                               1,232,548.07
+                    Valor Actual Neto (VAN)
+                    Tasa Interna de Retorno (TIR)
+                    Valor Anual Equivalente (VAE)
+• FTE – ADP AGROPECUARIO / FORESTAL SOSTENIBLE – MARCO
+   LOGICO
+
+      • EVALUACIÓN
+
+             o Marco lógico
+
+   Nivel de objetivo          Indicadores                             Medios de verificación  Supuestos
+
+   MEJORA DE LAS CONDICIONES                                          ENCUESTAS A LOS
+
+   ECONÓMICAS DE LOS                                                  PRODUCTORES AGRÍCOLAS
+
+   PRODUCTORES DE CAFÉ EN INCREMENTO DE LOS INGRESOS DE LOS SOBRE NIVELES DE INGRESO          CONDICIONES FAVORABLES
+F  LA LOCALIDAD DE INDIA      PRODUCTORES DE CAFÉ EN LA
+                                                                      DE LOS PRODUCTORES.
+i  MUERTA, LA PERLA,, DISTRITO LOCALIDAD DE INDIA MUERTA, LA PERLA,,                          DE LA DEMANDA Y
+
+n  DE EL ALGARROBAL,          DISTRITO DE EL ALGARROBAL, PROVINCIA    ENCUESTA SOBRE          PRECIOS DEL CAFÉ
+    PROVINCIA DE ILO ,        DE ILO , DEPARTAMENTO DE MOQUEGUA       CONDICIONES
+   DEPARTAMENTO DE
+                                                                      SOCIOECONÓMICAS.
+   MOQUEGUA
+
+P                             NIVEL DE ACCESO DE LOS PRODUCTORES                              DISPONIBILIDAD DE LOS
+                                                                                              PRODUCTORES PARA
+R                             AL SERVICIO DE APOYO AL DESARROLLO                              PARTICIPAR ACTIVAMENTE
+                                                                                              EN EL PROCESO DE
+O  LOS PRODUCTORES TIENEN     PRODUCTIVO AGROPECUARIO EN LA                                   CAPACITACIÓN Y
+                                                                                              ASISTENCIA TÉCNICA
+P ACCESO A LOS SERVICIOS DE   LOCALIDAD DE SAN PEDRO DE
+                                                                                              CONDICIONES ADECUADAS
+O  PARA EL FORTALECIMIENTO PUNTAYACU, LA PERLA,, DISTRITO DE SAN                              DE INFRAESTRUCTURA Y
+                                                                                              EQUIPAMIENTO PARA LA
+S  DE LA CADENA PRODUCTIVA RAMÓN, PROVINCIA DE CHANCHAMAYO ,                                  CAPACITACIÓN Y
+
+I  DE CAFÉ                    DEPARTAMENTO DE JUNÍN A PARTIR DEL
+
+T                             PRIMER AÑO DE
+
+O                             EJECUTADO EL PROYECTO EN UN 40%
+¡No te lo pierdas!
+
+             Capacitaciones virtuales
+
+ Programación de                            Capacitaciones                                          Recursos de
+ las capacitaciones                            realizadas                                           aprendizaje
+
+Conoce las capacitaciones del         Accede a las grabaciones y materiales                Accede a diversos materiales didácticos
+mes en curso y accede a ellas.            de las capacitaciones realizadas.                    sobre el ciclo de inversión pública.
+
+   https://bit.ly/CAPACITACIONES2023     https://bit.ly/DGPMICapacitacionesrealizadas2023               https://bit.ly/recursosdeaprendizaje
+¿Aún tienes dudas?
+
+    Consultas                   Preguntas                    Asistencia técnica
+    generales                   frecuentes                      personalizada
+
+   Envía tu consulta a:   Accede a la base de preguntas    Accede al directorio de la Dirección
+invierte.pe@mef.gob.pe   frecuentes correspondiente a los         General de Programación
+                                                                 Multianual de Inversiones.
+                                  diferentes sectores.
+                         https://www.mef.gob.pe/es/preg    https://bit.ly/3EMNSu4DIRECTORIO
+                                                                                DGPMI
+                              untas-frecuentes-inv-pub
+¡No te dejes engañar!
+
+Estos son los únicos canales de contacto que
+la DGPMI pone a tu disposición
+
+                            Directorio DGPMI
+
+                                              Ubica aquí al equipo técnico de la Dirección General de Programación
+                                              Multianual de Inversiones.
+
+                                          https://bit.ly/3EMNSu4DIRECTORIODGPMI
+
+                            Directorio CONECTAMEF
+
+                                               Encuentra aquí a los Especialistas de inversión pública a nivel nacional
+                                               asignados a tu departamento.
+
+                                           https://bit.ly/3yrcK8LDIRECTORIOCONECTAMEF
+
+                                                                        ¡Mantente atento y contacta a los
+                                                                          especialistas oficiales del MEF!
+¡Muchas gracias!
+

@@ -1,0 +1,26 @@
+De: Ing. Rosa Elvira Quispe Huamán <estudios@munilurichocha.example>
+Para: Equipo formulador
+Fecha: 23 de noviembre de 2026
+Asunto: FE DE ERRATAS - oficio de la Agencia Agraria (03) y costos de operación y mantenimiento (04)
+
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE ADP (no es un documento oficial)
+
+Estimados:
+
+Al revisar el expediente se encontraron dos errores de digitación. Valen las correcciones siguientes:
+
+1. Oficio N° 0312-2026-GRA/DRAA-AAH (archivo 03), cuadro de clima.
+   DICE:       temperatura promedio anual 27.5 °C
+   DEBE DECIR: temperatura promedio anual 17.5 °C
+   (la Agencia Agraria confirmó por teléfono el dato del SENAMHI; los demás valores del cuadro no cambian)
+
+2. Planteamiento técnico (archivo 04), sección 9, costos de operación y mantenimiento CON proyecto de la alternativa 1.
+   DICE:       Personal S/ 42 000 por año
+   DEBE DECIR: Personal S/ 48 000 por año
+   (es el mismo monto de la alternativa 2; el costo SIN proyecto no cambia: Personal S/ 30 000 por año)
+
+Los demás datos de los documentos se mantienen.
+
+Saludos,
+Ing. Rosa Elvira Quispe Huamán
+Responsable de la Unidad Formuladora - Municipalidad Distrital de Luricocha

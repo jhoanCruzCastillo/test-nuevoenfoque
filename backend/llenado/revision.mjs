@@ -19,13 +19,17 @@
 //   <condición>: { "celda": "K70", "hoja"?: "…", "es"?: "X" | [..], "lleno"?: true|false, "mayorQue"?: n }
 //                o { "o": [<condición>, …] } / { "y": [<condición>, …] }
 //   Cada regla puede traer "hoja" (por defecto la principal), "numeral" y "nivel" ("error" | "aviso").
+//   Una regla sobre una celda auxiliar (calculada fuera de lo que se ve) puede traer "ver": la celda de la ficha
+//   donde se muestra el aviso (p. ej. el total del que sale el indicador).
 //   "alertas": ["no viable", ...]  palabras con que el formato avisa, si no están entre las de siempre (ver 2c)
+//   "prosa": ["CONCLUSIONES!B6:B11", ...]  celdas (o hojas) cuya fórmula redacta un párrafo con datos de la ficha:
+//                      no son controles aunque su texto traiga palabras de aviso («debemos indicar que…»)
 import fsp from 'node:fs/promises';
 import { abrirLibro, leerHojas } from '../xlsx-celdas.mjs';
 import { ocultasDe } from '../xlsx-filas.mjs';
 import { camino, causasProbables, trazar } from './dependencias.mjs';
 import { evaluarFormula } from './formula.mjs';
-import { esDecisiva, mapaDe, operandos, precedentes, salidasDe } from './mapa.mjs';
+import { enProsa, esDecisiva, mapaDe, operandos, precedentes, salidasDe } from './mapa.mjs';
 import { clave, validar } from './valores.mjs';
 
 const ERROR_FORMULA = /^#(REF!|DIV\/0!|VALUE!|N\/A|NAME\?|NUM!|NULL!)/;
@@ -362,7 +366,7 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
   // 2c. Controles del propio formato: celdas cuya fórmula escribe un aviso ("CORREGIR GG DE INFRA",
   //     "no coincide", "Eliminar 3 Aula(s)", "X" frente a "OK"…). Se reconocen solos, sin reglas escritas:
   //     el texto sale de un literal de la fórmula, suena a aviso y la ficha en blanco no lo muestra.
-  for (const a of controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas: cfg.alertas ?? [], mapa })) {
+  for (const a of controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas: cfg.alertas ?? [], prosa: cfg.prosa ?? [], mapa })) {
     // Un control que lee (directo o por otras celdas) una fórmula con error no puede cuadrar hasta que el
     // error se corrija: va debajo de ese error, como su consecuencia.
     const causa = errorDe.size ? errorSobre(a, actuales, errorDe) : null;
@@ -416,7 +420,7 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       return { hoja, celda, rango: c?.rango ?? celda, fila: c?.fila ?? p.fila, col: c?.col ?? p.col, filaFin: c?.filaFin, colFin: c?.colFin, numeral: r.numeral ?? c?.seccion ?? seccionDeFila(hoja, p.fila)?.id ?? '' };
     };
     const item = (celda, mensaje, extra = {}) => {
-      const u = ubicar(celda);
+      const u = ubicar(r.ver ?? celda);
       return { tipo: 'regla', regla: r.id ?? null, nivel: r.nivel ?? 'error', ...u, titulo: tituloDe(u.numeral), mensaje, ...extra };
     };
     if (r.tipo === 'unaMarca') {
@@ -783,7 +787,8 @@ const cifra = (v) =>
  * van juntas, y si un aviso solo repite otro (su condición lee la celda del otro) queda el más claro.
  * @returns {{ hoja, celda, rango, fila, col, filaFin, colFin, valor, nivel, detalle }[]}
  */
-export function controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas = [], mapa = null }) {
+export function controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas = [], prosa = [], mapa = null }) {
+  const redacta = enProsa(prosa); // párrafos que arma el formato: no son avisos
   // Palabras de aviso propias de una ficha (plantilla.json → revision.alertas), además de las de siempre.
   const propias = alertas.length ? new RegExp(alertas.join('|'), 'i') : null;
   const avisos = new Map(); // "hoja!celda" → aviso
@@ -793,7 +798,7 @@ export function controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas 
     for (const celda of m.formulas) {
       const v = m.get(celda);
       const f = m.formula(celda);
-      if (typeof v !== 'string' || !f) continue;
+      if (typeof v !== 'string' || !f || redacta(hoja, celda)) continue;
       const texto = v.trim();
       if (!texto) continue;
       const lits = literales(f);

@@ -193,6 +193,8 @@ class Styles {
 const getS = (attrs) => Number((/\bs="(\d+)"/.exec(attrs) || [0, 0])[1]);
 const setS = (attrs, s) => (/\bs="\d+"/.test(attrs) ? attrs.replace(/\bs="\d+"/, `s="${s}"`) : `${attrs} s="${s}"`);
 
+const BOOLEANO = /<f\b[^>]*>\s*(?:TRUE|FALSE)\(\)\s*<\/f>/;
+
 function processSheet(xml, styles) {
   const protMatch = /<sheetProtection\b[^>]*\/?>/.exec(xml);
   const isProtected = !!protMatch && /\bsheet="(?:1|true)"/.test(protMatch[0]);
@@ -201,7 +203,9 @@ function processSheet(xml, styles) {
 
   // Celdas
   xml = xml.replace(/<c\b([^>]*?)(\/>|>([\s\S]*?)<\/c>)/g, (whole, attrs, _tail, inner) => {
-    const hasF = inner !== undefined && /<f[\s>/]/.test(inner);
+    // Collabora guarda un VERDADERO/FALSO suelto (p. ej. la celda enlazada a una casilla de verificación) como
+    // =TRUE() / =FALSE(): es un valor, no una fórmula del formato, y tiene que seguir siendo editable.
+    const hasF = inner !== undefined && /<f[\s>/]/.test(inner) && !BOOLEANO.test(inner);
     if (hasF) formulas++;
     if (isProtected && !hasF) return whole; // hoja protegida: el autor decide lo editable
     const s = getS(attrs); // sin atributo s = estilo 0
