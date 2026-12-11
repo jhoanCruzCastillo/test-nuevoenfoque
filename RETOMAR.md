@@ -766,9 +766,9 @@ ninguna de las dos no se tocan. Solo cambia el borde (se clona el xf con otro bo
 rellenos, letras y protección quedan como los guardó Collabora. Hoja con otras celdas combinadas → se omite.
 Prueba: `diferenciasDeBordes(archivo, base)` debe dar 0 por hoja.
 
-### Análisis rápido y análisis profundo (2026-12-09)
+### Análisis general y análisis profundo (2026-12-09)
 La pestaña Análisis tiene dos botones:
-- **Rápido:** es el análisis de siempre: observaciones, ajustes y guías.
+- **General** (antes «rápido»; el modo interno sigue siendo `rapido`): es el análisis de siempre: observaciones, ajustes y guías.
 - **Profundo** (`POST …/llenado/analisis {modo:'profundo'}`, `backend/llenado/profundo.mjs`):
   1. **Alcance:** una llamada a la IA con esfuerzo medio decide, por cada pregunta de `plantilla.json → profundo.alcance`
      (EBR: niveles educativos que interviene el proyecto, K70–K73), si/no/sin-datos con archivo y cita. La cita se
@@ -795,3 +795,74 @@ Caso de prueba: _V7pkb5K6j4ils0O («Prueba de servicio nuevo caso de prueba»).
   aviso `benef-inicial`.
 - Costo ≈ US$ 0.002 por corrida.
 Pendiente: configurar `profundo` en fte-salud.
+
+### Disco lleno: «No se pudo establecer la conexión con el socket…» (2026-12-10)
+- **Causa:** el disco compartido de Rise llegó al 100 % (≈970 MB libres). El shim de disco
+  (`collabora-rise/shim/espacio-disco.c`) solo engaña a Collabora mientras quedan más de 1 GB libres de verdad; por
+  debajo de eso, Collabora rechaza abrir con «Low disk space / Disk-Full» y corta el socket. El navegador lo muestra
+  como «proxy mal configurado». Pasó el 10-dic entre 11:45–12:14 y a las 19:37.
+- **Restos:** en nuestra instalación sin root, Collabora no borra la carpeta de cada documento cerrado. Había 315
+  carpetas en `collabora-rise/run/jails/<instancia>/<16 letras>/` (1,6 GB, ~140 por día). Se borran a mano: las que
+  llevan más de 30 min sin cambios. Al reiniciar Collabora también se van.
+- **Mensaje claro:**
+  - `POST /api/files/:id/session` responde 507 `{codigo:'disco-lleno'}` con la misma regla que Collabora
+    (`discoLleno()` en server.mjs);
+  - `/api/health` trae `discoLleno`; el editor lo revisa cada minuto y, con la ficha abierta, muestra el aviso
+    «Tus cambios podrían no guardarse»;
+  - en modo incrustado avisa a ProyectaFácil con `{tipo:'error', mensaje}`, y D1FichaPage lo muestra con «Reintentar».
+- **De fondo:** el disco lo llenan otros usuarios o el sistema (~60 GB que no vemos); hay que pedírselo al admin.
+
+## Estado «Solucionado» por observación, «Corregidos» y veredicto según lo marcado (2026-12-10)
+
+Pedido: probar el análisis profundo (5 pruebas) y poner un estado a cada observación: al marcarla
+«Solucionado» sale de «Observaciones» y pasa a «Corregidos»; cuando no queda nada pendiente, la herramienta
+dice que la ficha estaría lista *según lo marcado*. Vale para el análisis general y el profundo.
+
+**Cómo quedó**
+- `analisis.json` guarda `marcadas` (id → firma, igual que `descartadas`: la marca vale mientras la
+  observación diga lo mismo) y `corregidas` (historial de observaciones que salieron en un análisis y ya no
+  están). Ruta `POST …/llenado/analisis/marcar { id, firma, quitar? }` (409 con un análisis en curso).
+- `componer`: cada observación lleva `marcada`; pendientes = sin `descartada`, `marcada` ni `fueraDeAlcance`.
+  `resueltas` = `vistas` + `corregidas` que ya no están.
+- Pantalla (`analysis-review`): pestañas Observaciones | Corregidos | Nuevos | Todos. Cada observación tiene
+  abajo «Estado: Pendiente | Solucionado». «Corregidos» separa «Marcadas por ti» (no comprobadas, se pueden
+  devolver a «Pendiente») de «Corregidas en la ficha» (comprobadas). Sin pendientes y con marcadas: caja
+  «Todo bien según lo que marcaste» con los números (también en la pestaña Análisis).
+- Profundo: las observaciones apartadas se le entregan a la IA como «ya apartadas» (no las cuenta ni las
+  menciona); el veredicto guarda `apartadas` y, si queda «lista», el título lo pone la plataforma: «Según lo
+  que marcaste, la ficha estaría lista». Un veredicto de antes de los últimos cambios se ve en gris
+  («Veredicto anterior»).
+- Los hallazgos del veredicto son ahora observaciones (clase `hallazgo`, `hallazgosComoObs`): tienen estado
+  y cuentan como pendientes. Con hallazgos el veredicto no pasa de «casi».
+
+**Falsos positivos que destaparon las pruebas (corregidos)**
+- `agruparPeriodos` (propuesta.mjs): tras convertir «17 meses» a «6 trimestres» no volvía a comparar con la
+  ficha → salían dos «no concuerda» con valores iguales, que además tapaban un descuadre real (el cuadre
+  quedaba «pendiente»). Ahora, si la ficha ya dice lo convertido, el dato no se propone.
+- «Sus N campos están vacíos» en numerales que tienen los valores de fábrica del formato (p. ej. A5.1,
+  factores de conversión): la revisión devuelve `deFabrica` y la observación dice la verdad («tienen los
+  valores que trae el formato… confirma»), con `porConfirmar: true` (no es «dura» para el veredicto).
+- La IA afirmaba por su cuenta campos vacíos (C13, que el formato calcula; L16, numeral opcional).
+  `sostenida()` (profundo.mjs) solo deja pasar esas afirmaciones si la revisión las confirma
+  (`revision.vacias`, propiedad no enumerable: campos de ingreso exigidos y vacíos). Un bloqueante que no es
+  una observación de la lista pasa a hallazgo (o se descarta si la revisión lo desmiente).
+- El resumen ya no dice «dejando de lado…» por cuenta de la IA: eso lo dice la plataforma con sus números.
+
+**Pruebas del 2026-12-10** (fichas de prueba, no las del cliente): Cajaruro y Einstein (EBR, casi llenas),
+ficha vacía con los archivos de Cajaruro (creada y borrada), Manchay (salud, sin config de alcance) y el
+flujo de marcas en Einstein (14 marcadas → general las conserva → profundo: «lista» con 14 apartadas).
+Einstein quedó con sus 14 observaciones marcadas, como muestra. Unitarias: `pruebas/unidad/analisis.mjs`
+(48) y `propuesta.mjs` (218). Pendiente: un hallazgo de la IA es una opinión con fuente, no un hecho
+comprobado (p. ej. Manchay: «AMPLIACIÓN» frente a terreno nuevo); se muestra como «Hallazgo de la IA».
+
+**Hallazgos de la IA con su celda y sus archivos (2026-12-10, noche)**
+- Pedido: que cada «Hallazgo de la IA» cite la celda de la ficha y los archivos que menciona.
+- `hallazgosComoObs(hallazgos, { esquema, archivos })` → `ubicar()` (profundo.mjs): celdas que la IA da en
+  `celdas` o nombra en su texto, comprobadas contra el esquema (hoja existente; sin hoja, solo campos
+  conocidos, resueltos por numeral; un código de numeral como «F2» no es celda) y archivos del usuario que
+  nombra (por `archivos` o por nombre en el texto). La cita de un archivo solo se guarda si está de verdad
+  en él. Sirve también para veredictos ya guardados (se calcula al mostrar, sin IA).
+- La observación del hallazgo lleva `hoja`/`celda` (botón de celda de la cabecera) y `hallazgo.celdas` /
+  `hallazgo.archivos`; en pantalla, caja «En la ficha» (botones que llevan a la celda) y «En tus archivos»
+  (abre el archivo). Los hallazgos van siempre al final de la lista.
+- Probado en una instancia temporal (:5198) con Manchay: I5 y `01_Resumen_Ejecutivo…pdf`.

@@ -155,6 +155,27 @@ async function getDiscovery(force = false) {
   return discovery;
 }
 
+// ---- Espacio en disco ----
+// Collabora no abre documentos (ni guarda bien) con el disco casi lleno: corta la conexión y el navegador
+// muestra un mensaje de «proxy mal configurado» que confunde. Se revisa antes con la misma regla que aplica
+// Collabora para avisar con un mensaje claro. Con el shim de disco (COLLABORA_DISK_SHIM=1, Rise) solo bloquea
+// con 1 GB libre o menos; sin el shim, con menos de 5 GB y menos del 5 % libre.
+const DISCO_DIR = env.COLLABORA_CHILD_ROOTS || STORAGE_DIR;
+const GB = 2 ** 30;
+const MSG_DISCO =
+  'El servidor se quedó sin espacio en disco, por eso el editor no puede abrir ni guardar la ficha. No es un problema de tu ficha ni de tu conexión, y lo que ya guardaste está a salvo. Avisa al administrador de la plataforma para que libere espacio y luego pulsa «Reintentar».';
+
+async function discoLleno() {
+  try {
+    const s = await fsp.statfs(DISCO_DIR);
+    const libre = s.bavail * s.bsize;
+    const total = s.blocks * s.bsize;
+    return env.COLLABORA_DISK_SHIM === '1' ? libre <= GB : libre < 5 * GB && libre < total * 0.05;
+  } catch {
+    return false; // sin dato no se avisa nada (sin falsos positivos)
+  }
+}
+
 async function collaboraOk() {
   try {
     await getDiscovery();
@@ -497,7 +518,8 @@ async function handleApi(req, res, url) {
   const method = req.method;
 
   if (parts[1] === 'health' && method === 'GET') {
-    return sendJson(res, 200, { ok: true, collabora: await collaboraOk() });
+    const disco = await discoLleno();
+    return sendJson(res, 200, { ok: true, collabora: await collaboraOk(), discoLleno: disco, ...(disco ? { mensaje: MSG_DISCO } : {}) });
   }
   if (parts[1] === 'pf') return manejarPf(req, res, parts, url);
 
@@ -588,6 +610,10 @@ async function handleApi(req, res, url) {
     const userId = /^[\w-]{8,40}$/.test(body.userId || '') ? body.userId : newId();
     // Origen del navegador (http://host:puerto): Collabora le envía postMessage al padre.
     const origin = /^https?:\/\/[\w.\-\[\]:]+$/.test(body.origin || '') ? body.origin : '';
+    if (await discoLleno()) {
+      console.warn(`[disco] sin espacio: no se abre ${f.name}`);
+      return sendJson(res, 507, { error: MSG_DISCO, codigo: 'disco-lleno' });
+    }
     let d;
     try {
       d = await getDiscovery();

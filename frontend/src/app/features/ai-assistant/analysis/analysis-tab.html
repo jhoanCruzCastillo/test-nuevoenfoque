@@ -1,36 +1,56 @@
-<div class="top">
-  <div>
-    <b>Análisis de la ficha</b>
-    <small>
-      @if (analysis.result()?.generado; as g) {
-        Último análisis: {{ when(g) }}.
-      } @else {
-        La IA revisa toda la ficha y te dice qué resolver, en orden y paso a paso.
-      }
-    </small>
-  </div>
+<div class="choose">
+  <h3>¿Qué análisis quieres hacer?</h3>
+  <p>Elige uno según lo que necesites: el <b>general</b> para revisar la ficha mientras avanzas, o el <b>profundo</b> para una revisión completa antes de presentarla.</p>
 </div>
 
-<!-- Dos análisis: el rápido (observaciones y guías) y el profundo (además alcance del proyecto y veredicto). -->
+<!-- Dos análisis: el general (observaciones y guías) y el profundo (además alcance del proyecto y veredicto). -->
 <div class="modes">
-  <button class="mode" (click)="analysis.run('rapido')" [disabled]="analysis.running() || analysis.checking()">
-    @if (analysis.running() && analysis.mode() === 'rapido') {
-      <app-dot-sphere [size]="16" [count]="50" label="Analizando" />
-    } @else {
-      <app-icon name="sparkle" />
-    }
-    <span><b>Análisis rápido</b><small>Qué falta, qué corregir y cómo, paso a paso.</small></span>
+  <button class="mode gen" (click)="ask.set('rapido')" [disabled]="analysis.running() || analysis.checking()">
+    <span class="m-head">
+      <span class="m-ico">
+        @if (analysis.running() && analysis.mode() === 'rapido') {
+          <app-dot-sphere [size]="18" [count]="50" label="Analizando" />
+        } @else {
+          <app-icon name="bolt" />
+        }
+      </span>
+      <span class="m-tit"><b>Análisis general</b><span class="tag">Revisión general</span></span>
+      <span class="m-go" aria-hidden="true"><app-icon name="chevron-right" /></span>
+    </span>
+    <span class="m-desc">Revisión general de la ficha. Identifica datos clave, observaciones y mejoras básicas.</span>
+    <span class="m-sep"></span>
+    <span class="m-feats">
+      <span><app-icon name="clock" />Más rápido (1–2 min)</span>
+      <span><app-icon name="gauge" />Consumo bajo</span>
+      <span><app-icon name="target" />Ideal para borradores o ajustes menores</span>
+    </span>
   </button>
-  <button class="mode deep" (click)="analysis.run('profundo')" [disabled]="analysis.running() || analysis.checking()">
-    @if (analysis.running() && analysis.mode() === 'profundo') {
-      <app-dot-sphere [size]="16" [count]="50" label="Analizando" />
-    } @else {
-      <app-icon name="sparkle" [filled]="true" />
-    }
-    <span
-      ><b>Análisis profundo</b
-      ><small>Además ve qué interviene tu proyecto, qué no le aplica y te da un veredicto: si la ficha está lista o qué le falta. Tarda más.</small></span
-    >
+  <button class="mode deep" (click)="ask.set('profundo')" [disabled]="analysis.running() || analysis.checking()">
+    <span class="badge"><app-icon name="crown" />Recomendado</span>
+    <span class="m-head">
+      <span class="m-ico">
+        @if (analysis.running() && analysis.mode() === 'profundo') {
+          <app-dot-sphere [size]="18" [count]="50" label="Analizando" />
+        } @else {
+          <app-icon name="layers" />
+        }
+      </span>
+      <span class="m-tit"><b>Análisis profundo</b><span class="tag"><app-icon name="sparkle" [filled]="true" />Análisis integral con IA</span></span>
+      <span class="m-go" aria-hidden="true"><app-icon name="chevron-right" /></span>
+    </span>
+    <span class="m-desc">Análisis detallado y estructurado de toda la ficha. Evalúa consistencia, normativa, cálculos y observaciones completas.</span>
+    <span class="m-sep"></span>
+    <span class="m-feats">
+      <span><app-icon name="clock" />Más exhaustivo (2–4 min)</span>
+      <span><app-icon name="gauge" />Consumo alto</span>
+      <span><app-icon name="target" />Ideal para la versión final o revisión integral</span>
+    </span>
+    <!-- Chip de IA decorativo (abajo a la derecha). -->
+    <svg class="ai-chip" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="11" y="11" width="26" height="26" rx="5" />
+      <path d="M17 11V6M24 11V6M31 11V6M17 42v-5M24 42v-5M31 42v-5M11 17H6M11 24H6M11 31H6M42 17h-5M42 24h-5M42 31h-5" />
+      <text x="24" y="28.5" text-anchor="middle">IA</text>
+    </svg>
   </button>
 </div>
 
@@ -64,21 +84,28 @@
   } @else {
     @if (analysis.deep(); as d) {
       @if (d.veredicto; as v) {
-        <section class="verdict" [attr.data-k]="v.estado">
+        <section class="verdict" [attr.data-k]="d.vigente && !d.archivosCambiaron ? v.estado : 'antes'">
           <header>
-            <span class="v-ico"><app-icon [name]="v.estado === 'lista' ? 'check' : 'alert'" /></span>
+            <span class="v-ico"><app-icon [name]="d.vigente && !d.archivosCambiaron && v.estado === 'lista' ? 'check' : 'alert'" /></span>
             <div>
-              <small>Veredicto del análisis profundo · {{ when(d.generado) }}</small>
+              <small>{{ d.vigente && !d.archivosCambiaron ? 'Veredicto' : 'Veredicto anterior' }} del análisis profundo · {{ when(d.generado) }}</small>
               <b>{{ v.titulo }}</b>
             </div>
           </header>
           @if (!d.vigente || d.archivosCambiaron) {
             <p class="stale">
-              {{ d.archivosCambiaron ? 'Tus archivos cambiaron' : 'La ficha cambió' }} desde este veredicto: «Análisis profundo» lo pone al día.
+              {{ d.archivosCambiaron ? 'Tus archivos cambiaron' : 'La ficha o el estado de tus observaciones cambió' }} desde este veredicto: un nuevo «Análisis
+              profundo» lo pone al día.
             </p>
           }
           @if (v.resumen) {
             <p class="v-sum">{{ v.resumen }}</p>
+          }
+          @if (v.apartadas) {
+            <p class="v-aside">
+              Este veredicto deja de lado {{ obs(v.apartadas) }} que apartaste (las marcaste como solucionadas o decidiste dejar la ficha como está):
+              la herramienta no las comprobó.
+            </p>
           }
           @if (v.bloqueantes.length) {
             <p class="v-h">Lo que impide que esté lista</p>
@@ -130,7 +157,19 @@
         <p class="msg err">{{ d.error }}</p>
       }
     }
-    @if (!analysis.pending().length && !analysis.news()) {
+    @if (!analysis.pending().length && aside().total) {
+      <div class="ok aside">
+        <app-icon name="check" />
+        <span>
+          <b>Todo bien según lo que marcaste.</b>
+          Dejando de lado {{ analysis.handledText() }}, la ficha estaría lista. La herramienta no las comprobó: es tu decisión.
+          <button class="lnk" (click)="seeFixed()">Ver corregidos</button>
+        </span>
+      </div>
+      @if (analysis.news(); as nn) {
+        <p class="note">Tus archivos todavía traen <b>{{ nn }}</b> {{ nn === 1 ? 'dato nuevo' : 'datos nuevos' }} sin llenar.</p>
+      }
+    } @else if (!analysis.pending().length && !analysis.news()) {
       <div class="ok"><app-icon name="check" /> No quedan observaciones por resolver ni datos nuevos por llenar.</div>
     } @else {
       <div class="chips">
@@ -138,8 +177,8 @@
           <b>{{ analysis.pending().length }}</b> {{ analysis.pending().length === 1 ? 'observación por resolver' : 'observaciones por resolver' }}
         </span>
         <span class="chip" data-k="nuevo"><b>{{ analysis.news() }}</b> {{ analysis.news() === 1 ? 'dato nuevo' : 'datos nuevos' }}</span>
-        @if (r.resueltas.length) {
-          <span class="chip" data-k="ok"><b>{{ r.resueltas.length }}</b> {{ r.resueltas.length === 1 ? 'resuelta' : 'resueltas' }}</span>
+        @if (r.resueltas.length + aside().total; as c) {
+          <button class="chip" data-k="ok" (click)="seeFixed()" title="Ver lo corregido"><b>{{ c }}</b> {{ c === 1 ? 'corregida' : 'corregidas' }}</button>
         }
       </div>
       @if (analysis.pending().length) {
@@ -155,6 +194,12 @@
           }
           @if (counts().revisar) {
             <li data-k="aviso"><b>{{ counts().revisar }}</b> por revisar</li>
+          }
+          @if (counts().confirmar) {
+            <li data-k="aviso"><b>{{ counts().confirmar }}</b> por confirmar (tienen los valores que trae el formato)</li>
+          }
+          @if (counts().hallazgos) {
+            <li data-k="aviso"><b>{{ counts().hallazgos }}</b> {{ counts().hallazgos === 1 ? 'hallazgo de la IA' : 'hallazgos de la IA' }} por resolver</li>
           }
           @if (counts().noCuadra) {
             <li data-k="aviso"><b>{{ counts().noCuadra }}</b> {{ counts().noCuadra === 1 ? 'dato que no concuerda' : 'datos que no concuerdan' }} con tus archivos</li>
@@ -187,4 +232,43 @@
     <li><b>Sin datos a ciegas:</b> un valor solo se propone si sale de tus archivos o de las fórmulas de la ficha; si un dato no está, te lo dice.</li>
     <li><b>Profundo:</b> lo que no aplica a tu proyecto (por ejemplo, un nivel educativo que no interviene) se deja fuera solo si un archivo tuyo lo dice, con la frase que lo prueba.</li>
   </ul>
+}
+
+<!-- Confirmación antes de lanzar un análisis (usa IA y tarda): se pinta sobre todo el editor. -->
+@if (ask(); as m) {
+  <div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="an-ask-t" aria-describedby="an-ask-d" (click)="ask.set(null)">
+    <div class="ask-card" (click)="$event.stopPropagation()">
+      <h3 id="an-ask-t">
+        <app-icon name="sparkle" [filled]="m === 'profundo'" />
+        {{ m === 'profundo' ? '¿Iniciar el análisis profundo?' : '¿Iniciar el análisis general?' }}
+      </h3>
+      <div id="an-ask-d">
+        @if (m === 'profundo') {
+          <p>
+            La IA revisará toda la ficha con tus archivos, el instructivo y la normativa del MEF. Además verá qué interviene tu proyecto, qué
+            partes de la ficha no le aplican, y te dará un veredicto: si la ficha está lista o qué le falta.
+          </p>
+          <ul>
+            <li>Tarda de dos a cuatro minutos y usa más IA que el análisis general.</li>
+            @if (analysis.deep()) {
+              <li>Reemplaza el veredicto del último análisis profundo.</li>
+            }
+          </ul>
+        } @else {
+          <p>La IA revisará toda la ficha con tus archivos y el instructivo, y te dirá qué falta y qué corregir, paso a paso.</p>
+          <ul>
+            <li>Tarda uno o dos minutos.</li>
+            @if (analysis.result()?.generado) {
+              <li>Actualiza las observaciones del último análisis.</li>
+            }
+          </ul>
+        }
+        <p class="ask-note">Antes se guardará la ficha. Mientras tanto puedes seguir trabajando en ella.</p>
+      </div>
+      <div class="ask-acts">
+        <button class="ghost" (click)="ask.set(null)">Cancelar</button>
+        <button class="primary" [class.deep]="m === 'profundo'" (click)="start(m)" #ok>Sí, iniciar</button>
+      </div>
+    </div>
+  </div>
 }

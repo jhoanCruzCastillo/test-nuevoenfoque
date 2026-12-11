@@ -28,6 +28,13 @@ const PATHS = {
   // Panel pegado a la izquierda / ventana flotante (asistente dentro de ProyectaFácil).
   'panel-left': 'M4 4h16v16H4zM10 4v16M6.5 8h1M6.5 11h1',
   window: 'M5 7h12v12H5zM8 4h12v12',
+  // Tarjetas de la pestaña Análisis.
+  bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6z',
+  layers: 'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5',
+  clock: 'M12 3a9 9 0 1 0 .01 0zM12 7.5V12l3 2',
+  gauge: 'M4 16a8 8 0 0 1 16 0M12 16l3.5-4.5M12 16h.01M4 19h16',
+  target: 'M12 3a9 9 0 1 0 .01 0zM12 7.5a4.5 4.5 0 1 0 .01 0zM12 12h.01',
+  crown: 'M4 19h16M5 16L3.5 7.5l5 3.5L12 5l3.5 6 5-3.5L19 16z',
 } as const;
 
 export type IconName = keyof typeof PATHS;

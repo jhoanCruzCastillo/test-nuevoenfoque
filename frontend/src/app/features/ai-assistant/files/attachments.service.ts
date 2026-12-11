@@ -77,6 +77,19 @@ export class AttachmentsService implements OnDestroy {
   reanalyzeFailed() {
     for (const a of this.failed()) this.reanalyze(a);
   }
+  /**
+   * Archivos que se pueden volver a analizar ya: leídos (o que fallaron al leerse) y sin análisis en curso.
+   * Son los mismos que muestran el botón de volver a analizar uno por uno.
+   */
+  readonly reanalyzable = computed(() =>
+    this.items().filter((a) => a.estado === 'error' || (a.estado === 'listo' && !EN_CURSO.has(a.analisis?.estado ?? ''))),
+  );
+
+  /** Vuelve a analizar todos los archivos subidos (el servidor los atiende en cola, de a pocos). */
+  reanalyzeAll() {
+    for (const a of this.reanalyzable()) this.reanalyze(a);
+  }
+
   /** Archivos cuyo análisis para la ficha sigue en curso. */
   readonly analyzing = computed(
     () =>

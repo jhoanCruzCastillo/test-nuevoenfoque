@@ -1206,7 +1206,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   }
 
   avisos.push(...partesDeOtraLinea(esquema, campos, actuales));
-  avisos.push(...agruparPeriodos(esquema, campos, actuales));
+  avisos.push(...agruparPeriodos(esquema, campos, actuales, () => yaIguales++));
   avisos.push(...fueraDePeriodos(esquema, campos, actuales));
 
   for (const [id, filas] of porTabla) {
@@ -1419,9 +1419,10 @@ const enRango = (rango, fila, col) => {
  * meses y el formato tiene 12 columnas de periodos. Se propone en la unidad mayor (trimestres: 6), que es lo
  * que pide el instructivo («tipo de periodo: mes o trimestre»), con la cuenta a la vista. No se agrupa si
  * también hay montos por periodo propuestos (habría que sumarlos de tres en tres): eso lo avisa la revisión.
- * Cambia `campos` y devuelve los avisos.
+ * Si, ya convertido, la ficha dice lo mismo (se llenó con esta misma regla), el dato no se propone: no hay
+ * nada distinto (`alIgualar` se llama por cada uno). Cambia `campos` y devuelve los avisos.
  */
-export function agruparPeriodos(esquema, campos, actuales) {
+export function agruparPeriodos(esquema, campos, actuales, alIgualar = () => {}) {
   const avisos = [];
   const porId = new Map(campos.map((c) => [c.id, c]));
   for (const p of esquema.periodos ?? []) {
@@ -1440,7 +1441,7 @@ export function agruparPeriodos(esquema, campos, actuales) {
     const conMontos = campos.some((c) => !c.tabla && c.hoja === hoja && (p.montos ?? []).some((r) => enRango(r, c.fila, c.col)));
     if (conMontos) continue;
     const nota = `El documento da ${n} ${tipo}, pero el cronograma del formato tiene ${p.max} columnas de periodos: se expresa en ${regla.en}, ${m} (${n} ÷ ${regla.de}, redondeado hacia arriba).`;
-    const conNota = (fuentes) => fuentes.map((f) => ({ ...f, nota: f.nota ? `${nota} ${f.nota}` : nota }));
+    const conNota = (fuentes) => fuentes.map((f) => (f.nota?.startsWith(nota) ? f : { ...f, nota: f.nota ? `${nota} ${f.nota}` : nota }));
     // Cada opción del número de periodos que no entra pasa a la unidad mayor (las que ya caben se quedan).
     const opciones = [];
     for (const o of cn.opciones) {
@@ -1476,6 +1477,14 @@ export function agruparPeriodos(esquema, campos, actuales) {
       });
     }
     avisos.push(`${campoTipo.seccion}: ${nota}`);
+    // La ficha ya dice lo convertido: no es un dato distinto (antes se comparó con el valor sin convertir).
+    for (const id of [p.numero, p.tipo]) {
+      const i = campos.findIndex((c) => c.id === id);
+      const c = campos[i];
+      if (!c || c.conflicto || vacia(c.actual) || !iguales(c.actual, c.opciones[0]?.valor)) continue;
+      campos.splice(i, 1);
+      alIgualar();
+    }
   }
   return avisos;
 }

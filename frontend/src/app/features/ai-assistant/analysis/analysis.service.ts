@@ -8,7 +8,7 @@ import { AttachmentsService } from '../files/attachments.service';
 import { AnalisisFicha, PuntoAnalisis } from '../models';
 import { ReviewService } from '../review/review.service';
 
-export type AnalysisTabId = 'observaciones' | 'nuevos' | 'todos';
+export type AnalysisTabId = 'observaciones' | 'corregidos' | 'nuevos' | 'todos';
 
 const SONDEO_MS = 1500;
 const ESPERA_TRAS_CAMBIO_MS = 4500; // lo que tarda Collabora en guardar y el servidor en ver el cambio
@@ -31,7 +31,7 @@ export class AnalysisService {
   /** Análisis completo en curso, con su avance. */
   readonly running = signal(false);
   readonly progress = signal<{ paso: string; hechos: number; total: number } | null>(null);
-  /** Qué análisis corre: el rápido (observaciones y guías) o el profundo (además alcance y veredicto). */
+  /** Qué análisis corre: el general (observaciones y guías) o el profundo (además alcance y veredicto). */
   readonly mode = signal<'rapido' | 'profundo'>('rapido');
   /** Observación de alcance cuya corrección se está escribiendo. */
   readonly applying = signal<string | null>(null);
@@ -47,8 +47,26 @@ export class AnalysisService {
   readonly focus = signal<string | null>(null);
 
   readonly all = computed(() => this.result()?.observaciones ?? []);
-  /** Lo que falta resolver, en orden (sin lo que no aplica al proyecto según su alcance). */
-  readonly pending = computed(() => this.all().filter((o) => !o.descartada && !o.fueraDeAlcance));
+  /** Lo que falta resolver, en orden (sin lo que el usuario apartó ni lo que no aplica al proyecto). */
+  readonly pending = computed(() => this.all().filter((o) => !o.descartada && !o.marcada && !o.fueraDeAlcance));
+  /** Lo que el usuario apartó: lo marcó como solucionado o decidió dejar la ficha como está. No se comprueba. */
+  readonly handled = computed(() => this.all().filter((o) => (o.marcada || o.descartada) && !o.fueraDeAlcance));
+  /** Lo que se corrigió en la ficha: estuvo en algún análisis y ya no está (comprobado). */
+  readonly fixed = computed(() => this.result()?.resueltas ?? []);
+  /** Lo apartado, en palabras: «3 observaciones que marcaste como solucionadas y 1 en que decidiste dejar la ficha como está». */
+  readonly handledText = computed(() => {
+    const h = this.handled();
+    const dejadas = h.filter((o) => o.descartada).length;
+    const marcadas = h.length - dejadas;
+    const obs = (n: number) => (n === 1 ? '1 observación' : `${n} observaciones`);
+    const partes = [
+      marcadas ? `${obs(marcadas)} que marcaste como ${marcadas === 1 ? 'solucionada' : 'solucionadas'}` : '',
+      dejadas ? `${marcadas ? dejadas : obs(dejadas)} en que decidiste dejar la ficha como está` : '',
+    ].filter(Boolean);
+    return partes.join(' y ');
+  });
+  /** Observación cuyo estado se está guardando. */
+  readonly marking = signal<string | null>(null);
   /** Lo que no aplica al proyecto según el análisis profundo (no cuenta como pendiente). */
   readonly outOfScope = computed(() => this.all().filter((o) => !!o.fueraDeAlcance));
   readonly deep = computed(() => this.result()?.profundo ?? null);
@@ -57,6 +75,8 @@ export class AnalysisService {
   readonly news = computed(() => this.fill.count('nuevos'));
 
   private cargado: string | null = null;
+  /** Cambios de estado hechos en pantalla (para no pisarlos con una respuesta anterior del servidor). */
+  private cambios = 0;
   private recarga: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -199,7 +219,8 @@ export class AnalysisService {
 
   /** Abre los resultados en la pestaña que tenga algo. */
   show(tab?: AnalysisTabId) {
-    this.tab.set(tab ?? (this.pending().length || !this.news() ? 'observaciones' : 'nuevos'));
+    // Sin pendientes pero con observaciones apartadas, «Observaciones» dice cómo quedó la ficha según lo marcado.
+    this.tab.set(tab ?? (this.pending().length || this.handled().length || !this.news() ? 'observaciones' : 'nuevos'));
     this.confirming.set(false);
     this.open.set(true);
   }
@@ -235,13 +256,70 @@ export class AnalysisService {
     }
   }
 
+  /**
+   * Estado de una observación: el usuario la marca como solucionada (sale de las pendientes y pasa a
+   * «Corregidos») o, con `quitar`, la devuelve a pendiente. La herramienta no lo comprueba.
+   */
+  async mark(o: PuntoAnalisis, quitar = false) {
+    const id = this.attachments.excelId;
+    if (!id || this.marking()) return;
+    this.marking.set(o.id);
+    this.error.set(null);
+    try {
+      await firstValueFrom(this.http.post(this.url(id, '/marcar'), { id: o.id, firma: o.firma, quitar }));
+      this.apart(o.id, { marcada: !quitar });
+      // Con veredicto del análisis profundo: se vuelve a leer para saber si sigue al día con lo marcado.
+      if (this.deep()?.veredicto) void this.settle(id);
+    } catch (e: any) {
+      this.error.set(e?.error?.error ?? 'No se pudo guardar el estado de la observación.');
+    } finally {
+      this.marking.set(null);
+    }
+  }
+
+  /**
+   * Pinta de inmediato el cambio de estado de una observación. El veredicto de la IA queda como «de antes de
+   * tus cambios» hasta que el servidor diga si sigue al día (settle).
+   */
+  private apart(id: string, cambio: Partial<Pick<PuntoAnalisis, 'marcada' | 'descartada'>>) {
+    this.cambios++;
+    this.result.update((r) =>
+      r
+        ? {
+            ...r,
+            observaciones: r.observaciones.map((x) => (x.id === id ? { ...x, ...cambio } : x)),
+            profundo: r.profundo?.veredicto ? { ...r.profundo, vigente: false } : r.profundo,
+          }
+        : r,
+    );
+  }
+
+  /** Trae el estado del servidor sin avisos en pantalla (después de un cambio que ya se pintó). */
+  private async settle(id: string) {
+    const n = this.cambios;
+    try {
+      const r = await firstValueFrom(this.http.get<AnalisisFicha>(this.url(id)));
+      // Si mientras tanto hubo otro cambio de estado, esta respuesta es de antes: vale la del último.
+      if (n === this.cambios && this.attachments.excelId === id && r.estado !== 'analizando' && !this.running() && !this.marking()) this.set(r);
+    } catch {
+      // Lo pintado vale; la próxima comprobación lo pone al día.
+    }
+  }
+
+  /** Devuelve a pendientes una observación apartada (marcada como solucionada o «la ficha está bien»). */
+  async reopen(o: PuntoAnalisis) {
+    if (o.descartada) await this.dismiss(o, true);
+    if (o.marcada) await this.mark(o, true);
+  }
+
   /** El usuario decide dejar la ficha como está en un dato que sus archivos dicen distinto (o lo deshace). */
   async dismiss(o: PuntoAnalisis, quitar = false) {
     const id = this.attachments.excelId;
     if (!id) return;
     try {
       await firstValueFrom(this.http.post(this.url(id, '/descartar'), { id: o.id, firma: o.firma, quitar }));
-      this.result.update((r) => (r ? { ...r, observaciones: r.observaciones.map((x) => (x.id === o.id ? { ...x, descartada: !quitar } : x)) } : r));
+      this.apart(o.id, { descartada: !quitar });
+      if (this.deep()?.veredicto) void this.settle(id);
     } catch (e: any) {
       this.error.set(e?.error?.error ?? 'No se pudo guardar tu decisión.');
     }

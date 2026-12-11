@@ -74,14 +74,28 @@ export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] })
   }
   for (const e of revision.errores ?? [])
     agregar({ ...e, id: `${e.nivel}|${e.hoja}!${e.celda}|${e.numeral}|${e.tipo}${e.regla ? `|${e.regla}` : ''}`, clase: e.nivel === 'error' ? 'error' : 'aviso', firma: e.mensaje });
-  for (const f of revision.faltan ?? [])
+  for (const f of revision.faltan ?? []) {
+    // «Vacío» solo si lo está: un campo con el valor que trae el formato no está vacío, está sin confirmar.
+    const fab = f.tabla ? 0 : (f.deFabrica ?? 0);
+    const todos = fab > 0 && fab === f.campos;
     agregar({
       ...f,
       id: `falta|${f.hoja}!${f.celda}|${f.numeral}`,
       clase: 'falta',
-      mensaje: f.tabla ? 'La tabla está vacía.' : f.campos === 1 ? 'Su campo está vacío.' : `Sus ${f.campos} campos están vacíos.`,
-      firma: 'falta',
+      mensaje: f.tabla
+        ? 'La tabla está vacía.'
+        : todos
+          ? `${f.campos === 1 ? 'Su campo tiene el valor' : `Sus ${f.campos} campos tienen los valores`} que trae el formato y nadie ${f.campos === 1 ? 'lo' : 'los'} cambió. Confirma que ${f.campos === 1 ? 'vale' : 'valen'} para tu proyecto: si es así, marca esta observación como solucionada; si no, corríge${f.campos === 1 ? 'lo' : 'los'} en la ficha.`
+          : fab
+            ? `De sus ${f.campos} campos, ${fab === 1 ? '1 tiene el valor' : `${fab} tienen el valor`} que trae el formato y ${f.campos - fab === 1 ? 'el otro está vacío' : `los otros ${f.campos - fab} están vacíos`}: nadie llenó este numeral.`
+            : f.campos === 1
+              ? 'Su campo está vacío.'
+              : `Sus ${f.campos} campos están vacíos.`,
+      // Por confirmar (todo con valores de fábrica): no es un dato que falte.
+      porConfirmar: todos,
+      firma: todos ? `fabrica|${fab}` : fab ? `falta|${fab}` : 'falta',
     });
+  }
   for (const k of propuesta.cuadres ?? []) {
     if (k.estado !== 'distinto') continue;
     const dif = (k.ficha ?? 0) - k.documento;
@@ -153,7 +167,8 @@ export function ordenar(obs, esquema) {
   const hojaIdx = new Map(esquema.hojas.map((h, i) => [h, i]));
   const pos = (o) => {
     const p = partesCelda(o.celda);
-    return [o.clase === 'archivo' ? 0 : 1, hojaIdx.get(o.hoja) ?? 99, o.fila ?? p.fila, o.col ?? p.col];
+    // Primero los archivos; al final los hallazgos de la IA (no los comprueba la herramienta).
+    return [o.clase === 'archivo' ? 0 : o.clase === 'hallazgo' ? 2 : 1, hojaIdx.get(o.hoja) ?? 99, o.fila ?? p.fila, o.col ?? p.col];
   };
   const menor = (a, b) => {
     const x = pos(a);
@@ -176,7 +191,7 @@ export function ordenar(obs, esquema) {
   for (const b of obs) {
     const celdas = [...(b.entradas ?? []), ...(b.decisiones ?? [])].map((e) => `${e.hoja}!${e.celda}`);
     for (const a of obs) {
-      if (a === b || a.clase === 'archivo' || b.clase === 'archivo') continue;
+      if (a === b || a.clase === 'archivo' || b.clase === 'archivo' || a.clase === 'hallazgo' || b.clase === 'hallazgo') continue;
       let depende = false;
       if (a.clase === 'falta') {
         const es = delPunto(esquema, a);

@@ -13,6 +13,13 @@
   </header>
 }
 
+@if (discoAviso(); as aviso) {
+  <div class="disco" role="alert">
+    <p><strong>Tus cambios podrían no guardarse</strong>{{ aviso }}</p>
+    <button class="btn sm" (click)="discoAviso.set('')">Entendido</button>
+  </div>
+}
+
 @if (error()) {
   <div class="error">
     <p>{{ error() }}</p>

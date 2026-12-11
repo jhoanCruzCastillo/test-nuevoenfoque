@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, computed, inject, signal } from '@angular/core';
 import { DotSphere } from '../../../shared/dot-sphere/dot-sphere';
 import { Icon, IconName } from '../../../shared/icon/icon';
 import { Adjunto } from '../models';
@@ -27,6 +27,20 @@ export class FilesTab {
   protected readonly fill = inject(FillService);
   private readonly preview = inject(FilePreviewService);
   protected readonly over = signal(false);
+  /** Archivos que no se pudieron leer (al volver a analizarlos se leen primero). */
+  protected readonly unread = computed(() => this.files.reanalyzable().filter((a) => a.estado === 'error').length);
+  /** Ventana de confirmación de «Volver a analizar todos». */
+  protected readonly askAll = signal(false);
+
+  protected confirmAll() {
+    this.askAll.set(false);
+    this.files.reanalyzeAll();
+  }
+
+  @HostListener('document:keydown.escape')
+  protected cancelAll() {
+    this.askAll.set(false);
+  }
 
   protected icon(a: Adjunto): IconName {
     return ICONS[a.clase] ?? 'file';

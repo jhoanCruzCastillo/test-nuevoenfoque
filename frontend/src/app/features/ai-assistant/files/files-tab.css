@@ -301,3 +301,123 @@ a.name:hover {
 .fill-cta.warn b {
   color: #b91c1c;
 }
+
+/* «Volver a analizar todos» sobre la lista */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 -2px;
+}
+
+.list-head span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--ai-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ai-strong);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.all:hover:not(:disabled) {
+  background: var(--ai-soft);
+}
+
+.all:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Confirmación (capa fija sobre todo el editor) */
+.ask {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(15 23 42 / 0.45);
+}
+
+.ask-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgb(15 23 42 / 0.3);
+}
+
+.ask-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.ask-card h3 app-icon {
+  color: var(--ai);
+}
+
+.ask-card p,
+.ask-card ul {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ask-card ul {
+  padding-left: 18px;
+}
+
+.ask-card .ask-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ask-note app-icon {
+  vertical-align: -3px;
+}
+
+.ask-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ask-acts .ghost {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ask-acts .ghost:hover {
+  border-color: var(--ai-line);
+  background: var(--ai-soft);
+}

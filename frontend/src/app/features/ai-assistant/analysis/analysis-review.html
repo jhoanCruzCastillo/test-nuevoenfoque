@@ -17,7 +17,10 @@
 <nav class="tabs" role="tablist">
   @for (t of tabs; track t.id) {
     <button role="tab" [class.on]="analysis.tab() === t.id" [attr.aria-selected]="analysis.tab() === t.id" (click)="analysis.tab.set(t.id)">
-      {{ t.label }} <span [class.bad]="t.id === 'observaciones' && counts().observaciones > 0">{{ counts()[t.id] }}</span>
+      {{ t.label }}
+      @if (t.id !== 'todos') {
+        <span [class.bad]="t.id === 'observaciones' && counts().observaciones > 0" [class.good]="t.id === 'corregidos' && counts().corregidos > 0">{{ counts()[t.id] }}</span>
+      }
     </button>
   }
 </nav>
@@ -30,24 +33,34 @@
     <p class="notice"><app-dot-sphere [size]="14" [count]="40" label="Comprobando" /> Comprobando cómo quedó la ficha…</p>
   }
 
-  @if (analysis.tab() !== 'nuevos') {
+  @if (sees('observaciones')) {
     @if (analysis.tab() === 'todos') {
       <h3>Observaciones</h3>
     }
     @if (analysis.deep()?.veredicto; as v) {
-      <div class="verdict-bar" [attr.data-k]="v.estado">
-        <app-icon [name]="v.estado === 'lista' ? 'check' : 'alert'" />
-        <span><b>{{ v.titulo }}</b>@if (!analysis.deep()!.vigente) { <small> · veredicto de antes de tus últimos cambios</small>}</span>
+      <div class="verdict-bar" [attr.data-k]="analysis.deep()!.vigente ? v.estado : 'antes'">
+        <app-icon [name]="analysis.deep()!.vigente && v.estado === 'lista' ? 'check' : 'alert'" />
+        <span>
+          @if (!analysis.deep()!.vigente) {
+            Veredicto anterior: <b>«{{ v.titulo }}»</b>
+            <small> · es de antes de tus últimos cambios; un nuevo «Análisis profundo» lo pone al día</small>
+          } @else {
+            <b>{{ v.titulo }}</b>
+          }
+          @if (analysis.deep()!.vigente && v.apartadas) {
+            <small> · dejando de lado {{ obs(v.apartadas) }} que apartaste</small>
+          }
+        </span>
       </div>
     }
     @if (analysis.pending().length) {
       <p class="lead">
-        Resuélvelas de arriba abajo: están en el orden en que conviene hacerlo. Todas son obligatorias; cuando corrijas algo, la lista se
-        comprueba sola.
+        Resuélvelas de arriba abajo: están en el orden en que conviene hacerlo. Cuando corrijas algo en la ficha, la lista se comprueba sola;
+        si ya resolviste una por tu cuenta, cambia su estado a <b>Solucionado</b> y pasa a «Corregidos».
       </p>
     }
     @for (o of listed(); track o.id) {
-      <article class="obs" [attr.data-k]="o.clase" [attr.data-id]="o.id" [class.off]="o.descartada" [class.first]="o.id === firstId()">
+      <article class="obs" [attr.data-k]="o.clase" [attr.data-id]="o.id" [class.first]="o.id === firstId()">
         @if (o.id === firstId()) {
           <span class="start">Empieza por aquí</span>
         }
@@ -63,172 +76,229 @@
         </header>
         <p class="obs-msg">{{ o.mensaje }}</p>
 
-        @if (o.descartada) {
-          <p class="decided">
-            <app-icon name="check" /> Decidiste dejar la ficha como está.
-            <button class="link" (click)="analysis.dismiss(o, true)">Deshacer</button>
-          </p>
-        } @else {
-          @if (prior(o); as antes) {
-            @if (antes.length) {
-              <p class="before">
-                Conviene resolver antes:
-                @for (x of antes; track x.id; let last = $last) {
-                  <button class="link" (click)="analysis.focus.set(x.id)">el paso {{ x.paso }} ({{ x.numeral || x.titulo }})</button>{{ last ? '' : ', ' }}
+        @if (prior(o); as antes) {
+          @if (antes.length) {
+            <p class="before">
+              Conviene resolver antes:
+              @for (x of antes; track x.id; let last = $last) {
+                <button class="link" (click)="analysis.focus.set(x.id)">el paso {{ x.paso }} ({{ x.numeral || x.titulo }})</button>{{ last ? '' : ', ' }}
+              }
+            </p>
+          }
+        }
+
+        @if (o.noAplica; as na) {
+          <div class="na">
+            <p><app-icon name="sparkle" /> <b>La IA cree que esto no aplica a tu proyecto:</b> {{ na.motivo }}</p>
+            <small>Fuente: {{ na.fuente }}</small>
+            <div class="acts">
+              <button class="btn" (click)="analysis.dismiss(o)" title="Se quita de los pendientes; puedes deshacerlo">No aplica: quitarla de los pendientes</button>
+            </div>
+          </div>
+        }
+
+        @switch (o.clase) {
+          @case ('alcance') {
+            @if (o.alcance; as a) {
+              <blockquote class="proof">
+                «{{ a.cita }}»
+                @if (a.archivo) {
+                  <small>— {{ a.archivo }}</small>
                 }
+              </blockquote>
+            }
+            @if (scopeEffects(o).length; as n) {
+              <p class="has">
+                <app-icon name="check" /> Al corregirlo, {{ n === 1 ? 'deja de pedirse 1 observación' : 'dejan de pedirse ' + n + ' observaciones' }} que no aplican a tu proyecto.
+              </p>
+            }
+            <div class="acts">
+              @if (o.accion; as acc) {
+                <button class="btn on" (click)="analysis.applyScope(o)" [disabled]="!ready() || !!analysis.applying()">
+                  @if (analysis.applying() === o.id) {
+                    <app-dot-sphere [size]="14" [count]="40" label="Escribiendo" /> Corrigiendo…
+                  } @else {
+                    <app-icon name="check" /> {{ acc.tipo === 'quitar' ? 'Quitar la marca de ' + acc.celda : 'Marcar ' + acc.celda }}
+                  }
+                </button>
+              }
+              <button class="btn" (click)="analysis.dismiss(o)" title="Si tus archivos están equivocados y la ficha está bien">La ficha está bien</button>
+            </div>
+          }
+          @case ('hallazgo') {
+            @if (o.hallazgo; as h) {
+              @if (h.accion) {
+                <p class="has todo"><app-icon name="sparkle" /> <span><b>Qué hacer:</b> {{ h.accion }}</span></p>
+              }
+              @if (h.celdas?.length || h.archivos?.length) {
+                <dl class="refs">
+                  @if (h.celdas?.length) {
+                    <dt>En la ficha</dt>
+                    <dd>
+                      @for (c of h.celdas; track c.hoja + c.celda) {
+                        <button class="cell" (click)="fill.goTo(c)" [title]="'Ir a ' + c.celda + ' (' + c.hoja + ')'">
+                          <app-icon name="sheet" />{{ c.principal ? c.celda : c.hoja + ' · ' + c.celda }}
+                        </button>
+                      }
+                    </dd>
+                  }
+                  @if (h.archivos?.length) {
+                    <dt>En tus archivos</dt>
+                    <dd>
+                      @for (f of h.archivos; track f.adjunto) {
+                        <span class="ref-file"><app-source-link [fuente]="f" /></span>
+                      }
+                    </dd>
+                  }
+                </dl>
+              }
+              <p class="hint">
+                Fuente: {{ h.fuente }}. Lo encontró la IA en el análisis profundo y la herramienta no puede comprobarlo sola: cuando lo resuelvas,
+                o si no corresponde, cambia su estado a «Solucionado».
               </p>
             }
           }
-
-          @if (o.noAplica; as na) {
-            <div class="na">
-              <p><app-icon name="sparkle" /> <b>La IA cree que esto no aplica a tu proyecto:</b> {{ na.motivo }}</p>
-              <small>Fuente: {{ na.fuente }}</small>
-              <div class="acts">
-                <button class="btn" (click)="analysis.dismiss(o)" title="Se quita de los pendientes; puedes deshacerlo">No aplica: quitarla de los pendientes</button>
-              </div>
-            </div>
-          }
-
-          @switch (o.clase) {
-            @case ('alcance') {
-              @if (o.alcance; as a) {
-                <blockquote class="proof">
-                  «{{ a.cita }}»
-                  @if (a.archivo) {
-                    <small>— {{ a.archivo }}</small>
-                  }
-                </blockquote>
-              }
-              @if (scopeEffects(o).length; as n) {
-                <p class="has">
-                  <app-icon name="check" /> Al corregirlo, {{ n === 1 ? 'deja de pedirse 1 observación' : 'dejan de pedirse ' + n + ' observaciones' }} que no aplican a tu proyecto.
-                </p>
-              }
-              <div class="acts">
-                @if (o.accion; as acc) {
-                  <button class="btn on" (click)="analysis.applyScope(o)" [disabled]="!ready() || !!analysis.applying()">
-                    @if (analysis.applying() === o.id) {
-                      <app-dot-sphere [size]="14" [count]="40" label="Escribiendo" /> Corrigiendo…
-                    } @else {
-                      <app-icon name="check" /> {{ acc.tipo === 'quitar' ? 'Quitar la marca de ' + acc.celda : 'Marcar ' + acc.celda }}
-                    }
-                  </button>
-                }
-                <button class="btn" (click)="analysis.dismiss(o)" title="Si tus archivos están equivocados y la ficha está bien">La ficha está bien</button>
-              </div>
-            }
-            @case ('archivo') {
-              <div class="acts">
-                @if (retrying(o)) {
-                  <span class="wait"><app-dot-sphere [size]="14" [count]="40" label="Analizando" /> Analizándolo de nuevo…</span>
-                } @else {
-                  <button class="btn on" (click)="retry(o)"><app-icon name="refresh" /> Volver a analizarlo</button>
-                }
-              </div>
-            }
-            @case ('distinto') {
-              @if (field(o); as c) {
-                <div class="swap">
-                  <div class="box">
-                    <span class="tag">En la ficha</span>
-                    <p>{{ show(c.actual) }}</p>
-                  </div>
-                  <span class="arrow" aria-hidden="true">→</span>
-                  <div class="box new">
-                    <span class="tag">En tu archivo</span>
-                    <p>{{ show(c.opciones[0]!.valor) }}</p>
-                    @if (c.opciones[0]!.fuentes[0]; as f) {
-                      <span class="src"><app-source-link [fuente]="f" /></span>
-                    }
-                  </div>
-                </div>
-                @if (c.opciones.length > 1) {
-                  <p class="none">Tus archivos tampoco coinciden entre sí: traen {{ c.opciones.length }} valores distintos para este dato.</p>
-                }
-                <p class="hint">Abre la fuente, mira cuál es el correcto y decide. No se cambia nada hasta que elijas.</p>
-                <div class="acts">
-                  @if (c.opciones.length === 1) {
-                    <button class="btn on" (click)="useFile(o)" [disabled]="!ready() || !!fill.progress()"><app-icon name="check" /> Usar el del archivo</button>
-                  } @else {
-                    <button class="btn on" (click)="compare(o)"><app-icon name="external" /> Elegir entre los de tus archivos</button>
-                  }
-                  <button class="btn" (click)="analysis.dismiss(o)">La ficha está bien</button>
-                </div>
+          @case ('archivo') {
+            <div class="acts">
+              @if (retrying(o)) {
+                <span class="wait"><app-dot-sphere [size]="14" [count]="40" label="Analizando" /> Analizándolo de nuevo…</span>
               } @else {
-                <p class="wait"><app-dot-sphere [size]="14" [count]="40" label="Comprobando" /> Se comprobará en un momento.</p>
+                <button class="btn on" (click)="retry(o)"><app-icon name="refresh" /> Volver a analizarlo</button>
               }
-            }
-            @default {
-              @if (o.enArchivos; as e) {
-                @if (e.datos) {
-                  <p class="has">
-                    <app-icon name="folder" /> Tus archivos traen {{ e.datos }} {{ e.datos === 1 ? 'dato' : 'datos' }} para esto.
-                    <button class="link" (click)="seeData(o)">{{ e.distintos ? 'Compararlos' : 'Verlos en Nuevos' }}</button>
-                  </p>
-                } @else if (o.clase === 'falta') {
-                  <p class="none">Ningún archivo analizado trae este dato: tendrás que llenarlo tú.</p>
-                }
-              }
-            }
-          }
-
-          @if (o.guia; as g) {
-            <details class="guide" [open]="o.id === firstId()">
-              <summary>
-                <app-icon name="sparkle" /> Cómo resolverlo, paso a paso
-                @if (o.guiaAnterior) {
-                  <span class="old" title="La observación cambió desde el último análisis">· del análisis anterior</span>
-                }
-              </summary>
-              @if (g.resumen) {
-                <p class="g-sum">{{ g.resumen }}</p>
-              }
-              <ol>
-                @for (p of g.pasos; track $index) {
-                  <li>{{ p }}</li>
-                }
-              </ol>
-              @if (g.fuente) {
-                <p class="g-src"><b>Dónde conseguirlo:</b> {{ g.fuente }}</p>
-              }
-              @if (g.fuentes.length) {
-                <p class="g-docs">
-                  <span>Documentos consultados:</span>
-                  @for (x of g.fuentes; track $index) {
-                    @if (x.url && x.vista) {
-                      <button class="doc" (click)="openSource(x)" [title]="x.cita ? '«' + x.cita + '»' : 'Abrir documento'">
-                        <app-icon name="file-text" /> {{ x.titulo }}{{ x.pagina ? ' · pág. ' + x.pagina : '' }}
-                      </button>
-                    }
-                  }
-                </p>
-              }
-            </details>
-          } @else if (needsGuide(o) && analysis.result()?.ia) {
-            <p class="none">Todavía sin guía paso a paso: «Analizar de nuevo» (en la pestaña Análisis) la prepara.</p>
-          }
-
-          @if (fromReview(o)) {
-            <div class="fixes">
-              <app-review-point [punto]="o" [ajustable]="o.tipo === 'control'" [verLlenado]="seeFill" />
             </div>
           }
-          <div class="acts">
-            @if (o.clase === 'cuadre') {
-              <button class="btn" (click)="analysis.dismiss(o)" title="Si el documento está desactualizado y el total de la ficha es el correcto">La ficha está bien</button>
+          @case ('distinto') {
+            @if (field(o); as c) {
+              <div class="swap">
+                <div class="box">
+                  <span class="tag">En la ficha</span>
+                  <p>{{ show(c.actual) }}</p>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="box new">
+                  <span class="tag">En tu archivo</span>
+                  <p>{{ show(c.opciones[0]!.valor) }}</p>
+                  @if (c.opciones[0]!.fuentes[0]; as f) {
+                    <span class="src"><app-source-link [fuente]="f" /></span>
+                  }
+                </div>
+              </div>
+              @if (c.opciones.length > 1) {
+                <p class="none">Tus archivos tampoco coinciden entre sí: traen {{ c.opciones.length }} valores distintos para este dato.</p>
+              }
+              <p class="hint">Abre la fuente, mira cuál es el correcto y decide. No se cambia nada hasta que elijas.</p>
+              <div class="acts">
+                @if (c.opciones.length === 1) {
+                  <button class="btn on" (click)="useFile(o)" [disabled]="!ready() || !!fill.progress()"><app-icon name="check" /> Usar el del archivo</button>
+                } @else {
+                  <button class="btn on" (click)="compare(o)"><app-icon name="external" /> Elegir entre los de tus archivos</button>
+                }
+                <button class="btn" (click)="analysis.dismiss(o)">La ficha está bien</button>
+              </div>
+            } @else {
+              <p class="wait"><app-dot-sphere [size]="14" [count]="40" label="Comprobando" /> Se comprobará en un momento.</p>
             }
-            @if (needsGuide(o)) {
-              <button class="btn" (click)="ask(o)" title="Sigue en el chat, con esta observación como contexto"><app-icon name="chat" /> Tengo dudas: preguntar a la IA</button>
+          }
+          @default {
+            @if (o.enArchivos; as e) {
+              @if (e.datos) {
+                <p class="has">
+                  <app-icon name="folder" /> Tus archivos traen {{ e.datos }} {{ e.datos === 1 ? 'dato' : 'datos' }} para esto.
+                  <button class="link" (click)="seeData(o)">{{ e.distintos ? 'Compararlos' : 'Verlos en Nuevos' }}</button>
+                </p>
+              } @else if (o.clase === 'falta' && !o.porConfirmar) {
+                <p class="none">Ningún archivo analizado trae este dato: tendrás que llenarlo tú.</p>
+              }
             }
+          }
+        }
+
+        @if (o.guia; as g) {
+          <details class="guide" [open]="o.id === firstId()">
+            <summary>
+              <app-icon name="sparkle" /> Cómo resolverlo, paso a paso
+              @if (o.guiaAnterior) {
+                <span class="old" title="La observación cambió desde el último análisis">· del análisis anterior</span>
+              }
+            </summary>
+            @if (g.resumen) {
+              <p class="g-sum">{{ g.resumen }}</p>
+            }
+            <ol>
+              @for (p of g.pasos; track $index) {
+                <li>{{ p }}</li>
+              }
+            </ol>
+            @if (g.fuente) {
+              <p class="g-src"><b>Dónde conseguirlo:</b> {{ g.fuente }}</p>
+            }
+            @if (g.fuentes.length) {
+              <p class="g-docs">
+                <span>Documentos consultados:</span>
+                @for (x of g.fuentes; track $index) {
+                  @if (x.url && x.vista) {
+                    <button class="doc" (click)="openSource(x)" [title]="x.cita ? '«' + x.cita + '»' : 'Abrir documento'">
+                      <app-icon name="file-text" /> {{ x.titulo }}{{ x.pagina ? ' · pág. ' + x.pagina : '' }}
+                    </button>
+                  }
+                }
+              </p>
+            }
+          </details>
+        } @else if (needsGuide(o) && analysis.result()?.ia) {
+          <p class="none">Todavía sin guía paso a paso: «Analizar de nuevo» (en la pestaña Análisis) la prepara.</p>
+        }
+
+        @if (fromReview(o)) {
+          <div class="fixes">
+            <app-review-point [punto]="o" [ajustable]="o.tipo === 'control'" [verLlenado]="seeFill" />
           </div>
         }
+        <div class="acts">
+          @if (o.clase === 'cuadre') {
+            <button class="btn" (click)="analysis.dismiss(o)" title="Si el documento está desactualizado y el total de la ficha es el correcto">La ficha está bien</button>
+          }
+          @if (needsGuide(o)) {
+            <button class="btn" (click)="ask(o)" title="Sigue en el chat, con esta observación como contexto"><app-icon name="chat" /> Tengo dudas: preguntar a la IA</button>
+          }
+        </div>
+        <ng-container [ngTemplateOutlet]="estado" [ngTemplateOutletContext]="{ $implicit: o }" />
       </article>
-    } @empty {
-      <div class="empty ok">
-        <app-icon name="check" />
-        <p>No hay observaciones: la ficha no tiene numerales sin llenar, errores ni datos que no concuerden con tus archivos.</p>
-      </div>
+    }
+    @if (!analysis.pending().length) {
+      @if (aside().total; as n) {
+        <!-- Nada pendiente, pero hay observaciones que el usuario apartó: se dice con sus números. -->
+        <div class="done">
+          <app-icon name="check" />
+          <div>
+            <b>Todo bien según lo que marcaste</b>
+            <p>Dejando de lado {{ analysis.handledText() }}, la ficha estaría lista: no queda nada más por resolver.</p>
+            <small>
+              La herramienta no comprobó {{ n === 1 ? 'esa observación' : 'esas ' + n + ' observaciones' }}: es tu decisión.
+              @if (analysis.fixed().length; as f) {
+                {{ f === 1 ? 'Otra más se corrigió' : 'Otras ' + f + ' se corrigieron' }} en la ficha (comprobado).
+              }
+              <button class="link" (click)="analysis.tab.set('corregidos')">Ver corregidos</button>
+            </small>
+            @if (analysis.deep(); as d) {
+              @if (d.veredicto && !d.vigente) {
+                <small>El veredicto de la IA es de antes de estos cambios: un nuevo «Análisis profundo» lo pone al día dejando de lado lo que marcaste.</small>
+              }
+            }
+            @if (analysis.news(); as nn) {
+              <small>
+                Tus archivos todavía traen {{ nn }} {{ nn === 1 ? 'dato nuevo' : 'datos nuevos' }} sin llenar.
+                <button class="link" (click)="analysis.tab.set('nuevos')">Verlos</button>
+              </small>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="empty ok">
+          <app-icon name="check" />
+          <p>No hay observaciones: la ficha no tiene numerales sin llenar, errores ni datos que no concuerden con tus archivos.</p>
+        </div>
+      }
     }
     @if (analysis.outOfScope().length) {
       <details class="solved scope-out">
@@ -240,19 +310,63 @@
         </ul>
       </details>
     }
-    @if (analysis.result()?.resueltas?.length) {
-      <details class="solved">
-        <summary><app-icon name="check" /> Resueltas desde el último análisis ({{ analysis.result()!.resueltas.length }})</summary>
-        <ul>
-          @for (x of analysis.result()!.resueltas; track x.id) {
-            <li><b>{{ x.numeral }}</b> {{ x.titulo }} <small>{{ x.mensaje }}</small></li>
+  }
+
+  @if (sees('corregidos')) {
+    @if (analysis.tab() === 'todos') {
+      <h3>Corregidos</h3>
+    }
+    @if (!analysis.handled().length && !analysis.fixed().length) {
+      <div class="empty">
+        <p>Todavía no hay nada corregido. Lo que corrijas en la ficha y las observaciones que marques como solucionadas aparecerán aquí.</p>
+      </div>
+    }
+    @if (analysis.handled().length; as n) {
+      <section class="group">
+        <h4><app-icon name="check" /> Marcadas por ti <span>{{ n }}</span></h4>
+        <p class="lead">
+          Ya no cuentan como pendientes porque tú lo decidiste: la herramienta no las comprobó. Si alguna sigue sin resolver, devuélvela a
+          «Pendiente».
+        </p>
+        @for (o of analysis.handled(); track o.id) {
+          <article class="obs off" [attr.data-k]="o.clase" [attr.data-id]="o.id">
+            <header class="obs-head">
+              <span class="step" aria-hidden="true"><app-icon name="check" /></span>
+              <div class="obs-title">
+                <span class="kind">{{ kind(o) }}</span>
+                <span class="where" [title]="o.titulo"><b>{{ o.numeral }}</b> {{ o.titulo }}</span>
+              </div>
+              @if (o.celda) {
+                <button class="cell" (click)="go(o)" [title]="'Ir a ' + (o.rango ?? o.celda) + ' (' + o.hoja + ')'"><app-icon name="sheet" />{{ o.celda }}</button>
+              }
+            </header>
+            <p class="obs-msg">{{ o.mensaje }}</p>
+            @if (o.descartada) {
+              <p class="decided"><app-icon name="check" /> Decidiste dejar la ficha como está.</p>
+            }
+            <ng-container [ngTemplateOutlet]="estado" [ngTemplateOutletContext]="{ $implicit: o }" />
+          </article>
+        }
+      </section>
+    }
+    @if (analysis.fixed().length; as n) {
+      <section class="group">
+        <h4><app-icon name="check" /> Corregidas en la ficha <span>{{ n }}</span></h4>
+        <p class="lead">Salieron en un análisis anterior y ya no aparecen: la herramienta lo comprobó al revisar la ficha.</p>
+        <ul class="fixed">
+          @for (x of analysis.fixed(); track x.id) {
+            <li>
+              <span class="kind">{{ kind(x) }}</span>
+              <span class="where"><b>{{ x.numeral }}</b> {{ x.titulo }}</span>
+              <small>{{ x.mensaje }}</small>
+            </li>
           }
         </ul>
-      </details>
+      </section>
     }
   }
 
-  @if (analysis.tab() !== 'observaciones') {
+  @if (sees('nuevos')) {
     @if (analysis.tab() === 'todos') {
       <h3>Datos nuevos de tus archivos</h3>
     }
@@ -306,3 +420,38 @@
     </div>
   </div>
 }
+
+<!-- Estado de una observación: «Solucionado» la saca de las pendientes y la pasa a «Corregidos». -->
+<ng-template #estado let-o>
+  <div class="status" role="group" aria-label="Estado de esta observación">
+    <span>Estado</span>
+    <div class="seg">
+      <button
+        type="button"
+        [class.on]="!o.marcada && !o.descartada"
+        [attr.aria-pressed]="!o.marcada && !o.descartada"
+        [disabled]="!!analysis.marking()"
+        (click)="analysis.reopen(o)"
+        title="Sigue por resolver"
+      >
+        Pendiente
+      </button>
+      <button
+        type="button"
+        class="ok"
+        [class.on]="o.marcada || o.descartada"
+        [attr.aria-pressed]="o.marcada || o.descartada"
+        [disabled]="!!analysis.marking()"
+        (click)="!o.marcada && !o.descartada && analysis.mark(o)"
+        title="Ya la resolviste: sale de las pendientes y pasa a «Corregidos». Puedes devolverla a pendiente cuando quieras."
+      >
+        @if (analysis.marking() === o.id) {
+          <app-dot-sphere [size]="12" [count]="30" label="Guardando" />
+        } @else {
+          <app-icon name="check" />
+        }
+        Solucionado
+      </button>
+    </div>
+  </div>
+</ng-template>

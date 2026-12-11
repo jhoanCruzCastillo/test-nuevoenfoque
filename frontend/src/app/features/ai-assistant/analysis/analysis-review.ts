@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, untracked } from '@angular/core';
 import { DotSphere } from '../../../shared/dot-sphere/dot-sphere';
 import { Icon } from '../../../shared/icon/icon';
@@ -21,18 +22,20 @@ const CLASES: Record<PuntoAnalisis['clase'], string> = {
   cuadre: 'No cuadra con tu documento',
   distinto: 'No concuerda con tu archivo',
   alcance: 'No concuerda con tu proyecto',
+  hallazgo: 'Hallazgo de la IA',
 };
 
 /**
  * Resultados del análisis de la ficha, sobre el panel del asistente (la hoja queda a la vista para ir a cada
- * celda y corregir). Tres pestañas: Observaciones (lo que hay que resolver, en orden, con su guía y sus
- * correcciones), Nuevos (datos de los archivos listos para llenar: la misma lista del llenado) y Todos.
+ * celda y corregir). Pestañas: Observaciones (lo que hay que resolver, en orden, con su guía, sus correcciones
+ * y su estado), Corregidos (lo que el usuario marcó como solucionado y lo que se corrigió en la ficha), Nuevos
+ * (datos de los archivos listos para llenar: la misma lista del llenado) y Todos.
  * «Terminar» avisa, con la lista, si quedan observaciones sin resolver.
  */
 @Component({
   selector: 'app-analysis-review',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, DotSphere, ReviewPoint, FillReview, SourceLink],
+  imports: [Icon, DotSphere, ReviewPoint, FillReview, SourceLink, NgTemplateOutlet],
   templateUrl: './analysis-review.html',
   styleUrl: './analysis-review.css',
   host: { role: 'dialog', 'aria-label': 'Análisis de la ficha' },
@@ -51,6 +54,7 @@ export class AnalysisReview {
 
   protected readonly tabs: { id: AnalysisTabId; label: string }[] = [
     { id: 'observaciones', label: 'Observaciones' },
+    { id: 'corregidos', label: 'Corregidos' },
     { id: 'nuevos', label: 'Nuevos' },
     { id: 'todos', label: 'Todos' },
   ];
@@ -58,11 +62,23 @@ export class AnalysisReview {
   protected readonly counts = computed(() => {
     const o = this.analysis.pending().length;
     const n = this.analysis.news();
-    return { observaciones: o, nuevos: n, todos: o + n };
+    const c = this.analysis.handled().length + this.analysis.fixed().length;
+    return { observaciones: o, corregidos: c, nuevos: n, todos: o + n };
   });
 
-  /** La lista: lo que no aplica al proyecto va aparte, al final. */
-  protected readonly listed = computed(() => this.analysis.all().filter((o) => !o.fueraDeAlcance));
+  /** La lista de observaciones: solo lo pendiente. Lo apartado y lo corregido van en «Corregidos». */
+  protected readonly listed = this.analysis.pending;
+  /** ¿Se ve esta parte en la pestaña de ahora? («Todos» las muestra todas). */
+  protected sees(parte: AnalysisTabId) {
+    const t = this.analysis.tab();
+    return t === parte || t === 'todos';
+  }
+  /** De lo apartado: cuántas marcó como solucionadas y en cuántas decidió dejar la ficha como está. */
+  protected readonly aside = computed(() => {
+    const h = this.analysis.handled();
+    const dejadas = h.filter((o) => o.descartada).length;
+    return { marcadas: h.length - dejadas, dejadas, total: h.length };
+  });
   /** La primera sin resolver: por ahí se empieza (su guía viene abierta). */
   protected readonly firstId = computed(() => this.analysis.pending()[0]?.id ?? null);
 
@@ -71,14 +87,14 @@ export class AnalysisReview {
     effect(() => {
       const tab = this.analysis.tab();
       const encima = this.fill.open();
-      if (tab !== 'observaciones' && !encima) untracked(() => this.fill.filter.set('nuevos'));
+      if ((tab === 'nuevos' || tab === 'todos') && !encima) untracked(() => this.fill.filter.set('nuevos'));
     });
     // Ir a una observación de la lista (desde «conviene resolver antes» o desde el aviso al terminar).
     effect(() => {
       const id = this.analysis.focus();
       if (!id) return;
       untracked(() => {
-        if (this.analysis.tab() === 'nuevos') this.analysis.tab.set('observaciones');
+        if (this.analysis.tab() === 'nuevos' || this.analysis.tab() === 'corregidos') this.analysis.tab.set('observaciones');
         this.analysis.focus.set(null);
       });
       setTimeout(() => {
@@ -91,14 +107,19 @@ export class AnalysisReview {
     });
   }
 
-  protected kind(o: PuntoAnalisis) {
-    return CLASES[o.clase];
+  protected kind(o: { clase: PuntoAnalisis['clase']; porConfirmar?: boolean }) {
+    return o.porConfirmar ? 'Por confirmar' : CLASES[o.clase];
+  }
+
+  /** «1 observación» / «3 observaciones». */
+  protected obs(n: number) {
+    return n === 1 ? '1 observación' : `${n} observaciones`;
   }
 
   /** Observaciones sin resolver que conviene resolver antes que esta. */
   protected prior(o: PuntoAnalisis) {
     const m = this.analysis.byId();
-    return o.antes.map((id) => m.get(id)).filter((x): x is PuntoAnalisis => !!x && !x.descartada && !x.fueraDeAlcance);
+    return o.antes.map((id) => m.get(id)).filter((x): x is PuntoAnalisis => !!x && !x.descartada && !x.marcada && !x.fueraDeAlcance);
   }
 
   /** ¿La observación usa las correcciones de la revisión? */
@@ -107,7 +128,7 @@ export class AnalysisReview {
   }
 
   protected needsGuide(o: PuntoAnalisis) {
-    return o.clase !== 'archivo' && o.clase !== 'distinto' && o.clase !== 'alcance';
+    return o.clase !== 'archivo' && o.clase !== 'distinto' && o.clase !== 'alcance' && o.clase !== 'hallazgo';
   }
   /** Observaciones que dejan de pedirse al corregir esta marca de alcance. */
   protected scopeEffects(o: PuntoAnalisis) {

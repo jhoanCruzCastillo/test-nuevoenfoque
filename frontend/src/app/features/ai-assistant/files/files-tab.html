@@ -111,6 +111,20 @@
   </div>
 }
 
+@if (files.items().length) {
+  <div class="list-head">
+    <span>Tus archivos</span>
+    <button
+      class="all"
+      (click)="askAll.set(true)"
+      [disabled]="!files.reanalyzable().length || files.analyzing()"
+      [title]="files.analyzing() ? 'Espera a que termine el análisis en curso' : 'Volver a buscar datos para la ficha en todos los archivos'"
+    >
+      <app-icon name="refresh" /> Volver a analizar todos
+    </button>
+  </div>
+}
+
 <ul class="list">
   @for (u of files.uploads(); track u.key) {
     <li class="item" [class.failed]="u.error">
@@ -192,4 +206,27 @@
 
 @if (files.items().length) {
   <p class="foot">{{ files.items().length }} de {{ files.maxCount() }} archivos</p>
+}
+
+@if (askAll()) {
+  <div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="fl-ask-t" (click)="askAll.set(false)">
+    <div class="ask-card" (click)="$event.stopPropagation()">
+      <h3 id="fl-ask-t"><app-icon name="refresh" /> ¿Volver a analizar {{ files.reanalyzable().length === 1 ? 'el archivo' : 'los ' + files.reanalyzable().length + ' archivos' }}?</h3>
+      <p>
+        La IA volverá a buscar {{ files.reanalyzable().length === 1 ? 'en el archivo' : 'en cada archivo' }} los datos para la ficha.
+        @if (unread(); as n) {
+          {{ n === 1 ? 'El que no se pudo leer se vuelve a leer primero.' : 'Los ' + n + ' que no se pudieron leer se vuelven a leer primero.' }}
+        }
+      </p>
+      <ul>
+        <li>Tarda unos minutos y usa IA{{ files.reanalyzable().length === 1 ? '' : ' (más cuantos más archivos tengas)' }}.</li>
+        <li>No cambia nada de la ficha: los datos nuevos te los propone para que los revises y llenes.</li>
+      </ul>
+      <p class="ask-note">Mientras tanto puedes seguir trabajando. Si solo quieres uno, usa el botón <app-icon name="refresh" /> de ese archivo.</p>
+      <div class="ask-acts">
+        <button class="ghost" (click)="askAll.set(false)">Cancelar</button>
+        <button class="primary" (click)="confirmAll()">Sí, volver a analizar</button>
+      </div>
+    </div>
+  </div>
 }

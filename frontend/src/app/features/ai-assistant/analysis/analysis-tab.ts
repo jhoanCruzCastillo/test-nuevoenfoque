@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { DotSphere } from '../../../shared/dot-sphere/dot-sphere';
 import { Icon } from '../../../shared/icon/icon';
 import { AssistantStore } from '../assistant.store';
@@ -23,11 +23,27 @@ export class AnalysisTab {
 
   private readonly store = inject(AssistantStore);
 
+  /** Análisis que espera confirmación (null = ninguna ventana abierta). */
+  protected readonly ask = signal<'rapido' | 'profundo' | null>(null);
+  private readonly ok = viewChild<ElementRef<HTMLButtonElement>>('ok');
+
   constructor() {
     // Al abrir la pestaña, y al cambiar de Excel con ella abierta, se trae el último análisis.
     effect(() => {
       if (this.store.template() && !this.analysis.result()) untracked(() => void this.analysis.ensureLoaded());
     });
+    // Con la ventana abierta, el foco va a «Sí, iniciar» (Enter confirma, Escape cancela).
+    effect(() => this.ok()?.nativeElement.focus());
+  }
+
+  protected start(modo: 'rapido' | 'profundo') {
+    this.ask.set(null);
+    void this.analysis.run(modo);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected cancel() {
+    this.ask.set(null);
   }
 
   protected readonly percent = computed(() => {
@@ -39,8 +55,24 @@ export class AnalysisTab {
   protected readonly counts = computed(() => {
     const p = this.analysis.pending();
     const n = (...clases: string[]) => p.filter((o) => clases.includes(o.clase)).length;
-    return { corregir: n('error'), revisar: n('aviso'), faltan: n('falta'), noCuadra: n('cuadre', 'distinto'), archivos: n('archivo') };
+    const confirmar = p.filter((o) => o.porConfirmar).length;
+    return { corregir: n('error', 'alcance'), revisar: n('aviso'), faltan: n('falta') - confirmar, confirmar, noCuadra: n('cuadre', 'distinto'), archivos: n('archivo'), hallazgos: n('hallazgo') };
   });
+
+  /** De lo que el usuario apartó: cuántas marcó como solucionadas y en cuántas dejó la ficha como está. */
+  protected readonly aside = computed(() => {
+    const h = this.analysis.handled();
+    const dejadas = h.filter((o) => o.descartada).length;
+    return { marcadas: h.length - dejadas, dejadas, total: h.length };
+  });
+
+  protected obs(n: number) {
+    return n === 1 ? '1 observación' : `${n} observaciones`;
+  }
+
+  protected seeFixed() {
+    this.analysis.show('corregidos');
+  }
 
   protected when(iso: string | null) {
     if (!iso) return '';

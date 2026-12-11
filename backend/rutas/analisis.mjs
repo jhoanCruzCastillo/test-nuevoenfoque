@@ -10,6 +10,10 @@
 //                                                   veredicto de la IA (ver llenado/profundo.mjs)
 //   POST /api/files/:id/llenado/analisis/descartar  { id, firma, quitar? } el usuario decide dejar la ficha
 //                                                   como está en un dato que sus archivos dicen distinto
+//   POST /api/files/:id/llenado/analisis/marcar     { id, firma, quitar? } estado de una observación: el usuario
+//                                                   la marca como solucionada (o la devuelve a pendiente). Sale
+//                                                   de las pendientes y pasa a «Corregidos»; la plataforma no lo
+//                                                   comprueba, y así se le dice
 //
 // Lo que cuesta (guías de la IA, ajustes) se guarda en storage/adjuntos/<idExcel>/analisis.json, por id de
 // observación y con su firma: si la observación cambia, el ajuste guardado ya no se usa y la guía se marca
@@ -21,10 +25,12 @@ import { guiar, llevaGuia, observacionesDe, ordenar } from '../llenado/analisis.
 import { proponerAjuste } from '../llenado/ajuste.mjs';
 import { revisarFicha } from '../llenado/revision.mjs';
 import { esquemaListo } from '../llenado/tipos.mjs';
-import { configProfundo, determinarAlcance, efectosDelAlcance, firmaDe, veredicto } from '../llenado/profundo.mjs';
+import { configProfundo, determinarAlcance, efectosDelAlcance, firmaDe, hallazgosComoObs, veredicto } from '../llenado/profundo.mjs';
 import { leerHojas } from '../xlsx-celdas.mjs';
 
 const MAX_AJUSTES = 20; // controles a los que se les calcula el ajuste en el análisis completo
+const MAX_CORREGIDAS = 200; // historial de observaciones que se corrigieron en la ficha
+const MAX_APARTADOS = 30; // hallazgos de la IA que el usuario marcó solucionados (para que no se repitan)
 
 /**
  * @param {{
@@ -43,9 +49,18 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
   async function leerGuardado(idExcel) {
     try {
       const j = JSON.parse(await fsp.readFile(archivo(idExcel), 'utf8'));
-      return { generado: j.generado ?? null, guias: j.guias ?? {}, descartadas: j.descartadas ?? {}, vistas: j.vistas ?? [], fallas: j.fallas ?? [], profundo: j.profundo ?? null };
+      return {
+        generado: j.generado ?? null,
+        guias: j.guias ?? {},
+        descartadas: j.descartadas ?? {},
+        marcadas: j.marcadas ?? {},
+        vistas: j.vistas ?? [],
+        corregidas: j.corregidas ?? [],
+        fallas: j.fallas ?? [],
+        profundo: j.profundo ?? null,
+      };
     } catch {
-      return { generado: null, guias: {}, descartadas: {}, vistas: [], fallas: [], profundo: null };
+      return { generado: null, guias: {}, descartadas: {}, marcadas: {}, vistas: [], corregidas: [], fallas: [], profundo: null };
     }
   }
   async function guardar(idExcel, datos) {
@@ -58,8 +73,9 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
   /**
    * Observaciones de ahora, en orden (sin IA). Con el alcance del último análisis profundo: las marcas de la
    * ficha que lo contradicen son observaciones, y lo que no aplica al proyecto queda marcado `fueraDeAlcance`.
+   * `hallazgos`: los del último veredicto, que también son observaciones (van al final).
    */
-  async function observar(idExcel, plantilla, esquema, alcance = null) {
+  async function observar(idExcel, plantilla, esquema, alcance = null, hallazgos = null) {
     const [revision, propuesta, lista] = await Promise.all([
       revisarFicha({ plantilla, esquema, ruta: rutaExcel(idExcel) }),
       armar(idExcel, plantilla, esquema),
@@ -75,7 +91,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
       obs = [...ef.nuevas, ...obs];
       fuera = ef.fuera;
     }
-    obs = ordenar(obs, esquema);
+    obs = ordenar([...obs, ...hallazgosComoObs(hallazgos, { esquema, archivos: lista })], esquema);
     for (const o of obs) if (fuera.has(o.id)) o.fueraDeAlcance = fuera.get(o.id);
     return { obs, revision, propuesta, archivos: lista.length, lista, fuera, actuales };
   }
@@ -96,23 +112,33 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         guiaAnterior: !!x?.guia && !igual,
         ajuste: igual ? (x.ajuste ?? null) : null,
         descartada: g.descartadas[o.id] === firma,
+        // El usuario la marcó como solucionada (vale mientras la observación diga lo mismo).
+        marcada: g.marcadas[o.id] === firma,
         fueraDeAlcance: o.fueraDeAlcance ?? null,
         // Sugerencia del veredicto: la IA cree que no aplica al proyecto (decide el usuario).
         noAplica: na && na.firma === firma ? { motivo: na.motivo, fuente: na.fuente } : null,
       };
     });
-    const pendientes = observaciones.filter((o) => !o.descartada && !o.fueraDeAlcance);
+    const pendientes = observaciones.filter((o) => !o.descartada && !o.marcada && !o.fueraDeAlcance);
+    // Las que estuvieron en algún análisis y ya no están: se corrigieron en la ficha (comprobado).
+    const resueltas = [];
+    const yaVistas = new Set();
+    for (const v of [...g.vistas, ...g.corregidas]) {
+      if (ids.has(v.id) || yaVistas.has(v.id)) continue;
+      yaVistas.add(v.id);
+      resueltas.push(v);
+    }
     return {
       estado: g.generado ? 'listo' : 'nunca',
       generado: g.generado,
       revisado: new Date().toISOString(),
       ia: !!analizador.proveedor,
       observaciones,
-      // Las que estaban en el último análisis y ya no están: se resolvieron.
-      resueltas: g.vistas.filter((v) => !ids.has(v.id)),
+      resueltas,
       resumen: {
         pendientes: pendientes.length,
         descartadas: observaciones.filter((o) => o.descartada).length,
+        marcadas: observaciones.filter((o) => o.marcada && !o.descartada && !o.fueraDeAlcance).length,
         fueraDeAlcance: observaciones.filter((o) => o.fueraDeAlcance).length,
         sinGuia: pendientes.filter((o) => llevaGuia(o.clase) && (!o.guia || o.guiaAnterior)).length,
         nuevos: propuesta.resumen?.nuevos ?? 0,
@@ -124,7 +150,14 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         ? {
             generado: pf.generado,
             alcance: pf.alcance ?? [],
-            veredicto: pf.veredicto ? { ...pf.veredicto, noAplican: undefined } : null,
+            veredicto: pf.veredicto
+              ? {
+                  ...pf.veredicto,
+                  noAplican: undefined,
+                  // «Lista» dejando de lado lo que el usuario apartó: se dice así.
+                  titulo: pf.veredicto.estado === 'lista' && pf.veredicto.apartadas ? 'Según lo que marcaste, la ficha estaría lista' : pf.veredicto.titulo,
+                }
+              : null,
             // La ficha cambió desde el veredicto (otras observaciones pendientes) o cambiaron los archivos.
             vigente: pf.firma === firmaDe(pendientes),
             error: pf.error ?? null,
@@ -142,7 +175,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     try {
       const esquema = await esquemaListo(plantilla);
       const g = await leerGuardado(idExcel);
-      const r = componer(await observar(idExcel, plantilla, esquema, g.profundo?.alcance), g);
+      const r = componer(await observar(idExcel, plantilla, esquema, g.profundo?.alcance, g.profundo?.veredicto?.hallazgos), g);
       if (t?.error) {
         r.error = t.error;
         trabajos.delete(idExcel);
@@ -178,7 +211,10 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         fallaProfundo = 'No se pudo revisar el alcance del proyecto con tus archivos.';
       }
     }
-    const ahora = await observar(idExcel, plantilla, esquema, alcance);
+    // Los hallazgos del veredicto anterior siguen siendo observaciones hasta que haya un veredicto nuevo.
+    const hallazgosPrevios = hallazgosComoObs(g.profundo?.veredicto?.hallazgos);
+    const haraVeredicto = profundo && !!analizador.proveedor;
+    const ahora = await observar(idExcel, plantilla, esquema, alcance, haraVeredicto ? null : g.profundo?.veredicto?.hallazgos);
     const guias = {};
     // Lo guardado que sigue valiendo (misma observación, mismo texto) no se vuelve a calcular.
     const vale = (o) => !rehacer && g.guias[o.id]?.firma === o.firma;
@@ -228,14 +264,33 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     }
     // Las decisiones del usuario se conservan mientras la observación diga lo mismo.
     const descartadas = Object.fromEntries(ahora.obs.filter((o) => g.descartadas[o.id] === o.firma).map((o) => [o.id, o.firma]));
+    const marcadas = Object.fromEntries(ahora.obs.filter((o) => g.marcadas[o.id] === o.firma).map((o) => [o.id, o.firma]));
+    // Lo que se corrigió en la ficha desde algún análisis (ya no está entre las observaciones): se acumula.
+    const idsAhora = new Set(ahora.obs.map((o) => o.id));
+    const fecha = new Date().toISOString();
+    const corregidas = [];
+    const yaCorregidas = new Set();
+    for (const v of [...g.vistas.map((x) => ({ ...x, fecha })), ...g.corregidas]) {
+      if (idsAhora.has(v.id) || yaCorregidas.has(v.id) || corregidas.length >= MAX_CORREGIDAS) continue;
+      yaCorregidas.add(v.id);
+      corregidas.push(v);
+    }
 
     // Profundo: el veredicto, con lo que sigue pendiente (y su guía).
     let pf = g.profundo ?? null;
     if (profundo && analizador.proveedor) {
       avance('La IA está preparando el veredicto de tu ficha');
+      const apartada = (o) => descartadas[o.id] === o.firma || marcadas[o.id] === o.firma;
       const pendientes = ahora.obs
-        .filter((o) => !o.fueraDeAlcance && descartadas[o.id] !== o.firma)
+        .filter((o) => !o.fueraDeAlcance && !apartada(o))
         .map((o) => ({ ...o, guia: guias[o.id]?.guia ?? null }));
+      // Lo que el usuario apartó: observaciones de ahora y hallazgos de veredictos anteriores que marcó
+      // como solucionados (para que la IA no los repita).
+      const hallazgosApartados = [
+        ...hallazgosPrevios.filter((h) => g.marcadas[h.id] === h.firma).map((h) => ({ numeral: h.numeral, titulo: h.titulo, mensaje: h.mensaje })),
+        ...(g.profundo?.apartados ?? []),
+      ].slice(0, MAX_APARTADOS);
+      const apartadas = [...ahora.obs.filter((o) => !o.fueraDeAlcance && apartada(o)), ...hallazgosApartados];
       const actuales = ahora.actuales ?? (await leerHojas(rutaExcel(idExcel), esquema.hojas));
       let v = null;
       try {
@@ -245,19 +300,38 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         config,
         alcance: alcance ?? [],
         pendientes,
+        apartadas,
         fuera: ahora.fuera,
         revision: ahora.revision,
         actuales,
         archivos: ahora.lista,
         proveedor: analizador.proveedor,
+        adjuntos,
+        analizador,
+        idExcel,
         });
       } catch (e) {
         console.warn(`[analisis] ${idExcel}: veredicto: ${e.message}`);
         fallaProfundo = 'No se pudo preparar el veredicto. Intenta el análisis profundo de nuevo.';
       }
-      pf = v
-        ? { generado: new Date().toISOString(), alcance: alcance ?? [], archivos: archivosAlcance, veredicto: v, firma: firmaDe(pendientes), error: fallaProfundo }
-        : { ...(pf ?? {}), alcance: alcance ?? [], archivos: archivosAlcance, error: fallaProfundo };
+      if (v) {
+        // Los hallazgos nuevos son observaciones pendientes desde ya (salvo uno idéntico que siga marcado).
+        const nuevos = hallazgosComoObs(v.hallazgos);
+        for (const h of nuevos) if (g.marcadas[h.id] === h.firma) marcadas[h.id] = h.firma;
+        pf = {
+          generado: new Date().toISOString(),
+          alcance: alcance ?? [],
+          archivos: archivosAlcance,
+          veredicto: v,
+          firma: firmaDe([...pendientes, ...nuevos.filter((h) => marcadas[h.id] !== h.firma)]),
+          apartados: hallazgosApartados,
+          error: fallaProfundo,
+        };
+      } else {
+        // Sin veredicto nuevo siguen valiendo los hallazgos del anterior y sus marcas.
+        for (const h of hallazgosPrevios) if (g.marcadas[h.id] === h.firma) marcadas[h.id] = h.firma;
+        pf = { ...(pf ?? {}), alcance: alcance ?? [], archivos: archivosAlcance, error: fallaProfundo };
+      }
       if (v) console.log(`[analisis] ${idExcel}: veredicto «${v.estado}», ${Object.keys(v.noAplican).length} sugeridas como no aplica, ${v.hallazgos.length} hallazgos, ${ahora.fuera.size} fuera del alcance`);
     } else if (pf && alcance !== pf.alcance) pf = { ...pf, alcance };
     await guardar(idExcel, {
@@ -265,7 +339,10 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
       generado: new Date().toISOString(),
       guias,
       descartadas,
-      vistas: ahora.obs.map((o) => ({ id: o.id, clase: o.clase, numeral: o.numeral, titulo: o.titulo, mensaje: o.mensaje })),
+      marcadas,
+      // Un hallazgo de la IA que deja de salir no está «comprobado»: no entra al historial de corregidas.
+      vistas: ahora.obs.filter((o) => o.clase !== 'hallazgo').map((o) => ({ id: o.id, clase: o.clase, numeral: o.numeral, titulo: o.titulo, mensaje: o.mensaje })),
+      corregidas,
       fallas: hechas.fallas,
       profundo: pf,
     });
@@ -305,11 +382,25 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     return sendJson(res, 200, { ok: true });
   }
 
+  /** Estado de una observación: el usuario la marca como solucionada, o la devuelve a pendiente. */
+  async function marcar(req, res, idExcel) {
+    const body = await readJsonBody(req);
+    const id = String(body.id ?? '');
+    if (!id) return sendJson(res, 400, { error: 'Falta la observación' });
+    if (trabajos.has(idExcel) && !trabajos.get(idExcel).error) return sendJson(res, 409, { error: 'Espera a que termine el análisis en curso.' });
+    const g = await leerGuardado(idExcel);
+    if (body.quitar) delete g.marcadas[id];
+    else g.marcadas[id] = String(body.firma ?? '');
+    await guardar(idExcel, { version: 1, ...g });
+    return sendJson(res, 200, { ok: true });
+  }
+
   /** @param {string[]} parts ['api', 'files', id, 'llenado', 'analisis', …] */
   return async function manejar(req, res, parts, idExcel) {
     if (parts.length === 5 && req.method === 'GET') return estado(res, idExcel);
     if (parts.length === 5 && req.method === 'POST') return iniciar(req, res, idExcel);
     if (parts.length === 6 && parts[5] === 'descartar' && req.method === 'POST') return descartar(req, res, idExcel);
+    if (parts.length === 6 && parts[5] === 'marcar' && req.method === 'POST') return marcar(req, res, idExcel);
     return sendJson(res, 404, { error: 'No encontrado' });
   };
 }

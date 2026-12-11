@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Registro } from '../../backend/conocimiento/registro.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { observacionesDe, ordenar } from '../../backend/llenado/analisis.mjs';
+import { hallazgosComoObs, sostenida, firmaDe } from '../../backend/llenado/profundo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const log = console.log;
@@ -94,5 +95,69 @@ for (const plantilla of registro.plantillas.values()) {
   );
   igual('un ciclo se corta por el orden de la ficha', ciclo.map((o) => o.id), ['p', 'q']);
 }
+
+// ---- Sin Excel: lo que no depende de la plantilla.
+log('\nfalta llenar: vacío solo si lo está');
+{
+  const esquema = { porId: new Map(), hojas: ['F'], hoja: 'F' };
+  const falta = (extra) => observacionesDe({ esquema, revision: { faltan: [{ numeral: '5', titulo: 'T', hoja: 'F', celda: 'A1', campos: 8, ...extra }] }, propuesta: {}, adjuntos: [] })[0];
+  igual('todo vacío: «están vacíos»', [falta({}).mensaje, falta({}).porConfirmar, falta({}).firma], ['Sus 8 campos están vacíos.', false, 'falta']);
+  const fab = falta({ deFabrica: 8 });
+  igual('todos con el valor que trae el formato: por confirmar, no «vacíos»', [/tienen los valores que trae el formato/.test(fab.mensaje), /\bvac[ií][oa]s?\b/.test(fab.mensaje), fab.porConfirmar], [true, false, true]);
+  igual('y otra firma: lo marcado antes no vale si la situación cambia', fab.firma === falta({}).firma, false);
+  const mixto = falta({ deFabrica: 3 });
+  igual('unos de fábrica y otros vacíos: lo dice y sigue faltando', [/3 tienen el valor que trae el formato y los otros 5 están vacíos/.test(mixto.mensaje), mixto.porConfirmar], [true, false]);
+}
+
+log('\nveredicto: lo que la IA afirma que falta vale solo si la revisión lo confirma');
+{
+  const vacias = new Map([['Hoja B!W727', 'F3.1'], ['Hoja B!W728', 'F3.1'], ['FICHA!G31', '2']]);
+  igual('celdas que el formato calcula o de un numeral opcional: no', sostenida('La celda C13 y el código en L16 aparecen vacíos', '1.1 y 1.2', vacias), false);
+  igual('celda de ingreso exigida y vacía: sí', sostenida('El campo G31 está vacío', '2', vacias), true);
+  igual('sin celdas, por su numeral: sí si tiene campos exigidos vacíos', sostenida('No aparecen marcados los documentos F3.1.1 y F3.1.2', 'F3.1', vacias), true);
+  igual('sin celdas y sin campos vacíos en su numeral: no', sostenida('Faltan los datos del anexo', 'A5.1', vacias), false);
+  igual('un código de numeral no es una celda (A5.1, F3.1)', sostenida('Falta marcar F3.1.1', 'F3.1', vacias), true);
+  igual('lo que no habla de vacíos no se toca', sostenida('El costo del expediente (S/ 3,833,633.80) no coincide con 16.1', '16.1', vacias), true);
+  igual('sin revisión no se descarta nada', sostenida('La celda C13 está vacía', '1.1', undefined), true);
+}
+
+log('\nhallazgos de la IA como observaciones');
+{
+  const hs = [
+    { numeral: 'B', titulo: 'El nombre no refleja el alcance', detalle: 'd1', accion: 'a', fuente: 'f' },
+    { numeral: 'B', titulo: 'El nombre no refleja el alcance', detalle: 'd2', accion: '', fuente: 'f' },
+  ];
+  const obs = hallazgosComoObs(hs);
+  igual('una por hallazgo, clase «hallazgo», sin celda', obs.map((o) => [o.clase, o.celda, o.mensaje]), [['hallazgo', '', 'd1'], ['hallazgo', '', 'd2']]);
+  igual('ids distintos aunque repitan numeral y título', new Set(obs.map((o) => o.id)).size, 2);
+  igual('el mismo hallazgo conserva su id (para que siga marcado)', hallazgosComoObs(hs.slice(0, 1))[0].id, obs[0].id);
+  igual('si cambia lo que dice, cambia su firma', hallazgosComoObs([{ ...hs[0], detalle: 'otro' }])[0].firma === obs[0].firma, false);
+  igual('sin hallazgos', hallazgosComoObs(null), []);
+  // Dónde está: celdas de la ficha y archivos del usuario, comprobados.
+  const esq = {
+    hoja: 'FICHA',
+    hojas: ['FICHA', 'Anexo 2'],
+    titulos: new Map([['F2', 'Alternativa'], ['B', 'Nombre']]),
+    porId: new Map([
+      ['I5', { celda: 'I5', seccion: 'B', rango: 'I5:K5', fila: 5, col: 9 }],
+      ['A2!E12', { hoja: 'Anexo 2', celda: 'E12', seccion: 'A2.1', fila: 12, col: 5 }],
+      ['E12', { celda: 'E12', seccion: '3.1', fila: 12, col: 5 }],
+    ]),
+  };
+  const adj = [{ id: 'a1', nombre: '01_Resumen_Ejecutivo.pdf' }, { id: 'a2', nombre: '02_Costos.xlsx' }];
+  const con = (h) => hallazgosComoObs([{ numeral: 'B', titulo: 't', detalle: 'd', accion: '', fuente: 'f', ...h }], { esquema: esq, archivos: adj })[0];
+  let o = con({ detalle: 'En B (I5) dice «AMPLIACIÓN» y F2 elige la Alternativa 1.', fuente: 'Ficha; archivo 01_Resumen_Ejecutivo.pdf.' });
+  igual('la celda nombrada en el texto se cita (un numeral como «F2» no es celda)', [o.hoja, o.celda, o.rango, o.hallazgo.celdas.map((c) => c.celda)], ['FICHA', 'I5', 'I5:K5', ['I5']]);
+  igual('y el archivo nombrado, con su adjunto', o.hallazgo.archivos.map((f) => [f.adjunto, f.nombre]), [['a1', '01_Resumen_Ejecutivo.pdf']]);
+  o = con({ numeral: 'A2.1', celdas: [{ hoja: 'anexo 2', celda: 'e12' }, { hoja: 'No existe', celda: 'B3' }, { hoja: '', celda: 'no' }], archivos: [{ nombre: '02_costos.XLSX', cita: 'frase' }, { nombre: 'inventado.pdf', cita: '' }] });
+  igual('celdas que da la IA: vale la hoja que existe; la que no, no', o.hallazgo.celdas.map((c) => [c.hoja, c.celda, c.principal]), [['Anexo 2', 'E12', false]]);
+  igual('archivos que da la IA: solo los del usuario, con su cita', o.hallazgo.archivos.map((f) => [f.adjunto, f.cita]), [['a2', 'frase']]);
+  igual('una celda que está en dos hojas se resuelve por el numeral', con({ numeral: 'A2.1', detalle: 'El valor de E12 no concuerda.' }).hallazgo.celdas.map((c) => c.hoja), ['Anexo 2']);
+  igual('una celda que no es un campo de la ficha no se cita', con({ detalle: 'Revisa Z99.' }).celda, '');
+  igual('sin contexto no cita nada (solo id y firma)', hallazgosComoObs([{ numeral: 'B', titulo: 't', detalle: 'I5' }])[0].hallazgo.celdas, []);
+  igual('la firma de los pendientes no depende del orden', firmaDe(obs) === firmaDe([...obs].reverse()), true);
+  igual('y cambia al apartar una', firmaDe(obs) === firmaDe(obs.slice(1)), false);
+}
+
 log(`\n${ok}/${ok + mal}`);
 process.exit(mal ? 1 : 0);

@@ -477,7 +477,7 @@ export interface GuiaAnalisis {
  */
 export interface PuntoAnalisis extends LugarRevision, Partial<Pick<Observacion, 'tipo' | 'entradas' | 'decisiones' | 'consecuencias' | 'camino'>> {
   id: string;
-  clase: 'archivo' | 'falta' | 'error' | 'aviso' | 'cuadre' | 'distinto' | 'alcance';
+  clase: 'archivo' | 'falta' | 'error' | 'aviso' | 'cuadre' | 'distinto' | 'alcance' | 'hallazgo';
   mensaje: string;
   /** Cambia si cambia lo que dice la observación (para guardar una decisión sobre ella). */
   firma: string;
@@ -493,6 +493,20 @@ export interface PuntoAnalisis extends LugarRevision, Partial<Pick<Observacion, 
   ajuste: Ajuste | null;
   /** El usuario decidió dejar la ficha como está. */
   descartada: boolean;
+  /** falta: todos sus campos tienen el valor que trae el formato (no están vacíos): está por confirmar. */
+  porConfirmar?: boolean;
+  /** El usuario la marcó como solucionada: sale de las pendientes y va a «Corregidos» (no se comprueba). */
+  marcada: boolean;
+  /**
+   * hallazgo: lo encontró la IA en el análisis profundo (qué hacer y de dónde sale), con las celdas de la
+   * ficha y los archivos del usuario que cita (comprobados: existen), para ir a ellos con un clic.
+   */
+  hallazgo?: {
+    accion: string;
+    fuente: string;
+    celdas?: ({ hoja: string; celda: string; principal: boolean; rango?: string } & Partial<CeldaGeo>)[];
+    archivos?: FuenteDato[];
+  };
   /** archivo: id del adjunto · distinto: id del campo propuesto · cuadre: de dónde sale el total. */
   archivo?: string;
   campo?: string;
@@ -527,6 +541,8 @@ export interface VeredictoFicha {
   recomendaciones: string[];
   fuentes: Fuente[];
   duras: number;
+  /** Observaciones que el usuario había apartado (marcadas solucionadas) cuando se dio este veredicto. */
+  apartadas?: number;
 }
 
 /** Último análisis profundo: el alcance del proyecto y el veredicto de la IA. */
@@ -550,8 +566,8 @@ export interface AnalisisFicha {
   revisado: string;
   ia: boolean;
   observaciones: PuntoAnalisis[];
-  /** Estaban en el último análisis y ya no: se resolvieron. */
-  resueltas: { id: string; clase: PuntoAnalisis['clase']; numeral: string; titulo: string; mensaje: string }[];
-  resumen: { pendientes: number; descartadas: number; fueraDeAlcance?: number; sinGuia: number; nuevos: number; archivos: number; campos: number; llenos: number };
+  /** Estuvieron en algún análisis y ya no están: se corrigieron en la ficha (comprobado). */
+  resueltas: { id: string; clase: PuntoAnalisis['clase']; numeral: string; titulo: string; mensaje: string; fecha?: string }[];
+  resumen: { pendientes: number; descartadas: number; marcadas?: number; fueraDeAlcance?: number; sinGuia: number; nuevos: number; archivos: number; campos: number; llenos: number };
   profundo?: AnalisisProfundo | null;
 }

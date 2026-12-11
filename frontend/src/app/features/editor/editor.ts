@@ -55,6 +55,10 @@ export class Editor implements OnDestroy {
   private http = inject(HttpClient);
   protected readonly embebido = embebido;
   private avanceTimer: ReturnType<typeof setInterval> | undefined;
+  /** Revisa cada minuto si al servidor le queda disco (sin él, Collabora no abre ni guarda la ficha). */
+  private discoTimer: ReturnType<typeof setInterval> | undefined;
+  /** Aviso sobre la hoja abierta: el disco del servidor se llenó y los cambios podrían no guardarse. */
+  protected discoAviso = signal('');
   private avanceEspera: ReturnType<typeof setTimeout> | undefined;
   readonly file = input.required<FileItem>();
   readonly userName = input.required<string>();
@@ -92,6 +96,7 @@ export class Editor implements OnDestroy {
 
   ngOnDestroy() {
     clearInterval(this.avanceTimer);
+    clearInterval(this.discoTimer);
     clearTimeout(this.avanceEspera);
     window.removeEventListener('message', this.onMessage);
     this.bridge.detach();
@@ -103,7 +108,10 @@ export class Editor implements OnDestroy {
 
   start() {
     this.error.set('');
+    this.discoAviso.set('');
     this.save.set('cargando');
+    clearInterval(this.discoTimer);
+    this.discoTimer = setInterval(() => this.revisarDisco(), 60_000);
     this.viewers.set([]);
     this.bridge.detach();
     this.api.session(this.file().id, this.userName(), prefs.userId).subscribe({
@@ -129,10 +137,7 @@ export class Editor implements OnDestroy {
           f.submit();
         });
       },
-      error: (err: HttpErrorResponse) => {
-        this.save.set('error');
-        this.error.set(err.error?.error || 'No se pudo abrir el editor.');
-      },
+      error: (err: HttpErrorResponse) => this.fallo(err.error?.error || 'No se pudo abrir el editor.'),
     });
   }
 
@@ -217,7 +222,10 @@ export class Editor implements OnDestroy {
             this.avanceTimer = setInterval(() => this.avisarAvance(0), 60_000);
           }
         }
-        if (v.Status === 'Failed') this.save.set('error');
+        if (v.Status === 'Failed') {
+          this.save.set('error');
+          this.revisarDisco();
+        }
         break;
       case 'Doc_ModifiedStatus':
         this.save.set(v.Modified ? 'sin-guardar' : 'guardado');
@@ -243,5 +251,33 @@ export class Editor implements OnDestroy {
         if (!embebido) this.close.emit();
         break;
     }
+  }
+
+  /** No se pudo abrir la ficha: se muestra aquí y, dentro de ProyectaFácil, también allá (tapa el editor al cargar). */
+  private fallo(mensaje: string) {
+    this.save.set('error');
+    this.error.set(mensaje);
+    avisarPf({ tipo: 'error', mensaje });
+  }
+
+  /**
+   * Disco del servidor lleno: antes de abrir la ficha es un error con «Reintentar» (Collabora mostraría un
+   * mensaje de proxy que confunde); con la ficha abierta, un aviso (los cambios podrían no guardarse).
+   */
+  private revisarDisco() {
+    this.api.health().subscribe({
+      next: (h) => {
+        if (!h.discoLleno) {
+          this.discoAviso.set('');
+          return;
+        }
+        if (this.bridge.ready())
+          this.discoAviso.set(
+            'El servidor se quedó sin espacio en disco y tus próximos cambios podrían no guardarse. No es un problema de tu ficha ni de tu conexión, y lo que ya se guardó está a salvo. Avisa al administrador de la plataforma.',
+          );
+        else this.fallo(h.mensaje || 'El servidor se quedó sin espacio en disco. Avisa al administrador de la plataforma.');
+      },
+      error: () => {},
+    });
   }
 }

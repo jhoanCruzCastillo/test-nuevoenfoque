@@ -38,7 +38,7 @@ export class ApiService {
   private http = inject(HttpClient);
 
   health() {
-    return this.http.get<{ ok: boolean; collabora: boolean }>('/api/health');
+    return this.http.get<{ ok: boolean; collabora: boolean; discoLleno?: boolean; mensaje?: string }>('/api/health');
   }
 
   /** ¿Pide código el servidor, y este navegador ya lo dio? */

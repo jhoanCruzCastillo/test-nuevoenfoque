@@ -225,6 +225,15 @@ log('\ncronograma más largo que las columnas del formato');
   campos = caso().slice(1);
   agruparPeriodos(e, campos, new Map([['FICHA', new Map([['H823', 'meses']])]]));
   igual('el tipo ya escrito en la ficha se propone cambiar', campos.map((c) => [c.id, c.opciones[0].valor, c.estado ?? '']), [['H824', 6, ''], ['H823', 'trimestres', 'distinto']]);
+  // La ficha ya se llenó con la regla (trimestres, 6): comparado con «17 meses» salía «distinto» sin serlo.
+  campos = caso().map((c, i) => ({ ...c, actual: ['trimestres', 6][i], estado: 'distinto' }));
+  let coinciden = 0;
+  agruparPeriodos(e, campos, new Map([['FICHA', new Map([['H823', 'trimestres'], ['H824', 6]])]]), () => coinciden++);
+  igual('la ficha ya dice 6 trimestres: no se propone nada y cuenta como coincidencia', [campos.length, coinciden], [0, 2]);
+  campos = caso().map((c, i) => ({ ...c, actual: ['meses', 6][i], estado: 'distinto' }));
+  agruparPeriodos(e, campos, new Map());
+  igual('si solo coincide el número, el tipo se sigue proponiendo', campos.map((c) => c.id), ['H823']);
+  igual('y la nota no se repite', (campos[0].opciones[0].fuentes[0].nota.match(/17 ÷ 3/g) ?? []).length, 1);
 }
 
 log('\nfila del cuadro con su total');

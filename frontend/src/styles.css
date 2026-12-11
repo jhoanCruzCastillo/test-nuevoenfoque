@@ -39,6 +39,61 @@ input {
   font: inherit;
 }
 
+/* Scrollbars finos en toda la app (verticales y horizontales).
+   Chrome, Edge y Safari usan ::-webkit-scrollbar; Firefox, scrollbar-width/color (solo dentro de @supports:
+   en Chrome esas propiedades anularían el estilo de ::-webkit-scrollbar). La hoja de Collabora dibuja sus
+   propias barras dentro de su iframe: esas no se pueden cambiar desde aquí. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent; /* separa la barra del borde: se ve de 4px */
+  border-radius: 999px;
+  background: #cfd5de padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #9aa3b2;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: #6b7482;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* En el asistente, con el tono violeta de la IA. */
+app-ai-panel ::-webkit-scrollbar-thumb,
+app-analysis-review ::-webkit-scrollbar-thumb {
+  background-color: #ddd0fb;
+}
+
+app-ai-panel ::-webkit-scrollbar-thumb:hover,
+app-analysis-review ::-webkit-scrollbar-thumb:hover {
+  background-color: #b79cf5;
+}
+
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cfd5de transparent;
+  }
+
+  app-ai-panel *,
+  app-analysis-review * {
+    scrollbar-color: #ddd0fb transparent;
+  }
+}
+
 /* ---------- página principal ---------- */
 
 .page {

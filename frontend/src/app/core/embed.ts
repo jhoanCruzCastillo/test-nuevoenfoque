@@ -12,6 +12,7 @@
  *                          { fuente: 'd1', tipo: 'progreso', llenos, campos, porcentaje }
  *                          { fuente: 'd1', tipo: 'descarga', estado: 'preparando' | 'lista' | 'error' }
  *                          { fuente: 'd1', tipo: 'sesion-vencida' }
+ *                          { fuente: 'd1', tipo: 'error', mensaje }             no se pudo abrir (p. ej. disco lleno)
  */
 const q = new URLSearchParams(window.location.search);
 

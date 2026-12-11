@@ -89,6 +89,11 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
     const b = enBase(hoja, celda);
     return b === undefined || clave(b) !== clave(v);
   };
+  /** ¿La celda muestra algo? (aunque sea el valor de fábrica del formato) */
+  const conValor = (hoja, celda) => {
+    const v = valor(hoja, celda);
+    return !(v === undefined || v === null || String(v).trim() === '' || String(v).trim() === '-');
+  };
   const tituloDe = (id) => esquema.titulos.get(id) ?? '';
 
   // ---- Campos de ingreso de todas las hojas (sin los que el formato calcula con fórmulas).
@@ -145,7 +150,9 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
       continue;
     }
     const c = g.campos[0];
-    faltan.push({ numeral: g.seccion, titulo: tituloDe(g.seccion), hoja: g.hoja, celda: c.celda, rango: c.rango, fila: c.fila, col: c.col, filaFin: c.filaFin, colFin: c.colFin, campos: g.campos.length });
+    // Campos que no están vacíos: tienen el valor que trae el formato de fábrica (nadie los cambió).
+    const deFabrica = g.campos.filter((x) => conValor(x.hoja, x.celda)).length;
+    faltan.push({ numeral: g.seccion, titulo: tituloDe(g.seccion), hoja: g.hoja, celda: c.celda, rango: c.rango, fila: c.fila, col: c.col, filaFin: c.filaFin, colFin: c.colFin, campos: g.campos.length, deFabrica });
   }
   for (const h of plantilla.anexos?.hojas ?? []) {
     for (const t of h.tablas ?? []) {
@@ -461,7 +468,7 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
     .filter((a) => a.total > 0)
     .map((a) => ({ ...a, titulo: tituloDe(a.id) }))
     .sort((a, b) => hojas.indexOf(a.hoja) - hojas.indexOf(b.hoja) || a.id.localeCompare(b.id, 'es', { numeric: true }));
-  return {
+  const resultado = {
     decisiones: decisionesDeFicha({ mapa, actuales, ocultas, seccionDeFila }),
     generado: new Date().toISOString(),
     resumen: {
@@ -475,6 +482,13 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
     errores,
     avance,
   };
+  // Campos de ingreso exigidos que están vacíos ('hoja!celda' → numeral): con esto se comprueba lo que la IA
+  // afirma que falta (análisis profundo). No viaja en el JSON de la revisión.
+  Object.defineProperty(resultado, 'vacias', {
+    value: new Map(campos.filter((c) => exigido(c.seccion) && !conValor(c.hoja, c.celda)).map((c) => [`${c.hoja}!${c.celda}`, String(c.seccion)])),
+    enumerable: false,
+  });
+  return resultado;
 }
 
 // ---- Controles del formato (ver 2c).

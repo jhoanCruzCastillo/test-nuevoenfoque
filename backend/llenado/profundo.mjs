@@ -1,4 +1,4 @@
-// Análisis profundo de la ficha: además de lo del análisis rápido (observaciones y guías), la IA
+// Análisis profundo de la ficha: además de lo del análisis general (observaciones y guías), la IA
 //   1. determina el ALCANCE del proyecto con sus archivos (p. ej. qué niveles educativos interviene) y la
 //      plataforma deduce, sin IA, qué partes de la ficha no le aplican y qué marca de la ficha lo contradice;
 //   2. da un VEREDICTO: si la ficha está lista o qué falta, con las observaciones verificadas, lo que la ficha
@@ -26,11 +26,13 @@ import { instruccionesSistema } from '../ia.mjs';
 import { jsonDe } from './extractor.mjs';
 import { clave } from './valores.mjs';
 
-const ESFUERZO = 'medium'; // el profundo razona más que el rápido (y cuesta más)
+const ESFUERZO = 'medium'; // el profundo razona más que el general (y cuesta más)
 const MAX_INICIO = 1800; // caracteres del comienzo de cada archivo que ve la IA para el alcance
 const MAX_CAMPOS_FICHA = 260;
 const MAX_POR_NUMERAL = 6;
 const MAX_HALLAZGOS = 8;
+const MAX_CELDAS = 6; // celdas de la ficha que se citan en un hallazgo
+const MAX_ARCHIVOS = 4; // archivos del usuario que se citan en un hallazgo
 
 const vacio = (v) => v === null || v === undefined || String(v).trim() === '';
 const corto = (s, n) => {
@@ -259,21 +261,53 @@ const REGLAS_VEREDICTO = [
   '- "bloqueantes": lo que impide que esté lista, de lo más importante a lo menos (máximo 8). Usa el id de la observación cuando sea una de la lista.',
   '- "noAplican": observaciones de la lista que ENTERAS no corresponden a este proyecto, por su alcance o por lo que dice el instructivo. Si una parte de la observación sí aplica (por ejemplo, un numeral con partes de varios niveles y el proyecto interviene alguno), NO va aquí: dilo en los bloqueantes. Cada una lleva "completa": true (no aplica nada de ella), su motivo y su fuente (numeral del instructivo, norma, o archivo y frase). Nunca pongas algo aquí solo porque falta el dato o porque es difícil de conseguir.',
   `- "hallazgos": incoherencias de fondo que NO están ya en la lista de observaciones (máximo ${MAX_HALLAZGOS}): entre lo escrito en la ficha y los archivos, o con el instructivo y las normas. Cada uno con numeral, qué pasa, qué hacer y su fuente. Si no hay, lista vacía.`,
+  '- Si se te entregan observaciones que el usuario YA APARTÓ (las marcó como solucionadas o decidió dejar la ficha como está), no cuentan como pendientes: no las pongas en bloqueantes, no las repitas como hallazgos y no las menciones en el resumen (la plataforma lo dice aparte, con su cantidad). Juzga la ficha con lo demás.',
+  '- En el resumen no digas que dejas de lado observaciones ni que algo no aplica: lo que no aplica va solo en "noAplican", con su fuente.',
+  '- Lo que la ficha tiene escrito se te entrega como una MUESTRA (pocos campos por numeral, sin las tablas): que un campo no aparezca ahí no prueba que esté vacío. Qué falta llenar lo dice SOLO la lista de observaciones verificadas: un campo vacío que no está en esa lista no se exige, o lo calcula el formato. No reportes por tu cuenta campos vacíos o sin marcar, salvo que el instructivo los exija y lo cites.',
+  '- "bloqueantes" son observaciones de la lista (con su id). Lo que encuentres fuera de la lista va en "hallazgos", con su fuente.',
+  '- Cada hallazgo dice DÓNDE: en "celdas", las celdas de la ficha donde está lo que observas (la celda como aparece en «lo que la ficha tiene escrito»; "hoja" con el nombre de la hoja, o vacía si es la hoja principal); en "archivos", los archivos del usuario en que te apoyas, con su nombre exacto de la lista, y "cita" solo si copias una frase literal de lo que se te entregó de ese archivo (si no, vacía). No pongas celdas ni archivos que no tengan que ver.',
   '- Usa solo lo que se te entrega. Nunca inventes valores, montos, normas ni numerales; si algo no se puede saber con lo entregado, dilo.',
   '- Los id van solo en el campo "id": nunca los escribas dentro de los textos (motivo, resumen, detalle); ahí nombra el numeral y la celda.',
   '- Escribe para alguien que llena la ficha por primera vez: frases cortas, sin jerga, sin Markdown.',
   'En esta tarea respondes solo con un objeto JSON válido, sin texto antes ni después:',
-  '{"estado":"lista|casi|no-lista","titulo":"<frase corta>","resumen":"<2 a 4 oraciones>","bloqueantes":[{"id":"<id de observación o vacío>","numeral":"","motivo":""}],"noAplican":[{"id":"<id de observación>","completa":true,"motivo":"","fuente":""}],"hallazgos":[{"numeral":"","titulo":"","detalle":"","accion":"","fuente":""}],"recomendaciones":["<máximo 4>"]}',
+  '{"estado":"lista|casi|no-lista","titulo":"<frase corta>","resumen":"<2 a 4 oraciones>","bloqueantes":[{"id":"<id de observación o vacío>","numeral":"","motivo":""}],"noAplican":[{"id":"<id de observación>","completa":true,"motivo":"","fuente":""}],"hallazgos":[{"numeral":"","titulo":"","detalle":"","accion":"","fuente":"","celdas":[{"hoja":"","celda":""}],"archivos":[{"archivo":"","cita":""}]}],"recomendaciones":["<máximo 4>"]}',
 ].join('\n');
+
+/**
+ * Lo que la IA afirma POR SU CUENTA que está vacío o sin marcar vale solo si la revisión lo confirma: las
+ * celdas que nombra son campos de ingreso exigidos y vacíos o, si no nombra celdas, su numeral tiene alguno.
+ * (Un campo que el formato calcula, o de un numeral opcional, no «falta» aunque se vea vacío.)
+ * @param {Map<string, string> | undefined} vacias 'hoja!celda' → numeral (de la revisión)
+ */
+const DICE_VACIO =
+  /\b(vac[ií][oa]s?|sin (?:llenar|marcar|registrar|completar)|no (?:est[aá]n?|aparecen?|figuran?) (?:marcad|llenad|registrad|completad)\w*|faltan? (?:llenar|registrar|marcar|completar|el|la|los|las|un|una|dato|datos|marca|marcas)\b)/i;
+const partesNumeral = (n) =>
+  String(n ?? '')
+    .split(/[,;/]|\sy\s/)
+    .map((x) => x.trim())
+    .filter((x) => x && !/…|\.\.\./.test(x));
+const mismoNumeral = (a, b) => a === b || a.startsWith(`${b}.`) || b.startsWith(`${a}.`);
+export function sostenida(texto, numeral, vacias) {
+  if (!vacias || !DICE_VACIO.test(texto)) return true;
+  const celdas = [...new Set([...String(texto).matchAll(/\b[A-Z]{1,3}[1-9]\d{0,3}\b(?!\.\d)/g)].map((m) => m[0]))];
+  if (celdas.length) {
+    const claves = [...vacias.keys()];
+    return celdas.every((c) => claves.some((k) => k.endsWith(`!${c}`)));
+  }
+  const nums = partesNumeral(numeral);
+  const secciones = [...new Set(vacias.values())];
+  return nums.length > 0 && nums.some((n) => secciones.some((s) => mismoNumeral(s, n)));
+}
 
 /** Clases de observación que impiden que la ficha esté lista. */
 const DURAS = new Set(['falta', 'error', 'archivo', 'alcance']);
 
 /**
  * Veredicto de la ficha (una llamada a la IA). `pendientes`: observaciones de ahora que siguen por resolver
- * (sin las que el alcance deja fuera), con su guía si la tienen.
+ * (sin las que el alcance deja fuera), con su guía si la tienen. `apartadas`: las que el usuario marcó como
+ * solucionadas o decidió dejar como están (no cuentan como pendientes; el veredicto lo dice).
  */
-export async function veredicto({ plantilla, esquema, config, alcance, pendientes, fuera, revision, actuales, archivos, proveedor, signal }) {
+export async function veredicto({ plantilla, esquema, config, alcance, pendientes, apartadas = [], fuera, revision, actuales, archivos, proveedor, signal, adjuntos, analizador, idExcel }) {
   const principal = plantilla.manifiesto.hojaPrincipal;
   const valor = (h, c) => actuales.get(h)?.get(c);
   const identidad = (config?.identidad ?? []).map((x) => `- ${x.nombre} (${x.celda}): ${mostrar(valor(principal, x.celda))}`);
@@ -299,7 +333,7 @@ export async function veredicto({ plantilla, esquema, config, alcance, pendiente
     escritos.push(`${h === principal ? '' : `${h}!`}${c.celda} | ${c.seccion ?? ''} | ${corto(`${c.etiqueta ?? ''} ${c.columna ?? ''}`, 70)} | ${mostrar(v)}`);
   }
   const describir = (o) =>
-    `- id: ${o.id} · ${{ falta: 'falta llenar', error: 'por corregir', aviso: 'por revisar', cuadre: 'no cuadra con el documento', distinto: 'no concuerda con el archivo', archivo: 'archivo sin analizar', alcance: 'marca que contradice el alcance' }[o.clase] ?? o.clase}` +
+    `- id: ${o.id} · ${o.porConfirmar ? 'por confirmar (tiene los valores que trae el formato)' : ({ falta: 'falta llenar', error: 'por corregir', aviso: 'por revisar', cuadre: 'no cuadra con el documento', distinto: 'no concuerda con el archivo', archivo: 'archivo sin analizar', alcance: 'marca que contradice el alcance' }[o.clase] ?? o.clase)}` +
     ` · ${o.numeral ? `numeral ${o.numeral} ` : ''}${corto(o.titulo, 90)}: ${corto(o.mensaje, 260)}` +
     (o.guia?.resumen ? `\n  guía: ${corto(o.guia.resumen, 220)}` : '');
   const consulta = config?.consulta ?? 'contenido mínimo de la ficha técnica, consistencia de la información, criterios de viabilidad y aprobación';
@@ -311,6 +345,10 @@ export async function veredicto({ plantilla, esquema, config, alcance, pendiente
     fuera.size ? `## Lo que no aplica por el alcance (ya fuera de la lista)\n${[...fuera.values()].map((x) => `- ${x.motivo}`).filter((x, i, a) => a.indexOf(x) === i).join('\n')}` : '',
     `## Avance de la ficha por numeral (partes exigidas con datos)\n${avance.join('\n') || '(sin datos)'}`,
     `## Observaciones verificadas por la plataforma, por resolver (${pendientes.length})\n${pendientes.map(describir).join('\n') || 'Ninguna.'}`,
+    apartadas.length
+      ? `## Observaciones que el usuario YA APARTÓ: las marcó como solucionadas o decidió dejar la ficha como está (${apartadas.length}; no cuentan como pendientes)\n` +
+        apartadas.map((o) => `- ${o.numeral ? `numeral ${o.numeral} ` : ''}${corto(o.titulo, 90)}: ${corto(o.mensaje, 200)}`).join('\n')
+      : '',
     `## Lo que la ficha tiene escrito (celda | numeral | qué es | valor; sin las filas de las tablas)\n${escritos.join('\n')}`,
     `## Archivos del usuario\n${archivos.map((a) => `- ${a.nombre}: ${corto(a.analisis?.resumen, 300) || '(sin resumen)'}`).join('\n') || 'Ninguno.'}`,
   ]
@@ -334,34 +372,194 @@ export async function veredicto({ plantilla, esquema, config, alcance, pendiente
     const o = ids.get(String(x?.id ?? ''));
     // Solo observaciones de la lista, con motivo y fuente; las de alcance y archivos no se ignoran.
     // Solo lo que no aplica entero: si una parte sí aplica, quitarla de los pendientes sería un falso positivo.
-    if (!o || o.clase === 'alcance' || o.clase === 'archivo' || x.completa !== true || vacio(x.motivo) || vacio(x.fuente)) continue;
-    if (/\b(no exime|s[oó]lo (la|una) parte|la parte (de|referida)|en lo que (corresponde|aplica))\b/i.test(x.motivo)) continue;
+    const parcial = /\b(no exime|s[oó]lo (la|una) parte|la parte (de|referida)|en lo que (corresponde|aplica))\b/i.test(String(x?.motivo ?? ''));
+    if (!o || o.clase === 'alcance' || o.clase === 'archivo' || x.completa !== true || vacio(x.motivo) || vacio(x.fuente) || parcial) {
+      console.warn(`[profundo] «no aplica» sin aceptar (${!o ? 'no es de la lista' : x.completa !== true || parcial ? 'no aplica entera' : 'sin motivo o fuente'}): ${x?.id ?? '?'}`);
+      continue;
+    }
     noAplican[o.id] = { firma: o.firma, motivo: corto(sinIds(x.motivo), 300), fuente: corto(x.fuente, 200) };
   }
   // Lo que impide que esté lista es un hecho de la revisión: la IA no puede darla por lista si queda algo duro
   // (salvo lo que ella misma sugiere que no aplica: eso lo decide el usuario, y se dice en el resumen).
-  const duras = pendientes.filter((o) => DURAS.has(o.clase) && !noAplican[o.id]);
+  // Un numeral que solo tiene los valores de fábrica del formato está por confirmar: no es un dato que falte.
+  const duras = pendientes.filter((o) => DURAS.has(o.clase) && !o.porConfirmar && !noAplican[o.id]);
   let estado = ['lista', 'casi', 'no-lista'].includes(r.estado) ? r.estado : 'no-lista';
   if (estado === 'lista' && pendientes.some((o) => !noAplican[o.id])) estado = duras.length ? 'no-lista' : 'casi';
   if (estado === 'casi' && duras.length) estado = 'no-lista';
+  // Los textos de los archivos, para comprobar las citas de los hallazgos.
+  const pruebas = adjuntos && analizador ? await pruebasDeArchivos({ adjuntos, analizador, idExcel, celdasMarca: new Set() }).catch(() => []) : [];
+  const porNombre = new Map(pruebas.map((x) => [normal(x.nombre), x]));
+  const vacias = revision.vacias;
+  const descartar = (que, x) => console.warn(`[profundo] ${que} sin respaldo en la revisión, no se muestra: ${corto(x, 140)}`);
+  const hallazgos = (Array.isArray(r.hallazgos) ? r.hallazgos : [])
+    .filter((x) => !vacio(x?.detalle) && !vacio(x?.fuente))
+    .filter((x) => sostenida(`${x.titulo ?? ''} ${x.detalle}`, x.numeral, vacias) || descartar('hallazgo', x.detalle))
+    .map((x) => ({
+      numeral: corto(x.numeral, 20),
+      titulo: corto(sinIds(x.titulo), 120),
+      detalle: corto(sinIds(x.detalle), 400),
+      accion: corto(sinIds(x.accion), 300),
+      fuente: corto(x.fuente, 300),
+      // Dónde: lo que nombra la IA. Las celdas se comprueban contra el esquema al mostrarlas (hallazgosComoObs);
+      // los archivos, contra los del usuario, y su cita solo vale si está de verdad en el archivo.
+      celdas: (Array.isArray(x.celdas) ? x.celdas : [])
+        .filter((c) => c && !vacio(c.celda))
+        .slice(0, MAX_CELDAS)
+        .map((c) => ({ hoja: corto(c.hoja, 60), celda: corto(c.celda, 20) })),
+      archivos: (Array.isArray(x.archivos) ? x.archivos : [])
+        .filter((f) => f && !vacio(f.archivo))
+        .slice(0, MAX_ARCHIVOS)
+        .map((f) => {
+          const prueba = porNombre.get(normal(f.archivo));
+          const cita = prueba && !vacio(f.cita) && (citaValida(prueba, f.cita) || normal(prueba.resumen).includes(normal(f.cita))) ? corto(f.cita, 220) : '';
+          return { nombre: prueba?.nombre ?? corto(f.archivo, 120), cita };
+        }),
+    }));
+  // Bloqueantes: cada uno es una observación de la lista (por su id o por su numeral). Lo que la IA pone por
+  // su cuenta pasa a ser un hallazgo (así tiene estado como las demás), si la revisión no lo desmiente.
+  const deNumeral = (n) => {
+    for (const t of partesNumeral(n)) {
+      const o = pendientes.find((p) => p.numeral && mismoNumeral(String(p.numeral), t));
+      if (o) return o;
+    }
+    return null;
+  };
+  const bloqueantes = [];
+  for (const x of Array.isArray(r.bloqueantes) ? r.bloqueantes : []) {
+    if (vacio(x?.motivo)) continue;
+    const motivo = corto(sinIds(x.motivo), 400);
+    const o = ids.get(String(x.id ?? '')) ?? deNumeral(x.numeral);
+    if (o) bloqueantes.push({ id: o.id, numeral: corto(x.numeral, 20), motivo });
+    else if (!sostenida(motivo, x.numeral, vacias)) descartar('bloqueante', motivo);
+    else if (!hallazgos.some((h) => h.numeral === corto(x.numeral, 20)))
+      hallazgos.push({ numeral: corto(x.numeral, 20), titulo: 'Señalado por la IA', detalle: motivo, accion: '', fuente: 'Veredicto de la IA con lo que la ficha tiene escrito y el instructivo' });
+  }
+  hallazgos.splice(MAX_HALLAZGOS);
+  // Un hallazgo es algo por resolver: con hallazgos la ficha no está «lista» todavía.
+  if (estado === 'lista' && hallazgos.length) estado = 'casi';
 
   return {
     estado,
-    titulo: corto(r.titulo, 120) || { lista: 'La ficha está lista', casi: 'A la ficha le falta poco', 'no-lista': 'La ficha todavía no está lista' }[estado],
-    resumen: corto(sinIds(r.resumen), 900),
-    bloqueantes: (Array.isArray(r.bloqueantes) ? r.bloqueantes : [])
-      .filter((x) => !vacio(x?.motivo))
-      .slice(0, 8)
-      .map((x) => ({ id: ids.has(String(x.id ?? '')) ? String(x.id) : null, numeral: corto(x.numeral, 20), motivo: corto(sinIds(x.motivo), 400) })),
+    // Si el estado que dio la IA se corrigió con los hechos, su título ya no vale.
+    // «Lista» dejando de lado lo que el usuario apartó: se dice así, con palabras de la plataforma.
+    titulo:
+      (estado === 'lista' && apartadas.length ? 'Según lo que marcaste, la ficha estaría lista' : '') ||
+      (estado === r.estado && corto(r.titulo, 120)) || { lista: 'La ficha está lista', casi: 'A la ficha le falta poco', 'no-lista': 'La ficha todavía no está lista' }[estado],
+    // «Dejando de lado…» lo dice la plataforma con sus números, no la IA.
+    resumen: corto(
+      sinIds(r.resumen)
+        .split(/(?<=[.!?])\s+/)
+        .filter((f) => !/\bdejando de lado\b/i.test(f))
+        .join(' '),
+      900,
+    ),
+    bloqueantes: bloqueantes.slice(0, 8),
     noAplican,
-    hallazgos: (Array.isArray(r.hallazgos) ? r.hallazgos : [])
-      .filter((x) => !vacio(x?.detalle) && !vacio(x?.fuente))
-      .slice(0, MAX_HALLAZGOS)
-      .map((x) => ({ numeral: corto(x.numeral, 20), titulo: corto(sinIds(x.titulo), 120), detalle: corto(sinIds(x.detalle), 400), accion: corto(sinIds(x.accion), 300), fuente: corto(x.fuente, 200) })),
+    hallazgos,
     recomendaciones: textos(r.recomendaciones, 4),
     fuentes: base.fuentes?.slice(0, 5) ?? [],
     duras: duras.length,
+    // Cuántas observaciones dejó de lado el usuario para este veredicto (se le dice junto al veredicto).
+    apartadas: apartadas.length,
   };
+}
+
+/**
+ * Dónde está un hallazgo de la IA, comprobado: las celdas de la ficha que nombra (en su lista de celdas o en
+ * su texto) y los archivos del usuario que cita. Una celda vale si la hoja existe y, cuando la IA no dijo la
+ * hoja, si es un campo conocido de la ficha (por su numeral se elige la hoja); un código de numeral («F2»,
+ * «C2») no es una celda. Un archivo vale si es uno de los del usuario.
+ */
+function ubicar(h, { esquema, archivos = [] } = {}) {
+  const celdas = [];
+  if (esquema) {
+    const principal = esquema.hoja;
+    const hojas = new Map(esquema.hojas.map((x) => [normal(x), x]));
+    const campos = new Map(); // celda → campos de ingreso en esa celda (uno por hoja)
+    for (const c of esquema.porId.values()) {
+      if (!c.celda || c.virtual) continue;
+      if (!campos.has(c.celda)) campos.set(c.celda, []);
+      campos.get(c.celda).push({ ...c, hoja: c.hoja ?? principal });
+    }
+    const nums = partesNumeral(h.numeral);
+    const agregar = (hoja, celda, campo) => {
+      if (celdas.length >= MAX_CELDAS || celdas.some((x) => x.hoja === hoja && x.celda === celda)) return;
+      const c = campo ?? campos.get(celda)?.find((x) => x.hoja === hoja);
+      celdas.push({ hoja, celda, principal: hoja === principal, rango: c?.rango ?? celda, fila: c?.fila, col: c?.col, filaFin: c?.filaFin, colFin: c?.colFin });
+    };
+    /** La hoja de una celda nombrada sin hoja: la de su campo (si hay varias, la del numeral o la principal). */
+    const resolver = (celda) => {
+      const cands = campos.get(celda) ?? [];
+      if (cands.length <= 1) return cands[0] ?? null;
+      return cands.find((c) => nums.some((n) => mismoNumeral(String(c.seccion ?? ''), n))) ?? cands.find((c) => c.hoja === principal) ?? null;
+    };
+    for (const x of Array.isArray(h.celdas) ? h.celdas : []) {
+      const celda = String(x?.celda ?? '').toUpperCase().replace(/\$/g, '').split(':')[0].trim();
+      if (!/^[A-Z]{1,3}[1-9]\d{0,4}$/.test(celda)) continue;
+      const hoja = vacio(x.hoja) ? null : hojas.get(normal(x.hoja));
+      if (hoja) agregar(hoja, celda);
+      else if (vacio(x.hoja)) {
+        const c = resolver(celda);
+        // Sin hoja, la IA dice «la principal»; si la celda es un campo de otra hoja, vale esa.
+        agregar(c?.hoja ?? principal, celda, c);
+      }
+    }
+    const texto = `${h.titulo ?? ''} ${h.detalle ?? ''} ${h.accion ?? ''} ${h.fuente ?? ''}`;
+    for (const m of texto.matchAll(/\b[A-Z]{1,3}[1-9]\d{0,3}\b(?!\.\d)/g)) {
+      if (esquema.titulos?.has(m[0])) continue; // es un numeral, no una celda
+      const c = resolver(m[0]);
+      if (c) agregar(c.hoja, m[0], c);
+    }
+  }
+  const citados = [];
+  const texto = normal(`${h.detalle ?? ''} ${h.fuente ?? ''} ${h.accion ?? ''}`);
+  const agregarArchivo = (a, cita = '') => {
+    const ya = citados.find((x) => x.adjunto === a.id);
+    if (ya) ya.cita ||= cita;
+    else if (citados.length < MAX_ARCHIVOS) citados.push({ adjunto: a.id, nombre: a.nombre, pagina: null, cita, nota: null });
+  };
+  for (const f of Array.isArray(h.archivos) ? h.archivos : []) {
+    const a = archivos.find((x) => normal(x.nombre) === normal(f?.nombre));
+    if (a) agregarArchivo(a, f.cita ?? '');
+  }
+  for (const a of archivos) {
+    const n = normal(a.nombre);
+    const base = n.replace(/\.[a-z0-9]{2,5}$/, '');
+    if (texto.includes(n) || (base.length >= 8 && texto.includes(base))) agregarArchivo(a);
+  }
+  return { celdas, archivos: citados };
+}
+
+/**
+ * Los hallazgos del veredicto como observaciones (clase 'hallazgo'): así tienen estado como las demás (el
+ * usuario las marca solucionadas) y cuentan para saber si queda algo pendiente. Van al final de la lista.
+ * El id sale del numeral y el título (estable mientras la IA no los cambie); la firma, de lo que dicen.
+ * Con `contexto` ({ esquema, archivos: los adjuntos del usuario }) cada una lleva dónde está: su celda en la
+ * ficha (la primera es la de la observación) y los archivos que cita, para ir a ellos con un clic.
+ */
+export function hallazgosComoObs(hallazgos, contexto = null) {
+  const vistos = new Set();
+  const out = [];
+  for (const h of Array.isArray(hallazgos) ? hallazgos : []) {
+    let id = `hallazgo|${crypto.createHash('sha1').update(`${normal(h.numeral)}|${normal(h.titulo)}`).digest('hex').slice(0, 12)}`;
+    while (vistos.has(id)) id += '+';
+    vistos.add(id);
+    const donde = contexto ? ubicar(h, contexto) : { celdas: [], archivos: [] };
+    const c = donde.celdas[0];
+    out.push({
+      id,
+      clase: 'hallazgo',
+      numeral: h.numeral ?? '',
+      titulo: h.titulo || 'Hallazgo de la IA',
+      hoja: c?.hoja ?? '',
+      celda: c?.celda ?? '',
+      ...(c ? { rango: c.rango, fila: c.fila, col: c.col, filaFin: c.filaFin, colFin: c.colFin } : {}),
+      mensaje: h.detalle,
+      hallazgo: { accion: h.accion ?? '', fuente: h.fuente ?? '', celdas: donde.celdas, archivos: donde.archivos },
+      firma: String(h.detalle ?? ''),
+    });
+  }
+  return out;
 }
 
 /** Firma de las observaciones pendientes: si cambia, el veredicto es de antes de los últimos cambios. */
