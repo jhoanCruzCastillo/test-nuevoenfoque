@@ -96,6 +96,16 @@ function citaValida(prueba, cita) {
 }
 
 /**
+ * La IA a veces copia la línea entera de la opción como id («nacional · Red vial nacional (064)»), tal como la
+ * ve en las preguntas: cuenta si lo que va antes del «·» es el id de la opción, o lo de después su nombre.
+ */
+export function idCopiado(id, opcion) {
+  const partes = String(id ?? '').split('·').map((s) => s.trim());
+  if (partes.length < 2) return false;
+  return clave(partes[0]) === clave(opcion.id) || clave(partes.slice(1).join(' ')) === clave(opcion.nombre);
+}
+
+/**
  * Alcance del proyecto según sus archivos (una llamada a la IA). Devuelve, por pregunta, cada opción con
  * `atiende` ('si' | 'no' | 'sin-datos'), su archivo y su cita verificada.
  */
@@ -152,7 +162,8 @@ export async function determinarAlcance({ plantilla, config, actuales, adjuntos,
       opciones: p.opciones.map((o) => {
         const x =
           dichas.find((y) => String(y?.id) === o.id) ??
-          dichas.find((y) => [clave(o.id), clave(o.nombre)].includes(clave(y?.id)) || (y?.nombre && clave(y.nombre) === clave(o.nombre)));
+          dichas.find((y) => [clave(o.id), clave(o.nombre)].includes(clave(y?.id)) || (y?.nombre && clave(y.nombre) === clave(o.nombre))) ??
+          dichas.find((y) => idCopiado(y?.id, o));
         if (dicho && !x) console.warn(`[profundo] alcance ${p.id}.${o.id}: la respuesta no trae esa opción (${corto(JSON.stringify(dicho.opciones ?? null), 200)})`);
         const dice = clave(x?.atiende);
         let atiende = dice === 'si' || dice === 'no' ? dice : 'sin-datos';

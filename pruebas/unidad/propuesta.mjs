@@ -438,6 +438,14 @@ log('\nqué opción va primero en un conflicto');
     ['d10'],
   );
   igual('un correo que corrige OTRO dato (18 niños de 3 años) no pasa delante del total (47)', primera(p, 'F615'), 47);
+  p = await armar({ x02: [{ campo: 'F615', valor: 41, cita: 'Camión 2E 12 10 11 41 13' }], x08: [{ campo: 'F615', valor: 14, cita: 'el jueves fueron 14' }] }, ['x08']);
+  igual('cifras cambiadas de lugar (41 → 14): la fe de erratas va primero aunque no se parezca en tamaño', primera(p, 'F615'), 14);
+  p = await armar({ x02: [{ campo: 'F615', valor: 120, cita: 'Inicial: 120' }], x08: [{ campo: 'F615', valor: 35, cita: 'DEBE DECIR: 35 estudiantes' }] }, ['x08']);
+  igual('la cita dice «debe decir»: la fe de erratas va primero aunque el número sea otro', primera(p, 'F615'), 35);
+  p = await armar({ x02: [{ campo: 'F615', valor: 47, cita: 'Inicial: 47' }], x08: [{ campo: 'F615', valor: 74, cita: 'usen 74 para el aforo' }] }, ['x08']);
+  igual('cifras cambiadas pero dentro de la mitad y el doble: igual va primero (regla de siempre)', primera(p, 'F615'), 74);
+  p = await armar({ x02: [{ campo: 'F615', valor: 205, cita: 'Población afectada: 205' }], x08: [{ campo: 'F615', valor: 18, cita: 'usen 18 para 3 años' }] }, ['x08']);
+  igual('otro número sin «debe decir» ni cifras cambiadas: no pasa delante', primera(p, 'F615'), 205);
 }
 
 log('\nmarcas que una línea general pone en muchas filas');
@@ -726,6 +734,17 @@ log('\nuna palabra que la IA partió al copiarla');
   igual('números con espacios de miles no se tocan', comoEnDocumento('1 480 m2', '1480 m2'), '1 480 m2');
 }
 
+log('\nun porcentaje tecleado queda guardado como fracción');
+{
+  const { iguales } = await import('../../backend/llenado/valores.mjs');
+  igual('0.12 y «12 %» dicen lo mismo', iguales(0.12, '12 %'), true);
+  igual('al revés también', iguales('10%', 0.1), true);
+  igual('0.005 y «0.5 %»', iguales(0.005, '0.5 %'), true);
+  igual('12 y «12 %» siguen siendo iguales', iguales(12, '12 %'), true);
+  igual('0.12 y «14 %» no', iguales(0.12, '14 %'), false);
+  igual('0.12 y «12» (sin %) no', iguales(0.12, '12'), false);
+}
+
 log('\nun campo a precios sociales sin respaldo');
 {
   const { socialSinRespaldo } = await import('../../backend/llenado/valores.mjs');
@@ -991,6 +1010,12 @@ log('\ncasillas, párrafos del formato y hojas omitidas');
   igual('con «prosa» (rango), solo queda el control de verdad', leer(['CONCLUSIONES!B6:B11']), ['C3']);
   igual('«prosa» de otra hoja no lo excluye', leer(['OTRA!B6:B11']), ['B9', 'C3']);
   igual('«prosa» con la hoja entera', leer(['CONCLUSIONES']), []);
+  const lc = new Map([['F282', 1500000], ['F283', 1300000], ['F284', ' NO CUMPLE']]);
+  lc.formulas = ['F284'];
+  lc.formula = (c) => ({ F284: 'IF(OR(F282="0",F282="",F283=""),"",IF(F283>=F282,"SI CUMPLE"," NO CUMPLE"))' })[c];
+  // Fórmula de la línea de corte de la FTE de carreteras (F284).
+  const det = controlesDelFormato({ actuales: new Map([['Ficha', lc]]), enBase: () => '', ocultas: new Map(), hojas: ['Ficha'], alertas: ['no cumple'] }).map((a) => a.detalle);
+  igual('la celda que la condición lee dos veces se nombra una vez en el detalle', det, ['F282 = 1,500,000 · F283 = 1,300,000']);
   igual('enProsa: celda dentro y fuera del rango', [enProsa(['CONCLUSIONES!B6:B11'])('CONCLUSIONES', 'B11'), enProsa(['CONCLUSIONES!B6:B11'])('CONCLUSIONES', 'B12')], [true, false]);
   // Celda de prosa con encabezado de fábrica: el texto va debajo, sin repetir el encabezado.
   igual('encabezado + salto de línea + texto', conEncabezado('Otros aspectos:', 'El terreno está saneado.'), 'Otros aspectos:\nEl terreno está saneado.');
@@ -1057,6 +1082,16 @@ log('\ncuadros con los tipos en columnas y subtítulos de alternativa');
   igual('el documento cuenta en otra unidad: no se toca', montoDePeriodoCitado(texto.replace(/Semestre/g, 'Trimestre'), campo(1, 2), 'Capacidad humana: Semestre 2 418 000'), null);
   igual('rótulo en dos cuadros sin la alternativa en el campo: no se toca', montoDePeriodoCitado(texto, { columna: 'Cronograma · Periodo 2' }, 'Capacidad humana: Semestre 2 418 000'), null);
   igual('fila que está en un solo cuadro', montoDePeriodoCitado(texto, { columna: 'Cronograma · Periodo 3' }, 'Módulos demostrativos: Semestre 3 359 100')?.valor, 153900);
+}
+
+log('\nnumeral con subnumerales en bloques aparte (clasificación)');
+{
+  const e = await esquemaListo(registro.get('fte-mtc-carreteras'));
+  igual('«18» de la clasificación trae también el bloque 18.3 (cuadro de peligros)', e.resolverBloques('18', true), ['18', '18.3']);
+  igual('«18» fuera de la clasificación sigue siendo solo su bloque', e.resolverBloques('18'), ['18']);
+  igual('«18.3» es solo su bloque', e.resolverBloques('18.3', true), ['18.3']);
+  igual('un bloque sin subnumerales aparte no cambia («19»)', e.resolverBloques('19', true), ['19']);
+  igual('un numeral que no es bloque propio va a sus bloques («A2»)', e.resolverBloques('A2', true), ['A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5']);
 }
 
 log(`\n${ok}/${ok + mal}`);

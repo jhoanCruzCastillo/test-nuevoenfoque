@@ -12,11 +12,16 @@ const PAUSA_MS = 60; // entre celdas: Collabora procesa los comandos en orden (y
 const PAUSA_HOJA_MS = 450; // al pasar a otra hoja
 const PAUSA_FINAL_MS = 1200; // tras la última celda, antes de que quien llama guarde
 
-/** Referencia absoluta de Calc: "$FICHA.$L$18", "$'Anexo 1'.$C$5". */
+/**
+ * Referencia absoluta de Calc: "$FICHA.$L$18", "$'Anexo 1'.$C$5", "$'A2.Demanda'.$C$8".
+ * Sin comillas solo va un nombre de letras, cifras y _ que no parezca una celda: con un punto
+ * ("A2.Demanda") Calc corta el nombre en el punto y responde «Referencia no válida».
+ */
 export function cellRef(hoja: string, celda: string): string {
   const m = /^([A-Z]+)(\d+)$/.exec(celda);
   if (!m) throw new Error(`celda inválida: ${celda}`);
-  const h = /^[A-Za-z_][\w.]*$/.test(hoja) ? hoja : `'${hoja.replace(/'/g, "''")}'`;
+  const simple = /^[A-Za-z_]\w*$/.test(hoja) && !/^[A-Za-z]{1,3}\d+$/.test(hoja);
+  const h = simple ? hoja : `'${hoja.replace(/'/g, "''")}'`;
   return `$${h}.$${m[1]}$${m[2]}`;
 }
 

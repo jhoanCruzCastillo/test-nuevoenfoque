@@ -1,0 +1,452 @@
+[
+ {
+  "id": "1",
+  "titulo": "Nombre del proyecto",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 217,
+  "filaIni": 15,
+  "filaFin": 26
+ },
+ {
+  "id": "1.1",
+  "titulo": "Naturaleza de la intervención",
+  "padre": "1",
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 1425,
+  "filaIni": 17,
+  "filaFin": 18
+ },
+ {
+  "id": "1.2",
+  "titulo": "Enunciado del nombre del proyecto",
+  "padre": "1",
+  "archivo": "instructivo/1.2.md",
+  "caracteres": 1775,
+  "filaIni": 19,
+  "filaFin": 22
+ },
+ {
+  "id": "1.3",
+  "titulo": "Si el proyecto pertenece a un Programa de Inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 145,
+  "filaIni": 23,
+  "filaFin": 26
+ },
+ {
+  "id": "2",
+  "titulo": "Alineamiento y contribución al cierre de brechas prioritarias",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 0,
+  "filaIni": 27,
+  "filaFin": 44
+ },
+ {
+  "id": "2.1",
+  "titulo": "Responsabilidad funcional",
+  "padre": "2",
+  "archivo": "instructivo/2.1.md",
+  "caracteres": 2651,
+  "filaIni": 29,
+  "filaFin": 37
+ },
+ {
+  "id": "2.2",
+  "titulo": "Servicios públicos con brecha identificada y priorizada",
+  "padre": "2",
+  "archivo": "instructivo/2.2.md",
+  "caracteres": 159,
+  "filaIni": 38,
+  "filaFin": 39
+ },
+ {
+  "id": "2.3",
+  "titulo": "Indicador de producto asociado a la brecha de servicios",
+  "padre": "2",
+  "archivo": "instructivo/2.3.md",
+  "caracteres": 1764,
+  "filaIni": 40,
+  "filaFin": 41
+ },
+ {
+  "id": "2.4",
+  "titulo": "Definición del servicio público",
+  "padre": "2",
+  "archivo": "instructivo/2.4.md",
+  "caracteres": 108,
+  "filaIni": 42,
+  "filaFin": 44
+ },
+ {
+  "id": "3",
+  "titulo": "Institucionalidad",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 1340,
+  "filaIni": 45,
+  "filaFin": 65
+ },
+ {
+  "id": "4",
+  "titulo": "Ubicación geográfica",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 360,
+  "filaIni": 66,
+  "filaFin": 75
+ },
+ {
+  "id": "5",
+  "titulo": "Diagnóstico de la Unidad Productora (UP)",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 3622,
+  "filaIni": 76,
+  "filaFin": 94
+ },
+ {
+  "id": "6",
+  "titulo": "Diagnóstico de la población beneficiada y área de influencia",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 660,
+  "filaIni": 95,
+  "filaFin": 103
+ },
+ {
+  "id": "7",
+  "titulo": "Diagnóstico de otros agentes involucrados",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 1463,
+  "filaIni": 104,
+  "filaFin": 112
+ },
+ {
+  "id": "8",
+  "titulo": "Problema central, causas y efectos",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 1160,
+  "filaIni": 113,
+  "filaFin": 132
+ },
+ {
+  "id": "9",
+  "titulo": "Definición de los objetivos del proyecto",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 0,
+  "filaIni": 133,
+  "filaFin": 151
+ },
+ {
+  "id": "9.1",
+  "titulo": "Objetivo",
+  "padre": "9",
+  "archivo": "instructivo/9.1.md",
+  "caracteres": 1202,
+  "filaIni": 135,
+  "filaFin": 145
+ },
+ {
+  "id": "9.2",
+  "titulo": "Medios fundamentales",
+  "padre": "9",
+  "archivo": "instructivo/9.2.md",
+  "caracteres": 540,
+  "filaIni": 146,
+  "filaFin": 151
+ },
+ {
+  "id": "10",
+  "titulo": "Descripción de las alternativas de solución",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 534,
+  "filaIni": 152,
+  "filaFin": 161
+ },
+ {
+  "id": "11",
+  "titulo": "Requerimientos técnicos, regulatorios y/o normativos",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 1086,
+  "filaIni": 162,
+  "filaFin": 175
+ },
+ {
+  "id": "12",
+  "titulo": "Horizonte de evaluación",
+  "padre": null,
+  "archivo": "instructivo/12.md",
+  "caracteres": 2113,
+  "filaIni": 176,
+  "filaFin": 181
+ },
+ {
+  "id": "13",
+  "titulo": "Estudio de mercado del servicio público",
+  "padre": null,
+  "archivo": "instructivo/13.md",
+  "caracteres": 0,
+  "filaIni": 182,
+  "filaFin": 206
+ },
+ {
+  "id": "13.1",
+  "titulo": "Análisis de la demanda",
+  "padre": "13",
+  "archivo": "instructivo/13.1.md",
+  "caracteres": 1210,
+  "filaIni": 185,
+  "filaFin": 191
+ },
+ {
+  "id": "13.2",
+  "titulo": "Análisis de la oferta",
+  "padre": "13",
+  "archivo": "instructivo/13.2.md",
+  "caracteres": 638,
+  "filaIni": 192,
+  "filaFin": 200
+ },
+ {
+  "id": "13.3",
+  "titulo": "Brecha oferta – demanda",
+  "padre": "13",
+  "archivo": "instructivo/13.3.md",
+  "caracteres": 417,
+  "filaIni": 201,
+  "filaFin": 206
+ },
+ {
+  "id": "14",
+  "titulo": "Análisis técnico de las alternativas",
+  "padre": null,
+  "archivo": "instructivo/14.md",
+  "caracteres": 281,
+  "filaIni": 207,
+  "filaFin": 210
+ },
+ {
+  "id": "15",
+  "titulo": "Costo del proyecto",
+  "padre": null,
+  "archivo": "instructivo/15.md",
+  "caracteres": 0,
+  "filaIni": 211,
+  "filaFin": 270
+ },
+ {
+  "id": "15.1",
+  "titulo": "Costos de inversión",
+  "padre": "15",
+  "archivo": "instructivo/15.1.md",
+  "caracteres": 412,
+  "filaIni": 213,
+  "filaFin": 225
+ },
+ {
+  "id": "15.2",
+  "titulo": "Cronograma de ejecución financiera",
+  "padre": "15",
+  "archivo": "instructivo/15.2.md",
+  "caracteres": 340,
+  "filaIni": 226,
+  "filaFin": 237
+ },
+ {
+  "id": "15.3",
+  "titulo": "Cronograma de ejecución física",
+  "padre": "15",
+  "archivo": "instructivo/15.3.md",
+  "caracteres": 216,
+  "filaIni": 238,
+  "filaFin": 250
+ },
+ {
+  "id": "15.4",
+  "titulo": "Costos de operación y mantenimiento con y sin proyecto",
+  "padre": "15",
+  "archivo": "instructivo/15.4.md",
+  "caracteres": 282,
+  "filaIni": 251,
+  "filaFin": 270
+ },
+ {
+  "id": "16",
+  "titulo": "Criterio de decisión de inversión",
+  "padre": null,
+  "archivo": "instructivo/16.md",
+  "caracteres": 2365,
+  "filaIni": 271,
+  "filaFin": 273
+ },
+ {
+  "id": "17",
+  "titulo": "Evaluación social",
+  "padre": null,
+  "archivo": "instructivo/17.md",
+  "caracteres": 7598,
+  "filaIni": 274,
+  "filaFin": 286
+ },
+ {
+  "id": "18",
+  "titulo": "Sostenibilidad",
+  "padre": null,
+  "archivo": "instructivo/18.md",
+  "caracteres": 0,
+  "filaIni": 287,
+  "filaFin": 323
+ },
+ {
+  "id": "18.1",
+  "titulo": "Responsable de la operación y mantenimiento",
+  "padre": "18",
+  "archivo": "instructivo/18.1.md",
+  "caracteres": 911,
+  "filaIni": 289,
+  "filaFin": 291
+ },
+ {
+  "id": "18.2",
+  "titulo": "¿Es la Unidad Ejecutora de Inversiones la responsable de la operación y mantenimiento?",
+  "padre": "18",
+  "archivo": "instructivo/18.2.md",
+  "caracteres": 443,
+  "filaIni": 292,
+  "filaFin": 302
+ },
+ {
+  "id": "18.3",
+  "titulo": "¿El área donde se ubica el proyecto ha sido afectada por algún desastre?",
+  "padre": "18",
+  "archivo": "instructivo/18.3.md",
+  "caracteres": 984,
+  "filaIni": 303,
+  "filaFin": 323
+ },
+ {
+  "id": "19",
+  "titulo": "Modalidad de ejecución",
+  "padre": null,
+  "archivo": "instructivo/19.md",
+  "caracteres": 286,
+  "filaIni": 324,
+  "filaFin": 332
+ },
+ {
+  "id": "20",
+  "titulo": "Tipo de fuente de financiamiento",
+  "padre": null,
+  "archivo": "instructivo/20.md",
+  "caracteres": 303,
+  "filaIni": 333,
+  "filaFin": 339
+ },
+ {
+  "id": "21",
+  "titulo": "Impacto ambiental",
+  "padre": null,
+  "archivo": "instructivo/21.md",
+  "caracteres": 917,
+  "filaIni": 340,
+  "filaFin": 350
+ },
+ {
+  "id": "22",
+  "titulo": "Competencia en la que se enmarca el proyecto de inversión",
+  "padre": null,
+  "archivo": "instructivo/22.md",
+  "caracteres": 259,
+  "filaIni": 351,
+  "filaFin": 354
+ },
+ {
+  "id": "23",
+  "titulo": "Conclusiones y recomendaciones",
+  "padre": null,
+  "archivo": "instructivo/23.md",
+  "caracteres": 474,
+  "filaIni": 355,
+  "filaFin": 359
+ },
+ {
+  "id": "24",
+  "titulo": "Resultado de la formulación y evaluación",
+  "padre": null,
+  "archivo": "instructivo/24.md",
+  "caracteres": 171,
+  "filaIni": 360,
+  "filaFin": 365
+ },
+ {
+  "id": "25",
+  "titulo": "Anexos que se adjuntan a la FTE",
+  "padre": null,
+  "archivo": "instructivo/25.md",
+  "caracteres": 1323,
+  "filaIni": 366,
+  "filaFin": 388
+ },
+ {
+  "id": "A2",
+  "titulo": "Hoja A2. Demanda: estudio de tráfico (conteo, factores de corrección, tráfico generado y desviado)",
+  "padre": null,
+  "archivo": "instructivo/A2.md",
+  "caracteres": 6741,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "P1",
+  "titulo": "Hoja P1. Ejes equivalentes (EE)",
+  "padre": null,
+  "archivo": "instructivo/P1.md",
+  "caracteres": 10554,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "B",
+  "titulo": "Hoja B. Situación de la UP: estado situacional y características sin y con proyecto",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 10554,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "C",
+  "titulo": "Hoja C. Costos: costo de inversión y de mantenimiento por alternativa",
+  "padre": null,
+  "archivo": "instructivo/C.md",
+  "caracteres": 3639,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "D1",
+  "titulo": "Hoja D1. Evaluación costo-eficiencia (IMDA con proyecto ≤ 200 veh/día)",
+  "padre": null,
+  "archivo": "instructivo/D1.md",
+  "caracteres": 8194,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "E1",
+  "titulo": "Hoja E1. Evaluación beneficio-costo (IMDA con proyecto > 200 veh/día)",
+  "padre": null,
+  "archivo": "instructivo/E1.md",
+  "caracteres": 4556,
+  "filaIni": 0,
+  "filaFin": 0
+ }
+]

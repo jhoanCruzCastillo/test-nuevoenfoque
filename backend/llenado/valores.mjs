@@ -315,11 +315,22 @@ function serieFecha(v) {
   return (Date.UTC(+a, +mes - 1, +d) - Date.UTC(1899, 11, 30)) / 86_400_000;
 }
 
+/** "12 %" → 12; null si no es un porcentaje solo. */
+function porcentaje(v) {
+  const m = /^\s*(-?\d[\d.,]*)\s*%\s*$/.exec(String(v));
+  return m ? aNumero(m[1]) : null;
+}
+
 /** ¿Dos valores ya validados dicen lo mismo? */
 export function iguales(a, b) {
   // Una fecha tecleada como texto queda guardada como número de serie.
   if (typeof a === 'number' && typeof b === 'string' && serieFecha(b) === a) return true;
   if (typeof b === 'number' && typeof a === 'string' && serieFecha(a) === b) return true;
+  // Un porcentaje tecleado («12 %») queda guardado como fracción (0.12) con formato %.
+  const pb = typeof a === 'number' && typeof b === 'string' ? porcentaje(b) : null;
+  const pa = typeof b === 'number' && typeof a === 'string' ? porcentaje(a) : null;
+  if (pb !== null && Math.abs(a - pb / 100) < 1e-9) return true;
+  if (pa !== null && Math.abs(b - pa / 100) < 1e-9) return true;
   if (typeof a === 'number' || typeof b === 'number') {
     const x = aNumero(a);
     const y = aNumero(b);

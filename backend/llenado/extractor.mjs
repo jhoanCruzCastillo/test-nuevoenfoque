@@ -728,7 +728,7 @@ export class Extractor {
     const intentos = await Promise.allSettled(Array.from({ length: CLASIFICACIONES }, () => this.pedir(prompt, f, signal)));
     const buenas = intentos.filter((x) => x.status === 'fulfilled').map((x) => x.value);
     if (!buenas.length) throw intentos[0].reason;
-    const numerales = [...new Set(buenas.flatMap((c) => (c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n))))];
+    const numerales = [...new Set(buenas.flatMap((c) => (c.numerales ?? []).flatMap((n) => esquema.resolverBloques(n, true))))];
     const resumen = recortar(String(buenas.find((c) => c.resumen)?.resumen ?? '').trim(), 400);
     // Fe de erratas, adenda: en un conflicto con otro archivo, su valor va primero (ver propuesta.mjs).
     const corrige = buenas.some((c) => c.corrige === true);

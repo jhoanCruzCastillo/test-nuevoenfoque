@@ -276,8 +276,11 @@ export class Esquema {
    * Bloques que nombra la IA → ids de bloque reales. Acepta el id exacto (sin importar mayúsculas); un
    * numeral que no es bloque propio va a los bloques de sus campos ("J2" → "J"; "E1" → "E1.1.1", "E1.1.2"…);
    * un subnumeral más fino que sus campos sube de nivel ("14.2.9" → "14"). [] si no corresponde a ninguno.
+   * Con `conHijos` (lo que dice la clasificación de un documento), un bloque propio que tiene subnumerales en
+   * bloques aparte ("18" y "18.3" en la FTE de carreteras) trae también esos: la IA nombra "18" para la foto
+   * del «Cuadro 18.3 Peligros» y, sin ellos, el cuadro no se extraía.
    */
-  resolverBloques(n) {
+  resolverBloques(n, conHijos = false) {
     if (!this._bloquesMayus) {
       const conDatos = [...this.bloques.keys()].filter((b) => this.tieneBloque(b));
       this._bloquesMayus = new Map(conDatos.map((b) => [b.toUpperCase(), b]));
@@ -296,7 +299,10 @@ export class Esquema {
     }
     let k = String(n ?? '').trim().toUpperCase().replace(/[.:)]+$/, '');
     while (k) {
-      if (this._bloquesMayus.has(k)) return [this._bloquesMayus.get(k)];
+      if (this._bloquesMayus.has(k)) {
+        const propio = this._bloquesMayus.get(k);
+        return conHijos ? [propio, ...[...(this._porNumeral.get(k) ?? [])].filter((b) => b !== propio)] : [propio];
+      }
       if (this._porNumeral.has(k)) return [...this._porNumeral.get(k)];
       const i = k.lastIndexOf('.');
       if (i < 0) break;

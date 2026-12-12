@@ -32,14 +32,20 @@ const corrige = (o) => (o.fuentes.some((f) => f.corrige) ? 1 : 0);
  * otro parecido (6,542.09 → 6,524.09; 612 840 → 648 240). Si su número no se parece a ninguno de los que dan
  * los demás archivos (menos de la mitad o más del doble), es de otro dato: el correo «usen 18 para 3 años» no
  * corrige el total de inicial (47) ni la población afectada (205). Entonces no pasa adelante.
+ * Salvo que la cita lo diga («DEBE DECIR: 14 vehículos», «léase…») o que sea el mismo número con las cifras
+ * cambiadas de lugar (41 → 14, el error de digitación típico), aunque no se parezca en tamaño.
  */
+const DICE_QUE_CORRIGE = /\b(debe\s+decir|l[eé]ase|donde\s+dice|en\s+lugar\s+de|se\s+corrige|corregido)\b/i;
+const cifras = (n) => String(Math.abs(n)).replace(/[^0-9]/g, '').replace(/^0+/, '');
+const mismasCifras = (n, m) => cifras(n).length >= 2 && cifras(n) !== cifras(m) && [...cifras(n)].sort().join('') === [...cifras(m)].sort().join('');
 export function corrigeAqui(o, opciones) {
   if (!corrige(o)) return 0;
   const n = numeroDe(o.valor);
   if (n === null || n === 0) return 1;
   const otros = opciones.filter((x) => x !== o && !corrige(x)).map((x) => numeroDe(x.valor)).filter((m) => m !== null && m !== 0);
   if (!otros.length) return 1;
-  return otros.some((m) => n / m >= 0.5 && n / m <= 2) ? 1 : 0;
+  if (o.fuentes.some((f) => f.corrige && DICE_QUE_CORRIGE.test(String(f.cita ?? '')))) return 1;
+  return otros.some((m) => (n / m >= 0.5 && n / m <= 2) || mismasCifras(n, m)) ? 1 : 0;
 }
 
 function agregarOpcion(opciones, valor, fuente) {

@@ -1,0 +1,181 @@
+{
+  "id": "fte-mtc-carreteras",
+  "nombre": "FTE Carreteras Interurbanas (MTC)",
+  "nombreCorto": "FTE Carreteras",
+  "sector": "Transportes y comunicaciones",
+  "emisor": "MTC – OPMI",
+  "marco": "R.M. N° 936-2023-MTC/01",
+  "descripcion": "Ficha Técnica Estándar para la formulación y evaluación de proyectos de inversión de mejoramiento, recuperación o ampliación del servicio de transitabilidad vial interurbana en la red vial nacional, departamental o vecinal.",
+  "hojaPrincipal": "Ficha Estandar",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": ["Ficha Estandar", "A2.Demanda", "C. Costos", "D1.Evaluación (C-E)", "D2.Ratio C-E", "E1.Evaluación (B-C)"]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": ["mtc-instructivo-fte", "mtc-aprobacion-fte", "mtc-formato-fte", "guia-ex-ante", "anexo02-clasificador", "anexo11-parametros", "precios-sociales", "reglamento-2026", "reglamento-2026-presentacion"],
+  "asistente": {
+    "dominio": "la Ficha Técnica Estándar (FTE) del MTC para la formulación y evaluación de proyectos de inversión en carreteras interurbanas (mejoramiento, recuperación o ampliación del servicio de transitabilidad vial interurbana en la red vial nacional, departamental o vecinal), en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita el numeral del instructivo de donde sale cada indicación (por ejemplo: \"Instructivo, 15.2\" o \"Instructivo, Anexo N° 01\").",
+      "La ficha es un libro de varias hojas: la hoja principal «Ficha Estandar» (numerales 1 a 25) y hojas de apoyo que la alimentan: A2.Demanda (estudio de tráfico), P1.Ejes Equivalentes, A3 (factores de corrección), A4 (tasas de crecimiento), B. Situación de la UP, C. Costos, D1 y D2 (evaluación costo-eficiencia y líneas de corte), E1 y E2 (evaluación beneficio-costo y COV). A5, A6 y A7 son formatos de campo para imprimir. Di siempre en qué hoja está lo que explicas.",
+      "Cuándo se usa esta FTE (instructivo, orientaciones generales): naturaleza de mejoramiento, recuperación o ampliación (solo segunda calzada o más carriles), con costo de inversión de hasta S/ 1 429 000 000 en la red vial nacional, S/ 289 629 450 en la departamental y S/ 121 393 800 en la vecinal. No aplica si hay viaductos, túneles o puentes de más de 100 m (red departamental o vecinal) o de más de 350 m (red nacional), ni a caminos de herradura ni a vías urbanas: en esos casos corresponde un perfil o una ficha simplificada.",
+      "La metodología de evaluación social depende del IMDA con proyecto al año 0 (hoja A2, celda C230): hasta 200 veh/día, costo-eficiencia (hoja D1; el VACS por km no debe superar la línea de corte de la hoja D2 según región, IMDA y solución técnica); más de 200 veh/día, beneficio-costo (hoja E1, con el COV de la hoja E2). Tasa social de descuento 8 %; valor residual 35 % concreto, 25 % asfalto, 10 % afirmado o estabilizado (Tabla 8).",
+      "En la plataforma, el conteo de tráfico se ingresa ya resumido por día y tipo de vehículo en A2.Demanda (C18:I36): la hoja A1.Trafico (conteo hora por hora) está oculta. El IMD sale de ese resumen con los factores de corrección estacional (C57 y C58, de la hoja A3).",
+      "15.3 se llena en fracción del total de la meta de cada tramo por periodo (0.25 = 25 %) y cada fila suma 100 %; el cronograma financiero 15.2 sale solo de ese avance y suma el costo de inversión de 15.1 (en la plataforma cada componente lleva su parte de los costos indirectos).",
+      "Donde el formato oficial tenía botones de opción (1.3, periodicidad de 15.2 y 15.3, 18.2 y 18.3) la ficha de la plataforma tiene una celda con lista; en 21 se agregó la celda «¿cuenta con clasificación ambiental?». Las marcas (8, 9.2, 11, 19, 20, 22 y 24) se ponen con X.",
+      "El instructivo es de julio de 2023 y cita normas que cambiaron: el Reglamento del D. Leg. 1252 vigente es el D.S. N° 140-2026-EF (el instructivo cita el D.S. N° 284-2018-EF). El control concurrente (Ley 31358) solo se calcula para inversiones de más de S/ 5 millones. Avísalo cuando sea pertinente."
+    ]
+  },
+  "llenado": {
+    "omitir": ["25"],
+    "primero": ["E33", "C69", "D69", "E69", "C70", "D70", "E70", "D272"],
+    "bloques": ["A2.1", "A2.2", "A2.3", "A2.4", "A2.5", "C.1", "C.2", "C.3", "C.4", "C.5", "C.6", "18.3"],
+    "pistas": {
+      "1": "naturaleza de la intervención (mejoramiento, recuperación o ampliación) y si pertenece a un programa de inversión",
+      "2": "grupo funcional (vías nacionales, departamentales o vecinales)",
+      "3": "OPMI, unidad formuladora, unidad ejecutora de inversiones y unidad ejecutora presupuestal: entidad, nombre y responsable",
+      "4": "ubicación del origen y del destino: departamento, provincia, distrito, región natural, coordenadas, centro poblado y ubigeo",
+      "5": "denominación y código de la vía (RENAC), longitud y progresivas",
+      "6": "población beneficiaria directa",
+      "7": "matriz de involucrados: nombre, ámbito, entidad, posición (cooperante, beneficiario, oponente, perjudicado), intereses y contribución",
+      "9": "costo de operación vehicular sin y con proyecto; medios fundamentales",
+      "10": "descripción de las alternativas de solución",
+      "11": "documentos a gestionar (CIRA, PACRI, estudio ambiental, libre disponibilidad) y normas técnicas",
+      "12": "horizonte de evaluación en años",
+      "15": "periodicidad y avance físico por periodo de cada tramo (cronograma de ejecución física)",
+      "16": "metodología de evaluación: costo-eficiencia o beneficio-costo",
+      "18": "responsable de la operación y mantenimiento y actas o convenios de compromiso (los peligros van en 18.3)",
+      "18.3": "si el área fue afectada por algún desastre y el cuadro de peligros: ocurrencia (SI/NO), nivel, probabilidad y medidas de reducción del riesgo por peligro",
+      "19": "modalidad de ejecución",
+      "20": "fuente de financiamiento",
+      "21": "clasificación ambiental, impactos negativos, medidas de mitigación, medios de verificación y costos",
+      "23": "conclusiones y recomendaciones",
+      "24": "resultado: viable o no viable",
+      "A2.1": "estación de conteo: provincia y distrito",
+      "A2.2": "conteo vehicular de 7 días: totales diarios por tipo de vehículo (auto, station wagon, camioneta, combi, micro, bus, camión, semitrayler, trayler)",
+      "A2.3": "factores de corrección estacional de vehículos ligeros y pesados (peaje)",
+      "A2.4": "vía alterna y porcentaje de tráfico generado",
+      "A2.5": "tráfico desviado de una vía alterna por tipo de vehículo y año (solo si existe vía alterna y el documento da esas cifras)",
+      "P1": "número de calzadas, sentidos, carriles por sentido y tipo de pavimento",
+      "B": "estado actual, velocidad de diseño y características geométricas sin y con proyecto (radios, pendientes, carriles, calzada, berma, pavimento, cunetas, bombeo, peralte)",
+      "C.1": "presupuesto de la alternativa 1 por tramo: metas físicas (unidades, km, m2, m), precios unitarios",
+      "C.2": "gastos generales, utilidad, supervisión, expediente técnico, gestión del proyecto y liquidación de la alternativa 1",
+      "C.3": "costos de mantenimiento rutinario y periódico por km, sin y con proyecto",
+      "C.4": "presupuesto de la alternativa 2 por tramo",
+      "C.5": "gastos generales, utilidad y otros costos de la alternativa 2",
+      "C.6": "costos de mantenimiento de la alternativa 2",
+      "D1": "valor residual de la evaluación costo-eficiencia (solo si el IMDA con proyecto al año 0 es de hasta 200 veh/día)",
+      "E1": "solo si la evaluación es beneficio-costo (IMDA con proyecto al año 0 mayor de 200 veh/día): región, orografía, superficie y estado de la vía sin y con proyecto, tipo de cambio, recorrido reducido y valor residual"
+    },
+    "notas": {
+      "E33": "Grupo funcional según la red vial del SINAC: «064 VIAS NACIONALES», «065 VIAS DEPARTAMENTALES» o «066 VIAS VECINALES». De él salen el indicador de brecha (2.3) y el tope de inversión.",
+      "C69": "Departamento tal como figura en la lista (en mayúsculas y con punto final, p. ej. «HUANUCO.»). La provincia y el distrito se eligen de listas que dependen de él.",
+      "C70": "Departamento tal como figura en la lista (en mayúsculas y con punto final, p. ej. «HUANUCO.»).",
+      "C86": "Longitud total de la vía a intervenir en km (número). Debe ser la diferencia entre las progresivas de fin e inicio.",
+      "C89": "Progresiva en formato km+metros (p. ej. «0+000»).",
+      "C91": "Progresiva en formato km+metros (p. ej. «12+400»).",
+      "D272": "«Costo/Eficiencia» si el IMDA con proyecto al año 0 es de hasta 200 veh/día; «Beneficio/Costo» si es mayor.",
+      "H283": "Solo si hay alternativa 2: la línea de corte de la hoja D2 (S/ por km) para su solución técnica. La de la alternativa 1 la calcula la ficha.",
+      "B!D29": "Tipo de pavimento con proyecto tal como figura en la lista (p. ej. «Solución básica (estabilizado+TSB)»): de él sale la línea de corte (17).",
+      "A2!C165": "Porcentaje de tráfico generado como número entero (10 = 10 %).",
+      "D1!E7": "Valor residual como fracción: 0.1 afirmado o estabilizado, 0.25 asfalto, 0.35 concreto.",
+      "D1!K7": "Valor residual como fracción: 0.1 afirmado o estabilizado, 0.25 asfalto, 0.35 concreto.",
+      "B297": "Acta, convenio, acuerdo o resolución YA suscrito en el que la entidad se compromete con la operación y el mantenimiento (con su número). No un oficio o informe que solo anuncia que se firmará.",
+      "B298": "Acta, convenio, acuerdo o resolución YA suscrito en el que la entidad se compromete con la operación y el mantenimiento (con su número). No un oficio o informe que solo anuncia que se firmará.",
+      "B299": "Acta, convenio, acuerdo o resolución YA suscrito en el que la entidad se compromete con la operación y el mantenimiento (con su número). No un oficio o informe que solo anuncia que se firmará.",
+      "B300": "Acta, convenio, acuerdo o resolución YA suscrito en el que la entidad se compromete con la operación y el mantenimiento (con su número). No un oficio o informe que solo anuncia que se firmará."
+    },
+    "notasNumeral": {
+      "7": "Una fila por involucrado de la matriz o lista de involucrados del documento (con su posición, intereses o contribución), en el orden en que aparecen. No pongas como involucrado a una entidad solo porque firma, coordina o se menciona en un oficio. Intereses es lo que el involucrado espera lograr con el proyecto (no el nombre de la vía); contribución es lo que aporta.",
+      "15.3": "Una fila por tramo y componente (tramo 01 carretera, tramo 01 puente, tramo 02…) y una columna por periodo (1 a 12, según la periodicidad). Cada celda es la fracción de la meta del tramo que se ejecuta en ese periodo (0.25 = 25 %); cada fila con meta suma 1. El cronograma financiero 15.2 se calcula solo.",
+      "A2.2": "Una fila por tipo de vehículo (filas 18 a 36) y una columna por día (lunes a domingo): el total de vehículos contados en el día, en ambos sentidos.",
+      "A2.5": "Una fila por tipo de vehículo y una columna por año (0 a 20): vehículos por día que se desvían de la vía alterna. Solo si existe vía alterna y el documento da esas cifras. Si no hay vía alterna o el documento dice que no hay tráfico desviado, deja todo el cuadro vacío: no escribas ceros.",
+      "C.1": "Filas de cada tramo: derecho de vía, plataforma, intersección, protección ribereña, talud o muro, drenaje transversal, dispositivos de control de tránsito, puente peatonal, estación de peaje o pesaje y puente. Por fila: cantidad de unidades físicas (F), cantidad en la dimensión física de la fila (H: m2, km, m o unidades) y precio unitario (I). El costo es F × H × I. Deja vacías las filas de lo que el tramo no tiene (sin puente, sin peaje): no escribas 0. Si el proyecto tiene un solo tramo, los tramos 2 y 3 quedan vacíos.",
+      "C.4": "Igual que C.1, para la alternativa 2: cantidad (Q), dimensión física (S) y precio unitario (T) de cada fila de cada tramo. Deja vacías las filas de lo que el tramo no tiene (sin puente, sin peaje): no escribas 0. Si el proyecto tiene un solo tramo, los tramos 2 y 3 quedan vacíos.",
+      "E1.1": "Solo se llena si la evaluación es beneficio-costo (IMDA con proyecto al año 0 mayor de 200 veh/día). Si los documentos evalúan por costo-eficiencia (VACS por km, línea de corte, IMDA de hasta 200 veh/día), deja vacía toda la hoja E1, aunque traigan la orografía, el pavimento o el valor residual (esos van en las hojas B y D1).",
+      "E1.3": "Solo se llena si la evaluación es beneficio-costo (IMDA con proyecto al año 0 mayor de 200 veh/día). Si los documentos evalúan por costo-eficiencia (VACS por km, línea de corte, IMDA de hasta 200 veh/día), deja vacía toda la hoja E1, aunque traigan la orografía, el pavimento o el valor residual (esos van en las hojas B y D1)."
+    },
+    "controles": [
+      {"id": "inversion-alt1", "hoja": "C. Costos", "celda": "J56", "bloque": "C.2", "nombre": "Costo total de inversión de la alternativa 1 a precios de mercado (costo directo + gastos generales + utilidad + IGV + supervisión, expediente técnico, gestión y liquidación), en S/, sin el control concurrente"},
+      {"id": "inversion-alt2", "hoja": "C. Costos", "celda": "U56", "bloque": "C.5", "nombre": "Costo total de inversión de la alternativa 2 a precios de mercado, en S/, sin el control concurrente"},
+      {"id": "imd-actual", "hoja": "A2.Demanda", "celda": "C119", "bloque": "A2.2", "nombre": "IMD actual (año 0, situación sin proyecto) en veh/día, ya corregido con los factores estacionales"},
+      {"id": "imda-cp0", "hoja": "A2.Demanda", "celda": "C230", "bloque": "A2.4", "nombre": "IMDA con proyecto al año 0 (tráfico normal + generado + desviado), en veh/día"}
+    ]
+  },
+  "revision": {
+    "opcionales": ["25"],
+    "condicionales": {
+      "17": {"celda": "C157", "lleno": true},
+      "C.4": {"celda": "C157", "lleno": true},
+      "C.5": {"celda": "C157", "lleno": true},
+      "C.6": {"celda": "C157", "lleno": true},
+      "D1": {"celda": "D272", "es": "Costo/Eficiencia"},
+      "D1.2": {"y": [{"celda": "D272", "es": "Costo/Eficiencia"}, {"celda": "C157", "lleno": true}]},
+      "E1": {"celda": "D272", "es": "Beneficio/Costo"},
+      "E1.3": {"y": [{"celda": "D272", "es": "Beneficio/Costo"}, {"celda": "C157", "lleno": true}]},
+      "E1.4": {"y": [{"celda": "D272", "es": "Beneficio/Costo"}, {"celda": "C157", "lleno": true}]},
+      "A2.5": {"hoja": "A2.Demanda", "celda": "I163", "es": "SI"}
+    },
+    "reglas": [
+      {"id": "tope-nacional", "tipo": "rango", "numeral": "15.1", "celdas": ["XFD213"], "ver": "J215", "max": 1429000000, "texto": "15.1: el costo de inversión (S/ {valor}) supera el monto máximo de la FTE para la red vial nacional (S/ {max}, orientaciones generales del instructivo). Corresponde un perfil."},
+      {"id": "tope-departamental", "tipo": "rango", "numeral": "15.1", "celdas": ["XFD214"], "ver": "J215", "max": 289629450, "texto": "15.1: el costo de inversión (S/ {valor}) supera el monto máximo de la FTE para la red vial departamental (S/ {max}, orientaciones generales del instructivo). Corresponde un perfil."},
+      {"id": "tope-vecinal", "tipo": "rango", "numeral": "15.1", "celdas": ["XFD215"], "ver": "J215", "max": 121393800, "texto": "15.1: el costo de inversión (S/ {valor}) supera el monto máximo de la FTE para la red vial vecinal (S/ {max}, orientaciones generales del instructivo). Corresponde un perfil."},
+      {"id": "metodologia-ce", "tipo": "siEntonces", "numeral": "16", "si": {"y": [{"celda": "XFD272", "es": 1}, {"celda": "D272", "lleno": true}]}, "entonces": {"celda": "D272", "es": "Costo/Eficiencia"}, "texto": "16: el IMDA con proyecto al año 0 (A2.Demanda, C230) es de hasta 200 veh/día: la metodología es Costo/Eficiencia (instructivo, 16 y 17.1)."},
+      {"id": "metodologia-bc", "tipo": "siEntonces", "numeral": "16", "si": {"y": [{"celda": "XFD272", "es": 2}, {"celda": "D272", "lleno": true}]}, "entonces": {"celda": "D272", "es": "Beneficio/Costo"}, "texto": "16: el IMDA con proyecto al año 0 (A2.Demanda, C230) supera los 200 veh/día: la metodología es Beneficio/Costo (instructivo, 16 y 17.2)."},
+      {"id": "horizonte-ce", "tipo": "siEntonces", "numeral": "12", "si": {"celda": "D272", "es": "Costo/Eficiencia"}, "entonces": {"celda": "F180", "es": [10, "10"]}, "texto": "12: con la metodología Costo/Eficiencia el horizonte de evaluación es de 10 años (Tabla 9 del instructivo y hoja D1)."},
+      {"id": "horizonte-afirmado", "tipo": "siEntonces", "numeral": "12", "nivel": "aviso", "si": {"y": [{"celda": "D272", "es": "Beneficio/Costo"}, {"hoja": "E1.Evaluación (B-C)", "celda": "D14", "es": "Afirmado"}]}, "entonces": {"celda": "F180", "es": [10, "10"]}, "texto": "12: para una vía afirmada el horizonte de evaluación es de hasta 10 años (nota de la hoja E2)."},
+      {"id": "horizonte-ts", "tipo": "siEntonces", "numeral": "12", "nivel": "aviso", "si": {"y": [{"celda": "D272", "es": "Beneficio/Costo"}, {"hoja": "E1.Evaluación (B-C)", "celda": "D14", "es": "Tratamiento Superficial"}]}, "entonces": {"celda": "F180", "es": [10, "10", 15, "15"]}, "texto": "12: para tratamiento superficial el horizonte de evaluación es de hasta 15 años (nota de la hoja E2)."},
+      {"id": "programa", "tipo": "siEntonces", "numeral": "1.3", "si": {"celda": "G23", "es": "SI"}, "entonces": {"celda": "G25", "lleno": true}, "texto": "1.3: si el proyecto pertenece a un programa de inversión, escribe su nombre y código."},
+      {"id": "causas", "tipo": "unaMarca", "numeral": "8", "celdas": ["J119:J124"], "min": 1, "max": 6, "textoVacio": "8: marca con X al menos una causa indirecta del problema central."},
+      {"id": "efectos", "tipo": "unaMarca", "numeral": "8", "celdas": ["J127:J131"], "min": 1, "max": 5, "textoVacio": "8: marca con X al menos un efecto indirecto."},
+      {"id": "medios", "tipo": "unaMarca", "numeral": "9.2", "celdas": ["I148:I150"], "min": 1, "max": 3, "textoVacio": "9.2: marca con X al menos un medio fundamental."},
+      {"id": "modalidad", "tipo": "unaMarca", "numeral": "19", "celdas": ["G327:G331"], "min": 1, "max": 1, "texto": "19: marca una sola modalidad de ejecución.", "textoVacio": "19: marca con X la modalidad de ejecución."},
+      {"id": "financiamiento", "tipo": "unaMarca", "numeral": "20", "celdas": ["G334:G338"], "min": 1, "max": 5, "textoVacio": "20: marca con X al menos una fuente de financiamiento."},
+      {"id": "competencia", "tipo": "unaMarca", "numeral": "22", "celdas": ["J352", "L352"], "min": 1, "max": 1, "texto": "22: marca solo SI o solo NO.", "textoVacio": "22: marca si el proyecto es competencia del nivel de gobierno de la UF (SI o NO)."},
+      {"id": "resultado", "tipo": "unaMarca", "numeral": "24", "celdas": ["D362", "D364"], "min": 1, "max": 1, "texto": "24: marca solo VIABLE o solo NO VIABLE.", "textoVacio": "24: marca el resultado de la formulación y evaluación (VIABLE o NO VIABLE)."},
+      {"id": "linea-corte", "tipo": "siEntonces", "numeral": "24", "si": {"y": [{"celda": "D272", "es": "Costo/Eficiencia"}, {"celda": "F284", "es": "NO CUMPLE"}]}, "entonces": {"celda": "D362", "lleno": false}, "texto": "24: el VACS por km de la alternativa 1 supera la línea de corte (17): con costo-eficiencia el proyecto no resulta viable (instructivo, 17.1; la Nota 6 pide un perfil con beneficio-costo)."},
+      {"id": "van-negativo", "tipo": "siEntonces", "numeral": "17", "si": {"y": [{"celda": "D272", "es": "Beneficio/Costo"}, {"celda": "D362", "lleno": true}]}, "entonces": {"celda": "F277", "mayorQue": -0.5}, "texto": "17: la ficha está marcada VIABLE pero el VAN social de la alternativa 1 es negativo o no se calculó (instructivo, 17.2: es rentable si el VAN social es mayor o igual a cero)."},
+      {"id": "periodicidad", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD226"], "ver": "G238", "max": 0, "texto": "15.3: la periodicidad del cronograma físico debe ser la misma del cronograma financiero (15.2)."},
+      {"id": "avance-t1-carretera", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD243"], "ver": "F243", "min": 100, "max": 100, "texto": "15.3: el avance físico del tramo 01 (carretera) suma {valor} %; debe sumar 100 % (instructivo, 15.3)."},
+      {"id": "avance-t1-puente", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD244"], "ver": "F244", "min": 100, "max": 100, "texto": "15.3: el avance físico del tramo 01 (puente) suma {valor} %; debe sumar 100 % (instructivo, 15.3)."},
+      {"id": "avance-t2-carretera", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD245"], "ver": "F245", "min": 100, "max": 100, "texto": "15.3: el avance físico del tramo 02 (carretera) suma {valor} %; debe sumar 100 % (instructivo, 15.3)."},
+      {"id": "avance-t2-puente", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD246"], "ver": "F246", "min": 100, "max": 100, "texto": "15.3: el avance físico del tramo 02 (puente) suma {valor} %; debe sumar 100 % (instructivo, 15.3)."},
+      {"id": "avance-t3-carretera", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD247"], "ver": "F247", "min": 100, "max": 100, "texto": "15.3: el avance físico del tramo 03 (carretera) suma {valor} %; debe sumar 100 % (instructivo, 15.3)."},
+      {"id": "avance-t3-puente", "tipo": "rango", "numeral": "15.3", "celdas": ["XFD248"], "ver": "F248", "min": 100, "max": 100, "texto": "15.3: el avance físico del tramo 03 (puente) suma {valor} %; debe sumar 100 % (instructivo, 15.3)."},
+      {"id": "cronograma-total", "tipo": "rango", "numeral": "15.2", "nivel": "aviso", "celdas": ["XFD236"], "ver": "F236", "min": -1, "max": 1, "texto": "15.2: el cronograma financiero no suma el costo de inversión de 15.1 (diferencia de S/ {valor}). Revisa el avance físico de 15.3 de cada tramo con meta."},
+      {"id": "progresivas", "tipo": "formato", "numeral": "5", "celdas": ["C89", "C91"], "patron": "^\\d{1,4}\\+\\d{3}(?:[.,]\\d+)?$", "texto": "5: la progresiva va en formato km+metros (p. ej. 12+400)"},
+      {"id": "longitud", "tipo": "rango", "numeral": "5", "nivel": "aviso", "celdas": ["XFD86"], "ver": "C86", "max": 0.05, "texto": "5: la longitud (C86) no coincide con la diferencia de las progresivas: difieren en {valor} km."}
+    ],
+    "alertas": ["no cumple"],
+    "prosa": ["Ficha Estandar!C21", "Ficha Estandar!C43", "Ficha Estandar!B116", "Ficha Estandar!B138"]
+  },
+  "profundo": {
+    "identidad": [
+      {"celda": "C21", "nombre": "Nombre del proyecto (lo arma la ficha)"},
+      {"celda": "E33", "nombre": "Grupo funcional (red vial)"},
+      {"celda": "B81", "nombre": "Denominación de la vía"},
+      {"celda": "C86", "nombre": "Longitud (km)"},
+      {"celda": "D272", "nombre": "Metodología de evaluación"},
+      {"celda": "J215", "nombre": "Costo de inversión de la alternativa seleccionada (15.1, S/; lo calcula la ficha; el monto máximo por red vial lo comprueba la revisión)"},
+      {"celda": "F284", "nombre": "Alternativa 1: ¿cumple la línea de corte? (17, lo calcula la ficha)"}
+    ],
+    "alcance": [
+      {
+        "id": "red-vial",
+        "numeral": "2.1",
+        "pregunta": "¿A qué red vial del SINAC pertenece la carretera que interviene ESTE proyecto: nacional, departamental o vecinal?",
+        "pista": "Lo dicen el código de la ruta (PE-… nacional, letras del departamento + número departamental, código con distrito o «vecinal» la vecinal), el clasificador del RENAC o el grupo funcional que cita el documento (064, 065 o 066).",
+        "opciones": [
+          {"id": "nacional", "nombre": "Red vial nacional (064)", "celda": "E33", "marca": "064 VIAS NACIONALES", "numerales": [], "reglas": ["tope-nacional"]},
+          {"id": "departamental", "nombre": "Red vial departamental (065)", "celda": "E33", "marca": "065 VIAS DEPARTAMENTALES", "numerales": [], "reglas": ["tope-departamental"]},
+          {"id": "vecinal", "nombre": "Red vial vecinal (066)", "celda": "E33", "marca": "066 VIAS VECINALES", "numerales": [], "reglas": ["tope-vecinal"]}
+        ]
+      }
+    ],
+    "consulta": "criterios de aplicación de la ficha técnica estándar de carreteras interurbanas, montos máximos por red vial, metodología según IMDA, líneas de corte costo-eficiencia, horizonte de evaluación, valor residual, criterios de viabilidad del proyecto de inversión"
+  }
+}

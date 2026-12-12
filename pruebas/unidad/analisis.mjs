@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Registro } from '../../backend/conocimiento/registro.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { observacionesDe, ordenar } from '../../backend/llenado/analisis.mjs';
-import { hallazgosComoObs, sostenida, firmaDe } from '../../backend/llenado/profundo.mjs';
+import { hallazgosComoObs, sostenida, firmaDe, idCopiado } from '../../backend/llenado/profundo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const log = console.log;
@@ -157,6 +157,14 @@ log('\nhallazgos de la IA como observaciones');
   igual('sin contexto no cita nada (solo id y firma)', hallazgosComoObs([{ numeral: 'B', titulo: 't', detalle: 'I5' }])[0].hallazgo.celdas, []);
   igual('la firma de los pendientes no depende del orden', firmaDe(obs) === firmaDe([...obs].reverse()), true);
   igual('y cambia al apartar una', firmaDe(obs) === firmaDe(obs.slice(1)), false);
+}
+
+log('\nalcance: la IA copia la línea entera de la opción como id');
+{
+  const vecinal = { id: 'vecinal', nombre: 'Red vial vecinal (066)' };
+  igual('«vecinal · Red vial vecinal (066)» es la opción vecinal', idCopiado('vecinal · Red vial vecinal (066)', vecinal), true);
+  igual('«nacional · Red vial nacional (064)» no lo es', idCopiado('nacional · Red vial nacional (064)', vecinal), false);
+  igual('un id sin «·» no se toma por esta vía', idCopiado('vecinal', vecinal), false);
 }
 
 log(`\n${ok}/${ok + mal}`);

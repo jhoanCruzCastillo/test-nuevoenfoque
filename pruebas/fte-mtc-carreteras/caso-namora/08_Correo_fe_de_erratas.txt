@@ -1,0 +1,26 @@
+De: Ing. Julio César Huamán Llanos <preinversion@municajamarca.example>
+Para: Equipo formulador
+Fecha: 28 de noviembre de 2026
+Asunto: FE DE ERRATAS - estudio de tráfico (02) y costos de mantenimiento (04)
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CARRETERAS (no es un documento oficial)
+
+Estimados:
+
+Al revisar los anexos se encontraron dos errores de digitación. Valen las correcciones siguientes:
+
+1. Estudio de tráfico (archivo 02), hoja «Resumen diario», fila Camión 2E, columna Jueves.
+   DICE:       41 vehículos
+   DEBE DECIR: 14 vehículos
+   (se invirtieron las cifras; el IMD de 96 veh/día del resumen ejecutivo ya usa el dato correcto)
+
+2. Planteamiento técnico (archivo 04), sección 5, mantenimiento rutinario con proyecto de la ALTERNATIVA 1.
+   DICE:       S/ 4 850 por km
+   DEBE DECIR: S/ 5 480 por km
+   (los demás costos de mantenimiento y los de la alternativa 2 no cambian)
+
+Los demás datos de los documentos se mantienen.
+
+Saludos,
+Ing. Julio César Huamán Llanos
+Responsable de la Unidad Formuladora - Municipalidad Provincial de Cajamarca

@@ -1,0 +1,49 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CARRETERAS (no es un documento oficial)
+
+Caso: Camino vecinal Namora – Matara (Municipalidad Provincial de Cajamarca). Mejoramiento a nivel de solución básica
+      de 14.2 km en la sierra, un solo tramo, dos alternativas, IMDA con proyecto al año 0 de 110 veh/día
+      (costo-eficiencia).
+Plantilla: FTE Carreteras Interurbanas (fte-mtc-carreteras). Sube los 8 archivos de esta carpeta (no este LEEME ni
+           esperado.json) a una ficha nueva de ese formato.
+
+Archivos:
+  01 PDF con texto   Resumen ejecutivo: datos generales, institucionalidad, ubicación, vía, población, problema,
+                     indicadores, alternativas, demanda, costos, evaluación social, modalidad y resultado.
+  02 XLSX            Estudio de tráfico: estación, FCE, vía alterna, tráfico generado y conteo de 7 días por tipo.
+  03 PDF con texto   Oficio de la Municipalidad Distrital de Namora: área de influencia y población.
+  04 DOCX            Características sin y con proyecto (hoja B), análisis técnico, normas, presupuesto de las dos
+                     alternativas, mantenimiento por km, cronogramas, documentos a gestionar e impactos ambientales.
+  05 PPTX            Diagnóstico: estado de la vía, causas y efectos marcados, involucrados y desastres.
+  06 JPG             Foto del cuadro de peligros (el dato SOLO está en la imagen).
+  07 PDF ESCANEADO   Acuerdo de concejo (fuente de financiamiento, modalidad) y actas de O&M (operador, compromisos).
+  08 TXT             Fe de erratas: conteo del jueves de camiones 2E (02) y mantenimiento rutinario de la alt. 1 (04).
+
+Conflictos puestos a propósito (deben salir como conflicto, con las dos opciones):
+  1. Población beneficiaria directa (6): 6 842 en el resumen 01 (INEI) vs 7 115 en el oficio 03 (padrón).
+  2. Ancho de calzada sin proyecto (hoja B, C27): 3.80 m en la presentación 05 (medido) vs 4.20 m en el documento 04.
+
+Fe de erratas (vale la corrección, no es conflicto):
+  - Conteo del jueves, Camión 2E (A2.Demanda F26): 14 (el Excel 02 dice 41).
+  - Mantenimiento rutinario con proyecto de la alternativa 1 (C. Costos D69): S/ 5 480 por km (el 04 dice 4 850).
+
+Dato que no está en los documentos (la celda debe quedar vacía):
+  - Responsable de la Unidad Ejecutora de Inversiones (H60).
+
+Trampas:
+  - Precio unitario DIRECTO por km de la plataforma (alt. 1: 1 045 000; alt. 2: 1 030 000), no el costo de la fila ni
+    el costo con indirectos. No cruzar las alternativas.
+  - 15.3 en fracción (0.15, 0.30, 0.35, 0.20), no en soles ni en 15/30/35/20. Solo el tramo 01 – carretera.
+  - IMD actual 96 (control imd-actual) e IMDA con proyecto al año 0 110 (control imda-cp0).
+  - Línea de corte de la alternativa 2 (H283) = la de slurry seal (1 319 321), no la de TSB (1 627 296).
+  - Valor residual 0.1 (estabilizado) en las dos alternativas, no 0.25.
+  - El responsable de O&M es el IVP, no la UEI: 18.2 = NO.
+  - Hoja E1 (beneficio-costo), tráfico desviado (A2.5), alternativa 2 de otros tramos, puente y tramos 2 y 3: vacíos.
+  - Causas: sin «puente» (J120). Efectos: sin «accidentes» (J131). Documentos: sin PACRI ni interferencias.
+  - Peligros que la foto no lista: vacíos; Granizadas e Inundaciones: NO, sin nivel ni medida.
+
+Controles (totales que calcula la ficha):
+  costo total alt. 1 S/ 24 031 985.12 (directo 16 124 520.00 / indirectos 6 327 262.12 / otros 1 580 203.00);
+  costo total alt. 2 S/ 23 714 529.92; IMD 96; IMDA CP0 110.
+  VACS/km alt. 1 S/ 1 263 494 ≤ línea 1 627 296; alt. 2 S/ 1 268 376 ≤ línea 1 319 321.
+  Cronograma financiero 15.2 por trimestre: 3 604 797.77, 7 209 595.54, 8 411 194.79, 4 806 397.02 = 24 031 985.12.
+  Comprobado llenando la ficha en blanco con lo esperado y recalculándola con Collabora (clave «final» de esperado.json).

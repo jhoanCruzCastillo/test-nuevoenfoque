@@ -831,7 +831,8 @@ export function controlesDelFormato({ actuales, enBase, ocultas, hojas, alertas 
       if (v === undefined || v === '') continue;
       partesTxt.push(`${r.hoja === a.hoja ? '' : `${r.hoja}!`}${r.celda} = ${cifra(v)}`);
     }
-    return partesTxt.join(' · ');
+    // Una celda que la condición lee dos veces (IF(F282="";"";IF(F282<=F283…))) se nombra una vez.
+    return [...new Set(partesTxt)].join(' · ');
   };
 
   const fuera = new Set();

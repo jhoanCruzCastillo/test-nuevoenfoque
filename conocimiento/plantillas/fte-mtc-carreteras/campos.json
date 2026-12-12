@@ -1,0 +1,5321 @@
+[
+ {
+  "celda": "F17",
+  "rango": "F17:M17",
+  "fila": 17,
+  "col": 6,
+  "filaFin": 17,
+  "colFin": 13,
+  "seccion": "1.1",
+  "etiqueta": "Naturaleza de la intervención del proyecto.",
+  "columna": "",
+  "fila_texto": "1.1 Naturaleza de intervención",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "MEJORAMIENTO",
+    "RECUPERACIÓN",
+    "AMPLIACIÓN"
+   ]
+  },
+  "id": "F17"
+ },
+ {
+  "celda": "G23",
+  "rango": "G23:J23",
+  "fila": 23,
+  "col": 7,
+  "filaFin": 23,
+  "colFin": 10,
+  "seccion": "1.3",
+  "etiqueta": "¿El proyecto pertenece a un Programa de Inversión? (SI o NO).",
+  "columna": "",
+  "fila_texto": "1.3 ¿El proyecto pertenece a un Programa de Inversión?",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "SI",
+    "NO"
+   ]
+  },
+  "id": "G23"
+ },
+ {
+  "celda": "G25",
+  "rango": "G25:J25",
+  "fila": 25,
+  "col": 7,
+  "filaFin": 25,
+  "colFin": 10,
+  "seccion": "1.3",
+  "etiqueta": "Nombre del Programa de Inversión al que pertenece el proyecto (solo si 1.3 es SI).",
+  "columna": "",
+  "fila_texto": "En caso sea afirmativo, poner nombre y codigo del Programa:",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G25"
+ },
+ {
+  "celda": "M25",
+  "rango": "M25:O25",
+  "fila": 25,
+  "col": 13,
+  "filaFin": 25,
+  "colFin": 15,
+  "seccion": "1.3",
+  "etiqueta": "Código del Programa de Inversión (solo si 1.3 es SI).",
+  "columna": "Cod. Prog.",
+  "fila_texto": "En caso sea afirmativo, poner nombre y codigo del Programa: Cod. Prog.",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "M25"
+ },
+ {
+  "celda": "E33",
+  "rango": "E33:G33",
+  "fila": 33,
+  "col": 5,
+  "filaFin": 33,
+  "colFin": 7,
+  "seccion": "2.1",
+  "etiqueta": "Grupo funcional según la red vial que se interviene (064 nacional, 065 departamental, 066 vecinal).",
+  "columna": "Grupo funcional",
+  "fila_texto": "GRUPO FUNCIONAL",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "064 VIAS NACIONALES",
+    "065 VIAS DEPARTAMENTALES",
+    "066 VIAS VECINALES"
+   ]
+  },
+  "id": "E33"
+ },
+ {
+  "celda": "H48",
+  "rango": "H48:K48",
+  "fila": 48,
+  "col": 8,
+  "filaFin": 48,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "OPMI: entidad.",
+  "columna": "OPMI",
+  "fila_texto": "Entidad :",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H48"
+ },
+ {
+  "celda": "H49",
+  "rango": "H49:K49",
+  "fila": 49,
+  "col": 8,
+  "filaFin": 49,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "OPMI: nombre de la OPMI (unidad orgánica a la que pertenece).",
+  "columna": "OPMI",
+  "fila_texto": "Nombre de la OPMI: (Nombre de la Unidad Orgánica a la que pertenece la OPMI)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H49"
+ },
+ {
+  "celda": "H50",
+  "rango": "H50:K50",
+  "fila": 50,
+  "col": 8,
+  "filaFin": 50,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "OPMI: responsable.",
+  "columna": "OPMI",
+  "fila_texto": "Responsable de la OPMI:",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H50"
+ },
+ {
+  "celda": "H53",
+  "rango": "H53:K53",
+  "fila": 53,
+  "col": 8,
+  "filaFin": 53,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Formuladora (UF): entidad.",
+  "columna": "Unidad Formuladora (UF)",
+  "fila_texto": "Entidad",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H53"
+ },
+ {
+  "celda": "H54",
+  "rango": "H54:K54",
+  "fila": 54,
+  "col": 8,
+  "filaFin": 54,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Formuladora (UF): nombre de la UF (unidad orgánica a la que pertenece).",
+  "columna": "Unidad Formuladora (UF)",
+  "fila_texto": "Nombre de la UF: (Nombre de la Unidad Orgánica a la que pertenece la UF)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H54"
+ },
+ {
+  "celda": "H55",
+  "rango": "H55:K55",
+  "fila": 55,
+  "col": 8,
+  "filaFin": 55,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Formuladora (UF): responsable.",
+  "columna": "Unidad Formuladora (UF)",
+  "fila_texto": "Responsable de la UF:",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H55"
+ },
+ {
+  "celda": "H58",
+  "rango": "H58:K58",
+  "fila": 58,
+  "col": 8,
+  "filaFin": 58,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): entidad.",
+  "columna": "Unidad Ejecutora de Inversiones (UEI)",
+  "fila_texto": "Entidad :",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H58"
+ },
+ {
+  "celda": "H59",
+  "rango": "H59:K59",
+  "fila": 59,
+  "col": 8,
+  "filaFin": 59,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): nombre de la UEI (unidad orgánica a la que pertenece).",
+  "columna": "Unidad Ejecutora de Inversiones (UEI)",
+  "fila_texto": "Nombre de la UEI: (Nombre de la Unidad Orgánica a la que pertenece la UEI)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H59"
+ },
+ {
+  "celda": "H60",
+  "rango": "H60:K60",
+  "fila": 60,
+  "col": 8,
+  "filaFin": 60,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): responsable.",
+  "columna": "Unidad Ejecutora de Inversiones (UEI)",
+  "fila_texto": "Responsable de la UEI:",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H60"
+ },
+ {
+  "celda": "H63",
+  "rango": "H63:K63",
+  "fila": 63,
+  "col": 8,
+  "filaFin": 63,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Ejecutora Presupuestal (UEP): entidad.",
+  "columna": "Unidad Ejecutora Presupuestal (UEP)",
+  "fila_texto": "Entidad",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H63"
+ },
+ {
+  "celda": "H64",
+  "rango": "H64:K64",
+  "fila": 64,
+  "col": 8,
+  "filaFin": 64,
+  "colFin": 11,
+  "seccion": "3",
+  "etiqueta": "Unidad Ejecutora Presupuestal (UEP): nombre de la UEP.",
+  "columna": "Unidad Ejecutora Presupuestal (UEP)",
+  "fila_texto": "Nombre de la UEP:",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H64"
+ },
+ {
+  "celda": "C69",
+  "rango": "C69",
+  "fila": 69,
+  "col": 3,
+  "filaFin": 69,
+  "colFin": 3,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: departamento.",
+  "columna": "departamento",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "AMAZONAS.",
+    "ANCASH.",
+    "APURÍMAC.",
+    "AREQUIPA.",
+    "AYACUCHO.",
+    "CAJAMARCA.",
+    "LIMA.",
+    "CUSCO.",
+    "HUANCAVELICA.",
+    "HUANUCO.",
+    "ICA.",
+    "JUNÍN.",
+    "LA LIBERTAD.",
+    "LAMBAYEQUE.",
+    "LORETO.",
+    "MADRE DE DIOS.",
+    "MOQUEGUA.",
+    "PASCO.",
+    "PIURA.",
+    "PUNO.",
+    "SAN MARTIN.",
+    "TACNA.",
+    "TUMBES.",
+    "UCAYALI."
+   ]
+  },
+  "id": "C69"
+ },
+ {
+  "celda": "D69",
+  "rango": "D69",
+  "fila": 69,
+  "col": 4,
+  "filaFin": 69,
+  "colFin": 4,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: provincia.",
+  "columna": "provincia",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "texto",
+   "detalle": "Texto: el nombre tal como en la lista desplegable de la celda, que depende de lo elegido antes (departamento → provincia → distrito)"
+  },
+  "id": "D69"
+ },
+ {
+  "celda": "E69",
+  "rango": "E69",
+  "fila": 69,
+  "col": 5,
+  "filaFin": 69,
+  "colFin": 5,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: distrito.",
+  "columna": "distrito",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "texto",
+   "detalle": "Texto: el nombre tal como en la lista desplegable de la celda, que depende de lo elegido antes (departamento → provincia → distrito)"
+  },
+  "id": "E69"
+ },
+ {
+  "celda": "F69",
+  "rango": "F69",
+  "fila": 69,
+  "col": 6,
+  "filaFin": 69,
+  "colFin": 6,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: región geográfica (costa, sierra o selva).",
+  "columna": "región geográfica (costa, sierra o selva)",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "COSTA",
+    "SIERRA",
+    "SELVA"
+   ]
+  },
+  "id": "F69"
+ },
+ {
+  "celda": "G69",
+  "rango": "G69",
+  "fila": 69,
+  "col": 7,
+  "filaFin": 69,
+  "colFin": 7,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: coordenadas geográficas (latitud y longitud, WGS84).",
+  "columna": "coordenadas geográficas (latitud y longitud, WGS84)",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G69"
+ },
+ {
+  "celda": "H69",
+  "rango": "H69",
+  "fila": 69,
+  "col": 8,
+  "filaFin": 69,
+  "colFin": 8,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: centro poblado.",
+  "columna": "centro poblado",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H69"
+ },
+ {
+  "celda": "I69",
+  "rango": "I69",
+  "fila": 69,
+  "col": 9,
+  "filaFin": 69,
+  "colFin": 9,
+  "seccion": "4",
+  "etiqueta": "Punto de origen del proyecto: ubigeo (indicar si es de departamento, provincia o distrito).",
+  "columna": "ubigeo (indicar si es de departamento, provincia o distrito)",
+  "fila_texto": "1 - Origen",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I69"
+ },
+ {
+  "celda": "C70",
+  "rango": "C70",
+  "fila": 70,
+  "col": 3,
+  "filaFin": 70,
+  "colFin": 3,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: departamento.",
+  "columna": "departamento",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "AMAZONAS.",
+    "ANCASH.",
+    "APURÍMAC.",
+    "AREQUIPA.",
+    "AYACUCHO.",
+    "CAJAMARCA.",
+    "LIMA.",
+    "CUSCO.",
+    "HUANCAVELICA.",
+    "HUANUCO.",
+    "ICA.",
+    "JUNÍN.",
+    "LA LIBERTAD.",
+    "LAMBAYEQUE.",
+    "LORETO.",
+    "MADRE DE DIOS.",
+    "MOQUEGUA.",
+    "PASCO.",
+    "PIURA.",
+    "PUNO.",
+    "SAN MARTIN.",
+    "TACNA.",
+    "TUMBES.",
+    "UCAYALI."
+   ]
+  },
+  "id": "C70"
+ },
+ {
+  "celda": "D70",
+  "rango": "D70",
+  "fila": 70,
+  "col": 4,
+  "filaFin": 70,
+  "colFin": 4,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: provincia.",
+  "columna": "provincia",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "texto",
+   "detalle": "Texto: el nombre tal como en la lista desplegable de la celda, que depende de lo elegido antes (departamento → provincia → distrito)"
+  },
+  "id": "D70"
+ },
+ {
+  "celda": "E70",
+  "rango": "E70",
+  "fila": 70,
+  "col": 5,
+  "filaFin": 70,
+  "colFin": 5,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: distrito.",
+  "columna": "distrito",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "texto",
+   "detalle": "Texto: el nombre tal como en la lista desplegable de la celda, que depende de lo elegido antes (departamento → provincia → distrito)"
+  },
+  "id": "E70"
+ },
+ {
+  "celda": "F70",
+  "rango": "F70",
+  "fila": 70,
+  "col": 6,
+  "filaFin": 70,
+  "colFin": 6,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: región geográfica (costa, sierra o selva).",
+  "columna": "región geográfica (costa, sierra o selva)",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "COSTA",
+    "SIERRA",
+    "SELVA"
+   ]
+  },
+  "id": "F70"
+ },
+ {
+  "celda": "G70",
+  "rango": "G70",
+  "fila": 70,
+  "col": 7,
+  "filaFin": 70,
+  "colFin": 7,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: coordenadas geográficas (latitud y longitud, WGS84).",
+  "columna": "coordenadas geográficas (latitud y longitud, WGS84)",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G70"
+ },
+ {
+  "celda": "H70",
+  "rango": "H70",
+  "fila": 70,
+  "col": 8,
+  "filaFin": 70,
+  "colFin": 8,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: centro poblado.",
+  "columna": "centro poblado",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H70"
+ },
+ {
+  "celda": "I70",
+  "rango": "I70",
+  "fila": 70,
+  "col": 9,
+  "filaFin": 70,
+  "colFin": 9,
+  "seccion": "4",
+  "etiqueta": "Punto de destino del proyecto: ubigeo (indicar si es de departamento, provincia o distrito).",
+  "columna": "ubigeo (indicar si es de departamento, provincia o distrito)",
+  "fila_texto": "2 -Destino",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I70"
+ },
+ {
+  "celda": "B81",
+  "rango": "B81:D82",
+  "fila": 81,
+  "col": 2,
+  "filaFin": 82,
+  "colFin": 4,
+  "seccion": "5",
+  "etiqueta": "Tramo – denominación de la vía según el Registro Nacional de Carreteras (RENAC) del SINAC.",
+  "columna": "Tramo - Denominación de la vía",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B81"
+ },
+ {
+  "celda": "C86",
+  "rango": "C86",
+  "fila": 86,
+  "col": 3,
+  "filaFin": 86,
+  "colFin": 3,
+  "seccion": "5",
+  "etiqueta": "Longitud de la vía a intervenir, en kilómetros.",
+  "columna": "Longitud (km)",
+  "fila_texto": "Longitud:",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 100000"
+  },
+  "id": "C86"
+ },
+ {
+  "celda": "C89",
+  "rango": "C89",
+  "fila": 89,
+  "col": 3,
+  "filaFin": 89,
+  "colFin": 3,
+  "seccion": "5",
+  "etiqueta": "Progresiva de inicio del tramo (km+metros, p. ej. 0+000).",
+  "columna": "Progresiva (inicio de tramo)",
+  "fila_texto": "Progresiva (inicio de tramo):",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C89"
+ },
+ {
+  "celda": "C91",
+  "rango": "C91",
+  "fila": 91,
+  "col": 3,
+  "filaFin": 91,
+  "colFin": 3,
+  "seccion": "5",
+  "etiqueta": "Progresiva de fin del tramo (km+metros, p. ej. 12+400).",
+  "columna": "Progresiva (fin de tramo)",
+  "fila_texto": "Progresiva (fin de tramo):",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C91"
+ },
+ {
+  "celda": "C93",
+  "rango": "C93",
+  "fila": 93,
+  "col": 3,
+  "filaFin": 93,
+  "colFin": 3,
+  "seccion": "5",
+  "etiqueta": "Código de la UP (código de la ruta en el RENAC).",
+  "columna": "Código de la UP",
+  "fila_texto": "Código de la UP",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C93"
+ },
+ {
+  "celda": "D99",
+  "rango": "D99",
+  "fila": 99,
+  "col": 4,
+  "filaFin": 99,
+  "colFin": 4,
+  "seccion": "6",
+  "etiqueta": "Población beneficiaria directa (cantidad de habitantes).",
+  "columna": "Cantidad",
+  "fila_texto": "Cantidad",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entero entre 0 y 100000000"
+  },
+  "id": "D99"
+ },
+ {
+  "celda": "B107",
+  "rango": "B107:C107",
+  "fila": 107,
+  "col": 2,
+  "filaFin": 107,
+  "colFin": 3,
+  "seccion": "7",
+  "etiqueta": "Involucrado 1: nombre del involucrado.",
+  "columna": "nombre del involucrado",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B107"
+ },
+ {
+  "celda": "D107",
+  "rango": "D107",
+  "fila": 107,
+  "col": 4,
+  "filaFin": 107,
+  "colFin": 4,
+  "seccion": "7",
+  "etiqueta": "Involucrado 1: ámbito del participante.",
+  "columna": "ámbito del participante",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Nacional",
+    "Regional",
+    "Local",
+    "Otros"
+   ]
+  },
+  "id": "D107"
+ },
+ {
+  "celda": "E107",
+  "rango": "E107:F107",
+  "fila": 107,
+  "col": 5,
+  "filaFin": 107,
+  "colFin": 6,
+  "seccion": "7",
+  "etiqueta": "Involucrado 1: entidad a la que pertenece.",
+  "columna": "entidad a la que pertenece",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E107"
+ },
+ {
+  "celda": "G107",
+  "rango": "G107:H107",
+  "fila": 107,
+  "col": 7,
+  "filaFin": 107,
+  "colFin": 8,
+  "seccion": "7",
+  "etiqueta": "Involucrado 1: posición (cooperante, beneficiario, oponente o perjudicado).",
+  "columna": "posición (cooperante, beneficiario, oponente o perjudicado)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Cooperante",
+    "Beneficiario",
+    "Oponente",
+    "Perjudicado"
+   ]
+  },
+  "id": "G107"
+ },
+ {
+  "celda": "I107",
+  "rango": "I107:J107",
+  "fila": 107,
+  "col": 9,
+  "filaFin": 107,
+  "colFin": 10,
+  "seccion": "7",
+  "etiqueta": "Involucrado 1: intereses.",
+  "columna": "intereses",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I107"
+ },
+ {
+  "celda": "K107",
+  "rango": "K107:L107",
+  "fila": 107,
+  "col": 11,
+  "filaFin": 107,
+  "colFin": 12,
+  "seccion": "7",
+  "etiqueta": "Involucrado 1: contribución.",
+  "columna": "contribución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "K107"
+ },
+ {
+  "celda": "B108",
+  "rango": "B108:C108",
+  "fila": 108,
+  "col": 2,
+  "filaFin": 108,
+  "colFin": 3,
+  "seccion": "7",
+  "etiqueta": "Involucrado 2: nombre del involucrado.",
+  "columna": "nombre del involucrado",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B108"
+ },
+ {
+  "celda": "D108",
+  "rango": "D108",
+  "fila": 108,
+  "col": 4,
+  "filaFin": 108,
+  "colFin": 4,
+  "seccion": "7",
+  "etiqueta": "Involucrado 2: ámbito del participante.",
+  "columna": "ámbito del participante",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Nacional",
+    "Regional",
+    "Local",
+    "Otros"
+   ]
+  },
+  "id": "D108"
+ },
+ {
+  "celda": "E108",
+  "rango": "E108:F108",
+  "fila": 108,
+  "col": 5,
+  "filaFin": 108,
+  "colFin": 6,
+  "seccion": "7",
+  "etiqueta": "Involucrado 2: entidad a la que pertenece.",
+  "columna": "entidad a la que pertenece",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E108"
+ },
+ {
+  "celda": "G108",
+  "rango": "G108:H108",
+  "fila": 108,
+  "col": 7,
+  "filaFin": 108,
+  "colFin": 8,
+  "seccion": "7",
+  "etiqueta": "Involucrado 2: posición (cooperante, beneficiario, oponente o perjudicado).",
+  "columna": "posición (cooperante, beneficiario, oponente o perjudicado)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Cooperante",
+    "Beneficiario",
+    "Oponente",
+    "Perjudicado"
+   ]
+  },
+  "id": "G108"
+ },
+ {
+  "celda": "I108",
+  "rango": "I108:J108",
+  "fila": 108,
+  "col": 9,
+  "filaFin": 108,
+  "colFin": 10,
+  "seccion": "7",
+  "etiqueta": "Involucrado 2: intereses.",
+  "columna": "intereses",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I108"
+ },
+ {
+  "celda": "K108",
+  "rango": "K108:L108",
+  "fila": 108,
+  "col": 11,
+  "filaFin": 108,
+  "colFin": 12,
+  "seccion": "7",
+  "etiqueta": "Involucrado 2: contribución.",
+  "columna": "contribución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "K108"
+ },
+ {
+  "celda": "B109",
+  "rango": "B109:C109",
+  "fila": 109,
+  "col": 2,
+  "filaFin": 109,
+  "colFin": 3,
+  "seccion": "7",
+  "etiqueta": "Involucrado 3: nombre del involucrado.",
+  "columna": "nombre del involucrado",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B109"
+ },
+ {
+  "celda": "D109",
+  "rango": "D109",
+  "fila": 109,
+  "col": 4,
+  "filaFin": 109,
+  "colFin": 4,
+  "seccion": "7",
+  "etiqueta": "Involucrado 3: ámbito del participante.",
+  "columna": "ámbito del participante",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Nacional",
+    "Regional",
+    "Local",
+    "Otros"
+   ]
+  },
+  "id": "D109"
+ },
+ {
+  "celda": "E109",
+  "rango": "E109:F109",
+  "fila": 109,
+  "col": 5,
+  "filaFin": 109,
+  "colFin": 6,
+  "seccion": "7",
+  "etiqueta": "Involucrado 3: entidad a la que pertenece.",
+  "columna": "entidad a la que pertenece",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E109"
+ },
+ {
+  "celda": "G109",
+  "rango": "G109:H109",
+  "fila": 109,
+  "col": 7,
+  "filaFin": 109,
+  "colFin": 8,
+  "seccion": "7",
+  "etiqueta": "Involucrado 3: posición (cooperante, beneficiario, oponente o perjudicado).",
+  "columna": "posición (cooperante, beneficiario, oponente o perjudicado)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Cooperante",
+    "Beneficiario",
+    "Oponente",
+    "Perjudicado"
+   ]
+  },
+  "id": "G109"
+ },
+ {
+  "celda": "I109",
+  "rango": "I109:J109",
+  "fila": 109,
+  "col": 9,
+  "filaFin": 109,
+  "colFin": 10,
+  "seccion": "7",
+  "etiqueta": "Involucrado 3: intereses.",
+  "columna": "intereses",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I109"
+ },
+ {
+  "celda": "K109",
+  "rango": "K109:L109",
+  "fila": 109,
+  "col": 11,
+  "filaFin": 109,
+  "colFin": 12,
+  "seccion": "7",
+  "etiqueta": "Involucrado 3: contribución.",
+  "columna": "contribución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "K109"
+ },
+ {
+  "celda": "B110",
+  "rango": "B110:C110",
+  "fila": 110,
+  "col": 2,
+  "filaFin": 110,
+  "colFin": 3,
+  "seccion": "7",
+  "etiqueta": "Involucrado 4: nombre del involucrado.",
+  "columna": "nombre del involucrado",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B110"
+ },
+ {
+  "celda": "D110",
+  "rango": "D110",
+  "fila": 110,
+  "col": 4,
+  "filaFin": 110,
+  "colFin": 4,
+  "seccion": "7",
+  "etiqueta": "Involucrado 4: ámbito del participante.",
+  "columna": "ámbito del participante",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Nacional",
+    "Regional",
+    "Local",
+    "Otros"
+   ]
+  },
+  "id": "D110"
+ },
+ {
+  "celda": "E110",
+  "rango": "E110:F110",
+  "fila": 110,
+  "col": 5,
+  "filaFin": 110,
+  "colFin": 6,
+  "seccion": "7",
+  "etiqueta": "Involucrado 4: entidad a la que pertenece.",
+  "columna": "entidad a la que pertenece",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E110"
+ },
+ {
+  "celda": "G110",
+  "rango": "G110:H110",
+  "fila": 110,
+  "col": 7,
+  "filaFin": 110,
+  "colFin": 8,
+  "seccion": "7",
+  "etiqueta": "Involucrado 4: posición (cooperante, beneficiario, oponente o perjudicado).",
+  "columna": "posición (cooperante, beneficiario, oponente o perjudicado)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Cooperante",
+    "Beneficiario",
+    "Oponente",
+    "Perjudicado"
+   ]
+  },
+  "id": "G110"
+ },
+ {
+  "celda": "I110",
+  "rango": "I110:J110",
+  "fila": 110,
+  "col": 9,
+  "filaFin": 110,
+  "colFin": 10,
+  "seccion": "7",
+  "etiqueta": "Involucrado 4: intereses.",
+  "columna": "intereses",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I110"
+ },
+ {
+  "celda": "K110",
+  "rango": "K110:L110",
+  "fila": 110,
+  "col": 11,
+  "filaFin": 110,
+  "colFin": 12,
+  "seccion": "7",
+  "etiqueta": "Involucrado 4: contribución.",
+  "columna": "contribución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "K110"
+ },
+ {
+  "celda": "B111",
+  "rango": "B111:C111",
+  "fila": 111,
+  "col": 2,
+  "filaFin": 111,
+  "colFin": 3,
+  "seccion": "7",
+  "etiqueta": "Involucrado 5: nombre del involucrado.",
+  "columna": "nombre del involucrado",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B111"
+ },
+ {
+  "celda": "D111",
+  "rango": "D111",
+  "fila": 111,
+  "col": 4,
+  "filaFin": 111,
+  "colFin": 4,
+  "seccion": "7",
+  "etiqueta": "Involucrado 5: ámbito del participante.",
+  "columna": "ámbito del participante",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Nacional",
+    "Regional",
+    "Local",
+    "Otros"
+   ]
+  },
+  "id": "D111"
+ },
+ {
+  "celda": "E111",
+  "rango": "E111:F111",
+  "fila": 111,
+  "col": 5,
+  "filaFin": 111,
+  "colFin": 6,
+  "seccion": "7",
+  "etiqueta": "Involucrado 5: entidad a la que pertenece.",
+  "columna": "entidad a la que pertenece",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E111"
+ },
+ {
+  "celda": "G111",
+  "rango": "G111:H111",
+  "fila": 111,
+  "col": 7,
+  "filaFin": 111,
+  "colFin": 8,
+  "seccion": "7",
+  "etiqueta": "Involucrado 5: posición (cooperante, beneficiario, oponente o perjudicado).",
+  "columna": "posición (cooperante, beneficiario, oponente o perjudicado)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Cooperante",
+    "Beneficiario",
+    "Oponente",
+    "Perjudicado"
+   ]
+  },
+  "id": "G111"
+ },
+ {
+  "celda": "I111",
+  "rango": "I111:J111",
+  "fila": 111,
+  "col": 9,
+  "filaFin": 111,
+  "colFin": 10,
+  "seccion": "7",
+  "etiqueta": "Involucrado 5: intereses.",
+  "columna": "intereses",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "I111"
+ },
+ {
+  "celda": "K111",
+  "rango": "K111:L111",
+  "fila": 111,
+  "col": 11,
+  "filaFin": 111,
+  "colFin": 12,
+  "seccion": "7",
+  "etiqueta": "Involucrado 5: contribución.",
+  "columna": "contribución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "K111"
+ },
+ {
+  "celda": "J119",
+  "rango": "J119",
+  "fila": 119,
+  "col": 10,
+  "filaFin": 119,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Causa indirecta «Inadecuadas condiciones del pavimento» (causa directa: Deficiente infraestructura vial): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Deficiente infraestructura vial Inadecuadas condiciones del pavimento",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J119"
+ },
+ {
+  "celda": "J120",
+  "rango": "J120",
+  "fila": 120,
+  "col": 10,
+  "filaFin": 120,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Causa indirecta «Inadecuadas condiciones del puente» (causa directa: Deficiente infraestructura vial): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Inadecuadas condiciones del puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J120"
+ },
+ {
+  "celda": "J121",
+  "rango": "J121",
+  "fila": 121,
+  "col": 10,
+  "filaFin": 121,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Causa indirecta «Inadecuadas obras de arte y drenaje» (causa directa: Deficiente infraestructura vial): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Inadecuadas obras de artes y drenaje",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J121"
+ },
+ {
+  "celda": "J122",
+  "rango": "J122",
+  "fila": 122,
+  "col": 10,
+  "filaFin": 122,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Causa indirecta «Limitadas actividades de conservación vial» (causa directa: Deficiente infraestructura vial): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Limitadas actividades de conservación Vial",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J122"
+ },
+ {
+  "celda": "J123",
+  "rango": "J123",
+  "fila": 123,
+  "col": 10,
+  "filaFin": 123,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Causa indirecta «Inadecuada geometría vial» (causa directa: Deficiente seguridad vial): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Deficiente seguridad vial Inadecuada geometría vial",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J123"
+ },
+ {
+  "celda": "J124",
+  "rango": "J124",
+  "fila": 124,
+  "col": 10,
+  "filaFin": 124,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Causa indirecta «Inadecuada señalización» (causa directa: Deficiente seguridad vial): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Inadecuada señalización",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J124"
+ },
+ {
+  "celda": "J127",
+  "rango": "J127",
+  "fila": 127,
+  "col": 10,
+  "filaFin": 127,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Efecto indirecto «Bajos ingresos y pérdidas económicas de la población» (efecto directo: Dificultad en la articulación de mercados locales y regionales): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Dificultad en la articulación de mercados locales y regionales Bajos ingresos y pérdidas económicas de la población",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J127"
+ },
+ {
+  "celda": "J128",
+  "rango": "J128",
+  "fila": 128,
+  "col": 10,
+  "filaFin": 128,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Efecto indirecto «Deficiente acceso de servicios básicos» (efecto directo: Dificultad en la articulación de mercados locales y regionales): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Deficiente acceso de servicios básicos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J128"
+ },
+ {
+  "celda": "J129",
+  "rango": "J129",
+  "fila": 129,
+  "col": 10,
+  "filaFin": 129,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Efecto indirecto «Aumento de los costos asociados al transporte» (efecto directo: Limitada circulación vehicular): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Limitada circulación vehicular Aumento de los costos asociados al transporte",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J129"
+ },
+ {
+  "celda": "J130",
+  "rango": "J130",
+  "fila": 130,
+  "col": 10,
+  "filaFin": 130,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Efecto indirecto «Incremento de los tiempos de viaje» (efecto directo: Limitada circulación vehicular): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Incremento de los tiempos de viaje",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J130"
+ },
+ {
+  "celda": "J131",
+  "rango": "J131",
+  "fila": 131,
+  "col": 10,
+  "filaFin": 131,
+  "colFin": 10,
+  "seccion": "8",
+  "etiqueta": "Efecto indirecto «Incremento de los accidentes de tránsito» (efecto directo: Limitada circulación vehicular): marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Incremento de los accidentes de tránsito",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J131"
+ },
+ {
+  "celda": "F144",
+  "rango": "F144",
+  "fila": 144,
+  "col": 6,
+  "filaFin": 144,
+  "colFin": 6,
+  "seccion": "9.1",
+  "etiqueta": "Costo de operación vehicular acumulado anual sin proyecto (S/).",
+  "columna": "Magnitud sin proyecto",
+  "fila_texto": "Costos de Operación Vehicular acumumlado anual Soles",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "F144"
+ },
+ {
+  "celda": "G144",
+  "rango": "G144",
+  "fila": 144,
+  "col": 7,
+  "filaFin": 144,
+  "colFin": 7,
+  "seccion": "9.1",
+  "etiqueta": "Costo de operación vehicular acumulado anual con proyecto (S/).",
+  "columna": "Magnitud con proyecto",
+  "fila_texto": "Costos de Operación Vehicular acumumlado anual Soles",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "G144"
+ },
+ {
+  "celda": "I148",
+  "rango": "I148",
+  "fila": 148,
+  "col": 9,
+  "filaFin": 148,
+  "colFin": 9,
+  "seccion": "9.2",
+  "etiqueta": "Medio fundamental «Mejoramiento o recuperación del pavimento»: marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Mejoramiento o recuperación del pavimento",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "I148"
+ },
+ {
+  "celda": "I149",
+  "rango": "I149",
+  "fila": 149,
+  "col": 9,
+  "filaFin": 149,
+  "colFin": 9,
+  "seccion": "9.2",
+  "etiqueta": "Medio fundamental «Adecuación y/o dotación de obras de arte y drenaje»: marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Adecuación y/o dotación de obras de arte y drenaje",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "I149"
+ },
+ {
+  "celda": "I150",
+  "rango": "I150",
+  "fila": 150,
+  "col": 9,
+  "filaFin": 150,
+  "colFin": 9,
+  "seccion": "9.2",
+  "etiqueta": "Medio fundamental «Adecuación y/o dotación de la señalización»: marcar X si aplica.",
+  "columna": "Marcar",
+  "fila_texto": "Adecuación y/o dotación de la señalización",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "I150"
+ },
+ {
+  "celda": "C155",
+  "rango": "C155:N156",
+  "fila": 155,
+  "col": 3,
+  "filaFin": 156,
+  "colFin": 14,
+  "seccion": "10",
+  "etiqueta": "Descripción de la alternativa de solución 1.",
+  "columna": "Descripción",
+  "fila_texto": "Alternativa de Solución 1",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C155"
+ },
+ {
+  "celda": "C157",
+  "rango": "C157:N158",
+  "fila": 157,
+  "col": 3,
+  "filaFin": 158,
+  "colFin": 14,
+  "seccion": "10",
+  "etiqueta": "Descripción de la alternativa de solución 2 (vacío si solo hay una alternativa).",
+  "columna": "Descripción",
+  "fila_texto": "Alternativa de Solución 2",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C157"
+ },
+ {
+  "celda": "B161",
+  "rango": "B161:N161",
+  "fila": 161,
+  "col": 2,
+  "filaFin": 161,
+  "colFin": 14,
+  "seccion": "10",
+  "etiqueta": "Sustento técnico de por qué hay una sola alternativa de solución (solo si no hay alternativa 2).",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B161"
+ },
+ {
+  "celda": "E165",
+  "rango": "E165",
+  "fila": 165,
+  "col": 5,
+  "filaFin": 165,
+  "colFin": 5,
+  "seccion": "11",
+  "etiqueta": "Documento a gestionar en la fase de ejecución «Acta de Libre disponibilidad del Terreno (Acuerdo Institucional)»: marcar X si aplica.",
+  "columna": "Marque con (X)",
+  "fila_texto": "Acta de Libre disponibilidad del Terreno (Acuerdo Institucional)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "E165"
+ },
+ {
+  "celda": "E166",
+  "rango": "E166",
+  "fila": 166,
+  "col": 5,
+  "filaFin": 166,
+  "colFin": 5,
+  "seccion": "11",
+  "etiqueta": "Documento a gestionar en la fase de ejecución «Plan de Compensación y Reasentamiento Involuntario - (PACRI)»: marcar X si aplica.",
+  "columna": "Marque con (X)",
+  "fila_texto": "Plan de Compensación y Reasentamiento Involuntario - (PACRI)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "E166"
+ },
+ {
+  "celda": "E167",
+  "rango": "E167",
+  "fila": 167,
+  "col": 5,
+  "filaFin": 167,
+  "colFin": 5,
+  "seccion": "11",
+  "etiqueta": "Documento a gestionar en la fase de ejecución «Estudio de Impacto Ambiental o lo requerido según nivel de estudio.»: marcar X si aplica.",
+  "columna": "Marque con (X)",
+  "fila_texto": "Estudio de Impacto Ambiental o lo requerido según nivel de estudio.",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "E167"
+ },
+ {
+  "celda": "E168",
+  "rango": "E168",
+  "fila": 168,
+  "col": 5,
+  "filaFin": 168,
+  "colFin": 5,
+  "seccion": "11",
+  "etiqueta": "Documento a gestionar en la fase de ejecución «Estudio de Factibilidad de los Servicios (Interferencias)»: marcar X si aplica.",
+  "columna": "Marque con (X)",
+  "fila_texto": "Estudio de Factibilidad de los Servicios (Interferencias)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "E168"
+ },
+ {
+  "celda": "E169",
+  "rango": "E169",
+  "fila": 169,
+  "col": 5,
+  "filaFin": 169,
+  "colFin": 5,
+  "seccion": "11",
+  "etiqueta": "Documento a gestionar en la fase de ejecución «Certificado de Inexistencia de Restos Arqueológicos (CIRA)»: marcar X si aplica.",
+  "columna": "Marque con (X)",
+  "fila_texto": "Certificado de Inexistencia de Restos Arqueológicos (CIRA)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "E169"
+ },
+ {
+  "celda": "E170",
+  "rango": "E170",
+  "fila": 170,
+  "col": 5,
+  "filaFin": 170,
+  "colFin": 5,
+  "seccion": "11",
+  "etiqueta": "Documento a gestionar en la fase de ejecución «Otros (Señale)»: marcar X si aplica.",
+  "columna": "Marque con (X)",
+  "fila_texto": "Otros (Señale)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "E170"
+ },
+ {
+  "celda": "C170",
+  "rango": "C170:D170",
+  "fila": 170,
+  "col": 3,
+  "filaFin": 170,
+  "colFin": 4,
+  "seccion": "11",
+  "etiqueta": "Otro documento a gestionar en la fase de ejecución (especificar cuál).",
+  "columna": "Otros (Señale)",
+  "fila_texto": "Otros (Señale)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C170"
+ },
+ {
+  "celda": "B173",
+  "rango": "B173:N173",
+  "fila": 173,
+  "col": 2,
+  "filaFin": 173,
+  "colFin": 14,
+  "seccion": "11",
+  "etiqueta": "Normas técnicas relacionadas con el proyecto.",
+  "columna": "Normas técnicas relacionadas",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B173"
+ },
+ {
+  "celda": "F180",
+  "rango": "F180",
+  "fila": 180,
+  "col": 6,
+  "filaFin": 180,
+  "colFin": 6,
+  "seccion": "12",
+  "etiqueta": "Número de años del horizonte de evaluación.",
+  "columna": "",
+  "fila_texto": "Número de años del horizonte de evaluación",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "10",
+    "15",
+    "20",
+    "25"
+   ]
+  },
+  "id": "F180"
+ },
+ {
+  "celda": "L182",
+  "rango": "L182",
+  "fila": 182,
+  "col": 12,
+  "filaFin": 182,
+  "colFin": 12,
+  "seccion": "13",
+  "etiqueta": "Número de tramos del proyecto (clasificados por demanda).",
+  "columna": "Nro de Tramos",
+  "fila_texto": "13. ESTUDIO DE MERCADO DEL SERVICIO PÚBLICO (De ser el Proyecto en Tramos, clasificados por demanda) Nro de Tramos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "id": "L182"
+ },
+ {
+  "celda": "B208",
+  "rango": "B208:J209",
+  "fila": 208,
+  "col": 2,
+  "filaFin": 209,
+  "colFin": 10,
+  "seccion": "14",
+  "etiqueta": "Análisis técnico de las alternativas (relación de las alternativas técnicas con las de solución, según el Anexo N° 03 y la hoja B).",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B208"
+ },
+ {
+  "celda": "G226",
+  "rango": "G226:H226",
+  "fila": 226,
+  "col": 7,
+  "filaFin": 226,
+  "colFin": 8,
+  "seccion": "15.2",
+  "etiqueta": "Periodicidad del cronograma de ejecución financiera (mensual, bimensual o trimestral).",
+  "columna": "Periodicidad",
+  "fila_texto": "15.2 Cronograma de ejecución financiera Periodicidad:",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "MENSUAL",
+    "BIMENSUAL",
+    "TRIMESTRAL"
+   ]
+  },
+  "id": "G226"
+ },
+ {
+  "celda": "G238",
+  "rango": "G238:H238",
+  "fila": 238,
+  "col": 7,
+  "filaFin": 238,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Periodicidad del cronograma de ejecución física (la misma del cronograma financiero).",
+  "columna": "Periodicidad",
+  "fila_texto": "Periodicidad:",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "MENSUAL",
+    "BIMENSUAL",
+    "TRIMESTRAL"
+   ]
+  },
+  "id": "G238"
+ },
+ {
+  "celda": "F243",
+  "rango": "F243",
+  "fila": 243,
+  "col": 6,
+  "filaFin": 243,
+  "colFin": 6,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 1, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 1",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "F243"
+ },
+ {
+  "celda": "G243",
+  "rango": "G243",
+  "fila": 243,
+  "col": 7,
+  "filaFin": 243,
+  "colFin": 7,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 2, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 2",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "G243"
+ },
+ {
+  "celda": "H243",
+  "rango": "H243",
+  "fila": 243,
+  "col": 8,
+  "filaFin": 243,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 3, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 3",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "H243"
+ },
+ {
+  "celda": "I243",
+  "rango": "I243",
+  "fila": 243,
+  "col": 9,
+  "filaFin": 243,
+  "colFin": 9,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 4, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 4",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "I243"
+ },
+ {
+  "celda": "J243",
+  "rango": "J243",
+  "fila": 243,
+  "col": 10,
+  "filaFin": 243,
+  "colFin": 10,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 5, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 5",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "J243"
+ },
+ {
+  "celda": "K243",
+  "rango": "K243",
+  "fila": 243,
+  "col": 11,
+  "filaFin": 243,
+  "colFin": 11,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 6, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 6",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "K243"
+ },
+ {
+  "celda": "L243",
+  "rango": "L243",
+  "fila": 243,
+  "col": 12,
+  "filaFin": 243,
+  "colFin": 12,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 7, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 7",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "L243"
+ },
+ {
+  "celda": "M243",
+  "rango": "M243",
+  "fila": 243,
+  "col": 13,
+  "filaFin": 243,
+  "colFin": 13,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 8, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 8",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "M243"
+ },
+ {
+  "celda": "N243",
+  "rango": "N243",
+  "fila": 243,
+  "col": 14,
+  "filaFin": 243,
+  "colFin": 14,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 9, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 9",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "N243"
+ },
+ {
+  "celda": "O243",
+  "rango": "O243",
+  "fila": 243,
+  "col": 15,
+  "filaFin": 243,
+  "colFin": 15,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 10, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 10",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "O243"
+ },
+ {
+  "celda": "P243",
+  "rango": "P243",
+  "fila": 243,
+  "col": 16,
+  "filaFin": 243,
+  "colFin": 16,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 11, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 11",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "P243"
+ },
+ {
+  "celda": "Q243",
+  "rango": "Q243",
+  "fila": 243,
+  "col": 17,
+  "filaFin": 243,
+  "colFin": 17,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – carretera en el periodo 12, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 12",
+  "fila_texto": "Tramo 01",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "Q243"
+ },
+ {
+  "celda": "F244",
+  "rango": "F244",
+  "fila": 244,
+  "col": 6,
+  "filaFin": 244,
+  "colFin": 6,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 1, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 1",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "F244"
+ },
+ {
+  "celda": "G244",
+  "rango": "G244",
+  "fila": 244,
+  "col": 7,
+  "filaFin": 244,
+  "colFin": 7,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 2, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 2",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "G244"
+ },
+ {
+  "celda": "H244",
+  "rango": "H244",
+  "fila": 244,
+  "col": 8,
+  "filaFin": 244,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 3, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 3",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "H244"
+ },
+ {
+  "celda": "I244",
+  "rango": "I244",
+  "fila": 244,
+  "col": 9,
+  "filaFin": 244,
+  "colFin": 9,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 4, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 4",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "I244"
+ },
+ {
+  "celda": "J244",
+  "rango": "J244",
+  "fila": 244,
+  "col": 10,
+  "filaFin": 244,
+  "colFin": 10,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 5, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 5",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "J244"
+ },
+ {
+  "celda": "K244",
+  "rango": "K244",
+  "fila": 244,
+  "col": 11,
+  "filaFin": 244,
+  "colFin": 11,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 6, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 6",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "K244"
+ },
+ {
+  "celda": "L244",
+  "rango": "L244",
+  "fila": 244,
+  "col": 12,
+  "filaFin": 244,
+  "colFin": 12,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 7, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 7",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "L244"
+ },
+ {
+  "celda": "M244",
+  "rango": "M244",
+  "fila": 244,
+  "col": 13,
+  "filaFin": 244,
+  "colFin": 13,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 8, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 8",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "M244"
+ },
+ {
+  "celda": "N244",
+  "rango": "N244",
+  "fila": 244,
+  "col": 14,
+  "filaFin": 244,
+  "colFin": 14,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 9, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 9",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "N244"
+ },
+ {
+  "celda": "O244",
+  "rango": "O244",
+  "fila": 244,
+  "col": 15,
+  "filaFin": 244,
+  "colFin": 15,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 10, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 10",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "O244"
+ },
+ {
+  "celda": "P244",
+  "rango": "P244",
+  "fila": 244,
+  "col": 16,
+  "filaFin": 244,
+  "colFin": 16,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 11, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 11",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "P244"
+ },
+ {
+  "celda": "Q244",
+  "rango": "Q244",
+  "fila": 244,
+  "col": 17,
+  "filaFin": 244,
+  "colFin": 17,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 01 – puente en el periodo 12, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 12",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "Q244"
+ },
+ {
+  "celda": "F245",
+  "rango": "F245",
+  "fila": 245,
+  "col": 6,
+  "filaFin": 245,
+  "colFin": 6,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 1, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 1",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "F245"
+ },
+ {
+  "celda": "G245",
+  "rango": "G245",
+  "fila": 245,
+  "col": 7,
+  "filaFin": 245,
+  "colFin": 7,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 2, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 2",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "G245"
+ },
+ {
+  "celda": "H245",
+  "rango": "H245",
+  "fila": 245,
+  "col": 8,
+  "filaFin": 245,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 3, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 3",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "H245"
+ },
+ {
+  "celda": "I245",
+  "rango": "I245",
+  "fila": 245,
+  "col": 9,
+  "filaFin": 245,
+  "colFin": 9,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 4, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 4",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "I245"
+ },
+ {
+  "celda": "J245",
+  "rango": "J245",
+  "fila": 245,
+  "col": 10,
+  "filaFin": 245,
+  "colFin": 10,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 5, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 5",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "J245"
+ },
+ {
+  "celda": "K245",
+  "rango": "K245",
+  "fila": 245,
+  "col": 11,
+  "filaFin": 245,
+  "colFin": 11,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 6, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 6",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "K245"
+ },
+ {
+  "celda": "L245",
+  "rango": "L245",
+  "fila": 245,
+  "col": 12,
+  "filaFin": 245,
+  "colFin": 12,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 7, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 7",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "L245"
+ },
+ {
+  "celda": "M245",
+  "rango": "M245",
+  "fila": 245,
+  "col": 13,
+  "filaFin": 245,
+  "colFin": 13,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 8, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 8",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "M245"
+ },
+ {
+  "celda": "N245",
+  "rango": "N245",
+  "fila": 245,
+  "col": 14,
+  "filaFin": 245,
+  "colFin": 14,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 9, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 9",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "N245"
+ },
+ {
+  "celda": "O245",
+  "rango": "O245",
+  "fila": 245,
+  "col": 15,
+  "filaFin": 245,
+  "colFin": 15,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 10, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 10",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "O245"
+ },
+ {
+  "celda": "P245",
+  "rango": "P245",
+  "fila": 245,
+  "col": 16,
+  "filaFin": 245,
+  "colFin": 16,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 11, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 11",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "P245"
+ },
+ {
+  "celda": "Q245",
+  "rango": "Q245",
+  "fila": 245,
+  "col": 17,
+  "filaFin": 245,
+  "colFin": 17,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – carretera en el periodo 12, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 12",
+  "fila_texto": "Tramo 02",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "Q245"
+ },
+ {
+  "celda": "F246",
+  "rango": "F246",
+  "fila": 246,
+  "col": 6,
+  "filaFin": 246,
+  "colFin": 6,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 1, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 1",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "F246"
+ },
+ {
+  "celda": "G246",
+  "rango": "G246",
+  "fila": 246,
+  "col": 7,
+  "filaFin": 246,
+  "colFin": 7,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 2, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 2",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "G246"
+ },
+ {
+  "celda": "H246",
+  "rango": "H246",
+  "fila": 246,
+  "col": 8,
+  "filaFin": 246,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 3, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 3",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "H246"
+ },
+ {
+  "celda": "I246",
+  "rango": "I246",
+  "fila": 246,
+  "col": 9,
+  "filaFin": 246,
+  "colFin": 9,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 4, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 4",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "I246"
+ },
+ {
+  "celda": "J246",
+  "rango": "J246",
+  "fila": 246,
+  "col": 10,
+  "filaFin": 246,
+  "colFin": 10,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 5, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 5",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "J246"
+ },
+ {
+  "celda": "K246",
+  "rango": "K246",
+  "fila": 246,
+  "col": 11,
+  "filaFin": 246,
+  "colFin": 11,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 6, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 6",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "K246"
+ },
+ {
+  "celda": "L246",
+  "rango": "L246",
+  "fila": 246,
+  "col": 12,
+  "filaFin": 246,
+  "colFin": 12,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 7, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 7",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "L246"
+ },
+ {
+  "celda": "M246",
+  "rango": "M246",
+  "fila": 246,
+  "col": 13,
+  "filaFin": 246,
+  "colFin": 13,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 8, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 8",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "M246"
+ },
+ {
+  "celda": "N246",
+  "rango": "N246",
+  "fila": 246,
+  "col": 14,
+  "filaFin": 246,
+  "colFin": 14,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 9, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 9",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "N246"
+ },
+ {
+  "celda": "O246",
+  "rango": "O246",
+  "fila": 246,
+  "col": 15,
+  "filaFin": 246,
+  "colFin": 15,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 10, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 10",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "O246"
+ },
+ {
+  "celda": "P246",
+  "rango": "P246",
+  "fila": 246,
+  "col": 16,
+  "filaFin": 246,
+  "colFin": 16,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 11, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 11",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "P246"
+ },
+ {
+  "celda": "Q246",
+  "rango": "Q246",
+  "fila": 246,
+  "col": 17,
+  "filaFin": 246,
+  "colFin": 17,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 02 – puente en el periodo 12, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 12",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "Q246"
+ },
+ {
+  "celda": "F247",
+  "rango": "F247",
+  "fila": 247,
+  "col": 6,
+  "filaFin": 247,
+  "colFin": 6,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 1, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 1",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "F247"
+ },
+ {
+  "celda": "G247",
+  "rango": "G247",
+  "fila": 247,
+  "col": 7,
+  "filaFin": 247,
+  "colFin": 7,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 2, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 2",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "G247"
+ },
+ {
+  "celda": "H247",
+  "rango": "H247",
+  "fila": 247,
+  "col": 8,
+  "filaFin": 247,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 3, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 3",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "H247"
+ },
+ {
+  "celda": "I247",
+  "rango": "I247",
+  "fila": 247,
+  "col": 9,
+  "filaFin": 247,
+  "colFin": 9,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 4, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 4",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "I247"
+ },
+ {
+  "celda": "J247",
+  "rango": "J247",
+  "fila": 247,
+  "col": 10,
+  "filaFin": 247,
+  "colFin": 10,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 5, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 5",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "J247"
+ },
+ {
+  "celda": "K247",
+  "rango": "K247",
+  "fila": 247,
+  "col": 11,
+  "filaFin": 247,
+  "colFin": 11,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 6, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 6",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "K247"
+ },
+ {
+  "celda": "L247",
+  "rango": "L247",
+  "fila": 247,
+  "col": 12,
+  "filaFin": 247,
+  "colFin": 12,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 7, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 7",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "L247"
+ },
+ {
+  "celda": "M247",
+  "rango": "M247",
+  "fila": 247,
+  "col": 13,
+  "filaFin": 247,
+  "colFin": 13,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 8, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 8",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "M247"
+ },
+ {
+  "celda": "N247",
+  "rango": "N247",
+  "fila": 247,
+  "col": 14,
+  "filaFin": 247,
+  "colFin": 14,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 9, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 9",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "N247"
+ },
+ {
+  "celda": "O247",
+  "rango": "O247",
+  "fila": 247,
+  "col": 15,
+  "filaFin": 247,
+  "colFin": 15,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 10, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 10",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "O247"
+ },
+ {
+  "celda": "P247",
+  "rango": "P247",
+  "fila": 247,
+  "col": 16,
+  "filaFin": 247,
+  "colFin": 16,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 11, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 11",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "P247"
+ },
+ {
+  "celda": "Q247",
+  "rango": "Q247",
+  "fila": 247,
+  "col": 17,
+  "filaFin": 247,
+  "colFin": 17,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – carretera en el periodo 12, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 12",
+  "fila_texto": "Tramo 03",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "Q247"
+ },
+ {
+  "celda": "F248",
+  "rango": "F248",
+  "fila": 248,
+  "col": 6,
+  "filaFin": 248,
+  "colFin": 6,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 1, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 1",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "F248"
+ },
+ {
+  "celda": "G248",
+  "rango": "G248",
+  "fila": 248,
+  "col": 7,
+  "filaFin": 248,
+  "colFin": 7,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 2, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 2",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "G248"
+ },
+ {
+  "celda": "H248",
+  "rango": "H248",
+  "fila": 248,
+  "col": 8,
+  "filaFin": 248,
+  "colFin": 8,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 3, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 3",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "H248"
+ },
+ {
+  "celda": "I248",
+  "rango": "I248",
+  "fila": 248,
+  "col": 9,
+  "filaFin": 248,
+  "colFin": 9,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 4, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 4",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "I248"
+ },
+ {
+  "celda": "J248",
+  "rango": "J248",
+  "fila": 248,
+  "col": 10,
+  "filaFin": 248,
+  "colFin": 10,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 5, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 5",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "J248"
+ },
+ {
+  "celda": "K248",
+  "rango": "K248",
+  "fila": 248,
+  "col": 11,
+  "filaFin": 248,
+  "colFin": 11,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 6, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 6",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "K248"
+ },
+ {
+  "celda": "L248",
+  "rango": "L248",
+  "fila": 248,
+  "col": 12,
+  "filaFin": 248,
+  "colFin": 12,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 7, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 7",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "L248"
+ },
+ {
+  "celda": "M248",
+  "rango": "M248",
+  "fila": 248,
+  "col": 13,
+  "filaFin": 248,
+  "colFin": 13,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 8, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 8",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "M248"
+ },
+ {
+  "celda": "N248",
+  "rango": "N248",
+  "fila": 248,
+  "col": 14,
+  "filaFin": 248,
+  "colFin": 14,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 9, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 9",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "N248"
+ },
+ {
+  "celda": "O248",
+  "rango": "O248",
+  "fila": 248,
+  "col": 15,
+  "filaFin": 248,
+  "colFin": 15,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 10, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 10",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "O248"
+ },
+ {
+  "celda": "P248",
+  "rango": "P248",
+  "fila": 248,
+  "col": 16,
+  "filaFin": 248,
+  "colFin": 16,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 11, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 11",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "P248"
+ },
+ {
+  "celda": "Q248",
+  "rango": "Q248",
+  "fila": 248,
+  "col": 17,
+  "filaFin": 248,
+  "colFin": 17,
+  "seccion": "15.3",
+  "etiqueta": "Avance físico de Tramo 03 – puente en el periodo 12, como fracción de su meta (0.25 = 25 %; cada fila suma 1 = 100 %).",
+  "columna": "Periodo 12",
+  "fila_texto": "Puente",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número entre 0 y 1"
+  },
+  "id": "Q248"
+ },
+ {
+  "celda": "D272",
+  "rango": "D272:E273",
+  "fila": 272,
+  "col": 4,
+  "filaFin": 273,
+  "colFin": 5,
+  "seccion": "16",
+  "etiqueta": "Metodología de evaluación social (Costo/Eficiencia si el IMDA con proyecto al año 0 es ≤ 200 veh/día; Beneficio/Costo si es mayor).",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Beneficio/Costo",
+    "Costo/Eficiencia"
+   ]
+  },
+  "id": "D272"
+ },
+ {
+  "celda": "H283",
+  "rango": "H283:I283",
+  "fila": 283,
+  "col": 8,
+  "filaFin": 283,
+  "colFin": 9,
+  "seccion": "17",
+  "etiqueta": "Línea de corte de la alternativa 2 (S/ por km a precios sociales, hoja D2 según la región, el IMDA y la solución técnica de la alternativa 2).",
+  "columna": "Alternativa 2",
+  "fila_texto": "Línea de Corte",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H283"
+ },
+ {
+  "celda": "B290",
+  "rango": "B290:M290",
+  "fila": 290,
+  "col": 2,
+  "filaFin": 290,
+  "colFin": 13,
+  "seccion": "18.1",
+  "etiqueta": "Responsable de la operación y mantenimiento del proyecto (entidad y código SIAF) y explicación.",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B290"
+ },
+ {
+  "celda": "B293",
+  "rango": "B293:C293",
+  "fila": 293,
+  "col": 2,
+  "filaFin": 293,
+  "colFin": 3,
+  "seccion": "18.2",
+  "etiqueta": "¿Es la Unidad Ejecutora de Inversiones la responsable de la operación y mantenimiento? (SÍ, NO o PARCIALMENTE).",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "SÍ",
+    "NO",
+    "PARCIALMENTE"
+   ]
+  },
+  "id": "B293"
+ },
+ {
+  "celda": "B297",
+  "rango": "B297:C297",
+  "fila": 297,
+  "col": 2,
+  "filaFin": 297,
+  "colFin": 3,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 1: documento.",
+  "columna": "documento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B297"
+ },
+ {
+  "celda": "D297",
+  "rango": "D297:E297",
+  "fila": 297,
+  "col": 4,
+  "filaFin": 297,
+  "colFin": 5,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 1: entidad / organización.",
+  "columna": "entidad / organización",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D297"
+ },
+ {
+  "celda": "F297",
+  "rango": "F297:M297",
+  "fila": 297,
+  "col": 6,
+  "filaFin": 297,
+  "colFin": 13,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 1: compromiso.",
+  "columna": "compromiso",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F297"
+ },
+ {
+  "celda": "B298",
+  "rango": "B298:C298",
+  "fila": 298,
+  "col": 2,
+  "filaFin": 298,
+  "colFin": 3,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 2: documento.",
+  "columna": "documento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B298"
+ },
+ {
+  "celda": "D298",
+  "rango": "D298:E298",
+  "fila": 298,
+  "col": 4,
+  "filaFin": 298,
+  "colFin": 5,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 2: entidad / organización.",
+  "columna": "entidad / organización",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D298"
+ },
+ {
+  "celda": "F298",
+  "rango": "F298:M298",
+  "fila": 298,
+  "col": 6,
+  "filaFin": 298,
+  "colFin": 13,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 2: compromiso.",
+  "columna": "compromiso",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F298"
+ },
+ {
+  "celda": "B299",
+  "rango": "B299:C299",
+  "fila": 299,
+  "col": 2,
+  "filaFin": 299,
+  "colFin": 3,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 3: documento.",
+  "columna": "documento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B299"
+ },
+ {
+  "celda": "D299",
+  "rango": "D299:E299",
+  "fila": 299,
+  "col": 4,
+  "filaFin": 299,
+  "colFin": 5,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 3: entidad / organización.",
+  "columna": "entidad / organización",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D299"
+ },
+ {
+  "celda": "F299",
+  "rango": "F299:M299",
+  "fila": 299,
+  "col": 6,
+  "filaFin": 299,
+  "colFin": 13,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 3: compromiso.",
+  "columna": "compromiso",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F299"
+ },
+ {
+  "celda": "B300",
+  "rango": "B300:C300",
+  "fila": 300,
+  "col": 2,
+  "filaFin": 300,
+  "colFin": 3,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 4: documento.",
+  "columna": "documento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B300"
+ },
+ {
+  "celda": "D300",
+  "rango": "D300:E300",
+  "fila": 300,
+  "col": 4,
+  "filaFin": 300,
+  "colFin": 5,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 4: entidad / organización.",
+  "columna": "entidad / organización",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D300"
+ },
+ {
+  "celda": "F300",
+  "rango": "F300:M300",
+  "fila": 300,
+  "col": 6,
+  "filaFin": 300,
+  "colFin": 13,
+  "seccion": "18.2",
+  "etiqueta": "Documento de compromiso de operación y mantenimiento 4: compromiso.",
+  "columna": "compromiso",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F300"
+ },
+ {
+  "celda": "B304",
+  "rango": "B304:C304",
+  "fila": 304,
+  "col": 2,
+  "filaFin": 304,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "¿El área donde se ubica el proyecto ha sido afectada por algún desastre? (SÍ, NO o PARCIALMENTE).",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "SÍ",
+    "NO",
+    "PARCIALMENTE"
+   ]
+  },
+  "id": "B304"
+ },
+ {
+  "celda": "C309",
+  "rango": "C309",
+  "fila": 309,
+  "col": 3,
+  "filaFin": 309,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sismos»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Sismos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C309"
+ },
+ {
+  "celda": "D309",
+  "rango": "D309",
+  "fila": 309,
+  "col": 4,
+  "filaFin": 309,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sismos»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Sismos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D309"
+ },
+ {
+  "celda": "E309",
+  "rango": "E309",
+  "fila": 309,
+  "col": 5,
+  "filaFin": 309,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sismos»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Sismos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E309"
+ },
+ {
+  "celda": "F309",
+  "rango": "F309:L309",
+  "fila": 309,
+  "col": 6,
+  "filaFin": 309,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sismos»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Sismos",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F309"
+ },
+ {
+  "celda": "C310",
+  "rango": "C310",
+  "fila": 310,
+  "col": 3,
+  "filaFin": 310,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Tsunamis»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Tsunamis",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C310"
+ },
+ {
+  "celda": "D310",
+  "rango": "D310",
+  "fila": 310,
+  "col": 4,
+  "filaFin": 310,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Tsunamis»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Tsunamis",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D310"
+ },
+ {
+  "celda": "E310",
+  "rango": "E310",
+  "fila": 310,
+  "col": 5,
+  "filaFin": 310,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Tsunamis»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Tsunamis",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E310"
+ },
+ {
+  "celda": "F310",
+  "rango": "F310:L310",
+  "fila": 310,
+  "col": 6,
+  "filaFin": 310,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Tsunamis»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Tsunamis",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F310"
+ },
+ {
+  "celda": "C311",
+  "rango": "C311",
+  "fila": 311,
+  "col": 3,
+  "filaFin": 311,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Heladas»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Heladas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C311"
+ },
+ {
+  "celda": "D311",
+  "rango": "D311",
+  "fila": 311,
+  "col": 4,
+  "filaFin": 311,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Heladas»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Heladas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D311"
+ },
+ {
+  "celda": "E311",
+  "rango": "E311",
+  "fila": 311,
+  "col": 5,
+  "filaFin": 311,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Heladas»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Heladas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E311"
+ },
+ {
+  "celda": "F311",
+  "rango": "F311:L311",
+  "fila": 311,
+  "col": 6,
+  "filaFin": 311,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Heladas»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Heladas",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F311"
+ },
+ {
+  "celda": "C312",
+  "rango": "C312",
+  "fila": 312,
+  "col": 3,
+  "filaFin": 312,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Friajes»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Friajes",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C312"
+ },
+ {
+  "celda": "D312",
+  "rango": "D312",
+  "fila": 312,
+  "col": 4,
+  "filaFin": 312,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Friajes»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Friajes",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D312"
+ },
+ {
+  "celda": "E312",
+  "rango": "E312",
+  "fila": 312,
+  "col": 5,
+  "filaFin": 312,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Friajes»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Friajes",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E312"
+ },
+ {
+  "celda": "F312",
+  "rango": "F312:L312",
+  "fila": 312,
+  "col": 6,
+  "filaFin": 312,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Friajes»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Friajes",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F312"
+ },
+ {
+  "celda": "C313",
+  "rango": "C313",
+  "fila": 313,
+  "col": 3,
+  "filaFin": 313,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Erupciones Volcánicas»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Erupciones Volcánicas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C313"
+ },
+ {
+  "celda": "D313",
+  "rango": "D313",
+  "fila": 313,
+  "col": 4,
+  "filaFin": 313,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Erupciones Volcánicas»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Erupciones Volcánicas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D313"
+ },
+ {
+  "celda": "E313",
+  "rango": "E313",
+  "fila": 313,
+  "col": 5,
+  "filaFin": 313,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Erupciones Volcánicas»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Erupciones Volcánicas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E313"
+ },
+ {
+  "celda": "F313",
+  "rango": "F313:L313",
+  "fila": 313,
+  "col": 6,
+  "filaFin": 313,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Erupciones Volcánicas»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Erupciones Volcánicas",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F313"
+ },
+ {
+  "celda": "C314",
+  "rango": "C314",
+  "fila": 314,
+  "col": 3,
+  "filaFin": 314,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sequías»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Sequías",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C314"
+ },
+ {
+  "celda": "D314",
+  "rango": "D314",
+  "fila": 314,
+  "col": 4,
+  "filaFin": 314,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sequías»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Sequías",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D314"
+ },
+ {
+  "celda": "E314",
+  "rango": "E314",
+  "fila": 314,
+  "col": 5,
+  "filaFin": 314,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sequías»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Sequías",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E314"
+ },
+ {
+  "celda": "F314",
+  "rango": "F314:L314",
+  "fila": 314,
+  "col": 6,
+  "filaFin": 314,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Sequías»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Sequías",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F314"
+ },
+ {
+  "celda": "C315",
+  "rango": "C315",
+  "fila": 315,
+  "col": 3,
+  "filaFin": 315,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Granizadas»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Granizadas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C315"
+ },
+ {
+  "celda": "D315",
+  "rango": "D315",
+  "fila": 315,
+  "col": 4,
+  "filaFin": 315,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Granizadas»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Granizadas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D315"
+ },
+ {
+  "celda": "E315",
+  "rango": "E315",
+  "fila": 315,
+  "col": 5,
+  "filaFin": 315,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Granizadas»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Granizadas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E315"
+ },
+ {
+  "celda": "F315",
+  "rango": "F315:L315",
+  "fila": 315,
+  "col": 6,
+  "filaFin": 315,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Granizadas»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Granizadas",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F315"
+ },
+ {
+  "celda": "C316",
+  "rango": "C316",
+  "fila": 316,
+  "col": 3,
+  "filaFin": 316,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Lluvias intensas»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Lluvias intensas.",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C316"
+ },
+ {
+  "celda": "D316",
+  "rango": "D316",
+  "fila": 316,
+  "col": 4,
+  "filaFin": 316,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Lluvias intensas»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Lluvias intensas.",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D316"
+ },
+ {
+  "celda": "E316",
+  "rango": "E316",
+  "fila": 316,
+  "col": 5,
+  "filaFin": 316,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Lluvias intensas»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Lluvias intensas.",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E316"
+ },
+ {
+  "celda": "F316",
+  "rango": "F316:L316",
+  "fila": 316,
+  "col": 6,
+  "filaFin": 316,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Lluvias intensas»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Lluvias intensas.",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F316"
+ },
+ {
+  "celda": "C317",
+  "rango": "C317",
+  "fila": 317,
+  "col": 3,
+  "filaFin": 317,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Avalanchas»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Avalanchas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C317"
+ },
+ {
+  "celda": "D317",
+  "rango": "D317",
+  "fila": 317,
+  "col": 4,
+  "filaFin": 317,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Avalanchas»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Avalanchas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D317"
+ },
+ {
+  "celda": "E317",
+  "rango": "E317",
+  "fila": 317,
+  "col": 5,
+  "filaFin": 317,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Avalanchas»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Avalanchas",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E317"
+ },
+ {
+  "celda": "F317",
+  "rango": "F317:L317",
+  "fila": 317,
+  "col": 6,
+  "filaFin": 317,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Avalanchas»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Avalanchas",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F317"
+ },
+ {
+  "celda": "C318",
+  "rango": "C318",
+  "fila": 318,
+  "col": 3,
+  "filaFin": 318,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Flujos de lodo (Huaicos)»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Flujos de lodo (Huaicos)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C318"
+ },
+ {
+  "celda": "D318",
+  "rango": "D318",
+  "fila": 318,
+  "col": 4,
+  "filaFin": 318,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Flujos de lodo (Huaicos)»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Flujos de lodo (Huaicos)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D318"
+ },
+ {
+  "celda": "E318",
+  "rango": "E318",
+  "fila": 318,
+  "col": 5,
+  "filaFin": 318,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Flujos de lodo (Huaicos)»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Flujos de lodo (Huaicos)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E318"
+ },
+ {
+  "celda": "F318",
+  "rango": "F318:L318",
+  "fila": 318,
+  "col": 6,
+  "filaFin": 318,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Flujos de lodo (Huaicos)»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Flujos de lodo (Huaicos)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F318"
+ },
+ {
+  "celda": "C319",
+  "rango": "C319",
+  "fila": 319,
+  "col": 3,
+  "filaFin": 319,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Deslizamientos»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Deslizamientos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C319"
+ },
+ {
+  "celda": "D319",
+  "rango": "D319",
+  "fila": 319,
+  "col": 4,
+  "filaFin": 319,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Deslizamientos»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Deslizamientos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D319"
+ },
+ {
+  "celda": "E319",
+  "rango": "E319",
+  "fila": 319,
+  "col": 5,
+  "filaFin": 319,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Deslizamientos»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Deslizamientos",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E319"
+ },
+ {
+  "celda": "F319",
+  "rango": "F319:L319",
+  "fila": 319,
+  "col": 6,
+  "filaFin": 319,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Deslizamientos»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Deslizamientos",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F319"
+ },
+ {
+  "celda": "C320",
+  "rango": "C320",
+  "fila": 320,
+  "col": 3,
+  "filaFin": 320,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Inundaciones»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Inundaciones",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C320"
+ },
+ {
+  "celda": "D320",
+  "rango": "D320",
+  "fila": 320,
+  "col": 4,
+  "filaFin": 320,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Inundaciones»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Inundaciones",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D320"
+ },
+ {
+  "celda": "E320",
+  "rango": "E320",
+  "fila": 320,
+  "col": 5,
+  "filaFin": 320,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Inundaciones»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Inundaciones",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E320"
+ },
+ {
+  "celda": "F320",
+  "rango": "F320:L320",
+  "fila": 320,
+  "col": 6,
+  "filaFin": 320,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Inundaciones»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Inundaciones",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F320"
+ },
+ {
+  "celda": "C321",
+  "rango": "C321",
+  "fila": 321,
+  "col": 3,
+  "filaFin": 321,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Vientos fuertes»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Vientos fuertes",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C321"
+ },
+ {
+  "celda": "D321",
+  "rango": "D321",
+  "fila": 321,
+  "col": 4,
+  "filaFin": 321,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Vientos fuertes»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Vientos fuertes",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D321"
+ },
+ {
+  "celda": "E321",
+  "rango": "E321",
+  "fila": 321,
+  "col": 5,
+  "filaFin": 321,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Vientos fuertes»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Vientos fuertes",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E321"
+ },
+ {
+  "celda": "F321",
+  "rango": "F321:L321",
+  "fila": 321,
+  "col": 6,
+  "filaFin": 321,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Vientos fuertes»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Vientos fuertes",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F321"
+ },
+ {
+  "celda": "C322",
+  "rango": "C322",
+  "fila": 322,
+  "col": 3,
+  "filaFin": 322,
+  "colFin": 3,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Otros (Especificar)»: ocurrencia (SI o NO).",
+  "columna": "ocurrencia (SI o NO)",
+  "fila_texto": "Otros (Especificar):",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "NO",
+    "SI"
+   ]
+  },
+  "id": "C322"
+ },
+ {
+  "celda": "D322",
+  "rango": "D322",
+  "fila": 322,
+  "col": 4,
+  "filaFin": 322,
+  "colFin": 4,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Otros (Especificar)»: nivel.",
+  "columna": "nivel",
+  "fila_texto": "Otros (Especificar):",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alto"
+   ]
+  },
+  "id": "D322"
+ },
+ {
+  "celda": "E322",
+  "rango": "E322",
+  "fila": 322,
+  "col": 5,
+  "filaFin": 322,
+  "colFin": 5,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Otros (Especificar)»: probabilidad de ocurrencia.",
+  "columna": "probabilidad de ocurrencia",
+  "fila_texto": "Otros (Especificar):",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Bajo",
+    "Medio",
+    "Alta",
+    "Muy Alta"
+   ]
+  },
+  "id": "E322"
+ },
+ {
+  "celda": "F322",
+  "rango": "F322:L322",
+  "fila": 322,
+  "col": 6,
+  "filaFin": 322,
+  "colFin": 12,
+  "seccion": "18.3",
+  "etiqueta": "Peligro «Otros (Especificar)»: medida de reducción de riesgo en el contexto de cambio climático.",
+  "columna": "medida de reducción de riesgo en el contexto de cambio climático",
+  "fila_texto": "Otros (Especificar):",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "F322"
+ },
+ {
+  "celda": "G327",
+  "rango": "G327:H327",
+  "fila": 327,
+  "col": 7,
+  "filaFin": 327,
+  "colFin": 8,
+  "seccion": "19",
+  "etiqueta": "Modalidad de ejecución «ADMINISTRACIÓN DIRECTA»: marcar X si es la elegida.",
+  "columna": "Elegir modalidad (X)",
+  "fila_texto": "ADMINISTRACIÓN DIRECTA",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G327"
+ },
+ {
+  "celda": "G328",
+  "rango": "G328:H328",
+  "fila": 328,
+  "col": 7,
+  "filaFin": 328,
+  "colFin": 8,
+  "seccion": "19",
+  "etiqueta": "Modalidad de ejecución «ADMINISTRACIÓN INDIRECTA - POR CONTRATA»: marcar X si es la elegida.",
+  "columna": "Elegir modalidad (X)",
+  "fila_texto": "ADMINISTRACIÓN INDIRECTA - POR CONTRATA",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G328"
+ },
+ {
+  "celda": "G329",
+  "rango": "G329:H329",
+  "fila": 329,
+  "col": 7,
+  "filaFin": 329,
+  "colFin": 8,
+  "seccion": "19",
+  "etiqueta": "Modalidad de ejecución «ADMINISTRACIÓN INDIRECTA - ASOCIACIÓN PÚBLICA PRIVADA (APP)»: marcar X si es la elegida.",
+  "columna": "Elegir modalidad (X)",
+  "fila_texto": "ADMINISTRACIÓN INDIRECTA - ASOCIACIÓN PÚBLICA PRIVADA (APP)",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G329"
+ },
+ {
+  "celda": "G330",
+  "rango": "G330:H330",
+  "fila": 330,
+  "col": 7,
+  "filaFin": 330,
+  "colFin": 8,
+  "seccion": "19",
+  "etiqueta": "Modalidad de ejecución «ADMINISTRACIÓN INDIRECTA - OBRAS POR IMPUESTOS»: marcar X si es la elegida.",
+  "columna": "Elegir modalidad (X)",
+  "fila_texto": "ADMINISTRACIÓN INDIRECTA - OBRAS POR IMPUESTOS",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G330"
+ },
+ {
+  "celda": "G331",
+  "rango": "G331:H331",
+  "fila": 331,
+  "col": 7,
+  "filaFin": 331,
+  "colFin": 8,
+  "seccion": "19",
+  "etiqueta": "Modalidad de ejecución «ADMINISTRACIÓN INDIRECTA - GOBIERNO A GOBIERNO»: marcar X si es la elegida.",
+  "columna": "Elegir modalidad (X)",
+  "fila_texto": "ADMINISTRACIÓN INDIRECTA - GOBIERNO A GOBIERNO",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G331"
+ },
+ {
+  "celda": "G334",
+  "rango": "G334:H334",
+  "fila": 334,
+  "col": 7,
+  "filaFin": 334,
+  "colFin": 8,
+  "seccion": "20",
+  "etiqueta": "Fuente de financiamiento «RECURSOS ORDINARIOS»: marcar X si aplica.",
+  "columna": "",
+  "fila_texto": "RECURSOS ORDINARIOS",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G334"
+ },
+ {
+  "celda": "G335",
+  "rango": "G335:H335",
+  "fila": 335,
+  "col": 7,
+  "filaFin": 335,
+  "colFin": 8,
+  "seccion": "20",
+  "etiqueta": "Fuente de financiamiento «RECURSOS DIRECTAMENTE RECAUDADOS»: marcar X si aplica.",
+  "columna": "",
+  "fila_texto": "RECURSOS DIRECTAMENTE RECAUDADOS",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G335"
+ },
+ {
+  "celda": "G336",
+  "rango": "G336:H336",
+  "fila": 336,
+  "col": 7,
+  "filaFin": 336,
+  "colFin": 8,
+  "seccion": "20",
+  "etiqueta": "Fuente de financiamiento «RECURSOS POR OPERACIONES OFICIALES DE CREDITO»: marcar X si aplica.",
+  "columna": "",
+  "fila_texto": "RECURSOS POR OPERACIONES OFICIALES DE CREDITO",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G336"
+ },
+ {
+  "celda": "G337",
+  "rango": "G337:H337",
+  "fila": 337,
+  "col": 7,
+  "filaFin": 337,
+  "colFin": 8,
+  "seccion": "20",
+  "etiqueta": "Fuente de financiamiento «DONACIONES Y TRANSFERENCIAS»: marcar X si aplica.",
+  "columna": "",
+  "fila_texto": "DONACIONES Y TRANSFERENCIAS",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G337"
+ },
+ {
+  "celda": "G338",
+  "rango": "G338:H338",
+  "fila": 338,
+  "col": 7,
+  "filaFin": 338,
+  "colFin": 8,
+  "seccion": "20",
+  "etiqueta": "Fuente de financiamiento «RECURSOS DETERMINADOS»: marcar X si aplica.",
+  "columna": "",
+  "fila_texto": "RECURSOS DETERMINADOS",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "G338"
+ },
+ {
+  "celda": "H340",
+  "rango": "H340",
+  "fila": 340,
+  "col": 8,
+  "filaFin": 340,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "¿El proyecto cuenta con clasificación ambiental? (SI o NO).",
+  "columna": "El Proyecto cuenta con Clasificación Ambiental",
+  "fila_texto": "21. IMPACTO AMBIENTAL El Proyecto cuenta con Clasificación Ambiental",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "SI",
+    "NO"
+   ]
+  },
+  "id": "H340"
+ },
+ {
+  "celda": "C343",
+  "rango": "C343",
+  "fila": 343,
+  "col": 3,
+  "filaFin": 343,
+  "colFin": 3,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 1: impacto negativo.",
+  "columna": "impacto negativo",
+  "fila_texto": "EJECUCIÓN",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C343"
+ },
+ {
+  "celda": "D343",
+  "rango": "D343",
+  "fila": 343,
+  "col": 4,
+  "filaFin": 343,
+  "colFin": 4,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 1: medida de prevención, control y/o mitigación.",
+  "columna": "medida de prevención, control y/o mitigación",
+  "fila_texto": "EJECUCIÓN",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D343"
+ },
+ {
+  "celda": "E343",
+  "rango": "E343:F343",
+  "fila": 343,
+  "col": 5,
+  "filaFin": 343,
+  "colFin": 6,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 1: medio de verificación del cumplimiento.",
+  "columna": "medio de verificación del cumplimiento",
+  "fila_texto": "EJECUCIÓN",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E343"
+ },
+ {
+  "celda": "G343",
+  "rango": "G343",
+  "fila": 343,
+  "col": 7,
+  "filaFin": 343,
+  "colFin": 7,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 1: frecuencia de ejecución.",
+  "columna": "frecuencia de ejecución",
+  "fila_texto": "EJECUCIÓN",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G343"
+ },
+ {
+  "celda": "H343",
+  "rango": "H343",
+  "fila": 343,
+  "col": 8,
+  "filaFin": 343,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 1: costo (S/).",
+  "columna": "costo (S/)",
+  "fila_texto": "EJECUCIÓN",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H343"
+ },
+ {
+  "celda": "C344",
+  "rango": "C344",
+  "fila": 344,
+  "col": 3,
+  "filaFin": 344,
+  "colFin": 3,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 2: impacto negativo.",
+  "columna": "impacto negativo",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C344"
+ },
+ {
+  "celda": "D344",
+  "rango": "D344",
+  "fila": 344,
+  "col": 4,
+  "filaFin": 344,
+  "colFin": 4,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 2: medida de prevención, control y/o mitigación.",
+  "columna": "medida de prevención, control y/o mitigación",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D344"
+ },
+ {
+  "celda": "E344",
+  "rango": "E344:F344",
+  "fila": 344,
+  "col": 5,
+  "filaFin": 344,
+  "colFin": 6,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 2: medio de verificación del cumplimiento.",
+  "columna": "medio de verificación del cumplimiento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E344"
+ },
+ {
+  "celda": "G344",
+  "rango": "G344",
+  "fila": 344,
+  "col": 7,
+  "filaFin": 344,
+  "colFin": 7,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 2: frecuencia de ejecución.",
+  "columna": "frecuencia de ejecución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G344"
+ },
+ {
+  "celda": "H344",
+  "rango": "H344",
+  "fila": 344,
+  "col": 8,
+  "filaFin": 344,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 2: costo (S/).",
+  "columna": "costo (S/)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H344"
+ },
+ {
+  "celda": "C345",
+  "rango": "C345",
+  "fila": 345,
+  "col": 3,
+  "filaFin": 345,
+  "colFin": 3,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 3: impacto negativo.",
+  "columna": "impacto negativo",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C345"
+ },
+ {
+  "celda": "D345",
+  "rango": "D345",
+  "fila": 345,
+  "col": 4,
+  "filaFin": 345,
+  "colFin": 4,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 3: medida de prevención, control y/o mitigación.",
+  "columna": "medida de prevención, control y/o mitigación",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D345"
+ },
+ {
+  "celda": "E345",
+  "rango": "E345:F345",
+  "fila": 345,
+  "col": 5,
+  "filaFin": 345,
+  "colFin": 6,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 3: medio de verificación del cumplimiento.",
+  "columna": "medio de verificación del cumplimiento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E345"
+ },
+ {
+  "celda": "G345",
+  "rango": "G345",
+  "fila": 345,
+  "col": 7,
+  "filaFin": 345,
+  "colFin": 7,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 3: frecuencia de ejecución.",
+  "columna": "frecuencia de ejecución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G345"
+ },
+ {
+  "celda": "H345",
+  "rango": "H345",
+  "fila": 345,
+  "col": 8,
+  "filaFin": 345,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "Etapa de ejecución, impacto 3: costo (S/).",
+  "columna": "costo (S/)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H345"
+ },
+ {
+  "celda": "C346",
+  "rango": "C346",
+  "fila": 346,
+  "col": 3,
+  "filaFin": 346,
+  "colFin": 3,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 1: impacto negativo.",
+  "columna": "impacto negativo",
+  "fila_texto": "FUNCIONAMIENTO",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C346"
+ },
+ {
+  "celda": "D346",
+  "rango": "D346",
+  "fila": 346,
+  "col": 4,
+  "filaFin": 346,
+  "colFin": 4,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 1: medida de prevención, control y/o mitigación.",
+  "columna": "medida de prevención, control y/o mitigación",
+  "fila_texto": "FUNCIONAMIENTO",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D346"
+ },
+ {
+  "celda": "E346",
+  "rango": "E346:F346",
+  "fila": 346,
+  "col": 5,
+  "filaFin": 346,
+  "colFin": 6,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 1: medio de verificación del cumplimiento.",
+  "columna": "medio de verificación del cumplimiento",
+  "fila_texto": "FUNCIONAMIENTO",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E346"
+ },
+ {
+  "celda": "G346",
+  "rango": "G346",
+  "fila": 346,
+  "col": 7,
+  "filaFin": 346,
+  "colFin": 7,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 1: frecuencia de ejecución.",
+  "columna": "frecuencia de ejecución",
+  "fila_texto": "FUNCIONAMIENTO",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G346"
+ },
+ {
+  "celda": "H346",
+  "rango": "H346",
+  "fila": 346,
+  "col": 8,
+  "filaFin": 346,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 1: costo (S/).",
+  "columna": "costo (S/)",
+  "fila_texto": "FUNCIONAMIENTO",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H346"
+ },
+ {
+  "celda": "C347",
+  "rango": "C347",
+  "fila": 347,
+  "col": 3,
+  "filaFin": 347,
+  "colFin": 3,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 2: impacto negativo.",
+  "columna": "impacto negativo",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C347"
+ },
+ {
+  "celda": "D347",
+  "rango": "D347",
+  "fila": 347,
+  "col": 4,
+  "filaFin": 347,
+  "colFin": 4,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 2: medida de prevención, control y/o mitigación.",
+  "columna": "medida de prevención, control y/o mitigación",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D347"
+ },
+ {
+  "celda": "E347",
+  "rango": "E347:F347",
+  "fila": 347,
+  "col": 5,
+  "filaFin": 347,
+  "colFin": 6,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 2: medio de verificación del cumplimiento.",
+  "columna": "medio de verificación del cumplimiento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E347"
+ },
+ {
+  "celda": "G347",
+  "rango": "G347",
+  "fila": 347,
+  "col": 7,
+  "filaFin": 347,
+  "colFin": 7,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 2: frecuencia de ejecución.",
+  "columna": "frecuencia de ejecución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G347"
+ },
+ {
+  "celda": "H347",
+  "rango": "H347",
+  "fila": 347,
+  "col": 8,
+  "filaFin": 347,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 2: costo (S/).",
+  "columna": "costo (S/)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H347"
+ },
+ {
+  "celda": "C348",
+  "rango": "C348",
+  "fila": 348,
+  "col": 3,
+  "filaFin": 348,
+  "colFin": 3,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 3: impacto negativo.",
+  "columna": "impacto negativo",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "C348"
+ },
+ {
+  "celda": "D348",
+  "rango": "D348",
+  "fila": 348,
+  "col": 4,
+  "filaFin": 348,
+  "colFin": 4,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 3: medida de prevención, control y/o mitigación.",
+  "columna": "medida de prevención, control y/o mitigación",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "D348"
+ },
+ {
+  "celda": "E348",
+  "rango": "E348:F348",
+  "fila": 348,
+  "col": 5,
+  "filaFin": 348,
+  "colFin": 6,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 3: medio de verificación del cumplimiento.",
+  "columna": "medio de verificación del cumplimiento",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "E348"
+ },
+ {
+  "celda": "G348",
+  "rango": "G348",
+  "fila": 348,
+  "col": 7,
+  "filaFin": 348,
+  "colFin": 7,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 3: frecuencia de ejecución.",
+  "columna": "frecuencia de ejecución",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "G348"
+ },
+ {
+  "celda": "H348",
+  "rango": "H348",
+  "fila": 348,
+  "col": 8,
+  "filaFin": 348,
+  "colFin": 8,
+  "seccion": "21",
+  "etiqueta": "Etapa de funcionamiento, impacto 3: costo (S/).",
+  "columna": "costo (S/)",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "H348"
+ },
+ {
+  "celda": "J352",
+  "rango": "J352",
+  "fila": 352,
+  "col": 10,
+  "filaFin": 352,
+  "colFin": 10,
+  "seccion": "22",
+  "etiqueta": "La Unidad Formuladora declara que el proyecto es competencia de su nivel de gobierno: SI (marcar X).",
+  "columna": "SI",
+  "fila_texto": "La Unidad Formuladora declara que el presente proyecto de inversión es competencia de su nivel de Gobierno. SI",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "J352"
+ },
+ {
+  "celda": "L352",
+  "rango": "L352",
+  "fila": 352,
+  "col": 12,
+  "filaFin": 352,
+  "colFin": 12,
+  "seccion": "22",
+  "etiqueta": "La Unidad Formuladora declara que el proyecto NO es competencia de su nivel de gobierno (marcar X; requiere el convenio del texto de abajo).",
+  "columna": "NO",
+  "fila_texto": "La Unidad Formuladora declara que el presente proyecto de inversión es competencia de su nivel de Gobierno. SI NO",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "L352"
+ },
+ {
+  "celda": "B357",
+  "rango": "B357:N358",
+  "fila": 357,
+  "col": 2,
+  "filaFin": 358,
+  "colFin": 14,
+  "seccion": "23",
+  "etiqueta": "Conclusiones y recomendaciones.",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "B357"
+ },
+ {
+  "celda": "D362",
+  "rango": "D362",
+  "fila": 362,
+  "col": 4,
+  "filaFin": 362,
+  "colFin": 4,
+  "seccion": "24",
+  "etiqueta": "Resultado de la formulación y evaluación: VIABLE (marcar X).",
+  "columna": "VIABLE",
+  "fila_texto": "VIABLE :",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "D362"
+ },
+ {
+  "celda": "D364",
+  "rango": "D364",
+  "fila": 364,
+  "col": 4,
+  "filaFin": 364,
+  "colFin": 4,
+  "seccion": "24",
+  "etiqueta": "Resultado de la formulación y evaluación: NO VIABLE (marcar X).",
+  "columna": "NO VIABLE",
+  "fila_texto": "NO VIABLE :",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "X",
+    "-"
+   ]
+  },
+  "id": "D364"
+ }
+]

@@ -539,6 +539,45 @@
       "secciones": [
         "1.04"
       ]
+    },
+    {
+      "id": "mtc-formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos de Inversión en Carreteras Interurbanas (libro Excel con macros, V2.0)",
+      "emisor": "MTC – OPMI",
+      "norma": "R.M. N° 936-2023-MTC/01",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/ficha_tecnica/transporte/Ficha_Tecnica_Estandar_carretera_.xls",
+      "archivo": "fuentes/mtc/1_FORMATO_FTE_CARRETERAS_MTC.xlsm",
+      "texto": null,
+      "uso": "El formato oficial (el .xlsm y el .xls que publica el MEF tienen el mismo contenido; copia del .xls en fuentes/mtc/1_FORMATO_FTE_CARRETERAS_MTC.xls). La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-mtc-carreteras/preparar_base.py).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mtc-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos de Inversión en Carreteras Interurbanas (V.2, julio 2023)",
+      "emisor": "MTC – OPMI",
+      "norma": "R.M. N° 936-2023-MTC/01",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/ficha_tecnica/transporte/Instructivo_FTE_para_Carreteras_Interurbana.pdf",
+      "archivo": "fuentes/mtc/2_INSTRUCTIVO_FTE_CARRETERAS_MTC.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_CARRETERAS_MTC.txt",
+      "uso": "Cuándo aplica la FTE (montos máximos por red vial, IMDA y metodología), cómo se llena cada numeral (1 a 26), estudio de tráfico (Anexo 01), reconocimiento de campo (Anexo 02), dimensionamiento (Anexo 03), estructura de presupuesto (Anexo 04), actas (Anexo 05) y apéndices (formatos de campo, puentes, guía de variables, RENAC, perfil del equipo, UP y nombre del proyecto).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mtc-aprobacion-fte",
+      "titulo": "Resolución Ministerial que deroga la R.M. N° 633-2018-MTC/01 y dispone la difusión de la Ficha Técnica Estándar e Instructivo para Carreteras Interurbanas",
+      "emisor": "MTC",
+      "norma": "R.M. N° 936-2023-MTC/01",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/ficha_tecnica/transporte/RM_N_936-2023-MTC.pdf",
+      "archivo": "fuentes/mtc/3_RM_0936-2023-MTC.pdf",
+      "texto": "texto/3_RM_0936-2023-MTC.txt",
+      "uso": "Aprobación (Informe N° 0230-2023-MTC/09.02 de la OPMI) y vigencia de la FTE; deroga la metodología de 2018. El texto sale de la capa OCR del PDF escaneado.",
+      "secciones": [
+        "*"
+      ]
     }
   ],
   "pendientes": [
@@ -566,6 +605,13 @@
         "https://mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/formato/25_FORMATO_SALUD.pdf"
       ],
       "nota": "También: NTS N° 113-MINSA/DGIEM-V.01 consolidada (RM 637-2024/MINSA), RM 391-2020/MINSA (cartera puerta de entrada) y RM 625-2026/MINSA (NTS 249, cartera de servicios)."
+    },
+    {
+      "titulo": "Documentos del sector Transportes que no se bajaron (bajar a mano a fuentes/mtc/)",
+      "urls": [
+        "https://www.mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/RM/27_RM_MTC.pdf"
+      ],
+      "nota": "R.M. N° 921-2023-MTC/01 (indicadores de brecha del sector: porcentaje de la red vial nacional, departamental y vecinal en condiciones inadecuadas) y sus fichas de indicador (Formato 04-A). La FTE usa los nombres de la Tabla 2 de su instructivo."
     }
   ]
 }
