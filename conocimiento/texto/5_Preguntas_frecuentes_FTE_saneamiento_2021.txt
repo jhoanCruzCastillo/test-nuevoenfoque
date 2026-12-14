@@ -1,0 +1,622 @@
+                                         FORMATO: PREGUNTAS FRECUENTES
+    FICHA TÉCNICA ESTÁNDAR PARA LA FORMULACIÓN Y EVALUACIÓN DE PROYECTOS DE
+
+                        INVERSIÓN DE SANEAMIENTO DE AMBITO URBANO Y RURAL
+
+Fecha de Capacitación: 25, 27 y 30 de agosto del 2021
+
+N°  Preguntas frecuentes                               Respuesta
+
+                                             La OPMI del Sector Vivienda, Construcción y Saneamiento, en el marco
+                                             de las funciones que le otorga la normativa del SNPMGI, aprobó la
+                                             actualización de las Fichas Técnicas Estándar (FTE) para la formulación
+                                             y evaluación de proyectos de inversión de saneamiento en el ámbito
+                                             urbano y rural, mediante Informe Técnico N°264-2021//VIVIENDA-
+                                             OGPP-OI del 04/08/2021.
+
+1   ¿Qué norma aprueba  las  Fichas Cabe precisar que, la anterior normativa establecía que, las
+    Técnicas Estándar?                  metodologías específicas eran aprobadas por el Órgano Resolutivo,
+
+                                             para el caso del Sector, mediante una Resolución Ministerial, por lo que,
+
+                                             la versión previa de las Fichas Técnicas Estándar, fueron aprobadas
+
+                                             mediante Resolución Ministerial N° 263-2017-VIVIENDA. Con fecha
+
+                                             20/08/2021, se emitió la Resolución Ministerial N° 253-2021 VIVIENDA,
+
+                                             que dispuso la derogación de la resolución anterior y difundir el uso de
+
+                                             las Fichas Técnicas Estándar actualizadas.
+
+2   ¿Qué sucede con los proyectos de         Para el caso de los contratos suscritos y procedimientos de contratación
+    inversión que tienen contrato con fecha  para la formulación de proyectos de inversión de saneamiento, así como,
+    anterior a la aprobación de la           las acciones de formulación que se hayan iniciado antes del 04/08/2021,
+    actualización de las Fichas Técnicas     pueden continuar con el uso de la versión anterior de las FTE
+    Estándar?, ¿Se debe continuar la         (Resolución Ministerial N° 263-2017-VIVIENDA); sin embargo, las
+    formulación y evaluación con la versión  acciones de formulación que hayan iniciado con fecha posterior al
+    anterior de las Fichas Técnicas?         04/08/2021, deberán hacer uso de las Fichas Técnicas Estándar
+                                             actualizadas.
+
+3   ¿Cuál es la Ficha Técnica a utilizar     Para el ámbito urbano, el rango de aplicación de la FTE, es de montos
+    para la formulación y evaluación de      de inversión menores o iguales a 100,000 UIT; y, para el ámbito rural,
+    proyectos de inversión de                el rango de aplicación de la FTE, es de montos de inversión menores o
+    saneamiento, con montos de inversión     iguales a 15,000 UIT.
+    a precios de mercado menores o           En ese sentido, para proyectos de inversión de saneamiento, con
+    iguales a 750 UIT?                       montos de inversión que sean menores o iguales a 750 UIT,
+                                             corresponde la aplicación de las FTE.
+
+                                             Entre las principales mejoras realizadas a las FTE, se pueden señalar:
+                                             1. Se automatiza la información contenida en los módulos de Aspectos
+
+                                                 Generales, Identificación, Formulación y Evaluación, permitiendo
+                                                 obtener a la Unidad Formuladora (UF) un registro detallado,
+                                                 ordenado, consistente y mucho más ágil respecto a los cálculos y
+                                                 estimaciones que se encuentran predeterminadas en cada módulo;
+                                                 la cual sigue una secuencia lógica para la formulación y evaluación
+                                                 del proyecto de inversión. En conjunto permite optimizar y acortar
+                                                 tiempos en la formulación del proyecto.
+
+                                             2. En la Evaluación Social, para el caso del servicio de agua potable,
+
+                                             dado que los beneficios pueden ser cuantificados y maximizados el
+
+     ¿Cuáles son los principales cambios en  método de evaluación a utilizar es de costo beneficio; ello guardando
+4 la presentan las Fichas Técnica            concordancia con lo señalado en la Guía General para la
+                                             Identificación, Formulación y Evaluación de Proyectos de Inversión.
+     Estándar?
+
+                                             3. La actualización de los costos per cápita máximos de cada servicio
+                                                 (agua potable, alcantarillado sanitario, tratamiento de aguas
+                                                 residuales y disposición sanitaria de excretas), considerando la
+                                                 región natural a la que corresponden. Dichos costos, han sido
+                                                 actualizados por el Sector, considerando los
+                                                 incrementos en los costos de obra, supervisión, expediente técnico y
+                                                 gastos generales a precios del mercado, tomando como referencia la
+                                                 información actualizada de los costos de los expedientes técnicos
+                                                 aprobados, y tiene por objeto orientar a la UF en la estimación de sus
+                                                 costos de inversión por sistemas y estos no estén sobrestimados. No
+                                                 obstante, no restringe los resultados de la evaluación social del
+                                                 proyecto de inversión.
+
+N°  Preguntas frecuentes                                            Respuesta
+
+                                           Se debe definir correctamente el área de influencia, la cual es donde se
+
+                                           encuentra la población afectada por el problema de los servicios de
+
+                                           saneamiento. Si esta localidad o centro poblado está conformada por un
+
+                                           área concentrada (urbana) y además por viviendas dispersas (rural),
+
+5   ¿Un proyecto de inversión puede        quizá el planteamiento de solución sea mixto, es decir, alcantarillado
+    abarcar áreas urbanas y rurales para   sanitario para la zona con viviendas consolidadas y soluciones
+    saneamiento?                           individuales como las UBS para las viviendas dispersas. Pero, si el área
+                                           rural a la que hace mención, es un anexo de la localidad o anexo de un
+
+                                           centro poblado, y, se tiene previsto que sea atendido por una unidad
+
+                                           productora o sistema independiente diferente al que atiende al área
+
+                                           urbana, la formulación se deberá realizar por separado usando la Ficha
+
+                                           Técnica Estándar para el ámbito urbano o rural, según corresponda.
+
+                                           Si la UF no aplica la Ficha Técnica Estándar (FTE) a proyectos
+                                           estandarizados por el Sector, estaría incumpliendo con lo establecido en
+                                           el numeral 23.6 del artículo 23 de la DIRECTIVA N° 001-2019-EF/63.011
+                                           del SNPMGI; siendo su responsabilidad elaborar un PI según la FTE
+                                           aprobada por el Sector.
+
+                                           No esta demás señalar, que en el marco de la normatividad del SNPMGI,
+                                           la OPMI Sectorial realiza la evaluación de calidad de los proyectos de
+                                           inversión que se enmarcan en el ámbito de su responsabilidad funcional,
+                                           que hayan sido declarados viables por los tres niveles de gobierno
+                                           aplicando las metodologías específicas aprobadas por los Sectores.
+
+                                           En tal sentido, de las acciones de evaluación de calidad efectuadas por
+
+                                           la OPMI, se identificó que, se incurren frecuentemente, entre otros, en
+
+                                           los siguientes errores:
+
+                                           - No se utiliza la Ficha Técnica adecuada. Se utilizó una Ficha
+
+                                           Técnica Simplificada o una Ficha Técnica de Mediana y baja
+
+6   ¿Qué sucede si el proyecto no cumple       complejidad, cuando correspondía utilizar las Fichas Técnicas
+    con el uso de las Fichas Técnicas          Estándar aprobadas por el Sector, según los rangos de inversión para
+    Estándar?                                  su aplicación.
+                                           - No se adjunta la FTE utilizada. El registro del proyecto de inversión,
+
+                                           en el aplicativo del Banco de Inversiones (Formato N° 07-A), no
+
+                                           adjunta la FTE actualizada.
+
+                                           - Se adjunta una FTE no legible o con información incompleta. En
+
+                                           el aplicativo del Banco de Inversiones, el Formato N° 07-A registrado,
+
+                                           adjunta una FTE que no puede ser evaluada o que no cuenta con la
+
+                                           información o anexos completos. En otros casos, las FTE adjuntas,
+
+                                           no se encuentran debidamente visadas y firmadas por el responsable
+
+                                           de la UF.
+
+                                           - Se registra información incorrecta en la FTE. La información
+
+                                           registrada en la FTE, no corresponde a lo indicado en el instructivo
+
+                                           de la misma. Asimismo, se visualizan casos, en los que se incurre en
+
+                                           error al asociar el indicador de cierre de brecha y calcular el valor de
+
+                                           su contribución.
+
+                                           Se recomienda a la UF, tener en cuenta estos aspectos a fin de hacer
+                                           un uso adecuado de la FTE de Saneamiento y cumplir con lo establecido
+                                           con DIRECTIVA N° 001-2019-EF/63.011.
+                                           Sí, es posible. Para tal efecto, la situación en la que se encuentran las
+                                           capacidades del operador, debe ser una de las causas que contribuyen
+                                           al problema, siendo concordarte con lo descrito en el diagnóstico.
+
+                                           La situación de la Gestión de los Servicios de Saneamiento, se tratan en
+
+7   ¿Se podría contemplar en el proyecto   la sección correspondiente al diagnóstico, en el módulo de identificación
+    de inversión un componente de          de la FTE. En dicha sección se identifica al operador del servicio y sus
+    capacitación, asistencia técnica e     características actuales para brindar una adecuada operación y
+    implementación (infraestructura y      mantenimiento del servicio, analizando si el operador cuenta con
+    equipos), para operadores rurales del  personal capacitado, materiales y equipos adecuados para brindar el
+    sistema agua?                          mantenimiento preventivo y correctivo de los sistemas. Luego de
+                                           describir esta situación, de ser negativa, se plasma en el planteamiento
+
+                                           del problema, como una de las causas que contribuyen a agudizar la
+
+                                           situación negativa de los servicios de saneamiento. Esto permitirá
+
+                                           plantear acciones relacionadas a un componente de capacitación y
+
+                                           asistencia técnica de los operadores rurales.
+
+8   ¿En qué casos se puede presentar una En general, siempre se debe intentar explorar varias alternativas para
+
+    sola alternativa de solución?          encontrar la mejor solución. No se debe direccionar el proyecto de
+
+                                           inversión a una alternativa única, por ahorrar tiempo y/o recursos en la
+
+N°  Preguntas frecuentes                                           Respuesta
+
+                                           fase de formulación, si hacemos esto es posible que se esté despreciado
+
+                                           alguna alternativa de solución mucho más eficiente que la
+
+                                           preseleccionada.
+
+                                           Sin perjuicio de lo anterior, se presentan algunos ejemplos en los que se
+                                           puede considerar una sola alternativa:
+
+                                            Para el sistema de agua potable, como parte del diagnóstico se
+                                               identifican las diferentes fuentes hídricas disponibles en el área de
+                                               estudio, las cuales van a abastecer y cubrir posiblemente la demanda
+                                               de la población. Tener varias fuentes permite plantear más de una
+                                               alternativa de solución que se basan en diferentes sistemas. Si sólo
+                                               existe una única fuente de agua o limitadas fuentes, que no nos
+                                               permitan plantear o explorar otros sistemas, entonces se podrá
+                                               justificar la alternativa única para este caso.
+
+                                            Si se tiene un reservorio o planta de tratamiento de agua potable
+                                               ubicado en un terreno o sector de alto riesgo, una primera alternativa
+                                               podría ser mantenerlo en ese lugar, aplicando las medidas de gestión
+                                               de riesgo correspondiente. Una segunda alternativa que se podría
+                                               explorar sería buscar otros terrenos disponibles ubicados en zonas
+                                               de bajo riesgo, donde se pueda construir una nueva infraestructura.
+                                               Si no se pudieran tener otros terrenos donde ubicar estos
+                                               componentes que cambien la estructura o diseño del sistema,
+                                               entonces se justificará la alternativa única.
+
+                                            De manera similar a los casos anteriores, puede pasar con los otros
+                                               sistemas, si se tiene más de una opción del cuerpo receptor de agua,
+                                               donde puedan terminar las aguas tratadas, se podrá plantear más de
+                                               una alternativa para la ubicación de la planta de tratamiento de aguas
+                                               residuales, en caso contrario, se justificará la alternativa única.
+
+                                           Los estudios y trabajos de campo que se deben realizar para la
+                                           elaboración de la Ficha Técnica Estándar son:
+
+    ¿Qué estudios de campo son - Reporte de aforos de las fuentes de agua.
+
+9   indispensables como sustento para la - Topografía preliminar.
+    elaboración de la Ficha Técnica - Descripción preliminar del tipo de suelo.
+
+    Estándar?                              - Test de percolación.
+
+                                           - Análisis físico, químico y bacteriológico de la fuente de agua.
+
+                                           - Estudio Hidrológico en caso el proyecto se encuentre en zona
+
+                                           inundable.
+
+                                           - Otros,
+
+                                           En la Ficha Técnica Estándar para la formulación y evaluación de
+
+                                           proyectos de inversión de saneamiento rural, se está incluyendo la
+
+    ¿Por qué en Centros Poblados rurales estimación de la demanda de alcantarillado y de tratamiento de aguas
+
+10  con poblaciones menores de 2,000       residuales. No obstante, la inclusión de un servicio de alcantarillado en
+    habitantes no se puede intervenir con  un ámbito rural deberá ser debidamente sustentado técnica y
+
+    el sistema de alcantarillado?          económicamente por el proyectista o el consultor; además, la entidad
+
+                                           deberá garantizar la sostenibilidad, tanto del servicio de alcantarillado
+
+                                           como del servicio de tratamiento de aguas residuales.
+
+                                           Para el ámbito rural, las dotaciones están establecidas en la R.M. N°
+                                           192-2018-VIVIENDA. Dicha dotación dependerá del tipo de opción
+                                           tecnológica que sea considerada para la vivienda (UBS con arrastre
+                                           hidráulico o UBS sin arrastre hidráulico) y de la región donde se
+                                           encuentre (Costa, Sierra o Selva). En dicha R.M. también se encuentran
+                                           establecidas las dotaciones para centros educativos.
+
+                                           Para el ámbito urbano se puede emplear los consumos unitarios de
+
+    ¿Cuál es la dotación de agua para uso sectores que tengan micro medición y cuenten con un servicio continuo.
+
+    doméstico, instituciones y uso También se pueden considerar registros de consumos obtenidos con
+
+11 comercial? y ¿Qué tipo de viviendas se medidores testigo. En caso que no se cuente con este tipo de
+
+    deben considerar?                      información en el área de influencia del proyecto, puede utilizarse dicha
+
+                                           información de sectores de otras localidades de similares características
+
+                                           a la zona de estudio. Como opción final pueden utilizarse las dotaciones
+
+                                           establecidas en el Reglamento Nacional de Edificaciones.
+
+N°  Preguntas frecuentes                                             Respuesta
+
+                                            No son estandarizados, los costos unitarios que se registran en las
+
+                                            Fichas Técnicas Estándar deben estar actualizados (costos vigentes).
+
+                                            Las fuentes de información de donde se obtienen los precios unitarios
+
+    ¿Los costos que se registraran en las   pueden ser:
+    fichas técnicas estándar son costos
+12  estandarizados?                           Expedientes técnicos aprobados actualizados o proyectos en
+                                              ejecución por la UE.
+                                              Disponibilidad por parte del consultor de una base de costos unitarios
+
+                                              actualizados.
+
+                                             Revistas especializadas en construcción.
+
+                                             Cotizaciones.
+
+      ¿Es necesario el saneamiento físico   Tal como establece la Directiva del SNPMGI en su artículo 24, en la Fase
+13 legal en la formulación y evaluación     de Formulación, se debe verificar y prever que se cuente con el
+                                            saneamiento físico legal, los arreglos institucionales o la disponibilidad
+      del proyecto de inversión?            física de predios, según corresponda. En la FTE como documento
+                                            mínimo a adjuntar, se debe considerar el Acta de Asamblea General de
+                                            Disponibilidad de Terrenos.
+
+                                            El Sector ha determinado costos per cápita máximos a precios de
+
+                                            mercado, los cuales sirven para orientar a la Unidad Formuladora al
+
+                                            momento de determinar sus costos de inversión por sistemas, y no sobre
+
+14  ¿El Sector ha determinado líneas de     estimar dicha inversión. No obstante, no restringe los resultados de la
+    corte social para proyectos de          evaluación social del proyecto.
+    saneamiento en el ámbito urbano y
+    rural?                                  Respecto a la línea de corte social, la cual se utilizaría en la evaluación
+                                            social de proyecto de inversión para ser comparado con el resultado del
+
+                                            Índice Costo Efectividad (ICE); dicho parámetro aún no está incorporado
+
+                                            en la FTE. Sin embargo, el Sector tiene previsto elaborarlo y una vez
+
+                                            aprobado será incorporado en la evaluación social de la FTE.
+
+    La mayoría de alternativas
+
+    consideradas para las fichas técnicas,
+
+15  apuestan por tanques Imhoff para        Se pueden utilizar filtros percoladores, humedales, biodigestores; pero,
+    lugares de poca población y con         se estas alternativas dependerán del nivel freático, temperatura y
+    espacios reducidos. ¿Existen otras      disponibilidad de terreno.
+    alternativas a desarrollar para la
+
+    construcción de plantas de tratamiento
+
+    de desagües en este tipo de zonas?
+
+    ¿Qué se debe hacer cuando una red Se debe gestionar que, mediante trato directo, el propietario transfiera
+
+16 matriz de desagüe pasa por un terreno su propiedad para el proyecto, previo pago de la tasación del predio, o
+
+    privado?                                reubicar la red matriz.
+
+                                                             A pesar de que existan tipos de tecnologías "económicas en operación
+      De acuerdo al avance de la tecnología, y mantenimiento", lo importante es la sostenibilidad del proyecto en
+      ¿Qué tecnología recomiendan para el función a la tarifa que cobre el operador y a la capacidad de pago del
+17 tratamiento de aguas residuales, de tal usuario. Como ejemplo de tecnologías "económicas" se pueden
+      forma que permita manejar adecuados mencionar las lagunas de estabilización (más económicas), tanques
+      costos de operación y mantenimiento? Imhoff, filtros percoladores, humedales, biodigestores, considerando
+
+                                                             siempre el nivel freático y temperatura.
+
+                                            La tecnología de tanque séptico mejorado (Hanging Bio Contactor), es
+
+                                            una sola unidad con tres compartimientos en un medio biológico aerobio
+
+                                            y anaerobio, con un proceso de tratamiento primario (medio de contacto
+
+                                            fijo), secundario (sedimentador) y terciario (filtración convencional). La
+
+                                            base de la tecnología, es el crecimiento de la población microbiana
+
+                                            adherida al medio de contacto fijo con hilos de polipropileno trenzado de
+
+    ¿Qué alternativas existen para alta adhesión proporcionan una elevada área de contacto y protección a
+
+18 tratamiento de aguas residuales en los microorganismos responsables de la purificación de las aguas
+
+    zona rural, aparte de tanque séptico, residuales, para generar un agua tratada de calidad. El efluente derivado
+
+    tanque Imhoff y biodigestor?            a la cámara de desinfección, será tratado mediante pastillas de
+
+                                            hipoclorito de calcio al 70% para que cumpla con la normativa del D.S.
+
+                                            N° 003-2010-MINAM. (Se fabrican para una vivienda 1,300 lts), y la
+
+                                            disposición final de los efluentes se deben utilizar de acuerdo al tipo de
+
+                                            terreno (percolación), o riego de plantas de tallo alto, dado que el
+
+                                            efluente no contamina. Es una tecnología 100% biológica, y asegura una
+
+                                            larga vida útil.
+
+N°  Preguntas frecuentes                                       Respuesta
+
+                                           Adicionalmente, a lo estipulado en la R.M. N° 192-2018/VIVIENDA las
+                                           alternativas de tratamiento serán las indicadas por el Reglamento
+                                           Nacional de Edificaciones capitulo OS.090 Plantas de tratamiento de
+                                           aguas residuales y por el Decreto de Urgencia N° 011-2020
+                                           (Disposiciones Complementarias Finales, Trigésima. Innovación
+                                           tecnológica en tratamiento). Lo antes señalado, podrá plantearse como
+                                           alternativa de solución cuando contemple la evaluación de la
+                                           sostenibilidad (análisis técnico, económico y de la gestión del servicio)
+                                           de los servicios de saneamiento).
+
+                                                             De acuerdo al inciso 19.2.1 del numeral 19.2 del Artículo 19) del
+                                                             Reglamento del SNPMGI, precisa lo siguiente: No se registren
+                                                             inversiones de optimización, de ampliación marginal, de reposición y/o
+      Cuando un proyecto de saneamiento de rehabilitación en activos de unidades productoras que hayan sido
+      ya cuenta con Código Único de objeto de dichas inversiones en un periodo de tres (03) años contados
+19 Inversión (CUI), ¿Se puede intervenir desde que culminó su ejecución. Lo establecido en el presente numeral
+      antes de la ejecución del proyecto en no es de aplicación a las inversiones que deban implementarse ante la
+      una emergencia mediante una IOARR? ocurrencia de eventos que hayan generado daños declarados por la
+                                                             entidad competente de acuerdo a la normativa de la materia. Se evaluará
+                                                             su duplicidad según lo dispuesto en la Resolución Ministerial N° 226-
+                                                             2018/VIVIENDA, Disposiciones Generales.
+
+                                           Se recomienda tomar de referencia los siguientes documentos: Guía
+                                           General para Formulación de Proyectos y Lineamientos para
+                                           Identificación y registro de IOARR (MEF). Asimismo, se deben
+                                           considerar las siguientes definiciones:
+
+                                           Proyecto de Inversión: corresponde a intervenciones temporales que
+
+                                           se financian, total o parcialmente, con recursos públicos, destinadas a la
+
+                                           formación de capital físico, humano, institucional, intelectual y/o natural,
+
+                                           que tenga como propósito crear, ampliar, mejorar o recuperar la
+
+20  ¿Cómo definir que la intervención      capacidad de producción de bienes y/o servicios.
+    corresponde a una IOARR o a un PI?     Aquellas Unidades Productoras inoperativas por un periodo mayor a un
+                                           año deben intervenirse a través de un Proyecto de Inversión, bajo la
+
+                                           naturaleza de intervención de "Recuperación" de la capacidad de la
+
+                                           Unidad productora.
+
+                                           IOARR: Es una intervención puntual sobre uno o más activos
+                                           estratégicos (AE) que integran una Unidad Productora (UP) en
+                                           funcionamiento, tienen por objeto adaptar el nivel de utilización de la
+                                           capacidad actual de la Unidad Productora y evitar la interrupción del
+                                           servicio o minimizar el tiempo de interrupción debido al deterioro en sus
+                                           estándares de calidad.
+
+    Para una localidad ubicada en una El ámbito rural comprende los centros poblados que cuenten con una
+
+    zona rural, pero que sus viviendas población no mayor a 2,000 habitantes, según articulo 32 Reglamento
+
+    están urbanizadas, asimismo, no se de la Ley marco de servicios de Saneamiento. Para la formulación de
+
+    puede usar UBS por falta de espacio proyectos de inversión con el alcance mencionado en la pregunta es
+
+21 ¿se puede considerar como zona necesario que, se sustente el aspecto técnico, económico y la
+
+    urbana para utilizar la Ficha Técnica sostenibilidad de servicio (UGM y/o EPS); asimismo, para considerar
+
+    Estándar del ámbito urbano y una nueva opción tecnológica (creación del servicio de alcantarillado),
+
+    considerar un sistema de alcantarillado se debe cumplir lo precisado en el ítem 2.4 de la R.M. Nº 192-2018-
+
+    y no UBS?                              VIVIENDA.
+
+                                           1. Se requiere lo señalado en los anexos de la FTE: Resolución
+
+                                           Administrativa del ALA para la acreditación de disponibilidad hídrica
+
+    ¿Qué permisos y/o autorizaciones del o licencia de usos de agua (D.S. N° 022-2016-MINAGRI).
+
+22  ANA / ALA se requieren para la         2. Mientras que, para los temas ambientales, de acuerdo a la DGAA,
+    formulación de proyectos de                legalmente no existe ningún trámite en el marco de SNPMGI, por lo
+    saneamiento rural / urbano? Asimismo,      que, se recomienda iniciar el trámite de aprobación del Instrumento
+    ¿Es necesario adjuntar la FTA o el         de Gestión Ambiental como parte del expediente técnico, ya sea
+    estudio de impacto ambiental? y ¿Qué       certificación ambiental propiamente dicha (DIA, EIA-sd, PAMA) o
+    aspectos se deben tener en cuenta          complementario (FTA).
+    para zonas de área nacional protegida
+
+    ó zonas de amortiguamiento?            3. En caso el proyecto se encuentre en de Área Nacional Protegida ó
+
+                                           Zona de Amortiguamiento, se deben seguir los siguientes pasos:
+
+N°  Preguntas frecuentes                                                   Respuesta
+                                            1) Se realiza la consulta de compatibilidad en la Página Web del
+
+                                                 SERNANP (Mapa de Superposición).
+
+                                            2) Se elabora el informe de compatibilidad y se remite al SERNANP,
+                                                 con ello se obtiene una Opinión Técnica (Oficio) la cual es usada
+                                                 para realizar el trámite del DIA ante la DGAA.
+
+                                            En caso el proyecto no se encuentre en de Área Nacional Protegida
+                                            ó Zona de Amortiguamiento:
+
+                                            1) Se realiza la consulta de compatibilidad en la Página Web del
+                                                  SERNANP (Mapa de Superposición) ­ Para asegurarse que no
+                                                  esté en Área Protegida.
+
+23  ¿Cuál es la dotación de agua, para uso  1. La dotación de agua se puede hallar de dos formas: una teórica del
+    doméstico, instituciones y uso              Reglamento Nacional de Edificaciones, y otra forma puede ser,
+    comercial, para proyectos de                calculando con la dotación de zonas similares o aledañas al proyecto.
+    saneamiento urbano? y ¿Qué tipo de
+    viviendas se debe considerar en la      2. Para la demanda del proyecto, se deben considerar las cantidades de
+    formulación del proyecto?                   conexiones domésticas, comerciales, industriales, estatales y
+                                                sociales.
+
+    ¿Los gobiernos locales pueden
+
+24  elaborar fichas técnicas estándar de    Los gobiernos locales sí pueden elaborar FTE en el ámbito de una EPS,
+    saneamiento en el ámbito de una EPS?    por lo que, se recomienda que, como parte de la elaboración de la ficha,
+    De ser así, ¿Cuál es el documento de    se solicite: el documento de factibilidad de servicio, opinión técnica
+    opinión que debe emitir la EPS en la    favorable y la previsión de los costos de operación y mantenimiento.
+    Fase de formulación del proyecto de
+
+    inversión?
+
+                                            Para garantizar o demostrar la oferta hídrica de un pozo tubular, se debe
+
+    ¿Cómo o con qué tipo de estudio se      obtener la Acreditación de disponibilidad hídrica subterránea para pozos
+                                            tubulares ante el ALA, el cual está normado por la Resolución Jefatural
+    puede garantizar o demostrar la oferta  N° 007-2015-ANA, que incluye estudios hidrogeológicos (Formato
+                                            Anexo 8 o 9, según sea el caso) o mediante el Decreto Supremo Nº 022-
+25  hídrica en proyectos de inversión que   2016-MINAGRI, que aprueba las disposiciones para simplificar
+                                            procedimientos administrativos de otorgamiento de derechos de uso de
+    consideran  Pozo             Tubular
+
+    (preferentemente en Costa)?
+
+                                            agua.
+
+                                            Acorde al numeral 23.4 de la Directiva General del SNPMGI, los
+                                            estudios de preinversión debe considerar la identificación, medición y
+                                            valorización de los costos del proyecto.
+
+                                            Gestión del Proyecto: Se requerirá dependiendo de la magnitud,
+
+                                            complejidad del proyecto y necesidad justificada del proyecto, la UF
+
+                                            podrá incluir el costo de gestión de la ejecución del proyecto, el cual está
+
+                                            referido al planeamiento, organización, dirección, seguimiento y/o
+
+                                            control del proyecto. Dichas acciones de gestión, deben ser sustentadas
+
+                                            en el presupuesto del proyecto, y no deben superponer o duplicarse con
+
+    ¿Es obligatorio que en el presupuesto las funciones permanentes de la UEI de la entidad a cargo de la
+
+26  del proyecto de inversión se incluya    ejecución del proyecto.
+    gastos de gestión del proyecto,
+
+    expediente técnico y liquidación?
+
+                                            Expediente Técnico: Es necesario estimar el coste del Expediente
+
+                                            Técnico, el cual debe estar sustentado, se recomienda no usar
+
+                                            porcentaje del proyecto.
+
+                                            Liquidación: Es necesario para el cierre del proyecto en la fase de
+                                            inversión. Del mismo modo debe estimarse el costo de la liquidación,
+                                            debidamente sustentado.
+
+                                            Asimismo, deben de considerarse los gastos generales y de supervisión
+                                            del proyecto en la FTE.
+
+    Para efectos del CIRA para proyectos
+
+    de saneamiento, el Ministerio de Acorde al D.S. N°003-2014-MC "Aprobación del Reglamento de
+
+27  Cultura, indica: tratándose de áreas    Intervenciones Arqueológicas", en el numeral 11.5. Planes de Monitoreo
+                                            Arqueológico (PMA): "... El Plan de Monitoreo Arqueológico derivan de
+    urbanas     consolidadas           sin
+
+    antecedentes arqueológicos e los Certificados de Inexistencia de Restos Arqueológicos (CIRA) o
+
+    históricos no será necesaria la Proyectos que se ejecuten sobre infraestructura preexistente, que
+
+N°  Preguntas frecuentes                                         Respuesta
+
+    tramitación del CIRA, por lo que, impliquen OBRAS BAJO LA SUPERFICIE." El CIRA y/o
+
+    correspondería un plan de monitoreo PREEXISTENCIA aplica a nivel de estudio (expediente técnico), esto
+
+    arqueológico (PMA). De ser así, ¿en está relacionado con todo aquello que se encuentra superficialmente,
+
+    qué momento se implementa el PMA, mientras que el PMA corresponde a nivel de obra (contratista), es decir
+
+    durante la elaboración del expediente donde haya remisión o movimiento de tierra (subsuperficial), en
+
+    técnico o ejecución de obra?          resumen, todo movimiento de tierra debe contemplar PMA.
+
+                                          El PMA, se elabora en el Expediente Técnico y se ejecuta en Obra.
+
+                                          En esos casos se puede considerar:
+
+    En un proyecto de agua y saneamiento
+
+    en zona rural; en caso que no sea 1. Se puede proyectar sistema de alcantarillado condominal (Caseta de
+
+    posible considerar el sistema con UBS UBS, redes de alcantarillado y pozos de percolación).
+
+    ya sea por falta de percolación 2. En caso existiera en la zona de intervención una instalación de
+
+28  adecuada del suelo, topografía del    sistema alcantarillado convencional, se puede considerar la
+    terreno (pueblo ubicado en zona       ampliación o mejoramiento de este sistema, siempre y cuando se
+
+    accidentada) o por falta de espacio garantice la O&M, y por ende la sostenibilidad del proyecto, a través
+
+    (viviendas muy cercanas entre sí) de la Municipalidad o un Operador Especializado.
+
+    ¿Qué sistema de desagüe se podría 3. Para considerar nueva opción tecnológica (creación del servicio de
+
+    proyectar?                            alcantarillado), se debe cumplir lo precisado en el ítem 2.4 de la R.M.
+
+                                          Nº 192-2018-VIVIENDA.
+
+    Actualmente, se están considerando Para el abastecimiento de agua a través de SISTEMA POR BOMBEO,
+
+    proyectos de inversión con sistema de se deben realizar estudios Hidrogeológicos; asimismo, estudios de
+
+29  bombeo para las zonas urbanas y/o     prospección eléctrica para el caso de proyectos nuevos, y para
+    rural, ¿qué aspectos relevantes debo  proyectos existentes, se debe contar con la prueba de rendimiento del
+
+    tener en cuenta para este tipo de pozo. La finalidad de todos estos estudios es garantizar existencia y
+
+    sistema?                              calidad de agua para consumo humano.
+
+                                                                                OPMI VIVIENDA
+                                                                                    Agosto 2021
+

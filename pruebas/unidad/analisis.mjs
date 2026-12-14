@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Registro } from '../../backend/conocimiento/registro.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { observacionesDe, ordenar } from '../../backend/llenado/analisis.mjs';
-import { hallazgosComoObs, sostenida, firmaDe, idCopiado } from '../../backend/llenado/profundo.mjs';
+import { efectosDelAlcance, hallazgosComoObs, sostenida, firmaDe, idCopiado } from '../../backend/llenado/profundo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const log = console.log;
@@ -165,6 +165,21 @@ log('\nalcance: la IA copia la línea entera de la opción como id');
   igual('«vecinal · Red vial vecinal (066)» es la opción vecinal', idCopiado('vecinal · Red vial vecinal (066)', vecinal), true);
   igual('«nacional · Red vial nacional (064)» no lo es', idCopiado('nacional · Red vial nacional (064)', vecinal), false);
   igual('un id sin «·» no se toma por esta vía', idCopiado('vecinal', vecinal), false);
+}
+
+log('\nalcance: una opción que se marca en cualquiera de varias filas');
+{
+  const opcion = (id, marca) => ({ id, nombre: marca, celdas: ['N32:N35'], marca, numerales: [`3.${id}`], reglas: [] });
+  const config = { alcance: [{ id: 'sistemas', numeral: '1.3.B', opciones: [opcion('1', 'AGUA'), opcion('2', 'ALCANTARILLADO'), opcion('3', 'UBS')] }] };
+  const dicho = (a, b, c) => [{ id: 'sistemas', opciones: [a, b, c].map((atiende, i) => ({ id: String(i + 1), atiende, cita: 'x', archivo: 'f' })) }];
+  const ficha = (m) => new Map([['Ficha', new Map(Object.entries(m))]]);
+  const efectos = (alcance, m, obs = []) => efectosDelAlcance({ plantilla: { manifiesto: { hojaPrincipal: 'Ficha' } }, config, alcance, actuales: ficha(m), obs });
+  const acciones = (r) => r.nuevas.map((x) => `${x.accion.tipo} ${x.accion.celda}=${x.accion.valor}`);
+  igual('marcada en la segunda fila: no se pide otra vez', acciones(efectos(dicho('si', 'si', 'no'), { N32: 'Agua', N33: 'ALCANTARILLADO' })), []);
+  igual('la que falta se marca en la primera fila vacía', acciones(efectos(dicho('si', 'si', 'no'), { N32: 'AGUA' })), ['marcar N33=ALCANTARILLADO']);
+  igual('la que sobra se quita de su fila', acciones(efectos(dicho('si', 'no', 'no'), { N32: 'AGUA', N34: 'ALCANTARILLADO' })), ['quitar N34=']);
+  const obs = [{ id: 'falta|3.2.A', clase: 'falta', numeral: '3.2.A' }, { id: 'falta|3.1', clase: 'falta', numeral: '3.1' }];
+  igual('y deja fuera los numerales de lo que no interviene', [...efectos(dicho('si', 'no', 'no'), { N32: 'AGUA' }, obs).fuera.keys()], ['falta|3.2.A']);
 }
 
 log(`\n${ok}/${ok + mal}`);

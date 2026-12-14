@@ -1,6 +1,6 @@
 {
   "descripcion": "Documentos de referencia para llenar la Ficha Técnica Estándar (FTE) de Educación Básica Regular (EBR) del MINEDU. 'archivo' es la copia local (fuentes/), 'texto' su texto extraído (texto/). 'secciones' son los numerales de la ficha donde más se usa.",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "documentos": [
     {
       "id": "formato-fte",
@@ -575,6 +575,71 @@
       "archivo": "fuentes/mtc/3_RM_0936-2023-MTC.pdf",
       "texto": "texto/3_RM_0936-2023-MTC.txt",
       "uso": "Aprobación (Informe N° 0230-2023-MTC/09.02 de la OPMI) y vigencia de la FTE; deroga la metodología de 2018. El texto sale de la capa OCR del PDF escaneado.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos del Servicio de Saneamiento Urbano (libro Excel con macros)",
+      "emisor": "MVCS – OPMI",
+      "norma": "Oficio N° 47-2026/VIVIENDA-SG-OGPP-OI; Informe Técnico N° 170-2026-VIVIENDA/SG-OGPP-OI",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/9830850/2120447-fte-saneamiento-urbano%282%29.zip",
+      "archivo": "fuentes/mvcs/1_FORMATO_FTE_SANEAMIENTO_URBANO_MVCS.xlsm",
+      "texto": null,
+      "uso": "El formato oficial de abril de 2026 (mismo contenido y fórmulas que el que publica el MVCS en gob.pe). La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-saneamiento-urbano/preparar_base.py).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos del Servicio de Saneamiento Urbano",
+      "emisor": "MVCS – OPMI",
+      "norma": "Oficio N° 47-2026/VIVIENDA-SG-OGPP-OI; Informe Técnico N° 170-2026-VIVIENDA/SG-OGPP-OI",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/9809450/2120447-instructivo-de-la-ficha-tecnica-estandar-para-la-formulacion-y-evaluacion-de-proyectos-de-inversion-de-saneamiento-en-el-ambito-urbano.pdf",
+      "archivo": "fuentes/mvcs/2_INSTRUCTIVO_FTE_SANEAMIENTO_URBANO_MVCS.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_SANEAMIENTO_URBANO_MVCS.txt",
+      "uso": "Cuándo aplica la FTE (ámbito urbano, hasta S/ 460 millones, qué queda fuera), cómo se llena cada numeral (1 a 4.12), costos per cápita máximos por zona y un ejemplo desarrollado.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-aprobacion-fte",
+      "titulo": "Oficio e Informe Técnico que aprueban la actualización de las Fichas Técnicas Estándar de saneamiento urbano y rural",
+      "emisor": "MVCS – OPMI",
+      "norma": "Oficio N° 47-2026/VIVIENDA-SG-OGPP-OI; Informe Técnico N° 170-2026-VIVIENDA/SG-OGPP-OI",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/9809454/2120447-informe-de-aprobacion-de-la-actualizacion-de-las-fichas-tecnicas-estandar-para-la-formulacion-y-evaluacion-de-proyectos-de-inversion-de-saneamiento-en-el-ambito-urbano-y-rural.pdf",
+      "archivo": "fuentes/mvcs/3_OFICIO_47_e_INFORME_170-2026-VIVIENDA.pdf",
+      "texto": "texto/3_OFICIO_47_e_INFORME_170-2026-VIVIENDA.txt",
+      "uso": "Aprobación y vigencia de la FTE de saneamiento de 2026, antecedentes (Informes Técnicos N° 264-2021 y 498-2022) y qué cambió.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-capacitacion-2021",
+      "titulo": "Capacitación del MVCS sobre la Ficha Técnica Estándar de Saneamiento (presentación)",
+      "emisor": "MVCS – OPMI",
+      "norma": "Versión 2021 de la FTE (Informe Técnico N° 264-2021/VIVIENDA-OGPP-OI)",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/2232248/Capacitaci%C3%B3n%20para%20el%20uso%20adecuado%20de%20las%20Fichas%20T%C3%A9cnicas%20Est%C3%A1ndar%20de%20Saneamiento..pdf",
+      "archivo": "fuentes/mvcs/4_Capacitacion_FTE_saneamiento_urbano_2021.pdf",
+      "texto": "texto/4_Capacitacion_FTE_saneamiento_urbano_2021.txt",
+      "uso": "Referencia de la versión anterior: parámetros de diseño (K1, K2, regulación, contra incendio, infiltración), oferta optimizada, capacidad de pago (5 % del ingreso familiar). Donde difiera del instructivo de 2026, vale el de 2026.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-faq-2021",
+      "titulo": "Preguntas frecuentes del MVCS sobre la Ficha Técnica Estándar de Saneamiento",
+      "emisor": "MVCS – OPMI",
+      "norma": "Versión 2021 de la FTE (Informe Técnico N° 264-2021/VIVIENDA-OGPP-OI)",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/2232247/Preguntas%20Frecuentes%20respecto%20al%20uso%20de%20las%20Fichas%20T%C3%A9cnica%20Est%C3%A1ndar%20de%20Saneamiento..pdf",
+      "archivo": "fuentes/mvcs/5_Preguntas_frecuentes_FTE_saneamiento_2021.pdf",
+      "texto": "texto/5_Preguntas_frecuentes_FTE_saneamiento_2021.txt",
+      "uso": "Dudas de aplicación de la versión anterior (costos per cápita, imprevistos, línea de corte del ICE, alternativas). Donde difiera del instructivo de 2026, vale el de 2026.",
       "secciones": [
         "*"
       ]

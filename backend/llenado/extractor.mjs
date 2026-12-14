@@ -274,6 +274,163 @@ export function valorDePeriodo(texto, campo, cita, { variable = false, distintiv
   return { valor: elegida.valor, codigo: col };
 }
 
+/**
+ * Línea de un cuadro por periodos que cita la IA, reconocida por su rótulo (lo que va antes de la primera cifra:
+ * «Reservorio (reforzamiento) und 1 1», «Reservorio (reforzamiento) ... 1»), con sus montos por periodo según el
+ * encabezado de encima («Trimestre 1 | Trimestre 2 | …»). null si no hay una sola línea así.
+ * @returns {{ unidad: string, montos: { k: number, n: number }[], linea: string } | null}
+ */
+export function lineaDePeriodos(texto, cita) {
+  const plana = (x) => clave(String(x ?? '').replace(/[|\t]/g, ' ')).replace(/\s+/g, ' ').trim();
+  const rotulo = plana(cita).split(/\s(?=[-–—]?\d)|\s*(?:\.\.\.|…)/)[0].trim();
+  if (!texto || (rotulo.match(/[a-zñ]/g) ?? []).length < 8) return null;
+  const lineas = String(texto).split('\n');
+  const halladas = [];
+  lineas.forEach((l, i) => {
+    if (!/[|\t]/.test(l) || !`${plana(l)} `.startsWith(`${rotulo} `)) return;
+    const fila = celdasDeLinea(l);
+    for (let j = i - 1; j >= Math.max(0, i - 40) && lineas[j].trim(); j--) {
+      const periodos = celdasDeLinea(lineas[j]).map((x) => {
+        const m = /^([a-zñ]+)\s+(\d{1,2})$/.exec(clave(x));
+        return m && UNIDADES[m[1]] ? { unidad: UNIDADES[m[1]], n: +m[2] } : null;
+      });
+      const nums = periodos.filter(Boolean);
+      if (nums.length < 3) continue;
+      if (fila.length > periodos.length || nums.some((p, x) => p.unidad !== nums[0].unidad || (x > 0 && p.n !== nums[x - 1].n + 1))) return;
+      const montos = periodos.flatMap((p, x) => {
+        const n = p ? numeroDeCelda(fila[x]) : null;
+        return n === null ? [] : [{ k: p.n, n }];
+      });
+      halladas.push({ unidad: nums[0].unidad, montos, linea: l });
+      return;
+    }
+  });
+  return halladas.length && halladas.every((h) => h.linea === halladas[0].linea && h.unidad === halladas[0].unidad) ? halladas[0] : null;
+}
+
+/**
+ * Fila de un cuadro por periodos que la IA leyó mal por sus celdas vacías («Conexiones de alcantarillado | und | 1420 |
+ * | | 400 | 620 | 400»): puso 400, 620 y 400 en los periodos 4, 5 y 6 cuando en el documento están bajo «Trimestre 3»,
+ * «4» y «5», o dejó uno sin poner. Los montos van al periodo de su encabezado (lineaDePeriodos).
+ *
+ * El encabezado puede contar otra unidad que la ficha (el documento en meses y la ficha en trimestres: la IA
+ * convierte). Por eso solo se corrige si la unidad del encabezado es la que el mismo documento da para la ficha (el
+ * dato de una lista de unidades de periodo: «Trimestre») y los montos puestos están en esa línea; sin ese dato, solo
+ * si están los mismos montos, son dos o más y todos se corrieron lo mismo.
+ * Cambia `datos`; devuelve los campos corregidos.
+ */
+export function periodosCorridos(esquema, datos, texto) {
+  if (!texto) return [];
+  const partes = (c) => /^(.*?)(?:^|· )\s*(?:periodo|trimestre|bimestre|semestre|mes|a[ñn]o)\s+(\d{1,2})$/i.exec(String(c?.columna ?? ''));
+  const deFila = (c, m) => `${c.hoja}|${c.seccion}|${c.fila}|${m[1]}`;
+  const filas = new Map(); // fila de la ficha (y grupo de columnas) → montos por periodo
+  for (const d of datos) {
+    const c = esquema.porId.get(d.campo);
+    const m = partes(c);
+    if (!m || typeof d.valor !== 'number' || !Number.isInteger(c.fila)) continue;
+    if (!filas.has(deFila(c, m))) filas.set(deFila(c, m), []);
+    filas.get(deFila(c, m)).push({ d, k: +m[2] });
+  }
+  if (!filas.size) return [];
+  const unidades = new Set(); // unidades de periodo que el documento da para una lista de la ficha
+  for (const d of datos) {
+    const v = esquema.porId.get(d.campo)?.validacion;
+    if (v?.tipo === 'lista' && v.valores.length >= 2 && v.valores.every((x) => UNIDADES[clave(x)])) unidades.add(UNIDADES[clave(d.valor)]);
+  }
+  const cambios = [];
+  for (const [clv, lista] of filas) {
+    lista.sort((a, b) => a.k - b.k);
+    const lineas = lista.map((x) => lineaDePeriodos(texto, x.d.cita));
+    if (lineas.some((l) => !l || l.linea !== lineas[0].linea)) continue;
+    const { unidad, montos } = lineas[0];
+    const igual = (a, b) => Math.abs(a - b) < 1e-9;
+    if (lista.length === montos.length && montos.every((r, j) => r.k === lista[j].k && igual(r.n, lista[j].d.valor))) continue;
+    if (unidades.has(unidad)) {
+      const quedan = montos.map((r) => r.n);
+      const suyos = lista.every((x) => {
+        const j = quedan.findIndex((n) => igual(n, x.d.valor));
+        return j >= 0 && quedan.splice(j, 1).length;
+      });
+      if (!suyos) continue;
+    } else {
+      const corrido = montos.map((r, j) => r.k - (lista[j]?.k ?? NaN));
+      if (lista.length !== montos.length || montos.some((r, j) => !igual(r.n, lista[j].d.valor)) || montos.length < 2 || corrido.some((x) => x !== corrido[0])) continue;
+    }
+    const destinos = montos.map((r) =>
+      esquema.campos.find((c) => {
+        const m = partes(c);
+        return m && +m[2] === r.k && deFila(c, m) === clv;
+      }),
+    );
+    if (destinos.some((c, j) => !c || !validar(c, montos[j].n).ok)) continue;
+    const nuevos = montos.map((r, j) => {
+      const mismo = lista.find((x) => x.k === r.k && igual(x.d.valor, r.n));
+      if (mismo) return mismo.d;
+      const otro = lista.find((x) => igual(x.d.valor, r.n)) ?? lista[0];
+      cambios.push(destinos[j].id);
+      return conCrudo({ ...otro.d, campo: destinos[j].id, valor: r.n, nota: `(periodo ${r.k} de esa línea del cuadro)` }, { ...otro.d.crudo, c: destinos[j].id, v: r.n });
+    });
+    const viejos = new Set(lista.map((x) => x.d));
+    const en = datos.indexOf(lista[0].d);
+    const resto = datos.filter((d) => !viejos.has(d));
+    resto.splice(Math.min(en, resto.length), 0, ...nuevos);
+    datos.splice(0, datos.length, ...resto);
+  }
+  return cambios;
+}
+
+/**
+ * La IA dio la misma celda dos veces con valores distintos: va primero el de la línea que llena el resto de su fila
+ * («Mano de obra no calificada | personal | 3 | 1 250 | 6»), no el de una frase suelta («las diarreas en menores de
+ * 5 años bajan 30 %»). Devuelve los datos en el orden en que se revisan.
+ */
+export function repetidosPorSuFila(esquema, datos) {
+  const lista = Array.isArray(datos) ? datos : [];
+  const porCampo = new Map();
+  const deFila = new Map(); // hoja|fila|cita → celdas distintas
+  const lugar = (d) => esquema.porId.get(String(d?.c ?? '').trim().toUpperCase());
+  const kFila = (c, d) => `${c.hoja}|${c.fila}|${clave(d.cita ?? '')}`;
+  for (const d of lista) {
+    const c = lugar(d);
+    if (!c || !Number.isInteger(c.fila)) continue;
+    porCampo.set(c.id, [...(porCampo.get(c.id) ?? []), d]);
+    if (clave(d.cita ?? '').length >= 10) deFila.set(kFila(c, d), (deFila.get(kFila(c, d)) ?? new Set()).add(c.id));
+  }
+  const antes = new Set();
+  for (const [id, ds] of porCampo) {
+    if (new Set(ds.map((d) => clave(d.v))).size < 2) continue;
+    const c = esquema.porId.get(id);
+    const peso = (d) => deFila.get(kFila(c, d))?.size ?? 0;
+    const mejor = ds.reduce((a, b) => (peso(b) > peso(a) ? b : a));
+    if (mejor !== ds[0] && peso(mejor) >= 3 && peso(ds[0]) <= 1) antes.add(mejor);
+  }
+  return antes.size ? [...antes, ...lista.filter((d) => !antes.has(d))] : lista;
+}
+
+/**
+ * Celdas que la IA escribió sin el prefijo de su hoja («G77» entre «PSOC!G76» y «PSOC!G78»): cada una con el campo del
+ * anexo del que venía hablando la respuesta, que es el del dato con prefijo más cercano (el de antes; si no tiene esa
+ * celda, el de después) entre los que la tienen pedida.
+ * @returns {Map<object, string>} dato → id del campo con su prefijo
+ */
+export function hojasPorContexto(datos, pedidos) {
+  const lista = Array.isArray(datos) ? datos : [];
+  const prefijo = (d) => /([A-Z0-9]+)![A-Z]+\d+$/.exec(String(d?.c ?? '').trim().toUpperCase())?.[1] ?? null;
+  const out = new Map();
+  const recorrer = (xs) => {
+    let p = null;
+    for (const d of xs) {
+      const suyo = prefijo(d);
+      if (suyo) p = suyo;
+      const id = `${p}!${String(d?.c ?? '').trim().toUpperCase()}`;
+      if (!suyo && p && !out.has(d) && pedidos.has(id)) out.set(d, id);
+    }
+  };
+  recorrer(lista);
+  recorrer([...lista].reverse());
+  return out;
+}
+
 /** ¿El campo es un monto de un cronograma cuyo tipo de periodo (meses, trimestres) elige la ficha? */
 function enMontosDePeriodos(esquema, campo) {
   const col = (l) => [...l].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
@@ -1036,7 +1193,11 @@ export class Extractor {
           (x) =>
             `PARTE DE UN NUMERAL LARGO: el numeral ${x.bloque} se pide en varias llamadas. En esta van: ${x.aqui}. En otras van: ${x.otras.join('; ')}. Si un dato del documento va en una celda que no está aquí, omítelo: no lo pongas en otra que se le parezca (cada dato va en un solo lugar).`,
         ),
-        ...(parte.partido?.length ? [''] : []),
+        ...(parte.cortadas ?? []).map(
+          (x) =>
+            `CUADRO PARTIDO ${x.seccion} (filas «${x.rotulo} 1» a «${x.rotulo} ${x.total}»): aquí van solo las filas ${x.de} a ${x.a}. La fila k es para el elemento k de la lista del documento, contando desde el primero.${x.de > 1 ? ` Los elementos 1 a ${x.de - 1} van en otra llamada: no los pongas aquí. Si el documento tiene ${x.de - 1} elementos o menos, deja estas filas vacías.` : ` Los elementos del ${x.a + 1} en adelante van en otra llamada.`}`,
+        ),
+        ...(parte.partido?.length || parte.cortadas?.length ? [''] : []),
         ...(foco
           ? [
               `MOTIVO DE ESTA BÚSQUEDA: ${foco}`,
@@ -1097,16 +1258,24 @@ export class Extractor {
     // "I!N12"), se completa cuando solo un anexo pedido tiene esa celda.
     const pedidos = new Set(numerales.flatMap((b) => (esquema.bloques.get(b) ?? []).map((c) => c.id)));
     const prefijos = [...new Set([...pedidos].filter((id) => id.includes('!')).map((id) => id.split('!')[0]))];
-    const campoDe = (c) => {
-      const id = String(c ?? '').trim().toUpperCase();
+    // Si la tienen varios, es la del anexo del que viene hablando la respuesta (hojasPorContexto).
+    const hojaDe = hojasPorContexto(e.datos, pedidos);
+    const campoDe = (c, dato) => {
+      const id = String(c ?? '').trim().toUpperCase().replace(/^.*\s(?=[A-Z0-9]+!)/, '');
       const directo = esquema.porId.get(id);
-      if ((directo && pedidos.has(directo.id)) || id.includes('!')) return directo;
+      const delContexto = esquema.porId.get(hojaDe.get(dato));
+      if (directo && pedidos.has(directo.id)) {
+        // «I33» está también en la hoja principal: es la del anexo si los datos de antes y de después son de él y el
+        // valor no cabe en la principal.
+        return delContexto && !id.includes('!') && !validar(directo, dato?.v, dato?.cita).ok && validar(delContexto, dato?.v, dato?.cita).ok ? delContexto : directo;
+      }
+      if (id.includes('!')) return directo;
       const conPrefijo = prefijos.map((p) => `${p}!${id}`).filter((x) => pedidos.has(x));
-      return conPrefijo.length === 1 ? esquema.porId.get(conPrefijo[0]) : directo;
+      return conPrefijo.length === 1 ? esquema.porId.get(conPrefijo[0]) : delContexto ?? directo;
     };
-    for (let d of Array.isArray(e.datos) ? e.datos : []) {
+    for (let d of repetidosPorSuFila(esquema, e.datos)) {
       const crudo = d;
-      const campo = campoDe(d?.c);
+      const campo = campoDe(d?.c, d);
       if (!campo) {
         descartados.push({ campo: d?.c ?? null, valor: d?.v ?? null, motivo: 'celda desconocida' });
         continue;
@@ -1258,6 +1427,7 @@ export class Extractor {
         cita: String(f.cita ?? '').slice(0, 160),
       });
     }
+    periodosCorridos(esquema, datos, texto);
     const repetidas = sinFilasRepetidas(esquema, datos, descartados);
     // La IA repitió una fila de una tabla sin rótulos y corrió las de abajo una fila (el ES 4 en la fila 5 y el 5
     // fuera de la tabla). Quitada la repetida, las de abajo suben: así la última queda libre para lo que faltó.

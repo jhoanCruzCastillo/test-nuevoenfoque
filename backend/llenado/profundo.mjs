@@ -12,6 +12,8 @@
 //       "opciones": [{ "id": "inicial", "nombre": "Educación Inicial", "celda": "K70", "marca": "X",
 //                      "numerales": ["14.2.1"], "reglas": ["benef-inicial"] }, …]
 //     }],
+//     (una opción que se marca en cualquiera de varias filas —la lista «objeto de intervención», una por fila—
+//     trae "celdas": ["N32:N35"] en vez de "celda": cuenta si alguna tiene la marca, y se marca en la primera vacía)
 //     "consulta": "…"   qué buscar en la biblioteca para el veredicto (criterios de contenido y de viabilidad)
 //   }
 // Una opción que el proyecto NO interviene deja fuera sus "numerales" (falta llenar) y sus "reglas" (avisos de
@@ -24,6 +26,7 @@ import crypto from 'node:crypto';
 import fsp from 'node:fs/promises';
 import { instruccionesSistema } from '../ia.mjs';
 import { jsonDe } from './extractor.mjs';
+import { expandir } from './revision.mjs';
 import { clave } from './valores.mjs';
 
 const ESFUERZO = 'medium'; // el profundo razona más que el general (y cuesta más)
@@ -54,6 +57,13 @@ export const configProfundo = (plantilla) => plantilla.manifiesto.profundo ?? nu
 
 /** ¿La celda tiene la marca de la opción? */
 const marcada = (op, v) => !vacio(v) && clave(v) === clave(op.marca ?? 'X');
+/** Celdas donde puede ir la marca de una opción (una, o varias filas de la misma lista). */
+const celdasDe = (op) => (op.celdas ? expandir(op.celdas) : [op.celda]);
+/** Celda de la marca de una opción: la que la tiene; si ninguna, la primera vacía (donde se pondría), o la primera. */
+const celdaDe = (op, valor) => {
+  const cs = celdasDe(op);
+  return cs.find((c) => marcada(op, valor(c))) ?? cs.find((c) => vacio(valor(c))) ?? cs[0];
+};
 
 // ------------------------------------------------------------------ 1. alcance
 
@@ -112,7 +122,7 @@ export function idCopiado(id, opcion) {
 export async function determinarAlcance({ plantilla, config, actuales, adjuntos, analizador, idExcel, proveedor, signal }) {
   const principal = plantilla.manifiesto.hojaPrincipal;
   const valor = (c) => actuales.get(principal)?.get(c);
-  const celdasMarca = new Set(config.alcance.flatMap((p) => p.opciones.map((o) => o.celda)));
+  const celdasMarca = new Set(config.alcance.flatMap((p) => p.opciones.flatMap(celdasDe)));
   const pruebas = await pruebasDeArchivos({ adjuntos, analizador, idExcel, celdasMarca });
   if (!pruebas.length) return { alcance: [], archivos: [] };
 
@@ -120,7 +130,7 @@ export async function determinarAlcance({ plantilla, config, actuales, adjuntos,
   const preguntas = config.alcance.map(
     (p) =>
       `- id: ${p.id}\n  pregunta: ${p.pregunta}${p.pista ? `\n  cuidado: ${p.pista}` : ''}\n  opciones:\n` +
-      p.opciones.map((o) => `    - id: ${o.id} · ${o.nombre} (en la ficha ahora: ${marcada(o, valor(o.celda)) ? 'marcada' : 'sin marcar'})`).join('\n'),
+      p.opciones.map((o) => `    - id: ${o.id} · ${o.nombre} (en la ficha ahora: ${marcada(o, valor(celdaDe(o, valor))) ? 'marcada' : 'sin marcar'})`).join('\n'),
   );
   const archivos = pruebas.map(
     (x) =>
@@ -207,7 +217,8 @@ export function efectosDelAlcance({ plantilla, config, alcance, actuales, obs })
     for (const o of p.opciones) {
       const d = dicho.opciones.find((x) => x.id === o.id);
       if (!d || d.atiende === 'sin-datos') continue;
-      const tiene = marcada(o, valor(o.celda));
+      const celda = celdaDe(o, valor);
+      const tiene = marcada(o, valor(celda));
       let id = null;
       if (d.atiende === 'no' && tiene) {
         id = `alcance|${p.id}|${o.id}`;
@@ -217,12 +228,12 @@ export function efectosDelAlcance({ plantilla, config, alcance, actuales, obs })
           numeral: p.numeral ?? '',
           titulo: o.nombre,
           hoja: principal,
-          celda: o.celda,
-          rango: o.celda,
+          celda,
+          rango: celda,
           mensaje:
             `La ficha marca ${o.nombre}, pero según tus archivos este proyecto ${intervenidas.length ? `interviene solo ${lista(intervenidas)}` : `no la interviene`}. ` +
             `Quita la marca: así no se te piden las partes de ${o.nombre} y el nombre del proyecto se arma bien.`,
-          accion: { tipo: 'quitar', hoja: principal, celda: o.celda, valor: '' },
+          accion: { tipo: 'quitar', hoja: principal, celda, valor: '' },
           alcance: { opcion: o.id, archivo: d.archivo, adjunto: d.adjunto, cita: d.cita, motivo: d.motivo },
           firma: `quitar|${d.cita}`,
         });
@@ -234,10 +245,10 @@ export function efectosDelAlcance({ plantilla, config, alcance, actuales, obs })
           numeral: p.numeral ?? '',
           titulo: o.nombre,
           hoja: principal,
-          celda: o.celda,
-          rango: o.celda,
+          celda,
+          rango: celda,
           mensaje: `Tus archivos dicen que este proyecto interviene ${o.nombre}, pero la ficha no la marca. Márcala para que se te pidan sus partes.`,
-          accion: { tipo: 'marcar', hoja: principal, celda: o.celda, valor: o.marca ?? 'X' },
+          accion: { tipo: 'marcar', hoja: principal, celda, valor: o.marca ?? 'X' },
           alcance: { opcion: o.id, archivo: d.archivo, adjunto: d.adjunto, cita: d.cita, motivo: d.motivo },
           firma: `marcar|${d.cita}`,
         });

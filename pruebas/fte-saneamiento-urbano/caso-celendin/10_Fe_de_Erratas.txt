@@ -1,0 +1,19 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO URBANO (no es un documento oficial)
+
+MUNICIPALIDAD PROVINCIAL DE CELENDÍN - UNIDAD FORMULADORA
+FE DE ERRATAS N° 002-2026
+
+Celendín, 3 de diciembre de 2026
+
+Se corrigen los siguientes datos de los documentos del proyecto:
+
+1. Documento 03, Informe de fuentes de agua, cuadro de la sección 2, fuente «Río Grande»:
+   DICE:       caudal mínimo estimado = 83.0 l/s
+   DEBE DECIR: caudal mínimo estimado = 38.0 l/s
+   (error de digitación: el mínimo no puede ser mayor que el caudal aforado de 52.0 l/s)
+
+2. Documento 04, Planteamiento técnico, cuadro de la sección 2, fila «Pérdidas de agua», columna «Con proyecto»:
+   DICE:       20 %
+   DEBE DECIR: 25 %
+
+Los demás datos de los documentos no cambian.

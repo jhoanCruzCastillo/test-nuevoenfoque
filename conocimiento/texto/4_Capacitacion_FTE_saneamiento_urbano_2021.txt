@@ -1,0 +1,1555 @@
+    FICHA TÉCNICA ESTÁNDAR
+     PARA LA FORMULACIÓN Y
+EVALUACIÓN DE PROYECTOS DE
+  INVERSIÓN DE SANEAMIENTO
+
+OFICINA DE PROGRAMACIÓN MULTIANUAL DE
+             INVERSIONES - OPMI VIVIENDA
+                            Agosto - 2021
+
+        Marco Legal - FTE
+
+OPMI    Aprueba metodologías específicas para la             FTE: Instrumento metodológico para la formulación
+  del   formulación y evaluación de PI, en el ámbito
+        de responsabilidad funcional del Sector                        de PI considerados proyectos estándar
+Sector
+        Aprueba la estandarización de PI, en el              Aplicación a los 3 niveles de gobierno
+  UF    ámbito de responsabilidad funcional del
+        Sector                                               Gobierno  Gobierno  Gobierno
+                                                             Nacional  Regional    Local
+              Inciso 16 y17 del núm. 10.3, art. 10 del
+                 Reglamento del D. Leg. N°. 1252              Aprobación de la Actualización de la FTE de Saneamiento:
+                                                             Informe Técnico N°264-2021//VIVIENDA-OGPP-OI (04.08.2021)
+         Aplicar las metodologías específicas
+         aprobadas por los Sectores, para la                  Es responsable de elaborar un
+         formulación y evaluación de los PI                  PI según la FTE aprobada por el
+         Elaborar las fichas técnicas con el fin de
+         sustentar la concepción técnica, económica                           Sector
+         y el dimensionamiento de los PI
+
+         Declarar la viabilidad de los PI
+
+                Incisos 1, 2 y 5 del núm. 12.3, art. 12 del
+                     Reglamento del D. Leg. N°. 1252
+
+                          Consideraciones Generales
+
+ La viabilidad del proyecto de inversión se otorga cuando: está alineado al cierre de brechas de
+
+   infraestructura o de acceso a servicios, contribuye al bienestar de la población y dicho bienestar es
+   sostenible durante la fase de Funcionamiento. (Art. 26 de la Directiva General del SNPMGI)
+
+ La alternativa técnica del proyecto, debe ceñirse a los documentos técnicos, así como a la
+
+   normatividad técnica vigente del Sector, tales como: el Reglamento Nacional de Edificaciones (Titulo II
+   y III) en lo que refiere a Obras de Saneamiento e Instalaciones Sanitarias (según corresponda), y la
+   Norma Técnica de Opciones Tecnológicas para sistemas de saneamiento del ámbito Rural aprobada
+   con la R.M. N° 192-2018-VIVIENDA, entre otras.
+
+ La Unidad Formuladora para la determinación del costos de inversión del proyecto, debe tener en
+
+   cuenta los costos per cápita (máximo) determinados por el Sector para los servicios de agua potable,
+   alcantarillado sanitario u otras formas de disposición sanitaria de excretas y tratamiento de aguas
+   residuales y disposición sanitaria, por regiones.
+
+ La FTE no aplica a proyectos no estandarizables como: infraestructura localizada aguas arriba de la
+
+   captación (obras de trasvase de agua, represa) tratamiento para potabilizar agua mediante procesos
+   de desalinización; disposición final de aguas residuales mediante emisarios sub acuáticos.
+
+Rango de Inversión para la Aplicación de la FTE
+
+Rango de Inversión a Precios de  Tipo de Documento Técnico
+            Mercado en UIT
+
+Saneamiento Urbano
+
+Menor o Igual a 100,000 UIT      Ficha Técnica Estándar
+
+Mayor a 100,000 UIT y Menor a    Ficha Técnica de Mediana y Baja
+            407,000 UIT                       Complejidad
+
+Mayor a 407,00 UIT               Perfil
+
+Rango de Montos de Inversión a   Tipo de Documento Técnico
+   Precios de Mercado en UIT
+
+Saneamiento Rural
+
+Menor o Igual a 15,000 UIT       Ficha Técnica Estándar
+
+Mayor a 15,000 UIT y Menor a     Ficha Técnica de Mediana y Baja
+            407,000 UIT                       Complejidad
+
+Mayor a 407,00 UIT               Perfil
+
+           Instrucciones - FTE
+
+    I               II          III         IV
+
+ ASPECTOS  IDENTIFICACIÓN  FORMULACIÓN  EVALUACIÓN
+GENERALES
+
+1. La presente FTE se aplica a proyectos de inversión de servicios de saneamiento en ámbito urbano
+    estandarizables, cuyo monto de inversión sea menor o igual a 100 mil UIT para el ámbito urbano y 15
+    mil UIT para el ámbito rural.
+
+2. Revisar el instructivo de la FTE para su respectivo registro.
+3. Introducir la información en la FTE en las celdas de color celeste. Las celdas en blanco están
+
+    automatizadas.
+4. En caso se visualice alertas en los resultados de los procedimientos automatizados, se debe
+
+    proceder a revisar la información que haya sido incluida.
+5. Para los accesos directos a las pestañas de los módulos de la FTE se recomienda habilitar las
+
+    macros del Excel.
+
+I. ASPECTOS GENERALES
+
+1.1 Institucionalidad
+
+En este punto se define quien es la Unidad Formuladora (UF) y la Unidad Ejecutora de
+Inversiones (UEI) del proyecto que debe contar con las competencias legales pertinentes
+para formular y evaluar el proyecto de inversión. Estas deben estar registradas en el
+Banco de Inversiones.
+
+1.2 Responsabilidad funcional y tipología del proyecto
+
+Función:            18 SANEAMIENTO
+División Funcional  040 SANEAMIENTO
+Grupo Funcional     0088 SANEAMIENTO URBANO
+Sector Responsable  VIVIENDA, CONSTRUCCIÓN Y SANEAMIENTO
+
+1.3 Nombre del Proyecto
+
+Para el nombre del proyecto tener presente la siguiente estructura:
+
+Naturaleza de la   Objeto de                   Unidad                 Localización
+  intervención    intervención               productora
+
+· Creación        Servicio de agua           Sistema de agua            Localidad A del
+· Ampliación      potable, alcantarillado    potable, alcantarillado  distrito X, provincia
+· Mejoramiento    sanitario, tratamiento de  sanitario y tratamiento  Y, departamento Z
+· Recuperación    aguas residuales           de aguas residuales
+
+Ejemplo  AMPLIACIÓN Y MEJORAMIENTO DE LOS SERVICIOS DE AGUA POTABLE, ALCANTARILLADO SANITARIO
+         Y TRATAMIENTO DE AGUAS RESIDUALES DE LOS SISTEMAS DE AGUA POTABLE, ALCANTARILLADO Y
+          TRATAMIENTO DE AGUAS RESIDUALES DEL CERCADO DE PISCO Y DE LAS ZONAS URBANAS DE LOS
+
+                DISTRITOS DE SAN CLEMENTE Y PARACAS, PROVINCIA DE PISCO, DEPARTAMENTO DE ICA
+
+         1.4 Alineamiento y contribución al cierre de una brecha prioritaria
+
+Se consigna
+información sobre
+los valores de los
+indicadores brecha
+de los servicios de
+saneamiento.
+
+II. IDENTIFICACIÓN
+
+2.1 Descripción de la situación actual del servicio
+
+2.1.1 Área de estudio:                         Área de Estudio y Área de Influencia
+
+Es el espacio geográfico que sirve de
+referencia para contextualizar la situación
+negativa. Comprende:
+i) El área donde se localiza la población
+
+     afectada.
+ii) El área donde se ubica la UP a intervenir
+
+     (cuando ésta existe) o donde podría
+     construirse una nueva UP.
+iii) El área donde se ubican otras UP a las
+     cuales puede acceder la población
+     afectada.
+
+2.1.2 Área de influencia:
+
+Es el espacio geográfico donde se ubica
+la población afectada
+
+                                               Fuente: Guía General para la Identificación, Formulación y Evaluación de Proyectos de Inversión
+
+ 2.1 Descripción de la situación actual del servicio
+
+2.1.3 Características físicas
+
+Identificar los centros poblados o localidades a
+intervenir, describiendo sus características
+físicas como tipo de suelo y parámetros
+climatológicos. Se recomienda utilizar fuentes
+de información como el SENAMHI.
+
+2.1.4 Análisis de la disponibilidad de recurso hídrico
+en el área de estudio
+
+Identificar las fuentes de agua disponibles en el
+área de estudio determinando sus principales
+características como su ubicación, caudal
+mínimo de aforo y si se cuenta con documento
+de disponibilidad hídrica brindado por la
+autoridad local de agua.
+
+2.1 Descripción de la situación actual del servicio
+
+2.1.5. Identificar los peligros que pueden ocurrir en el área de   Lluvias intensas
+estudio:                                                                 Sismos
+
+Buscar antecedentes sobre la ocurrencia de peligros en el área de
+estudio, así como su caracterización de frecuencia, intensidad y
+grado de peligro.
+
+Inundaciones  Deslizamientos
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.1 Identificación de la unidad  Sistema de Agua     Sistema de Disposición
+productora del servicio                  Potable        Sanitaria de Excretas
+
+Identificar las todas las          Sistema de Alcantarillado Sistema de Tratamiento de
+Unidades Productoras (UP) de
+los servicios de saneamiento en    Sanitario           Aguas residuales
+el área de estudio, registrar sus
+características como su
+ubicación referencial y si se
+encuentran localizados en áreas
+especiales como: áreas
+naturales protegidas, zonas de
+amortiguamiento o zona de
+restos arqueológicos.
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.2 Diagnóstico de la unidad productora del servicio de agua potable
+
+A. Identificación de las fuentes hídricas de cada UP del servicio de agua potable
+
+Señalar el nombre de la UP, el número de fuentes hídricas de la UP, el tipo de fuente hídrica
+(superficial, subterráneo o mixto), el nombre de la fuente hídrica y el tipo de sistema de agua
+potable existente.
+
+Subterránea - Pozo  Superficial - Laguna                                Superficial - Río
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.2 Diagnóstico de la unidad productora del servicio de agua potable
+
+B. Situación actual de la UP del servicio de agua potable
+
+Se deberá identificar los componentes del sistema de agua potable y sus características como:
+
+capacidad, tipo de suelo, presencia de nivel freático, presencia de falla geológica, antigüedad,
+
+estado de conservación, operatividad, nombre del lugar donde se ubica, si cuenta con documento
+que acredite disponibilidad de terreno, coordenadas referenciales y una breve descripción de su
+
+estado actual.
+
+Captación       Reservorio                                 Conexiones domiciliarias
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.3 Diagnóstico de la unidad productora del servicio de alcantarillado sanitario
+
+A. Características del área donde se ubica la UP e identificación del servicio de
+alcantarillado sanitario
+
+Describir el tipo de sistema existente
+y señalar las características de la UP,
+entre ellas: capacidad de diseño,
+volumen de producción, antigüedad,
+operatividad, estado de conservación,
+coordenadas de ubicación y una
+breve descripción de estado actual
+del sistema.
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.3 Diagnóstico de la unidad productora del servicio de alcantarillado sanitario
+
+B. Situación actual de la UP del servicio de alcantarillado sanitario               Colector Primario
+                                                               Colector Secundario
+
+Identificar los componentes del sistema  Estación de Bombeo
+de alcantarillado como conexiones
+domiciliarias, el colector primario,
+colector secundario, estación de
+bombeo, línea de impulsión, entre
+otros. Señalar sus características
+como: capacidad actual y de diseño,
+antigüedad, operatividad, estado de
+conservación, si cuenta con documento
+que acredite disponibilidad de terreno,
+coordenadas referenciales, y una breve
+descripción de su estado actual.
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.4 Diagnóstico de la unidad productora del servicio de tratamiento de aguas residuales
+
+A. Características del área donde se ubica la UP e identificación del tipo de sistema de
+tratamiento de aguas residuales para disposición final
+
+Identificar el tipo de sistema existente y señalar las características del mismo, tales como:
+capacidad de diseño, volumen tratado, antigüedad, operatividad, estado de conservación,
+coordenadas de ubicación y una breve descripción de estado actual del sistema; asimismo,
+respecto a las características del suelo, deberá indicarse el tipo de suelo, el nivel freático y
+presencia de fallas geológicas.
+
+PTAR Ámbito Urbano  PTAR Ámbito Rural
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.4 Diagnóstico de la unidad productora del servicio de tratamiento de aguas residuales
+
+                                                                                  Río       Laguna
+B. Características del cuerpo receptor
+
+Identificar el cuerpo receptor que recibe
+
+las descargas de aguas residuales,
+
+señalar el volumen de agua vertida
+
+(tratada o no tratada), la calidad del
+
+agua (indicar si cumple con los
+
+estándares de calidad LMP y ECA),                                                      Mar
+
+coordenadas de ubicación y una breve
+
+descripción de estado actual.
+
+2.2. Diagnóstico de la unidad productora del servicio
+
+2.2.4 Diagnóstico de la unidad productora del servicio de tratamiento de aguas residuales
+
+C. Situación actual de la UP del servicio de tratamiento de aguas residuales para disposición
+final
+
+Identificar los componentes del servicio de tratamiento de aguas residuales para disposición final,
+señalar sus características como capacidad, antigüedad, operatividad, estado de conservación, si
+cuenta con documento que acredite disponibilidad de terreno, coordenadas referenciales, y una breve
+descripción de su estado actual.
+
+Emisor de ingreso  Planta de Tratamiento               Emisor de salida
+
+2.2.5. Diagnóstico de la unidad productora del servicio de disposición sanitaria de excretas
+
+Identificar si el servicio de     UBS Arrastre Hidráulico
+disposición sanitaria de
+excretas se brinda en el área
+de influencia. Señalar la
+información respecto al tipo de
+tecnología que se usa (UBS
+con arrastre hidráulico, UBS sin
+arrastre hidráulico, UBS
+colectivos, letrinas u otros),
+cantidad, material, antigüedad,
+estado de conservación,
+operatividad y una breve
+descripción de su estado
+actual.
+
+2.2.6 Exposición de la UP frente a los peligros identificados en el diagnóstico del área de
+estudio
+
+                                              Peligros         Grado de exposición        UP expuesta al peligro
+                                    Deslizamientos
+Identificar si la UP estaría o      Lluvias intensas    Bajo   Medio                Alto
+está localizada en el área de
+probable impacto negativo del                                  x                          SISTEMA DE AGUA POTABLE
+peligro y definir su grado la
+exposición (bajo, medio o alto).                                                          SISTEMA DE TRATAMIENTO
+
+                                                               x                          DE AGUAS RESIDUALES
+
+                                                                                          PARA DISPOSICIÓN FINAL
+
+2.2.7 Vulnerabilidad por factores de fragilidad y resiliencia
+
+Determinar el grado de                                  Fragilidad:
+vulnerabilidad (Bajo, Medio o                           Grado de resistencia y/o protección
+Alto) de la o las UP ante factores                      frente al impacto de un peligro
+de:
+                                                        Resiliencia:
+                                                        Grado de asimilación y/o recuperación
+
+2.2.8. Diagnóstico de la gestión operativa del servicio
+
+A. Características de la gestión actual
+
+de los servicios                                                         EPS
+
+Registrar información sobre la gestión
+
+operativa, administrativa y financiera de los
+
+servicios de saneamiento que se brinda a la
+
+población afectada. Se debe señalar el
+
+operador del servicio, el porcentaje de
+
+cobertura de los servicios, número de
+
+conexiones existentes (diferenciado por tipo
+
+de usuario) y señalar principales restricciones  Área Técnica Municipal       JASS
+o limitaciones para la operación y
+
+mantenimiento los sistemas.
+
+B. Continuidad y calidad del servicio de
+agua potable
+
+Registrar el número de horas que se viene
+brindando en el servicio de agua potable.
+
+2.2.8. Diagnóstico de la gestión operativa del servicio
+
+C. Mantenimiento de las UP de los servicios
+              Unidades Productoras
+
+Sistema de Agua  Sistema de Disposición
+      Potable     Sanitaria de Excretas
+
+Sistema de Alcantarillado Sistema de Tratamiento de      Realizar el análisis por
+                                                            componente de cada UP.
+Sanitario        Aguas residuales
+                                                         Principales Activos que
+                                                            reciben mantenimiento.
+
+                                                         Tipo de mantenimiento
+                                                            (preventivo y correctivo)
+
+                                                         Frecuencia del
+                                                            mantenimiento.
+
+                                                         Describir las acciones de
+                                                            mantenimiento.
+
+2.3. DIAGNÓSTICO DE LA POBLACIÓN DEL ÁREA DE INFLUENCIA
+
+2.3.1. Características de la población del Área de Influencia
+
+                                                Encuestas de campo  Fuentes Nacionales
+
+Registrar información sobre la población como                       Información EPS
+número de habitantes, número de viviendas,
+tasa de crecimiento, ingreso promedio familiar
+y cobertura de los servicios. Existe una
+sección para brindar información sobre el
+consumo de agua de los no conectados al
+sistema, se necesita información sobre su
+forma actual de abastecimiento de agua, las
+cuales puede ser por acarreo a una fuente
+cercana o por abastecimiento a través de
+camiones cisterna.
+
+2.3. DIAGNÓSTICO DE LA POBLACIÓN DEL ÁREA DE INFLUENCIA
+
+2.3.2. Población del área de influencia con y sin acceso a los servicios de saneamiento
+                                                                                    Población con servicio
+
+El objetivo de esta sección es determinar    Población sin servicio
+el valor de los indicadores brecha de los
+servicios de saneamiento a través del
+registro de la información de la población
+que tiene acceso al servicio, así como
+también el número de conexiones
+existentes (viviendas). El registro de esta
+información debe realizarse por localidad
+o centro poblado.
+
+2.3. DIAGNÓSTICO DE LA POBLACIÓN DEL ÁREA DE INFLUENCIA
+
+2.3.3. Diagnóstico de involucrados  EPS        Municipalidad
+
+Identificar a la población
+
+involucrada beneficiaria o
+
+perjudicada con el proyecto, a los
+
+agentes o entidades que podrían
+
+apoyar la ejecución y
+
+funcionamiento del proyecto;                   Autoridad Local del Agua
+
+precisando    su  posición          Población
+
+(cooperante u oponente), sus
+
+intereses,    estrategias  y
+
+compromisos.
+
+2.4. PROBLEMA CENTRAL, CAUSAS Y EFECTOS
+
+   Problema Central
+
+   El problema central y sus causas debe estar sustentado
+   sobre la base de la información registrada en el
+   diagnóstico y las características de la(s) unidad(es)
+   productora(s) de los servicios de saneamiento.
+
+   Causas y Efectos
+
+   Las causas están relacionadas a la situación de las
+   unidades productoras de los sistemas de saneamiento
+   (agua potable, alcantarillado sanitario, tratamiento de
+   aguas residuales y disposición sanitaria de excretas,
+   según corresponda).
+
+   Los efectos directos se relacionan principalmente a: i)
+   incremento de incidencia de enfermedades
+   gastrointestinales y dérmicas, ii) Incremento del gasto en
+   salud de las familias por enfermedades relacionadas al
+   consumo de agua de mala calidad.
+
+ 2.5. PLANTEAMIENTO DEL PROYECTO
+
+Objetivo Central
+
+El objetivo central o propósito del proyecto está
+asociado con la solución del problema central; por lo
+que es la situación opuesta a dicho problema y
+debe estar relacionado a la naturaleza de
+intervención del proyecto.
+
+Medios Fundamentales y Fines
+
+Los medios fundamentales se relacionan de manera
+inversa a las causas indirectas identificadas en el
+árbol de problemas; ello, permitirá identificar las
+acciones para la(s) alternativa(s) de solución.
+
+2.5. PLANTEAMIENTO DEL PROYECTO
+
+ Alternativas de solución
+
+ Las alternativas de solución son las opciones que resultan del análisis de los medios fundamentales
+ que conllevan al logro del objetivo central del proyecto de inversión. En ese sentido, una alternativa de
+ solución es un conjunto de acciones orientadas al logro de los medios fundamentales.
+
+2.6. APORTE AL CIERRE DE BRECHA DEL SERVICIO Y VINCULACIÓN
+     AL INDICADOR
+
+En esta sección se procederá a registrar el valor de la contribución al cierre de brecha de cobertura
+de los servicios de agua potable, alcantarillado sanitario y tratamiento de aguas residuales, así
+como también, la contribución al cierre de brecha de calidad del servicio de agua potable.
+
+Indicador                      Población sin        Valor de
+Cobertura                          acceso       contribución al
+                                               cierre de brechas
+
+PORCENTAJE DE LA POBLACIÓN     2,000 personas  ¿? personas
+URBANA SIN ACCESO AL SERVICIO
+DE AGUA POTABLE MEDIANTE RED
+PÚBLICA O PILETA PÚBLICA
+
+PORCENTAJE DE LA POBLACIÓN
+
+URBANA SIN ACCESO A SERVICIOS
+
+DE ALCANTARILLADO U OTRAS      3,000 personas  ¿? personas
+
+FORMAS  DE  DISPOSICIÓN
+
+SANITARIA DE EXCRETAS
+
+III. FORMULACIÓN
+
+3. FORMULACIÓN
+
+El objetivo de este módulo es dimensionar el servicio en función a una población
+demandante y plantear alternativas técnicas a fin de estimar los costos del proyecto de
+inversión (PI) para su posterior evaluación social.
+
+DEFINIR       1
+
+HORIZONTE DE
+
+EVALUACIÓN       DETERMINAR 2
+
+- FASE DE        BRECHA          ANÁLISIS TÉCNICO
+ EJECUCIÓN       OFERTA
+- FASE DE        DEMANDA         DETERMINAR 3      DETERMINAR
+ FUNCIONAMIENTO                                   METAS FÍSICAS
+                 - DEMANDA Y     ALTERNATIVAS
+                  OFERTA DE LOS  TÉCNICAS         DIMENSIÓN DE   ESTIMAR     4
+                  SERVICIOS                       COMPONENTES
+                                 - FACTORES       DE LOS
+                                  CONDICIONANTES  SERVICIOS      COSTOS DEL
+
+                                                                 PROYECTO
+
+                                                                 - COSTO INVERSIÓN
+                                                                 - CRONOGRAMA DE
+
+                                                                   EJECUCIÓN
+                                                                 - COSTO O&M
+
+                                                                                    34
+
+   3.1. HORIZONTE DE EVALUACIÓN  FASE DE FUNCIONAMIENTO
+                                           Beneficios
+         FASE DE EJECUCIÓN
+                                 Operación y Mantenimiento
+Exp. Técnico Ejecución Física
+
+ En este periodo se proyecta la demanda y la oferta en la situación con y sin proyecto.
+ El horizonte de evaluación permitirá determinar los flujos de costos y beneficios que serán
+
+  sujetos a evaluación.
+ Para proyectos de saneamiento se adopta un periodo de 20 años para la "Fase de
+
+  Funcionamiento", periodo durante el cual se debe garantizar el servicio a la población.
+
+3.2. ESTIMACIÓN DE LA DEMANDA
+
+3.2.1 Principales parámetros y supuestos considerados para la proyección de la demanda
+de agua y alcantarillado sanitario u otras formas de disposición sanitaria de excretas
+
+Consignar la información que se utilizará para estimar y proyectar la demanda en la situación
+con y sin proyecto durante el horizonte de evaluación.
+
+Los parámetros y supuestos, entre otros, son:
+
+ Población actual (hab)
+ Densidad poblacional (hab/viv)
+ Tasa de crecimiento poblacional (%)
+ Nro de usuarios domésticos y no domésticos.
+ Coberturas de los servicios (%)
+ Pérdidas de Agua (%)
+ Consumo de agua (m3/conex/mes o l/hab/día).
+ Contribución al sistema de alcantarillado (%)
+
+3.2.2 Estimación de la Demanda del Servicio de Agua Potable
+
+Para estimar la demanda del servicio de Agua Potable (AP) se recurre a la información
+obtenida en el diagnóstico de la población del área de influencia. Se estima la demanda
+en todo el horizonte de evaluación y se determina los caudales de diseño. Para estimar
+la demanda se tiene en cuenta:
+
+Población Demandante
+
+ La población demandante se estima tomando como referencia el padrón de usuarios
+   o el último Censo Nacional 2017 del INEI.
+
+ La tasa de crecimiento poblacional deberá ser justificada a partir de la información de
+   los Censos Nacionales del INEI.
+
+MÉTODO GEOMÉTRICO                  Donde
+                                    P 0 = Población del año base
+ Pn = Po x [1 + r ]n                Pn = Población del año n
+                                    r = Tasa de crecimiento
+MÉTODO ARITMÉTICO                   n = Número de año
+
+ Pn = Po x [1 + (r x n)]
+
+Para Rural (RM 192-2018-VIVIENDA)
+
+Consumo por categoría de Usuario (Ámbito Urbano)
+
+ Doméstico   Comercial   Estatal                   Social   Industrial
+
+Usuarios Domésticos: se adopta consumos de sectores con servicio continuo y
+micromedición o registros de consumos con medidores testigo, del ámbito de influencia del
+proyecto o de localidades de similares características a la zona de estudio.
+
+Usuarios No Domésticos: se adopta consumos sobre la base de estadísticas de
+consumo o dotaciones de la Norma IS. 010 RNE.
+
+C. Doméstico = Nº Conex Domésticas c/med x (Consumo Doméstico por conex al mes c/med) +
+                        Nº Conex Domésticas s/med x (Consumo Doméstico por conex al mes s/med)
+
+Dotación según opción tecnológica (Ámbito Rural)
+
+                  DOTACIÓN SEGÚN TIPO DE OPCIÓN TECNOLÓGICA (lt/hab/día)
+
+       REGIÓN     UBS SIN ARRASTRE HIDRÁULICO     UBS CON ARRASTRE HIDRÁULICO
+                       (COMPOSTERA Y HOYO                  (TANQUE SÉPTICO
+COSTA                     SECO VENTILADO)                     MEJORADO)
+SIERRA
+SELVA             60                              90
+
+                  50                              80
+
+                  70                              100
+
+    TECNOLOGÍA    DOTACIÓN (lt/hab/día)
+PILETAS PÚBLICAS
+AGUA DE LLUVIA              30
+                            30
+
+                          DESCRIPCIÓN             DOTACIÓN DE AGUA PARA C.E.
+                                                           (lt/alumno/día)
+EDUCACIÓN PRIMARIA E INFERIOR (SIN RESIDENCIA)
+EDUCACIÓN SECUNDARIA Y SUPERIOR (SIN RESIDENCIA)                 20
+EDUCACIÓN EN GENERAL (CON RESIDENCIA)
+                                                                 25
+                                                                 50
+
+"Norma Técnica de Diseño: Opciones Tecnológicas para Sistemas de Saneamiento en el Ámbito Rural"
+(Resolución Ministerial Nº 192-2018-VIVIENDA).
+
+Demanda de Agua Potable
+
+Caudales de Diseño
+
+                                   Coeficientes de Variación
+
+                         K1 = 1.3  (Norma OS.100 RNE y RM 192-2018)
+
+                         K2 = 1.8 a 2.5 (Norma OS.100 RNE )
+
+                         K2 = 2.0  (RM 192-2018-VIVIENDA)
+
+Volumen de Almacenamiento
+
+V. Almac. = V. regulación + V. contra incendio + V. reserva
+
+ Volumen de regulación (m3)
+   25% del promedio anual de la demanda (NORMA OS 0.30 RNE y RM 192-2018-VIVIENDA)
+
+ Volumen de reserva (m3)
+  Justificar un volumen adicional de reserva
+
+ Volumen contra incendio (m3)
+   Para habilitaciones urbanas en poblaciones menores a 10,000 habitantes, no se considera obligatorio
+   demanda contra incendio. (NORMA OS.100 RNE)
+   Para áreas destinadas netamente a vivienda 50 m3, para el resto ver RNE.
+
+                                     CUADRO DE DEMANDA DE AGUA POTABLE
+
+                                     Conexiones según categoría de usuario              Consumos según categoría de usuario (l/día)         Pérdidas Demanda
+
+Año  Población  Cobertura                                                                                                                   de Agua  Total de
+                   (%)                                                                                                                      Potable   Agua
+                           Conexión  Conexión  Conexión Conexión Conexión          Consumo Consumo Consumo Consumo Consumo                            (l/día)
+                                                                            Total  Doméstico Comercial Estatal Social Industrial     Total    (%)
+                           Doméstica Comercial Estatal Social Industrial
+
+0
+1
+2
+..
+20
+
+     Demanda               Caudales de Diseño                               Volumen de Almacenamiento
+
+Año  Total de     Qp       Qmd       Qmh        Qb       Volumen de         Volumen de  Volumen Contra  Volumen
+      Agua      (lt/seg)                       (lt/seg)  Regulación          Reserva        Incendio      Total
+                                                                                (m3)          (m3)        (m3)
+     (lt/día)              (lt/seg) (lt/seg)                 (m3)
+
+0
+1
+2
+..
+20
+
+3.2.3 Estimación de la Demanda del Servicio de Alcantarillado Sanitario
+
+La demanda de los servicios de Alcantarillado Sanitario (AS) y Tratamiento de Aguas
+Residuales (PTAR) es una demanda derivada de la demanda del servicio de AP. Para la
+determinación de esta demanda se toma en cuenta:
+
+ Factor de contribución de 80%, para determinar el volumen de contribución de aguas
+  residuales a la red de alcantarillado.
+
+ Incluir de corresponder, el agua de infiltración y de entradas ilícitas como contribución a
+  la red de alcantarillado.
+
+Parámetros para la estimación:
+ Coeficiente de variación horaria = K2 (1.8 ­ 2.5)
+ Factor de contrib. de alcantarillado = 80%
+ Tasa de contribución de infiltración = 0.05-1.00 (L/s.km)
+ Longitud de red de colectores
+
+     Caudal de Diseño
+
+     CUADRO DE DEMANDA DE ALCANTARILLADO Y TRATAMIENTO DE AGUAS RESIDUALES
+
+                          Consumos según categoría de usuario (l/día)                       Volumen de Desague                               PTAR
+
+Año  Población Cobertura                                                            Qp       Qmh       Qinfiltración  Qentradas
+                                                                                 (lts/seg)  (lts/seg)    (lts/seg)      ilícitas
+     Total  (%) Consumo Consumo Consum Consumo Consumo Consumo                                                         (lts/seg)  Qdiseño    Qp+Qinf Qmd+Qinf+Qei Qmh+Qinf+Qei
+                                                                                 Fc = 80%    K2 =                                 (lts/seg)
+                          Doméstico Comercial o Estatal Social Industrial Total             1.8 - 2.5                                        (lts/seg) (lts/seg)  (lts/seg)
+
+                                                                                                       0.05 l/s.km f = 5.0%
+
+  0
+  1
+  ..
+  20
+
+(*) AR = Aguas Residuales
+
+3.2.4 Estimación de la Demanda del Servicio de Disposición Sanitaria de Excretas
+
+La población beneficiada con Unidades Básicas de Saneamiento (UBS) corresponde a la
+población a ser atendida con el servicio de Disposición Sanitaria de Excretas. En un ámbito
+urbano, el caso de viviendas que por características o condiciones del entorno, no sea
+factible justificar su conexión a la red.
+
+3.3. ESTIMACIÓN DE LA OFERTA
+
+La oferta está dada por la capacidad de diseño de los componentes de los sistemas de Agua
+Potable, Alcantarillado Sanitario, Tratamiento de Aguas Residuales y Disposición Sanitaria de
+E3.x3c.r1etOafse,rltaacduealAfugeuaidPenottiaficbaleda en el diagnóstico de la Unidad Productora.
+
+El análisis de la oferta debe realizarse bajo dos situaciones:
+ Sin proyecto
+ Optimizando la capacidad existente.
+
+¿Factible optimizar?
+
+La oferta optimizada es el máximo
+
+volumen de producción que se podría
+
+obtener,    realizando  mejoras
+
+(infraestructura o gestión), siempre que ya
+
+estuvieran en ejecución o que estén por
+
+iniciarse.
+
+3.3.1 Oferta de Agua Potable
+
+Consignar la capacidad actual y la oferta optimizada
+de los siguientes componentes: Fuente, Captación,
+Línea de Impulsión, Planta de Tratamiento de Agua,
+Línea de Conducción, Reservorio, Línea de
+Aducción, Red de Distribución, Conexiones
+Domiciliarias y Micromedidores.
+
+3.3.2 Oferta de Alcantarillado y Tratamiento de
+Aguas Residuales
+
+Consignar la capacidad actual y la oferta optimizada
+de los siguientes componentes: Colectores,
+Conexiones de Alcantarillado, Planta de Tratamiento
+de Aguas Residuales, Emisor y Línea de Impulsión.
+
+3.3.3 Oferta de Disposición Sanitaria de Excretas
+
+Consignar el número de Unidades Básicas de
+Saneamiento (UBS) con y sin arrastre hidráulico
+existente.
+
+3.4. BALANCE OFERTA - DEMANDA
+
+Con los resultados del análisis de la demanda y la oferta optimizada de los servicios
+proyectados para el horizonte de evaluación, se estima la brecha de los servicios de
+Agua Potable, Alcantarillado Sanitario y Tratamiento de Aguas Residuales.
+
+ Consideraciones Brecha
+
+ Comparar la Oferta optimizada vs la Demanda y determinar el déficit ó superávit de
+   los principales componentes del sistema de Agua Potable, Alcantarillado Sanitario y
+   Tratamiento de Aguas Residuales.
+
+ El resultado señala si la oferta es suficiente para cubrir la demanda ó se requiere
+   modificarla. Así también, se identificará el año a partir del cual se presenta el déficit
+   en el componente analizado.
+
+ Los resultados permitirán dimensionar el proyecto y definir el momento oportuno para
+   iniciar su ejecución.
+
+3.5. DESCRIPCIÓN DE LA ALTERNATIVA TÉCNICA
+
+3.5.1 Análisis Técnico de la Alternativa
+
+El análisis técnico se realiza para cada alternativa de solución
+identificada, considerando los siguientes aspectos:
+
+ Localización (¿Dónde?)
+ Tamaño (¿Cuánto?)
+ Tecnología (¿Cómo?)
+
+Los factores condicionantes que influyen en dichos aspectos,         ALTERNATIVAS
+permitirán seleccionar las alternativas que desde el punto de
+vista técnico se considerarán factibles, las cuales serán sujetas a
+evaluación en el siguiente módulo.
+
+Las alternativas técnicas deberán ceñirse a la normatividad vigente. El marco normativo
+de diseño para las infraestructuras de saneamiento para el ámbito urbano es el RNE, y
+para el ámbito rural es la Norma Técnica de Diseño: Opciones tecnológicas para sistemas
+de saneamiento en el ámbito rural (RM N° 192-2018-VIVIENDA).
+
+Pasos a tener en cuenta para el Análisis Técnico
+
+Paso 1: Identificación de los Factores Condicionantes
+
+ Factores Condicionantes que influyen en la Localización
+
+  Disponibilidad de energía eléctrica.
+  Exposición a peligros y conflictos por algún componente de los sistemas.
+  Características del terreno (suelos, topografía, geología, etc.).
+  Disponibilidad de terrenos para la ubicación de los diferentes elementos.
+  Valor del terreno.
+
+ Factores condicionantes que influyen en el Tamaño
+
+  Brecha oferta demanda y periodo de diseño.
+  Restricciones por tecnología.
+  Calidad del agua cruda y de las aguas residuales.
+  Disponibilidad de terrenos.
+
+ Factores condicionantes que influyen en la Tecnología
+
+  Existencia de peligros pueden influir en el diseño.
+  Diseño y tipo de tecnología a utilizar según el componente.
+  Tecnología acorde a las posibilidades y capacidad de la entidad prestadora.
+  Disponibilidad de terrenos.
+
+Paso 2: Análisis de las opciones de Localización, Tamaño y Tecnología
+
+Como resultado de la evaluación de los
+factores condicionantes se identificarán las
+opciones posibles de localización, tamaño y
+tecnología. Las alternativas que no superan
+los factores condicionantes se rechazan, y
+queda el planteamiento de las alternativas
+técnicas factibles, que cumplieron los
+criterios de los factores condicionantes.
+
+Para cada alternativa técnica factible se
+desarrolla el diseño preliminar, a fin de
+estimar los costos de inversión y
+considerarlas en la evaluación social para
+seleccionar la más conveniente.
+
+3.5.2 Metas Físicas de los Sistemas
+
+El diseño preliminar de las alternativas factibles proporciona información sobre las
+magnitudes físicas de los componentes en los que se intervendrá con el proyecto de
+inversión. Dichas magnitudes determinarán las metas físicas que constituyen la base
+para el planteamiento y presupuesto del proyecto.
+
+                      Tipo de Factor  Unidad Física Dimensión Física  Tipo de              Documento de Disponibilidad de Terreno o de
+                        Productivo
+Componentes / Activo                                                  Tecnología/Material  Arreglo institucional
+
+                                      U.M. Cantidad U.M. Cantidad
+
+Factor Productivo : Infraestructura, Equipo, Intangibles.
+
+Unidad Física         : Es la unidad de activo que se plantea crear o modificar. Por ejemplo: número
+                        de captaciones, reservorios, etc. (U.M. = Nro estructuras físicas).
+
+Dimensión Física : Es la magnitud del activo que se plantea crear o modificar. Por ejemplo: metrado
+                              de línea de conducción, colectores (U.M. = m), volumen reservorio (U.M. = m3),
+                              caudal de diseño de captación (U.M = lps), etc.
+
+3.6. COSTOS DE INVERSIÓN
+3.6.1. Costos de Inversión a Precios de Mercado
+
+Determinada las metas físicas de cada alternativa técnica factible analizada, se estimará los
+respectivos costos de inversión a precios de mercado. Tener en cuenta:
+
+ Fuentes de información y fechas en las cuales
+   se sustentan los costos.
+
+ Tener cuidado en la identificación de la
+   inversión inicial del proyecto, a fin de minimizar
+   modificaciones significativas en la fase
+   ejecución.
+
+ No incluir costos por imprevistos.
+
+ De ser necesario una acción de medida de
+   reducción de riesgo o de mitigación de impacto
+   ambiental, estimar el costo dentro del
+   presupuesto de inversión.
+
+Costo de inversión a precios de mercado
+
+                                                         Costo    Costo Mitigación de  Flete  Costo de    Gastos    Utilidad  Sub    Impuestos Total a Precios
+                                                        Unitario  Directo Impacto       S/    Inversión  Generales    7%
+Descripción      Componentes            U.M.  Cantidad                                                                        Total       Privados
+                                                           S/        S/ Ambiental S/              S/         8%
+                                                                                                                              S/     18%  S/
+
+                 COSTO AGUA POTABLE
+
+SISTEMA DE AGUA
+POTABLE
+
+                 COSTO ALCANTARILLADO
+
+SISTEMA DE
+ALCANTARILLADO
+SANITARIO
+
+SISTEMA DE       COSTO TRATAMIENTO DE
+TRATAMIENTO DE   AGUAS RESIDUALES
+AGUAS
+RESIDUALES
+
+SISTEMA DE       COSTO DISPOSICIÓN
+DISPOSICIÓN      SANITARIA DE EXCRETAS
+SANITARIA
+DE EXCRETAS
+
+                 COSTO INTANGIBLES
+
+INTANGIBLES
+
+SUB TOTAL COSTO DE INVERSIÓN
+ESTUDIO DEFINITIVO
+SUPERVISIÓN
+GESTIÓN DELPROYECTO
+LIQUIDACIÓN
+TOTAL COSTO DE INVERSIÓN
+
+3.6.3. Cronograma de Ejecución Física
+
+Descripción            Activos      Unidad de Fecha de Fecha de           Mes                                  Total
+                                     Medida Inicio Término
+                                                                 1  2  3  4    5  6                      7  8
+
+SISTEMA DE AGUA                                                  Cuando la meta en el cronograma sea
+POTABLE                                                           diferente a la meta establecida en el
+                                                                 numeral 3.6.1, la FTE alertará con el
+SISTEMA DE
+ALCANTARILLADO                                                       mensaje "Diferente a la meta"
+SANITARIO
+
+SISTEMA DE                                                                                                     DIFERENTE A
+TRATAMIENTO DE                                                                                                   LA META
+AGUAS RESIDUALES
+
+SISTEMA DE
+DISPOSICIÓN SANITARIA
+DE EXCRETAS
+
+INTANGIBLES
+
+ESTUDIO DEFINITIVO
+ EXPEDIENTE TÉCNICO
+ SUPERVISIÓN DE EXPEDIENTE TÉCNICO
+SUPERVISIÓN
+ SUPERVISIÓN DE LA OBRA
+ SUPERVISION DEL COMPONENTE SOCIAL
+GESTIÓN DELPROYECTO
+ GESTIÓN DEL PROYECTO
+LIQUIDACIÓN
+ LIQUIDACIÓN
+
+3.6.4. Cronograma de Ejecución Financiera
+
+Descripción      Activos                                   Fecha de Fecha de           Mes                                 TOTAL
+
+                                                           Inicio Término 1   2  3  4       5                   6    7  8
+
+                 COSTO AGUA POTABLE
+
+SISTEMA DE AGUA                                                               Cuando el costo en el cronograma
+POTABLE
+
+                 COSTO ALCANTARILLADO                                         sea diferente al costo estimado en el
+                                                                              numeral 3.6.1, la FTE alertará con el
+SISTEMA DE
+ALCANTARILLADO                                                                   mensaje "Diferente a la meta"
+SANITARIO
+
+                                     COSTO TRATAMIENTO DE                                                                  DIFERENTE
+                                     AGUAS RESIDUALES                                                                      A LA META
+
+SISTEMA DE
+TRATAMIENTO DE AGUAS
+RESIDUALES
+
+                                     COSTO DISPOSICIÓN
+SISTEMA DE DISPOSICIÓN SANITARIA DE EXCRETAS
+SANITARIA DE EXCRETAS
+
+                 COSTO INTANGIBLES
+
+INTANGIBLES
+
+SUB TOTAL COSTO DE INVERSIÓN
+ESTUDIO DEFINITIVO
+ EXPEDIENTE TÉCNICO
+ SUPERVISIÓN DE EXPEDIENTE TÉCNICO
+SUPERVISIÓN
+ SUPERVISIÓN DE LA OBRA
+ SUPERVISION DEL COMPONENTE SOCIAL
+GESTIÓN DELPROYECTO
+ GESTIÓN DEL PROYECTO
+LIQUIDACIÓN
+ LIQUIDACIÓN
+
+                   TOTAL COSTO DE INVERSIÓN
+
+3.7. COSTOS DE OPERACIÓN Y MANTENIMIENTO
+
+3.7.1. Costos de O&M del Servicio de AP
+
+Los costos de O&M del servicio de AP estarán
+desagregados en los rubros de mano de obra
+calificada, semi calificada y no calificada,
+herramientas, materiales e insumos, equipos y
+subcontratos, debiendo registrarse la cantidad,
+costos unitario y frecuencia de cada rubro.
+
+3.7.2. Costos de O&M del Servicio de AS
+
+Los costos de O&M de los servicios de AS
+estarán desagregados en los rubros de mano
+de obra calificada, semi calificada y no
+calificada, herramientas, materiales e insumos,
+equipos y subcontratos (según corresponda al
+servicio), debiendo registrarse la cantidad,
+costos unitario y frecuencia de cada rubro.
+
+3.7.3. Costos Incrementales de Operación y Mantenimiento
+
+Los costos incrementales se obtienen de la resta de los costos de O&M con proyecto
+menos los costos de O&M en la situación sin proyecto.
+
+3.8. FLUJO DE COSTOS INCREMENTALES A PRECIOS DE MERCADO
+
+La información para la determinación
+del flujo de costos incrementales
+proviene de los cuadros de costos de
+inversión y de O&M. En caso
+corresponda, incluir los montos de las
+inversiones por concepto de
+reposición requeridos para cada
+servicio durante el horizonte de
+evaluación.
+
+                                                                                                    Foto: EPSEL
+
+IV. Evaluación Social
+
+4.1 Beneficios Sociales
+
+Están dados por el mayor nivel de satisfacción que recibe la población por contar con los
+servicios de saneamiento.
+
+ Los beneficios del servicio de agua potable         Los beneficios de los servicios de
+   pueden cuantificarse a través del ahorro de         alcantarillado sanitario, tratamiento de
+   recursos y la disposición a pagar por el mayor      aguas residuales y/o disposición sanitaria
+   consumo de agua potable, que se dará con la         de excretas, resultan complejos de cuantificar
+   implementación del proyecto; por lo que se          monetariamente; por lo que se evalúan con la
+   evalúa con la metodología Costo Beneficio.          metodología Costo ­ Efectividad.
+
+4.1.1 Estimación de la curva de demanda de agua
+
+ Nuevos usuarios, son los se abastecen               Antiguos usuarios son los que cuentan con
+    actualmente de camiones cisternas, por              el servicio de agua restringido y que con el
+    acarreo u otros; y se incorporarán al servicio      proyecto percibirán un beneficio adicional por
+    de agua potable con la implementación del           la mejora en la calidad, cantidad, y continuidad
+    proyecto.                                          del servicio.
+
+Puntos de la curva de demanda de agua
+
+Primer punto: Corresponde a los no conectados al         Segundo punto: Corresponde a los conectados
+sistema, que se abastecen por camiones cisterna y/o por  al sistema a través de la red pública y se
+acarreo. Deberá establecerse la cantidad consumida por   diferencian en 02 casos:
+vivienda al mes en metros cúbicos y el precio por metro
+cúbico                                                   si existe el sistema,
+                                                         considerando el consumo de
+Abastecimiento por camión cisterna:                      usuarios a quienes se les
+                                                         cobra en proporción directa a
+       N° de cilindros/tanque u otros que llena          través de medidores testigo en
+       el camión cisterna a la semana                    zonas de abastecimiento
+       Volumen por cilindro/tanque u otros               continuo.
+       Pago por cilindro/tanque u otros
+                                                         si no existe el sistema,
+Abastecimiento por acarreo:                              considerando el consumo sin
+       Volumen por balde (litros)                        restricciones, de localidades
+       Miembros de la familia que acarrean               con características similares.
+       Tiempo de acarreo por viaje (minutos)
+       N° de viajes por día
+       Valor social del Tiempo (S/./hora)
+
+Ejemplo: AMBITO URBANO
+
+                                                         CURVA DEMANDA
+
+                                                     Q=  19.88               -0.4540398126 P
+                                     Usuarios
+
+            Variable Cantidad        Cantidad Precio     Variable Precio                      Beneficios por
+                                  (m3/mes/viv) (S//m3)                                        recursos liberados
+Consumo de los no conectados al
+sistema (Qnc)                     0      43.78           Precio máximo al cual no se
+Consumo de los conectados al                             demandaría agua (Pm)
+sistema (usuarios con micro
+medición) (Qc)                                           Precio económico del agua
+Consumo con
+racionamiento (Qr)                1.71   40 para los no conectados al                                              Beneficio por incremento
+                                                                                                                   de consumo
+Consumo de saturación con tarifa                         sistema (Pnc)
+marginal cero (Qs)
+                                  19.44  0.96            Tarifa que pagan los usuarios
+                                                         con micro medición (Pc)
+
+                                                         Precio asociado al consumo
+
+                                  4.41   34.06 con racionamiento según
+
+                                                         curva demanda (Pr)
+
+                                  19.88  0 Tarifa marginal cero
+
+                                   Beneficios Unitarios                                 Nuevos Usuarios  Antiguos
+a. Beneficios por Recursos Liberados (S//fam/mes)                                               68.57    Usuarios
+b. Beneficios por Incremento del Consumo de Agua (S//fam/mes)                                  363.02
+c. Beneficios Brutos Totales (S//fam/mes)                                                      431.59     263.20
+                                                                                                          263.20
+
+4.2 Costos Sociales
+
+Los costos de inversión y costos de mantenimiento de los servicios de saneamiento,
+serán estimados a precios sociales en situación con y sin proyecto, aplicando los
+factores de corrección establecidos por el ente rector del Invierte.pe (Anexo 11).
+
+Costos de Inversión  Sistema:
+                     · Agua potable
+                     · Alcantarillado y/o                        ANEXO N° 11
+                                                   Parámetros de Evaluación Social
+                         Disposición sanitaria de
+                         excretas                       Bienes transables
+                     · Tratamiento de Agua              Bienes no transables
+                         Residual                       Mano de obra calificada
+                                                        Mano de obra semicalificada
+Costos de operación  Operación                          Mano de obra no calificada
+y mantenimiento      Gastos de Administración           Combustible
+
+                     Mantenimiento
+                     Rutinario
+                     Periódico
+
+                        Parámetros de Evaluación Social
+Factores de Corrección social
+
+Bienes transables     PSB (import) =     +  +   Tasa Social Descuento = %
+
+                      1  1                      Proposito Laboral      Proposito No Laboral
+
+Bienes No transables   = 1 + % = 1.18 = 0.847                          Valor social Valor social
+
+                                                Area     Valor social  del Tiempo del Tiempo
+                                                         del Tiempo
+                                                                       (adultos) (niños)
+
+                                                Urbano   6.81          2.043 1.0215
+
+Mano de Obra                                    Rural    4.56          1.368  0.684
+
+Combustible (diesel)   = 0.735
+
+4.4 Estimación de Indicadores de rentabilidad Social
+
+      Metodología Costo /Beneficio                     Metodología Costo Efectividad
+
+Para las intervenciones en Agua Potable, se pueden     Dado que es difícil cuantificar monetariamente
+valorar los beneficios monetariamente.                 los beneficios de los sistemas de
+Por lo tanto se puede comparar los beneficios con los  alcantarillado u otras formas de disposición
+costos.                                                sanitaria y/o tratamiento de aguas
+                                                       residuales, se aplica la metodología de
+Se utilizarán como indicadores de rentabilidad:        evaluación Costo Efectividad.
+
+-VAN  TSD=8%                                           ICE = Índice de Costo Efectividad
+                                                       VAC = Valor Actual de los Costos
+-TIR
+
+Se escoge la alternativa cuyo VAN>0 y TIR>8%.
+
+                                                              VAC (Inversión + Operación y Mantenimiento)
+
+                                                       ICE =
+
+                                                              ½ (Beneficiarios año Final + Beneficiarios año Inicial)
+
+4.4.1 Evaluación social costo beneficio                                                                                                            Colocar el valor de la tasa social
+                                                                                                                                                   de descuento (TSD) establecida
+                                                                                                                                                   por el ente rector del Invierte.pe
+
+                   Población  Nº de Familias conectadas al  Beneficios Brutos (S/año)          Inversión Total a  Costos                           Factor de Valor actual del
+       Población
+Años           Conectada      servicio                                                 T otal  precios sociales   incrementales Flujo neto a       descuento flujo neto a
+
+       T otal  (%) Antiguas Nuevas Total Antiguas Nuevas                                                          de operación y precios sociales
+                                                                                               (S/)                                                         precios sociales
+                                                                                                           mantenimiento                           8%
+
+0                                                                                              15,420,552.08              -15,420,552.08 1.00 -15,420,552.08
+
+1 10,607 100% 1,074 1,006 2,080 3,392,077 5,210,203 8,602,280.24                                                  39,665.47 8,562,614.76 0.93 7,928,347.00
+
+2 10,769 100% 1,074 1,037 2,111 3,392,077 5,370,756 8,762,833.23                                                  39,973.71 8,722,859.51 0.86 7,478,446.08
+
+3 10,932 100% 1,074 1,069 2,143 3,392,077 5,536,489 8,928,565.34                                                  40,394.61 8,888,170.73 0.79 7,055,716.49
+
+4 11,094 100% 1,074 1,101 2,175 3,392,077 5,702,221 9,094,297.46                                                  40,608.97 9,053,688.49 0.74 6,654,731.32
+
+5 11,257 100% 1,074 1,133 2,207 3,392,077 5,867,953 9,260,029.58                                                  40,926.61 9,219,102.97 0.68 6,274,366.58
+
+..n+1
+
+19 13,531 100% 1,074 1,579 2,653 3,392,077 8,177,844 11,569,920.97                                                45,354.65 11,524,566.32 0.23 2,670,381.05
+
+20 13,694 100% 1,074 1,611 2,685 3,392,077 8,343,576 11,735,653.09                                                45,672.28 11,689,980.81 0.21 2,508,064.43
+
+                                                                                                                          VAN SOCIAL               80,007,185.15
+
+                                                                                                                          TIR SOCIAL               57.37%
+
+                                                                                                                          RATIO B/C                6.053
+
+4.4.2 Evaluación social costo efectividad
+
+                                                                                  Costos de                       Factor de
+                                                                                                                  descuento
+Años     Población   Población   Población                          Inversión total a operación y Flujo neto a                Valor Actual a
+             total  conectada %  beneficiada                                                                          8%     precios sociales
+                                                                    precio social mantenimiento precios sociales
+                                   10444                                                                            1.000    9,574,466.40
+                                   10607                                          incrementales                     0.926            3,282.97
+                                   10769                                                                            0.857            3,039.78
+  0      10,282                    10932                            9,574,466.40                 9,574,466.40       0.794            2,848.23
+  1      10,444                    11094                                                                            0.735            2,606.12
+  2      10,607     100%                                                          3,545.60            3,545.60      0.681            2,413.08
+  3      10,769     100%
+  4      10,932     100%                                                          3,545.60            3,545.60                         821.56
+  5      11,094     100%                                                                                                               760.70
+..n+1..             100%                                                          3,587.95            3,587.95               9,609,399.92
+ 19      13369                                                                                                                    11,987.78
+ 20      13531      100%                                                          3,545.60            3,545.60                         801.60
+                    100%
+                                                                                  3,545.60            3,545.60
+
+                                 13369                                            3,545.60            3,545.60    0.232
+                                 13531
+                                                                                  3,545.60            3,545.60    0.215
+
+                                                                                                 VAC SOCIAL
+
+                                                                                                 Población promedio
+
+                                                                                                 ICE
+
+4.4.3 Resumen de indicadores de rentabilidad social
+
+                                                                    Alternativa 01 Alternativa 02
+
+                                          A Precio de Mercado (S/)  30,612,370.46
+Monto de Inversión Total                                            24,995,018.48
+
+                                          A Precio Social (S/)
+
+Costo Beneficio     Valor Actual Neto-VAN (S/)                      80,007,185.15
+Costo Efectividad   Tasa Interna de Retorno-TIR (%)                      57.37%
+                    Índice Costo Efectividad (S//hab)                    801.60
+
+4.5 Estimación del Costo perca pita por sistemas
+
+El costo per cápita, es el resultado de dividir la inversión total a precios de mercado de cada sistema
+(agua potable, alcantarillado sanitario, disposición sanitaria de excretas y tratamiento de aguas
+residuales) entre la población beneficiaria promedio. Dicho resultado deberá ser comparado con los
+costos per capitas (máximo) determinados por el Sector.
+
+a) AMBITO URBANO
+
+Costo per cápita máximo de Agua Potable, Alcantarillado
+y Tratamiento de Aguas Residuales
+
+b) AMBITO RURAL
+
+                                                                 Ejemplo:
+
+Costos per capitas máximo de Agua Potable a precios de mercado
+
+ REGION      AGUA DE                  FUENTE      FUENTE
+NATURAL      LLUVIA (*)           SUBTERRÁNEA  SUPERFICIAL
+
+ COSTA             -                   10,769       5,720
+
+SIERRA            -               13,102       9,670
+
+SELVA             13,864          12,910       10,083
+
+Costos per capitas máximo de UBS y Alcantarillado Sanitario
+
+ REGION   COMPOSTAJE ARRASTRE UBS/COMPOSTERA ALCANTARILLADO (*)
+NATURAL    CONTINUO HIDRÁULICO
+
+Cos ta    -               5,869   8,166                5,964
+
+Si e rra  -               10,870  13,079              11,776
+
+Se l va   11,662          14,111  11,113               -
+
+Fuente: Informe N°157-2021-VIVIENDA/VMCSDGPRCS-DS, Informe Nº 248 -
+2021/VIVIENDA/VMCS/PNSR/UPP
+
+(*) Incluye costos de tratamiento de aguas residuales y solo aplica en intervenciones de
+Mejoramiento y Ampliación
+
+El costo per cápita es un parámetro para la determinación de los costos de inversión del proyecto a precios de
+mercado (costo por habitante) que la UF deberá tener en cuenta en la estimación de la inversión; más no restringe el
+análisis y resultado de la evaluación social del proyecto.
+
+ 4.6 Sostenibilidad
+
+Para el logro de los objetivos del proyecto en el horizonte de evaluación, se debe tener en cuenta:
+
+                                                                                                                  Anexos
+
+ Arreglos institucionales previstos para las fases
+   de ejecución y funcionamiento del proyecto.
+
+ Capacidad de gestión de la organización
+   encargada del proyecto en su etapa de
+   inversión y operación.
+
+ Financiamiento de los costos de operación
+   y mantenimiento, indicando los compromisos
+   asumidos para su funcionamiento (incluye
+   subsidios de ser el caso)
+
+ La participación de los beneficiarios.
+
+    Se analiza de la capacidad de pago de la población; las tarifas o cuota deberán cubrir por lo menos
+    los costos de Operación y Mantenimiento del servicio, caso contrario se deberá considerar subsidios
+    para el financiamiento del servicio (precisando la entidad a cargo y los aportes respectivos)
+
+4.6.1 Cálculo de la Tarifa Media a Largo Plazo (urbano)
+
+                            Año  Inversión     Costos de  Total de                  Factor de    Costos        Valor Actual  Consumos
+                                 Año 0 -10   O&M Precios   Costos   Volumen Actualizació         Totales
+                                   Precios                Precios                              (Inversión,         Costos      m3/año
+                                  Privados      Privados  Privados                        n       O&M)               O&M
+                                                                                                                               602,007
+La información proviene de         (Soles)                                                       (Soles)           (Soles)     565,734
+                                 30,612,370                                                    30,612,370              0       531,767
+los cuadros de costos de    0                  (Soles)      (Soles) (m3/año)   8%                                              499,727
+                                                          30,612,370          1.000              260,664           260,664     469,516
+inversión y costos de       1                281,517.30                       0.926              241,668           241,668
+                                             281,881.22     281,517 650,168   0.857              227,882           227,882
+operación y mantenimiento   2                287,065.92     281,881 659,872   0.794              207,742           207,742
+                                             282,631.23     287,066 669,873   0.735              192,609           192,609
+a precios de mercado; y el  3                283,006.24     282,631 679,873   0.681
+                                                            283,006 689,873
+consumo (m3/año) del        4
+
+cuadro de la Demanda.       5
+
+                            19               288,234.15   288,234   829,284 0.232                    66,787      66,787       192,155
+                            20               288,609.16   288,609   839,284 0.215                    61,921      61,921       180,067
+                                                                                                  33,415,994   2,803,623     7,070,384
+                                                                         Valor Actual          CIP (I+ OM ) =    33,415,994   S/ 4.73 por
+
+                                                                                               CIP ( OM ) =       7,070,384             m3
+                                                                                                                  2,803,623
+                                                                                                                  7,070,384   S/ 0.40 por
+                                                                                                                                        m3
+
+Tarifa mensual a pagar                       <= 5% del Ingreso promedio de las familias
+Capacidad de Pago (S/)
+
+En la FTE se debe indicar el nombre de la Entidad que se hará cargo de la operación y
+mantenimiento de los servicios de saneamiento del proyecto.
+
+4.6.2 Estimación preliminar de la cuota familiar (rural)
+
+La estimación de la Cuota a pagar por familia, se estima en base a lo establecido en la
+Resolución de Consejo Directivo N° 028-2018-SUNASS-SD
+
+La suma de estos
+costos, se debe dividir
+entre la cantidad de
+usuarios proyectados
+en cada año para
+obtener la Cuota a
+pagar anualmente.
+
+4.7 Modalidad de Ejecución y Fuente de Financiamiento
+
+Según la modalidad de ejecución prevista para el proyecto, esta debe de ser compatible
+con la estructura de costos del proyecto.
+ Administración directa
+ Administración indirecta ­ por contrata
+ Administración Indirecta ­ APP
+ Administración indirecta ­ núcleo ejecutor
+ Administración indirecta ­ Ley 29230 (obras por impuestos)
+
+Asimismo, se deberá identificar la fuente de financiamiento prevista para el proyecto,
+entre ellas:
+ Recursos ordinarios
+ Recursos directamente recaudados
+ Recursos por operaciones oficiales de crédito
+ Donaciones y transferencias
+ Recursos determinados
+
+4.8 Gestión Integral de Riesgos
+
+Se deberá identificar los riesgos que pueden afectar las fases de Ejecución y
+Funcionamiento. Asimismo, debe proponer las medidas de gestión de los referidos riesgos.
+Se sistematizarán los riesgos, para lo cual se debe incluir una descripción de los mismos, la
+posibilidad de ocurrencia (baja, media o alta) que debe ser resultado de un juicio técnico, el
+impacto que tendrá (bajo, medio, alto) y las medidas de mitigación que se adoptarían.
+
+Ejemplo:
+
+4.9 Impacto Ambiental
+
+Se identifica los impactos negativos que tendrá el proyecto durante su ejecución y sus
+medidas de mitigación, estimando los costos de mitigación (dichos costos deberán estar
+incluidos en los costos de inversión del proyecto).
+
+Ejemplo:
+
+4.10 Matriz de Marco Lógico
+
+4.11 Conclusiones y Recomendaciones
+
+Se deberá indicar los aspectos más relevantes del proyecto; como vinculación al indicador de
+brecha, contribución al cierre de brechas de cobertura del servicio u otros.
+
+    4.12 Anexos
+
+    U   (*) Incluir en caso corresponda.
+    R   (**) En caso la entidad a cargo de
+    A   la operación y mantenimiento sea
+    B   distinta a la UF que formula
+    N
+    O
+
+URBANO
+
+      Anexos  (*) Se recomienda utilizar de referencia los
+              Formatos establecidos en la Resolución
+R             Directoral N°252-2018/VIVIENDA/MVCS/PNSR,
+U             según la información requerida en la FTE
+R
+A             (**) Marco legal del DS N° 022-2016-MINAGRI
+L
+
+           Gracias
+
+OFICINA DE PROGRAMACIÓN MULTIANUAL DE INVERSIONES
+                                     OPMI VIVIENDA
+                                       Agosto - 2021
+
+

@@ -13,6 +13,8 @@
 import { Adjuntos, VERSION_TEXTO_HOJA } from '../adjuntos.mjs';
 import { MAESTRO, derivarCronograma } from './cronograma.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
+import { separarGemelos, sinMarcasDeMas } from './gemelos.mjs';
+import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1 } from './alternativas.mjs';
 import { cantidadEnUnidad, clave, codigoSinCita, comoEnDocumento, esRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
@@ -452,6 +454,8 @@ export function totalDeVariasFilas(esquema, datos) {
       const propias = [...suyo].filter((w) => !deLaOtra.has(w));
       const ajenas = [...deLaOtra].filter((w) => !suyo.has(w));
       if (!propias.length || !ajenas.length) continue;
+      // La celda es el rótulo entero de la fila («Camioneta (Pickup/Panel)», habiendo otra fila «Panel»): es de ella.
+      if (celdas.includes(pl(niveles[distintos[0]]))) continue;
       if (!celdas.some((x) => propias.some((w) => x.includes(` ${w}`)) && ajenas.every((w) => x.includes(` ${w}`)))) continue;
       if (datos.some((o) => o?.campo === h.id && pl(o.cita) === pl(d.cita))) continue;
       fuera.add(i);
@@ -869,6 +873,17 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     }
     leidos.set(a.id, { r: await datosDe(a.id), texto });
   }
+  // La línea del cuadro de un sistema puesta en el cuadro gemelo de otro, y las casillas marcadas de más.
+  for (const [id, { r, texto }] of leidos) {
+    const datos = separarGemelos(esquema, r?.datos, texto) ?? r?.datos;
+    const limpios = sinMarcasDeMas(esquema, datos) ?? datos;
+    if (limpios !== r?.datos) leidos.set(id, { r: { ...r, datos: limpios }, texto });
+  }
+  // El mismo elemento («Emisor») va en la misma fila de una tabla numerada («Activo 1», «Activo 2»…) en todos los archivos.
+  // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres.
+  for (const ordenar of [alinearNumeradas, seguirNombres])
+    for (const [id, datos] of ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales))
+      leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
   const valoresDe = new Map(); // campo → adjunto → valores (clave) que propone ese archivo
   for (const [id, { r }] of leidos)
     for (const d of r?.datos ?? []) {

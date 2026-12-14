@@ -94,10 +94,10 @@ export function negativoPorAusencia(valor, nota) {
 }
 
 // Valor que dice que el documento no trae el dato («No especificada», «Sin información», «No se indica en el
-// documento», «S/D»): no es un dato. La IA lo escribe a veces para no dejar vacía una columna. Lo mismo una
+// documento», «S/D», «Por designar»): no es un dato. La IA lo escribe a veces para no dejar vacía una columna. Lo mismo una
 // «cita» que solo dice que el dato no se menciona.
 const SIN_DATO =
-  /^(?:no\s+(?:se\s+)?(?:especific|indic|precis|consign|mencion|detall|identific|encuentr)\w*|sin\s+(?:datos?|informacion|especificar|precisar|indicar)\b|(?:datos?|informacion)\s+no\s+disponible|no\s+(?:hay|existe|tiene|figura)\s+(?:datos?|informacion)\b|no\s+disponible|s\s*\/\s*d|n\s*\/\s*d|desconocid[oa]|no\s+determinad[oa])\b/;
+  /^(?:no\s+(?:se\s+)?(?:especific|indic|precis|consign|mencion|detall|identific|encuentr)\w*|sin\s+(?:datos?|informacion|especificar|precisar|indicar)\b|(?:datos?|informacion)\s+no\s+disponible|no\s+(?:hay|existe|tiene|figura)\s+(?:datos?|informacion)\b|no\s+disponible|s\s*\/\s*d|n\s*\/\s*d|desconocid[oa]|no\s+determinad[oa]|por\s+(?:designar|definir|determinar|precisar|confirmar|establecer|asignar)(?:se)?\s*\.?$)(?:\b|$)/;
 export const sinDato = (t) => typeof t === 'string' && t.trim().length <= 120 && SIN_DATO.test(clave(t));
 
 /**
@@ -231,6 +231,8 @@ export function opcionDelTexto(campo, valor, texto) {
 export function validar(campo, valor, cita = '') {
   if (valor === null || valor === undefined || String(valor).trim() === '') return { ok: false, motivo: 'vacío' };
   if (sinDato(String(valor))) return { ok: false, motivo: 'dice que el documento no trae el dato' };
+  // Una raya sola en un texto libre es la celda vacía de un cuadro, no un dato. En una lista «-» puede ser una opción.
+  if (!campo.validacion && /^[-–—_.\s]+$/.test(String(valor))) return { ok: false, motivo: 'una raya: el cuadro no trae el dato' };
   if (sinDato(cita)) return { ok: false, motivo: 'la cita dice que el dato no se menciona' };
   const v = campo.validacion;
   if (v?.tipo !== 'lista' && esRotulo(campo, valor)) return { ok: false, motivo: 'es el rótulo de la fila o un texto en una columna de cantidad, no un dato' };

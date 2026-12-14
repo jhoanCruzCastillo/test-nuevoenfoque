@@ -62,6 +62,19 @@ export function expandir(celdas) {
   return out;
 }
 
+/**
+ * Numeral que ocupa una fila de una hoja (para decir dónde está un control o un error de fórmula, que no son
+ * campos): en la hoja principal, por las filas de secciones.json; en una hoja de apoyo, por las de sus bloques
+ * (anexos.json → bloques[].filaIni y filaFin, opcionales). null si la plantilla no lo dice.
+ */
+export function seccionEnFila(plantilla, hoja, fila) {
+  const partes =
+    hoja === plantilla.manifiesto.hojaPrincipal
+      ? plantilla.secciones
+      : (plantilla.anexos?.hojas ?? []).find((h) => h.hoja === hoja)?.bloques ?? [];
+  return partes.filter((s) => s.filaIni <= fila && fila <= s.filaFin).sort((a, b) => b.filaIni - a.filaIni)[0] ?? null;
+}
+
 /** Libros en blanco ya leídos (para saber qué trae el formato de fábrica). */
 const bases = new Map();
 async function leerBase(plantilla, hojas) {
@@ -235,10 +248,7 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
   }
 
   // 2b. Fórmulas con error que el formato en blanco no tenía.
-  const seccionDeFila = (hoja, fila) => {
-    if (hoja !== principal) return null;
-    return plantilla.secciones.filter((s) => s.filaIni <= fila && fila <= s.filaFin).sort((a, b) => b.filaIni - a.filaIni)[0] ?? null;
-  };
+  const seccionDeFila = (hoja, fila) => seccionEnFila(plantilla, hoja, fila);
   // Las hojas que no se llenan (cálculos intermedios, resúmenes) se leen solo si hay que seguir un error.
   const leer = async (h) => doc.hoja(h);
   const tablas = [...esquema.tablas.values()];

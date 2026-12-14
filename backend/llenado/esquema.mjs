@@ -29,6 +29,7 @@
 //             no ve esas celdas, sino 4 datos "virtuales" (inicio y meses de cada fase)
 
 import { VIRTUALES, celdasDerivadas } from './cronograma.mjs';
+import { tablasNumeradas } from './numeradas.mjs';
 
 /** Sube cuando cambia lo que se extrae (los análisis anteriores quedan desactualizados). */
 // 14 (08/12/2026): sumas revisadas en código, reglas de situación actual / total y parte / Sí-No sin deducir /
@@ -331,11 +332,15 @@ export class Esquema {
    * Reparte los bloques pedidos en partes de a lo más `max` campos, para pedirlos en llamadas separadas:
    * con cientos de campos en una sola respuesta la IA tiende a omitir datos (devuelve los primeros de cada
    * tabla y se salta el resto). Un bloque grande se parte entre filas, nunca en medio de una fila; las
-   * tablas de un bloque van en la primera parte que lo incluye (cuentan una vez por columna).
+   * tablas de un bloque van en la primera parte que lo incluye (cuentan una vez por columna). Una tabla de
+   * filas numeradas («Componente 1», «Componente 2»…) que cabe en una parte no se corta: con la lista partida,
+   * la IA empezaba de nuevo por el primer elemento en la primera fila que veía. Si no cabe, la parte lleva en
+   * `cortadas` qué filas de la tabla le tocan.
    * @returns {{ bloques: string[], ids: Set<string>, tablas: Set<string> }[]}
    */
   partes(bloques, max = 120) {
     const out = [];
+    const numeradas = tablasNumeradas(this);
     let actual = null;
     let n = 0;
     const nueva = () => {
@@ -352,9 +357,16 @@ export class Esquema {
       if (tablas.length) actual.tablas.add(b);
       n += peso;
       let fila = null;
+      // ¿En esta fila empieza una tabla numerada que cabe en una parte, pero ya no en la actual?
+      const empiezan = new Map();
+      for (const c of lista) {
+        const t = numeradas.deCampo.get(c.id)?.tabla;
+        if (t && c.fila === t.filas[0]) empiezan.set(`${c.hoja}|${c.fila}`, t.campo.size);
+      }
+      const noCabe = (f) => empiezan.has(f) && empiezan.get(f) <= max && n + empiezan.get(f) > max;
       for (const c of lista) {
         const filaC = `${c.hoja}|${c.fila}`;
-        if (n >= max && filaC !== fila) {
+        if (filaC !== fila && (n >= max || (n > 0 && noCabe(filaC)))) {
           nueva();
           actual.bloques.push(b);
         }
@@ -382,6 +394,15 @@ export class Esquema {
         const otras = out.filter((q) => q !== p && q.bloques.includes(b)).map((q) => describir(q, b)).filter(Boolean);
         if (otras.length) (p.partido ??= []).push({ bloque: b, aqui: describir(p, b), otras });
       }
+    // Tablas de filas numeradas repartidas entre varias partes: qué filas lleva cada una.
+    for (const p of out) {
+      const ks = new Map();
+      for (const id of p.ids) {
+        const l = numeradas.deCampo.get(id);
+        if (l) ks.set(l.tabla, (ks.get(l.tabla) ?? new Set()).add(l.k));
+      }
+      for (const [t, set] of ks) if (set.size < t.filas.length) (p.cortadas ??= []).push({ seccion: t.seccion, rotulo: t.rotulo, de: Math.min(...set), a: Math.max(...set), total: t.filas.length });
+    }
     return out;
   }
 

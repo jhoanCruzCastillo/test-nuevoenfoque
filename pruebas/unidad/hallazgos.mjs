@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Registro } from '../../backend/conocimiento/registro.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { delPunto, resumirBusqueda } from '../../backend/llenado/hallazgos.mjs';
+import { seccionEnFila } from '../../backend/llenado/revision.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const log = console.log;
@@ -22,6 +23,23 @@ const igual = (nombre, a, b) => {
   log(`${bien ? '  ok ' : 'FALLA'} ${nombre}${bien ? '' : `\n        esperado ${JSON.stringify(b)}\n        obtenido ${JSON.stringify(a)}`}`);
 };
 const campo = (c, hoja, estado = 'nuevo', valor = 'x', extra = {}) => ({ id: c.id, hoja, celda: c.celda, seccion: c.seccion, estado, opciones: [{ valor, fuentes: [] }], ...extra });
+
+// Numeral de una fila (backend/llenado/revision.mjs): dónde está un control del formato o un error de fórmula.
+log('\nnumeral de una fila');
+{
+  const p = {
+    manifiesto: { hojaPrincipal: 'Ficha' },
+    secciones: [{ id: '1', filaIni: 1, filaFin: 20 }, { id: '1.2', filaIni: 10, filaFin: 20 }, { id: '3.6', filaIni: 0, filaFin: 0 }],
+    anexos: { hojas: [
+      { hoja: 'Costos', bloques: [{ id: '3.6', filaIni: 6, filaFin: 90 }, { id: '3.6.4', filaIni: 60, filaFin: 90 }, { id: '3.6.4.A' }] },
+      { hoja: 'Sin filas', bloques: [{ id: 'X.1' }] },
+    ] },
+  };
+  igual('hoja principal: el numeral más interno', seccionEnFila(p, 'Ficha', 12)?.id, '1.2');
+  igual('hoja de apoyo con filas en sus bloques', seccionEnFila(p, 'Costos', 75)?.id, '3.6.4');
+  igual('hoja de apoyo sin filas: como antes, ninguno', seccionEnFila(p, 'Sin filas', 5), null);
+  igual('una fila fuera de todos, o una hoja desconocida', [seccionEnFila(p, 'Costos', 2), seccionEnFila(p, 'Otra', 1)], [null, null]);
+}
 
 for (const plantilla of registro.plantillas.values()) {
   const esquema = await esquemaListo(plantilla);

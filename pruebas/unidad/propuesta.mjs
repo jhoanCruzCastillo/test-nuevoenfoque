@@ -9,11 +9,13 @@ import { Extractor, corregirSuma, lineasSinUsar, opcionesSinUsar, palabrasDistin
 import { adjuntoSinDecir, armarPropuesta, copiasEntreGrupos, agruparPeriodos, guionSinNombrar, marcasOpuestas, noAplicaEnCondicional, marcasSinNombrar, palabrasDeRotulo, partesDeOtraLinea, filasCorridas, periodoNombrado, lineaEnDosFilas, lineaEnOtroCuadro, gemelasDeOtraLinea, fueraDePeriodos, marcaEnOtraColumna, grupoSinTitulo, totalDeVariasFilas } from '../../backend/llenado/propuesta.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { alternativaDe, alternativaDeLinea, dicenUnaSola, mismaLineaEnDosAlternativas, parDeLaAlternativa1, retoqueDeLaAlternativa1 } from '../../backend/llenado/alternativas.mjs';
-import { negativoPorAusencia } from '../../backend/llenado/valores.mjs';
+import { negativoPorAusencia, sinDato } from '../../backend/llenado/valores.mjs';
 import { controlesDelFormato } from '../../backend/llenado/revision.mjs';
 import { enProsa } from '../../backend/llenado/mapa.mjs';
 import { conEncabezado } from '../../backend/llenado/propuesta.mjs';
-import { filaConEncabezado, columnaDeRotulo, montoDePeriodoCitado } from '../../backend/llenado/extractor.mjs';
+import { separarGemelos, sinMarcasDeMas } from '../../backend/llenado/gemelos.mjs';
+import { alinearNumeradas, seguirNombres, tablasNumeradas } from '../../backend/llenado/numeradas.mjs';
+import { filaConEncabezado, hojasPorContexto, columnaDeRotulo, montoDePeriodoCitado, periodosCorridos, repetidosPorSuFila } from '../../backend/llenado/extractor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const log = console.log;
@@ -906,6 +908,8 @@ log('\nun total de dos filas hermanas puesto en una sola');
   igual('el mobiliario clínico y administrativo junto no va en la fila del clínico', [...totalDeVariasFilas(salud, datos)], [0]);
   igual('si la línea da un número para cada fila, no se toca', [...totalDeVariasFilas(salud, [{ ...datos[0], cita: 'Mobiliario clínico 300 y administrativo 112' }])], []);
   igual('si la misma cita llenó las dos filas, es un dato de las dos', [...totalDeVariasFilas(salud, [...datos, { campo: 'T526', valor: 412, cita: datos[0].cita }])], []);
+  const mtc = await esquemaListo(registro.get('fte-mtc-carreteras'));
+  igual('el rótulo entero de una fila que nombra a otra («Pickup/Panel») es de esa fila', [...totalDeVariasFilas(mtc, [{ campo: 'A2!C20', valor: 24, cita: 'Camioneta (Pickup/Panel) | 24' }])], []);
   // Cuadro de ambientes (H1): la otra fila aparece en la columna «Funcional con», no junto a la suya.
   const ambientes = [
     { campo: 'H!E8', valor: 1, cita: 'Medicina general | Funcional | Salud mental | 1 | 11.0' },
@@ -1092,6 +1096,138 @@ log('\nnumeral con subnumerales en bloques aparte (clasificación)');
   igual('«18.3» es solo su bloque', e.resolverBloques('18.3', true), ['18.3']);
   igual('un bloque sin subnumerales aparte no cambia («19»)', e.resolverBloques('19', true), ['19']);
   igual('un numeral que no es bloque propio va a sus bloques («A2»)', e.resolverBloques('A2', true), ['A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5']);
+}
+
+log('\nfila de un cuadro por periodos corrida por sus celdas vacías (periodosCorridos)');
+{
+  const campo = (fila, k, columna = 'Meta física ejecutada') => ({ id: `C!${k}_${fila}`, hoja: 'Costos', seccion: '3.6', fila, col: k + 8, etiqueta: `Componente ${fila}`, columna: `${columna} · Periodo ${k}`, validacion: { tipo: 'numero', detalle: 'Número' } });
+  const tipo = { id: 'C!T', hoja: 'Costos', seccion: '3.6', fila: 1, col: 1, etiqueta: 'Periodicidad', columna: '', validacion: { tipo: 'lista', valores: ['Mes', 'Bimestre', 'Trimestre'] } };
+  const campos = [tipo, ...[2, 3].flatMap((f) => [1, 2, 3, 4, 5, 6, 7, 8].map((k) => campo(f, k)))];
+  const esquema = { campos, porId: new Map(campos.map((c) => [c.id, c])) };
+  const texto = [
+    'Componente\tUnidad\tMeta total\tTrimestre 1\tTrimestre 2\tTrimestre 3\tTrimestre 4\tTrimestre 5',
+    'Conexiones de alcantarillado\tund\t1420\t\t\t400\t620\t400',
+    'Reservorio (reforzamiento)\tund\t1\t\t\t\t1',
+  ].join('\n');
+  const conexiones = (ks, t = texto) => {
+    const datos = [400, 620, 400].map((valor, j) => ({ campo: `C!${ks[j]}_2`, valor, cita: 'Conexiones de alcantarillado\tund\t1420\t\t\t400\t620\t400' }));
+    periodosCorridos(esquema, datos, t);
+    return datos.map((d) => `${d.campo}=${d.valor}`);
+  };
+  igual('tres montos corridos un periodo vuelven al de su encabezado', conexiones([4, 5, 6]), ['C!3_2=400', 'C!4_2=620', 'C!5_2=400']);
+  igual('los que ya están en su periodo no cambian', conexiones([3, 4, 5]), ['C!3_2=400', 'C!4_2=620', 'C!5_2=400']);
+  igual('corrimiento desigual sin la unidad de la ficha: no se toca', conexiones([2, 4, 6]), ['C!2_2=400', 'C!4_2=620', 'C!6_2=400']);
+  const reservorio = (conTipo, t = texto) => {
+    const datos = [...(conTipo ? [{ campo: 'C!T', valor: conTipo, cita: 'Cronogramas por trimestre' }] : []), { campo: 'C!5_3', valor: 1, cita: 'Reservorio (reforzamiento) und 1 1' }];
+    periodosCorridos(esquema, datos, t);
+    return datos.at(-1).campo;
+  };
+  igual('un solo monto, con la ficha en trimestres como el documento', reservorio('Trimestre'), 'C!4_3');
+  igual('un solo monto sin saber en qué cuenta la ficha: no se toca', reservorio(null), 'C!5_3');
+  igual('la ficha en bimestres y el documento en trimestres: no se toca', reservorio('Bimestre'), 'C!5_3');
+  const suelto = [{ campo: 'C!T', valor: 'Trimestre', cita: 'Cronogramas por trimestre' }, { campo: 'C!4_2', valor: 620, cita: 'Conexiones de alcantarillado\tund\t1420\t\t\t400\t620' }, { campo: 'C!5_2', valor: 400, cita: 'Conexiones de alcantarillado ... 400' }];
+  periodosCorridos(esquema, suelto, texto);
+  igual('falta un monto de la línea: se completa con la misma línea', suelto.map((d) => `${d.campo}=${d.valor}`), ['C!T=Trimestre', 'C!3_2=400', 'C!4_2=620', 'C!5_2=400']);
+  igual('montos que no son los de la fila: no se toca', conexiones([4, 5, 6], texto.replace('620', '630')), ['C!4_2=400', 'C!5_2=620', 'C!6_2=400']);
+}
+
+log('\nla misma celda dos veces en una respuesta (repetidosPorSuFila)');
+{
+  const campos = ['E', 'F', 'G', 'I'].map((l) => ({ id: `OYM!${l}111`, hoja: 'O&M', fila: 111 }));
+  const e = { porId: new Map(campos.map((c) => [c.id, c])) };
+  const linea = 'Mano de obra no calificada | personal | 3 | 1 250 | 6';
+  const datos = [{ c: 'OYM!G111', v: 5, cita: 'Las diarreas en menores de 5 años bajan 30 %' }, { c: 'OYM!E111', v: 'personal', cita: linea }, { c: 'OYM!F111', v: 3, cita: linea }, { c: 'OYM!G111', v: 1250, cita: linea }];
+  igual('va el de la línea que llena su fila', repetidosPorSuFila(e, datos).find((d) => d.c === 'OYM!G111').v, 1250);
+  igual('sin una línea que llene la fila, el orden no cambia', repetidosPorSuFila(e, [datos[0], { ...datos[3], cita: 'otra frase suelta 1 250' }])[0].v, 5);
+}
+
+log('\ncuadros gemelos: la línea del cuadro de un sistema no llena el de otro (gemelos.mjs)');
+{
+  const san = await esquemaListo(registro.get('fte-saneamiento-urbano'));
+  const cuadro = (...filas) => ['Rubro\tUnidad\tCantidad\tCosto unitario (S/)\tVeces', ...filas, ''];
+  const doc = (titulo2) => ['Agua potable', 'Mantenimiento periódico', ...cuadro('Mano de obra calificada\tpersonal\t1\t3 400\t1', 'Herramientas\tglobal\t1\t600\t1'), 'Costo anual de operación y mantenimiento: S/ 465 980', titulo2, 'Mantenimiento periódico', ...cuadro('Mano de obra calificada\tpersonal\t–\t–\t–', 'Herramientas\tglobal\t1\t700\t1')].join('\n');
+  const d = (campo, valor, cita) => ({ campo: `OYM!${campo}`, valor, cita });
+  const linea = 'Mano de obra calificada personal 1 3 400 1';
+  const ver = (datos, texto) => separarGemelos(san, datos, texto)?.map((x) => `${x.campo.slice(4)}=${x.valor}`) ?? null;
+  igual('pasa al cuadro de su sistema', ver([d('G116', 3400, linea)], doc('Alcantarillado sanitario')), ['G30=3400']);
+  igual('si ese cuadro ya lo tiene, se quita', ver([d('G30', 3400, linea), d('G116', 3400, linea)], doc('Alcantarillado sanitario')), ['G30=3400']);
+  igual('la línea de su propio cuadro se queda', ver([d('G119', 700, 'Herramientas global 1 700 1')], doc('Alcantarillado sanitario')), null);
+  igual('sin un título que diga de qué sistema es, no se toca', ver([d('G116', 3400, linea)], doc('Alcantarillado sanitario').replace('Agua potable', 'Cuadro 1')), null);
+  igual('si el documento no trae cuadro propio del otro sistema, no se toca', ver([d('G116', 3400, linea)], doc('Agua potable')), null);
+
+  const m = (campo, cita) => ({ campo: `SOST!${campo}`, valor: 'X', cita });
+  const marcas = (...datos) => sinMarcasDeMas(san, datos)?.map((x) => x.campo.slice(5)) ?? null;
+  igual('la casilla que su cita no nombra sobra si otra sí la nombra', marcas(m('H53', 'Administración indirecta, por contrata.'), m('H54', 'por administración indirecta, por contrata.')), ['H53']);
+  igual('dos fuentes que el documento nombra se quedan', marcas(m('O52', 'recursos ordinarios'), m('O56', 'recursos determinados (canon)')), null);
+  igual('una sola marca se queda aunque la cita no la nombre', marcas(m('H54', 'por administración indirecta, por contrata.')), null);
+}
+
+log('\nceldas sin el prefijo de su hoja (hojasPorContexto)');
+{
+  const pedidos = new Set(['OYM!F30', 'OYM!F31', 'OYM!G77', 'PSOC!G76', 'PSOC!G77', 'PSOC!F30', 'PSOC!G78', 'I33', 'OYM!I33']);
+  const datos = ['OYM!F31', 'F30', 'PSOC!G76', 'G77', 'PSOC!G78', 'Z99'].map((c) => ({ c, v: 1 }));
+  igual('es la de la hoja del dato con prefijo más cercano', datos.map((d) => hojasPorContexto(datos, pedidos).get(d) ?? null), [null, 'OYM!F30', null, 'PSOC!G77', null, null]);
+  const alInicio = [{ c: 'G77' }, { c: 'PSOC!G78' }];
+  igual('al comienzo de la lista vale la del dato siguiente', hojasPorContexto(alInicio, pedidos).get(alInicio[0]), 'PSOC!G77');
+  const san = await esquemaListo(registro.get('fte-saneamiento-urbano'));
+  const ex = Object.create(Extractor.prototype);
+  const cita = 'Mano de obra calificada personal 1 3 400 1';
+  const r = ex.revisar(san, ['1.3', '3.7.1', '3.7.2', '4.3'], { datos: [{ c: 'OYM!E30', v: 'personal', cita }, { c: 'F30', v: 1, cita }, { c: 'G30', v: 3400, cita }, { c: 'PSOC!G76', v: 0.847, cita: 'bienes no transables 0.847' }, { c: 'G77', v: 0.79, cita: 'mano de obra calificada 0.79' }] }, { resumen: '', t0: Date.now() });
+  igual('los datos sin prefijo ya no se pierden', r.datos.map((d) => `${d.campo}=${d.valor}`), ['OYM!E30=personal', 'OYM!F30=1', 'OYM!G30=3400', 'PSOC!G76=0.847', 'PSOC!G77=0.79']);
+}
+
+log('\nvalores que dicen que el dato no está');
+{
+  igual('«Por designar» no es un dato', sinDato('Por designar'), true);
+  igual('«Por definirse.» no es un dato', sinDato('Por definirse.'), true);
+  igual('«Por definir con la comunidad el punto de captación» sí dice algo', sinDato('Por definir con la comunidad el punto de captación'), false);
+  igual('una raya en un texto libre es una celda vacía', validar({ etiqueta: 'Características' }, '—').ok, false);
+  igual('una raya que es opción de la lista sí vale', validar({ etiqueta: 'Bajo', validacion: { tipo: 'lista', valores: ['X', '-'] } }, '-').ok, true);
+}
+
+log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.mjs)');
+{
+  // «Activo 1» a «Activo 8» (nombre, cantidad, estado), un cronograma sin nombres y los años de una proyección (su número dice cuál es).
+  const campo = (hoja, seccion, etiqueta, fila, col, columna, validacion = null) => ({ id: `${hoja}!${'ABCDEFGH'[col - 1]}${fila}`, hoja, celda: `${'ABCDEFGH'[col - 1]}${fila}`, seccion, etiqueta, fila, col, columna, validacion });
+  const num = { tipo: 'numero', detalle: 'Número' };
+  const campos = [
+    ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap((k) => [campo('X', '2', `Activo ${k}`, 10 + k, 1, 'Activo'), campo('X', '2', `Activo ${k}`, 10 + k, 2, 'Cantidad', num), campo('X', '2', `Activo ${k}`, 10 + k, 3, 'Estado')]),
+    ...[1, 2, 3, 4].flatMap((k) => [1, 2, 3].map((c) => campo('X', '3', `Componente ${k}`, 30 + k, c, `Periodo ${c}`, num))),
+    ...[1, 2, 3].map((k) => campo('X', '4', `Reposición · Año ${k}`, 40 + k, 1, 'Monto', num)),
+  ];
+  const e = { campos, porId: new Map(campos.map((c) => [c.id, c])) };
+  igual('reconoce las dos tablas de elementos, no la de años', tablasNumeradas(e).tablas.map((t) => `${t.rotulo}:${t.filas.length}`), ['Activo:8', 'Componente:4']);
+  const fila = (f, nombre, cantidad, estado) => [['A', nombre], ['B', cantidad], ['C', estado]].filter(([, v]) => v !== undefined).map(([c, valor]) => ({ campo: `X!${c}${f}`, valor, cita: `${nombre} | ${cantidad}` }));
+  const ver = (m, id, antes) => (m.get(id) ?? antes).map((d) => `${d.campo.slice(2)}=${d.valor}`).join(' ');
+  const operador = [...fila(11, 'Captación', 1, 'Regular'), ...fila(12, 'Reservorio', 1, 'Malo'), ...fila(17, 'Conexiones domiciliarias', 3440, 'Regular')];
+  let m = alinearNumeradas(e, new Map([['operador', operador]]));
+  igual('una fila saltada (la tabla se pidió en dos llamadas) sube', ver(m, 'operador', operador), 'A11=Captación B11=1 C11=Regular A12=Reservorio B12=1 C12=Malo A13=Conexiones domiciliarias B13=3440 C13=Regular');
+  const otro = [{ campo: 'X!A11', valor: 'Reservorio' }, { campo: 'X!C11', valor: 'Con fisuras' }, { campo: 'X!A12', valor: 'Conexiones' }, { campo: 'X!B12', valor: 3440 }, { campo: 'X!A13', valor: 'Línea de aducción' }, { campo: 'X!B13', valor: 1320 }, { campo: 'X!A14', valor: 'Presa de relaves' }];
+  m = alinearNumeradas(e, new Map([['otro', otro], ['operador', operador]]));
+  igual('otro archivo sigue el orden del que trae más datos; lo nuevo va al final y un nombre suelto no abre fila', ver(m, 'otro', otro), 'A12=Reservorio C12=Con fisuras A13=Conexiones B13=3440 A14=Línea de aducción B14=1320');
+  m = alinearNumeradas(e, new Map([['operador', fila(11, 'Captación', 1, 'Regular')]]), new Map([['X', new Map([['A11', 'Reservorio'], ['B11', 1], ['A12', 'Captación'], ['B12', 1]])]]));
+  igual('si la ficha ya tiene filas, manda su orden', ver(m, 'operador'), 'A12=Captación B12=1 C12=Regular');
+  const doble = [...fila(11, 'Emisor', 1), ...fila(12, 'Captación', 1, 'Malo'), ...fila(13, 'Emisor', 1, 'Roto')];
+  igual('el mismo elemento dos veces, sin contradecirse, es una fila', ver(alinearNumeradas(e, new Map([['x', doble]])), 'x', doble), 'A11=Emisor B11=1 A12=Captación B12=1 C12=Malo C11=Roto');
+  const distintos = [...fila(11, 'Reservorio', 1, 'Malo'), ...fila(12, 'Reservorio', 2, 'Bueno')];
+  igual('dos elementos con el mismo nombre y otros datos se quedan', alinearNumeradas(e, new Map([['x', distintos]])).size, 0);
+  const crono = [['A31', 0.5, 'Plan de comunicación und 1 0.5 0.5'], ['B31', 0.5, 'Plan de comunicación und 1 0.5 0.5'], ['C32', 1, 'Plan de monitoreo und 1 1'], ['A33', 0.5, 'Plan de comunicación und 1 0.5 0.5']].map(([c, valor, cita]) => ({ campo: `X!${c}`, valor, cita }));
+  igual('en un cronograma sin nombres, la línea repetida en otra fila se quita y los huecos se respetan', ver(alinearNumeradas(e, new Map([['x', crono]])), 'x', crono), 'A31=0.5 B31=0.5 C32=1');
+  const anios = [{ campo: 'X!A42', valor: 7000, cita: 'Año 2: 7 000' }];
+  igual('un cuadro por años no se toca', alinearNumeradas(e, new Map([['x', anios]])).size, 0);
+
+  const san = await esquemaListo(registro.get('fte-saneamiento-urbano'));
+  const d = (campo, valor, cita) => ({ campo: `INVE!${campo}`, valor, cita: cita ?? String(valor) });
+  const nombres = [d('D12', 'Construcción'), d('E12', 'Reservorio'), d('D13', 'Reforzamiento'), d('E13', 'Reservorio'), d('D35', 'Construcción'), d('E35', 'Colector secundario'), d('D36', 'Construcción'), d('E36', 'Colector primario')];
+  const fisico = [d('J95', 0.5, 'Reservorio (construcción) und 1 0.5'), d('J96', 1, 'Reservorio (reforzamiento) und 1 1'), d('J97', 4000, 'Colector secundario (construcción) ... 4000'), d('J98', 2500, 'Colector primario (construcción) ... 2500'), d('J115', 4000, 'Colector secundario (construcción) ml 19400 4000'), d('K99', 7, 'Línea sin cuadro con nombre 7')];
+  const sigue = seguirNombres(san, new Map([['x', [...nombres, ...fisico]]])).get('x') ?? [];
+  igual('el cronograma sigue las filas de su cuadro con nombres, también si es de otro sistema', sigue.slice(nombres.length).map((x) => `${x.campo}=${x.valor}`), ['INVE!J95=0.5', 'INVE!J96=1', 'INVE!J116=2500', 'INVE!J115=4000', 'INVE!K99=7']);
+  igual('sin cuadro con nombres no se toca', seguirNombres(san, new Map([['x', fisico]])).size, 0);
+  const todas = san.partes([...san.bloques.keys()].filter((b) => san.tieneBloque(b)));
+  const enPartes = (t) => todas.filter((p) => [...t.campo.values()].some((c) => p.ids.has(c.id))).length;
+  igual('una tabla numerada que cabe en una llamada no se corta', tablasNumeradas(san).tablas.filter((t) => t.campo.size <= 120 && enPartes(t) > 1).map((t) => t.seccion), []);
+  const b1 = san.partes([san.bloqueDe('UPAP!C42')]).flatMap((p) => p.cortadas ?? []).filter((x) => x.seccion === '2.2.2.B.1');
+  igual('la que no cabe dice qué filas van en cada llamada, sin saltar ninguna', [b1.length > 1, b1[0].de, b1.at(-1).a, b1.every((x, i) => i === 0 || x.de === b1[i - 1].a + 1)], [true, 1, 20, true]);
 }
 
 log(`\n${ok}/${ok + mal}`);

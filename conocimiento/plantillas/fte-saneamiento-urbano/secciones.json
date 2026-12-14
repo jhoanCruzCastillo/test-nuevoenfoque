@@ -1,0 +1,1847 @@
+[
+ {
+  "id": "1",
+  "titulo": "Aspectos generales",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 10928,
+  "filaIni": 4,
+  "filaFin": 60
+ },
+ {
+  "id": "1.1",
+  "titulo": "Institucionalidad",
+  "padre": "1",
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 708,
+  "filaIni": 6,
+  "filaFin": 19
+ },
+ {
+  "id": "1.1.A",
+  "titulo": "Institucionalidad: Unidad Formuladora (UF)",
+  "padre": "1.1",
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 708,
+  "filaIni": 8,
+  "filaFin": 13
+ },
+ {
+  "id": "1.1.B",
+  "titulo": "Institucionalidad: Unidad Ejecutora de Inversiones (UEI) recomendada",
+  "padre": "1.1",
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 708,
+  "filaIni": 15,
+  "filaFin": 19
+ },
+ {
+  "id": "1.2",
+  "titulo": "Responsabilidad funcional y tipología del proyecto",
+  "padre": "1",
+  "archivo": "instructivo/1.2.md",
+  "caracteres": 451,
+  "filaIni": 21,
+  "filaFin": 25
+ },
+ {
+  "id": "1.3",
+  "titulo": "Nombre del proyecto de inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 5253,
+  "filaIni": 27,
+  "filaFin": 48
+ },
+ {
+  "id": "1.3.A",
+  "titulo": "Nombre del proyecto",
+  "padre": "1.3",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 5253,
+  "filaIni": 27,
+  "filaFin": 29
+ },
+ {
+  "id": "1.3.B",
+  "titulo": "Naturaleza y objeto de intervención",
+  "padre": "1.3",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 5253,
+  "filaIni": 30,
+  "filaFin": 35
+ },
+ {
+  "id": "1.3.C",
+  "titulo": "Localización",
+  "padre": "1.3",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 5253,
+  "filaIni": 36,
+  "filaFin": 48
+ },
+ {
+  "id": "1.4",
+  "titulo": "Alineamiento y contribución al cierre de una brecha prioritaria",
+  "padre": "1",
+  "archivo": "instructivo/1.4.md",
+  "caracteres": 3497,
+  "filaIni": 49,
+  "filaFin": 56
+ },
+ {
+  "id": "2",
+  "titulo": "Identificación",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 1453,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.1",
+  "titulo": "Área de estudio y área de influencia",
+  "padre": "2",
+  "archivo": "instructivo/2.1.md",
+  "caracteres": 589,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.1.1",
+  "titulo": "Área de estudio",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.1.md",
+  "caracteres": 1376,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.1.2",
+  "titulo": "Área de influencia",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.2.md",
+  "caracteres": 799,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.1.3",
+  "titulo": "Características físicas que influirán en el diseño, la demanda y los costos",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.3.md",
+  "caracteres": 434,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.1.4",
+  "titulo": "Disponibilidad del recurso hídrico en el área de estudio",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.4.md",
+  "caracteres": 2042,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.1.5",
+  "titulo": "Peligros que pueden ocurrir en el área de estudio",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.5.md",
+  "caracteres": 839,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2",
+  "titulo": "Diagnóstico de la unidad productora de los servicios de saneamiento",
+  "padre": "2",
+  "archivo": "instructivo/2.2.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.1",
+  "titulo": "Identificación de la unidad productora del servicio",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.1.md",
+  "caracteres": 1636,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.2",
+  "titulo": "Diagnóstico de la UP del servicio de agua potable",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.2.md",
+  "caracteres": 4604,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.2.A",
+  "titulo": "Fuentes hídricas de cada UP de agua potable",
+  "padre": "2.2.2",
+  "archivo": "instructivo/2.2.2.md",
+  "caracteres": 4604,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.2.B.1",
+  "titulo": "Situación actual: activos de la UP de agua potable 1 (la 1.ª de 2.2.2 A)",
+  "padre": "2.2.2",
+  "archivo": "instructivo/2.2.2.md",
+  "caracteres": 4604,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.2.B.2",
+  "titulo": "Situación actual: activos de la UP de agua potable 2 (la 2.ª de 2.2.2 A)",
+  "padre": "2.2.2",
+  "archivo": "instructivo/2.2.2.md",
+  "caracteres": 4604,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.2.B.3",
+  "titulo": "Situación actual: activos de la UP de agua potable 3 (la 3.ª de 2.2.2 A)",
+  "padre": "2.2.2",
+  "archivo": "instructivo/2.2.2.md",
+  "caracteres": 4604,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.3",
+  "titulo": "Diagnóstico de la UP de alcantarillado sanitario",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.3.md",
+  "caracteres": 2800,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.3.A",
+  "titulo": "Alcantarillado: área donde se ubica la UP e identificación del servicio",
+  "padre": "2.2.3",
+  "archivo": "instructivo/2.2.3.md",
+  "caracteres": 2800,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.3.B.1",
+  "titulo": "Situación actual: activos de la UP de alcantarillado 1",
+  "padre": "2.2.3",
+  "archivo": "instructivo/2.2.3.md",
+  "caracteres": 2800,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.3.B.2",
+  "titulo": "Situación actual: activos de la UP de alcantarillado 2",
+  "padre": "2.2.3",
+  "archivo": "instructivo/2.2.3.md",
+  "caracteres": 2800,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.4",
+  "titulo": "Diagnóstico de la UP de tratamiento de aguas residuales",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.4.md",
+  "caracteres": 3348,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.4.A",
+  "titulo": "Tratamiento de aguas residuales: área de la UP y tipo de tratamiento",
+  "padre": "2.2.4",
+  "archivo": "instructivo/2.2.4.md",
+  "caracteres": 3348,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.4.B",
+  "titulo": "Características del cuerpo receptor",
+  "padre": "2.2.4",
+  "archivo": "instructivo/2.2.4.md",
+  "caracteres": 3348,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.4.C.1",
+  "titulo": "Situación actual: activos de la UP de tratamiento 1",
+  "padre": "2.2.4",
+  "archivo": "instructivo/2.2.4.md",
+  "caracteres": 3348,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.4.C.2",
+  "titulo": "Situación actual: activos de la UP de tratamiento 2",
+  "padre": "2.2.4",
+  "archivo": "instructivo/2.2.4.md",
+  "caracteres": 3348,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.5",
+  "titulo": "Diagnóstico de la UP de disposición sanitaria de excretas",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.5.md",
+  "caracteres": 783,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.5.A",
+  "titulo": "Disposición de excretas: características del área donde se ubica la UP",
+  "padre": "2.2.5",
+  "archivo": "instructivo/2.2.5.md",
+  "caracteres": 783,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.5.B",
+  "titulo": "Situación actual de la disposición sanitaria de excretas",
+  "padre": "2.2.5",
+  "archivo": "instructivo/2.2.5.md",
+  "caracteres": 783,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.6",
+  "titulo": "Exposición de la UP frente a los peligros identificados",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.6.md",
+  "caracteres": 511,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.7",
+  "titulo": "Vulnerabilidad por factores de fragilidad y resiliencia",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.7.md",
+  "caracteres": 1368,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8",
+  "titulo": "Diagnóstico de la gestión operativa del servicio",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.A",
+  "titulo": "Gestión actual de los servicios",
+  "padre": "2.2.8",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.B",
+  "titulo": "Continuidad y calidad del servicio de agua potable",
+  "padre": "2.2.8",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.C",
+  "titulo": "Mantenimiento de las UP de los servicios",
+  "padre": "2.2.8",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.C.1",
+  "titulo": "Mantenimiento: sistema de agua potable",
+  "padre": "2.2.8.C",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.C.2",
+  "titulo": "Mantenimiento: sistema de alcantarillado sanitario",
+  "padre": "2.2.8.C",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.C.3",
+  "titulo": "Mantenimiento: sistema de tratamiento de aguas residuales",
+  "padre": "2.2.8.C",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.2.8.C.4",
+  "titulo": "Mantenimiento: sistema de disposición sanitaria de excretas",
+  "padre": "2.2.8.C",
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3",
+  "titulo": "Diagnóstico de la población del área de influencia",
+  "padre": "2",
+  "archivo": "instructivo/2.3.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.1",
+  "titulo": "Características de la población del área de influencia",
+  "padre": "2.3",
+  "archivo": "instructivo/2.3.1.md",
+  "caracteres": 2793,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.1.A",
+  "titulo": "Población: información general",
+  "padre": "2.3.1",
+  "archivo": "instructivo/2.3.1.md",
+  "caracteres": 2793,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.1.B",
+  "titulo": "Información de cada centro poblado urbano",
+  "padre": "2.3.1",
+  "archivo": "instructivo/2.3.1.md",
+  "caracteres": 2793,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.1.C",
+  "titulo": "Información de consumo de los no conectados",
+  "padre": "2.3.1",
+  "archivo": "instructivo/2.3.1.md",
+  "caracteres": 2793,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.2",
+  "titulo": "Población con y sin acceso al servicio actual",
+  "padre": "2.3",
+  "archivo": "instructivo/2.3.2.md",
+  "caracteres": 1246,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.2.A",
+  "titulo": "Población con y sin acceso al servicio de agua potable",
+  "padre": "2.3.2",
+  "archivo": "instructivo/2.3.2.md",
+  "caracteres": 1246,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.2.B",
+  "titulo": "Población con y sin acceso al servicio de saneamiento",
+  "padre": "2.3.2",
+  "archivo": "instructivo/2.3.2.md",
+  "caracteres": 1246,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.3.3",
+  "titulo": "Diagnóstico de involucrados",
+  "padre": "2.3",
+  "archivo": "instructivo/2.3.3.md",
+  "caracteres": 705,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.4",
+  "titulo": "Problema central, causas y efectos",
+  "padre": "2",
+  "archivo": "instructivo/2.4.md",
+  "caracteres": 2751,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.4.A",
+  "titulo": "Problema central",
+  "padre": "2.4",
+  "archivo": "instructivo/2.4.md",
+  "caracteres": 2751,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.4.B",
+  "titulo": "Causas y efectos",
+  "padre": "2.4",
+  "archivo": "instructivo/2.4.md",
+  "caracteres": 2751,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5",
+  "titulo": "Planteamiento del proyecto",
+  "padre": "2",
+  "archivo": "instructivo/2.5.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5.1",
+  "titulo": "Objetivo del proyecto",
+  "padre": "2.5",
+  "archivo": "instructivo/2.5.1.md",
+  "caracteres": 594,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5.2",
+  "titulo": "Medios fundamentales y fines",
+  "padre": "2.5",
+  "archivo": "instructivo/2.5.2.md",
+  "caracteres": 1492,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5.3",
+  "titulo": "Planteamiento de alternativas de solución",
+  "padre": "2.5",
+  "archivo": "instructivo/2.5.3.md",
+  "caracteres": 6264,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5.3.1",
+  "titulo": "Descripción de las acciones (Alternativa 1)",
+  "padre": "2.5.3",
+  "archivo": "instructivo/2.5.3.md",
+  "caracteres": 6264,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5.3.2",
+  "titulo": "Descripción de las acciones (Alternativa 2)",
+  "padre": "2.5.3",
+  "archivo": "instructivo/2.5.3.md",
+  "caracteres": 6264,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.5.4",
+  "titulo": "Análisis de las alternativas posibles y sustento si es una sola",
+  "padre": "2.5",
+  "archivo": "instructivo/2.5.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.6",
+  "titulo": "Aporte al cierre de brecha y vinculación al indicador",
+  "padre": "2",
+  "archivo": "instructivo/2.6.md",
+  "caracteres": 795,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.6.1",
+  "titulo": "Brecha de cobertura",
+  "padre": "2.6",
+  "archivo": "instructivo/2.6.1.md",
+  "caracteres": 2195,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.6.2",
+  "titulo": "Brecha de calidad",
+  "padre": "2.6",
+  "archivo": "instructivo/2.6.2.md",
+  "caracteres": 1346,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3",
+  "titulo": "Formulación",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.1",
+  "titulo": "Horizonte de evaluación",
+  "padre": "3",
+  "archivo": "instructivo/3.1.md",
+  "caracteres": 829,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2",
+  "titulo": "Estimación de la demanda",
+  "padre": "3",
+  "archivo": "instructivo/3.2.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.1",
+  "titulo": "Parámetros y supuestos para la proyección de la demanda de agua y alcantarillado",
+  "padre": "3.2",
+  "archivo": "instructivo/3.2.1.md",
+  "caracteres": 1585,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.1.A",
+  "titulo": "Parámetros de la demanda sin y con proyecto",
+  "padre": "3.2.1",
+  "archivo": "instructivo/3.2.1.md",
+  "caracteres": 1585,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.1.B",
+  "titulo": "Conexiones actuales por categoría de usuario",
+  "padre": "3.2.1",
+  "archivo": "instructivo/3.2.1.md",
+  "caracteres": 1585,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.1.C",
+  "titulo": "Consumo por conexión según categoría de usuario",
+  "padre": "3.2.1",
+  "archivo": "instructivo/3.2.1.md",
+  "caracteres": 1585,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.2",
+  "titulo": "Estimación y proyección de la demanda de agua potable",
+  "padre": "3.2",
+  "archivo": "instructivo/3.2.2.md",
+  "caracteres": 1154,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.3",
+  "titulo": "Estimación y proyección de la demanda de alcantarillado sanitario",
+  "padre": "3.2",
+  "archivo": "instructivo/3.2.3.md",
+  "caracteres": 548,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.2.4",
+  "titulo": "Estimación de la demanda de disposición sanitaria de excretas",
+  "padre": "3.2",
+  "archivo": "instructivo/3.2.4.md",
+  "caracteres": 621,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.3",
+  "titulo": "Estimación de la oferta",
+  "padre": "3",
+  "archivo": "instructivo/3.3.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.3.1",
+  "titulo": "Oferta de agua potable",
+  "padre": "3.3",
+  "archivo": "instructivo/3.3.1.md",
+  "caracteres": 821,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.3.2",
+  "titulo": "Oferta de alcantarillado y tratamiento de aguas residuales",
+  "padre": "3.3",
+  "archivo": "instructivo/3.3.2.md",
+  "caracteres": 498,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.3.3",
+  "titulo": "Oferta de disposición sanitaria de excretas",
+  "padre": "3.3",
+  "archivo": "instructivo/3.3.3.md",
+  "caracteres": 188,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.4",
+  "titulo": "Balance oferta - demanda",
+  "padre": "3",
+  "archivo": "instructivo/3.4.md",
+  "caracteres": 415,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.4.1",
+  "titulo": "Balance oferta - demanda de agua potable",
+  "padre": "3.4",
+  "archivo": "instructivo/3.4.md",
+  "caracteres": 415,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5",
+  "titulo": "Descripción de la alternativa técnica",
+  "padre": "3",
+  "archivo": "instructivo/3.5.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.1",
+  "titulo": "Análisis técnico de la alternativa seleccionada",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.1.md",
+  "caracteres": 7389,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.1.A",
+  "titulo": "Análisis técnico: agua potable",
+  "padre": "3.5.1",
+  "archivo": "instructivo/3.5.1.md",
+  "caracteres": 7389,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.1.B",
+  "titulo": "Análisis técnico: alcantarillado sanitario",
+  "padre": "3.5.1",
+  "archivo": "instructivo/3.5.1.md",
+  "caracteres": 7389,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.1.C",
+  "titulo": "Análisis técnico: tratamiento de aguas residuales",
+  "padre": "3.5.1",
+  "archivo": "instructivo/3.5.1.md",
+  "caracteres": 7389,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.1.D",
+  "titulo": "Análisis técnico: saneamiento básico (UBS)",
+  "padre": "3.5.1",
+  "archivo": "instructivo/3.5.1.md",
+  "caracteres": 7389,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.2",
+  "titulo": "Metas físicas de los sistemas",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 3836,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.2.A",
+  "titulo": "Metas físicas: agua potable",
+  "padre": "3.5.2",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 3836,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.2.B",
+  "titulo": "Metas físicas: alcantarillado sanitario",
+  "padre": "3.5.2",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 3836,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.2.C",
+  "titulo": "Metas físicas: tratamiento de aguas residuales",
+  "padre": "3.5.2",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 3836,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.2.D",
+  "titulo": "Metas físicas: saneamiento básico (UBS)",
+  "padre": "3.5.2",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 3836,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.5.2.E",
+  "titulo": "Metas físicas: intangibles",
+  "padre": "3.5.2",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 3836,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6",
+  "titulo": "Costos de inversión",
+  "padre": "3",
+  "archivo": "instructivo/3.6.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1",
+  "titulo": "Costos de inversión a precios de mercado",
+  "padre": "3.6",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.A",
+  "titulo": "Costo de inversión: agua potable",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.B",
+  "titulo": "Costo de inversión: alcantarillado sanitario",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.C",
+  "titulo": "Costo de inversión: tratamiento de aguas residuales",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.D",
+  "titulo": "Costo de inversión: saneamiento básico (UBS)",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.E",
+  "titulo": "Costo de inversión: intangibles",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.F",
+  "titulo": "Costo de inversión: estudio definitivo, supervisión, gestión y liquidación (y control concurrente)",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.1.G",
+  "titulo": "Porcentajes de gastos generales, utilidad e IGV",
+  "padre": "3.6.1",
+  "archivo": "instructivo/3.6.1.md",
+  "caracteres": 7250,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.2",
+  "titulo": "Costos de inversión a precios de mercado por tipo de servicio",
+  "padre": "3.6",
+  "archivo": "instructivo/3.6.2.md",
+  "caracteres": 215,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3",
+  "titulo": "Cronograma de ejecución física",
+  "padre": "3.6",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.A",
+  "titulo": "Cronograma físico: agua potable",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.B",
+  "titulo": "Cronograma físico: alcantarillado sanitario",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.C",
+  "titulo": "Cronograma físico: tratamiento de aguas residuales",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.D",
+  "titulo": "Cronograma físico: saneamiento básico (UBS)",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.E",
+  "titulo": "Cronograma físico: intangibles",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.F",
+  "titulo": "Cronograma físico: estudio definitivo, supervisión, gestión y liquidación",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.3.G",
+  "titulo": "Periodicidad de los cronogramas",
+  "padre": "3.6.3",
+  "archivo": "instructivo/3.6.3.md",
+  "caracteres": 1754,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4",
+  "titulo": "Cronograma de ejecución financiera",
+  "padre": "3.6",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4.A",
+  "titulo": "Cronograma financiero: agua potable",
+  "padre": "3.6.4",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4.B",
+  "titulo": "Cronograma financiero: alcantarillado sanitario",
+  "padre": "3.6.4",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4.C",
+  "titulo": "Cronograma financiero: tratamiento de aguas residuales",
+  "padre": "3.6.4",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4.D",
+  "titulo": "Cronograma financiero: saneamiento básico (UBS)",
+  "padre": "3.6.4",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4.E",
+  "titulo": "Cronograma financiero: intangibles",
+  "padre": "3.6.4",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.6.4.F",
+  "titulo": "Cronograma financiero: estudio definitivo, supervisión, gestión y liquidación",
+  "padre": "3.6.4",
+  "archivo": "instructivo/3.6.4.md",
+  "caracteres": 3233,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7",
+  "titulo": "Costos de operación y mantenimiento",
+  "padre": "3",
+  "archivo": "instructivo/3.7.md",
+  "caracteres": 446,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.1",
+  "titulo": "Costos de operación y mantenimiento del sistema de agua potable",
+  "padre": "3.7",
+  "archivo": "instructivo/3.7.1.md",
+  "caracteres": 4916,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.1.A",
+  "titulo": "O&M de agua potable: administración y operación",
+  "padre": "3.7.1",
+  "archivo": "instructivo/3.7.1.md",
+  "caracteres": 4916,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.1.B",
+  "titulo": "O&M de agua potable: mantenimiento rutinario",
+  "padre": "3.7.1",
+  "archivo": "instructivo/3.7.1.md",
+  "caracteres": 4916,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.1.C",
+  "titulo": "O&M de agua potable: mantenimiento periódico",
+  "padre": "3.7.1",
+  "archivo": "instructivo/3.7.1.md",
+  "caracteres": 4916,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.1.D",
+  "titulo": "O&M de agua potable: costos variables (desinfectante)",
+  "padre": "3.7.1",
+  "archivo": "instructivo/3.7.1.md",
+  "caracteres": 4916,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2",
+  "titulo": "Costos de operación y mantenimiento de los sistemas de saneamiento",
+  "padre": "3.7",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2.A",
+  "titulo": "O&M de alcantarillado y tratamiento: operación",
+  "padre": "3.7.2",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2.B",
+  "titulo": "O&M de alcantarillado y tratamiento: mantenimiento rutinario",
+  "padre": "3.7.2",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2.C",
+  "titulo": "O&M de alcantarillado y tratamiento: mantenimiento periódico",
+  "padre": "3.7.2",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2.D",
+  "titulo": "Saneamiento básico: mantenimiento rutinario por UBS",
+  "padre": "3.7.2",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2.E",
+  "titulo": "Saneamiento básico: mantenimiento periódico por UBS",
+  "padre": "3.7.2",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.2.F",
+  "titulo": "Saneamiento básico: cantidad de UBS",
+  "padre": "3.7.2",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 2274,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.7.3",
+  "titulo": "Costos incrementales de operación y mantenimiento",
+  "padre": "3.7",
+  "archivo": "instructivo/3.7.3.md",
+  "caracteres": 284,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.8",
+  "titulo": "Flujo de costos incrementales a precios de mercado",
+  "padre": "3",
+  "archivo": "instructivo/3.8.md",
+  "caracteres": 464,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4",
+  "titulo": "Evaluación social",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.1",
+  "titulo": "Beneficios sociales",
+  "padre": "4",
+  "archivo": "instructivo/4.1.md",
+  "caracteres": 616,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.1.1",
+  "titulo": "Estimación de la curva de demanda de agua",
+  "padre": "4.1",
+  "archivo": "instructivo/4.1.1.md",
+  "caracteres": 2171,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.1.1.A",
+  "titulo": "Primer punto de la curva de demanda: los no conectados",
+  "padre": "4.1.1",
+  "archivo": "instructivo/4.1.1.md",
+  "caracteres": 2171,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.1.1.B",
+  "titulo": "Segundo punto de la curva de demanda: los conectados",
+  "padre": "4.1.1",
+  "archivo": "instructivo/4.1.1.md",
+  "caracteres": 2171,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.1.2",
+  "titulo": "Beneficios de los nuevos y antiguos usuarios",
+  "padre": "4.1",
+  "archivo": "instructivo/4.1.2.md",
+  "caracteres": 234,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.1.2.A",
+  "titulo": "Beneficios adicionales por año",
+  "padre": "4.1.2",
+  "archivo": "instructivo/4.1.2.md",
+  "caracteres": 234,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2",
+  "titulo": "Costos sociales",
+  "padre": "4",
+  "archivo": "instructivo/4.2.md",
+  "caracteres": 215,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1",
+  "titulo": "Costos de inversión a precios sociales",
+  "padre": "4.2",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1.A",
+  "titulo": "Inversión a precios sociales: agua potable",
+  "padre": "4.2.1",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1.B",
+  "titulo": "Inversión a precios sociales: alcantarillado",
+  "padre": "4.2.1",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1.C",
+  "titulo": "Inversión a precios sociales: tratamiento de aguas residuales",
+  "padre": "4.2.1",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1.D",
+  "titulo": "Inversión a precios sociales: disposición de excretas",
+  "padre": "4.2.1",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1.E",
+  "titulo": "Inversión a precios sociales: capacitaciones (intangibles)",
+  "padre": "4.2.1",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.1.F",
+  "titulo": "Inversión a precios sociales: estudio definitivo, supervisión, gestión y liquidación",
+  "padre": "4.2.1",
+  "archivo": "instructivo/4.2.1.md",
+  "caracteres": 3455,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.2.2",
+  "titulo": "Costos de inversión a precios sociales por tipo de servicio",
+  "padre": "4.2",
+  "archivo": "instructivo/4.2.2.md",
+  "caracteres": 939,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3",
+  "titulo": "Costos de operación y mantenimiento a precios sociales",
+  "padre": "4",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.1",
+  "titulo": "O&M del agua potable a precios sociales",
+  "padre": "4.3",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.1.A",
+  "titulo": "O&M social del agua: administración y operación",
+  "padre": "4.3.1",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.1.B",
+  "titulo": "O&M social del agua: mantenimiento rutinario",
+  "padre": "4.3.1",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.1.C",
+  "titulo": "O&M social del agua: mantenimiento periódico",
+  "padre": "4.3.1",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.1.D",
+  "titulo": "O&M social del agua: desinfectante",
+  "padre": "4.3.1",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.2",
+  "titulo": "O&M del saneamiento a precios sociales",
+  "padre": "4.3",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.2.A",
+  "titulo": "O&M social de alcantarillado y tratamiento: operación",
+  "padre": "4.3.2",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.2.B",
+  "titulo": "O&M social de alcantarillado y tratamiento: mantenimiento rutinario",
+  "padre": "4.3.2",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.2.C",
+  "titulo": "O&M social de alcantarillado y tratamiento: mantenimiento periódico",
+  "padre": "4.3.2",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.2.D",
+  "titulo": "O&M social de las UBS: mantenimiento rutinario",
+  "padre": "4.3.2",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.2.E",
+  "titulo": "O&M social de las UBS: mantenimiento periódico",
+  "padre": "4.3.2",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.3.3",
+  "titulo": "O&M incremental a precios sociales",
+  "padre": "4.3",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 812,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.4",
+  "titulo": "Estimación de indicadores de rentabilidad social",
+  "padre": "4",
+  "archivo": "instructivo/4.4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.4.1",
+  "titulo": "Evaluación social costo-beneficio del agua potable",
+  "padre": "4.4",
+  "archivo": "instructivo/4.4.1.md",
+  "caracteres": 4401,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.4.2",
+  "titulo": "Evaluación social costo-efectividad del saneamiento",
+  "padre": "4.4",
+  "archivo": "instructivo/4.4.2.md",
+  "caracteres": 3879,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.4.3",
+  "titulo": "Resumen de indicadores de rentabilidad social",
+  "padre": "4.4",
+  "archivo": "instructivo/4.4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.4.3.A",
+  "titulo": "Resumen de indicadores (Alternativa 2)",
+  "padre": "4.4.3",
+  "archivo": "instructivo/4.4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.4.3.B",
+  "titulo": "Resumen de indicadores (Alternativa 3)",
+  "padre": "4.4.3",
+  "archivo": "instructivo/4.4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.5",
+  "titulo": "Costo per cápita según componente",
+  "padre": "4",
+  "archivo": "instructivo/4.5.md",
+  "caracteres": 1815,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.6",
+  "titulo": "Sostenibilidad",
+  "padre": "4",
+  "archivo": "instructivo/4.6.md",
+  "caracteres": 703,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.6.1",
+  "titulo": "Cálculo de la tarifa media a largo plazo",
+  "padre": "4.6",
+  "archivo": "instructivo/4.6.1.md",
+  "caracteres": 3620,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.6.1.A",
+  "titulo": "Reposición de equipos por año",
+  "padre": "4.6.1",
+  "archivo": "instructivo/4.6.1.md",
+  "caracteres": 3620,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.6.2",
+  "titulo": "Responsable de la operación y mantenimiento del proyecto",
+  "padre": "4.6",
+  "archivo": "instructivo/4.6.2.md",
+  "caracteres": 840,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.7",
+  "titulo": "Modalidad de ejecución y fuente de financiamiento",
+  "padre": "4",
+  "archivo": "instructivo/4.7.md",
+  "caracteres": 640,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.7.A",
+  "titulo": "Modalidad de ejecución",
+  "padre": "4.7",
+  "archivo": "instructivo/4.7.md",
+  "caracteres": 640,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.7.B",
+  "titulo": "Fuente de financiamiento",
+  "padre": "4.7",
+  "archivo": "instructivo/4.7.md",
+  "caracteres": 640,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.8",
+  "titulo": "Gestión integral de los riesgos",
+  "padre": "4",
+  "archivo": "instructivo/4.8.md",
+  "caracteres": 866,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.9",
+  "titulo": "Impacto ambiental",
+  "padre": "4",
+  "archivo": "instructivo/4.9.md",
+  "caracteres": 1229,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.9.A",
+  "titulo": "Impacto ambiental durante la ejecución",
+  "padre": "4.9",
+  "archivo": "instructivo/4.9.md",
+  "caracteres": 1229,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.9.B",
+  "titulo": "Impacto ambiental durante el funcionamiento",
+  "padre": "4.9",
+  "archivo": "instructivo/4.9.md",
+  "caracteres": 1229,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.10",
+  "titulo": "Resumen del proyecto: matriz del marco lógico",
+  "padre": "4",
+  "archivo": "instructivo/4.10.md",
+  "caracteres": 6072,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.10.A",
+  "titulo": "Marco lógico: indicadores del fin, propósito y componentes",
+  "padre": "4.10",
+  "archivo": "instructivo/4.10.md",
+  "caracteres": 6072,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.10.B",
+  "titulo": "Marco lógico: acciones",
+  "padre": "4.10",
+  "archivo": "instructivo/4.10.md",
+  "caracteres": 6072,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.11",
+  "titulo": "Conclusiones y recomendaciones",
+  "padre": "4",
+  "archivo": "instructivo/4.11.md",
+  "caracteres": 604,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.12",
+  "titulo": "Anexos",
+  "padre": "4",
+  "archivo": "instructivo/4.12.md",
+  "caracteres": 2833,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "AREA",
+  "titulo": "Área de estudio y área de influencia (2.1)",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 1453,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "UPAP",
+  "titulo": "Unidades productoras y diagnóstico del agua potable (2.2.1 y 2.2.2)",
+  "padre": null,
+  "archivo": "instructivo/2.2.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "UPAS",
+  "titulo": "Diagnóstico del alcantarillado, tratamiento y disposición de excretas (2.2.3 a 2.2.5)",
+  "padre": null,
+  "archivo": "instructivo/2.2.3.md",
+  "caracteres": 2800,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "PELI",
+  "titulo": "Exposición y vulnerabilidad de la UP frente a los peligros (2.2.6 y 2.2.7)",
+  "padre": null,
+  "archivo": "instructivo/2.2.6.md",
+  "caracteres": 511,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "GEST",
+  "titulo": "Diagnóstico de la gestión operativa del servicio (2.2.8)",
+  "padre": null,
+  "archivo": "instructivo/2.2.8.md",
+  "caracteres": 3005,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "POBL",
+  "titulo": "Población, problema, planteamiento del proyecto y brecha (2.3 a 2.6)",
+  "padre": null,
+  "archivo": "instructivo/2.3.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "DEMA",
+  "titulo": "Horizonte de evaluación y estimación de la demanda (3.1 y 3.2)",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "OFER",
+  "titulo": "Estimación de la oferta y balance oferta-demanda (3.3 y 3.4)",
+  "padre": null,
+  "archivo": "instructivo/3.3.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "ALTE",
+  "titulo": "Descripción de la alternativa técnica (3.5)",
+  "padre": null,
+  "archivo": "instructivo/3.5.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "INVE",
+  "titulo": "Costos de inversión y cronogramas (3.6)",
+  "padre": null,
+  "archivo": "instructivo/3.6.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "OYM",
+  "titulo": "Costos de operación y mantenimiento (3.7)",
+  "padre": null,
+  "archivo": "instructivo/3.7.md",
+  "caracteres": 446,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "FLUJ",
+  "titulo": "Flujo de costos incrementales a precios de mercado (3.8; se calcula solo)",
+  "padre": null,
+  "archivo": "instructivo/3.8.md",
+  "caracteres": 464,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "BENE",
+  "titulo": "Beneficios sociales (4.1)",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "PSOC",
+  "titulo": "Costos a precios sociales (4.2 y 4.3)",
+  "padre": null,
+  "archivo": "instructivo/4.2.md",
+  "caracteres": 215,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "EVAL",
+  "titulo": "Indicadores de rentabilidad social y costo per cápita (4.4 y 4.5)",
+  "padre": null,
+  "archivo": "instructivo/4.4.md",
+  "caracteres": 0,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "SOST",
+  "titulo": "Sostenibilidad, modalidad, riesgos e impacto ambiental (4.6 a 4.9)",
+  "padre": null,
+  "archivo": "instructivo/4.6.md",
+  "caracteres": 703,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "MML",
+  "titulo": "Matriz del marco lógico, conclusiones y anexos (4.10 a 4.12)",
+  "padre": null,
+  "archivo": "instructivo/4.10.md",
+  "caracteres": 6072,
+  "filaIni": 0,
+  "filaFin": 0
+ }
+]
