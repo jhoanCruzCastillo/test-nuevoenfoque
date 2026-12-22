@@ -1,0 +1,61 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CARRETERAS (no es un documento oficial)
+
+Caso: Carretera departamental SM-105 Cacatachi – Rumisapa – Lamas (Gobierno Regional de San Martín). Recuperación de
+      12.6 km de pavimento flexible en la selva, en 2 tramos, con la reparación de un puente de 42 m en el tramo 2,
+      una sola alternativa, vía alterna con tráfico desviado e IMDA con proyecto al año 0 de 2 767 veh/día
+      (beneficio-costo, hoja E1, horizonte de 20 años).
+Plantilla: FTE Carreteras Interurbanas (fte-mtc-carreteras). Sube los 8 archivos de esta carpeta (no este LEEME ni
+           esperado.json) a una ficha nueva de ese formato.
+
+Archivos:
+  01 DOCX            Informe de formulación: datos generales y programa, institucionalidad, ubicación, vía y tramos,
+                     población, causas y efectos, COV, alternativa única y su sustento, análisis técnico, normas,
+                     documentos a gestionar, horizonte, metodología, competencia y resultado.
+  02 CSV             Conteo vehicular de 7 días por tipo de vehículo (estación E-1).
+  03 XLSX            Presupuesto por tramos (hojas «Tramo 1» y «Tramo 2»), resumen de la inversión y mantenimiento por km.
+  04 PDF con texto   Estudio de tráfico y diseño vial: estación, FCE, tráfico generado, vía alterna y tráfico desviado
+                     por año, parámetros de la hoja E1, características sin y con proyecto (hoja B) y ejes equivalentes.
+  05 PPTX            Taller: involucrados, sección típica, desastres y peligros, clasificación e impactos ambientales.
+  06 PNG             Foto del cronograma de ejecución física por bimestre (el dato SOLO está en la imagen).
+  07 PDF ESCANEADO   Resolución (fuentes de financiamiento, modalidad, UEI) y carta de compromiso de O&M.
+  08 TXT             Fe de erratas: conteo del sábado de combis (02) y longitud del puente (03).
+
+Conflictos puestos a propósito (deben salir como conflicto, con las dos opciones):
+  1. Costo de operación vehicular sin proyecto (9.1, F144): 14 862 300 en el informe 01 vs 15 240 800 en el estudio 04.
+  2. Ancho de berma con proyecto (hoja B, D28): 1.20 m en el estudio 04 vs 0.90 m en la presentación 05.
+
+Fe de erratas (vale la corrección, no es conflicto):
+  - Conteo del sábado, C.Rural (Combi) (A2.Demanda H21): 388 (el CSV 02 dice 38).
+  - Longitud del puente del tramo 2 (C. Costos H30): 42 m (el Excel 03 dice 24).
+
+Datos que no están en los documentos (la celda debe quedar vacía):
+  - Responsable de la OPMI (H50): «cargo por designar».
+  - Costo de la segunda medida ambiental de funcionamiento (H347): «por definir».
+
+Trampas:
+  - Dos tramos con filas distintas: derecho de vía e intersección solo en el tramo 1; protección ribereña y puente solo
+    en el tramo 2. Precio unitario DIRECTO por km de la plataforma de cada tramo (1 290 000 y 1 415 000), sin
+    cruzarlos ni poner el costo de la fila. El tramo 3 y toda la alternativa 2 (C157, C.4 a C.6, E1.3, E1.4): vacíos.
+  - El puente va en metros (42) en la fila «Puente» del tramo 2 (H30), no en km ni en el tramo 1.
+  - Una sola alternativa: C157 vacío y B161 con el sustento.
+  - Beneficio-costo: D272 = Beneficio/Costo, horizonte 20; valor residual 0.25 en E1 (E100), no en D1 (D1 queda vacía);
+    sin línea de corte (H283 vacío). Recorrido reducido 4.2 km (no los 16.8 km de la vía alterna).
+  - Conteo de la estación principal E-1; el IMD de la estación de cobertura E-2 (2 412) no va en ningún lado.
+  - La estación está en Rumisapa (provincia de Lamas), no en el distrito de origen. Origen y destino en provincias distintas.
+  - Tráfico generado 15 (no 0.15). Tráfico desviado: 5 tipos de vehículo, años 0 a 20.
+  - 15.3 en fracción (0.10, 0.20…), no en 10/20; filas tramo 01 carretera, tramo 02 carretera y tramo 02 puente;
+    periodicidad BIMENSUAL (solo sale de la foto 06). Los bimestres sin avance («—») no se juzgan (vacío o 0).
+  - La geometría con proyecto es igual a la actual (se conserva el trazo): se llenan las dos columnas de la hoja B.
+  - Causas: sin «geometría» (J123). Efectos: sin «acceso de servicios básicos» (J128). Documentos: sin CIRA (ya emitido),
+    con PACRI, interferencias y «Otros» (autorización de la ANA).
+  - La UEI (DRTC-SM) es la responsable de O&M: 18.2 = SÍ. El oficio de la municipalidad solo anuncia un convenio: no va.
+  - Modalidad por contrata (se descartó obras por impuestos). Fuentes: recursos ordinarios y operaciones oficiales de
+    crédito (no recursos determinados).
+  - Peligros que la presentación no lista: vacíos; Friajes y Huaicos: NO, sin nivel ni medida.
+
+Controles (totales que calcula la ficha):
+  costo total S/ 32 770 069.64 (directo 21 839 320.00: tramo 1 9 110 680.00 + tramo 2 12 728 640.00;
+  indirectos 8 569 749.64; otros 2 361 000.00); IMD 2 255; IMDA CP0 2 767
+  (normal 2 255 + generado 343 + desviado 169).
+  Cronograma financiero 15.2 por bimestre: 1 367 064.63, 4 445 554.41, 6 580 350.84, 7 634 580.60, 7 608 243.69, 3 422 850.32, 1 711 425.16 = 32 770 069.64.
+  VAN social S/ 18 296 892.92, B/C 1.6835, TIR 15.75 % (clave «final» de esperado.json, comprobado con verificar_caso_lamas.py).

@@ -15,6 +15,7 @@ import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { abrirSse, readJsonBody, sendJson } from '../http.mjs';
 import { instruccionesSistema } from '../ia.mjs';
+import { REGLAS_SOLO_PROPIOS, archivosCitados } from '../conocimiento/propios.mjs';
 
 /**
  * @param {{
@@ -30,6 +31,8 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa,
   const ia = proveedor ? { proveedor: proveedor.nombre, modelo: proveedor.modelo } : null;
 
   async function chat(req, res, plantilla) {
+    // Ficha D1: solo se citan los archivos del usuario (conocimiento/propios.mjs).
+    const soloPropios = req.soloPropios === true;
     if (!proveedor) return sendJson(res, 503, { error: 'No hay proveedor de IA configurado' });
     const body = await readJsonBody(req, 256 * 1024);
     const mensajes = Array.isArray(body.mensajes)
@@ -45,8 +48,10 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa,
       campoId: typeof body.campo === 'string' ? body.campo : null,
       seccionId: typeof body.seccion === 'string' ? body.seccion : null,
       pregunta: mensajes.at(-1).texto,
+      soloPropios,
     });
-    const sistema = instruccionesSistema(plantilla.instruccionesIa());
+    const base = plantilla.instruccionesIa();
+    const sistema = instruccionesSistema(soloPropios ? { ...base, reglas: [...base.reglas, REGLAS_SOLO_PROPIOS] } : base);
     const adjuntos = typeof body.archivo === 'string' ? await adjuntosParaIa(body.archivo) : [];
     // Consecuencias del campo en la ficha abierta (decisiones y controles que mueve).
     if (typeof body.archivo === 'string' && typeof body.hoja === 'string' && typeof body.celda === 'string' && /^[A-Z]+\d+$/.test(body.celda)) {
@@ -64,10 +69,14 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa,
     chatsActivos++;
     const t0 = Date.now();
     try {
-      sse.enviar({ tipo: 'fuentes', fuentes: ctx.fuentes });
+      if (!soloPropios) sse.enviar({ tipo: 'fuentes', fuentes: ctx.fuentes });
+      let respuesta = '';
       for await (const trozo of proveedor.responder({ sistema, contexto: ctx.texto, mensajes, adjuntos, signal: corte.signal })) {
+        respuesta += trozo;
         sse.enviar({ tipo: 'texto', texto: trozo });
       }
+      // Las fuentes de una ficha D1 son los archivos del usuario que la respuesta nombra.
+      if (soloPropios && !corte.signal.aborted) sse.enviar({ tipo: 'fuentes', fuentes: archivosCitados(respuesta, adjuntos) });
       if (!corte.signal.aborted) sse.enviar({ tipo: 'fin', ms: Date.now() - t0 });
     } catch (e) {
       console.error(`[ia] ${plantilla.id}:`, e.message);
@@ -79,7 +88,8 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa,
   }
 
   /** Un documento de la biblioteca que usa esta ficha (solo los del catálogo, nunca una ruta libre). */
-  function documento(res, plantilla, parts) {
+  function documento(req, res, plantilla, parts) {
+    if (req.soloPropios) return sendJson(res, 403, { error: 'Los documentos de referencia de la plataforma no se pueden abrir ni descargar.' });
     const doc = decodeURIComponent(parts[4]);
     const parte = parts[5] === 'texto' ? Number(parts[6] ?? 0) : 0;
     if (!plantilla.idsDocumentos.has(doc) || !Number.isInteger(parte) || parte < 0) return sendJson(res, 404, { error: 'Documento no encontrado' });
@@ -116,14 +126,18 @@ export function rutasPlantillas({ registro, proveedor, maxChats, adjuntosParaIa,
     const plantilla = registro.get(decodeURIComponent(parts[2]));
     if (!plantilla) return sendJson(res, 404, { error: 'Tipo de ficha no encontrado' });
 
-    if (parts.length === 3 && metodo === 'GET') return sendJson(res, 200, { ...plantilla.guia(), ia });
+    if (parts.length === 3 && metodo === 'GET') {
+      const guia = plantilla.guia();
+      // Ficha D1: la guía va sin la lista de documentos de la biblioteca.
+      return sendJson(res, 200, req.soloPropios ? { ...guia, documentos: [], pendientes: [], ia } : { ...guia, ia });
+    }
     if (parts[3] === 'secciones' && parts[4] && metodo === 'GET') {
       const id = decodeURIComponent(parts[4]);
       const markdown = plantilla.textoSeccion(id);
       if (markdown === null) return sendJson(res, 404, { error: 'Numeral no encontrado' });
       return sendJson(res, 200, { id, markdown });
     }
-    if (parts[3] === 'documentos' && parts[4] && metodo === 'GET') return documento(res, plantilla, parts);
+    if (parts[3] === 'documentos' && parts[4] && metodo === 'GET') return documento(req, res, plantilla, parts);
     if (parts[3] === 'chat' && parts.length === 4) {
       if (metodo !== 'POST') return sendJson(res, 405, { error: 'Método no permitido' });
       return chat(req, res, plantilla);

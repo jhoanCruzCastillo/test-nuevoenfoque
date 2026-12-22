@@ -15,8 +15,9 @@ import { MAESTRO, derivarCronograma } from './cronograma.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { separarGemelos, sinMarcasDeMas } from './gemelos.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
-import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1 } from './alternativas.mjs';
-import { cantidadEnUnidad, clave, codigoSinCita, comoEnDocumento, esRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
+import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
+import { completarRenglones, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
+import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, clave, codigoSinCita, comoEnDocumento, esRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
 // `corrige`: el archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda).
 const fuenteDe = (a, d, corrige = false) => ({
@@ -52,8 +53,10 @@ export function corrigeAqui(o, opciones) {
 
 function agregarOpcion(opciones, valor, fuente) {
   const igual = opciones.find((o) => iguales(o.valor, valor));
-  if (igual) igual.fuentes.push(fuente);
-  else opciones.push({ valor, fuentes: [fuente] });
+  if (!igual) return void opciones.push({ valor, fuentes: [fuente] });
+  igual.fuentes.push(fuente);
+  // «Dos carriles» y «2» dicen lo mismo: en la celda va la cifra.
+  if (cantidadEnLetras(igual.valor) && !cantidadEnLetras(valor) && aNumero(valor) !== null) igual.valor = valor;
 }
 
 // Campo que pide un documento, y lo que identifica uno (N° 123, Nro. 4, 15/11/2025, 1190-2025).
@@ -177,7 +180,7 @@ export function copiasEntreGrupos(esquema, datos) {
  * el tipo de periodo en una y el número en la otra). Si no nombra ninguna (o nombra varias por igual), tampoco.
  * Devuelve los índices de los datos que no se proponen.
  */
-export function lineaEnDosFilas(esquema, datos) {
+export function lineaEnDosFilas(esquema, datos, texto = null) {
   const palabras = (t) => new Set(clave(sinSiglas(t)).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4 && !GENERICAS.has(w)));
   const plano = (t) => clave(sinSiglas(t)).replace(/[^a-z0-9ñ]+/g, ' ').trim();
   // La línea se reconoce por su rótulo (lo que va antes de la primera cifra): la IA cita la misma línea entera
@@ -187,10 +190,22 @@ export function lineaEnDosFilas(esquema, datos) {
     const r = t.split(/ (?=\d)/)[0];
     return r.length >= 12 && r.includes(' ') ? r : t;
   };
+  // «Factor de corrección del expediente técnico (estudio definitivo) ...: 0.79»: la IA recortó la línea, que nombra más
+  // filas («…, la supervisión, la gestión del proyecto y la liquidación»). Se mira la línea entera.
+  const enteras = new Map();
+  const entera = (cita) => {
+    const [ini, fin = ''] = String(cita).split(/\s*(?:…|\.\.\.)\s*/);
+    if (!texto || ini === String(cita) || ini.trim().length < 12) return cita;
+    if (!enteras.has(cita)) {
+      const en = String(texto).split(/\r?\n/).filter((l) => clave(l).startsWith(clave(ini)) && clave(l).includes(clave(fin).replace(/^[\s:.,]+/, '')));
+      enteras.set(cita, en.length === 1 ? en[0] : cita);
+    }
+    return enteras.get(cita);
+  };
   const grupos = new Map(); // hoja|sección|grupo|línea → fila → { campo, indices }
   datos.forEach((d, i) => {
     const c = esquema.porId.get(d?.campo);
-    const cita = deLinea(plano(d?.cita ?? ''));
+    const cita = deLinea(plano(entera(d?.cita ?? '')));
     if (!c || !Number.isInteger(c.fila) || cita.length < 12) return;
     const k = `${c.hoja}|${c.seccion}|${c.grupo ?? ''}|${cita}`;
     if (!grupos.has(k)) grupos.set(k, new Map());
@@ -267,6 +282,42 @@ export function lineaEnOtroCuadro(esquema, datos) {
   });
   const fuera = new Set();
   for (const g of porRotulo.values()) if (g.nombran.size) for (const x of g.libres) if (!g.nombran.has(x.seccion)) fuera.add(x.i);
+  return fuera;
+}
+
+/**
+ * Un mismo renglón del documento copiado en dos filas de una lista: «Vía departamental AY-101 Huanta - Luricocha»
+ * y su descripción en la fila 1 del cuadro de vías y otra vez en la fila 3. Es una copia cuando el mismo archivo
+ * da el mismo texto (12 letras o más, en un campo sin lista de opciones) a la misma columna en dos filas del mismo
+ * numeral y ese texto está una sola vez en el documento: se queda la primera fila. Sin texto del documento, o si
+ * el texto está dos veces (la misma medida para dos impactos), no se toca nada.
+ * Devuelve los índices de los datos que no se proponen.
+ */
+export function renglonRepetido(esquema, datos, texto) {
+  const fuera = new Set();
+  if (!texto) return fuera;
+  const pl = (t) => clave(String(t ?? '').replace(/[|;\t]/g, ' '));
+  const doc = pl(texto);
+  const veces = (t) => {
+    let n = 0;
+    for (let i = doc.indexOf(t); i >= 0 && n < 2; i = doc.indexOf(t, i + 1)) n++;
+    return n;
+  };
+  const grupos = new Map(); // hoja|numeral|columna|texto → [{ i, fila }]
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    if (!c || c.validacion?.tipo === 'lista' || !Number.isInteger(c.fila) || !Number.isInteger(c.col) || typeof d.valor !== 'string') return;
+    const v = pl(d.valor);
+    if (v.replace(/[^a-zñ]/g, '').length < 12) return;
+    const k = `${c.hoja}|${c.seccion}|${c.col}|${v}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push({ i, fila: c.fila, v });
+  });
+  for (const g of grupos.values()) {
+    if (new Set(g.map((x) => x.fila)).size < 2 || veces(g[0].v) !== 1) continue;
+    const primera = Math.min(...g.map((x) => x.fila));
+    for (const x of g) if (x.fila !== primera) fuera.add(x.i);
+  }
   return fuera;
 }
 
@@ -739,7 +790,88 @@ const CONDICIONAL = /\b(si\s+es\s+el\s+caso|de\s+ser\s+el\s+caso|si\s+correspond
  */
 export function noAplicaEnCondicional(campo, dato) {
   if (campo.validacion || typeof dato.valor !== 'string' || !NO_APLICA.test(dato.valor)) return false;
-  return CONDICIONAL.test(clave([campo.etiqueta, campo.fila_texto, campo.columna].filter(Boolean).join(' ')));
+  // «(solo si no hay alternativa 2)» no hace del campo uno de la alternativa 2: ahí ese texto sí es el dato.
+  return CONDICIONAL.test(sinAlternativaNegada(clave([campo.etiqueta, campo.fila_texto, campo.columna].filter(Boolean).join(' '))));
+}
+
+/**
+ * Campos que el formato pide iguales (`llenado.mismos` de la plantilla: la periodicidad del cronograma físico es
+ * «la misma del cronograma financiero»): si los archivos dan el dato de uno y nada del otro, el otro recibe el mismo,
+ * con una nota que dice de dónde sale. Si los archivos dan datos a los dos, o dos valores distintos, no se toca.
+ */
+export function mismoDato(esquema, porCampo) {
+  for (const grupo of esquema.mismos ?? []) {
+    const ids = grupo.filter((id) => esquema.porId.has(id));
+    const con = ids.filter((id) => (porCampo.get(id) ?? []).length);
+    if (con.length !== 1 || ids.length < 2 || porCampo.get(con[0]).length !== 1) continue;
+    const [origen] = con;
+    const o = porCampo.get(origen)[0];
+    const rotulo = esquema.porId.get(origen).etiqueta || esquema.porId.get(origen).fila_texto || origen;
+    const nota = `El formato pide aquí el mismo dato que en «${String(rotulo).replace(/\s*\(.*$/, '').trim()}» (${esquema.porId.get(origen).celda}).`;
+    for (const id of ids) {
+      if (id === origen || !validar(esquema.porId.get(id), o.valor, o.fuentes[0]?.cita ?? '').ok) continue;
+      porCampo.set(id, [{ valor: o.valor, fuentes: o.fuentes.map((f) => ({ ...f, nota: f.nota ? `${nota} ${f.nota}` : nota })) }]);
+    }
+  }
+}
+
+const NO_HAY = /^\s*(?:no\s+(?:hay|existen?|se\s+cuenta\s+con|cuentan?\s+con|se\s+tienen?|tienen?|se\s+dispone\s+de|disponen?\s+de)|sin|ningun[oa]?)\s+/;
+
+/**
+ * «No hay norma técnica específica para estos activos» en la columna «Norma técnica»: el documento dice que lo que
+ * el campo pide no existe. No es el nombre de una norma: dejar la celda vacía ya dice eso. Se reconoce porque el
+ * texto empieza negando («No hay», «No existe», «No se cuenta con», «Sin») justo lo que nombra el rótulo más
+ * específico del campo (todas sus palabras, que son pocas). Un campo que pide describir algo no entra: ahí «No hay
+ * servicio de internet» sí es la descripción.
+ */
+export function niegaLoPedido(campo, dato) {
+  if (campo.validacion?.tipo === 'lista' || typeof dato.valor !== 'string' || dato.valor.length > 160) return false;
+  const v = clave(dato.valor);
+  // «Correo electrónico: no tiene», «Código: No definido»: la respuesta entera es que no hay dato.
+  // «No tiene» sí responde «Bermas» o «Cunetas»: solo cuenta en un campo que identifica algo.
+  if (/^(?:no\s+(?:esta\s+)?(?:definid|asignad)[oa]|sin\s+(?:definir|asignar))\s*\.?$/.test(v)) return true;
+  if (/^(?:no\s+(?:tiene|cuenta)|sin\s+(?:codigo|correo|telefono))\s*\.?$/.test(v) && /\b(correo|e-?mail|telefono|celular|codigo|dni|ruc|cargo|nombres?|apellidos?|responsable|coordenadas?|latitud|longitud|ubigeo)\b/.test(clave([campo.etiqueta, campo.columna].filter(Boolean).join(' ')))) return true;
+  if (!NO_HAY.test(v)) return false;
+  const rotulo = String(campo.columna || campo.etiqueta || campo.fila_texto || '').split(' · ').at(-1);
+  const pedido = [...new Set(clave(rotulo).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4))];
+  if (!pedido.length || pedido.length > 3 || /\b(descri\w+|detall\w+|indicar|situacion|estado|observaci\w+|comentari\w+|sustent\w+|justific\w+)\b/.test(clave(rotulo))) return false;
+  const inicio = ` ${v.replace(NO_HAY, '').replace(/[^a-z0-9ñ]+/g, ' ').split(' ').slice(0, pedido.length + 3).join(' ')} `;
+  return pedido.every((w) => inicio.includes(` ${w}`));
+}
+
+/**
+ * Un cero cuya cita («No se reportan beneficios adicionales por año.») no está en el documento y no trae ningún cero:
+ * la IA redactó ella misma que no hay dato. Sin el texto del documento, o si la cita sí está escrita, no se toca.
+ */
+export function ceroInventado(dato, texto) {
+  if (!texto || aNumero(dato.valor) !== 0 || /[1-9]/.test(String(dato.valor))) return false;
+  const junto = (t) => clave(t).replace(/[^a-z0-9ñ]+/g, '');
+  const cita = String(dato.cita ?? '');
+  if (junto(cita).length < 12 || /(?:^|[^\d.,])0(?:[.,]0+)?(?![\d.,]*\d)/.test(cita)) return false;
+  const doc = junto(texto);
+  return !cita.split(/…|\.\.\.|\||\t/).map(junto).filter((x) => x.length >= 6).some((x) => doc.includes(x));
+}
+
+/**
+ * Un número suelto (1070, «650») en un campo que pide una explicación («factores empleados para elegir la
+ * localización», «planteamiento técnico», «sustento»): la IA leyó una cifra de paso. No responde lo que se pide.
+ */
+export function cifraEnExplicacion(campo, dato) {
+  if (campo.validacion && campo.validacion.tipo !== 'texto') return false;
+  if (!/^\s*-?[\d.,\s]+%?\s*$/.test(String(dato.valor ?? ''))) return false;
+  const rotulo = clave([campo.etiqueta, campo.columna].filter(Boolean).join(' '));
+  return /\b(factores\s+empleados|planteamiento|sustent\w+|justific\w+|descri(?:pcion|bir|ba)\w*|explic\w+|analisis\s+de)\b/.test(rotulo) && !/\b(cantidad|numero|n[°º]|monto|costo|s\/|porcentaje|%)/.test(rotulo);
+}
+
+/**
+ * El nombre de un archivo subido puesto como dato («04_Planteamiento_Tecnico_Costos.docx» en «Fuente de
+ * información»): es de dónde lo leyó la IA, no algo que el documento diga. No se propone.
+ */
+export function esNombreDeArchivo(valor, nombres) {
+  if (typeof valor !== 'string') return false;
+  const plano = (t) => clave(t).replace(/\.[a-z0-9]{2,5}$/, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+  const v = plano(valor);
+  return v.length >= 6 && nombres.some((n) => plano(n) === v);
 }
 
 /**
@@ -879,11 +1011,31 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     const limpios = sinMarcasDeMas(esquema, datos) ?? datos;
     if (limpios !== r?.datos) leidos.set(id, { r: { ...r, datos: limpios }, texto });
   }
+  // Los cuadros leídos a medias (renglones.mjs): la lista que empezó más abajo, las celdas que faltan de un renglón y
+  // las erratas que la IA no supo ubicar.
+  const con = (id, datos) => leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
+  for (const [id, { r, texto }] of leidos) {
+    if (!r?.datos) continue;
+    const va = listasDesdeArriba(esquema, r.datos);
+    const datos = va.size ? r.datos.map((d) => (va.has(d) ? { ...d, campo: va.get(d) } : d)) : r.datos;
+    const mas = completarRenglones(esquema, datos, texto, r.descartados);
+    if (va.size || mas.length) con(id, [...datos, ...mas]);
+  }
+  for (const [id, { r, texto }] of leidos) {
+    if (!r?.corrige) continue;
+    const ajenos = [...leidos].filter(([otro, x]) => otro !== id && !x.r?.corrige).flatMap(([, x]) => x.r?.datos ?? []);
+    const mas = erratasSinUbicar(esquema, texto, r.datos, ajenos);
+    if (mas.length) con(id, [...(r.datos ?? []), ...mas]);
+  }
   // El mismo elemento («Emisor») va en la misma fila de una tabla numerada («Activo 1», «Activo 2»…) en todos los archivos.
   // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres.
-  for (const ordenar of [alinearNumeradas, seguirNombres])
-    for (const [id, datos] of ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales))
-      leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
+  const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
+  for (const ordenar of [alinearNumeradas, seguirNombres]) {
+    const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales);
+    for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
+    for (const x of cambios.avisos ?? [])
+      avisos.push(`${nombreDe(x.archivo)} nombra «${x.nombre}» para el numeral ${x.seccion}, que no está en la lista de ${nombreDe(x.lista)}: no se propone; agrégalo si corresponde.`);
+  }
   const valoresDe = new Map(); // campo → adjunto → valores (clave) que propone ese archivo
   for (const [id, { r }] of leidos)
     for (const d of r?.datos ?? []) {
@@ -895,6 +1047,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   const todosLosDatos = [...leidos.values()].flatMap(({ r }) => r?.datos ?? []);
   const unaSola = dicenUnaSola(adjuntos.filter((a) => leidos.has(a.id)).map((a) => ({ nombre: a.nombre, texto: leidos.get(a.id).texto })));
   let deOtraAlternativa = 0;
+  const nombresDeArchivos = adjuntos.map((x) => String(x.nombre ?? ''));
   for (const a of adjuntos) {
     const est = a.analisis?.estado ?? null;
     const { r = null, texto = null } = leidos.get(a.id) ?? {};
@@ -915,13 +1068,14 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     if (!r) continue;
     const copias = copiasEntreGrupos(esquema, r.datos ?? []);
     const sinNombrar = marcasSinNombrar(esquema, r.datos ?? [], todosLosDatos);
-    const dosFilas = lineaEnDosFilas(esquema, r.datos ?? []);
+    const dosFilas = lineaEnDosFilas(esquema, r.datos ?? [], texto);
     for (const i of lineaEnOtroCuadro(esquema, r.datos ?? [])) dosFilas.add(i);
     for (const i of gemelasDeOtraLinea(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     for (const i of marcaEnOtraColumna(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     for (const i of grupoSinTitulo(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     for (const i of totalDeVariasFilas(esquema, r.datos ?? [])) dosFilas.add(i);
     for (const i of retoqueDeLaAlternativa1(esquema, r.datos ?? [])) dosFilas.add(i);
+    for (const i of renglonRepetido(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     const otraAlt = mismaLineaEnDosAlternativas(esquema, r.datos ?? [], texto);
     avisos.push(...otraAlt.avisos);
     const otros = (campo) => {
@@ -946,12 +1100,12 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
       // de dónde sale (un «No» de un escaneado sin nada escrito al lado).
       if (campo.validacion?.tipo !== 'lista' && esRotulo(campo, dato.valor)) continue;
       if (!String(dato.cita ?? '').trim() && !String(dato.nota ?? '').trim()) continue;
-      if (notaDudosa(dato.nota) || negativoPorAusencia(dato.valor, dato.nota) || sinDato(String(dato.valor ?? '')) || sinDato(dato.cita) || codigoSinCita(dato.valor, dato.cita, texto)) continue;
+      if (notaDudosa(dato.nota) || negativoPorAusencia(dato.valor, dato.nota) || sinDato(String(dato.valor ?? '')) || sinDato(dato.cita) || codigoSinCita(dato.valor, dato.cita, texto) || ceroPorRaya(dato.valor, dato.cita)) continue;
       if (socialSinRespaldo(campo, { texto, resumen: r.resumen ?? '', cita: dato.cita, nota: dato.nota })) continue;
       if (texto && typeof dato.valor === 'string') dato = { ...dato, valor: comoEnDocumento(dato.valor, texto) };
       const enUnidad = cantidadEnUnidad(campo, dato.valor);
       if (enUnidad !== null) dato = { ...dato, valor: enUnidad };
-      if (guionSinNombrar(campo, dato) || noAplicaEnCondicional(campo, dato) || adjuntoSinDecir(campo, dato)) continue;
+      if (guionSinNombrar(campo, dato) || noAplicaEnCondicional(campo, dato) || adjuntoSinDecir(campo, dato) || niegaLoPedido(campo, dato) || cifraEnExplicacion(campo, dato) || ceroInventado(dato, texto) || esNombreDeArchivo(dato.valor, nombresDeArchivos)) continue;
       // Regla deducida de las fórmulas (tipos.mjs): el archivo pudo analizarse antes de tenerla.
       const ok = deducida(campo, dato.valor, dato.cita, `${campo.celda}`, rechazados);
       if (!ok) continue;
@@ -998,6 +1152,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
       `Los archivos dicen que el proyecto tiene una sola alternativa (${unaSola.nombre}: «${unaSola.cita}»): no se ${deOtraAlternativa === 1 ? 'propone 1 dato' : `proponen ${deOtraAlternativa} datos`} de la alternativa 2.`,
     );
   avisos.push(...periodoNombrado(esquema, porCampo, actuales));
+  mismoDato(esquema, porCampo);
 
   // Desempate: un número que también aparece en otros campos de la ficha está corroborado (ej. la población
   // afectada 325 coincide con la capacidad actual y los beneficiarios; 318 no aparece en otro lado).

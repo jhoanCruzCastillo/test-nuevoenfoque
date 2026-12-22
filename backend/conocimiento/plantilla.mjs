@@ -261,7 +261,7 @@ export class Plantilla {
    * Contexto para la IA: el campo donde está el usuario, el texto literal del instructivo de ese
    * numeral y fragmentos de normas relevantes a la pregunta.
    */
-  contextoChat({ campoId, seccionId, pregunta }) {
+  contextoChat({ campoId, seccionId, pregunta, soloPropios = false }) {
     const campo = campoId ? this.campoGuia(campoId) : null;
     const sec = campo?.seccion ?? seccionId ?? null;
     const s = sec ? this.seccionPorId.get(sec) : null;
@@ -284,7 +284,8 @@ export class Plantilla {
     if (frags.length) {
       partes.push('## Fragmentos de documentos de referencia\n' + frags.map((f) => `### ${f.titulo} — ${f.norma}\n${f.texto}`).join('\n\n'));
     }
-    partes.push(`## Documentos disponibles en la plataforma\n${this.documentos.map((d) => `- ${d.titulo} (${d.norma})`).join('\n')}`);
+    // En una ficha D1 no se enumera la biblioteca: el usuario no puede abrirla (propios.mjs).
+    if (!soloPropios) partes.push(`## Documentos disponibles en la plataforma\n${this.documentos.map((d) => `- ${d.titulo} (${d.norma})`).join('\n')}`);
 
     // Fuentes que la app deja abrir, cada una en su página y con la frase más relevante resaltada:
     // primero el numeral del instructivo (si se ubica en un documento), luego los fragmentos.
@@ -301,7 +302,7 @@ export class Plantilla {
       const k = `${f.doc}|${f.pagina}|${f.cita}`;
       return !vistas.has(k) && vistas.add(k);
     });
-    return { texto: partes.join('\n\n'), fuentes: unicas };
+    return { texto: partes.join('\n\n'), fuentes: soloPropios ? [] : unicas };
   }
 
   /** Una fuente del chat: documento, dónde está la cita y la URL para verlo (null si no se puede ver). */

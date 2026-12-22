@@ -79,7 +79,7 @@ export interface Guia extends PlantillaInfo {
   ia: { proveedor: string; modelo: string | null } | null;
 }
 
-/** Documento de referencia que la IA consultó para responder (instructivo, normas, guías). */
+/** Lo que la IA consultó para responder: un documento de referencia (instructivo, normas, guías) o un archivo del usuario. */
 export interface Fuente {
   titulo: string;
   norma: string;
@@ -92,6 +92,11 @@ export interface Fuente {
   /** Cómo se ve en la app (null = no se puede ver) y de dónde se carga. */
   vista?: 'pdf' | 'txt' | null;
   url?: string | null;
+  /**
+   * Id del archivo del usuario, cuando la fuente es uno de los que él subió. En las fichas D1 (ProyectaFácil) son
+   * las únicas fuentes que llegan: la biblioteca de la plataforma no se muestra ni se descarga.
+   */
+  adjunto?: string;
 }
 
 export interface Mensaje {

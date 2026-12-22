@@ -53,9 +53,52 @@ export function tablasNumeradas(esquema) {
     t.cols = [...new Set(g.celdas.map(({ c }) => c.col))].sort((a, b) => a - b);
     tablas.push(t);
   }
+  for (const t of listasLibres(esquema, deCampo)) {
+    tablas.push(t);
+    for (const [k, c] of t.campo) deCampo.set(c.id, { tabla: t, col: +k.split('|')[0], k: +k.split('|')[1] });
+  }
   const r = { tablas, deCampo };
   cache.set(esquema, r);
   return r;
+}
+
+/**
+ * Cuadros de filas iguales sin número («Procesos | Tipo de factor | Activo | Tecnología», quince filas con el mismo
+ * rótulo en cada columna): también es el documento quien pone el orden. Solo si las columnas ocupan las mismas filas
+ * seguidas y se distinguen entre sí: dos columnas con el mismo rótulo son cuadros puestos lado a lado, y dos con la
+ * misma lista de opciones son listas independientes (acciones excluyentes, independientes y complementarias).
+ */
+function listasLibres(esquema, yaEn) {
+  const columnas = new Map(); // hoja|numeral|col|rótulo → campos
+  for (const c of esquema.campos) {
+    if (c.virtual || c.grupo || c.tabla || yaEn.has(c.id) || !Number.isInteger(c.fila) || !Number.isInteger(c.col)) continue;
+    const k = `${c.hoja}|${c.seccion}|${c.col}|${c.etiqueta}`;
+    columnas.set(k, [...(columnas.get(k) ?? []), c]);
+  }
+  const cuadros = new Map(); // hoja|numeral|filas → columnas
+  for (const cs of columnas.values()) {
+    cs.sort((a, b) => a.fila - b.fila);
+    if (cs.length < 3 || cs.some((c, i) => i && c.fila !== cs[i - 1].fila + 1)) continue;
+    const k = `${cs[0].hoja}|${cs[0].seccion}|${cs[0].fila}-${cs.at(-1).fila}`;
+    cuadros.set(k, [...(cuadros.get(k) ?? []), cs]);
+  }
+  const out = [];
+  for (const cols of cuadros.values()) {
+    if (cols.length < 2) continue;
+    const distintos = (xs) => new Set(xs).size === xs.length;
+    // Si el rótulo es el mismo en todas las columnas, nombra a qué pertenecen las filas (las acciones de un medio).
+    // Varias columnas seguidas con un mismo rótulo son una sola partida en subcolumnas.
+    cols.sort((a, b) => a[0].col - b[0].col);
+    const sinSeguidas = (xs) => xs.filter((x, i) => x !== xs[i - 1]);
+    const rotulos = [cols.map(([c]) => clave(c.columna || c.etiqueta)), cols.map(([c]) => clave(c.etiqueta))].map(sinSeguidas);
+    if (rotulos.some((r) => r.length < 2 || !distintos(r))) continue;
+    const listas = new Map(cols.filter(([c]) => c.validacion?.tipo === 'lista' && c.validacion.valores.length > 4).map(([c]) => [clave(c.etiqueta).replace(/\s*\d+$/, ''), c.validacion.valores.join('|')])); // «Factor 1», «Factor 2»: una partida
+    if (!distintos([...listas.values()])) continue;
+    const t = { seccion: cols[0][0].seccion, rotulo: '', libre: true, filas: cols[0].map((c) => c.fila), cols: cols.map(([c]) => c.col).sort((a, b) => a - b), campo: new Map() };
+    for (const cs of cols) cs.forEach((c, i) => t.campo.set(`${c.col}|${i + 1}`, c));
+    out.push(t);
+  }
+  return out;
 }
 
 /** Columna que nombra las filas: la de texto con más valores distintos (a igual número, la primera), o null. */
@@ -69,11 +112,14 @@ function columnaDeNombre(tabla, filas) {
   return mejor?.col ?? null;
 }
 
+// «Caminos vecinales» y «camino vecinal».
+const singular = (v) => clave(v).replace(/([a-zñ]{3,}[lrndz])es\b/g, '$1').replace(/([a-zñ]{3,}[aeiou])s\b/g, '$1');
+
 /** ¿Dos nombres de fila son el mismo elemento? 2 si son iguales, 1 si uno dice lo mismo con más palabras, 0 si no. */
 function mismoNombre(a, b) {
   if (!conLetras(a) || !conLetras(b)) return 0;
   if (clave(a) === clave(b)) return 2;
-  return parecido([clave(a)], [clave(b)]) > 0 ? 1 : 0;
+  return parecido([clave(a)], [clave(b)]) > 0 || parecido([singular(a)], [singular(b)]) > 0 ? 1 : 0;
 }
 
 /** Cuántas celdas de las columnas comunes dicen lo mismo. */
@@ -88,11 +134,13 @@ const coincidencias = (a, b) => [...a.valores].filter(([col, v]) => b.valores.ha
  * @param {object} esquema
  * @param {Map<string, object[]>} porArchivo archivo → datos ({ campo, valor, … })
  * @param {Map<string, Map<string, any>>} actuales hoja → celda → valor de la ficha
- * @returns {Map<string, object[]>} solo los archivos que cambian, con sus datos en la fila que les toca
+ * @returns {Map<string, object[]>} solo los archivos que cambian, con sus datos en la fila que les toca; en `.avisos`,
+ *   los elementos que no se propusieron por ser una mención de paso ({ archivo, seccion, nombre, lista })
  */
 export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
   const { tablas, deCampo } = tablasNumeradas(esquema);
   const destino = new Map(); // dato → campo nuevo (null: se quita)
+  const avisos = []; // elementos que un archivo nombra de paso y la lista completa de otro no trae
   const lugares = new Map(); // tabla → archivo → k → { k, valores: Map col → valor, datos }
   for (const [id, datos] of porArchivo)
     for (const d of datos) {
@@ -116,8 +164,11 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
     const deTabla = lugares.get(t);
     if (!deTabla) continue;
     const listas = [...deTabla].map(([id, filas]) => ({ id, filas: [...filas.values()].sort((a, b) => a.k - b.k) }));
-    for (const l of listas) l.filas = columnaDeNombre(t, l.filas) === null ? sinLineasRepetidas(l.filas) : sinElementosRepetidos(t, l.filas);
+    for (const l of listas) l.filas = columnaDeNombre(t, l.filas) !== null ? sinElementosRepetidos(t, l.filas) : t.libre ? l.filas : sinLineasRepetidas(l.filas);
     const peso = (l) => l.filas.reduce((s, f) => s + f.valores.size, 0);
+    // En una lista sin números manda el archivo que trae el cuadro con más columnas (el suyo), no el que nombra más
+    // elementos en otro cuadro (las metas).
+    const columnasDe = (l) => (t.libre ? new Set(l.filas.flatMap((f) => [...f.valores.keys()])).size : 0);
 
     // El orden que manda: las filas ya escritas en la ficha o las del archivo con más datos.
     const escritas = t.filas.map((_, i) => {
@@ -133,7 +184,7 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
     let colNombre = escritas.length ? columnaDeNombre(t, escritas) : null;
     let guia = null;
     if (colNombre === null) {
-      for (const l of [...listas].sort((a, b) => peso(b) - peso(a))) {
+      for (const l of [...listas].sort((a, b) => columnasDe(b) - columnasDe(a) || peso(b) - peso(a))) {
         colNombre = columnaDeNombre(t, l.filas);
         if (colNombre !== null) {
           guia = l;
@@ -157,14 +208,36 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
       const sueltas = [];
       for (const f of l.filas) {
         const nombre = f.valores.get(colNombre);
-        if (!conLetras(nombre)) continue; // sin nombre no se sabe de qué elemento habla: se queda donde está
+        if (!conLetras(nombre)) {
+          // Sin nombre no se sabe de qué elemento habla: se queda donde está. En una lista sin números que otro archivo
+          // da completa, una fila de más sin nombre no es un elemento nuevo.
+          if (t.libre && guia && orden.length >= 3 && (l.filas.length < orden.length || columnasDe(l) < columnasDe(guia)) && !ocupadas.has(f.k)) {
+            for (const { d } of f.datos) destino.set(d, null);
+            const texto = [...f.valores.values()].find(conLetras);
+            if (texto) avisos.push({ archivo: l.id, seccion: t.seccion, nombre: String(texto).trim(), lista: guia.id });
+          }
+          continue;
+        }
         const mismas = orden.map((o) => ({ o, m: mismoNombre(nombre, o.valores.get(colNombre)) })).filter((x) => x.m > 0);
         const tope = Math.max(0, ...mismas.map((x) => x.m));
         const libres = mismas.filter((x) => x.m === tope && !usadas.has(x.o));
         if (!mismas.length) {
+          // La lista con nombres distintos en esa columna («Equipamiento del pozo P-3» en la tecnología) pero el mismo
+          // activo en la misma fila: es la misma fila.
+          const ahi = t.libre ? null : orden.find((o) => o.k === f.k && !usadas.has(o));
+          if (ahi && [...f.valores].some(([col, v]) => conLetras(v) && ahi.valores.has(col) && clave(v) === clave(ahi.valores.get(col)))) {
+            usadas.add(ahi);
+            continue;
+          }
           // Un nombre suelto («emisor roto»), sin más datos, no abre una fila en un cuadro que otro archivo da completo.
-          if (f.valores.size > 1 || orden.every((o) => o.valores.size < 3)) sueltas.push(f);
-          else for (const { d } of f.datos) destino.set(d, null);
+          // En una lista sin números, si el archivo que manda la da completa (tres filas o más) tampoco la abre uno que
+          // nombra menos elementos: se avisa para que la persona lo agregue si corresponde.
+          const dePaso = t.libre && guia && orden.length >= 3 && (l.filas.length < orden.length || peso(l) * 2 <= peso(guia));
+          if (!dePaso && (f.valores.size > 1 || orden.every((o) => o.valores.size < 3))) sueltas.push(f);
+          else {
+            for (const { d } of f.datos) destino.set(d, null);
+            if (dePaso) avisos.push({ archivo: l.id, seccion: t.seccion, nombre: String(nombre).trim(), lista: guia.id });
+          }
           continue;
         }
         if (!libres.length) {
@@ -195,6 +268,7 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
     if (!datos.some((d) => destino.has(d))) continue;
     cambiados.set(id, datos.flatMap((d) => (!destino.has(d) ? [d] : destino.get(d) === null ? [] : [{ ...d, campo: destino.get(d) }])));
   }
+  cambiados.avisos = avisos;
   return cambiados;
 
   /**
@@ -262,7 +336,8 @@ const palabras = (v) => clave(String(v ?? '')).replace(/[^a-z0-9ñ]+/g, ' ').tri
  * Los parámetros y lo que devuelve son los de alinearNumeradas, que va antes.
  */
 export function seguirNombres(esquema, porArchivo, actuales = new Map()) {
-  const { tablas, deCampo } = tablasNumeradas(esquema);
+  const { tablas: todas, deCampo } = tablasNumeradas(esquema);
+  const tablas = todas.filter((t) => !t.libre);
   const tramos = (t) => /^(.*\.)\d+\.([a-z]|\d+)$/i.exec(String(t.seccion));
   const hojaDe = (t) => t.campo.values().next().value.hoja;
   const familia = (t) => `${hojaDe(t)}|${t.rotulo}|${tramos(t)[1]}`;
@@ -294,7 +369,38 @@ export function seguirNombres(esquema, porArchivo, actuales = new Map()) {
     // Varios cuadros con los mismos nombres (técnico y de costos): vale el primero.
     if (suyos.length) conNombreDe.set(t, suyos[0]);
   }
-  const cambiados = new Map();
+  // El cronograma de un sistema copiado también en el de otro que no tiene componentes («Tratamiento de aguas
+  // residuales», sin ningún componente en su cuadro de costos): si todo lo que el archivo da ahí es igual, celda por
+  // celda, a lo que da en el hermano que sí los tiene, es la copia.
+  const sinCuadro = (t) => tablas.filter((s) => s !== t && tramos(s) && familia(s) === familia(t) && tramos(s)[2] === tramos(t)[2] && s.filas.length === t.filas.length);
+  const copiados = new Map(); // archivo → datos que sobran
+  for (const [id, datos] of porArchivo) {
+    const de = new Map();
+    for (const d of datos) {
+      const l = deCampo.get(d.campo);
+      if (l && !l.tabla.libre && !textos.has(l.tabla) && tramos(l.tabla)) de.set(l.tabla, [...(de.get(l.tabla) ?? []), { d, col: l.col, k: l.k }]);
+    }
+    for (const [t, xs] of de) {
+      if (conNombreDe.has(t) || xs.length < 4 || !sinCuadro(t).length) continue;
+      const hermano = [...de].find(([o, ys]) => {
+        if (o === t || !conNombreDe.has(o) || familia(o) !== familia(t) || o.seccion.replace(/[^.]+$/, '') !== t.seccion.replace(/[^.]+$/, '')) return false;
+        const suyo = new Map(ys.map((y) => [`${y.col}|${y.k}`, y.d.valor]));
+        return xs.every((x) => suyo.has(`${x.col}|${x.k}`) && iguales(x.d.valor, suyo.get(`${x.col}|${x.k}`)));
+      })?.[0];
+      if (!hermano) continue;
+      const salen = new Set(xs.map((x) => x.d));
+      // Lo demás que dio para ese numeral (las fechas de inicio y término) sale si en el hermano dice lo mismo.
+      const salto = t.filas[0] - hermano.filas[0];
+      const valorEn = new Map(datos.map((d) => [esquema.porId.get(d.campo), d.valor]).filter(([c]) => c?.seccion === hermano.seccion).map(([c, v]) => [`${c.col}|${c.fila}`, v]));
+      for (const d of datos) {
+        const c = esquema.porId.get(d.campo);
+        if (c?.seccion === t.seccion && c.hoja === hojaDe(t) && valorEn.has(`${c.col}|${c.fila - salto}`) && iguales(d.valor, valorEn.get(`${c.col}|${c.fila - salto}`))) salen.add(d);
+      }
+      copiados.set(id, new Set([...(copiados.get(id) ?? []), ...salen]));
+    }
+  }
+  if (copiados.size) porArchivo = new Map([...porArchivo].map(([id, datos]) => [id, copiados.has(id) ? datos.filter((d) => !copiados.get(id).has(d)) : datos]));
+  const cambiados = new Map([...copiados.keys()].map((id) => [id, porArchivo.get(id)]));
   for (const [id, datos] of porArchivo) {
     const va = new Map(); // dato → campo que le toca
     for (const d of datos) {

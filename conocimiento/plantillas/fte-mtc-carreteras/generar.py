@@ -213,7 +213,7 @@ def anexo_a2(ws):
         veh = str(ws[f'B{fila}'].value).strip()
         for k in range(21):
             col = get_column_letter(3 + k)
-            a((f'{col}{fila}', 'A2.5', f'Tráfico desviado de la vía alterna, año {k}: vehículos «{veh}» por día (0 si no hay vía alterna).', f'Año {k}', 'n'))
+            a((f'{col}{fila}', 'A2.5', f'Tráfico desviado de la vía alterna, año {k}: vehículos «{veh}» por día (solo si hay vía alterna; si no la hay, queda vacío).', f'Año {k}', 'n'))
     return c
 
 

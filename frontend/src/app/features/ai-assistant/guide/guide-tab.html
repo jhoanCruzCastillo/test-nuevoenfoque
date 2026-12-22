@@ -220,8 +220,7 @@
         <p><strong>Elige un campo de la ficha.</strong></p>
         <p>
           Haz clic en cualquier celda marcada en morado (en la hoja {{ guide.guide()?.hoja }} o en
-          sus anexos) para ver qué va en ella, qué decide, qué dice el instructivo y qué documentos
-          la respaldan.
+          sus anexos) para ver qué va en ella, qué decide{{ withDocs() ? ', qué dice el instructivo y qué documentos la respaldan' : ' y qué dice el instructivo' }}.
         </p>
       }
     }

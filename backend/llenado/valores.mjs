@@ -93,12 +93,33 @@ export function negativoPorAusencia(valor, nota) {
   return /^(?:no|-)$/i.test(String(valor ?? '').trim()) && POR_AUSENCIA.test(String(nota ?? ''));
 }
 
+/**
+ * Un 0 que la IA puso donde el cuadro del documento trae una raya («–», «—», «-») en lugar de un número: el
+ * documento no da ese dato y la celda queda vacía (escribir 0 sería inventarlo). No aplica si la cita trae un cero
+ * escrito («0», «0.00», «0 %») o lo dice con palabras («cero», «ninguno», «no hay»): ahí el cero sí es el dato.
+ */
+const RAYA_SOLA = /^[–—-]{1,3}$/;
+const CERO_EN_PALABRAS = /\b(?:cero|ningun[oa]?s?|nul[oa]s?|no\s+(?:hay|existen?|cuentan?|tienen?|aplica|corresponde))\b/i;
+export function ceroPorRaya(valor, cita) {
+  if (typeof valor !== 'number' && !/^\s*-?[\d.,\s]+%?\s*$/.test(String(valor ?? ''))) return false;
+  if (aNumero(valor) !== 0) return false;
+  const t = String(cita ?? '');
+  if (CERO_EN_PALABRAS.test(t) || /\bsin\s+[a-záéíóúñ]/i.test(t)) return false;
+  const cifras = t.match(/\d[\d.,]*/g) ?? [];
+  if (cifras.some((n) => aNumero(n) === 0)) return false;
+  // Con una raya en la cita, el cero salió de la raya. Sin raya, si la cita es un renglón de cifras (dos o más) y
+  // ninguna es cero («Mano de obra semicalificada | personal | 2 | 1 900 | 12», recortada antes de las rayas), el
+  // cero tampoco está escrito: no hay de dónde sale.
+  return t.split(/[\s|]+/).some((x) => RAYA_SOLA.test(x)) || cifras.length >= 2;
+}
+
 // Valor que dice que el documento no trae el dato («No especificada», «Sin información», «No se indica en el
 // documento», «S/D», «Por designar»): no es un dato. La IA lo escribe a veces para no dejar vacía una columna. Lo mismo una
 // «cita» que solo dice que el dato no se menciona.
 const SIN_DATO =
-  /^(?:no\s+(?:se\s+)?(?:especific|indic|precis|consign|mencion|detall|identific|encuentr)\w*|sin\s+(?:datos?|informacion|especificar|precisar|indicar)\b|(?:datos?|informacion)\s+no\s+disponible|no\s+(?:hay|existe|tiene|figura)\s+(?:datos?|informacion)\b|no\s+disponible|s\s*\/\s*d|n\s*\/\s*d|desconocid[oa]|no\s+determinad[oa]|por\s+(?:designar|definir|determinar|precisar|confirmar|establecer|asignar)(?:se)?\s*\.?$)(?:\b|$)/;
-export const sinDato = (t) => typeof t === 'string' && t.trim().length <= 120 && SIN_DATO.test(clave(t));
+  /^(?:no\s+(?:se\s+)?(?:especific|indic|precis|consign|mencion|detall|identific|encuentr)\w*|sin\s+(?:datos?|informacion|especificar|precisar|indicar)\b|(?:datos?|informacion)\s+no\s+disponible|no\s+(?:hay|existe|tiene|figura)\s+(?:datos?|informacion)\b|no\s+disponible|s\s*\/\s*d|n\s*\/\s*d|desconocid[oa]|no\s+determinad[oa]|(?:(?:cargo|puesto|plaza|nombre|responsable|titular|funcionari[oa]|encargad[oa]|profesional|persona|dato)\s+)?(?:aun\s+|todavia\s+)?(?:por\s+(?:designar|definir|determinar|precisar|confirmar|establecer|asignar|nombrar|cubrir)(?:se)?|pendiente\s+de\s+(?:designa|defini|nombra|asigna)\w*)\s*\.?$)(?:\b|$)/;
+// «(cargo por designar)», «[por definir]»: entre paréntesis o comillas dice lo mismo.
+export const sinDato = (t) => typeof t === 'string' && t.trim().length <= 120 && SIN_DATO.test(clave(t).replace(/^[(\[«"'“\s]+|[)\]»"'”\s]+$/g, ''));
 
 /**
  * La IA a veces parte una palabra al copiarla («Puesto de Salud Lic líconga» por «Liclíconga»). Dos palabras del
@@ -246,6 +267,12 @@ export function validar(campo, valor, cita = '') {
     const k = clave(valor);
     const exacto = v.valores.find((x) => clave(x) === k);
     if (exacto !== undefined) return { ok: true, valor: exacto };
+    // «0.5» por la opción «0.50»: Excel guarda el factor sin el cero final. Vale si una sola opción es ese número.
+    if (/^-?\d+(?:[.,]\d+)?$/.test(k)) {
+      const n = aNumero(valor);
+      const mismas = v.valores.filter((x) => /^-?\d+(?:[.,]\d+)?$/.test(clave(x)) && aNumero(x) === n);
+      if (n !== null && mismas.length === 1) return { ok: true, valor: mismas[0] };
+    }
     // "Si" por "Sí", "X" marcado como "x", "(1) Pozo propio" escrito como "Pozo propio"…
     const parecido = v.valores.filter((x) => clave(x).replace(/^\(\w+\)\s*/, '') === k.replace(/^\(\w+\)\s*/, ''));
     if (parecido.length === 1) return { ok: true, valor: parecido[0] };
@@ -336,10 +363,24 @@ export function iguales(a, b) {
   if (typeof a === 'number' || typeof b === 'number') {
     const x = aNumero(a);
     const y = aNumero(b);
-    return x !== null && y !== null && Math.abs(x - y) < 1e-6;
+    if (x !== null && y !== null) return Math.abs(x - y) < 1e-6;
+    // 2 frente a «Dos carriles».
+    return (cantidadEnLetras(a) || cantidadEnLetras(b)) && casiIgual(String(a), String(b));
   }
   return clave(a) === clave(b) || casiIgual(a, b);
 }
+
+const EN_LETRAS = { un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12 };
+const PALABRA_NUMERO = new RegExp(`^\\s*(${Object.keys(EN_LETRAS).join('|')})\\b`, 'i');
+/** «Dos carriles» → «2 carriles»: la cantidad con letras al inicio de un texto sin cifras, en cifras. Si no, igual. */
+export function enCifras(v) {
+  const t = String(v ?? '');
+  if (/\d/.test(t)) return t;
+  const m = PALABRA_NUMERO.exec(sinTildes(t));
+  return m ? `${EN_LETRAS[m[1].toLowerCase()]}${t.slice(m[0].length)}` : t;
+}
+/** ¿Es una cantidad escrita con letras («Dos carriles»), sin cifras? */
+export const cantidadEnLetras = (v) => typeof v === 'string' && enCifras(v) !== v;
 
 /**
  * Textos que dicen lo mismo con otra forma, para no proponer reemplazar una celda por una variante sin
@@ -356,8 +397,10 @@ function casiIgual(a, b) {
       .replace(/-?\d[\d.,]*\d|\d/g, (n) => (/^-?0\d/.test(n) ? n : String(aNumero(n) ?? n)));
   const sinCola = (v) => cifras(v).replace(/[\s.,;:]+$/, '');
   if (sinCola(a) === sinCola(b)) return true;
-  const cifra = (x, y) => {
+  const cifra = (x, y0) => {
     if (!/^-?\d[\d.,\s]*$/.test(String(x).trim())) return false;
+    // «Dos carriles» frente a «2»: una cantidad escrita con letras cuenta como su cifra (solo si no trae cifras).
+    const y = enCifras(y0);
     const nums = String(y).match(/-?\d[\d.,]*\d|\d/g) ?? [];
     const resto = String(y).replace(/-?\d[\d.,]*\d|\d/g, '').replace(/[\s.,;:]/g, '');
     const n = aNumero(x);

@@ -36,6 +36,8 @@ export class GuideTab {
     const f = this.field();
     return f ? (this.fill.byId().get(f.id) ?? null) : null;
   });
+  /** La guía trae documentos de apoyo (en las fichas D1 no: la biblioteca no se muestra). */
+  protected readonly withDocs = computed(() => !!this.guide.guide()?.documentos?.length);
   protected readonly documents = computed(() => {
     const f = this.field();
     return f ? this.guide.documentsFor(f) : [];

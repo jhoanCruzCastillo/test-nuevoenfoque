@@ -113,7 +113,9 @@
             <ul>
               @for (x of m.fuentes; track $index) {
                 <li>
-                  @if (x.url && x.vista) {
+                  @if (x.adjunto) {
+                    <app-source-link [fuente]="own(x)" />
+                  } @else if (x.url && x.vista) {
                     <button type="button" class="src" (click)="openSource(x)" [title]="x.cita ? '«' + x.cita + '»' : 'Abrir documento'">
                       <app-icon name="file-text" />
                       <span class="src-t">{{ x.titulo }}</span>

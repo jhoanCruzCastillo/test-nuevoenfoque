@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
+import { promisify } from 'node:util';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import Busboy from 'busboy';
 import httpProxy from 'http-proxy';
@@ -502,6 +504,8 @@ function rechazoPf(parts, method, archivos) {
     if (parts.length === 2) return method === 'GET' ? null : no('No permitido');
     const tipos = new Set([...archivos.keys()].map((id) => findFile(id)?.plantilla).filter(Boolean));
     if (!tipos.has(decodeURIComponent(parts[2] ?? ''))) return no('No tienes acceso a este tipo de ficha.');
+    // Los documentos de la biblioteca (instructivos, normas, ejemplos) no se entregan: ver conocimiento/propios.mjs.
+    if (parts[3] === 'documentos') return no('Los documentos de referencia de la plataforma no se pueden abrir ni descargar.');
     return method === 'GET' || parts[3] === 'chat' ? null : no('No permitido');
   }
   if (parts[1] === 'files') {
@@ -549,6 +553,8 @@ async function handleApi(req, res, url) {
   if (pfArchivos) {
     const r = rechazoPf(parts, method, pfArchivos);
     if (r) return sendJson(res, r.status, r.body);
+    // Ficha D1: el usuario solo ve y descarga sus propios archivos (conocimiento/propios.mjs).
+    req.soloPropios = true;
   }
 
   if (parts[1] === 'plantillas') return manejarPlantillas(req, res, parts);
@@ -825,6 +831,21 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+// Estáticos de texto comprimidos con gzip si el navegador lo acepta (el JS del editor baja de ~600 KB a ~150 KB).
+// Se comprimen la primera vez y se guardan en memoria mientras el archivo no cambie (un build nuevo los renueva).
+const COMPRIMIBLES = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.map']);
+const gzipAsync = promisify(zlib.gzip);
+const comprimidos = new Map(); // ruta -> { clave, datos }
+
+async function comprimido(target, st) {
+  const clave = `${st.mtimeMs}:${st.size}`;
+  const previo = comprimidos.get(target);
+  if (previo?.clave === clave) return previo.datos;
+  const datos = await gzipAsync(await fsp.readFile(target), { level: 9 });
+  comprimidos.set(target, { clave, datos });
+  return datos;
+}
+
 async function serveStatic(req, res, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, {});
   let rel = decodeURIComponent(url.pathname);
@@ -841,6 +862,19 @@ async function serveStatic(req, res, url) {
   }
   const ext = path.extname(target);
   const hashed = /-[A-Z0-9]{8,}\.(js|css)$/.test(target);
+  if (COMPRIMIBLES.has(ext) && st.size >= 1024 && /\bgzip\b/i.test(String(req.headers['accept-encoding'] ?? ''))) {
+    const datos = await comprimido(target, st).catch(() => null);
+    if (datos) {
+      res.writeHead(200, {
+        'Content-Type': MIME[ext] || 'application/octet-stream',
+        'Content-Encoding': 'gzip',
+        'Content-Length': datos.length,
+        Vary: 'Accept-Encoding',
+        'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
+      });
+      return res.end(req.method === 'HEAD' ? undefined : datos);
+    }
+  }
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Content-Length': st.size,

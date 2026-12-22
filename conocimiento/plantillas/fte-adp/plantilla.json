@@ -153,13 +153,14 @@
       "3.08": "El nivel de exposición (Bajo, Medio, Alto, Muy Alto) son botones de opción: un solo VERDADERO por peligro, en el nivel que corresponde.",
       "3.09": "El nivel de fragilidad y de resiliencia son botones de opción: un solo VERDADERO por fila, en el nivel que corresponde.",
       "5.01": "Las causas directas, las causas indirectas y los efectos se eligen de las listas del formato (texto exacto de la lista). Las causas indirectas van debajo de su causa directa. El sustento es texto libre.",
-      "5.02": "Los medios salen solos de las causas elegidas en 5.01. Lo que se llena son las ACCIONES de cada medio fundamental: su naturaleza (Adquisicion o implementación, de la lista) y su activo (de la lista, texto exacto con sus espacios).",
+      "5.02": "Los medios salen solos de las causas elegidas en 5.01. Lo que se llena son las ACCIONES de cada medio fundamental: su naturaleza (Adquisicion o implementación, de la lista) y su activo (de la lista, texto exacto con sus espacios). Cada acción va en el medio que el documento le asigna. Una tabla de METAS o de costos (naturaleza, activo, cantidad) no dice de qué medio es cada acción: no la uses para este numeral.",
       "5.03": "Cada alternativa tiene un nombre (columna B) y sus acciones, que se eligen de la lista de acciones del formato (texto exacto de la lista, ej. «Adquisición de Modulos demostrativos», «Implementación de pasantías »): la lista es la misma en las dos alternativas. Las filas 99 a 108 son de la alternativa 1 y las 109 a 118 de la alternativa 2 (solo si el documento la desarrolla; si lleva las mismas acciones que la 1, se repiten). Excluyentes, independientes y complementarias van cada una en su columna. Esta parte es descriptiva: las metas y los costos de cada alternativa se llenan en 8.06 y 11.01.",
       "8.06": "Metas físicas, igual en las dos alternativas (alternativa 1: filas 89 a 118; alternativa 2: filas 126 a 155, solo si el documento da sus metas). Una fila por cada META del cuadro de metas físicas (un activo con su cantidad), no por cada acción de 5.02 ni por los títulos de acción («Adquisición de …», «Implementación de …»): si el cuadro trae 7 metas, se llenan 7 filas. Cada fila lleva la naturaleza (Adquisicion o Implementación), el activo (de la lista, texto exacto con sus espacios) y la cantidad de la unidad física (I). La dimensión física (K, en metros) solo se llena si el activo es de infraestructura (almacén, empacadora, vivero, cerco, pediluvio…): no es el área de un módulo ni otra medida. El orden de estas filas es el orden de las acciones en costos y cronogramas: las de «Adquisicion» van a la tabla de infraestructura y equipos, y las de «Implementación» a la de intangibles. CUIDADO: en la lista de activos «Equipo de asistencia técnica» está dos veces y el formato lo trata como infraestructura (lo costea por metros de dimensión, no por cantidad, y su costo queda en 0 si no hay dimensión): para equipos usa el activo específico («Equipo de capacitación», «Kit de análisis de suelo portátil», «Equipos para fumigación»…).",
       "9.01": "Cronograma de la fase de ejecución. Arriba, la duración total en años y meses. Luego, por cada etapa, la fecha de inicio y de término (dd/mm/aaaa) y el órgano responsable. El diagrama de barras de la derecha lo dibuja el formato.",
       "9.02": "Modalidad de ejecución: son casillas. Se escribe VERDADERO solo en la modalidad que corresponde a cada alternativa.",
       "9.03": "Condiciones previas: la casilla de cada condición vale VERDADERO si aplica al proyecto, y al lado va su estado situacional (texto corto).",
-      "9.05": "Fuente de financiamiento: son casillas. Se escribe VERDADERO en la fuente (o fuentes) de cada alternativa.",
+      "9.05": "Fuente de financiamiento: son casillas. Se escribe VERDADERO en la fuente (o fuentes) de cada alternativa. La suele fijar la resolución o el acuerdo que aprueba la inversión («se financie con RECURSOS DETERMINADOS, rubro 07 FONCOMUN»): si no distingue alternativas, vale para la alternativa 1 (la elegida).",
+      "10.01": "La columna «Fuente de información» es el documento de donde sale el dato según el propio texto (el ROF que se cita entre paréntesis, la memoria anual, el registro de visitas, un convenio). No pongas el nombre ni el número del documento que estás leyendo, salvo que sea ese mismo documento el que crea el compromiso.",
       "11.01": "Las filas de acciones las pone el formato con las metas de 8.06 de la misma alternativa. Hay DOS tablas y cada una se numera por separado desde su fila 1: la tabla «Infraestructura» lleva solo las metas de naturaleza «Adquisicion» (su 1.ª fila es la 1.ª meta de «Adquisicion» de 8.06, etc.) y la tabla «Intangibles» solo las de «Implementación» (su 1.ª fila es la 1.ª meta de «Implementación»). Una acción va en una sola tabla; las filas que sobran quedan vacías. De cada acción solo se escribe el COSTO UNITARIO a precios de mercado: el formato lo multiplica por la cantidad de 8.06 (por la dimensión en metros si el activo es de infraestructura). No va el costo total de la acción ni el costo con gastos generales. Gastos generales, utilidad e IGV de cada tabla y los otros costos (gestión del proyecto, expediente técnico, supervisión, liquidación) se escriben como MONTOS en soles, no como porcentajes. La alternativa 2 se llena igual, con sus propias metas y costos.",
       "11.02": "Costos de operación y mantenimiento de cada año (años 1 a 10), sin proyecto y con proyecto, por alternativa. Las filas Personal, Bienes, Servicios y Otros son de MANTENIMIENTO; OPERACIÓN tiene una sola fila (Actividades). Si el documento da un monto ANUAL constante («S/ 48 000 por año», «cada año»), ese mismo monto se escribe en las 10 celdas de la fila (años 1 a 10), no solo en el año 1. Si un documento corrige un monto (fe de erratas), el monto corregido va en todos los años de esa fila y de esa alternativa. El incremental lo calcula el formato.",
       "11.03": "Cronograma de inversión: fecha de inicio, tipo de periodo y número de periodos (máximo 8), y luego el MONTO en soles de cada acción en cada periodo. Las filas son las mismas de 11.01: la tabla «Infraestructura» lleva solo las metas de «Adquisicion» y la tabla «Intangibles» solo las de «Implementación», cada una numerada desde su fila 1; una acción va en UNA sola tabla (no repitas las de «Implementación» en las filas libres de la tabla Infraestructura). Solo se usan las columnas de los periodos que tiene el cronograma (si son 4 semestres, los periodos 1 a 4); en un periodo sin gasto la celda queda VACÍA: no escribas 0 ni guiones. La suma de los periodos de cada acción debe dar su costo de 11.01 con sus gastos generales, utilidad e IGV. Abajo, los otros costos por periodo y el aporte de los beneficiarios.",
@@ -536,6 +537,110 @@
         "ver": "K126",
         "max": 0,
         "texto": "8.06: {valor} meta(s) de la alternativa 2 tienen un activo de infraestructura sin dimensión física (columna K): el formato las costea por la dimensión y su costo queda en 0. Si el activo es «Equipo de asistencia técnica» (está dos veces en la lista y el formato lo toma como infraestructura), elige el activo específico del equipo."
+      },
+      {
+        "id": "falta-R17",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R17",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nivel de gobierno (R17). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R19",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R19",
+          "lleno": true
+        },
+        "texto": "1.01: falta la entidad (R19). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R21",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R21",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nombre de la Unidad Formuladora (R21). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R23",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R23",
+          "lleno": true
+        },
+        "texto": "1.01: falta el responsable de la Unidad Formuladora (R23). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
       }
     ],
     "prosa": [

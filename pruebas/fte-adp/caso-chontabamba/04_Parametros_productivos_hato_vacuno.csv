@@ -1,0 +1,15 @@
+﻿Concepto,Unidad,Sin proyecto,Con proyecto
+Producto pecuario,,Ganado vacuno,Ganado vacuno
+Productores pecuarios,familias,300,300
+Hato total del distrito (referencial),cabezas,3600,4200
+Cabezas por productor,cabezas por productor por año,12,14
+Tasa de natalidad del hato (referencial),%,52%,70%
+Porcentaje de saca a venta,%,16%,22%
+Costo de producción,S/ por cabeza por año,180,215
+Precio de venta en vivo,S/ por cabeza,2300,2300
+Valor bruto de la producción,S/ por año,1324800,2125200
+Costo total,S/ por año,648000,903000
+Valor neto de la producción,S/ por año,676800,1222200
+Valor neto de la producción incremental (beneficio directo),S/ por año,,545400
+Nota,"El formato pide las cabezas por PRODUCTOR (no el hato del distrito) y el porcentaje de SACA (no la natalidad). Valores a precios sociales, constantes en los 10 años. El precio es el mismo sin y con proyecto. No hay productos agrícolas ni forestales.",,
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE ADP (no es un documento oficial),,,

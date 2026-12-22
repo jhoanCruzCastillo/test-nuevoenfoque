@@ -1230,5 +1230,172 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
   igual('la que no cabe dice qué filas van en cada llamada, sin saltar ninguna', [b1.length > 1, b1[0].de, b1.at(-1).a, b1.every((x, i) => i === 0 || x.de === b1[i - 1].a + 1)], [true, 1, 20, true]);
 }
 
+// Un 0 puesto donde el cuadro trae una raya no es un dato (saneamiento, O&M sin proyecto: «– – –»).
+{
+  const { ceroPorRaya } = await import('../../backend/llenado/valores.mjs');
+  igual('0 leído de una raya del cuadro: no es un dato', ceroPorRaya(0, 'Equipos\tmensual\t1\t900\t6\t–\t–\t–'), true);
+  igual('lo mismo con guion y con el 0 como texto', ceroPorRaya('0', 'Mano de obra calificada | personal | - | - | -'), true);
+  igual('un cero escrito en la cita sí es el dato', ceroPorRaya(0, 'Equipos\tmensual\t0\t900\t6\t–\t–\t–'), false);
+  igual('«0.00» también', ceroPorRaya(0, 'Expropiaciones – S/ 0.00'), false);
+  igual('un cero dicho con palabras se respeta', ceroPorRaya(0, 'Conexiones con medidor – ninguna'), false);
+  igual('un valor distinto de 0 no se toca', ceroPorRaya(6, 'Equipos\tmensual\t1\t900\t6\t–\t–\t–'), false);
+  igual('sin raya en la cita no aplica', ceroPorRaya(0, 'Tarifa por conexión nueva: gratuita'), false);
+  igual('un texto no es un cero', ceroPorRaya('No', 'Riesgo – – –'), false);
+  igual('un cero con la cita recortada antes de las rayas: tampoco está escrito', ceroPorRaya(0, 'Mano de obra semicalificada\tpersonal\t2\t1 900\t12'), true);
+  igual('«sin utilidad» dice el cero', ceroPorRaya(0, 'Administración directa, sin utilidad: 14 % de gastos generales sobre 2 400 000'), false);
+  igual('una cita con una sola cifra no basta para dudar', ceroPorRaya(0, 'Conexiones clandestinas detectadas en 2025'), false);
+}
+
+// --- «Cargo por designar», cantidades con letras, renglones repetidos, celdas de un anexo sin prefijo y campos que
+// nombran la alternativa 2 para decir que no la hay.
+{
+  const { enCifras, cantidadEnLetras, iguales } = await import('../../backend/llenado/valores.mjs');
+  const { renglonRepetido } = await import('../../backend/llenado/propuesta.mjs');
+  const { alternativaDeTexto } = await import('../../backend/llenado/alternativas.mjs');
+  igual('«(cargo por designar)» no es un dato', sinDato('(cargo por designar)'), true);
+  igual('«Responsable aún por designar.» tampoco', sinDato('Responsable aún por designar.'), true);
+  igual('«[Por definir]» tampoco', sinDato('[Por definir]'), true);
+  igual('«Pendiente de designación» tampoco', sinDato('Pendiente de designación'), true);
+  igual('un nombre con «por» sí es un dato', sinDato('Ing. Julio César Huamán Llanos'), false);
+  igual('una frase que solo menciona designar sí es un dato', sinDato('Supervisor designado por la entidad'), false);
+  igual('«Dos carriles» en cifras', enCifras('Dos carriles'), '2 carriles');
+  igual('un texto con cifras no se toca', enCifras('Dos tramos de 5.8 km'), 'Dos tramos de 5.8 km');
+  igual('«Dos carriles» es lo mismo que «2»', iguales('Dos carriles', '2'), true);
+  igual('y que el número 2', iguales(2, 'Dos carriles'), true);
+  igual('pero no que 3', iguales('Dos carriles', '3'), false);
+  igual('un texto largo que empieza con una cantidad no es la cifra', iguales('Dos carriles pavimentados con bermas de 1,20 m', '2'), false);
+  igual('«Dos carriles» es cantidad con letras', cantidadEnLetras('Dos carriles'), true);
+  igual('«Doscientos» no', cantidadEnLetras('Doscientos'), false);
+  // Renglón repetido: dos filas libres de una columna de texto (dos campos de texto del mismo numeral y columna).
+  const esq = await esquemaListo(registro.get('fte-adp'));
+  const [f1, f2] = ['S2!AD94', 'S2!AD96'].map((id) => esq.porId.get(id));
+  if (f1 && f2) {
+    const dd = [
+      { campo: 'S2!AD94', valor: 'Vía departamental AY-101 Huanta - Luricocha', cita: 'Vía departamental AY-101 Huanta - Luricocha' },
+      { campo: 'S2!AD95', valor: 'Caminos vecinales a los anexos', cita: 'Caminos vecinales a los anexos' },
+      { campo: 'S2!AD96', valor: 'Vía departamental AY-101 Huanta - Luricocha', cita: 'Vía departamental AY-101 Huanta - Luricocha | 7 km asfaltados' },
+    ];
+    const una = 'Vías\nVía departamental AY-101 Huanta - Luricocha | 7 km asfaltados\nCaminos vecinales a los anexos | 24 km afirmados';
+    igual('el mismo renglón en dos filas: sale la segunda', [...renglonRepetido(esq, dd, una)], [2]);
+    igual('si el documento lo trae dos veces, se quedan las dos', renglonRepetido(esq, dd, `${una}\nVía departamental AY-101 Huanta - Luricocha | otra`).size, 0);
+    igual('sin el texto del documento no se toca', renglonRepetido(esq, dd, null).size, 0);
+  } else igual('la plantilla fte-adp tiene las filas de vías', false, true);
+  // Celdas sin prefijo de un anexo no pedido.
+  const dx = [{ c: 'SOST!C61' }, { c: 'F61' }, { c: 'SOST!I61' }, { c: 'E68' }, { c: 'OM!E19' }];
+  const todas = { has: (id) => ['SOST!F61', 'SOST!E68', 'OM!E68'].includes(id) };
+  const m = hojasPorContexto(dx, todas, true);
+  igual('«F61» entre dos datos de SOST es de SOST', m.get(dx[1]), 'SOST!F61');
+  igual('«E68» entre SOST y OM, que los dos la tienen: no se adivina', m.has(dx[3]), false);
+  igual('sin el modo estricto se queda con el de antes', hojasPorContexto(dx, todas).get(dx[3]), 'SOST!E68');
+  igual('«(solo si no hay alternativa 2)» no es un campo de la alternativa 2', alternativaDeTexto('Sustento técnico de por qué hay una sola alternativa de solución (solo si no hay alternativa 2).'), null);
+  igual('«sin alternativa 2» tampoco', alternativaDeTexto('Proyecto sin alternativa 2'), null);
+  igual('«… · alternativa 2» sí', alternativaDeTexto('Tasa social de descuento · alternativa 2'), 2);
+  igual('«no se plantea una segunda alternativa; metas de la alternativa 1» es de la 1', alternativaDeTexto('No se plantea una segunda alternativa; metas de la alternativa 1'), 1);
+}
+
+// --- «No hay norma técnica…» en la columna «Norma técnica» y el nombre de un archivo como dato.
+{
+  const { niegaLoPedido, esNombreDeArchivo } = await import('../../backend/llenado/propuesta.mjs');
+  const norma = { columna: 'Cumple con los estándares de calidad del Sector · Norma técnica', etiqueta: 'Cumple con los estándares de calidad del Sector · Norma técnica' };
+  igual('«No hay norma técnica específica…» en «Norma técnica»: no se propone', niegaLoPedido(norma, { valor: 'No hay norma técnica específica para estos activos' }), true);
+  igual('«No existe una norma técnica» tampoco', niegaLoPedido(norma, { valor: 'No existe una norma técnica del sector' }), true);
+  igual('el nombre de una norma sí', niegaLoPedido(norma, { valor: 'NTP 209.038 y R.M. 0274-2020-MIDAGRI' }), false);
+  igual('un «No hay» de otra cosa sí', niegaLoPedido(norma, { valor: 'No hay plan operativo de mantenimiento' }), false);
+  igual('un campo que pide describir se respeta', niegaLoPedido({ columna: 'Descripción', etiqueta: 'Descripción' }, { valor: 'No hay descripción del servicio de internet en la zona' }), false);
+  igual('una lista (Sí / No) no entra', niegaLoPedido({ columna: 'Norma técnica', validacion: { tipo: 'lista', valores: ['SI', 'NO'] } }, { valor: 'No hay norma técnica' }), false);
+  const nombres = ['04_Planteamiento_Tecnico_Costos_Cronograma_OyM.docx', '07_Acuerdo_Concejo.pdf'];
+  igual('el nombre del archivo como dato: no se propone', esNombreDeArchivo('04_Planteamiento_Tecnico_Costos_Cronograma_OyM.docx', nombres), true);
+  igual('sin la extensión y con espacios, igual', esNombreDeArchivo('04 Planteamiento Tecnico Costos Cronograma OyM', nombres), true);
+  igual('un documento que el archivo nombra sí es un dato', esNombreDeArchivo('Acuerdo de Concejo N° 045-2026-MDL', nombres), false);
+}
+
+// --- Campos que el formato pide iguales (llenado.mismos).
+{
+  const { mismoDato } = await import('../../backend/llenado/propuesta.mjs');
+  const vias = await esquemaListo(registro.get('fte-mtc-carreteras'));
+  const f = [{ adjunto: 'a', nombre: '06.png', cita: 'Avance por BIMESTRE' }];
+  const uno = new Map([['G238', [{ valor: 'BIMENSUAL', fuentes: f }]]]);
+  mismoDato(vias, uno);
+  igual('la periodicidad del cronograma físico pasa al financiero', uno.get('G226')?.[0]?.valor, 'BIMENSUAL');
+  igual('con una nota que dice de dónde sale', /mismo dato/.test(uno.get('G226')?.[0]?.fuentes[0]?.nota ?? ''), true);
+  const dos = new Map([['G238', [{ valor: 'BIMENSUAL', fuentes: f }]], ['G226', [{ valor: 'MENSUAL', fuentes: f }]]]);
+  mismoDato(vias, dos);
+  igual('si los archivos dan los dos, no se toca', dos.get('G226')[0].valor, 'MENSUAL');
+  const duda = new Map([['G238', [{ valor: 'BIMENSUAL', fuentes: f }, { valor: 'MENSUAL', fuentes: f }]]]);
+  mismoDato(vias, duda);
+  igual('con dos valores en conflicto no se copia', duda.has('G226'), false);
+}
+
+// --- Cuadros leídos a medias, listas corridas y erratas (renglones.mjs), y reglas de descarte de la propuesta.
+{
+  const { completarRenglones, erratasSinUbicar, listasDesdeArriba } = await import('../../backend/llenado/renglones.mjs');
+  const { alinearNumeradas, seguirNombres } = await import('../../backend/llenado/numeradas.mjs');
+  const { niegaLoPedido, cifraEnExplicacion, ceroInventado } = await import('../../backend/llenado/propuesta.mjs');
+  const { validar } = await import('../../backend/llenado/valores.mjs');
+  const san = await esquemaListo(registro.get('fte-saneamiento-urbano'));
+  const adp = await esquemaListo(registro.get('fte-adp'));
+
+  const factor = { validacion: { tipo: 'lista', valores: ['0.80', '0.62', '0.42', '0.50'] } };
+  igual('«0.5» es la opción «0.50»', validar(factor, 0.5).valor, '0.50');
+  igual('un número que no está en la lista no entra', validar(factor, 0.55).ok, false);
+
+  const cuadro = [
+    'Naturaleza\tComponente\tUnidad\tCantidad\tCosto unitario (S/)\tCosto directo (S/)',
+    'Construcción\tColector secundario\tml\t8400\t205.4\t1725360',
+    'Construcción\tEstación de bombeo de aguas residuales\tund\t1\t468000\t468000',
+    'Construcción\tLínea de impulsión de aguas residuales\tml\t780\t298\t232440',
+    'Construcción\tConexiones domiciliarias de alcantarillado\tund\t780\t–\t752700',
+    'Total\t\t\t\t\t3178500',
+  ].join('\n');
+  const fila = (n, linea, vs) => Object.entries(vs).map(([col, valor]) => ({ campo: `INVE!${col}${n}`, valor, cita: cuadro.split('\n')[linea] }));
+  const leido = [
+    ...fila(36, 2, { D: 'Construcción', E: 'Estación de bombeo de aguas residuales', F: 'und', G: 1 }),
+    ...fila(37, 3, { E: 'Línea de impulsión de aguas residuales', H: 298 }),
+    ...fila(38, 4, { E: 'Conexiones domiciliarias de alcantarillado' }),
+  ];
+  const mas = new Map(completarRenglones(san, leido, cuadro).map((d) => [d.campo, d.valor]));
+  igual('completa el costo del renglón leído a medias', mas.get('INVE!H36'), 468000);
+  igual('y su cantidad', mas.get('INVE!G37'), 780);
+  igual('completa el renglón de al lado que se saltó entero', [mas.get('INVE!E35'), mas.get('INVE!H35')], ['Colector secundario', 205.4]);
+  igual('una raya no se completa', mas.has('INVE!H38'), false);
+  igual('la fila del total no entra', [...mas.keys()].some((k) => /39$/.test(k)), false);
+  igual('lo descartado por el análisis no vuelve', completarRenglones(san, leido, cuadro, [{ campo: 'INVE!H36' }]).some((d) => d.campo === 'INVE!H36'), false);
+  igual('una sola fila leída no basta', completarRenglones(san, leido.slice(0, 4), cuadro).length, 0);
+  igual('sin el texto del documento no hace nada', completarRenglones(san, leido, null).length, 0);
+
+  const lista = ['(1) Implementación de Capacidades humanas', '(2) Implementación de Registro de cooperativas'].map((cita, i) => ({ campo: `S5!N${103 + i}`, valor: cita.slice(4), cita }));
+  igual('una lista (1), (2) que empezó más abajo va desde la primera fila', [...listasDesdeArriba(adp, lista).values()], ['S5!N99', 'S5!N100']);
+  igual('si los números no son 1, 2… no se mueve', listasDesdeArriba(adp, lista.map((d) => ({ ...d, cita: d.cita.replace('(1)', '(4)') }))).size, 0);
+
+  const errata = 'Presupuesto, fila del equipo para inseminación artificial (kit).\n   DICE:       costo unitario directo S/ 5 600 por kit\n   DEBE DECIR: costo unitario directo S/ 6 500 por kit';
+  const ajeno = [{ campo: 'S11!M24', valor: 5600, cita: 'Equipo para inseminación artificial (kit)\tS/ por unidad\t12\t5600' }];
+  igual('la errata sin ubicar va al campo que tiene el valor errado', erratasSinUbicar(adp, errata, [], ajeno).map((d) => [d.campo, d.valor]), [['S11!M24', 6500]]);
+  igual('si el valor errado está en dos campos, no se adivina', erratasSinUbicar(adp, errata, [], [...ajeno, { ...ajeno[0], campo: 'S11!M25' }]).length, 0);
+  igual('si la línea habla de otra cosa, tampoco', erratasSinUbicar(adp, errata, [], [{ ...ajeno[0], cita: 'Alquiler de camioneta\t5600' }]).length, 0);
+
+  // 8.03: un archivo trae el cuadro con todas sus columnas; otro nombra los activos en otro orden.
+  const tec = (n, activo, resto = {}) => [['E', activo], ...Object.entries(resto)].map(([col, valor]) => ({ campo: `S8!${col}${n}`, valor, cita: activo }));
+  const propio = [...tec(34, 'Tanque de nitrógeno', { B: 'Capacitación', L: 'Autonomía de 120 días' }), ...tec(35, 'Cercos', { B: 'Capacitación', L: 'Permite 12 potreros' })];
+  const metas = [...tec(34, 'Cercos', { G: 'Cerco eléctrico' }), ...tec(35, 'Motos', { G: 'Motocicletas de 150 cc' }), ...tec(36, 'Tanque de nitrógeno', { G: 'Tanque de 35 litros' })];
+  const alineado = new Map(alinearNumeradas(adp, new Map([['a', propio], ['b', metas]])).get('b').map((d) => [d.campo, d.valor]));
+  igual('la tecnología de cada activo va en la fila de ese activo', [alineado.get('S8!G34'), alineado.get('S8!G35')], ['Tanque de 35 litros', 'Cerco eléctrico']);
+  igual('y un activo que el cuadro no trae va al final', alineado.get('S8!E36'), 'Motos');
+
+  // El cronograma del alcantarillado copiado en el de la PTAR, que no tiene componentes.
+  const nombres = ['Colector secundario', 'Estación de bombeo de aguas residuales'].map((v, i) => ({ campo: `INVE!E${35 + i}`, valor: v, cita: v }));
+  const meses = (fila0) => [[0, 'K', 1400], [0, 'L', 2000], [1, 'L', 0.4], [1, 'M', 0.6]].map(([f, col, valor]) => ({ campo: `INVE!${col}${fila0 + f}`, valor, cita: String(valor) }));
+  const alc = meses(115);
+  const sin = seguirNombres(san, new Map([['a', [...nombres, ...alc, ...meses(125)]]])).get('a') ?? [];
+  igual('el cronograma copiado en un sistema sin componentes no se propone', [sin.some((d) => /12[56]$/.test(d.campo)), sin.filter((d) => /11[56]$/.test(d.campo)).length], [false, 4]);
+
+  igual('«no tiene» en el correo no es un dato', niegaLoPedido({ etiqueta: 'Correo electrónico del representante' }, { valor: 'no tiene' }), true);
+  igual('pero responde «Bermas»', niegaLoPedido({ etiqueta: 'Bermas: situación sin proyecto.' }, { valor: 'No tiene' }), false);
+  igual('«No definido» nunca es un dato', niegaLoPedido({ etiqueta: 'Código de la UP' }, { valor: 'No definido' }), true);
+  igual('una cifra suelta no explica los factores empleados', cifraEnExplicacion({ etiqueta: 'Tratamiento de aguas residuales: factores empleados para elegir la localización' }, { valor: 1070 }), true);
+  igual('en una cantidad sí vale', cifraEnExplicacion({ etiqueta: 'Cantidad de medidores' }, { valor: 1070 }), false);
+  igual('un cero con una cita que no está en el documento no vale', ceroInventado({ valor: 0, cita: 'No se reportan beneficios adicionales por año.' }, 'Tarifa media S/ 26.40\nUsuarios 2 600'), true);
+  igual('si la frase está escrita, sí', ceroInventado({ valor: 0, cita: 'No se reportan beneficios adicionales' }, 'Nota: no se reportan beneficios adicionales.'), false);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

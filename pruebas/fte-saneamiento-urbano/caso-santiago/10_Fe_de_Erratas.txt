@@ -1,0 +1,19 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO URBANO (no es un documento oficial)
+
+GOBIERNO REGIONAL DE ICA - UNIDAD FORMULADORA DE LA GERENCIA REGIONAL DE INFRAESTRUCTURA
+FE DE ERRATAS N° 001-2026
+
+Ica, 7 de diciembre de 2026
+
+Se corrigen los siguientes datos de los documentos del proyecto:
+
+1. Documento 02, Informe de la EPS, hoja «Población», cuadro A, fila «Tasa de crecimiento poblacional anual»:
+   DICE:       2.1 %
+   DEBE DECIR: 1.2 %
+   (se invirtieron los dígitos de la tasa intercensal del INEI)
+
+2. Documento 04, Estudio técnico, cuadro de la sección 4, fila «Horas de bombeo al día», columna «Con proyecto»:
+   DICE:       12
+   DEBE DECIR: 18
+
+Los demás datos de los documentos no cambian.

@@ -1,0 +1,26 @@
+De: Ing. Roxana Pinedo Saavedra <estudios@regionsanmartin.example>
+Para: Equipo formulador
+Fecha: 5 de diciembre de 2026
+Asunto: FE DE ERRATAS - conteo vehicular (02) y presupuesto del tramo 2 (03)
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CARRETERAS (no es un documento oficial)
+
+Estimados:
+
+Al revisar los anexos se encontraron dos errores de digitación. Valen las correcciones siguientes:
+
+1. Conteo vehicular (archivo 02), fila C.Rural (Combi), columna Sábado.
+   DICE:       38 vehículos
+   DEBE DECIR: 388 vehículos
+   (se omitió un dígito; el IMD de 2 255 veh/día del estudio de tráfico ya usa el dato correcto)
+
+2. Presupuesto (archivo 03), hoja «Tramo 2», fila Puente (reparación), columna «Cantidad (dimensión)».
+   DICE:       24 m
+   DEBE DECIR: 42 m
+   (se invirtieron las cifras; el costo de la fila, S/ 1 323 000.00, y los totales del presupuesto ya usan los 42 m)
+
+Los demás datos de los documentos se mantienen.
+
+Saludos,
+Ing. Roxana Pinedo Saavedra
+Responsable de la Unidad Formuladora - Gobierno Regional de San Martín

@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
+import { avisarPf, mensajePf } from '../../../core/embed';
 import { Adjunto } from '../models';
 
 interface ListResponse {
@@ -105,6 +106,36 @@ export class AttachmentsService implements OnDestroy {
       .join(','),
   );
 
+  /**
+   * Origen de ProyectaFácil si ofrece su ventana para elegir archivos (computadora o «Documentos de trabajo»);
+   * vacío = se usa el selector del navegador.
+   */
+  private readonly pfOrigin = signal('');
+  readonly hasPfPicker = computed(() => !!this.pfOrigin());
+
+  private readonly onPfMessage = (e: MessageEvent) => {
+    const m = mensajePf(e);
+    if (m?.tipo === 'selector-archivos') this.pfOrigin.set(e.origin);
+    else if (m?.tipo === 'archivos' && Array.isArray(m.archivos)) this.upload(m.archivos.filter((f) => f instanceof File));
+  };
+
+  constructor() {
+    window.addEventListener('message', this.onPfMessage);
+  }
+
+  /** Pide a ProyectaFácil que abra su ventana; lo elegido llega como mensaje «archivos» y se sube como siempre. */
+  openPfPicker() {
+    avisarPf(
+      {
+        tipo: 'elegir-archivos',
+        extensiones: this.extensions(),
+        maxMb: this.maxMb(),
+        nombres: this.items().map((a) => a.nombre),
+      },
+      this.pfOrigin(),
+    );
+  }
+
   private fileId: string | null = null;
   private poll = 0;
   private nextKey = 0;
@@ -114,6 +145,7 @@ export class AttachmentsService implements OnDestroy {
   }
 
   ngOnDestroy() {
+    window.removeEventListener('message', this.onPfMessage);
     clearTimeout(this.poll);
   }
 

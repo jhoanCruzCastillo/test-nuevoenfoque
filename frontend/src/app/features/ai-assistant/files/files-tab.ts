@@ -107,6 +107,13 @@ export class FilesTab {
     this.over.set(true);
   }
 
+  /** Dentro de ProyectaFácil, el clic abre su ventana (computadora o «Documentos de trabajo»), no el selector. */
+  protected onDropClick(e: Event) {
+    if (!this.files.hasPfPicker()) return;
+    e.preventDefault();
+    this.files.openPfPicker();
+  }
+
   protected onPick(input: HTMLInputElement) {
     if (input.files?.length) this.files.upload(input.files);
     input.value = '';

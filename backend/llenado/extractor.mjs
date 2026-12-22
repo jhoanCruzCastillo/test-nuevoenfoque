@@ -12,7 +12,7 @@
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { conReintentos } from './reintentos.mjs';
 import { filasCorridas, tablaOrdinal } from './propuesta.mjs';
-import { aNumero, clave, codigoSinCita, comoEnDocumento, negativoPorAusencia, notaDudosa, opcionDelTexto, socialSinRespaldo, validar } from './valores.mjs';
+import { aNumero, ceroPorRaya, clave, codigoSinCita, comoEnDocumento, negativoPorAusencia, notaDudosa, opcionDelTexto, socialSinRespaldo, validar } from './valores.mjs';
 
 /** Espera `ms` (antes si se cancela la tarea). */
 const sleep = (ms, signal) =>
@@ -413,21 +413,33 @@ export function repetidosPorSuFila(esquema, datos) {
  * celda, el de después) entre los que la tienen pedida.
  * @returns {Map<object, string>} dato → id del campo con su prefijo
  */
-export function hojasPorContexto(datos, pedidos) {
+export function hojasPorContexto(datos, pedidos, estricto = false) {
   const lista = Array.isArray(datos) ? datos : [];
   const prefijo = (d) => /([A-Z0-9]+)![A-Z]+\d+$/.exec(String(d?.c ?? '').trim().toUpperCase())?.[1] ?? null;
-  const out = new Map();
-  const recorrer = (xs) => {
+  const recorrer = (xs, out, ya = null) => {
     let p = null;
     for (const d of xs) {
       const suyo = prefijo(d);
       if (suyo) p = suyo;
       const id = `${p}!${String(d?.c ?? '').trim().toUpperCase()}`;
-      if (!suyo && p && !out.has(d) && pedidos.has(id)) out.set(d, id);
+      if (!suyo && p && !ya?.has(d) && pedidos.has(id)) out.set(d, id);
     }
+    return out;
   };
-  recorrer(lista);
-  recorrer([...lista].reverse());
+  if (!estricto) {
+    const out = new Map();
+    recorrer(lista, out, out);
+    recorrer([...lista].reverse(), out, out);
+    return out;
+  }
+  // Estricto: el anexo de antes y el de después tienen que ser el mismo (o haber solo uno de los dos).
+  const antes = recorrer(lista, new Map());
+  const despues = recorrer([...lista].reverse(), new Map());
+  const out = new Map();
+  for (const d of lista) {
+    const [a, b] = [antes.get(d), despues.get(d)];
+    if ((a ?? b) && (!a || !b || a === b)) out.set(d, a ?? b);
+  }
   return out;
 }
 
@@ -1260,6 +1272,10 @@ export class Extractor {
     const prefijos = [...new Set([...pedidos].filter((id) => id.includes('!')).map((id) => id.split('!')[0]))];
     // Si la tienen varios, es la del anexo del que viene hablando la respuesta (hojasPorContexto).
     const hojaDe = hojasPorContexto(e.datos, pedidos);
+    // Una celda sin prefijo que no es de ningún bloque pedido ni de la hoja principal («F61» entre «SOST!C61» y
+    // «SOST!I61», cuando la IA añade datos de un anexo que no se le pidió): es del anexo del que viene hablando, si
+    // el dato con prefijo de antes y el de después nombran el mismo.
+    const hojaLibre = hojasPorContexto(e.datos, { has: (id) => esquema.porId.has(id) }, true);
     const campoDe = (c, dato) => {
       const id = String(c ?? '').trim().toUpperCase().replace(/^.*\s(?=[A-Z0-9]+!)/, '');
       const directo = esquema.porId.get(id);
@@ -1271,7 +1287,7 @@ export class Extractor {
       }
       if (id.includes('!')) return directo;
       const conPrefijo = prefijos.map((p) => `${p}!${id}`).filter((x) => pedidos.has(x));
-      return conPrefijo.length === 1 ? esquema.porId.get(conPrefijo[0]) : delContexto ?? directo;
+      return conPrefijo.length === 1 ? esquema.porId.get(conPrefijo[0]) : delContexto ?? directo ?? esquema.porId.get(hojaLibre.get(dato));
     };
     for (let d of repetidosPorSuFila(esquema, e.datos)) {
       const crudo = d;
@@ -1338,6 +1354,10 @@ export class Extractor {
       }
       if (notaDudosa(d.nota) || negativoPorAusencia(r.valor, d.nota)) {
         descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: `no está explícito en el documento (nota: ${String(d.nota).slice(0, 120)})` });
+        continue;
+      }
+      if (ceroPorRaya(r.valor, d.cita)) {
+        descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: 'el documento trae una raya en esa celda del cuadro, no un cero' });
         continue;
       }
       vistos.add(campo.id);

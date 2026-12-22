@@ -1,0 +1,37 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO URBANO (no es un documento oficial)
+
+Caso: ampliación y mejoramiento del agua potable (pozos y bombeo), ampliación del alcantarillado y creación de unidades básicas
+de saneamiento (UBS) en Santiago, La Venta Baja y Santa Dominguita (distrito de Santiago, Ica). Plantilla: fte-saneamiento-urbano
+(hoja principal «Aspectos Generales»). Lo generan generar_caso_santiago.py (documentos) y esperado_caso_santiago.py
+(esperado.json), en la carpeta de arriba.
+
+Qué ejercita que el caso Celendín deja vacío: costa, gobierno regional, EPS, fuente subterránea y sistema por bombeo (captación
+subterránea, estación de bombeo, línea de impulsión, horas de bombeo), bombeo de desagüe, UBS (2.2.5, 3.5.1 D, 3.5.2 D, 3.6.1 D,
+3.7.2 D a F, 4.2.1 D), usuarios industriales, conectados con medición, solo camión cisterna, terreno como componente, operación
+asistida, administración directa (sin utilidad ni IGV), recursos ordinarios y cronogramas por bimestre (7 periodos).
+No interviene el tratamiento de aguas residuales: 2.2.4, 3.5.1 C, 3.5.2 C, 3.6.1 C y lo demás de la PTAR quedan vacíos.
+
+Documentos
+  01 PDF    Resumen ejecutivo: UF (1.1), nombre y objeto (1.3), alternativas (2.5), brecha (2.6), indicadores (4.4) y conclusión.
+  02 XLSX   Informe de la EPS: población y no conectados (2.3), UP y activos (2.2.1 a 2.2.3), gestión (2.2.8) y conexiones (3.2.1).
+  03 PNG    Foto del cuadro de pozos: las fuentes de agua (2.1.4) SOLO están aquí.
+  04 DOCX   Características físicas (2.1.3), área de las UBS (2.2.5), horizonte (3.1), parámetros (3.2.1), oferta (3.3), análisis
+            técnico y metas físicas (3.5).
+  05 PPTX   Peligros y exposición (2.1.5, 2.2.6), vulnerabilidad (2.2.7), problema, causas, medios e involucrados (2.3 a 2.5).
+  06 PDF    Resolución escaneada, sin texto: UEI y su responsable (1.1), modalidad y financiamiento (4.7). SOLO están aquí.
+  07 XLSX   Presupuesto (3.6.1) de la alternativa 1 y, en otra hoja, lo que cambia en la alternativa 2.
+  08 CSV    Cronograma físico (3.6.3) y fechas del financiero (3.6.4), por bimestre.
+  09 PDF    O&M (3.7), beneficio y precios sociales (4.1 a 4.4), sostenibilidad y operador (4.6), riesgos, ambiente y marco lógico.
+  10 TXT    Fe de erratas.
+
+Trampas
+  Conflictos: antigüedad del reservorio (02: 34 años; 05: 29), pago mensual por el agua (02: 26.40; 09: 32.00)
+    y tasa de percolación del sector de las UBS (04: 4 min/cm; 05: 6).
+  Fe de erratas: tasa de crecimiento (2.1 % -> 1.2 %) y horas de bombeo con proyecto (12 -> 18).
+  Sin dato en los documentos: responsable de formular la ficha (no es la responsable de la UF), ingreso familiar de Santa
+    Dominguita, código de las unidades productoras y documento de disponibilidad hídrica del pozo P-3 (en trámite).
+  No deben entrar: un cuarto sistema (la PTAR de Yaurilla es de otra unidad productora y no se interviene), la EPS como unidad
+    ejecutora, utilidad ni IGV (administración directa), los componentes y costos de la alternativa 2 (canal La Achirana), los
+    10 meses de obra como fase de ejecución, las letrinas como UBS existentes.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-saneamiento-urbano/caso-santiago

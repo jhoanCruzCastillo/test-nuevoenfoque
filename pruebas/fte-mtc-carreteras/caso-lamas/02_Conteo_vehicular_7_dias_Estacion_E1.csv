@@ -1,0 +1,16 @@
+﻿# CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CARRETERAS (no es un documento oficial)
+"# Conteo vehicular clasificado – estación E-1 Rumisapa, km 5+200 (tramo 1) – carretera SM-105 – del lunes 12 al domingo 18 de octubre de 2026"
+# Total del día en ambos sentidos (24 horas). Los tipos sin vehículos en la semana no se listan.
+Tipo de vehículo,Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo,Total semana
+Automovil,512,498,505,521,548,612,587,3783
+Station Wagon,204,198,201,207,215,238,226,1489
+Camioneta (Pickup/Panel),628,615,622,634,655,702,671,4527
+C.Rural (Combi),336,328,331,340,352,38,369,2094
+Micro,46,44,45,46,48,54,51,334
+Bus 2E,24,24,24,24,26,28,28,178
+Bus 3E,6,6,6,6,6,8,8,46
+Camión 2E,188,181,184,192,196,152,96,1189
+Camión 3E,84,80,82,86,88,64,38,522
+Camión 4E,12,11,12,13,13,9,5,75
+Semitrayler (T3S3),9,8,9,10,10,6,3,55
+TOTAL,2049,1993,2021,2079,2157,1911,2082,14292

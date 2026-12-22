@@ -465,6 +465,7 @@ export class Adjuntos {
       .filter((a) => a.estado === 'listo')
       .flatMap((a) => [
         {
+          id: a.id,
           nombre: a.nombre,
           clase: a.clase,
           mime: a.pdf && a.lectura !== 'texto' ? 'application/pdf' : (TIPOS[a.ext]?.mime ?? 'application/octet-stream'),

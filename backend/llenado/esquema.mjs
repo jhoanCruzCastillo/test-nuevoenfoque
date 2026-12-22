@@ -95,6 +95,8 @@ export class Esquema {
     this.pistas = op.pistas ?? {};
     /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */
     this.periodos = (op.periodos ?? []).filter((p) => p?.tipo && p.numero && p.max);
+    // Campos que el formato pide iguales («periodicidad del cronograma físico: la misma del financiero»): grupos de ids.
+    this.mismos = (op.mismos ?? []).filter((g) => Array.isArray(g) && g.length >= 2);
     /** Totales que se cuadran contra los documentos (ver "controles" arriba). */
     this.controles = (op.controles ?? []).filter((k) => k?.id && k.hoja && k.celda && k.bloque);
     const omitir = op.omitir ?? [];

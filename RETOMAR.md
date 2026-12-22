@@ -866,3 +866,27 @@ comprobado (p. ej. Manchay: «AMPLIACIÓN» frente a terreno nuevo); se muestra 
   `hallazgo.archivos`; en pantalla, caja «En la ficha» (botones que llevan a la celda) y «En tus archivos»
   (abre el archivo). Los hallazgos van siempre al final de la lista.
 - Probado en una instancia temporal (:5198) con Manchay: I5 y `01_Resumen_Ejecutivo…pdf`.
+
+## Plantillas nuevas (agro, carreteras, saneamiento) y «solo mis archivos» en D1 (2026-12-14)
+**Solo archivos propios.** En una sesión que entra desde ProyectaFácil (`req.soloPropios`, server.mjs) la biblioteca no
+se lista, no se abre ni se descarga (`/api/plantillas/:id/documentos/…` → 403). El chat cita solo archivos del usuario que
+la respuesta nombra (`backend/conocimiento/propios.mjs`) y el análisis va sin fuentes de la biblioteca. El NE suelto con
+código de acceso sigue igual. La Guía sí muestra el texto «Qué dice el instructivo».
+
+**Casos de prueba** (`pruebas/<plantilla>/caso-*`, dos por plantilla): carreteras Namora y Lamas; agro Luricocha y
+Chontabamba; saneamiento Celendín y Santiago. Se miden con `node pruebas/llenado/evaluar.mjs <caso> [--proyecto id]`.
+
+**Reglas generales nuevas** (todas en `pruebas/unidad/propuesta.mjs`; se aplican al armar la propuesta, así que sirven
+también para análisis ya guardados, sin IA):
+- `llenado/renglones.mjs`: completa celdas de un renglón leído a medias con el texto del documento (dos filas seguidas
+  ancladas como mínimo); una lista (1), (2)… que empezó más abajo va desde la primera fila; una errata «DICE / DEBE DECIR»
+  sin ubicar va al único campo con el valor errado.
+- `numeradas.mjs`: las listas sin número (8.03, 4.03, 10.02 de agro) ponen el mismo elemento en la misma fila en todos los
+  archivos; manda el que trae el cuadro con más columnas y una mención de paso no abre fila (sale un aviso). Un cronograma
+  copiado en el sistema hermano que no tiene componentes no se propone.
+- `valores.mjs`: «0.5» vale por la opción «0.50» (Excel quita el cero final; antes el factor se perdía sin aviso);
+  «Dos carriles» = 2; «(cargo por designar)» no es un dato; una raya no es un 0.
+- `propuesta.mjs`: no se proponen «No hay norma técnica…» en «Norma técnica», «no tiene» en un correo o código, una cifra
+  suelta en un campo que pide una explicación, un 0 cuya cita no está en el documento, ni el nombre del archivo como dato.
+- `alternativas.mjs`: «(solo si no hay alternativa 2)» no convierte al campo en uno de la alternativa 2.
+- Plantillas: `llenado.mismos` (campos que el formato pide iguales) y reglas `falta-<celda>` de la institucionalidad.

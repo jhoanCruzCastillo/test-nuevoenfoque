@@ -1,0 +1,27 @@
+De: Ing. Hilda Rosario Camavilca Ruffner <formulacion@regionpasco.example>
+Para: Equipo formulador
+Fecha: 26 de noviembre de 2026
+Asunto: FE DE ERRATAS - presupuesto (archivo 03) e informe de la Agencia Agraria (archivo 02)
+
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE ADP (no es un documento oficial)
+
+Estimados:
+
+Al revisar el expediente se encontraron dos errores de digitación. Valen las correcciones siguientes:
+
+1. Presupuesto de inversión (archivo 03, hoja «Presupuesto»), fila del equipo para inseminación artificial (kit).
+   DICE:       costo unitario directo S/ 5 600 por kit
+   DEBE DECIR: costo unitario directo S/ 6 500 por kit
+   (el costo directo de la fila, S/ 78 000 por los 12 kits, y todos los totales ya están calculados con el
+   valor correcto: no cambian)
+
+2. Informe N° 027-2026-GRP/DRA-AAO (archivo 02), cuadro de producción del servicio en los últimos cinco años.
+   DICE:       año 2023, 84 productores asistidos
+   DEBE DECIR: año 2023, 48 productores asistidos
+   (se invirtieron los dígitos; los demás años no cambian)
+
+Los demás datos de los documentos se mantienen.
+
+Saludos,
+Ing. Hilda Rosario Camavilca Ruffner
+Responsable de la Unidad Formuladora - Gobierno Regional de Pasco

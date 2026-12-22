@@ -10,8 +10,16 @@ const ALT = /\balternativa\s*(?:n[°º.]?\s*)?(\d)(?!\d)|\balt\.?\s*(\d)(?!\d)|\
 const COMUN = /\b(ambas|las\s+dos|dos|todas\s+las)\s+alternativas\b|\biguales?\s+para\s+(?:las\s+)?(?:dos|ambas|todas)\b/;
 const numero = (m) => (m ? Number(m[1] ?? m[2] ?? (m[3] === 'segunda' ? 2 : 3)) : null);
 
+// «(solo si no hay alternativa 2)», «sin alternativa 2», «no se plantea una segunda alternativa»: el texto nombra la
+// alternativa para decir que NO la hay. No es un campo ni una línea de esa alternativa (el sustento de por qué hay
+// una sola alternativa se perdía justo cuando los archivos decían que había una sola).
+const NO_HAY_ALT =
+  /\b(?:no\s+(?:hay|existe|se\s+(?:plantea|propone|considera|formula|tiene)|tiene|cuenta\s+con)|sin|en\s+ausencia\s+de|a\s+falta\s+de)\s+(?:una\s+|la\s+|otra\s+)?(?:alternativa\s*(?:n[°º.]?\s*)?\d(?!\d)|alt\.?\s*\d(?!\d)|(?:segunda|tercera)\s+alternativa)/g;
+/** El texto (ya pasado por `clave`) sin las alternativas que nombra solo para decir que no las hay. */
+export const sinAlternativaNegada = (k) => String(k ?? '').replace(NO_HAY_ALT, ' ');
+
 /** Primera alternativa que nombra un texto (2 en «Metas de la alternativa 2 (el resto igual a la alternativa 1)»). */
-export const alternativaDeTexto = (t) => numero(ALT.exec(clave(t ?? '')));
+export const alternativaDeTexto = (t) => numero(ALT.exec(sinAlternativaNegada(clave(t ?? ''))));
 
 const gemelos = new WeakMap(); // esquema → títulos de numeral que tienen un gemelo «(Alternativa N)»
 function titulosConGemelo(esquema) {

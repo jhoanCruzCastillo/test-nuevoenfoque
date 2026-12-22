@@ -16,7 +16,8 @@ import { AttachmentsService } from '../files/attachments.service';
 import { FilePreviewService, canPreview } from '../files/file-preview.service';
 import { GuideService } from '../guide.service';
 import { SourceViewerService } from '../files/source-viewer';
-import { AdjuntoRef, Fuente } from '../models';
+import { SourceLink } from '../fill/source-link';
+import { AdjuntoRef, Fuente, FuenteDato } from '../models';
 import { AnalysisCard } from './analysis-card';
 import { ChatSession } from './chat-session';
 
@@ -41,7 +42,7 @@ const ICONS: Record<AdjuntoRef['clase'], IconName> = {
 @Component({
   selector: 'app-chat-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, AnalysisCard, DotSphere],
+  imports: [Icon, AnalysisCard, DotSphere, SourceLink],
   templateUrl: './chat-tab.html',
   styleUrl: './chat-tab.css',
 })
@@ -66,6 +67,11 @@ export class ChatTab {
       const el = this.list()?.nativeElement;
       if (el) queueMicrotask(() => (el.scrollTop = el.scrollHeight));
     });
+  }
+
+  /** Fuente que es un archivo del usuario: se abre (o se descarga) como cualquier otro dato de sus archivos. */
+  protected own(x: Fuente): FuenteDato {
+    return { adjunto: x.adjunto ?? '', nombre: x.titulo, pagina: x.pagina ?? null, cita: x.cita ?? '', nota: null };
   }
 
   /** Abre el documento consultado en la ventanita, en su página y con la frase resaltada. */

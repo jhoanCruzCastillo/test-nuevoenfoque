@@ -22,6 +22,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { readJsonBody, sendJson } from '../http.mjs';
 import { guiar, llevaGuia, observacionesDe, ordenar } from '../llenado/analisis.mjs';
+import { sinBiblioteca } from '../conocimiento/propios.mjs';
 import { proponerAjuste } from '../llenado/ajuste.mjs';
 import { revisarFicha } from '../llenado/revision.mjs';
 import { esquemaListo } from '../llenado/tipos.mjs';
@@ -167,7 +168,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     };
   }
 
-  async function estado(res, idExcel) {
+  async function estado(res, idExcel, soloPropios = false) {
     const plantilla = plantillaDe(idExcel);
     if (!plantilla) return sendJson(res, 409, { error: 'No se reconoció el tipo de ficha de este Excel' });
     const t = trabajos.get(idExcel);
@@ -180,7 +181,8 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         r.error = t.error;
         trabajos.delete(idExcel);
       }
-      return sendJson(res, 200, r);
+      // Ficha D1: sin los documentos de la biblioteca que acompañan a las guías (conocimiento/propios.mjs).
+      return sendJson(res, 200, soloPropios ? sinBiblioteca(r) : r);
     } catch (e) {
       console.warn('[analisis]', e.message);
       return sendJson(res, 500, { error: 'No se pudo leer la ficha para analizarla' });
@@ -397,7 +399,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
 
   /** @param {string[]} parts ['api', 'files', id, 'llenado', 'analisis', …] */
   return async function manejar(req, res, parts, idExcel) {
-    if (parts.length === 5 && req.method === 'GET') return estado(res, idExcel);
+    if (parts.length === 5 && req.method === 'GET') return estado(res, idExcel, req.soloPropios === true);
     if (parts.length === 5 && req.method === 'POST') return iniciar(req, res, idExcel);
     if (parts.length === 6 && parts[5] === 'descartar' && req.method === 'POST') return descartar(req, res, idExcel);
     if (parts.length === 6 && parts[5] === 'marcar' && req.method === 'POST') return marcar(req, res, idExcel);

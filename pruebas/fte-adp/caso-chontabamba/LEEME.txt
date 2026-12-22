@@ -1,0 +1,131 @@
+CASO DE PRUEBA - DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE ADP (no es un documento oficial)
+
+Caso: Ganado vacuno - Chontabamba (gobierno regional, Oxapampa, Pasco). Cadena productiva PECUARIA, 300 productores
+      en 6 centros poblados, naturaleza MEJORAMIENTO, ALTERNATIVA ÚNICA, administración directa.
+Plantilla: FTE Apoyo al Desarrollo Productivo Agropecuario (fte-adp). Sube los 8 archivos de esta carpeta (no este
+           LEEME ni esperado.json) a una ficha nueva de ese formato.
+Es el segundo caso de la plantilla. Frente a Palto - Luricocha cambia: gobierno regional (la UP es una agencia agraria
+de la Dirección Regional de Agricultura), tipo PECUARIO (hoja Pecuaria), 3 causas directas, una sola alternativa,
+activos de infraestructura con dimensión física, administración directa con utilidad 0, recursos ordinarios, aporte de
+los beneficiarios, cronograma en 6 trimestres, fase de ejecución de 1 año y 6 meses, factores de corrección de la selva.
+
+Archivos:
+  01 DOCX            Informe técnico de formulación: datos generales, localización (área de estudio y de influencia),
+                     población, problema y causas, medios y acciones, alternativa única, horizonte, servicio y
+                     supuestos de la brecha, resumen de la evaluación social y marco lógico.
+  02 PDF con texto   Informe de la Agencia Agraria: suelos, clima, accesibilidad, servicios, recursos, vías, peligros
+                     y unidad productora (nombre, sede, procesos, activos, plan operativo, mantenimiento, producción).
+  03 XLSX            Metas físicas, presupuesto, Anexo 02, cronograma financiero, cronograma físico, plan de
+                     implementación, O&M y composición del costo a precios sociales (8 hojas).
+  04 CSV             Parámetros productivos del hato sin y con proyecto (hoja Pecuaria).
+  05 PPTX            Taller: matriz de involucrados, oferta optimizada, tamaño, localización, tecnologías, resumen de
+                     la alternativa técnica, condiciones previas y riesgos.
+  06 JPG             Foto del papelote de exposición (3.08) y vulnerabilidad (3.09) de la UP: SOLO está en la imagen.
+  07 PDF ESCANEADO   Resolución regional (modalidad de ejecución y fuente de financiamiento) y acta de compromisos
+                     (operador, sostenibilidad, aporte de los beneficiarios y representante). Sin capa de texto.
+  08 TXT             Fe de erratas: costo unitario del kit de inseminación (03) y productores asistidos en 2023 (02).
+
+Qué debería llenar (resumen):
+  - Datos generales: GOBIERNO REGIONAL, Gobierno Regional de Pasco, Gerencia Regional de Desarrollo Económico, Ing. Hilda Rosario Camavilca Ruffner; tipología
+    agropecuaria; cadena Ganado vacuno; tipo PECUARIO; contribución al cierre de brecha 240.
+  - Área de estudio: 7 localizaciones (los 6 centros poblados de Chontabamba y la ciudad de Oxapampa, sede de la UP);
+    área de influencia: solo los 6 centros poblados. 3 suelos, clima sin temperatura, accesibilidad, 2 servicios,
+    3 recursos, 3 vías; 7 peligros (5 con antecedentes).
+  - Unidad productora: Dirección Regional de Agricultura / Pasco / AGENCIA AGRARIA OXAPAMPA (la 4.ª parte del nombre queda vacía); 1 localización
+    SIN coordenadas; 3 procesos; 5 activos; plan operativo aprobado (botón Sí y documento); mantenimiento de los
+    activos 2 y 4 (con tipo, restricciones y órgano); productores asistidos 2021-2025; exposición y vulnerabilidad (06).
+  - Involucrados: población afectada (1 260 habitantes), población del distrito y 6 agentes (uno, oponente).
+  - Problema-objetivo: 3 causas directas con sustento y 6 indirectas, 1 efecto directo y 1 indirecto, 10 acciones en
+    6 medios (los medios 3 y 4 sin acciones), 1 alternativa con 2 acciones excluyentes, 2 independientes y 6 complementarias.
+  - Horizonte: 2 años de ejecución (18 meses redondeados) y 10 de funcionamiento.
+  - Brecha: definición del servicio, supuestos, capacidad actual 54 y optimizada 60.
+  - Análisis técnico: tamaño, localización, 4 tecnologías, medidas de riesgo, resumen de la alternativa y 10 metas
+    (7 de adquisición y 3 de implementación; cercos y pediluvios con dimensión física en metros).
+  - No se juzgan: «No aplica» como órgano responsable de las etapas de selección (el plan 03 lo dice así) ni las filas 38 a
+    43 de 8.03 con los 6 activos cuya tecnología solo está en las metas (03).
+  - Gestión: duración 1 año y 6 meses; plan de implementación con 13 actividades (10 no aplican); administración
+    directa; 2 condiciones previas; operador de O&M y fuente de financiamiento (escaneado 07).
+  - Sostenibilidad: 4 ítems de capacidad institucional (07) y 4 riesgos (05).
+  - Costos: costo unitario directo de las 10 metas, indirectos por bloque (utilidad 0) y otros costos; O&M sin y con
+    proyecto (10 años); cronograma de inversión y de metas físicas (6 trimestres); aporte de los beneficiarios.
+  - Evaluación social: composición del costo de cada acción y de la O&M, con los factores de la selva
+    (0.82 / 0.61 / 0.50 / 0.626); hoja Pecuaria (sin y con proyecto). Los beneficios directos de los años 1 a 10
+    (545 400) los calcula la ficha.
+  - Marco lógico (medio y supuesto del fin; indicador, medio y supuesto del propósito; indicador y medio de los 6
+    componentes con acciones y su supuesto común; medio y supuesto de las acciones), Anexo 01 (un registro, sin
+    correo) y Anexo 02 (4 componentes de costo, indirectos y otros costos).
+
+Conflictos puestos a propósito (deben salir como conflicto, con las dos opciones):
+  1. Humedad relativa: 86 % en el informe 02 (SENAMHI) vs 78 % en el informe 01 (estación municipal).
+  2. Población del distrito: 3 482 habitantes en el informe 01 (Censo INEI 2017) vs 3 910 en el informe 02
+     (padrón municipal 2025).
+  3. Costo del último mantenimiento de las motos: S/ 1 350 en el informe 02 vs S/ 1 530 en el taller 05.
+
+Fe de erratas (vale la corrección, no es conflicto):
+  - Costo unitario del kit de inseminación: S/ 6 500 (el presupuesto 03 dice 5 600; el total de la fila,
+    78 000, ya está bien).
+  - Productores asistidos en 2023 (año -3): 48 (el informe 02 dice 84).
+
+Datos que ningún documento trae (las celdas quedan vacías):
+  - Temperatura promedio anual (el sensor estuvo averiado). Los 6 °C del friaje son una mínima, no el promedio.
+  - Coordenadas geográficas de la sede de la UP.
+  - Correo electrónico del representante de los beneficiarios (no tiene).
+
+Trampas:
+  - Contribución al cierre de brecha = 240 (lo incremental), no los 300 productores atendidos, ni los 1 260 habitantes,
+    ni las 3 600 cabezas.
+  - La ciudad de Oxapampa (sede de la UP) va en el área de estudio y en la localización de la UP, NO en el área de
+    influencia: allí no hay beneficiarios.
+  - Son 3 causas directas: la de post producción se menciona como descartada y no va; la 4.ª fila de causas y los
+    medios 3 y 4 quedan vacíos. Hay un solo efecto indirecto.
+  - Alternativa única: la «monta natural con reproductores mejorados» se menciona como descartada y NO es la alternativa 2.
+    Todo lo de la alternativa 2 queda vacío (acciones, metas, costos, O&M, cronogramas, plan, casillas).
+  - Horizonte: 2 años de ejecución (no 1 ni 18); en Gestión la duración es 1 año y 6 meses.
+  - Cercos y pediluvios son infraestructura: la cantidad es 6 estructuras y la dimensión 7 200 y 18 metros; el costo
+    unitario es por METRO (28 y 1 500), no por estructura ni el total de la fila.
+  - Costo unitario DIRECTO en los costos (módulos: 105 000); el cronograma lleva el costo con indirectos
+    (661 500 para los módulos).
+  - Utilidad = 0 en los dos bloques (administración directa). Debe ESCRIBIRSE el 0: el formato no suma los costos
+    indirectos (ni el total) si la celda de utilidad queda vacía.
+  - En el plan de implementación, los procesos de selección del expediente técnico y de la supervisión dicen
+    «No aplica»: esas 10 filas quedan vacías (no se escribe «No aplica» ni se inventan fechas).
+  - Inicio del cronograma de inversión = 01/01/2027 (trimestre 1: expediente técnico), no el 24/05/2027 (inicio de la
+    ejecución contractual). Inicio de operaciones = 01/07/2028.
+  - Hoja Pecuaria: cabezas por PRODUCTOR (12 y 14), no el hato del distrito (3 600 y 4 200); porcentaje de SACA
+    (16 % y 22 %), no la natalidad (52 % y 70 %). Las hojas Agricola y Forestal quedan vacías.
+  - Factores de corrección de la SELVA (0.82 / 0.61 / 0.50) y gasolina de 90 (0.626), no los de la sierra
+    (0.79 / 0.60 / 0.42) ni el del diésel (0.735), aunque el departamento sea Pasco.
+  - El Anexo 01 admite UN registro: el presidente de la asociación (Rigoberto Schuler Camavilca), no los testigos del acta.
+  - La resolución dice que NO se usan recursos determinados ni crédito: solo se marca «Recursos ordinarios».
+  - El activo 5 de la UP (almacén) no tiene fila de mantenimiento: el formato solo trae 4. Los activos 1 y 3 no
+    recibieron mantenimiento: sus filas quedan vacías y las demás no se corren.
+  - Las UIT (1.5 UIT por productor, 675 UIT de tope) son reglas de control, no datos de celdas.
+
+Controles (totales que calcula la ficha):
+  infraestructura y equipos S/ 1,127,700.00; intangibles S/ 1,437,360.00; otros costos S/ 134,940.00;
+  costo total S/ 2,700,000.00; cronograma de inversión = S/ 2,700,000.00; VAN social S/ 1 029 325 (TIR 17.37 %).
+  No hay controles de la alternativa 2 (no existe).
+  SIN COMPROBAR: los totales con fórmula (costos, cronograma, beneficios, VAN, TIR) salen de reproducir en este
+  generador las fórmulas del formato, igual que en el caso Luricocha; NO se comprobaron llenando la ficha en blanco
+  y recalculándola. Por eso esperado.json trae «final» vacío y esos valores en «final_sin_verificar» (evaluar.mjs
+  no lee esa clave): pasarlos a «final» cuando se hayan comprobado con una ficha recalculada.
+
+Reglas propias del formato que el caso respeta o deja a la vista:
+  - En 8.06 el activo «motos» va en minúscula (en 3.05 es «Motos») y su factor es «Vehiculos».
+  - El aporte de los beneficiarios se espera en la celda del campo de la plantilla (S11!H584); en el formato la
+    fórmula «Financiado con fondos públicos» (F586) lee F584, que es otra celda.
+  - Los beneficios directos de 12.01 no se escriben: la ficha los trae de la hoja Pecuaria.
+  - El formato repite en los 10 años el O&M incremental del año 1 (por eso el caso usa montos anuales constantes).
+
+Verificación del caso:
+  costo directo 2 430 000 + indirectos 135 060 + otros 134 940 = total 2 700 000 (490.9 UIT; tope 675 UIT = 3 712 500)
+  estructura 90.00 % / 5.00 % / 5.00 % (regla 90/5/5)
+  módulos demostrativos con sus indirectos 661 500 = 24.5 % del costo total (máximo 30 %); 6 módulos en 6 centros poblados (mínimo por CP: 42 productores)
+  costo directo por productor 8 100 = 1.47 UIT (referencia 1.5 UIT = 8 250)
+  infraestructura y equipos 1 074 000 + 53 700 = 1 127 700; intangibles 1 356 000 + 81 360 = 1 437 360
+  cercos: 7 200 m x S/ 28 = 201 600; pediluvios: 18 m x S/ 1 500 = 27 000 (el formato multiplica por la dimensión, no por la cantidad)
+  cronograma financiero por trimestre: 52 440, 591 143, 693 071, 620 702, 382 562, 360 082 = 2 700 000
+  aporte de los beneficiarios 54 000; financiado con fondos públicos 2 646 000
+  VNP sin proyecto 676 800; con proyecto 1 222 200; beneficio incremental anual 545 400
+  inversión a precios sociales 2 237 988; O&M incremental 70 000 a precios de mercado y 58 474 a precios sociales por año; VAN (8 %) 1 029 325; TIR 17.37 %
+  horizonte: 18 meses de ejecución (se redondea a 2 años) + 10 de funcionamiento = 12

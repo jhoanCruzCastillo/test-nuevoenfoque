@@ -1,6 +1,7 @@
 <label
   class="drop"
   [class.over]="over()"
+  (click)="onDropClick($event)"
   (dragover)="onDragOver($event)"
   (dragleave)="over.set(false)"
   (drop)="onDrop($event)"
@@ -11,6 +12,9 @@
   <span class="hint"
     >PDF, imágenes, Excel, Word, texto · hasta {{ files.maxMb() }} MB cada uno</span
   >
+  @if (files.hasPfPicker()) {
+    <span class="hint">De tu computadora o de tus documentos de trabajo</span>
+  }
 </label>
 
 @if (files.analyzing()) {

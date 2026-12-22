@@ -126,7 +126,7 @@ function paraIa(m: Mensaje): string {
 function uniqueSources(fuentes: Fuente[]): Fuente[] {
   const vistos = new Set<string>();
   return fuentes.filter((x) => {
-    const k = `${x.titulo}|${x.pagina ?? ''}|${x.cita ?? ''}`;
+    const k = `${x.adjunto ?? ''}|${x.titulo}|${x.pagina ?? ''}|${x.cita ?? ''}`;
     return !vistos.has(k) && vistos.add(k);
   });
 }

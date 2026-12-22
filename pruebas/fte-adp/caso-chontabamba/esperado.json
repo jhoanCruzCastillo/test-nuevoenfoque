@@ -1,0 +1,4244 @@
+{
+ "plantilla": "fte-adp",
+ "caso": "Ganado vacuno - Chontabamba (gobierno regional, Oxapampa, Pasco)",
+ "celdas": {
+  "R17": "GOBIERNO REGIONAL",
+  "R19": {
+   "~": "Gobierno Regional de Pasco"
+  },
+  "R21": {
+   "~": "Desarrollo Económico"
+  },
+  "R23": {
+   "~": "Camavilca"
+  },
+  "G37": "APOYO AL DESARROLLO PRODUCTIVO AGROPECUARIO",
+  "P44": [
+   "Ganado vacuno",
+   {
+    "~": "vacuno"
+   }
+  ],
+  "M57": "PECUARIO",
+  "M59": 240,
+  "S2!C19": "Pasco",
+  "S2!G19": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K19": "Chontabamba",
+  "S2!O19": [
+   "Chontabamba",
+   "Chontabamba"
+  ],
+  "S2!C20": "Pasco",
+  "S2!G20": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K20": "Chontabamba",
+  "S2!O20": [
+   "Nueva Berna",
+   "Nueva Berna"
+  ],
+  "S2!C21": "Pasco",
+  "S2!G21": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K21": "Chontabamba",
+  "S2!O21": [
+   "La Florida",
+   "La Florida"
+  ],
+  "S2!C22": "Pasco",
+  "S2!G22": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K22": "Chontabamba",
+  "S2!O22": [
+   "Gramazu",
+   "Gramazú"
+  ],
+  "S2!C23": "Pasco",
+  "S2!G23": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K23": "Chontabamba",
+  "S2!O23": [
+   "Pampa Hermosa",
+   "Pampa Hermosa"
+  ],
+  "S2!C24": "Pasco",
+  "S2!G24": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K24": "Chontabamba",
+  "S2!O24": [
+   "Marquizo",
+   "Marquizo"
+  ],
+  "S2!C44": "Pasco",
+  "S2!G44": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K44": "Chontabamba",
+  "S2!O44": [
+   "Chontabamba",
+   "Chontabamba"
+  ],
+  "S2!C45": "Pasco",
+  "S2!G45": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K45": "Chontabamba",
+  "S2!O45": [
+   "Nueva Berna",
+   "Nueva Berna"
+  ],
+  "S2!C46": "Pasco",
+  "S2!G46": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K46": "Chontabamba",
+  "S2!O46": [
+   "La Florida",
+   "La Florida"
+  ],
+  "S2!C47": "Pasco",
+  "S2!G47": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K47": "Chontabamba",
+  "S2!O47": [
+   "Gramazu",
+   "Gramazú"
+  ],
+  "S2!C48": "Pasco",
+  "S2!G48": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K48": "Chontabamba",
+  "S2!O48": [
+   "Pampa Hermosa",
+   "Pampa Hermosa"
+  ],
+  "S2!C49": "Pasco",
+  "S2!G49": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K49": "Chontabamba",
+  "S2!O49": [
+   "Marquizo",
+   "Marquizo"
+  ],
+  "S2!C25": "Pasco",
+  "S2!G25": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S2!K25": "Oxapampa",
+  "S2!O25": "Oxapampa",
+  "S2!G71": [
+   {
+    "~": "Catastro"
+   },
+   {
+    "~": "Sentinel"
+   }
+  ],
+  "S2!G114": [
+   {
+    "~": "ZEE"
+   },
+   {
+    "~": "IIAP"
+   }
+  ],
+  "S2!B79": "Suelos franco arcillosos",
+  "S2!E79": 14400000,
+  "S2!H79": {
+   "~": "Laderas de Chontabamba, Nueva Berna y La Florida"
+  },
+  "S2!S79": [
+   {
+    "~": "ZEE Oxapampa"
+   },
+   {
+    "~": "calicatas"
+   }
+  ],
+  "S2!B80": "Suelos arcillosos limosos",
+  "S2!E80": 7200000,
+  "S2!H80": {
+   "~": "Terrazas bajas de Gramazú y Marquizo"
+  },
+  "S2!S80": [
+   {
+    "~": "ZEE Oxapampa"
+   },
+   {
+    "~": "calicatas"
+   }
+  ],
+  "S2!B81": "Suelos franco arenosos",
+  "S2!E81": 2400000,
+  "S2!H81": {
+   "~": "Terraza alta de Pampa Hermosa"
+  },
+  "S2!S81": [
+   {
+    "~": "ZEE Oxapampa"
+   },
+   {
+    "~": "calicatas"
+   }
+  ],
+  "S2!B85": 1820,
+  "S2!L85": 1480,
+  "S2!P85": {
+   "~": "SENAMHI"
+  },
+  "S2!B88": [
+   {
+    "~": "PE-5N"
+   },
+   {
+    "~": "PA-106"
+   },
+   {
+    "~": "feria ganadera"
+   }
+  ],
+  "S2!B94": [
+   {
+    "~": "Energía eléctrica"
+   },
+   {
+    "~": "Energía"
+   }
+  ],
+  "S2!H94": {
+   "~": "Electrocentro"
+  },
+  "S2!B95": [
+   {
+    "~": "Telefonía e internet"
+   },
+   {
+    "~": "Telefonía"
+   }
+  ],
+  "S2!H95": {
+   "~": "4G"
+  },
+  "S2!P94": {
+   "~": "Pastos"
+  },
+  "S2!V94": [
+   {
+    "~": "brachiaria"
+   },
+   {
+    "~": "1.5 cabezas"
+   }
+  ],
+  "S2!P95": {
+   "~": "Agua"
+  },
+  "S2!V95": [
+   {
+    "~": "bebederos"
+   }
+  ],
+  "S2!P96": {
+   "~": "Mano de obra"
+  },
+  "S2!V96": [
+   {
+    "~": "jornal"
+   }
+  ],
+  "S2!AD94": {
+   "~": "PE-5N"
+  },
+  "S2!AJ94": {
+   "~": "78 km"
+  },
+  "S2!AD95": {
+   "~": "PA-106"
+  },
+  "S2!AJ95": {
+   "~": "6 km"
+  },
+  "S2!AD96": {
+   "~": "Trochas"
+  },
+  "S2!AJ96": {
+   "~": "41 km"
+  },
+  "S2!G124": "SI",
+  "S2!G145": "SI",
+  "S2!I124": {
+   "~": "potreros"
+  },
+  "S2!J145": "Alto",
+  "S2!M145": "Medio",
+  "S2!G123": "SI",
+  "S2!G144": "SI",
+  "S2!I123": {
+   "~": "Gramazú"
+  },
+  "S2!J144": "Medio",
+  "S2!M144": "Medio",
+  "S2!G122": "SI",
+  "S2!G143": "SI",
+  "S2!I122": {
+   "~": "2021"
+  },
+  "S2!J143": "Bajo",
+  "S2!M143": "Medio",
+  "S2!G127": "SI",
+  "S2!G148": "SI",
+  "S2!I127": {
+   "~": "terneros"
+  },
+  "S2!J148": "Medio",
+  "S2!M148": "Bajo",
+  "S2!G132": "SI",
+  "S2!G153": "SI",
+  "S2!I132": {
+   "~": "Pampa Hermosa"
+  },
+  "S2!J153": "Bajo",
+  "S2!M153": "Medio",
+  "S2!G128": "NO",
+  "S2!G149": "NO",
+  "S2!G125": "NO",
+  "S2!G146": "NO",
+  "S3!F14": "Dirección Regional de Agricultura",
+  "S3!I14": "Pasco",
+  "S3!O14": [
+   "AGENCIA AGRARIA OXAPAMPA ",
+   "AGENCIA AGRARIA OXAPAMPA",
+   {
+    "~": "Agencia Agraria Oxapampa"
+   }
+  ],
+  "S3!C22": "Pasco",
+  "S3!F22": [
+   "Oxapampa ",
+   "Oxapampa",
+   "Oxapampa"
+  ],
+  "S3!I22": "Oxapampa",
+  "S3!L22": "Oxapampa",
+  "S3!M32": {
+   "~": "3 charlas"
+  },
+  "S3!M33": {
+   "~": "semestre"
+  },
+  "S3!M34": {
+   "~": "registros reproductivos"
+  },
+  "S3!B41": "Asistencia Técnica",
+  "S3!C41": "Equipo",
+  "S3!E41": [
+   "equipo para inseminación artificial",
+   "Equipo para inseminación artificial"
+  ],
+  "S3!I41": [
+   "NO",
+   "No"
+  ],
+  "S3!J41": {
+   "~": "incompletos"
+  },
+  "S3!O41": {
+   "~": "Reposición"
+  },
+  "S3!B42": "Asistencia Técnica",
+  "S3!C42": "Equipo",
+  "S3!E42": "Tanque de nitrógeno",
+  "S3!I42": [
+   "NO",
+   "No"
+  ],
+  "S3!J42": {
+   "~": "fuga"
+  },
+  "S3!O42": {
+   "~": "35 litros"
+  },
+  "S3!B43": "Asistencia Técnica",
+  "S3!C43": "Intangible",
+  "S3!E43": "Capacidad humana",
+  "S3!I43": [
+   "NO",
+   "No"
+  ],
+  "S3!J43": {
+   "~": "2 técnicos"
+  },
+  "S3!O43": {
+   "~": "inseminadores"
+  },
+  "S3!B44": "Asistencia Técnica",
+  "S3!C44": "Vehículo",
+  "S3!E44": [
+   "Motos",
+   "motos"
+  ],
+  "S3!I44": [
+   "SI",
+   "Sí"
+  ],
+  "S3!J44": {
+   "~": "operativas"
+  },
+  "S3!O44": {
+   "~": "preventivo"
+  },
+  "S3!B45": "Capacitación",
+  "S3!C45": "Infraestructura",
+  "S3!E45": "Almacén",
+  "S3!I45": [
+   "SI",
+   "Sí"
+  ],
+  "S3!J45": {
+   "~": "buen estado"
+  },
+  "S3!O45": {
+   "~": "limpieza"
+  },
+  "S3!XFC59": [
+   "VERDADERO",
+   true
+  ],
+  "S3!B61": [
+   {
+    "~": "Plan Operativo Institucional"
+   },
+   {
+    "~": "012-2026"
+   }
+  ],
+  "S3!G67": "12/05/2024",
+  "S3!I67": {
+   "~": "tapón"
+  },
+  "S3!M67": "NO",
+  "S3!O67": "NO",
+  "S3!T67": {
+   "~": "Agencia Agraria"
+  },
+  "S3!Q67": {
+   "~": "partida"
+  },
+  "S3!K67": 620,
+  "S3!XFD67": [
+   "VERDADERO",
+   true
+  ],
+  "S3!G69": "18/09/2026",
+  "S3!I69": {
+   "~": "aceite"
+  },
+  "S3!M69": "SI",
+  "S3!O69": "SI",
+  "S3!T69": {
+   "~": "Administración"
+  },
+  "S3!XFC69": [
+   "VERDADERO",
+   true
+  ],
+  "S3!F75": 38,
+  "S3!G75": 42,
+  "S3!H75": 48,
+  "S3!I75": 51,
+  "S3!J75": 54,
+  "S3!XFA82": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFB83": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFC84": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFB87": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFA92": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFA103": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFB104": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFC105": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFB106": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFC107": [
+   "VERDADERO",
+   true
+  ],
+  "S3!XFD108": [
+   "VERDADERO",
+   true
+  ],
+  "S4!B16": 1260,
+  "S4!E16": "Rural",
+  "S4!H16": {
+   "~": "Habitantes"
+  },
+  "S4!K16": [
+   {
+    "~": "padrón ganadero"
+   },
+   {
+    "~": "DRA"
+   }
+  ],
+  "S4!E22": [
+   "Urbano-Rural",
+   "Urbano - Rural",
+   "Urbano/Rural"
+  ],
+  "S4!H22": {
+   "~": "Habitantes"
+  },
+  "S4!B31": [
+   "Asociación de Productores ",
+   "Asociación de Productores",
+   "Asociación de Productores"
+  ],
+  "S4!E31": "Beneficiario",
+  "S4!H31": {
+   "~": "intermediarios"
+  },
+  "S4!K31": {
+   "~": "genética"
+  },
+  "S4!N31": {
+   "~": "postes"
+  },
+  "S4!B32": "Gobierno Regional",
+  "S4!E32": "Cooperante",
+  "S4!H32": {
+   "~": "54 productores"
+  },
+  "S4!K32": {
+   "~": "brecha"
+  },
+  "S4!N32": {
+   "~": "administración directa"
+  },
+  "S4!B33": "Agencia Agraria",
+  "S4!E33": "Cooperante",
+  "S4!H33": {
+   "~": "inseminadores"
+  },
+  "S4!K33": {
+   "~": "todo el año"
+  },
+  "S4!N33": {
+   "~": "operación"
+  },
+  "S4!B34": "Municipalidad Distrital",
+  "S4!E34": "Cooperante",
+  "S4!H34": {
+   "~": "articulación"
+  },
+  "S4!K34": {
+   "~": "economía ganadera"
+  },
+  "S4!N34": {
+   "~": "locales comunales"
+  },
+  "S4!B35": "Dirección General de Ganadería - MIDAGRI",
+  "S4!E35": "Cooperante",
+  "S4!H35": {
+   "~": "selva alta"
+  },
+  "S4!K35": {
+   "~": "plan ganadero"
+  },
+  "S4!N35": {
+   "~": "Protocolos"
+  },
+  "S4!B36": "Frente de defensa",
+  "S4!E36": "Oponente",
+  "S4!H36": {
+   "~": "caminos de herradura"
+  },
+  "S4!K36": {
+   "~": "pasos comunales"
+  },
+  "S4!N36": {
+   "~": "tranqueras"
+  },
+  "S5!B22": [
+   "Limitado uso de tecnologías para la producción ",
+   "Limitado uso de tecnologías para la producción",
+   "Limitado uso de tecnologías para la producción"
+  ],
+  "S5!F22": {
+   "~": "monta natural"
+  },
+  "S5!J22": "Tecnologia inadecuada e inaccesible en cultivos",
+  "S5!J23": [
+   "Productores con limitadas capacidades para la produccion ",
+   "Productores con limitadas capacidades para la produccion",
+   "Productores con limitadas capacidades para la produccion"
+  ],
+  "S5!B24": [
+   "Inadecuado nivel de organización de productores ",
+   "Inadecuado nivel de organización de productores",
+   "Inadecuado nivel de organización de productores"
+  ],
+  "S5!F24": {
+   "~": "AGACH"
+  },
+  "S5!J24": "Productores con inadecuada organización y formalizados",
+  "S5!J25": "Productores limitados con conocimiento y capacidades en gestión empresarial",
+  "S5!B26": "Deficiente cobertura de servicios para el acceso al mercado",
+  "S5!F26": {
+   "~": "intermediarios"
+  },
+  "S5!J26": [
+   "Limitado Conocimiento y Acceso a servicios de información de mercados ",
+   "Limitado Conocimiento y Acceso a servicios de información de mercados",
+   "Limitado Conocimiento y Acceso a servicios de información de mercados"
+  ],
+  "S5!J27": "Colectivismo inadecuado en la producción y comercialización",
+  "S5!B34": [
+   "Baja productividad del cultivo ",
+   "Baja productividad del cultivo",
+   "Baja productividad del cultivo"
+  ],
+  "S5!F34": [
+   {
+    "~": "52 %"
+   },
+   {
+    "~": "52%"
+   },
+   {
+    "~": "18 puntos"
+   }
+  ],
+  "S5!J34": [
+   "Migración de los productores  del campo a la ciudad",
+   "Migración de los productores del campo a la ciudad"
+  ],
+  "S5!G54": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S5!I54": "Modulos demostrativos",
+  "S5!G55": [
+   "implementacion",
+   "implementación",
+   "Implementación"
+  ],
+  "S5!I55": "Paquetes tecnológicos",
+  "S5!G57": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I57": [
+   "Capacidades organizacionales ",
+   "Capacidades organizacionales",
+   "Capacidades organizacionales"
+  ],
+  "S5!G64": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I64": "Registro de cooperativas",
+  "S5!G65": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I65": [
+   "Capacidades humanas ",
+   "Capacidades humanas",
+   "Capacidades humanas"
+  ],
+  "S5!G67": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I67": "Capacidades en asociatividad empresarial agrícola",
+  "S5!G68": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I68": "Capacidades a productores en instrumentos de gestión comercial",
+  "S5!G72": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I72": "sistema de información de mercados",
+  "S5!G73": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I73": "eventos de articulación comercial a nivel nacional e internacional",
+  "S5!G78": [
+   "implementación",
+   "implementacion",
+   "Implementación"
+  ],
+  "S5!I78": "capacidades de la oferta agrícola a mercados",
+  "S5!B99": [
+   {
+    "~": "inseminación"
+   },
+   {
+    "~": "única"
+   }
+  ],
+  "S5!F99": "Adquisición de Modulos demostrativos",
+  "S5!F100": [
+   "Implementación  de paquetes tecnológicos",
+   "Implementación  de paquetes tecnológicos",
+   "Implementación de paquetes tecnológicos"
+  ],
+  "S5!J99": "Implementación de sistema de información de mercados",
+  "S5!J100": "Implementación de eventos de articulación comercial a nivel nacional e internacional",
+  "S5!N99": "Implementación de Capacidades humanas",
+  "S5!N100": [
+   "Implementación de Capacidades organizacionales ",
+   "Implementación de Capacidades organizacionales",
+   "Implementación de Capacidades organizacionales"
+  ],
+  "S5!N101": "Implementación de Registro de cooperativas",
+  "S5!N102": "Implementación de capacidades en asociatividad empresarial agrícola",
+  "S5!N103": "Implementación de capacidades a productores en instrumentos de gestión comercial",
+  "S5!N104": "Implementación de capacidades en adecuación de la oferta agrícola a mercados.",
+  "S6!H17": 2,
+  "S6!H20": 10,
+  "S7!B18": [
+   {
+    "~": "escuelas de campo"
+   },
+   {
+    "~": "inseminación artificial"
+   }
+  ],
+  "S7!B25": [
+   {
+    "~": "300 productores"
+   },
+   {
+    "~": "padrón"
+   }
+  ],
+  "S7!G37": 54,
+  "S7!L37": 60,
+  "S7!I37": [
+   {
+    "~": "rutas"
+   },
+   {
+    "~": "visitas grupales"
+   }
+  ],
+  "S7!B47": [
+   {
+    "~": "200 días"
+   },
+   {
+    "~": "2 visitas"
+   }
+  ],
+  "S8!B19": [
+   {
+    "~": "300 productores"
+   },
+   {
+    "~": "36 escuelas"
+   }
+  ],
+  "S8!B25": [
+   {
+    "~": "predios comunales"
+   },
+   {
+    "~": "banco de semen"
+   }
+  ],
+  "S8!B49": [
+   {
+    "~": "fajas marginales"
+   },
+   {
+    "~": "drenaje"
+   },
+   {
+    "~": "abril a octubre"
+   }
+  ],
+  "S8!B34": "Asistencia Técnica",
+  "S8!C34": "Equipo",
+  "S8!E34": [
+   "equipo para inseminación artificial",
+   "Equipo para inseminación artificial"
+  ],
+  "S8!G34": {
+   "~": "Inseminación artificial"
+  },
+  "S8!L34": [
+   {
+    "~": "60 %"
+   },
+   {
+    "~": "60%"
+   }
+  ],
+  "S8!I34": "Especificaciones técnicas",
+  "S8!J34": "Entrenamiento que brindará el proveedor",
+  "S8!K34": "Grado de dependencia del proveedor",
+  "S8!B35": "Asistencia Técnica",
+  "S8!C35": "Equipo",
+  "S8!E35": "Tanque de nitrógeno",
+  "S8!G35": {
+   "~": "Criopreservación"
+  },
+  "S8!L35": [
+   {
+    "~": "120 días"
+   },
+   {
+    "~": "120 días"
+   }
+  ],
+  "S8!I35": "Especificaciones técnicas",
+  "S8!J35": "Garantía del servicio de mantenimiento a los equipos",
+  "S8!B36": "Asistencia Técnica",
+  "S8!C36": "Infraestructura",
+  "S8!E36": "Cercos",
+  "S8!G36": {
+   "~": "Cerco eléctrico"
+  },
+  "S8!L36": [
+   {
+    "~": "12 potreros"
+   },
+   {
+    "~": "12 potreros"
+   }
+  ],
+  "S8!I36": "Condiciones climáticas y físicas",
+  "S8!J36": "Disponibilidad de recursos",
+  "S8!K36": "Seguridad industrial y riesgos ambientales asociados",
+  "S8!B37": "Capacitación",
+  "S8!C37": "Equipo",
+  "S8!E37": "Módulos demostrativos",
+  "S8!G37": {
+   "~": "pastoreo rotacional"
+  },
+  "S8!L37": [
+   {
+    "~": "2.5 cabezas"
+   },
+   {
+    "~": "2.5 cabezas"
+   }
+  ],
+  "S8!I37": "Condiciones climáticas y físicas",
+  "S8!J37": "Disponibilidad de recursos",
+  "S8!D59": [
+   {
+    "~": "300 productores"
+   },
+   {
+    "~": "6 módulos"
+   }
+  ],
+  "S8!F59": [
+   {
+    "~": "predios comunales"
+   },
+   {
+    "~": "Oxapampa"
+   }
+  ],
+  "S8!H59": {
+   "~": "inseminación artificial"
+  },
+  "S8!J59": [
+   {
+    "~": "8,100"
+   },
+   {
+    "~": "8 100"
+   },
+   {
+    "~": "8100"
+   },
+   {
+    "~": "única"
+   }
+  ],
+  "S8!L59": [
+   {
+    "~": "escuelas de campo"
+   },
+   {
+    "~": "pastoreo rotacional"
+   }
+  ],
+  "S8!N59": {
+   "~": "027-2026"
+  },
+  "S8!B89": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D89": "Módulos demostrativos",
+  "S8!I89": 6,
+  "S8!B90": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D90": "Cercos",
+  "S8!I90": 6,
+  "S8!K90": 7200,
+  "S8!B91": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D91": "Pediluvios",
+  "S8!I91": 6,
+  "S8!K91": 18,
+  "S8!B92": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D92": [
+   "equipo para inseminación artificial",
+   "Equipo para inseminación artificial"
+  ],
+  "S8!I92": 12,
+  "S8!B93": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D93": "Tanque de nitrógeno",
+  "S8!I93": 8,
+  "S8!B94": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D94": "Equipo de capacitación",
+  "S8!I94": 4,
+  "S8!B95": [
+   "Adquisicion",
+   "Adquisición"
+  ],
+  "S8!D95": [
+   "motos",
+   "Motos"
+  ],
+  "S8!I95": 4,
+  "S8!B96": [
+   "Implementación",
+   "Implementacion"
+  ],
+  "S8!D96": "Capacidad humana",
+  "S8!I96": 36,
+  "S8!B97": [
+   "Implementación",
+   "Implementacion"
+  ],
+  "S8!D97": "Capacidad organizacional",
+  "S8!I97": 12,
+  "S8!B98": [
+   "Implementación",
+   "Implementacion"
+  ],
+  "S8!D98": [
+   " Capacidad de articulación",
+   "Capacidad de articulación"
+  ],
+  "S8!I98": 6,
+  "S9!D15": [
+   1,
+   "1"
+  ],
+  "S9!E15": [
+   6,
+   "6"
+  ],
+  "S9!F26": "04/01/2027",
+  "S9!G26": "31/03/2027",
+  "S9!H26": {
+   "~": "Competitividad Agraria"
+  },
+  "S9!F33": "01/04/2027",
+  "S9!G33": "30/06/2028",
+  "S9!H33": {
+   "~": "Competitividad Agraria"
+  },
+  "S9!F35": "01/04/2027",
+  "S9!G35": "16/04/2027",
+  "S9!H35": {
+   "~": "Administración"
+  },
+  "S9!F36": "19/04/2027",
+  "S9!G36": "30/04/2027",
+  "S9!H36": {
+   "~": "Administración"
+  },
+  "S9!F37": "03/05/2027",
+  "S9!G37": "07/05/2027",
+  "S9!H37": {
+   "~": "Administración"
+  },
+  "S9!F38": "10/05/2027",
+  "S9!G38": "14/05/2027",
+  "S9!H38": {
+   "~": "Administración"
+  },
+  "S9!F39": "17/05/2027",
+  "S9!G39": "21/05/2027",
+  "S9!H39": {
+   "~": "Administración"
+  },
+  "S9!F40": "24/05/2027",
+  "S9!G40": "31/12/2027",
+  "S9!H40": {
+   "~": "Agencia Agraria"
+  },
+  "S9!F41": "01/04/2027",
+  "S9!G41": "31/05/2028",
+  "S9!H41": {
+   "~": "Agencia Agraria"
+  },
+  "S9!F42": "01/06/2028",
+  "S9!G42": "09/06/2028",
+  "S9!H42": {
+   "~": "Agencia Agraria"
+  },
+  "S9!F43": "12/06/2028",
+  "S9!G43": "16/06/2028",
+  "S9!H43": {
+   "~": "Agencia Agraria"
+  },
+  "S9!F44": "19/06/2028",
+  "S9!G44": "28/06/2028",
+  "S9!H44": {
+   "~": "Competitividad Agraria"
+  },
+  "S9!F45": "29/06/2028",
+  "S9!G45": "30/06/2028",
+  "S9!H45": {
+   "~": "Agencia Agraria"
+  },
+  "S9!XFD151": [
+   "VERDADERO",
+   true
+  ],
+  "S9!XFD211": [
+   "VERDADERO",
+   true
+  ],
+  "S9!XFC190": [
+   "VERDADERO",
+   true
+  ],
+  "S9!H190": [
+   {
+    "~": "cesión en uso"
+   },
+   {
+    "~": "6 actas"
+   }
+  ],
+  "S9!XFC199": [
+   "VERDADERO",
+   true
+  ],
+  "S9!H199": [
+   {
+    "~": "SENASA"
+   }
+  ],
+  "S9!B204": {
+   "~": "Agencia Agraria Oxapampa"
+  },
+  "S10!G16": {
+   "~": "Desarrollo Pecuario"
+  },
+  "S10!K16": {
+   "~": "ROF"
+  },
+  "S10!G17": [
+   {
+    "~": "139,000"
+   },
+   {
+    "~": "139 000"
+   },
+   {
+    "~": "139000"
+   },
+   {
+    "~": "2.3"
+   }
+  ],
+  "S10!G18": [
+   {
+    "~": "AGACH"
+   },
+   {
+    "~": "convenio"
+   },
+   {
+    "~": "acta de compromisos"
+   }
+  ],
+  "S10!G19": [
+   {
+    "~": "2 proyectos"
+   },
+   {
+    "~": "técnicos pecuarios"
+   }
+  ],
+  "S10!K19": {
+   "~": "Memoria anual"
+  },
+  "S10!B27": "Operacionales",
+  "S10!E27": {
+   "~": "nitrógeno"
+  },
+  "S10!H27": "Media",
+  "S10!J27": "Alto",
+  "S10!L27": [
+   {
+    "~": "reserva"
+   },
+   {
+    "~": "proveedores"
+   }
+  ],
+  "S10!B28": "Ambiental",
+  "S10!E28": {
+   "~": "lluvias"
+  },
+  "S10!H28": "Alta",
+  "S10!J28": "Medio",
+  "S10!L28": [
+   {
+    "~": "época seca"
+   },
+   {
+    "~": "calendario"
+   }
+  ],
+  "S10!B29": "Social",
+  "S10!E29": {
+   "~": "desconfianza"
+  },
+  "S10!H29": "Media",
+  "S10!J29": "Medio",
+  "S10!L29": [
+   {
+    "~": "días de campo"
+   },
+   {
+    "~": "líderes"
+   }
+  ],
+  "S10!B30": "Administrativos",
+  "S10!E30": {
+   "~": "compras"
+  },
+  "S10!H30": "Media",
+  "S10!J30": "Medio",
+  "S10!L30": [
+   {
+    "~": "plan de adquisiciones"
+   },
+   {
+    "~": "adquisiciones"
+   }
+  ],
+  "S11!M21": 105000,
+  "S11!M22": 28,
+  "S11!M23": 1500,
+  "S11!M24": 6500,
+  "S11!M25": 4800,
+  "S11!M26": 15000,
+  "S11!M27": 9750,
+  "S11!M54": 28000,
+  "S11!M55": 14500,
+  "S11!M56": 29000,
+  "S11!M41": [
+   23700,
+   "23700"
+  ],
+  "S11!M42": [
+   0,
+   "0"
+  ],
+  "S11!M43": [
+   30000,
+   "30000"
+  ],
+  "S11!M86": [
+   51360,
+   "51360"
+  ],
+  "S11!M87": [
+   0,
+   "0"
+  ],
+  "S11!M88": [
+   30000,
+   "30000"
+  ],
+  "S11!M96": 40000,
+  "S11!M97": 47440,
+  "S11!M98": 35000,
+  "S11!M99": 12500,
+  "S11!G410": "01/07/2028",
+  "S11!F417": 42000,
+  "S11!F424": 66000,
+  "S11!G417": 42000,
+  "S11!G424": 66000,
+  "S11!H417": 42000,
+  "S11!H424": 66000,
+  "S11!I417": 42000,
+  "S11!I424": 66000,
+  "S11!J417": 42000,
+  "S11!J424": 66000,
+  "S11!K417": 42000,
+  "S11!K424": 66000,
+  "S11!L417": 42000,
+  "S11!L424": 66000,
+  "S11!M417": 42000,
+  "S11!M424": 66000,
+  "S11!N417": 42000,
+  "S11!N424": 66000,
+  "S11!O417": 42000,
+  "S11!O424": 66000,
+  "S11!F418": 6000,
+  "S11!F425": 24000,
+  "S11!G418": 6000,
+  "S11!G425": 24000,
+  "S11!H418": 6000,
+  "S11!H425": 24000,
+  "S11!I418": 6000,
+  "S11!I425": 24000,
+  "S11!J418": 6000,
+  "S11!J425": 24000,
+  "S11!K418": 6000,
+  "S11!K425": 24000,
+  "S11!L418": 6000,
+  "S11!L425": 24000,
+  "S11!M418": 6000,
+  "S11!M425": 24000,
+  "S11!N418": 6000,
+  "S11!N425": 24000,
+  "S11!O418": 6000,
+  "S11!O425": 24000,
+  "S11!F419": 4000,
+  "S11!F426": 9000,
+  "S11!G419": 4000,
+  "S11!G426": 9000,
+  "S11!H419": 4000,
+  "S11!H426": 9000,
+  "S11!I419": 4000,
+  "S11!I426": 9000,
+  "S11!J419": 4000,
+  "S11!J426": 9000,
+  "S11!K419": 4000,
+  "S11!K426": 9000,
+  "S11!L419": 4000,
+  "S11!L426": 9000,
+  "S11!M419": 4000,
+  "S11!M426": 9000,
+  "S11!N419": 4000,
+  "S11!N426": 9000,
+  "S11!O419": 4000,
+  "S11!O426": 9000,
+  "S11!F420": 2000,
+  "S11!F427": 4000,
+  "S11!G420": 2000,
+  "S11!G427": 4000,
+  "S11!H420": 2000,
+  "S11!H427": 4000,
+  "S11!I420": 2000,
+  "S11!I427": 4000,
+  "S11!J420": 2000,
+  "S11!J427": 4000,
+  "S11!K420": 2000,
+  "S11!K427": 4000,
+  "S11!L420": 2000,
+  "S11!L427": 4000,
+  "S11!M420": 2000,
+  "S11!M427": 4000,
+  "S11!N420": 2000,
+  "S11!N427": 4000,
+  "S11!O420": 2000,
+  "S11!O427": 4000,
+  "S11!F422": 15000,
+  "S11!F429": 36000,
+  "S11!G422": 15000,
+  "S11!G429": 36000,
+  "S11!H422": 15000,
+  "S11!H429": 36000,
+  "S11!I422": 15000,
+  "S11!I429": 36000,
+  "S11!J422": 15000,
+  "S11!J429": 36000,
+  "S11!K422": 15000,
+  "S11!K429": 36000,
+  "S11!L422": 15000,
+  "S11!L429": 36000,
+  "S11!M422": 15000,
+  "S11!M429": 36000,
+  "S11!N422": 15000,
+  "S11!N429": 36000,
+  "S11!O422": 15000,
+  "S11!O429": 36000,
+  "S11!F515": [
+   "01/01/2027",
+   "01/2027",
+   "enero de 2027",
+   "ene-27"
+  ],
+  "S11!F516": "Trimestre",
+  "S11!F517": 6,
+  "S11!J524": 264600,
+  "S11!K818": [
+   0.4,
+   40.0,
+   "40%",
+   "40 %"
+  ],
+  "S11!K524": 264600,
+  "S11!L818": [
+   0.4,
+   40.0,
+   "40%",
+   "40 %"
+  ],
+  "S11!L524": 132300,
+  "S11!M818": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S11!K525": 105840,
+  "S11!L819": [
+   0.5,
+   50.0,
+   "50%",
+   "50 %"
+  ],
+  "S11!L525": 105840,
+  "S11!M819": [
+   0.5,
+   50.0,
+   "50%",
+   "50 %"
+  ],
+  "S11!K526": 28350,
+  "S11!L820": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S11!J527": 81900,
+  "S11!K821": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S11!J528": 40320,
+  "S11!K822": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S11!J529": 63000,
+  "S11!K823": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S11!J530": 20475,
+  "S11!K824": [
+   0.5,
+   50.0,
+   "50%",
+   "50 %"
+  ],
+  "S11!K530": 20475,
+  "S11!L824": [
+   0.5,
+   50.0,
+   "50%",
+   "50 %"
+  ],
+  "S11!J541": 106848,
+  "S11!K835": [
+   0.1,
+   10.0,
+   "10%",
+   "10 %"
+  ],
+  "S11!K541": 213696,
+  "S11!L835": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S11!L541": 267120,
+  "S11!M835": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S11!M541": 267120,
+  "S11!N835": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S11!N541": 213696,
+  "S11!O835": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S11!K542": 46110,
+  "S11!L836": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S11!L542": 46110,
+  "S11!M836": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S11!M542": 46110,
+  "S11!N836": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S11!N542": 46110,
+  "S11!O836": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S11!L543": 55332,
+  "S11!M837": [
+   0.3,
+   30.0,
+   "30%",
+   "30 %"
+  ],
+  "S11!M543": 55332,
+  "S11!N837": [
+   0.3,
+   30.0,
+   "30%",
+   "30 %"
+  ],
+  "S11!N543": 73776,
+  "S11!O837": [
+   0.4,
+   40.0,
+   "40%",
+   "40 %"
+  ],
+  "S11!D573": 5000,
+  "S11!E573": 7000,
+  "S11!F573": 7000,
+  "S11!G573": 7000,
+  "S11!H573": 7000,
+  "S11!I573": 7000,
+  "S11!D574": 47440,
+  "S11!E575": 7000,
+  "S11!F575": 7000,
+  "S11!G575": 7000,
+  "S11!H575": 7000,
+  "S11!I575": 7000,
+  "S11!I576": 12500,
+  "S11!H584": 54000,
+  "S12!C47": [
+   0.5,
+   50.0,
+   "50%",
+   "50 %"
+  ],
+  "S12!C48": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!C49": [
+   0.1,
+   10.0,
+   "10%",
+   "10 %"
+  ],
+  "S12!E49": [
+   0.82,
+   "0.82"
+  ],
+  "S12!C51": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!E51": [
+   0.5,
+   "0.50",
+   "0.5"
+  ],
+  "S12!C54": [
+   0.45,
+   45.0,
+   "45%",
+   "45 %"
+  ],
+  "S12!C55": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!C57": [
+   0.15,
+   15.0,
+   "15%",
+   "15 %"
+  ],
+  "S12!E57": [
+   0.61,
+   "0.61"
+  ],
+  "S12!C58": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!E58": [
+   0.5,
+   "0.50",
+   "0.5"
+  ],
+  "S12!C61": [
+   0.6,
+   60.0,
+   "60%",
+   "60 %"
+  ],
+  "S12!C64": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!E64": [
+   0.61,
+   "0.61"
+  ],
+  "S12!C65": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!E65": [
+   0.5,
+   "0.50",
+   "0.5"
+  ],
+  "S12!C69": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S12!C76": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S12!C82": [
+   0.3,
+   30.0,
+   "30%",
+   "30 %"
+  ],
+  "S12!C83": [
+   0.7,
+   70.0,
+   "70%",
+   "70 %"
+  ],
+  "S12!C90": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S12!C96": [
+   0.15,
+   15.0,
+   "15%",
+   "15 %"
+  ],
+  "S12!C98": [
+   0.7,
+   70.0,
+   "70%",
+   "70 %"
+  ],
+  "S12!E98": [
+   0.82,
+   "0.82"
+  ],
+  "S12!C99": [
+   0.1,
+   10.0,
+   "10%",
+   "10 %"
+  ],
+  "S12!E99": [
+   0.61,
+   "0.61"
+  ],
+  "S12!C101": [
+   0.05,
+   5.0,
+   "5%",
+   "5 %"
+  ],
+  "S12!E101": [
+   0.626,
+   "0.626"
+  ],
+  "S12!C103": [
+   0.25,
+   25.0,
+   "25%",
+   "25 %"
+  ],
+  "S12!C105": [
+   0.75,
+   75.0,
+   "75%",
+   "75 %"
+  ],
+  "S12!E105": [
+   0.82,
+   "0.82"
+  ],
+  "S12!C110": [
+   0.55,
+   55.0,
+   "55%",
+   "55 %"
+  ],
+  "S12!C112": [
+   0.4,
+   40.0,
+   "40%",
+   "40 %"
+  ],
+  "S12!E112": [
+   0.82,
+   "0.82"
+  ],
+  "S12!C115": [
+   0.05,
+   5.0,
+   "5%",
+   "5 %"
+  ],
+  "S12!E115": [
+   0.626,
+   "0.626"
+  ],
+  "S12!C495": [
+   0.6,
+   60.0,
+   "60%",
+   "60 %"
+  ],
+  "S12!E495": [
+   0.82,
+   "0.82"
+  ],
+  "S12!C496": [
+   0.4,
+   40.0,
+   "40%",
+   "40 %"
+  ],
+  "S12!E496": [
+   0.61,
+   "0.61"
+  ],
+  "S12!C499": [
+   0.3,
+   30.0,
+   "30%",
+   "30 %"
+  ],
+  "S12!C500": [
+   0.7,
+   70.0,
+   "70%",
+   "70 %"
+  ],
+  "S12!C506": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S12!C513": [
+   1.0,
+   100.0,
+   "100%",
+   "100 %"
+  ],
+  "S12!C521": [
+   0.5,
+   50.0,
+   "50%",
+   "50 %"
+  ],
+  "S12!C523": [
+   0.3,
+   30.0,
+   "30%",
+   "30 %"
+  ],
+  "S12!E523": [
+   0.82,
+   "0.82"
+  ],
+  "S12!C526": [
+   0.2,
+   20.0,
+   "20%",
+   "20 %"
+  ],
+  "S12!E526": [
+   0.626,
+   "0.626"
+  ],
+  "S13!H15": [
+   {
+    "~": "Encuesta de ingresos"
+   },
+   {
+    "~": "línea de base"
+   }
+  ],
+  "S13!K15": [
+   {
+    "~": "precio del ganado"
+   },
+   {
+    "~": "7.00"
+   }
+  ],
+  "S13!E16": [
+   {
+    "~": "300 productores"
+   },
+   {
+    "~": "mes 18"
+   }
+  ],
+  "S13!H16": [
+   {
+    "~": "Padrón"
+   },
+   {
+    "~": "registros de servicios"
+   }
+  ],
+  "S13!K16": [
+   {
+    "~": "celo"
+   },
+   {
+    "~": "solicitan"
+   }
+  ],
+  "S13!E17": {
+   "~": "6 módulos"
+  },
+  "S13!H17": {
+   "~": "Actas de entrega"
+  },
+  "S13!E18": {
+   "~": "36 escuelas"
+  },
+  "S13!H18": {
+   "~": "Listas de asistencia"
+  },
+  "S13!E21": {
+   "~": "cooperativa"
+  },
+  "S13!H21": {
+   "~": "SUNARP"
+  },
+  "S13!E22": {
+   "~": "12 talleres"
+  },
+  "S13!H22": {
+   "~": "Informes de los talleres"
+  },
+  "S13!E23": {
+   "~": "sistema de información de precios"
+  },
+  "S13!H23": {
+   "~": "Reporte de usuarios"
+  },
+  "S13!E24": {
+   "~": "ruedas de negocios"
+  },
+  "S13!H24": {
+   "~": "Actas de las ruedas"
+  },
+  "S13!K17": [
+   {
+    "~": "escuelas de campo"
+   },
+   {
+    "~": "aplican"
+   }
+  ],
+  "S13!H25": [
+   {
+    "~": "inspector"
+   },
+   {
+    "~": "actas de recepción"
+   }
+  ],
+  "S13!K25": [
+   {
+    "~": "proveedores"
+   },
+   {
+    "~": "plazos"
+   }
+  ],
+  "AN1!C4": "Rigoberto",
+  "AN1!C6": [
+   "Schuler Camavilca",
+   {
+    "~": "Schuler"
+   }
+  ],
+  "AN1!C8": [
+   "04327816",
+   4327816
+  ],
+  "AN1!C12": [
+   "964 555 021",
+   "964555021",
+   964555021
+  ],
+  "AN1!C14": [
+   {
+    "~": "AGACH"
+   },
+   {
+    "~": "Asociación de Ganaderos"
+   }
+  ],
+  "AN2!E5": 1074000,
+  "AN2!E6": 1008000,
+  "AN2!E7": 174000,
+  "AN2!E8": 174000,
+  "AN2!E12": [
+   75060,
+   "75060"
+  ],
+  "AN2!E13": [
+   0,
+   "0"
+  ],
+  "AN2!E14": [
+   60000,
+   "60000"
+  ],
+  "AN2!E18": 40000,
+  "AN2!E19": 47440,
+  "AN2!E20": 35000,
+  "AN2!E21": 12500,
+  "PEC!B7": [
+   "Ganado vacuno",
+   {
+    "~": "vacuno"
+   }
+  ],
+  "PEC!C7": 300,
+  "PEC!C19": 12,
+  "PEC!C31": [
+   0.16,
+   16.0,
+   "16%",
+   "16 %"
+  ],
+  "PEC!C43": 180,
+  "PEC!C55": 2300,
+  "PEC!C114": 300,
+  "PEC!C125": 14,
+  "PEC!C136": [
+   0.22,
+   22.0,
+   "22%",
+   "22 %"
+  ],
+  "PEC!C147": 215,
+  "PEC!C158": 2300
+ },
+ "conflictos": {
+  "S2!I85": [
+   86,
+   78
+  ],
+  "S3!K69": [
+   1350,
+   1530
+  ],
+  "S4!B22": [
+   3482,
+   3910
+  ]
+ },
+ "vacias": [
+  "AGR!B7",
+  "AGR!C114",
+  "AGR!C125",
+  "AGR!C136",
+  "AGR!C147",
+  "AGR!C158",
+  "AGR!C19",
+  "AGR!C31",
+  "AGR!C43",
+  "AGR!C55",
+  "AGR!C7",
+  "AN1!C10",
+  "FOR!B7",
+  "FOR!C106",
+  "FOR!C116",
+  "FOR!C126",
+  "FOR!C136",
+  "FOR!C146",
+  "FOR!C18",
+  "FOR!C29",
+  "FOR!C40",
+  "FOR!C51",
+  "FOR!C7",
+  "PEC!C10",
+  "PEC!C11",
+  "PEC!C115",
+  "PEC!C116",
+  "PEC!C117",
+  "PEC!C118",
+  "PEC!C119",
+  "PEC!C12",
+  "PEC!C120",
+  "PEC!C121",
+  "PEC!C122",
+  "PEC!C123",
+  "PEC!C126",
+  "PEC!C127",
+  "PEC!C128",
+  "PEC!C129",
+  "PEC!C13",
+  "PEC!C130",
+  "PEC!C131",
+  "PEC!C132",
+  "PEC!C133",
+  "PEC!C134",
+  "PEC!C137",
+  "PEC!C138",
+  "PEC!C139",
+  "PEC!C14",
+  "PEC!C140",
+  "PEC!C141",
+  "PEC!C142",
+  "PEC!C143",
+  "PEC!C144",
+  "PEC!C145",
+  "PEC!C15",
+  "PEC!C16",
+  "PEC!C20",
+  "PEC!C21",
+  "PEC!C22",
+  "PEC!C23",
+  "PEC!C24",
+  "PEC!C25",
+  "PEC!C26",
+  "PEC!C27",
+  "PEC!C28",
+  "PEC!C32",
+  "PEC!C33",
+  "PEC!C34",
+  "PEC!C35",
+  "PEC!C36",
+  "PEC!C37",
+  "PEC!C38",
+  "PEC!C39",
+  "PEC!C40",
+  "PEC!C44",
+  "PEC!C45",
+  "PEC!C46",
+  "PEC!C47",
+  "PEC!C48",
+  "PEC!C49",
+  "PEC!C50",
+  "PEC!C51",
+  "PEC!C52",
+  "PEC!C56",
+  "PEC!C57",
+  "PEC!C58",
+  "PEC!C59",
+  "PEC!C60",
+  "PEC!C61",
+  "PEC!C62",
+  "PEC!C63",
+  "PEC!C64",
+  "PEC!C8",
+  "PEC!C9",
+  "S10!B31",
+  "S10!B32",
+  "S10!B33",
+  "S10!B34",
+  "S10!B35",
+  "S10!B36",
+  "S10!E31",
+  "S10!E32",
+  "S10!E33",
+  "S10!E34",
+  "S10!E35",
+  "S10!E36",
+  "S10!H31",
+  "S10!H32",
+  "S10!H33",
+  "S10!H34",
+  "S10!H35",
+  "S10!H36",
+  "S10!J31",
+  "S10!J32",
+  "S10!J33",
+  "S10!J34",
+  "S10!J35",
+  "S10!J36",
+  "S10!L31",
+  "S10!L32",
+  "S10!L33",
+  "S10!L34",
+  "S10!L35",
+  "S10!L36",
+  "S11!B31",
+  "S11!B32",
+  "S11!B33",
+  "S11!B34",
+  "S11!B35",
+  "S11!B36",
+  "S11!B76",
+  "S11!B77",
+  "S11!B78",
+  "S11!B79",
+  "S11!B80",
+  "S11!B81",
+  "S11!D647",
+  "S11!D648",
+  "S11!D649",
+  "S11!D650",
+  "S11!E31",
+  "S11!E32",
+  "S11!E33",
+  "S11!E34",
+  "S11!E35",
+  "S11!E36",
+  "S11!E647",
+  "S11!E648",
+  "S11!E649",
+  "S11!E650",
+  "S11!E76",
+  "S11!E77",
+  "S11!E78",
+  "S11!E79",
+  "S11!E80",
+  "S11!E81",
+  "S11!F443",
+  "S11!F444",
+  "S11!F445",
+  "S11!F446",
+  "S11!F448",
+  "S11!F450",
+  "S11!F451",
+  "S11!F452",
+  "S11!F453",
+  "S11!F455",
+  "S11!F647",
+  "S11!F648",
+  "S11!F649",
+  "S11!F650",
+  "S11!G436",
+  "S11!G443",
+  "S11!G444",
+  "S11!G445",
+  "S11!G446",
+  "S11!G448",
+  "S11!G450",
+  "S11!G451",
+  "S11!G452",
+  "S11!G453",
+  "S11!G455",
+  "S11!G647",
+  "S11!G648",
+  "S11!G649",
+  "S11!G650",
+  "S11!H443",
+  "S11!H444",
+  "S11!H445",
+  "S11!H446",
+  "S11!H448",
+  "S11!H450",
+  "S11!H451",
+  "S11!H452",
+  "S11!H453",
+  "S11!H455",
+  "S11!H647",
+  "S11!H648",
+  "S11!H649",
+  "S11!H650",
+  "S11!I443",
+  "S11!I444",
+  "S11!I445",
+  "S11!I446",
+  "S11!I448",
+  "S11!I450",
+  "S11!I451",
+  "S11!I452",
+  "S11!I453",
+  "S11!I455",
+  "S11!I531",
+  "S11!I532",
+  "S11!I544",
+  "S11!I545",
+  "S11!I546",
+  "S11!I547",
+  "S11!I548",
+  "S11!I549",
+  "S11!I550",
+  "S11!I551",
+  "S11!I552",
+  "S11!I553",
+  "S11!I554",
+  "S11!I555",
+  "S11!I556",
+  "S11!I557",
+  "S11!I558",
+  "S11!I559",
+  "S11!I560",
+  "S11!I561",
+  "S11!I598",
+  "S11!I599",
+  "S11!I600",
+  "S11!I601",
+  "S11!I602",
+  "S11!I603",
+  "S11!I604",
+  "S11!I615",
+  "S11!I616",
+  "S11!I617",
+  "S11!I647",
+  "S11!I648",
+  "S11!I649",
+  "S11!I650",
+  "S11!J443",
+  "S11!J444",
+  "S11!J445",
+  "S11!J446",
+  "S11!J448",
+  "S11!J450",
+  "S11!J451",
+  "S11!J452",
+  "S11!J453",
+  "S11!J455",
+  "S11!J531",
+  "S11!J532",
+  "S11!J544",
+  "S11!J545",
+  "S11!J546",
+  "S11!J547",
+  "S11!J548",
+  "S11!J549",
+  "S11!J550",
+  "S11!J551",
+  "S11!J552",
+  "S11!J553",
+  "S11!J554",
+  "S11!J555",
+  "S11!J556",
+  "S11!J557",
+  "S11!J558",
+  "S11!J559",
+  "S11!J560",
+  "S11!J561",
+  "S11!J573",
+  "S11!J574",
+  "S11!J575",
+  "S11!J576",
+  "S11!J598",
+  "S11!J599",
+  "S11!J600",
+  "S11!J601",
+  "S11!J602",
+  "S11!J603",
+  "S11!J604",
+  "S11!J615",
+  "S11!J616",
+  "S11!J617",
+  "S11!J825",
+  "S11!J826",
+  "S11!J838",
+  "S11!J839",
+  "S11!J840",
+  "S11!J841",
+  "S11!J842",
+  "S11!J843",
+  "S11!J844",
+  "S11!J845",
+  "S11!J846",
+  "S11!J847",
+  "S11!J848",
+  "S11!J849",
+  "S11!J850",
+  "S11!J851",
+  "S11!J852",
+  "S11!J853",
+  "S11!J854",
+  "S11!J855",
+  "S11!J872",
+  "S11!J873",
+  "S11!J874",
+  "S11!J875",
+  "S11!J876",
+  "S11!J877",
+  "S11!J878",
+  "S11!J889",
+  "S11!J890",
+  "S11!J891",
+  "S11!K443",
+  "S11!K444",
+  "S11!K445",
+  "S11!K446",
+  "S11!K448",
+  "S11!K450",
+  "S11!K451",
+  "S11!K452",
+  "S11!K453",
+  "S11!K455",
+  "S11!K531",
+  "S11!K532",
+  "S11!K544",
+  "S11!K545",
+  "S11!K546",
+  "S11!K547",
+  "S11!K548",
+  "S11!K549",
+  "S11!K550",
+  "S11!K551",
+  "S11!K552",
+  "S11!K553",
+  "S11!K554",
+  "S11!K555",
+  "S11!K556",
+  "S11!K557",
+  "S11!K558",
+  "S11!K559",
+  "S11!K560",
+  "S11!K561",
+  "S11!K573",
+  "S11!K574",
+  "S11!K575",
+  "S11!K576",
+  "S11!K598",
+  "S11!K599",
+  "S11!K600",
+  "S11!K601",
+  "S11!K602",
+  "S11!K603",
+  "S11!K604",
+  "S11!K615",
+  "S11!K616",
+  "S11!K617",
+  "S11!K825",
+  "S11!K826",
+  "S11!K838",
+  "S11!K839",
+  "S11!K840",
+  "S11!K841",
+  "S11!K842",
+  "S11!K843",
+  "S11!K844",
+  "S11!K845",
+  "S11!K846",
+  "S11!K847",
+  "S11!K848",
+  "S11!K849",
+  "S11!K850",
+  "S11!K851",
+  "S11!K852",
+  "S11!K853",
+  "S11!K854",
+  "S11!K855",
+  "S11!K872",
+  "S11!K873",
+  "S11!K874",
+  "S11!K875",
+  "S11!K876",
+  "S11!K877",
+  "S11!K878",
+  "S11!K889",
+  "S11!K890",
+  "S11!K891",
+  "S11!L443",
+  "S11!L444",
+  "S11!L445",
+  "S11!L446",
+  "S11!L448",
+  "S11!L450",
+  "S11!L451",
+  "S11!L452",
+  "S11!L453",
+  "S11!L455",
+  "S11!L531",
+  "S11!L532",
+  "S11!L544",
+  "S11!L545",
+  "S11!L546",
+  "S11!L547",
+  "S11!L548",
+  "S11!L549",
+  "S11!L550",
+  "S11!L551",
+  "S11!L552",
+  "S11!L553",
+  "S11!L554",
+  "S11!L555",
+  "S11!L556",
+  "S11!L557",
+  "S11!L558",
+  "S11!L559",
+  "S11!L560",
+  "S11!L561",
+  "S11!L598",
+  "S11!L599",
+  "S11!L600",
+  "S11!L601",
+  "S11!L602",
+  "S11!L603",
+  "S11!L604",
+  "S11!L615",
+  "S11!L616",
+  "S11!L617",
+  "S11!L825",
+  "S11!L826",
+  "S11!L838",
+  "S11!L839",
+  "S11!L840",
+  "S11!L841",
+  "S11!L842",
+  "S11!L843",
+  "S11!L844",
+  "S11!L845",
+  "S11!L846",
+  "S11!L847",
+  "S11!L848",
+  "S11!L849",
+  "S11!L850",
+  "S11!L851",
+  "S11!L852",
+  "S11!L853",
+  "S11!L854",
+  "S11!L855",
+  "S11!L872",
+  "S11!L873",
+  "S11!L874",
+  "S11!L875",
+  "S11!L876",
+  "S11!L877",
+  "S11!L878",
+  "S11!L889",
+  "S11!L890",
+  "S11!L891",
+  "S11!M111",
+  "S11!M112",
+  "S11!M113",
+  "S11!M114",
+  "S11!M115",
+  "S11!M116",
+  "S11!M117",
+  "S11!M118",
+  "S11!M119",
+  "S11!M131",
+  "S11!M132",
+  "S11!M133",
+  "S11!M144",
+  "S11!M145",
+  "S11!M146",
+  "S11!M147",
+  "S11!M148",
+  "S11!M149",
+  "S11!M150",
+  "S11!M151",
+  "S11!M152",
+  "S11!M153",
+  "S11!M154",
+  "S11!M155",
+  "S11!M156",
+  "S11!M157",
+  "S11!M158",
+  "S11!M159",
+  "S11!M160",
+  "S11!M161",
+  "S11!M162",
+  "S11!M163",
+  "S11!M164",
+  "S11!M176",
+  "S11!M177",
+  "S11!M178",
+  "S11!M186",
+  "S11!M187",
+  "S11!M188",
+  "S11!M189",
+  "S11!M28",
+  "S11!M29",
+  "S11!M31",
+  "S11!M32",
+  "S11!M33",
+  "S11!M34",
+  "S11!M35",
+  "S11!M36",
+  "S11!M443",
+  "S11!M444",
+  "S11!M445",
+  "S11!M446",
+  "S11!M448",
+  "S11!M450",
+  "S11!M451",
+  "S11!M452",
+  "S11!M453",
+  "S11!M455",
+  "S11!M531",
+  "S11!M532",
+  "S11!M544",
+  "S11!M545",
+  "S11!M546",
+  "S11!M547",
+  "S11!M548",
+  "S11!M549",
+  "S11!M550",
+  "S11!M551",
+  "S11!M552",
+  "S11!M553",
+  "S11!M554",
+  "S11!M555",
+  "S11!M556",
+  "S11!M557",
+  "S11!M558",
+  "S11!M559",
+  "S11!M560",
+  "S11!M561",
+  "S11!M57",
+  "S11!M58",
+  "S11!M59",
+  "S11!M598",
+  "S11!M599",
+  "S11!M60",
+  "S11!M600",
+  "S11!M601",
+  "S11!M602",
+  "S11!M603",
+  "S11!M604",
+  "S11!M61",
+  "S11!M615",
+  "S11!M616",
+  "S11!M617",
+  "S11!M62",
+  "S11!M63",
+  "S11!M64",
+  "S11!M65",
+  "S11!M66",
+  "S11!M67",
+  "S11!M68",
+  "S11!M69",
+  "S11!M70",
+  "S11!M71",
+  "S11!M72",
+  "S11!M73",
+  "S11!M74",
+  "S11!M76",
+  "S11!M77",
+  "S11!M78",
+  "S11!M79",
+  "S11!M80",
+  "S11!M81",
+  "S11!M825",
+  "S11!M826",
+  "S11!M838",
+  "S11!M839",
+  "S11!M840",
+  "S11!M841",
+  "S11!M842",
+  "S11!M843",
+  "S11!M844",
+  "S11!M845",
+  "S11!M846",
+  "S11!M847",
+  "S11!M848",
+  "S11!M849",
+  "S11!M850",
+  "S11!M851",
+  "S11!M852",
+  "S11!M853",
+  "S11!M854",
+  "S11!M855",
+  "S11!M872",
+  "S11!M873",
+  "S11!M874",
+  "S11!M875",
+  "S11!M876",
+  "S11!M877",
+  "S11!M878",
+  "S11!M889",
+  "S11!M890",
+  "S11!M891",
+  "S11!N443",
+  "S11!N444",
+  "S11!N445",
+  "S11!N446",
+  "S11!N448",
+  "S11!N450",
+  "S11!N451",
+  "S11!N452",
+  "S11!N453",
+  "S11!N455",
+  "S11!N531",
+  "S11!N532",
+  "S11!N544",
+  "S11!N545",
+  "S11!N546",
+  "S11!N547",
+  "S11!N548",
+  "S11!N549",
+  "S11!N550",
+  "S11!N551",
+  "S11!N552",
+  "S11!N553",
+  "S11!N554",
+  "S11!N555",
+  "S11!N556",
+  "S11!N557",
+  "S11!N558",
+  "S11!N559",
+  "S11!N560",
+  "S11!N561",
+  "S11!N598",
+  "S11!N599",
+  "S11!N600",
+  "S11!N601",
+  "S11!N602",
+  "S11!N603",
+  "S11!N604",
+  "S11!N615",
+  "S11!N616",
+  "S11!N617",
+  "S11!N825",
+  "S11!N826",
+  "S11!N838",
+  "S11!N839",
+  "S11!N840",
+  "S11!N841",
+  "S11!N842",
+  "S11!N843",
+  "S11!N844",
+  "S11!N845",
+  "S11!N846",
+  "S11!N847",
+  "S11!N848",
+  "S11!N849",
+  "S11!N850",
+  "S11!N851",
+  "S11!N852",
+  "S11!N853",
+  "S11!N854",
+  "S11!N855",
+  "S11!N872",
+  "S11!N873",
+  "S11!N874",
+  "S11!N875",
+  "S11!N876",
+  "S11!N877",
+  "S11!N878",
+  "S11!N889",
+  "S11!N890",
+  "S11!N891",
+  "S11!O443",
+  "S11!O444",
+  "S11!O445",
+  "S11!O446",
+  "S11!O448",
+  "S11!O450",
+  "S11!O451",
+  "S11!O452",
+  "S11!O453",
+  "S11!O455",
+  "S11!O524",
+  "S11!O525",
+  "S11!O526",
+  "S11!O527",
+  "S11!O528",
+  "S11!O529",
+  "S11!O530",
+  "S11!O541",
+  "S11!O542",
+  "S11!O543",
+  "S11!O825",
+  "S11!O826",
+  "S11!O838",
+  "S11!O839",
+  "S11!O840",
+  "S11!O841",
+  "S11!O842",
+  "S11!O843",
+  "S11!O844",
+  "S11!O845",
+  "S11!O846",
+  "S11!O847",
+  "S11!O848",
+  "S11!O849",
+  "S11!O850",
+  "S11!O851",
+  "S11!O852",
+  "S11!O853",
+  "S11!O854",
+  "S11!O855",
+  "S11!O872",
+  "S11!O873",
+  "S11!O874",
+  "S11!O875",
+  "S11!O876",
+  "S11!O877",
+  "S11!O878",
+  "S11!O889",
+  "S11!O890",
+  "S11!O891",
+  "S11!P524",
+  "S11!P525",
+  "S11!P526",
+  "S11!P527",
+  "S11!P528",
+  "S11!P529",
+  "S11!P530",
+  "S11!P541",
+  "S11!P542",
+  "S11!P543",
+  "S11!P818",
+  "S11!P819",
+  "S11!P820",
+  "S11!P821",
+  "S11!P822",
+  "S11!P823",
+  "S11!P824",
+  "S11!P835",
+  "S11!P836",
+  "S11!P837",
+  "S11!Q818",
+  "S11!Q819",
+  "S11!Q820",
+  "S11!Q821",
+  "S11!Q822",
+  "S11!Q823",
+  "S11!Q824",
+  "S11!Q835",
+  "S11!Q836",
+  "S11!Q837",
+  "S12!C100",
+  "S12!C104",
+  "S12!C106",
+  "S12!C107",
+  "S12!C108",
+  "S12!C111",
+  "S12!C113",
+  "S12!C114",
+  "S12!C117",
+  "S12!C118",
+  "S12!C119",
+  "S12!C120",
+  "S12!C121",
+  "S12!C122",
+  "S12!C124",
+  "S12!C125",
+  "S12!C126",
+  "S12!C127",
+  "S12!C128",
+  "S12!C129",
+  "S12!C33",
+  "S12!C34",
+  "S12!C35",
+  "S12!C497",
+  "S12!C50",
+  "S12!C501",
+  "S12!C502",
+  "S12!C503",
+  "S12!C504",
+  "S12!C507",
+  "S12!C508",
+  "S12!C509",
+  "S12!C510",
+  "S12!C511",
+  "S12!C514",
+  "S12!C515",
+  "S12!C516",
+  "S12!C517",
+  "S12!C518",
+  "S12!C52",
+  "S12!C522",
+  "S12!C524",
+  "S12!C525",
+  "S12!C56",
+  "S12!C59",
+  "S12!C62",
+  "S12!C63",
+  "S12!C66",
+  "S12!C68",
+  "S12!C70",
+  "S12!C71",
+  "S12!C72",
+  "S12!C73",
+  "S12!C75",
+  "S12!C77",
+  "S12!C78",
+  "S12!C79",
+  "S12!C80",
+  "S12!C84",
+  "S12!C85",
+  "S12!C86",
+  "S12!C87",
+  "S12!C89",
+  "S12!C91",
+  "S12!C92",
+  "S12!C93",
+  "S12!C94",
+  "S12!C97",
+  "S12!D33",
+  "S12!D34",
+  "S12!D35",
+  "S12!E33",
+  "S12!E34",
+  "S12!E35",
+  "S12!F33",
+  "S12!F34",
+  "S12!F35",
+  "S12!G33",
+  "S12!G34",
+  "S12!G35",
+  "S12!H100",
+  "S12!H101",
+  "S12!H103",
+  "S12!H104",
+  "S12!H105",
+  "S12!H106",
+  "S12!H107",
+  "S12!H108",
+  "S12!H110",
+  "S12!H111",
+  "S12!H112",
+  "S12!H113",
+  "S12!H114",
+  "S12!H115",
+  "S12!H117",
+  "S12!H118",
+  "S12!H119",
+  "S12!H120",
+  "S12!H121",
+  "S12!H122",
+  "S12!H124",
+  "S12!H125",
+  "S12!H126",
+  "S12!H127",
+  "S12!H128",
+  "S12!H129",
+  "S12!H33",
+  "S12!H34",
+  "S12!H35",
+  "S12!H47",
+  "S12!H48",
+  "S12!H49",
+  "S12!H495",
+  "S12!H496",
+  "S12!H497",
+  "S12!H499",
+  "S12!H50",
+  "S12!H500",
+  "S12!H501",
+  "S12!H502",
+  "S12!H503",
+  "S12!H504",
+  "S12!H506",
+  "S12!H507",
+  "S12!H508",
+  "S12!H509",
+  "S12!H51",
+  "S12!H510",
+  "S12!H511",
+  "S12!H513",
+  "S12!H514",
+  "S12!H515",
+  "S12!H516",
+  "S12!H517",
+  "S12!H518",
+  "S12!H52",
+  "S12!H521",
+  "S12!H522",
+  "S12!H523",
+  "S12!H524",
+  "S12!H525",
+  "S12!H526",
+  "S12!H54",
+  "S12!H55",
+  "S12!H56",
+  "S12!H57",
+  "S12!H58",
+  "S12!H59",
+  "S12!H61",
+  "S12!H62",
+  "S12!H63",
+  "S12!H64",
+  "S12!H65",
+  "S12!H66",
+  "S12!H68",
+  "S12!H69",
+  "S12!H70",
+  "S12!H71",
+  "S12!H72",
+  "S12!H73",
+  "S12!H75",
+  "S12!H76",
+  "S12!H77",
+  "S12!H78",
+  "S12!H79",
+  "S12!H80",
+  "S12!H82",
+  "S12!H83",
+  "S12!H84",
+  "S12!H85",
+  "S12!H86",
+  "S12!H87",
+  "S12!H89",
+  "S12!H90",
+  "S12!H91",
+  "S12!H92",
+  "S12!H93",
+  "S12!H94",
+  "S12!H96",
+  "S12!H97",
+  "S12!H98",
+  "S12!H99",
+  "S12!I33",
+  "S12!I34",
+  "S12!I35",
+  "S12!J33",
+  "S12!J34",
+  "S12!J35",
+  "S12!K33",
+  "S12!K34",
+  "S12!K35",
+  "S12!L33",
+  "S12!L34",
+  "S12!L35",
+  "S12!M33",
+  "S12!M34",
+  "S12!M35",
+  "S13!E19",
+  "S13!E20",
+  "S13!H19",
+  "S13!H20",
+  "S2!AD100",
+  "S2!AD101",
+  "S2!AD97",
+  "S2!AD98",
+  "S2!AD99",
+  "S2!AJ100",
+  "S2!AJ101",
+  "S2!AJ97",
+  "S2!AJ98",
+  "S2!AJ99",
+  "S2!B100",
+  "S2!B101",
+  "S2!B102",
+  "S2!B103",
+  "S2!B104",
+  "S2!B105",
+  "S2!B106",
+  "S2!B107",
+  "S2!B108",
+  "S2!B82",
+  "S2!B96",
+  "S2!B97",
+  "S2!B98",
+  "S2!B99",
+  "S2!C26",
+  "S2!C27",
+  "S2!C28",
+  "S2!C29",
+  "S2!C30",
+  "S2!C31",
+  "S2!C32",
+  "S2!C33",
+  "S2!C34",
+  "S2!C35",
+  "S2!C36",
+  "S2!C37",
+  "S2!C38",
+  "S2!C50",
+  "S2!C51",
+  "S2!C52",
+  "S2!C53",
+  "S2!C54",
+  "S2!C55",
+  "S2!C56",
+  "S2!C57",
+  "S2!C58",
+  "S2!C59",
+  "S2!E82",
+  "S2!E85",
+  "S2!G26",
+  "S2!G27",
+  "S2!G28",
+  "S2!G29",
+  "S2!G30",
+  "S2!G31",
+  "S2!G32",
+  "S2!G33",
+  "S2!G34",
+  "S2!G35",
+  "S2!G36",
+  "S2!G37",
+  "S2!G38",
+  "S2!G50",
+  "S2!G51",
+  "S2!G52",
+  "S2!G53",
+  "S2!G54",
+  "S2!G55",
+  "S2!G56",
+  "S2!G57",
+  "S2!G58",
+  "S2!G59",
+  "S2!H100",
+  "S2!H101",
+  "S2!H102",
+  "S2!H103",
+  "S2!H104",
+  "S2!H105",
+  "S2!H106",
+  "S2!H107",
+  "S2!H108",
+  "S2!H82",
+  "S2!H96",
+  "S2!H97",
+  "S2!H98",
+  "S2!H99",
+  "S2!I125",
+  "S2!I126",
+  "S2!I128",
+  "S2!I129",
+  "S2!I130",
+  "S2!I131",
+  "S2!I133",
+  "S2!I134",
+  "S2!I135",
+  "S2!I136",
+  "S2!I137",
+  "S2!J146",
+  "S2!J147",
+  "S2!J149",
+  "S2!J150",
+  "S2!J151",
+  "S2!J152",
+  "S2!J154",
+  "S2!J155",
+  "S2!J156",
+  "S2!J157",
+  "S2!J158",
+  "S2!K26",
+  "S2!K27",
+  "S2!K28",
+  "S2!K29",
+  "S2!K30",
+  "S2!K31",
+  "S2!K32",
+  "S2!K33",
+  "S2!K34",
+  "S2!K35",
+  "S2!K36",
+  "S2!K37",
+  "S2!K38",
+  "S2!K50",
+  "S2!K51",
+  "S2!K52",
+  "S2!K53",
+  "S2!K54",
+  "S2!K55",
+  "S2!K56",
+  "S2!K57",
+  "S2!K58",
+  "S2!K59",
+  "S2!M146",
+  "S2!M147",
+  "S2!M149",
+  "S2!M150",
+  "S2!M151",
+  "S2!M152",
+  "S2!M154",
+  "S2!M155",
+  "S2!M156",
+  "S2!M157",
+  "S2!M158",
+  "S2!O26",
+  "S2!O27",
+  "S2!O28",
+  "S2!O29",
+  "S2!O30",
+  "S2!O31",
+  "S2!O32",
+  "S2!O33",
+  "S2!O34",
+  "S2!O35",
+  "S2!O36",
+  "S2!O37",
+  "S2!O38",
+  "S2!O50",
+  "S2!O51",
+  "S2!O52",
+  "S2!O53",
+  "S2!O54",
+  "S2!O55",
+  "S2!O56",
+  "S2!O57",
+  "S2!O58",
+  "S2!O59",
+  "S2!P100",
+  "S2!P101",
+  "S2!P102",
+  "S2!P103",
+  "S2!P97",
+  "S2!P98",
+  "S2!P99",
+  "S2!S82",
+  "S2!V100",
+  "S2!V101",
+  "S2!V102",
+  "S2!V103",
+  "S2!V97",
+  "S2!V98",
+  "S2!V99",
+  "S3!B46",
+  "S3!B47",
+  "S3!B48",
+  "S3!B49",
+  "S3!B50",
+  "S3!B51",
+  "S3!B52",
+  "S3!B53",
+  "S3!B54",
+  "S3!B55",
+  "S3!C23",
+  "S3!C24",
+  "S3!C46",
+  "S3!C47",
+  "S3!C48",
+  "S3!C49",
+  "S3!C50",
+  "S3!C51",
+  "S3!C52",
+  "S3!C53",
+  "S3!C54",
+  "S3!C55",
+  "S3!E46",
+  "S3!E47",
+  "S3!E48",
+  "S3!E49",
+  "S3!E50",
+  "S3!E51",
+  "S3!E52",
+  "S3!E53",
+  "S3!E54",
+  "S3!E55",
+  "S3!F23",
+  "S3!F24",
+  "S3!G41",
+  "S3!G42",
+  "S3!G43",
+  "S3!G44",
+  "S3!G45",
+  "S3!G66",
+  "S3!G68",
+  "S3!I23",
+  "S3!I24",
+  "S3!I46",
+  "S3!I47",
+  "S3!I48",
+  "S3!I49",
+  "S3!I50",
+  "S3!I51",
+  "S3!I52",
+  "S3!I53",
+  "S3!I54",
+  "S3!I55",
+  "S3!I66",
+  "S3!I68",
+  "S3!J46",
+  "S3!J47",
+  "S3!J48",
+  "S3!J49",
+  "S3!J50",
+  "S3!J51",
+  "S3!J52",
+  "S3!J53",
+  "S3!J54",
+  "S3!J55",
+  "S3!K66",
+  "S3!K68",
+  "S3!L23",
+  "S3!L24",
+  "S3!M66",
+  "S3!M68",
+  "S3!O22",
+  "S3!O23",
+  "S3!O24",
+  "S3!O46",
+  "S3!O47",
+  "S3!O48",
+  "S3!O49",
+  "S3!O50",
+  "S3!O51",
+  "S3!O52",
+  "S3!O53",
+  "S3!O54",
+  "S3!O55",
+  "S3!O66",
+  "S3!O68",
+  "S3!Q22",
+  "S3!Q23",
+  "S3!Q24",
+  "S3!Q66",
+  "S3!Q68",
+  "S3!T14",
+  "S3!T66",
+  "S3!T68",
+  "S4!B37",
+  "S4!B38",
+  "S4!B39",
+  "S4!B40",
+  "S4!E37",
+  "S4!E38",
+  "S4!E39",
+  "S4!E40",
+  "S4!H37",
+  "S4!H38",
+  "S4!H39",
+  "S4!H40",
+  "S4!K37",
+  "S4!K38",
+  "S4!K39",
+  "S4!K40",
+  "S4!N37",
+  "S4!N38",
+  "S4!N39",
+  "S4!N40",
+  "S5!B109",
+  "S5!B28",
+  "S5!F101",
+  "S5!F102",
+  "S5!F103",
+  "S5!F104",
+  "S5!F105",
+  "S5!F106",
+  "S5!F107",
+  "S5!F108",
+  "S5!F109",
+  "S5!F110",
+  "S5!F111",
+  "S5!F112",
+  "S5!F113",
+  "S5!F114",
+  "S5!F115",
+  "S5!F116",
+  "S5!F117",
+  "S5!F118",
+  "S5!F28",
+  "S5!G56",
+  "S5!G58",
+  "S5!G59",
+  "S5!G60",
+  "S5!G61",
+  "S5!G62",
+  "S5!G63",
+  "S5!G66",
+  "S5!G69",
+  "S5!G70",
+  "S5!G71",
+  "S5!G74",
+  "S5!G75",
+  "S5!G76",
+  "S5!G77",
+  "S5!G79",
+  "S5!G80",
+  "S5!I56",
+  "S5!I58",
+  "S5!I59",
+  "S5!I60",
+  "S5!I61",
+  "S5!I62",
+  "S5!I63",
+  "S5!I66",
+  "S5!I69",
+  "S5!I70",
+  "S5!I71",
+  "S5!I74",
+  "S5!I75",
+  "S5!I76",
+  "S5!I77",
+  "S5!I79",
+  "S5!I80",
+  "S5!J101",
+  "S5!J102",
+  "S5!J103",
+  "S5!J104",
+  "S5!J105",
+  "S5!J106",
+  "S5!J107",
+  "S5!J108",
+  "S5!J109",
+  "S5!J110",
+  "S5!J111",
+  "S5!J112",
+  "S5!J113",
+  "S5!J114",
+  "S5!J115",
+  "S5!J116",
+  "S5!J117",
+  "S5!J118",
+  "S5!J28",
+  "S5!J29",
+  "S5!J35",
+  "S5!N105",
+  "S5!N106",
+  "S5!N107",
+  "S5!N108",
+  "S5!N109",
+  "S5!N110",
+  "S5!N111",
+  "S5!N112",
+  "S5!N113",
+  "S5!N114",
+  "S5!N115",
+  "S5!N116",
+  "S5!N117",
+  "S5!N118",
+  "S7!G39",
+  "S7!I39",
+  "S7!I40",
+  "S7!L39",
+  "S8!B100",
+  "S8!B101",
+  "S8!B102",
+  "S8!B103",
+  "S8!B104",
+  "S8!B105",
+  "S8!B106",
+  "S8!B107",
+  "S8!B108",
+  "S8!B109",
+  "S8!B110",
+  "S8!B111",
+  "S8!B112",
+  "S8!B113",
+  "S8!B114",
+  "S8!B115",
+  "S8!B116",
+  "S8!B117",
+  "S8!B118",
+  "S8!B126",
+  "S8!B127",
+  "S8!B128",
+  "S8!B129",
+  "S8!B130",
+  "S8!B131",
+  "S8!B132",
+  "S8!B133",
+  "S8!B134",
+  "S8!B135",
+  "S8!B136",
+  "S8!B137",
+  "S8!B138",
+  "S8!B139",
+  "S8!B140",
+  "S8!B141",
+  "S8!B142",
+  "S8!B143",
+  "S8!B144",
+  "S8!B145",
+  "S8!B146",
+  "S8!B147",
+  "S8!B148",
+  "S8!B149",
+  "S8!B150",
+  "S8!B151",
+  "S8!B152",
+  "S8!B153",
+  "S8!B154",
+  "S8!B155",
+  "S8!B38",
+  "S8!B39",
+  "S8!B40",
+  "S8!B41",
+  "S8!B42",
+  "S8!B43",
+  "S8!B99",
+  "S8!D100",
+  "S8!D101",
+  "S8!D102",
+  "S8!D103",
+  "S8!D104",
+  "S8!D105",
+  "S8!D106",
+  "S8!D107",
+  "S8!D108",
+  "S8!D109",
+  "S8!D110",
+  "S8!D111",
+  "S8!D112",
+  "S8!D113",
+  "S8!D114",
+  "S8!D115",
+  "S8!D116",
+  "S8!D117",
+  "S8!D118",
+  "S8!D126",
+  "S8!D127",
+  "S8!D128",
+  "S8!D129",
+  "S8!D130",
+  "S8!D131",
+  "S8!D132",
+  "S8!D133",
+  "S8!D134",
+  "S8!D135",
+  "S8!D136",
+  "S8!D137",
+  "S8!D138",
+  "S8!D139",
+  "S8!D140",
+  "S8!D141",
+  "S8!D142",
+  "S8!D143",
+  "S8!D144",
+  "S8!D145",
+  "S8!D146",
+  "S8!D147",
+  "S8!D148",
+  "S8!D149",
+  "S8!D150",
+  "S8!D151",
+  "S8!D152",
+  "S8!D153",
+  "S8!D154",
+  "S8!D155",
+  "S8!D64",
+  "S8!D99",
+  "S8!F64",
+  "S8!H64",
+  "S8!I100",
+  "S8!I101",
+  "S8!I102",
+  "S8!I103",
+  "S8!I104",
+  "S8!I105",
+  "S8!I106",
+  "S8!I107",
+  "S8!I108",
+  "S8!I109",
+  "S8!I110",
+  "S8!I111",
+  "S8!I112",
+  "S8!I113",
+  "S8!I114",
+  "S8!I115",
+  "S8!I116",
+  "S8!I117",
+  "S8!I118",
+  "S8!I126",
+  "S8!I127",
+  "S8!I128",
+  "S8!I129",
+  "S8!I130",
+  "S8!I131",
+  "S8!I132",
+  "S8!I133",
+  "S8!I134",
+  "S8!I135",
+  "S8!I136",
+  "S8!I137",
+  "S8!I138",
+  "S8!I139",
+  "S8!I140",
+  "S8!I141",
+  "S8!I142",
+  "S8!I143",
+  "S8!I144",
+  "S8!I145",
+  "S8!I146",
+  "S8!I147",
+  "S8!I148",
+  "S8!I149",
+  "S8!I150",
+  "S8!I151",
+  "S8!I152",
+  "S8!I153",
+  "S8!I154",
+  "S8!I155",
+  "S8!I38",
+  "S8!I39",
+  "S8!I40",
+  "S8!I41",
+  "S8!I42",
+  "S8!I43",
+  "S8!I99",
+  "S8!J38",
+  "S8!J39",
+  "S8!J40",
+  "S8!J41",
+  "S8!J42",
+  "S8!J43",
+  "S8!J64",
+  "S8!K100",
+  "S8!K101",
+  "S8!K102",
+  "S8!K103",
+  "S8!K104",
+  "S8!K105",
+  "S8!K106",
+  "S8!K107",
+  "S8!K108",
+  "S8!K109",
+  "S8!K110",
+  "S8!K111",
+  "S8!K112",
+  "S8!K113",
+  "S8!K114",
+  "S8!K115",
+  "S8!K116",
+  "S8!K117",
+  "S8!K118",
+  "S8!K126",
+  "S8!K127",
+  "S8!K128",
+  "S8!K129",
+  "S8!K130",
+  "S8!K131",
+  "S8!K132",
+  "S8!K133",
+  "S8!K134",
+  "S8!K135",
+  "S8!K136",
+  "S8!K137",
+  "S8!K138",
+  "S8!K139",
+  "S8!K140",
+  "S8!K141",
+  "S8!K142",
+  "S8!K143",
+  "S8!K144",
+  "S8!K145",
+  "S8!K146",
+  "S8!K147",
+  "S8!K148",
+  "S8!K149",
+  "S8!K150",
+  "S8!K151",
+  "S8!K152",
+  "S8!K153",
+  "S8!K154",
+  "S8!K155",
+  "S8!K35",
+  "S8!K37",
+  "S8!K38",
+  "S8!K39",
+  "S8!K40",
+  "S8!K41",
+  "S8!K42",
+  "S8!K43",
+  "S8!K89",
+  "S8!K92",
+  "S8!K93",
+  "S8!K94",
+  "S8!K95",
+  "S8!K96",
+  "S8!K97",
+  "S8!K98",
+  "S8!K99",
+  "S8!L38",
+  "S8!L39",
+  "S8!L40",
+  "S8!L41",
+  "S8!L42",
+  "S8!L43",
+  "S8!L64",
+  "S8!N64",
+  "S9!D48",
+  "S9!E48",
+  "S9!F21",
+  "S9!F22",
+  "S9!F23",
+  "S9!F24",
+  "S9!F25",
+  "S9!F28",
+  "S9!F29",
+  "S9!F30",
+  "S9!F31",
+  "S9!F32",
+  "S9!F54",
+  "S9!F55",
+  "S9!F56",
+  "S9!F57",
+  "S9!F58",
+  "S9!F59",
+  "S9!F61",
+  "S9!F62",
+  "S9!F63",
+  "S9!F64",
+  "S9!F65",
+  "S9!F66",
+  "S9!F68",
+  "S9!F69",
+  "S9!F70",
+  "S9!F71",
+  "S9!F72",
+  "S9!F73",
+  "S9!F74",
+  "S9!F75",
+  "S9!F76",
+  "S9!F77",
+  "S9!F78",
+  "S9!G21",
+  "S9!G22",
+  "S9!G23",
+  "S9!G24",
+  "S9!G25",
+  "S9!G28",
+  "S9!G29",
+  "S9!G30",
+  "S9!G31",
+  "S9!G32",
+  "S9!G54",
+  "S9!G55",
+  "S9!G56",
+  "S9!G57",
+  "S9!G58",
+  "S9!G59",
+  "S9!G61",
+  "S9!G62",
+  "S9!G63",
+  "S9!G64",
+  "S9!G65",
+  "S9!G66",
+  "S9!G68",
+  "S9!G69",
+  "S9!G70",
+  "S9!G71",
+  "S9!G72",
+  "S9!G73",
+  "S9!G74",
+  "S9!G75",
+  "S9!G76",
+  "S9!G77",
+  "S9!G78",
+  "S9!H191",
+  "S9!H192",
+  "S9!H193",
+  "S9!H194",
+  "S9!H196",
+  "S9!H197",
+  "S9!H198",
+  "S9!H200"
+ ],
+ "prohibidos": {
+  "M59": [
+   300,
+   1260,
+   3600,
+   60,
+   54
+  ],
+  "M57": [
+   "AGRICOLA",
+   "FORESTAL"
+  ],
+  "R17": [
+   "GOBIERNO LOCAL",
+   "GOBIERNO NACIONAL"
+  ],
+  "S2!E85": [
+   6
+  ],
+  "S3!F14": [
+   "Gerencia de Desarrollo Economico",
+   "MIDAGRI "
+  ],
+  "S3!I22": [
+   "Chontabamba"
+  ],
+  "S3!L22": [
+   "Chontabamba"
+  ],
+  "S3!XFB66": "VERDADERO",
+  "S3!XFC66": "VERDADERO",
+  "S3!XFD66": "VERDADERO",
+  "S3!XFB67": "VERDADERO",
+  "S3!XFC67": "VERDADERO",
+  "S3!XFB68": "VERDADERO",
+  "S3!XFC68": "VERDADERO",
+  "S3!XFD68": "VERDADERO",
+  "S3!XFB69": "VERDADERO",
+  "S3!XFD69": "VERDADERO",
+  "S3!H75": [
+   84
+  ],
+  "S3!XFB82": "VERDADERO",
+  "S3!XFC82": "VERDADERO",
+  "S3!XFD82": "VERDADERO",
+  "S3!XFA83": "VERDADERO",
+  "S3!XFC83": "VERDADERO",
+  "S3!XFD83": "VERDADERO",
+  "S3!XFA84": "VERDADERO",
+  "S3!XFB84": "VERDADERO",
+  "S3!XFD84": "VERDADERO",
+  "S3!XFA85": "VERDADERO",
+  "S3!XFB85": "VERDADERO",
+  "S3!XFC85": "VERDADERO",
+  "S3!XFD85": "VERDADERO",
+  "S3!XFA86": "VERDADERO",
+  "S3!XFB86": "VERDADERO",
+  "S3!XFC86": "VERDADERO",
+  "S3!XFD86": "VERDADERO",
+  "S3!XFA87": "VERDADERO",
+  "S3!XFC87": "VERDADERO",
+  "S3!XFD87": "VERDADERO",
+  "S3!XFA88": "VERDADERO",
+  "S3!XFB88": "VERDADERO",
+  "S3!XFC88": "VERDADERO",
+  "S3!XFD88": "VERDADERO",
+  "S3!XFA89": "VERDADERO",
+  "S3!XFB89": "VERDADERO",
+  "S3!XFC89": "VERDADERO",
+  "S3!XFD89": "VERDADERO",
+  "S3!XFA90": "VERDADERO",
+  "S3!XFB90": "VERDADERO",
+  "S3!XFC90": "VERDADERO",
+  "S3!XFD90": "VERDADERO",
+  "S3!XFA91": "VERDADERO",
+  "S3!XFB91": "VERDADERO",
+  "S3!XFC91": "VERDADERO",
+  "S3!XFD91": "VERDADERO",
+  "S3!XFB92": "VERDADERO",
+  "S3!XFC92": "VERDADERO",
+  "S3!XFD92": "VERDADERO",
+  "S3!XFA93": "VERDADERO",
+  "S3!XFB93": "VERDADERO",
+  "S3!XFC93": "VERDADERO",
+  "S3!XFD93": "VERDADERO",
+  "S3!XFA94": "VERDADERO",
+  "S3!XFB94": "VERDADERO",
+  "S3!XFC94": "VERDADERO",
+  "S3!XFD94": "VERDADERO",
+  "S3!XFA95": "VERDADERO",
+  "S3!XFB95": "VERDADERO",
+  "S3!XFC95": "VERDADERO",
+  "S3!XFD95": "VERDADERO",
+  "S3!XFB103": "VERDADERO",
+  "S3!XFC103": "VERDADERO",
+  "S3!XFD103": "VERDADERO",
+  "S3!XFA104": "VERDADERO",
+  "S3!XFC104": "VERDADERO",
+  "S3!XFD104": "VERDADERO",
+  "S3!XFA105": "VERDADERO",
+  "S3!XFB105": "VERDADERO",
+  "S3!XFD105": "VERDADERO",
+  "S3!XFA106": "VERDADERO",
+  "S3!XFC106": "VERDADERO",
+  "S3!XFD106": "VERDADERO",
+  "S3!XFA107": "VERDADERO",
+  "S3!XFB107": "VERDADERO",
+  "S3!XFD107": "VERDADERO",
+  "S3!XFA108": "VERDADERO",
+  "S3!XFB108": "VERDADERO",
+  "S3!XFC108": "VERDADERO",
+  "S4!B16": [
+   300,
+   3482,
+   3910,
+   3600
+  ],
+  "S5!B22": [
+   "Deficiente tratamiento de la post producción ",
+   "Deficiente tratamiento de la post producción"
+  ],
+  "S5!B24": [
+   "Deficiente tratamiento de la post producción ",
+   "Deficiente tratamiento de la post producción"
+  ],
+  "S5!B26": [
+   "Deficiente tratamiento de la post producción ",
+   "Deficiente tratamiento de la post producción"
+  ],
+  "S6!H17": [
+   1,
+   18,
+   1.5
+  ],
+  "S7!G37": [
+   60,
+   300
+  ],
+  "S7!L37": [
+   300,
+   240,
+   54
+  ],
+  "S8!I90": [
+   7200,
+   1200
+  ],
+  "S8!K90": [
+   6,
+   1200
+  ],
+  "S8!I91": [
+   18,
+   3
+  ],
+  "S8!K91": [
+   6,
+   3
+  ],
+  "S9!D15": [
+   2,
+   "2"
+  ],
+  "S9!E15": [
+   18,
+   12,
+   "12"
+  ],
+  "S9!XFD152": "VERDADERO",
+  "S9!XFD153": "VERDADERO",
+  "S9!XFD154": "VERDADERO",
+  "S9!XFD155": "VERDADERO",
+  "S9!XFD160": "VERDADERO",
+  "S9!XFD161": "VERDADERO",
+  "S9!XFD162": "VERDADERO",
+  "S9!XFD163": "VERDADERO",
+  "S9!XFD164": "VERDADERO",
+  "S9!XFD212": "VERDADERO",
+  "S9!XFD213": "VERDADERO",
+  "S9!XFD214": "VERDADERO",
+  "S9!XFD215": "VERDADERO",
+  "S9!XFD221": "VERDADERO",
+  "S9!XFD222": "VERDADERO",
+  "S9!XFD223": "VERDADERO",
+  "S9!XFD224": "VERDADERO",
+  "S9!XFD225": "VERDADERO",
+  "S9!XFC191": "VERDADERO",
+  "S9!XFC192": "VERDADERO",
+  "S9!XFC193": "VERDADERO",
+  "S9!XFC194": "VERDADERO",
+  "S9!XFC196": "VERDADERO",
+  "S9!XFC197": "VERDADERO",
+  "S9!XFC198": "VERDADERO",
+  "S9!XFC200": "VERDADERO",
+  "S11!M21": [
+   630000,
+   661500,
+   110250.0
+  ],
+  "S11!M22": [
+   201600,
+   211680,
+   35280.0,
+   33600.0
+  ],
+  "S11!M23": [
+   27000,
+   28350,
+   4725.0,
+   4500.0
+  ],
+  "S11!M24": [
+   78000,
+   81900,
+   6825.0,
+   5600
+  ],
+  "S11!M25": [
+   38400,
+   40320,
+   5040.0
+  ],
+  "S11!M26": [
+   60000,
+   63000,
+   15750.0
+  ],
+  "S11!M27": [
+   39000,
+   40950,
+   10237.5
+  ],
+  "S11!M54": [
+   1008000,
+   1068480,
+   29680.0
+  ],
+  "S11!M55": [
+   174000,
+   184440,
+   15370.0
+  ],
+  "S11!M56": [
+   174000,
+   184440,
+   30740.0
+  ],
+  "S11!F424": [
+   42000
+  ],
+  "S11!G424": [
+   42000
+  ],
+  "S11!H424": [
+   42000
+  ],
+  "S11!I424": [
+   42000
+  ],
+  "S11!J424": [
+   42000
+  ],
+  "S11!K424": [
+   42000
+  ],
+  "S11!L424": [
+   42000
+  ],
+  "S11!M424": [
+   42000
+  ],
+  "S11!N424": [
+   42000
+  ],
+  "S11!O424": [
+   42000
+  ],
+  "S11!F417": [
+   66000
+  ],
+  "S11!G417": [
+   66000
+  ],
+  "S11!H417": [
+   66000
+  ],
+  "S11!I417": [
+   66000
+  ],
+  "S11!J417": [
+   66000
+  ],
+  "S11!K417": [
+   66000
+  ],
+  "S11!L417": [
+   66000
+  ],
+  "S11!M417": [
+   66000
+  ],
+  "S11!N417": [
+   66000
+  ],
+  "S11!O417": [
+   66000
+  ],
+  "S11!F515": [
+   "24/05/2027",
+   "01/07/2028"
+  ],
+  "S11!F516": [
+   "Mes",
+   "Semestre",
+   "Año"
+  ],
+  "S11!F517": [
+   18,
+   8,
+   3
+  ],
+  "S11!H584": [
+   2646000,
+   2700000
+  ],
+  "S12!E49": [
+   0.79,
+   0.85,
+   0.8
+  ],
+  "S12!E51": [
+   0.42,
+   0.8,
+   0.62
+  ],
+  "S12!E57": [
+   0.6,
+   0.8,
+   0.65
+  ],
+  "S12!E58": [
+   0.42,
+   0.8,
+   0.62
+  ],
+  "S12!E64": [
+   0.6,
+   0.8,
+   0.65
+  ],
+  "S12!E65": [
+   0.42,
+   0.8,
+   0.62
+  ],
+  "S12!E98": [
+   0.79,
+   0.85,
+   0.8
+  ],
+  "S12!E99": [
+   0.6,
+   0.8,
+   0.65
+  ],
+  "S12!E101": [
+   0.735,
+   0.622,
+   0.672
+  ],
+  "S12!E105": [
+   0.79,
+   0.85,
+   0.8
+  ],
+  "S12!E112": [
+   0.79,
+   0.85,
+   0.8
+  ],
+  "S12!E115": [
+   0.735,
+   0.622,
+   0.672
+  ],
+  "S12!E495": [
+   0.79,
+   0.85,
+   0.8
+  ],
+  "S12!E496": [
+   0.6,
+   0.8,
+   0.65
+  ],
+  "S12!E523": [
+   0.79,
+   0.85,
+   0.8
+  ],
+  "S12!E526": [
+   0.735,
+   0.622,
+   0.672
+  ],
+  "AN1!C4": [
+   "Elsa",
+   "Teófilo"
+  ],
+  "AN1!C8": [
+   "04329154",
+   4329154,
+   "04331802",
+   4331802
+  ],
+  "AN2!E12": [
+   23700,
+   51360
+  ],
+  "AN2!E14": [
+   30000
+  ],
+  "AN2!E5": [
+   1127700
+  ],
+  "PEC!C7": [
+   3600,
+   1260
+  ],
+  "PEC!C114": [
+   4200,
+   1260
+  ],
+  "PEC!C19": [
+   3600,
+   14
+  ],
+  "PEC!C125": [
+   4200,
+   12
+  ],
+  "PEC!C31": [
+   0.52,
+   52.0,
+   "52%",
+   "52 %",
+   0.22,
+   22.0,
+   "22%",
+   "22 %"
+  ],
+  "PEC!C136": [
+   0.7,
+   70.0,
+   "70%",
+   "70 %",
+   0.16,
+   16.0,
+   "16%",
+   "16 %"
+  ],
+  "PEC!C43": [
+   215
+  ],
+  "PEC!C147": [
+   180
+  ]
+ },
+ "controles": {
+  "inversion-infraestructura": 1127700,
+  "inversion-intangibles": 1437360,
+  "inversion-otros": 134940,
+  "inversion-total": 2700000,
+  "cronograma-total": 2700000,
+  "van-social": [
+   1029325.25,
+   1029325
+  ]
+ },
+ "final": {},
+ "final_sin_verificar": {
+  "S6!H29": 12,
+  "S8!F89": "Equipos",
+  "S8!F90": "Infraestructura",
+  "S8!F91": "Infraestructura",
+  "S8!F92": "Equipos",
+  "S8!F93": "Equipos",
+  "S8!F94": "Equipos",
+  "S8!F95": "Vehiculos",
+  "S8!F96": "Intangibles",
+  "S8!F97": "Intangibles",
+  "S8!F98": "Intangibles",
+  "S11!M103": 2700000,
+  "S11!M47": 1127700,
+  "S11!M92": 1437360,
+  "S11!M101": 134940,
+  "S11!Q524": 661500,
+  "S11!Q525": 211680,
+  "S11!Q526": 28350,
+  "S11!Q527": 81900,
+  "S11!Q528": 40320,
+  "S11!Q529": 63000,
+  "S11!Q530": 40950,
+  "S11!Q541": 1068480,
+  "S11!Q542": 184440,
+  "S11!Q543": 184440,
+  "S11!L578": 2700000,
+  "S11!Q569": 2565060,
+  "S11!L577": 134940,
+  "S12!D32": 545400.0,
+  "S12!E32": 545400.0,
+  "S12!F32": 545400.0,
+  "S12!G32": 545400.0,
+  "S12!H32": 545400.0,
+  "S12!I32": 545400.0,
+  "S12!J32": 545400.0,
+  "S12!K32": 545400.0,
+  "S12!L32": 545400.0,
+  "S12!M32": 545400.0,
+  "S12!F648": 1029325.2496354976,
+  "S12!F649": 0.17372649277242525,
+  "S12!F261": 2237987.9821016947,
+  "AN2!E10": 2430000,
+  "AN2!E16": 135060,
+  "AN2!E23": 134940,
+  "AN2!E25": 2700000,
+  "PEC!D232": 545400.0,
+  "PEC!C102": 676800.0,
+  "PEC!C201": 1222200.0
+ },
+ "omitidas": [
+  "S8!C38",
+  "S8!C39",
+  "S8!C40",
+  "S8!C41",
+  "S8!C42",
+  "S8!C43",
+  "S8!E38",
+  "S8!E39",
+  "S8!E40",
+  "S8!E41",
+  "S8!E42",
+  "S8!E43",
+  "S8!G38",
+  "S8!G39",
+  "S8!G40",
+  "S8!G41",
+  "S8!G42",
+  "S8!G43",
+  "S9!H21",
+  "S9!H22",
+  "S9!H23",
+  "S9!H24",
+  "S9!H25",
+  "S9!H28",
+  "S9!H29",
+  "S9!H30",
+  "S9!H31",
+  "S9!H32"
+ ],
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "S2": "AREA DE ESTUDIO",
+  "S3": "UNIDAD PRODUCTORA",
+  "S4": "INVOLUCRADOS",
+  "S5": "PROBLEMA-OBJETIVO",
+  "S6": "HORIZONTE DE EVALUACIÓN",
+  "S7": "BRECHA DE SERVICIO",
+  "S8": "ANALISIS TÉCNICO",
+  "S9": "GESTIÓN",
+  "S10": "SOSTENIBILIDAD",
+  "S11": "COSTO TOTAL",
+  "S12": "EVALUACION SOCIAL",
+  "S13": "MARCO LOGICO",
+  "S14": "CONCLUSIONES",
+  "AN1": "Anexo 01",
+  "AN2": "Anexo 02",
+  "PRO": "Protocolo final",
+  "AGR": "Agricola",
+  "PEC": "Pecuaria",
+  "FOR": "Forestal"
+ }
+}
