@@ -1,0 +1,95 @@
+﻿Peligros y riesgo
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+Peligros en el área de estudio
+
+Peligros analizados
+Peligro;¿Puede afectar al sistema de riego?;Fuente revisada;¿Requiere más información de campo?
+Inundaciones;No;Sigrid;No
+Movimientos en masa;No;Ingemmet;No
+Lluvias intensas;Sí;Senamhi;No
+Sismos;Sí;IGP;No
+Sequías;No;ANA;No
+Erosión;Sí;Inspección de campo;Sí
+
+Caracterización de los peligros
+
+Frecuencia
+Peligro;Ocurre en promedio cada (años);Veces que ocurriría en el horizonte de evaluación;Fuente
+Lluvias intensas;1;11;Senamhi
+Sismos;8;1;IGP
+Erosión;2;5;Comisión de regantes
+
+Intensidad
+Peligro;Tiempo que paralizaría el servicio;Fuente
+Lluvias intensas;Solo por algunos días;Comisión de regantes
+Sismos;De 1 a 3 semanas;IGP
+Erosión;De 1 a 3 meses;Comisión de regantes
+
+Exposición de los activos (sin proyecto)
+
+Exposición
+Activo;Peligro;¿Expuesto?;¿Se puede disminuir la exposición?;Comentario
+Estructura de Captación (Bocatoma);Lluvias intensas;Sí;Sí;La toma se pierde en cada creciente
+Estructura de Captación (Bocatoma);Sismos;Sí;No;
+Estructura de Captación (Bocatoma);Erosión;Sí;Sí;
+Canal de conducción;Lluvias intensas;Sí;Sí;Los taludes de tierra se socavan
+Canal de conducción;Sismos;Sí;No;
+Canal de conducción;Erosión;Sí;Sí;
+
+Puntos del mapa de peligros
+Activo;Este;Norte
+Estructura de Captación (Bocatoma);247 310;9 337 420
+
+Fuente del mapa de peligros: Visor Sigrid.
+
+Vulnerabilidad sin proyecto
+
+Fragilidad de los activos (sin proyecto). Escala: 0 baja, 1 media, 2 alta
+Peligro;Activo;Tipo de construcción;Puntaje;Mantenimiento;Puntaje 
+Lluvias intensas;Estructura de Captación (Bocatoma);Sacos de arena apilados;2;Reposición tras cada creciente;2
+Lluvias intensas;Canal de conducción;Tierra sin revestir;2;Una limpieza al año;1
+Sismos;Estructura de Captación (Bocatoma);Sacos sueltos sin estructura;0;No aplica inspección;1
+Sismos;Canal de conducción;Tierra compactada;0;Sin inspección;1
+Erosión;Estructura de Captación (Bocatoma);Fondo sin protección;2;Sin mantenimiento preventivo;2
+Erosión;Canal de conducción;Taludes verticales;2;Una limpieza al año;2
+
+Resiliencia del servicio (sin proyecto). Escala: 2 alta, 1 media, 0 baja
+Peligro;Capacidades del operador;Puntaje;Organización para la respuesta;Puntaje 
+Lluvias intensas;Un tomero sin capacitación;0;Sin organización de respuesta;0
+Sismos;Un tomero sin capacitación;0;Sin organización de respuesta;0
+Erosión;Un tomero sin capacitación;0;Faenas cuando se corta el agua;1
+
+Riesgo con proyecto
+
+Medidas de reducción del riesgo de desastres. Barraje fijo con poza disipadora, enrocado de protección y canal revestido con borde libre de 0.30 m.
+
+Exposición con proyecto
+Activo;Peligro;¿Expuesto?;¿Se puede cambiar de localización?;Comentario
+Estructura de Captación (Bocatoma);Lluvias intensas;Sí;No;Barraje fijo con aliviadero
+Estructura de Captación (Bocatoma);Sismos;Sí;No;Peligro regional
+Estructura de Captación (Bocatoma);Erosión;Sí;No;Poza disipadora y enrocado
+Canal de conducción;Lluvias intensas;Sí;No;Borde libre mayor
+Canal de conducción;Sismos;Sí;No;Peligro regional
+Canal de conducción;Erosión;No;No;El revestimiento evita la socavación
+
+Fragilidad de los activos (con proyecto). Escala: 0 baja, 1 media, 2 alta
+Peligro;Activo;Tipo de construcción;Puntaje;Mantenimiento;Puntaje 
+Lluvias intensas;Estructura de Captación (Bocatoma);Barraje de concreto ciclópeo;0;Inspección trimestral;0
+Lluvias intensas;Canal de conducción;Concreto simple;0;Dos limpiezas al año;0
+Sismos;Estructura de Captación (Bocatoma);Norma E.030;0;Inspección anual;0
+Sismos;Canal de conducción;Juntas cada 3 m;0;Resane anual;0
+Erosión;Estructura de Captación (Bocatoma);Poza disipadora;0;Reposición de enrocado;1
+Erosión;Canal de conducción;Canal revestido;0;Dos limpiezas al año;0
+
+Resiliencia del servicio (con proyecto). Escala: 2 alta, 1 media, 0 baja
+Peligro;Capacidades del operador;Puntaje;Organización para la respuesta;Puntaje 
+Lluvias intensas;Dos tomeros capacitados;2;Brigada de riego formada;1
+Sismos;Dos tomeros capacitados;2;Brigada de riego formada;1
+Erosión;Dos tomeros capacitados;2;Brigada de riego formada;1
+
+Información secundaria revisada
+
+""
+Fuente;Qué concluye
+Senamhi, mapas hidrometeorológicos;Clasifica la zona como de lluvias abundantes todo el año

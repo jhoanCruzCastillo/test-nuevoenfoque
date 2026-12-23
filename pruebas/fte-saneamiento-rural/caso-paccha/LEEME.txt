@@ -1,0 +1,12 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO RURAL (no es un documento oficial)
+
+Caso: Agua potable, UBS con arrastre, alcantarillado y PTAR en Paccha Alta y Ccollpa (sierra, contrata)
+Plantilla: fte-saneamiento-rural. Lo genera generar_casos.py con los datos de caso_paccha.py.
+
+Qué prueba: los cuatro sistemas a la vez, centro poblado concentrado (alcantarillado y PTAR) y anexo disperso (UBS), servicios
+existentes con JASS, contrata con utilidad e IGV, control concurrente, cronograma trimestral en CSV y dos alternativas.
+Conflictos: población de Ccollpa (02: 126; 01: 141), volumen del reservorio actual (05: 12 m3; 09: 15 m3) y costo unitario del
+colector (06: 148.50; 09: 158.40).
+No deben entrar: los indicadores de la alternativa 1 en la columna de la 2.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-saneamiento-rural/caso-paccha

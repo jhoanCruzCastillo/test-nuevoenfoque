@@ -69,7 +69,7 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
       datosDe: (id) => analizador.datos(idExcel, id),
       // El texto de cada archivo (si se pudo extraer): para saber de qué alternativa habla una línea.
       textoDe: async (a) => {
-        const ruta = adjuntos.rutaTexto(idExcel, a);
+        const ruta = adjuntos.rutaLectura(idExcel, a);
         return ruta ? fsp.readFile(ruta, 'utf8') : null;
       },
       actuales,

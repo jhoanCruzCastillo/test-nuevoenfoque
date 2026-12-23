@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+Caso: Canal de riego Shimbillo – Rioja (selva)
+Plantilla: fte-riego. Lo genera generar_casos.py con los datos de caso_shimbillo.py.
+
+Qué prueba: selva, una sola alternativa, Obras por Impuestos, exoneración del IGV, cronograma mensual, duración menor de un año, tanque evaporímetro con un solo
+coeficiente, precipitación confiable, Kc mensual del estudio y pocos documentos.
+Conflicto: costo unitario del barraje fijo (05: 338 000; 06: 352 000).  Fe de erratas: longitud de los muros (140 -> 150 ml).
+Sin dato: código, otra población, encuesta, área de impacto, daños y medidas de riesgo con costo, volumen de hace cinco años y alternativa 2 (todo queda vacío).
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-riego/caso-shimbillo

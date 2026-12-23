@@ -1,0 +1,7 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO RURAL (no es un documento oficial)
+
+1. Informe de campo (documento 03): en el cuadro de fuentes, el caudal mínimo estimado de la quebrada Shitariyacu dice 3.8 l/s; debe decir 3.1 l/s.
+
+2. Memoria de cálculo (documento 06): en los parámetros de la demanda, las pérdidas de agua con proyecto dicen 25 %; deben decir 20 %.

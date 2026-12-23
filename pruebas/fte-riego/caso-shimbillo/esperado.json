@@ -1,0 +1,1079 @@
+{
+ "plantilla": "fte-riego",
+ "caso": "Canal de riego Shimbillo – Rioja (selva)",
+ "celdas": {
+  "R17": "GOBIERNO LOCAL",
+  "R19": {
+   "~": "Municipalidad Provincial de Rioja"
+  },
+  "R21": {
+   "~": "Unidad Formuladora de Infraestructura"
+  },
+  "M58": 1,
+  "S3!F14": "Sistema de riego Shimbillo",
+  "S2!C19": "San Martín",
+  "S2!G19": "Rioja",
+  "S2!K19": "Elías Soplín Vargas",
+  "S2!O19": "Segunda Jerusalén",
+  "S2!C27": "San Martín",
+  "S2!G27": "Rioja",
+  "S2!K27": "Elías Soplín Vargas",
+  "S2!O27": "Segunda Jerusalén",
+  "S2!G37": {
+   "~": "ortofoto municipal"
+  },
+  "S2!B45": {
+   "~": "Arcilloso"
+  },
+  "S2!E45": 3900000,
+  "S2!H45": {
+   "~": "Suelo de aguajal"
+  },
+  "S2!S45": {
+   "~": "Estudio de"
+  },
+  "S2!B51": 872,
+  "S2!E51": 22.8,
+  "S2!I51": 83,
+  "S2!L51": 1510,
+  "S2!P51": {
+   "~": "Senamhi, estación"
+  },
+  "S2!B54": {
+   "~": "Se ubica junto a"
+  },
+  "S2!B60": {
+   "~": "Agua potable"
+  },
+  "S2!H60": {
+   "~": "Red pública por"
+  },
+  "S2!B61": {
+   "~": "Salud"
+  },
+  "S2!H61": {
+   "~": "Un puesto de"
+  },
+  "S2!P60": {
+   "~": "Hormigón"
+  },
+  "S2!V60": {
+   "~": "Cantera del río"
+  },
+  "S3!C23": "San Martín",
+  "S3!F23": "Rioja",
+  "S3!I23": "Elías Soplín Vargas",
+  "S3!L23": "Segunda Jerusalén",
+  "S3!O23": 247310,
+  "S3!Q23": 9337420,
+  "S3!B31": 390,
+  "S3!E31": 126,
+  "S3!F31": 0.009,
+  "S3!G31": {
+   "~": "Resolución Directoral 0077-2024-ANA-AAA HUALLAGA"
+  },
+  "S3!H31": 0.78,
+  "S3!I31": 5.4,
+  "S3!M39": {
+   "~": "Toma directa sin"
+  },
+  "S3!M40": {
+   "~": "Canal de tierra"
+  },
+  "S3!M41": {
+   "~": "Reparto de parcela"
+  },
+  "S3!E48": "Estructura de Captación (Bocatoma)",
+  "S3!G48": {
+   "~": "RM 0494-2022-MIDAGRI"
+  },
+  "S3!I48": "No",
+  "S3!J48": {
+   "~": "No hay barraje"
+  },
+  "S3!O48": {
+   "~": "Construir barraje fijo"
+  },
+  "S3!E53": "Canal de conducción",
+  "S3!G53": {
+   "~": "RM 0494-2022-MIDAGRI"
+  },
+  "S3!I53": "No",
+  "S3!J53": {
+   "~": "Taludes caídos y"
+  },
+  "S3!O53": {
+   "~": "Revestir el canal"
+  },
+  "S3!XFC66": "VERDADERO",
+  "S3!G78": "10/02/2026",
+  "S3!XFB78": "VERDADERO",
+  "S3!I78": {
+   "~": "Limpieza con retroexcavadora"
+  },
+  "S3!K78": 22500,
+  "S3!M78": "NO",
+  "S3!O78": "NO",
+  "S3!Q78": {
+   "~": "No hay maquinaria"
+  },
+  "S3!T78": {
+   "~": "Comisión de"
+  },
+  "S3!G91": 9120000,
+  "S3!H91": 8870000,
+  "S3!I91": 9340000,
+  "S3!J91": 9055000,
+  "S4!B16": 529,
+  "S4!E16": "Rural",
+  "S4!K16": {
+   "~": "Padrón de"
+  },
+  "S4!B30": "Organización de Usuarios de Agua para Riego",
+  "S4!E30": "Beneficiario",
+  "S4!H30": {
+   "~": "Pierde la toma"
+  },
+  "S4!K30": {
+   "~": "Tener agua para"
+  },
+  "S4!N30": {
+   "~": "Opera y mantiene"
+  },
+  "S4!B31": "Sociedad Civil",
+  "S4!E31": "Cooperante",
+  "S4!H31": {
+   "~": "Baja calidad del"
+  },
+  "S4!K31": {
+   "~": "Mejorar su proveeduría"
+  },
+  "S4!N31": {
+   "~": "Financia y ejecuta"
+  },
+  "S8!E34": "Barraje fijo",
+  "S8!G34": "Concreto ciclópeo",
+  "S8!L34": {
+   "~": "Hay piedra grande"
+  },
+  "S8!I34": "Condiciones climáticas y físicas",
+  "S8!E37": "Canal de conducción",
+  "S8!G37": "Concreto simple",
+  "S8!L37": {
+   "~": "Se puede vaciar"
+  },
+  "S8!I37": "Disponibilidad de recursos",
+  "S8!D59": {
+   "~": "Caudal de 780"
+  },
+  "S8!F59": {
+   "~": "Trazo actual del"
+  },
+  "S8!J59": {
+   "~": "Barraje y canal"
+  },
+  "S8!L59": {
+   "~": "Sección trapezoidal con"
+  },
+  "S8!N59": {
+   "~": "Topografía y estudio"
+  },
+  "S8!H59": "Concreto ciclópeo",
+  "S8!H60": "Concreto simple",
+  "S6!H17": 1,
+  "S6!H24": 20,
+  "S6!H26": 10,
+  "S2!G90": "NO",
+  "S2!I90": {
+   "~": "Sigrid"
+  },
+  "S2!Q90": "NO",
+  "S2!G91": "NO",
+  "S2!I91": {
+   "~": "Ingemmet"
+  },
+  "S2!Q91": "NO",
+  "S2!G92": "SI",
+  "S2!I92": {
+   "~": "Senamhi"
+  },
+  "S2!Q92": "NO",
+  "S2!G96": "SI",
+  "S2!I96": {
+   "~": "IGP"
+  },
+  "S2!Q96": "NO",
+  "S2!G97": "NO",
+  "S2!I97": {
+   "~": "ANA"
+  },
+  "S2!Q97": "NO",
+  "S2!G101": "SI",
+  "S2!I101": {
+   "~": "Inspección"
+  },
+  "S2!Q101": "SI",
+  "CAR!D15": 1,
+  "CAR!F15": 11,
+  "CAR!K15": {
+   "~": "Senamhi"
+  },
+  "CAR!D33": "Solo por algunos días",
+  "CAR!K33": {
+   "~": "Comisión"
+  },
+  "CAR!D16": 8,
+  "CAR!F16": 1,
+  "CAR!K16": {
+   "~": "IGP"
+  },
+  "CAR!D34": "De 1 a 3 semanas",
+  "CAR!K34": {
+   "~": "IGP"
+  },
+  "CAR!D17": 2,
+  "CAR!F17": 5,
+  "CAR!K17": {
+   "~": "Comisión"
+  },
+  "CAR!D35": "De 1 a 3 meses",
+  "CAR!K35": {
+   "~": "Comisión"
+  },
+  "S3!B96": "Estructura de Captación (Bocatoma)",
+  "S3!I96": {
+   "~": "La toma se"
+  },
+  "S3!F96": "Si",
+  "S3!G96": "Si",
+  "S3!F97": "Si",
+  "S3!G97": "No",
+  "S3!F98": "Si",
+  "S3!G98": "Si",
+  "S3!B102": "Canal de conducción",
+  "S3!I102": {
+   "~": "Los taludes de"
+  },
+  "S3!F102": "Si",
+  "S3!G102": "Si",
+  "S3!F103": "Si",
+  "S3!G103": "No",
+  "S3!F104": "Si",
+  "S3!G104": "Si",
+  "S3!N204": "Estructura de Captación (Bocatoma)",
+  "S3!Q204": 247310,
+  "S3!S204": 9337420,
+  "S3!E206": {
+   "~": "Visor Sigrid"
+  },
+  "VUL!F8": {
+   "~": "Sacos de arena"
+  },
+  "VUL!J8": 2,
+  "VUL!K8": {
+   "~": "Reposición tras cada"
+  },
+  "VUL!P8": 2,
+  "VUL!F9": {
+   "~": "Tierra sin revestir"
+  },
+  "VUL!J9": 2,
+  "VUL!K9": {
+   "~": "Una limpieza al"
+  },
+  "VUL!P9": 1,
+  "VUL!D51": {
+   "~": "Un tomero sin"
+  },
+  "VUL!I51": 0,
+  "VUL!J51": {
+   "~": "Sin organización de"
+  },
+  "VUL!P51": 0,
+  "VUL!F14": {
+   "~": "Sacos sueltos sin"
+  },
+  "VUL!J14": 0,
+  "VUL!K14": {
+   "~": "No aplica inspección"
+  },
+  "VUL!P14": 1,
+  "VUL!F15": {
+   "~": "Tierra compactada"
+  },
+  "VUL!J15": 0,
+  "VUL!K15": {
+   "~": "Sin inspección"
+  },
+  "VUL!P15": 1,
+  "VUL!D55": {
+   "~": "Un tomero sin"
+  },
+  "VUL!I55": 0,
+  "VUL!J55": {
+   "~": "Sin organización de"
+  },
+  "VUL!P55": 0,
+  "VUL!F20": {
+   "~": "Fondo sin protección"
+  },
+  "VUL!J20": 2,
+  "VUL!K20": {
+   "~": "Sin mantenimiento preventivo"
+  },
+  "VUL!P20": 2,
+  "VUL!F21": {
+   "~": "Taludes verticales"
+  },
+  "VUL!J21": 2,
+  "VUL!K21": {
+   "~": "Una limpieza al"
+  },
+  "VUL!P21": 2,
+  "VUL!D59": {
+   "~": "Un tomero sin"
+  },
+  "VUL!I59": 0,
+  "VUL!J59": {
+   "~": "Faenas cuando se"
+  },
+  "VUL!P59": 1,
+  "S8!B49": {
+   "~": "Barraje fijo con"
+  },
+  "S8!F239": "Si",
+  "S8!G239": "No",
+  "S8!I239": {
+   "~": "Barraje fijo con"
+  },
+  "S8!F240": "Si",
+  "S8!G240": "No",
+  "S8!I240": {
+   "~": "Peligro regional"
+  },
+  "S8!F241": "Si",
+  "S8!G241": "No",
+  "S8!I241": {
+   "~": "Poza disipadora y"
+  },
+  "S8!F245": "Si",
+  "S8!G245": "No",
+  "S8!I245": {
+   "~": "Borde libre mayor"
+  },
+  "S8!F246": "Si",
+  "S8!G246": "No",
+  "S8!I246": {
+   "~": "Peligro regional"
+  },
+  "S8!F247": "No",
+  "S8!G247": "No",
+  "S8!I247": {
+   "~": "El revestimiento evita"
+  },
+  "VAT!F10": {
+   "~": "Barraje de concreto"
+  },
+  "VAT!J10": 0,
+  "VAT!K10": {
+   "~": "Inspección trimestral"
+  },
+  "VAT!P10": 0,
+  "VAT!F11": {
+   "~": "Concreto simple"
+  },
+  "VAT!J11": 0,
+  "VAT!K11": {
+   "~": "Dos limpiezas al"
+  },
+  "VAT!P11": 0,
+  "VAT!D53": {
+   "~": "Dos tomeros capacitados"
+  },
+  "VAT!I53": 2,
+  "VAT!J53": {
+   "~": "Brigada de riego"
+  },
+  "VAT!P53": 1,
+  "VAT!F16": {
+   "~": "Norma E.030"
+  },
+  "VAT!J16": 0,
+  "VAT!K16": {
+   "~": "Inspección anual"
+  },
+  "VAT!P16": 0,
+  "VAT!F17": {
+   "~": "Juntas cada 3"
+  },
+  "VAT!J17": 0,
+  "VAT!K17": {
+   "~": "Resane anual"
+  },
+  "VAT!P17": 0,
+  "VAT!D57": {
+   "~": "Dos tomeros capacitados"
+  },
+  "VAT!I57": 2,
+  "VAT!J57": {
+   "~": "Brigada de riego"
+  },
+  "VAT!P57": 1,
+  "VAT!F22": {
+   "~": "Poza disipadora"
+  },
+  "VAT!J22": 0,
+  "VAT!K22": {
+   "~": "Reposición de enrocado"
+  },
+  "VAT!P22": 1,
+  "VAT!F23": {
+   "~": "Canal revestido"
+  },
+  "VAT!J23": 0,
+  "VAT!K23": {
+   "~": "Dos limpiezas al"
+  },
+  "VAT!P23": 0,
+  "VAT!D61": {
+   "~": "Dos tomeros capacitados"
+  },
+  "VAT!I61": 2,
+  "VAT!J61": {
+   "~": "Brigada de riego"
+  },
+  "VAT!P61": 1,
+  "FUE!B112": {
+   "~": "Clasifica la zona"
+  },
+  "S5!B22": "Insuficiente disponibilidad de agua para riego",
+  "S5!F22": {
+   "~": "El caudal cae"
+  },
+  "S5!J22": "Inadecuada infraestructura de derivación/captación.",
+  "S5!J23": "Inadecuada infraestructura de conducción.",
+  "S5!B25": "Deficiente gestión de agua para riego",
+  "S5!F25": {
+   "~": "El 60 %"
+  },
+  "S5!J25": "Deficiente operación y mantenimiento  del sistema de riego.",
+  "S5!B37": "Bajo nivel de oferta de productos agrícolas al mercado.",
+  "S5!F37": {
+   "~": "Solo se logra"
+  },
+  "S5!J37": "Bajos ingresos de los productores agrarios.",
+  "S5!N37": {
+   "~": "El 47 %"
+  },
+  "S5!G56": "Construcción",
+  "S5!I56": "Barraje fijo",
+  "S5!G57": "Construcción",
+  "S5!I57": "Muro de encauzamiento",
+  "S5!G59": "Remodelación",
+  "S5!I59": "Canal de conducción",
+  "S5!G60": "Construcción",
+  "S5!I60": "Canal de conducción - Aforador",
+  "S5!G62": "Implementación",
+  "S5!I62": "Capacidades al personal responsable de la U.P. en operación y mantenimiento.",
+  "S5!B104": {
+   "~": "Barraje fijo y"
+  },
+  "S5!F104": [
+   "a 1.1",
+   "1.1"
+  ],
+  "S5!F105": [
+   "a 1.2",
+   "1.2"
+  ],
+  "S5!F106": [
+   "a 2.1",
+   "2.1"
+  ],
+  "S5!F107": [
+   "a 2.2",
+   "2.2"
+  ],
+  "S5!N104": [
+   "a 3.1",
+   "3.1"
+  ],
+  "S8!I89": 1,
+  "S8!K89": 1,
+  "S8!I90": 2,
+  "S8!K90": 150,
+  "S8!I91": 1,
+  "S8!K91": 4100,
+  "S8!I92": 3,
+  "S8!K92": 3,
+  "S8!I93": 4,
+  "BAL!C4": {
+   "~": "Río Shimbillo"
+  },
+  "BAL!D6": {
+   "~": "Mayo"
+  },
+  "BAL!B12": "San Martín",
+  "BAL!H12": "Rioja",
+  "BAL!B13": "Elías Soplín Vargas",
+  "BAL!H13": "Segunda Jerusalén",
+  "BAL!J15": 247290,
+  "BAL!F15": 9337455,
+  "BAL!B20": 1.62,
+  "BAL!B21": 1.75,
+  "BAL!B22": 2.1,
+  "BAL!B23": 1.95,
+  "BAL!B24": 1.54,
+  "BAL!B25": 1.22,
+  "BAL!B26": 0.98,
+  "BAL!B27": 0.86,
+  "BAL!B28": 0.91,
+  "BAL!B29": 1.13,
+  "BAL!B30": 1.38,
+  "BAL!B31": 1.51,
+  "BAL!C50": "Rioja Sur",
+  "BAL!B52": 872,
+  "BAL!F52": 6.08,
+  "BAL!K52": [
+   77.17,
+   -77.17
+  ],
+  "BAL!D54": "Tanque Evaporimetro",
+  "BAL!C56": 0.75,
+  "BAL!D59": 4.2,
+  "BAL!D60": 4.1,
+  "BAL!D61": 3.9,
+  "BAL!D62": 3.7,
+  "BAL!D63": 3.6,
+  "BAL!D64": 3.5,
+  "BAL!D65": 3.9,
+  "BAL!D66": 4.4,
+  "BAL!D67": 4.6,
+  "BAL!D68": 4.5,
+  "BAL!D69": 4.4,
+  "BAL!D70": 4.3,
+  "BAL!C75": "Rioja Sur",
+  "BAL!D77": "Precipitación Confiable",
+  "BAL!D80": 138,
+  "BAL!D81": 152,
+  "BAL!D82": 181,
+  "BAL!D83": 158,
+  "BAL!D84": 112,
+  "BAL!D85": 78,
+  "BAL!D86": 66,
+  "BAL!D87": 71,
+  "BAL!D88": 109,
+  "BAL!D89": 151,
+  "BAL!D90": 148,
+  "BAL!D91": 146,
+  "BAL!A101": "Arroz",
+  "BAL!D101": "Enero",
+  "BAL!E101": 240,
+  "BAL!A102": "Maíz grano",
+  "BAL!D102": "Julio",
+  "BAL!E102": 150,
+  "BAL!G101": "Arroz",
+  "BAL!J101": "Enero",
+  "BAL!K101": 240,
+  "BAL!G102": "Arroz",
+  "BAL!J102": "Julio",
+  "BAL!K102": 150,
+  "BAL!G103": "Vainita",
+  "BAL!J103": "Julio",
+  "BAL!K103": 30,
+  "BAL!C149": 0.58,
+  "BAL!I149": 0.9,
+  "BAL!C151": 0.72,
+  "BAL!I151": 0.85,
+  "BAL!C153": 0.4,
+  "BAL!I153": 0.4,
+  "BAL!C155": 24,
+  "BAL!I155": 24,
+  "BAL!C157": 5,
+  "BAL!I157": 5,
+  "BAL!B220": 1.05,
+  "BAL!C220": 1.1,
+  "BAL!D220": 1.2,
+  "BAL!E220": 1.1,
+  "BAL!F220": 0.95,
+  "VNP!C18": 5900,
+  "VNP!C30": 5600,
+  "VNP!C42": 1.12,
+  "VNP!C19": 3300,
+  "VNP!C31": 3900,
+  "VNP!C43": 0.98,
+  "VNP!C127": 6300,
+  "VNP!C139": 7500,
+  "VNP!C128": 6300,
+  "VNP!C140": 7100,
+  "VNP!C129": 4100,
+  "VNP!C141": 5200,
+  "VNP!N153": 1.9,
+  "S11!M41": 341200.0,
+  "S11!M42": 341200.0,
+  "S11!M43": 0.0,
+  "S11!M86": 2480.0,
+  "S11!M87": 2480.0,
+  "S11!M88": 0.0,
+  "S11!M96": 62000,
+  "S11!M97": 148000,
+  "S11!M98": 171000,
+  "S11!M99": 29000,
+  "S11!M22": 1650,
+  "S11!M23": 688,
+  "S11!M24": 7400,
+  "S11!M54": 6200,
+  "S11!F515": "01/06/2027",
+  "S11!F516": "Mes",
+  "S11!F517": 8,
+  "S11!J524": 202800.0,
+  "S11!K524": 202800.0,
+  "S11!K818": 0.5,
+  "S11!L818": 0.5,
+  "S11!K525": 110880.0,
+  "S11!L525": 166320.0,
+  "S11!L819": 0.4,
+  "S11!M819": 0.6,
+  "S11!J526": 338496.0,
+  "S11!K526": 676992.0,
+  "S11!L526": 676992.0,
+  "S11!M526": 676992.0,
+  "S11!N526": 676992.0,
+  "S11!O526": 338496.0,
+  "S11!K820": 0.1,
+  "S11!L820": 0.2,
+  "S11!M820": 0.2,
+  "S11!N820": 0.2,
+  "S11!O820": 0.2,
+  "S11!P820": 0.1,
+  "S11!N527": 13320.0,
+  "S11!O527": 13320.0,
+  "S11!O821": 0.5,
+  "S11!P821": 0.5,
+  "S11!M541": 7440.0,
+  "S11!N541": 7440.0,
+  "S11!O541": 7440.0,
+  "S11!P541": 7440.0,
+  "S11!N835": 0.25,
+  "S11!O835": 0.25,
+  "S11!P835": 0.25,
+  "S11!Q835": 0.25,
+  "S11!D573": 7750.0,
+  "S11!E573": 7750.0,
+  "S11!F573": 7750.0,
+  "S11!G573": 7750.0,
+  "S11!H573": 7750.0,
+  "S11!I573": 7750.0,
+  "S11!J573": 7750.0,
+  "S11!K573": 7750.0,
+  "S11!D574": 148000,
+  "S11!E575": 25650.0,
+  "S11!F575": 25650.0,
+  "S11!G575": 25650.0,
+  "S11!H575": 25650.0,
+  "S11!I575": 25650.0,
+  "S11!J575": 25650.0,
+  "S11!K575": 17100.0,
+  "S11!K576": 29000,
+  "S11!G410": {
+   "~": "2028"
+  },
+  "S11!F417": 7200,
+  "S11!G417": 7200,
+  "S11!H417": 7200,
+  "S11!I417": 7200,
+  "S11!J417": 7200,
+  "S11!K417": 7200,
+  "S11!L417": 7200,
+  "S11!M417": 7200,
+  "S11!N417": 7200,
+  "S11!O417": 7200,
+  "S11!F418": 26500,
+  "S11!G418": 26500,
+  "S11!H418": 26500,
+  "S11!I418": 26500,
+  "S11!J418": 26500,
+  "S11!K418": 26500,
+  "S11!L418": 26500,
+  "S11!M418": 26500,
+  "S11!N418": 26500,
+  "S11!O418": 26500,
+  "S11!F422": 6000,
+  "S11!G422": 6000,
+  "S11!H422": 6000,
+  "S11!I422": 6000,
+  "S11!J422": 6000,
+  "S11!K422": 6000,
+  "S11!L422": 6000,
+  "S11!M422": 6000,
+  "S11!N422": 6000,
+  "S11!O422": 6000,
+  "S11!F424": 14400,
+  "S11!G424": 14400,
+  "S11!H424": 14400,
+  "S11!I424": 14400,
+  "S11!J424": 14400,
+  "S11!K424": 14400,
+  "S11!L424": 14400,
+  "S11!M424": 14400,
+  "S11!N424": 14400,
+  "S11!O424": 14400,
+  "S11!F425": 11800,
+  "S11!G425": 11800,
+  "S11!H425": 11800,
+  "S11!I425": 11800,
+  "S11!J425": 11800,
+  "S11!K425": 11800,
+  "S11!L425": 11800,
+  "S11!M425": 11800,
+  "S11!N425": 11800,
+  "S11!O425": 11800,
+  "S11!F426": 5200,
+  "S11!G426": 5200,
+  "S11!H426": 5200,
+  "S11!I426": 5200,
+  "S11!J426": 5200,
+  "S11!K426": 5200,
+  "S11!L426": 5200,
+  "S11!M426": 5200,
+  "S11!N426": 5200,
+  "S11!O426": 5200,
+  "S11!F429": 9600,
+  "S11!G429": 9600,
+  "S11!H429": 9600,
+  "S11!I429": 9600,
+  "S11!J429": 9600,
+  "S11!K429": 9600,
+  "S11!L429": 9600,
+  "S11!M429": 9600,
+  "S11!N429": 9600,
+  "S11!O429": 9600,
+  "S12!C38": 0.4,
+  "S12!C39": 0.12,
+  "S12!C40": 0.1,
+  "S12!E40": 0.8,
+  "S12!C41": 0.12,
+  "S12!E41": 0.61,
+  "S12!C42": 0.2,
+  "S12!E42": 0.5,
+  "S12!C43": 0.06,
+  "S12!E43": 0.735,
+  "S12!C45": 0.4,
+  "S12!C46": 0.12,
+  "S12!C47": 0.1,
+  "S12!E47": 0.8,
+  "S12!C48": 0.12,
+  "S12!E48": 0.61,
+  "S12!C49": 0.2,
+  "S12!E49": 0.5,
+  "S12!C50": 0.06,
+  "S12!E50": 0.735,
+  "S12!C52": 0.4,
+  "S12!C53": 0.12,
+  "S12!C54": 0.1,
+  "S12!E54": 0.8,
+  "S12!C55": 0.12,
+  "S12!E55": 0.61,
+  "S12!C56": 0.2,
+  "S12!E56": 0.5,
+  "S12!C57": 0.06,
+  "S12!E57": 0.735,
+  "S12!C59": 0.35,
+  "S12!C60": 0.4,
+  "S12!C61": 0.1,
+  "S12!E61": 0.8,
+  "S12!C62": 0.1,
+  "S12!E62": 0.61,
+  "S12!C63": 0.05,
+  "S12!E63": 0.5,
+  "S12!C66": 0.2,
+  "S12!C68": 0.8,
+  "S12!E68": 0.8,
+  "S12!C265": 0.2,
+  "S12!E265": 0.8,
+  "S12!C266": 0.2,
+  "S12!E266": 0.61,
+  "S12!C267": 0.6,
+  "S12!E267": 0.5,
+  "S12!C269": 0.6,
+  "S12!C270": 0.2,
+  "S12!C274": 0.2,
+  "S12!E274": 0.735,
+  "S12!C276": 0.7,
+  "S12!C278": 0.1,
+  "S12!E278": 0.8,
+  "S12!C279": 0.2,
+  "S12!E279": 0.61,
+  "S12!C291": 0.1,
+  "S12!C293": 0.3,
+  "S12!E293": 0.8,
+  "S12!C294": 0.2,
+  "S12!E294": 0.61,
+  "S12!C295": 0.4,
+  "S12!E295": 0.5,
+  "S9!D15": [
+   "-",
+   0
+  ],
+  "S9!E15": 8,
+  "S9!F26": "01/06/2027",
+  "S9!G26": "30/06/2027",
+  "S9!H26": {
+   "~": "Empresa privada"
+  },
+  "S9!F40": "01/07/2027",
+  "S9!G40": "31/12/2027",
+  "S9!H40": {
+   "~": "Empresa privada"
+  },
+  "S9!F41": "01/10/2027",
+  "S9!G41": "28/01/2028",
+  "S9!H41": {
+   "~": "Empresa privada"
+  },
+  "S9!F44": "03/01/2028",
+  "S9!G44": "31/01/2028",
+  "S9!H44": {
+   "~": "Empresa privada"
+  },
+  "S9!H67": {
+   "~": "Autorización del ANA"
+  },
+  "S9!XFC67": "VERDADERO",
+  "S10!E20": 0.014,
+  "S10!B33": {
+   "~": "Con 85 %"
+  },
+  "S10!G39": {
+   "~": "La comisión de"
+  },
+  "S10!K39": {
+   "~": "Acta"
+  },
+  "S10!G40": {
+   "~": "La tarifa se"
+  },
+  "S10!K40": {
+   "~": "Convenio"
+  },
+  "S10!G41": {
+   "~": "Convenio entre comisión"
+  },
+  "S10!K41": {
+   "~": "Convenio"
+  },
+  "S10!G42": {
+   "~": "La comisión tiene"
+  },
+  "S10!K42": {
+   "~": "Libro"
+  },
+  "S10!B50": "Mercado",
+  "S10!E50": {
+   "~": "Caída del precio"
+  },
+  "S10!H50": "Media",
+  "S10!J50": "Alto",
+  "S10!L50": {
+   "~": "Contratos de venta"
+  },
+  "S13!E26": {
+   "~": "4 100 m"
+  },
+  "S14!B12": "*",
+  "S14!B13": "*",
+  "S14!B14": "*",
+  "S14!B19": "*",
+  "S14!B20": "*",
+  "S9!XFD56": "VERDADERO",
+  "S9!XFD88": "VERDADERO",
+  "S9!B78": {
+   "~": "Comisión de Regantes"
+  }
+ },
+ "conflictos": {
+  "S11!M21": [
+   338000,
+   352000
+  ]
+ },
+ "vacias": [
+  "R23",
+  "S2!C20",
+  "S2!G20",
+  "S2!K20",
+  "S2!O20",
+  "S2!C21",
+  "S2!G21",
+  "S2!K21",
+  "S2!O21",
+  "S2!C28",
+  "S2!G28",
+  "S2!K28",
+  "S2!O28",
+  "S2!C29",
+  "S2!G29",
+  "S2!K29",
+  "S2!O29",
+  "S3!J16",
+  "S2!B46",
+  "S2!E46",
+  "S2!H46",
+  "S2!S46",
+  "S2!B47",
+  "S2!E47",
+  "S2!H47",
+  "S2!S47",
+  "S2!B62",
+  "S2!H62",
+  "S2!B63",
+  "S2!H63",
+  "S2!P61",
+  "S2!V61",
+  "S2!P62",
+  "S2!V62",
+  "S3!C24",
+  "S3!F24",
+  "S3!I24",
+  "S3!L24",
+  "S3!O24",
+  "S3!Q24",
+  "S3!C25",
+  "S3!F25",
+  "S3!I25",
+  "S3!L25",
+  "S3!O25",
+  "S3!Q25",
+  "S4!B22",
+  "S4!E22",
+  "S4!K22",
+  "S4!B32",
+  "S4!E32",
+  "S4!H32",
+  "S4!K32",
+  "S4!N32",
+  "S4!B33",
+  "S4!E33",
+  "S4!H33",
+  "S4!K33",
+  "S4!N33",
+  "CAR!D18",
+  "CAR!F18",
+  "CAR!K18",
+  "CAR!D19",
+  "CAR!F19",
+  "CAR!K19",
+  "CAR!D20",
+  "CAR!F20",
+  "CAR!K20",
+  "S3!N205",
+  "S3!Q205",
+  "S3!S205",
+  "S3!N206",
+  "S3!Q206",
+  "S3!S206",
+  "S5!J24",
+  "S5!J26",
+  "S5!J27",
+  "S5!G58",
+  "S5!I58",
+  "S5!G61",
+  "S5!I61",
+  "S5!G63",
+  "S5!I63",
+  "S5!G64",
+  "S5!I64",
+  "S5!G65",
+  "S5!I65",
+  "S5!G66",
+  "S5!I66",
+  "S5!G67",
+  "S5!I67",
+  "S5!G68",
+  "S5!I68",
+  "S5!G69",
+  "S5!I69",
+  "S5!G70",
+  "S5!I70",
+  "S5!G71",
+  "S5!I71",
+  "S5!G72",
+  "S5!I72",
+  "S5!G73",
+  "S5!I73",
+  "S8!I94",
+  "S8!K94",
+  "S8!I95",
+  "S8!K95",
+  "BAL!A103",
+  "BAL!D103",
+  "BAL!E103",
+  "BAL!A104",
+  "BAL!D104",
+  "BAL!E104",
+  "BAL!G104",
+  "BAL!J104",
+  "BAL!K104",
+  "BAL!G105",
+  "BAL!J105",
+  "BAL!K105",
+  "S10!B51",
+  "S10!E51",
+  "S10!H51",
+  "S10!J51",
+  "S10!L51",
+  "S10!B52",
+  "S10!E52",
+  "S10!H52",
+  "S10!J52",
+  "S10!L52",
+  "S9!XFD52",
+  "S9!XFD53",
+  "S9!XFD54",
+  "S9!XFD55",
+  "S9!XFD85",
+  "S9!XFD86",
+  "S9!XFD87",
+  "S9!XFD89"
+ ],
+ "prohibidos": {
+  "S8!K90": [
+   140
+  ],
+  "S3!J16": [
+   "SR-20-0418"
+  ]
+ },
+ "controles": {
+  "inversion-infraestructura": 4094400.0,
+  "inversion-intangibles": 29760.0,
+  "inversion-otros": 410000,
+  "inversion-total": 4534160.0,
+  "cronograma-total": 4534160.0
+ },
+ "final": {},
+ "hojas": {
+  "S2": "AREA DE ESTUDIO",
+  "S3": "UNIDAD PRODUCTORA",
+  "S4": "INVOLUCRADOS",
+  "S5": "PROBLEMA-OBJETIVO",
+  "S6": "HORIZONTE DE EVALUACIÓN",
+  "S7": "BRECHA DE SERVICIO",
+  "S8": "ANALISIS TÉCNICO",
+  "S9": "GESTIÓN",
+  "S10": "SOSTENIBILIDAD",
+  "S11": "COSTO TOTAL",
+  "S12": "EVALUACION SOCIAL",
+  "S13": "MARCO LOGICO",
+  "S14": "CONCLUSIONES",
+  "BAL": "ReporteBalance",
+  "VNP": "Evaluacion_economicaAnexo",
+  "FUE": "Informacion",
+  "IMP": "Area de Impacto",
+  "CAR": "Caracterizacion",
+  "VUL": "Vulnerabilidad",
+  "VAT": "Vulnerabilidad_AT",
+  "MRR": "MRR MACC (COSTOS)",
+  "RES": "Resumen"
+ }
+}

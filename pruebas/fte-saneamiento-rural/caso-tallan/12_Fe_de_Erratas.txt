@@ -1,0 +1,5 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO RURAL (no es un documento oficial)
+
+En el planteamiento técnico (documento 06), la dotación domiciliaria con proyecto dice 60 l/hab/día, que corresponde a UBS sin arrastre; debe decir 90 l/hab/día, por ser UBS con arrastre hidráulico en la costa.

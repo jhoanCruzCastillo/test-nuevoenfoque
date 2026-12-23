@@ -33,6 +33,7 @@ for (const plantilla of registro.plantillas.values()) {
   const a = principales[0];
   const b = principales.find((x) => distinto(x, a) && x.fila > a.fila);
   const c = principales.find((x) => distinto(x, a) && distinto(x, b) && x.fila > b.fila);
+  if (!b || !c) continue; // la hoja principal de riego solo tiene dos numerales por llenar
   const lugar = (x) => ({ numeral: x.seccion, titulo: `Numeral ${x.seccion}`, hoja, celda: x.celda, fila: x.fila, col: x.col });
   const propuesto = (x, estado, actual, valor, extra = {}) => ({
     id: x.id, hoja, celda: x.celda, rango: x.celda, seccion: x.seccion, fila: x.fila, col: x.col, filaFin: x.fila, colFin: x.col,

@@ -78,7 +78,8 @@ const DUDA =
  * y el campo queda como faltante, para que lo decida quien llena.
  */
 export function notaDudosa(nota) {
-  return DUDA.test(String(nota ?? ''));
+  // «Se asume el mismo orden que en 2.1.5» habla de la fila en que va, no del valor.
+  return DUDA.test(String(nota ?? '').replace(/\bse asum(?:e|ió) (?:que es |que sigue )?(?:el|en el) mismo orden\b[^.;]*/gi, ''));
 }
 
 /**
@@ -245,6 +246,13 @@ export function opcionDelTexto(campo, valor, texto) {
   return lista.slice(1).every((x) => clave(lista[0]).startsWith(clave(x))) ? lista[0] : null;
 }
 
+/** Lista larga por su clave (sin tildes ni mayúsculas): «Elías Soplín Vargas» → «Elías Soplin Vargas». Sin las que se confunden. */
+export function opcionesPorClave(valores) {
+  const m = new Map();
+  for (const x of valores) m.set(clave(x), m.has(clave(x)) && m.get(clave(x)) !== x ? null : x);
+  return m;
+}
+
 /**
  * Ajusta un valor a la regla del campo.
  * @returns {{ ok: true, valor: string|number } | { ok: false, motivo: string }}
@@ -308,6 +316,8 @@ export function validar(campo, valor, cita = '') {
     const f = fechaTexto(valor);
     return f ? { ok: true, valor: f } : { ok: false, motivo: 'no es una fecha completa (dd/mm/aaaa)' };
   }
+  const deLista = v?.opciones?.get(clave(valor));
+  if (deLista) return { ok: true, valor: deLista };
   const enUnidad = cantidadEnUnidad(campo, valor);
   if (enUnidad !== null) return { ok: true, valor: enUnidad };
   const texto = String(valor).trim();

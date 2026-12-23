@@ -30,7 +30,7 @@ import { ocultasDe } from '../xlsx-filas.mjs';
 import { camino, causasProbables, trazar } from './dependencias.mjs';
 import { evaluarFormula } from './formula.mjs';
 import { enProsa, esDecisiva, mapaDe, operandos, precedentes, salidasDe } from './mapa.mjs';
-import { clave, validar } from './valores.mjs';
+import { aNumero, clave, validar } from './valores.mjs';
 
 const ERROR_FORMULA = /^#(REF!|DIV\/0!|VALUE!|N\/A|NAME\?|NUM!|NULL!)/;
 const MAX_POR_TIPO = 40;
@@ -198,6 +198,7 @@ export async function revisarFicha({ plantilla, esquema, ruta }) {
     const r = validar(c, v);
     if (r.ok && c.validacion.tipo !== 'lista') continue;
     if (r.ok && clave(r.valor) === clave(v)) continue;
+    if (r.ok && typeof v === 'number' && aNumero(r.valor) === v) continue; // opción «0.80» guardada como 0.8
     n++;
     agregar({
       tipo: 'valor',

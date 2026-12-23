@@ -1,0 +1,12 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO RURAL (no es un documento oficial)
+
+Caso: Agua potable y UBS composteras en Nuevo Belén y Alto Belén (selva alta, creación)
+Plantilla: fte-saneamiento-rural. Lo genera generar_casos.py con los datos de caso_alonso.py.
+
+Qué prueba: un solo sistema de agua para dos caseríos sin servicio (acarreo), UBS por centro poblado, obra por administración
+directa (sin utilidad ni IGV) y una sola alternativa.
+Conflictos: ingreso familiar de Alto Belén (02: 640; 01: 580) y flete de las UBS (07: 58 600; 06: 52 600).
+Fe de erratas: caudal mínimo de la quebrada (3.8 -> 3.1) y pérdidas con proyecto (25 % -> 20 %).
+Sin dato: responsable de la UEI y ensayo de percolación de Alto Belén. No hay alcantarillado ni PTAR: sus hojas quedan vacías.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-saneamiento-rural/caso-alonso

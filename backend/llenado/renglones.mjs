@@ -53,6 +53,10 @@ export function completarRenglones(esquema, datos, texto, descartados = []) {
   const campoEn = new Map(); // hoja|numeral|fila|col → campo
   for (const c of esquema.campos) if (!c.virtual && Number.isInteger(c.fila)) campoEn.set(`${c.hoja}|${c.seccion}|${c.fila}|${c.col}`, c);
 
+  const enCuadro = new Map(); // línea → cuadros (hoja|numeral) con un dato que cita solo esa línea
+  for (const [k, filas] of cuadros)
+    for (const xs of filas.values()) for (const x of xs) if (x.en.length === 1) enCuadro.set(x.en[0], (enCuadro.get(x.en[0]) ?? new Set()).add(k));
+
   const nuevos = [];
   const vistos = []; // un tramo por cuadro reconocido: { k, filas, delta, suyas, min, max, deCol, malas }
   for (const [k, filas] of cuadros) {
@@ -115,9 +119,12 @@ export function completarRenglones(esquema, datos, texto, descartados = []) {
     if (orden.some((p, i) => i && p < orden[i - 1])) continue;
     const suyas = [...t.suyas];
     // Filas numeradas («Componente 1», «Componente 2»…): el renglón de al lado que el análisis se saltó entero es la fila
-    // de al lado, si todas sus celdas caben en su columna (el encabezado o un subtotal no caben).
+    // de al lado, si todas sus celdas caben en su columna (el encabezado o un subtotal no caben). Un renglón que el
+    // análisis ya puso en otro cuadro de la hoja no se saltó: es de ese cuadro (el otro centro poblado, el otro sistema).
     const cabe = (f) => {
       const celdas = lineas[f + delta]?.celdas ?? [];
+      const hoja = k.slice(0, k.lastIndexOf('|') + 1);
+      if ([...(enCuadro.get(f + delta) ?? [])].some((o) => o !== k && o.startsWith(hoja))) return false;
       if (filas.has(f) || celdas.length !== nCeldas(t) || fija.size < 3) return false;
       return [...fija].every(([col, p]) => {
         const c = campoEn.get(`${k}|${f}|${col}`);
@@ -174,8 +181,15 @@ export function listasDesdeArriba(esquema, datos) {
 
 const DICE = /^\s*[-•*]?\s*(?:donde\s+)?dice\s*:?\s*(.+)$/i;
 const DEBE = /^\s*[-•*]?\s*debe\s+decir\s*:?\s*(.+)$/i;
+// En una sola línea: «la dotación dice 60 l/hab/día; debe decir 90 l/hab/día».
+const DICE_DEBE = /^(.*?)\bdicen?\s*:?\s*(.+?)[;,.]?\s+(?:y\s+)?deben?\s+decir\s*:?\s*(.+)$/i;
+// Sin «dice»: «la longitud de los muros es de 150 ml, no de 140 ml» (los dos con cifra).
+const VERBO = '(?:es|son|cuestan?|miden?|tienen?|asciende|suman?)(?:\\s+(?:de|a))?';
+const ES_Y_NO = new RegExp(`^(.*?)\\b${VERBO}\\s+([^,;]*\\d[^,;]*?)[,;]?\\s+(?:y\\s+)?no\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
+// «la temperatura de marzo no es 18.6 °C sino 18.9 °C».
+const NO_SINO = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
 const cifras = (t) => (String(t).match(/\d{1,3}(?:[  ]\d{3})+(?:[.,]\d+)?|\d[\d.,]*\d|\d/g) ?? []).map((x) => aNumero(x)).filter((x) => x !== null);
-const palabras = (t) => new Set(clave(t).split(/[^a-zñ]+/).filter((w) => w.length >= 4 && !/^(dice|debe|decir|archivo|hoja|fila|valor|dato|cuadro|costo|total)$/.test(w)).map((w) => w.slice(0, 7)));
+const palabras = (t) => new Set(clave(t).split(/[^a-zñ]+/).filter((w) => w.length >= 4 && !/^(dice|debe|decir|archivo|hoja|fila|valor|dato|cuadro|costo|total)$/.test(w)).map((w) => w.replace(/(?<=[lrndz])es$|s$/, '').slice(0, 7)));
 
 /**
  * Fe de erratas «DICE: … 5 600 / DEBE DECIR: … 6 500» cuyo dato la IA no supo ubicar: el valor errado está en un solo
@@ -194,19 +208,22 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
   lineas.forEach((l, i) => {
     const dice = DICE.exec(l);
     const j = dice ? [i + 1, i + 2, i + 3].find((n) => DEBE.test(lineas[n] ?? '')) : undefined;
-    if (j === undefined) return;
-    const debe = DEBE.exec(lineas[j])[1];
-    const [a, b] = [cifras(dice[1]), cifras(debe)];
+    const alReves = j === undefined ? ES_Y_NO.exec(l) : null;
+    const junto = j === undefined ? (DICE_DEBE.exec(l) ?? NO_SINO.exec(l) ?? (alReves && [l, alReves[1], alReves[3], alReves[2]])) : null;
+    if (j === undefined && !junto) return;
+    // En una línea, lo que sigue a la corrección («, que corresponde a…») no es parte del valor.
+    const [errado, debe] = junto ? [junto[2].split(/[,;]\s/)[0], junto[3].split(/[,;]\s|\.\s|\.$/)[0]] : [dice[1], DEBE.exec(lineas[j])[1]];
+    const [a, b] = [cifras(errado), cifras(debe)];
     if (a.length !== b.length) return;
     const cambian = a.flatMap((x, n) => (x !== b[n] ? [n] : []));
     if (cambian.length !== 1) return;
     const [mal, bien] = [a[cambian[0]], b[cambian[0]]];
-    const tema = palabras(`${lineas.slice(Math.max(0, i - 2), i).filter((x) => !DEBE.test(x)).join(' ')} ${dice[1]}`);
+    const tema = palabras(junto ? junto[1] : `${lineas.slice(Math.max(0, i - 2), i).filter((x) => !DEBE.test(x)).join(' ')} ${dice[1]}`);
     const campos = new Map();
     for (const d of ajenos) {
       if (typeof numeroSiEs(d.valor) !== 'number' || numeroSiEs(d.valor) !== mal) continue;
       const c = esquema.porId.get(d.campo);
-      const comunes = [...palabras(`${d.cita ?? ''} ${c?.etiqueta ?? ''}`)].filter((w) => tema.has(w)).length;
+      const comunes = [...palabras(`${d.cita ?? ''} ${c?.etiqueta ?? ''} ${c?.columna ?? ''}`)].filter((w) => tema.has(w)).length;
       if (c && comunes >= 2) campos.set(c.id, c);
     }
     if (campos.size !== 1) return;

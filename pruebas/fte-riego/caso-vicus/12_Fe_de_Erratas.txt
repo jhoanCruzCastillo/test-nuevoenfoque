@@ -1,0 +1,7 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+1. Resumen ejecutivo (documento 01): en los caudales mensuales del río Charanal, setiembre dice 1.28 m3/s; debe decir 1.18 m3/s.
+
+2. Estudio agronómico (documento 07): el rendimiento del arroz con proyecto dice 9 100 kg por ha; debe decir 8 900 kg por ha.

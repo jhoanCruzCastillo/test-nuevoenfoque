@@ -1,0 +1,59 @@
+﻿Cronograma físico y financiero
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO RURAL (no es un documento oficial)
+
+Cronograma de ejecución
+
+Periodicidad: trimestral. La programación física está en cantidades del metrado de cada activo.
+
+Programación física: Sistema de agua potable
+Activo;Unidad;Metrado;Trimestre 1;Trimestre 2;Trimestre 3;Trimestre 4
+Captación subterránea;und;1;;1;;
+Captación subterránea;und;1;;1;;
+Línea de conducción;ml;4 120;;2 620;1 500;
+Reservorio;und;1;;0.4;0.6;
+Línea de aducción;ml;310;;;310;
+Red de distribución;ml;5 260;;;5 260;
+Conexiones domiciliarias;und;157;;;60;97
+
+Programación física: Saneamiento básico (UBS)
+Activo;Unidad;Metrado;Trimestre 1;Trimestre 2;Trimestre 3;Trimestre 4
+Unidad Básica de Saneamiento (UBS);und;34;;;20;14
+
+Programación física: Alcantarillado sanitario
+Activo;Unidad;Metrado;Trimestre 1;Trimestre 2;Trimestre 3;Trimestre 4
+Conexiones domiciliarias de alcantarillado;und;123;;;63;60
+Colector ;ml;2 610;;1 310;1 300;
+
+Programación física: Tratamiento de aguas residuales
+Activo;Unidad;Metrado;Trimestre 1;Trimestre 2;Trimestre 3;Trimestre 4
+Emisor;ml;320;;;320;
+Tratamiento de agua residual;und;1;;0.3;0.4;0.3
+
+Programación física: Intangibles (componente social)
+Activo;Unidad;Metrado;Trimestre 1;Trimestre 2;Trimestre 3;Trimestre 4
+Plan de comunicación y educación sanitaria;Plan;1;;0.3;0.4;0.3
+Plan de capacitación para la gestión del servicio;Plan;1;;;0.5;0.5
+Plan de Monitoreo Arqueológico;Plan;1;;0.6;0.4;
+
+Programación de los costos indirectos (fracción del servicio)
+Concepto;Trimestre 1;Trimestre 2;Trimestre 3;Trimestre 4
+Elaboración del expediente técnico;1;;;
+Supervisión del expediente técnico;1;;;
+Supervisión de la obra;;0.33;0.33;0.34
+Supervisión del componente social;;0.33;0.33;0.34
+Gestión del proyecto;0.25;0.25;0.25;0.25
+Liquidación;;;;1
+
+Fechas de inicio y término (ejecución física y financiera)
+Rubro;Inicio;Término
+Sistema de agua potable;05/04/2027;12/11/2027
+Saneamiento básico (UBS);05/07/2027;26/11/2027
+Alcantarillado sanitario;03/05/2027;05/11/2027
+Tratamiento de aguas residuales;17/05/2027;17/12/2027
+Intangibles (componente social);05/04/2027;17/12/2027
+Elaboración del expediente técnico;11/01/2027;31/03/2027
+Supervisión del expediente técnico;18/01/2027;31/03/2027
+Supervisión de la obra;05/04/2027;30/12/2027
+Supervisión del componente social;05/04/2027;30/12/2027
+Gestión del proyecto;11/01/2027;30/12/2027
+Liquidación;01/12/2027;30/12/2027

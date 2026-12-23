@@ -1,0 +1,1053 @@
+{
+  "id": "fte-riego",
+  "nombre": "Ficha Técnica Estándar para la formulación y evaluación de proyectos de inversión de Infraestructura de Riego",
+  "nombreCorto": "FTE Infraestructura de riego",
+  "sector": "Agricultura y riego",
+  "emisor": "MIDAGRI – OPMI",
+  "marco": "R.M. N° 0044-2021-MIDAGRI",
+  "descripcion": "Ficha Técnica Estándar para proyectos de mejoramiento del servicio de provisión de agua para riego: sistemas de riego por gravedad (captación, conducción y distribución).",
+  "hojaPrincipal": "DATOS GENERALES",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "DATOS GENERALES",
+      "UNIDAD PRODUCTORA",
+      "COSTO TOTAL",
+      "EVALUACION SOCIAL",
+      "ReporteBalance",
+      "BalanceHSP",
+      "BalanceHCP",
+      "Evaluacion_economicaAnexo",
+      "Vulnerabilidad_AT"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "riego-instructivo-fte",
+    "riego-aprobacion-fte",
+    "riego-instructivo-gdr",
+    "riego-estandares-tecnicos",
+    "riego-listado-activos",
+    "adp-indicadores-brecha-2024",
+    "guia-ex-ante",
+    "anexo02-clasificador",
+    "anexo11-parametros",
+    "precios-sociales",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "la Ficha Técnica Estándar (FTE) del MIDAGRI para proyectos de inversión de mejoramiento de infraestructura de riego por gravedad (servicio de provisión de agua para riego), en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita el numeral del formato de donde sale cada indicación (por ejemplo: \"7.04\" o \"11.03\"). El instructivo oficial numera distinto las secciones 8 a 11; usa siempre la numeración de la ficha.",
+      "La ficha es un libro de varias hojas: DATOS GENERALES (1), AREA DE ESTUDIO (2), UNIDAD PRODUCTORA (3), INVOLUCRADOS (4), PROBLEMA-OBJETIVO (5), HORIZONTE DE EVALUACIÓN (6), BRECHA DE SERVICIO (7), ANALISIS TÉCNICO (8), GESTIÓN (9), SOSTENIBILIDAD (10), COSTO TOTAL (11), EVALUACION SOCIAL (12), MARCO LOGICO (13), CONCLUSIONES (14), y las de cálculo: ReporteBalance (balance hídrico), Evaluacion_economicaAnexo (valor neto de la producción) y las de gestión del riesgo (Informacion, Area de Impacto, Caracterizacion, Vulnerabilidad, Vulnerabilidad_AT, MRR MACC (COSTOS), Resumen). Di siempre en qué hoja está lo que explicas.",
+      "Cuándo se usa esta FTE: solo MEJORAMIENTO de sistemas de riego tradicional por gravedad, con canal principal de hasta 1000 l/s, monto de inversión mayor a 750 UIT y de hasta 1 860 UIT (S/ 10 230 000 con la UIT 2026 de S/ 5 500; el instructivo de 2021 dice 8 millones de soles porque usa la UIT de entonces), capacitación de hasta 2 % de la inversión, ejecución física de hasta 8 meses y fase de Ejecución de hasta 2 años. No sirve para ampliar la frontera agrícola, irrigar secano, presas, trasvases, túneles ni riego parcelario tecnificado.",
+      "La demanda, la oferta y la brecha (7) no se escriben: salen del balance hídrico de la hoja ReporteBalance (caudal al 75 % de persistencia, evapotranspiración, precipitación, cédula de cultivos y eficiencias).",
+      "Los beneficios sociales (12.01) salen de la hoja Evaluacion_economicaAnexo: valor neto de la producción con proyecto menos sin proyecto, con las hectáreas de la cédula de cultivos.",
+      "Las acciones se definen una sola vez en 5.02 y en 5.03 se escriben por su código («a 1.1»: medio 1, acción 1). De ahí salen solas las metas (8.06), los costos (11.01), los cronogramas (11.03 y 11.04), los costos sociales (12.02) y el marco lógico (13).",
+      "Los peligros marcados SI en 2.05 pasan solos, en ese orden, a las hojas de gestión del riesgo (hasta 6), y los activos expuestos de 3.09 también.",
+      "Esta versión de la ficha muestra las alternativas 1 y 2 y no usa macros: lo que calculaban los formularios del Excel original (evapotranspiración, precipitación efectiva, Kc, volúmenes) ahora son fórmulas.",
+      "El instructivo es de 2021 y cita normas que han cambiado: el Reglamento del D. Leg. 1252 vigente es el D.S. N° 140-2026-EF, los indicadores de brecha del sector son los de la R.M. N° 0262-2024-MIDAGRI y los estándares técnicos de riego, los de la R.M. N° 0494-2022-MIDAGRI. Avísalo cuando sea pertinente."
+    ]
+  },
+  "llenado": {
+    "omitir": [
+      "PRO"
+    ],
+    "primero": [
+      "BAL!D54",
+      "BAL!D77"
+    ],
+    "bloques": [
+      "2.01",
+      "2.02",
+      "2.04",
+      "2.05",
+      "3.06",
+      "3.07",
+      "3.09",
+      "3.11",
+      "5.01",
+      "5.02",
+      "5.03",
+      "8.03",
+      "8.06",
+      "8.07",
+      "8.09",
+      "9.01",
+      "9.02",
+      "9.03",
+      "9.05",
+      "11.01",
+      "11.02",
+      "11.03",
+      "11.04",
+      "12.02",
+      "BAL.1",
+      "BAL.2",
+      "BAL.3",
+      "BAL.4",
+      "BAL.5",
+      "BAL.6",
+      "VNP.SP",
+      "VNP.CP"
+    ],
+    "pistas": {
+      "1": "unidad formuladora (nivel de gobierno, entidad, UF y su responsable) y contribución al cierre de brecha (sistemas de riego)",
+      "2.01": "ubicación del área de estudio: departamento, provincia, distrito y localidad",
+      "2.02": "ubicación del área de influencia: departamento, provincia, distrito y localidades de los beneficiarios",
+      "2.04": "características del área: tipos de suelo y áreas, altitud, temperatura, humedad, precipitación, accesibilidad, servicios públicos, recursos e insumos para la obra",
+      "2.05": "qué peligros pueden afectar al sistema de riego (inundaciones, movimientos en masa, lluvias intensas, sismos, sequías…) y la fuente revisada",
+      "S2": "fuente de información del croquis de ubicación",
+      "S3": "unidad productora (el sistema de riego): nombre, código, ubicación y coordenadas, área bajo riego, usuarios, tarifa, caudal, longitud, situación de la captación, conducción y distribución, volumen de agua de los últimos cinco años, mapa de peligros",
+      "3.06": "activos del sistema de riego (bocatoma, desarenador, canales, obras de arte, compuertas, capacidades): estado situacional, norma técnica y acciones correctivas",
+      "3.07": "mantenimiento de cada activo: plan operativo, tipo, último mantenimiento, costo, fondos, restricciones, responsable",
+      "3.09": "exposición de los activos del sistema a cada peligro, sin proyecto",
+      "3.11": "daños y pérdidas probables por peligro y activo, sin proyecto",
+      "S4": "involucrados: población afectada, otros involucrados, matriz de agentes con su posición, intereses y contribución, encuesta de percepción del riesgo",
+      "5.01": "causas directas e indirectas y efectos del problema, con su sustento",
+      "5.02": "acciones de cada medio fundamental: naturaleza y activo",
+      "5.03": "alternativas de solución y las acciones que las componen (excluyentes, independientes, complementarias)",
+      "S6": "años de ejecución, vida útil de la infraestructura y tiempo que durará la demanda",
+      "S7": "oferta optimizada sin proyecto: acciones de optimización y capacidad",
+      "S8": "medidas de reducción del riesgo y resumen de las alternativas técnicas: tamaño, localización, tecnología, resultado, diseño",
+      "8.03": "tecnología de cada activo de captación, conducción y distribución, con los factores que la condicionan",
+      "8.06": "metas físicas de cada alternativa: número de estructuras y dimensión (metros de canal, número de obras)",
+      "8.07": "exposición de los activos a cada peligro, con proyecto",
+      "8.09": "daños y pérdidas probables por peligro y activo, con proyecto",
+      "9.01": "plan de implementación: duración de la ejecución y fechas de inicio y fin de cada actividad (expediente técnico, supervisión, ejecución, recepción, liquidación), órgano responsable",
+      "9.02": "modalidad de ejecución (administración directa o indirecta)",
+      "9.03": "condiciones previas (saneamiento físico legal, permisos, disponibilidad hídrica, CIRA) y su estado",
+      "9.05": "fuente de financiamiento",
+      "S9": "entidad a cargo de la operación y mantenimiento",
+      "S10": "sostenibilidad: tarifa con proyecto, flujo de caja, órgano responsable, recursos, arreglos institucionales, riesgos y medidas de mitigación",
+      "11.01": "presupuesto de inversión: costo unitario de cada acción, medidas de reducción del riesgo y ambientales, gastos generales, utilidad, IGV, gestión, expediente técnico, supervisión, liquidación; también sus correcciones o fe de erratas",
+      "11.02": "costos de operación y mantenimiento sin y con proyecto, por rubro y por año; también sus correcciones",
+      "11.03": "cronograma de inversión: fecha de inicio, tipo y número de periodos, monto por periodo de cada acción; aporte de los beneficiarios",
+      "11.04": "cronograma de metas físicas: avance de cada acción en cada periodo",
+      "12.02": "composición del costo de cada acción por tipo de insumo (transables, no transables, mano de obra, combustibles) y factores de corrección",
+      "S13": "marco lógico: indicadores de las acciones",
+      "S14": "conclusiones (atributos del proyecto, juicio técnico) y recomendaciones",
+      "BAL": "balance hídrico",
+      "BAL.1": "fuente de agua (río, quebrada), punto de captación, coordenadas y caudal mensual disponible al 75 % de persistencia",
+      "BAL.2": "evapotranspiración: estación, altitud, latitud, método y datos mensuales de clima (evaporación, temperatura, humedad, viento, sol) o la ETo mensual",
+      "BAL.3": "precipitación mensual en mm y método de precipitación efectiva",
+      "BAL.4": "cédula de cultivos sin y con proyecto: cultivo, mes de siembra y hectáreas",
+      "BAL.5": "eficiencias de conducción, distribución y aplicación, horas y frecuencia de riego, sin y con proyecto",
+      "BAL.6": "coeficientes de cultivo Kc propios del estudio, por etapas o por mes",
+      "VNP.SP": "costo de producción por hectárea, rendimiento y precio en chacra de cada cultivo, sin proyecto; también sus correcciones",
+      "VNP.CP": "costo de producción por hectárea y rendimiento de cada cultivo, con proyecto; también sus correcciones",
+      "FUE": "análisis de fuentes sobre peligros: SIGRID, IGP, SENAMHI, INGEMMET, ANA y otras",
+      "IMP": "área de impacto de cada peligro",
+      "CAR": "frecuencia e intensidad de cada peligro",
+      "VUL": "fragilidad de cada activo y resiliencia del operador, sin proyecto",
+      "VAT": "fragilidad de cada activo y resiliencia del operador, con proyecto",
+      "MRR": "medidas de reducción de riesgos y de adaptación al cambio climático, con su costo",
+      "RES": "medida que mejora la fragilidad de cada activo y la resiliencia de la unidad productora"
+    },
+    "notas": {
+      "M58": "Solo el número: cuántos SISTEMAS DE RIEGO en mal estado recupera el proyecto (normalmente 1). No son hectáreas, usuarios ni un porcentaje.",
+      "S3!B31": "Hectáreas bajo riego que hoy atiende el sistema (número).",
+      "S3!H31": "Caudal del canal principal en m3/s. Si el documento lo da en litros por segundo, se divide entre 1000 (850 l/s = 0.85).",
+      "S3!I31": "Longitud del canal en kilómetros (3 450 m = 3.45).",
+      "S3!F31": "Tarifa ACTUAL por uso del agua en soles por m3 (sin proyecto).",
+      "S10!E20": "Tarifa que se cobrará CON proyecto, en soles por m3. La tarifa actual va en 3.04.",
+      "S4!B16": "Número de PERSONAS afectadas (habitantes). Si el documento da familias o usuarios y también su equivalente en habitantes, va el de habitantes.",
+      "S6!H17": "Años de la fase de ejecución, con los estudios definitivos (1 o 2; los meses se redondean al año).",
+      "S9!D15": "Años completos que dura la fase de ejecución («-» si dura menos de un año).",
+      "S9!E15": "Meses adicionales de la fase de ejecución.",
+      "S11!F515": "Fecha en que empieza la ejecución (dd/mm/aaaa).",
+      "S11!F516": "Unidad de los periodos del cronograma: Mes, Bimestre, Trimestre, Semestre o Año.",
+      "S11!F517": "Cuántos periodos dura el cronograma (1 a 8: tiene 8 columnas).",
+      "S11!F584": "Monto en soles que aportan los beneficiarios (vacío si no aportan); el resto se financia con fondos públicos.",
+      "S7!L43": "Capacidad optimizada en Hm3 al año (millones de m3). Si el documento dice que la oferta no se puede optimizar, es igual a la actual y se deja vacía salvo que dé la cifra.",
+      "BAL!F52": "Latitud SUR en grados decimales, en positivo (4°39' S = 4.65).",
+      "BAL!C56": "Un solo coeficiente del tanque para todo el año. Si el documento da un coeficiente por mes, va en la columna de cada mes.",
+      "BAL!D54": "El método con que el estudio calcula la ETo. Si el estudio solo trae la ETo mensual ya calculada (mm/día), se elige «ETo del estudio (mm/día)» y esa ETo va en la primera columna de cada mes.",
+      "BAL!D77": "El método con que el estudio pasa de la precipitación mensual a la efectiva: «Porcentaje Fijo», «Precipitación Confiable», «Fórmulas empíricas», «USDA Soil Conservation Service» o «Precipitación no considerada» (zona sin lluvia aprovechable).",
+      "BAL!J81": "Solo con «Porcentaje Fijo»: la fracción de la lluvia que se aprovecha, de 0.7 a 0.9 (80 % = 0.8)."
+    },
+    "notasNumeral": {
+      "2.01": "Una fila por localidad del área de estudio (hasta 3). Departamento, provincia, distrito y localidad, cada uno en su celda; no se escribe el ubigeo.",
+      "2.02": "Una fila por localidad del área de influencia (hasta 3). La primera fila da el nombre del proyecto: ahí va la localidad principal.",
+      "2.04": "Tipos de suelo: una fila por tipo, con su ÁREA EN m2 (1 ha = 10 000 m2). Los servicios públicos (izquierda) y los recursos o insumos de la zona para la obra (derecha: hormigón, piedra, arena…) son dos listas independientes, cada una desde su fila 1.",
+      "2.05": "Una fila por peligro. En «¿Puede afectar…?» se responde SI o NO solo si el documento lo dice. Los marcados SI pasan solos, en el orden de esta lista, a las hojas de gestión del riesgo: el «1.º peligro marcado SI» es el primero de esta lista que está en SI, no el primero que nombra el documento. Caben 6. Solo se llena con un cuadro o un párrafo que evalúe el peligro: que una creciente dañe la toma no es un SI.",
+      "3.03": "Localización de la UNIDAD PRODUCTORA (el sistema de riego), normalmente una sola fila, con sus coordenadas UTM: Este y Norte. No agregues filas por cada localidad beneficiaria. Las coordenadas del punto de captación del balance hídrico van en el anexo, no aquí.",
+      "3.06": "Una fila por activo que HOY tiene el sistema, dentro del grupo de su proceso: captación/derivación, conducción, distribución o gestión. El activo se elige de la lista (texto exacto). El estado situacional es el diagnóstico actual; las acciones correctivas, lo que habría que hacer. No copies aquí las metas del proyecto.",
+      "3.07": "Arriba, «¿se dispone de un plan operativo aprobado?» son botones de opción (VERDADERO solo en el que corresponde). Luego una fila por activo, EN EL MISMO ORDEN de 3.06: los datos de mantenimiento de un activo van en SU fila; si de un activo no hay datos, su fila queda vacía y los demás NO se corren hacia arriba. El tipo de mantenimiento (rutinario, periódico, correctivo) son botones de opción: un solo VERDADERO por fila.",
+      "3.08": "Volumen de agua provisto cada año, en METROS CÚBICOS (12.5 Hm3 = 12 500 000). «Año -5» es el más antiguo y «Año -1», el último año completo.",
+      "3.09": "Hasta 6 activos expuestos; cada uno ocupa un bloque con una fila por cada peligro marcado SI en 2.05, en el orden de esa lista. El nombre del activo se escribe una sola vez. En «Exposición» y «¿Es posible disminuirla?» va Si o No. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "3.11": "Un bloque por peligro (los marcados SI en 2.05, en su orden) y dentro una fila por activo, en el orden de 3.09. «Tramo» es la parte afectada; «Total», el tamaño total del activo; «Daños y pérdidas», su descripción o su monto. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "4.03": "Una fila por agente. El agente y la posición (cooperante, beneficiario, oponente o perjudicado) se eligen de sus listas, que no admiten otro texto: la comisión, el comité o la junta de usuarios o regantes es «Organización de Usuarios de Agua para Riego»; la comunidad campesina o nativa, «Comunidades  Nativas y Campesinas»; el ALA, «Administración Local del Agua - ALA»; los pobladores, propietarios o vecinos, «Población Afectada»; una empresa u otra organización privada, «Sociedad Civil».",
+      "4.04": "Una sola cantidad de encuestados. La percepción va en la fila de cada peligro, en el orden de los marcados SI en 2.05. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "5.01": "Las causas directas, las indirectas y los efectos se eligen de las listas del formato (texto exacto). Las causas indirectas van debajo de su causa directa y en el orden del documento: ese orden numera los medios fundamentales de 5.02. El sustento es texto libre con las evidencias que el árbol de causas y efectos pone junto a esa causa o ese efecto; otra frase del diagnóstico que parezca relacionada no va aquí.",
+      "5.02": "Lo que se llena son las ACCIONES de cada medio fundamental: naturaleza (Construcción, Reparación, Remodelación, Reforzamiento Estructural o Adecuación para infraestructura; Adquisición para compuertas; Implementación para capacidades) y activo (texto exacto de la lista). El medio fundamental k es el de la k-ésima causa indirecta de 5.01, contando primero las de la causa directa 1. Cada acción va en el medio que el documento le asigna (hasta 3 por medio). Una tabla de metas o de costos no dice de qué medio es cada acción: no la uses para este numeral.",
+      "5.03": "La descripción de la alternativa es la frase que dice QUÉ SE CONSTRUYE, del cuadro o párrafo que presenta las alternativas; no su caudal, su trazo ni su costo (eso va en 8.05), ni la lista de partidas del presupuesto o de metas. Cada acción se escribe con su CÓDIGO: la letra «a», un espacio y «medio.acción» («a 1.2» es la 2.ª acción del medio fundamental 1 de 5.02). Van en la columna de su clase: excluyentes (Ae), independientes (Ai) o complementarias (Ac), cada columna desde su fila 1. Filas 104 a 113: alternativa 1; filas 114 a 123: alternativa 2, solo si el documento la desarrolla. Si el documento nombra la acción sin código, usa el que le toca según 5.02.",
+      "7.04": "Oferta optimizada SIN proyecto, en Hm3 al año (millones de m3). La capacidad actual de la captación la calcula el balance hídrico. Las acciones de optimización son medidas de gestión sin inversión importante; no son las obras del proyecto.",
+      "8.03": "Una fila por cada tecnología analizada, dentro del grupo de su proceso (captación/derivación, conducción o distribución). El tipo de tecnología y los factores se eligen de sus listas. El sustento es la razón por la que se escoge esa tecnología; el mal estado actual y la norma que hoy no se cumple van en 3.06, no aquí.",
+      "8.05": "Resumen por alternativa: tamaño, localización, hasta 5 tecnologías (de la lista, una por fila), resultado final, características del diseño y documentos que lo respaldan. Solo lo que el documento dice de esa ALTERNATIVA. La localización es el lugar o trazo de las obras, no la región natural. Las características son las del diseño (sección, revestimiento, espesor, estructuras); no la lista de acciones con sus cantidades ni las medidas de reducción del riesgo. El resultado final es la obra terminada, no su costo.",
+      "8.06": "Metas físicas. La naturaleza y el activo de cada fila los pone el formato con las acciones de 5.03: primero las excluyentes, luego las independientes y al final las complementarias. De cada acción se escribe la cantidad de la UNIDAD FÍSICA (I: número de estructuras, tramos o talleres) y la de la DIMENSIÓN FÍSICA (K: metros lineales en canales y muros; número en bocatomas, desarenadores, aforadores, cámaras, obras de arte y reservorios). El costo de la infraestructura se calcula con la dimensión: un canal de 2 450 m lleva 1 en I y 2450 en K; 3 aforadores llevan 3 en I y 3 en K. Las capacidades (Implementación) y las compuertas (Adquisición) solo llevan I. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la acción. Un cuadro de costos que trae una sola cantidad da la DIMENSIÓN (K): las unidades (I) se dejan vacías, sin comentarlo en la nota. Los indicadores del marco lógico van en 13.01, no aquí. Alternativa 2: filas 126 a 143, solo si el documento habla de la alternativa 2.",
+      "8.07": "La misma estructura de 3.09, pero con el proyecto ejecutado: un bloque por activo y una fila por peligro, también cuando la exposición es No. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "8.09": "La misma estructura de 3.11, pero con el proyecto ejecutado: un bloque por peligro y una fila por activo. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "9.01": "Cronograma de la fase de ejecución. Arriba, la duración total en años y meses. Luego, por cada etapa, la fecha de inicio y de término (dd/mm/aaaa) y el órgano responsable. El diagrama de barras de la derecha lo dibuja el formato.",
+      "9.02": "Modalidad de ejecución: son casillas. Se escribe VERDADERO solo en la modalidad que corresponde a cada alternativa. Marca UNA sola modalidad por alternativa: la que el documento declara. Que la obra la ejecute una empresa o que un cuadro de actividades diga «ejecución contractual» no declara la modalidad: en ese caso deja vacías todas las casillas, tampoco pongas FALSO.",
+      "9.03": "Condiciones previas: la casilla de cada condición vale VERDADERO si aplica al proyecto, y al lado va su estado situacional (texto corto).",
+      "9.05": "Fuente de financiamiento: son casillas. Se escribe VERDADERO en la fuente (o fuentes) de cada alternativa. La suele fijar la resolución o el acuerdo que aprueba la inversión («se financie con RECURSOS DETERMINADOS, rubro 07 FONCOMUN»): si no distingue alternativas, vale para la alternativa 1 (la elegida).",
+      "10.02": "Cada aspecto con su descripción y su fuente, del cuadro o párrafo del documento que trata de la sostenibilidad. Una frase del resumen, del diagnóstico o de las conclusiones que solo toca el tema no va aquí.",
+      "10.03": "Una fila por riesgo. El tipo se elige de la lista; la probabilidad es Baja, Media o Alta y el impacto, Bajo, Medio o Alto.",
+      "11.01": "Las filas de acciones las pone el formato con las metas de 8.06 de la misma alternativa. Hay DOS tablas y cada una se numera por separado desde su fila 1: la tabla «Infraestructura» lleva las metas de 8.06 de infraestructura y de equipos (Construcción, Reparación, Remodelación, Reforzamiento Estructural, Adecuación y Adquisición) y la tabla «Intangibles» solo las de «Implementación» (capacidades). Una acción va en una sola tabla y las filas que sobran quedan vacías. De cada acción solo se escribe el COSTO UNITARIO sin IGV (por metro lineal o por unidad): el formato lo multiplica por la cantidad de 8.06. No va el costo total de la acción ni el costo con gastos generales. En la cita copia la FILA COMPLETA del presupuesto, con el nombre de la acción. Las medidas de reducción del riesgo y de mitigación ambiental van en sus propias filas, con su naturaleza, activo y costo unitario; la cantidad de una OBRA (metrado: metros o unidades) va en la DIMENSIÓN FÍSICA (L: es la que el formato multiplica por el costo) y la de una capacitación o adquisición, en la UNIDAD FÍSICA (J); la otra se deja vacía, sin comentarlo en la nota. Gastos generales, utilidad e IGV de cada tabla y los otros costos (gestión, expediente técnico, supervisión, liquidación) se escriben como MONTOS en soles, no como porcentajes.",
+      "11.02": "Costos de operación y mantenimiento de cada año (años 1 a 10), sin proyecto y con proyecto, por alternativa. Las filas Personal, Bienes, Servicios y Otros son de MANTENIMIENTO; OPERACIÓN tiene una sola fila (Actividades). Si el documento da un monto ANUAL constante («S/ 48 000 por año», «cada año»), ese mismo monto se escribe en las 10 celdas de la fila (años 1 a 10), no solo en el año 1. Si un documento corrige un monto (fe de erratas), el monto corregido va en todos los años de esa fila y de esa alternativa. El incremental lo calcula el formato.",
+      "11.03": "Cronograma de inversión: fecha de inicio, tipo y número de periodos (máximo 8), y luego el MONTO en soles de cada acción en cada periodo. Las filas son las mismas de 11.01. Hay DOS tablas y cada una se numera por separado desde su fila 1: la tabla «Infraestructura» lleva las metas de 8.06 de infraestructura y de equipos (Construcción, Reparación, Remodelación, Reforzamiento Estructural, Adecuación y Adquisición) y la tabla «Intangibles» solo las de «Implementación» (capacidades). En un periodo sin gasto la celda queda VACÍA: no escribas 0 ni guiones. La suma de los periodos de cada acción debe dar su costo de 11.01 con sus gastos generales, utilidad e IGV. En la cita copia la FILA COMPLETA, con el nombre de la acción. Abajo, los otros costos por periodo y el aporte de los beneficiarios.",
+      "11.04": "Cronograma de metas físicas: el PORCENTAJE de avance físico de cada acción en cada periodo (mismos periodos, mismas tablas y mismas filas que 11.03). Los porcentajes de una acción suman 100 %. Las obras de reducción del riesgo o mitigación ambiental tienen sus propias filas, aparte de las acciones: no van en la tabla Infraestructura aunque se llamen igual que una acción. Filas de la alternativa 1: acciones de Infraestructura 818 a 826; obras de reducción del riesgo 828 a 833; Intangibles (Implementación de capacidades) 835 a 843; capacitación para reducir el riesgo 857 a 862. Alternativa 2: las mismas más 54. Da las cuatro tablas de cada alternativa. Si el documento da metros o unidades por periodo, se convierten a porcentaje de la meta de 8.06. En un periodo sin avance la celda queda vacía. En la cita copia la FILA COMPLETA, con el nombre de la acción.",
+      "12.02": "Composición del costo de cada acción de la alternativa 1: qué porcentaje es cada tipo de insumo; los de una acción suman 100 %. Las acciones van en el orden de 11.01: primero las de la tabla Infraestructura y luego las de la tabla Intangibles. Cada bloque de acción tiene SEIS filas fijas, en este orden: insumo no transable, insumo transable, mano de obra calificada, mano de obra semicalificada, mano de obra no calificada, combustibles. Cada porcentaje va en la fila del insumo que dice el ENCABEZADO DE SU COLUMNA en el cuadro del documento: en un cuadro con celdas vacías no los acomodes por orden (dos tabulaciones seguidas son una columna vacía); comprueba que cada acción sume 100 %. En la cita copia la FILA COMPLETA del cuadro (el nombre de la acción, su costo y sus porcentajes, tal como está), no solo el porcentaje: así se ubica la columna de cada uno. Los insumos sin porcentaje quedan vacíos. FACTOR DE CORRECCIÓN: en las filas de mano de obra y de combustibles que tengan porcentaje se escribe además el factor de corrección, eligiéndolo de la lista de su celda; es el del Anexo 11 para la región del proyecto y, si el documento trae un cuadro de factores por tipo de insumo, ese factor vale para TODAS las acciones y para la operación y mantenimiento (repítelo en cada fila con porcentaje). Los factores de los insumos transables y no transables los trae el formato. Si la línea trae menos porcentajes que columnas el cuadro y no se ve cuáles están vacías («30 % | 70 %» en un cuadro de seis columnas), NO los repartas: deja esa acción vacía. OPERACIÓN Y MANTENIMIENTO (desde la fila 265): la misma composición para cada rubro del costo incremental.",
+      "13.01": "Solo los indicadores que el formato deja en blanco. La acción k es la meta física k de 8.06; si el documento da los indicadores en otro orden, usa el suyo y copia en la cita el nombre de la acción (da el de cada acción menos la 1.ª, que lo escribe el formato: el canal, las obras de arte y los laterales también tienen el suyo): el programa los ubica por ese nombre. Van tal como están escritos («14 obras de arte construidas al primer año»).",
+      "14.01": "Cada celda trae un encabezado de fábrica: el texto se escribe debajo, conservando ese encabezado en la primera línea.",
+      "14.02": "Cada celda trae un encabezado de fábrica: el texto se escribe debajo, conservando ese encabezado en la primera línea.",
+      "BAL.1": "Caudal DISPONIBLE en la fuente mes a mes, al 75 % de persistencia, en m3/s (850 l/s = 0.85). No es el caudal promedio, el máximo ni el del canal. Las coordenadas son las del PUNTO DE CAPTACIÓN; las de la localización de la unidad productora van en 3.03. Si el documento trae varias persistencias, va la columna del 75 %. El volumen lo calcula el formato.",
+      "BAL.2": "Los cuatro datos mensuales dependen del método. Tanque evaporímetro: evaporación (mm/día) y coeficiente del tanque. Hargreaves: temperatura media (°C) y humedad relativa (%). Penman-Monteith: los cuatro datos que dice cada columna. ETo del estudio: la ETo mensual en mm/día en la primera columna. Solo se llenan las columnas del método elegido.",
+      "BAL.3": "Precipitación mensual en mm, tal como la da el estudio (no la efectiva: esa la calcula el formato con el método). Los parámetros Z, a, b, c y d solo son de «Fórmulas empíricas».",
+      "BAL.4": "Dos listas independientes, cada una desde su fila 1: la cédula SIN proyecto (columnas A, D, E) y la cédula CON proyecto (columnas G, J, K). Una fila por cultivo y campaña: si el mismo cultivo se siembra dos veces al año, va en dos filas. El mes de siembra es el nombre del mes; un cultivo permanente (alfalfa, palto) lleva el mes en que empieza el año agrícola del documento. El área va en hectáreas.",
+      "BAL.5": "Las eficiencias son porcentajes escritos como fracción (65 % = 0.65). Situación actual en la columna C y con proyecto en la I. No se escribe la eficiencia total: la calcula el formato.",
+      "BAL.6": "Solo si el estudio trae sus propios Kc. Por etapas: una fila por cultivo, con su nombre igual que en la cédula, los tres Kc y los días de cada etapa. Mes a mes: la fila es la del cultivo en su cédula. Un documento que solo nombra los cultivos no llena nada aquí.",
+      "VNP.SP": "Situación SIN proyecto. La fila k es el cultivo de la fila k de la cédula sin proyecto. Se escribe el dato del año 1: costo de producción por HECTÁREA (S/ por ha), rendimiento en KILOGRAMOS por hectárea (12.5 t/ha = 12500) y precio en chacra en soles por KILOGRAMO. En la cita copia la FILA COMPLETA, con el nombre del cultivo.",
+      "VNP.CP": "Situación CON proyecto. La fila k es el cultivo de la fila k de la cédula CON proyecto. Costo de producción por HECTÁREA y rendimiento en KILOGRAMOS por hectárea. El precio solo se escribe si el cultivo no estaba en la situación sin proyecto. En la cita copia la FILA COMPLETA, con el nombre del cultivo.",
+      "FUE": "El análisis de lo que muestra cada fuente (SIGRID, IGP, SENAMHI, INGEMMET, ANA) para la zona del proyecto. No se escribe nada de una fuente que el documento no usa.",
+      "IMP": "Un bloque por peligro, en el orden de los marcados SI en 2.05: la fuente y el análisis del área que alcanza.",
+      "CAR": "Una fila por peligro, en el orden de los marcados SI en 2.05. La frecuencia es la cantidad de veces en el horizonte de evaluación (número). La intensidad es el tiempo que paraliza el servicio, de la lista. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "VUL": "Un bloque por peligro (los marcados SI en 2.05, en su orden) y dentro una fila por activo, en el orden de 3.09. Calificación de la fragilidad: 0 baja, 1 media, 2 alta. Calificación de la resiliencia (abajo, una por peligro): 2 alta, 1 media, 0 baja. Es la situación SIN proyecto. Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "VAT": "La misma estructura de la vulnerabilidad sin proyecto, pero DESPUÉS de ejecutar las medidas del proyecto. Solo si el documento da esa evaluación con proyecto; entonces se llenan las dos partes: la fragilidad de cada activo (arriba) y la resiliencia por peligro (abajo). Usa el orden en que el cuadro del documento nombra los peligros y los activos: el programa lleva cada fila a su lugar por el nombre, y ese orden no se comenta en la nota. En la cita copia la FILA COMPLETA, con el nombre del peligro y el del activo. Da TODAS las filas del cuadro del documento, también las de un activo que no está expuesto a ese peligro (No y puntaje 0 son datos). ",
+      "MRR": "Hasta 5 medidas por activo, en el orden de los activos de 3.09, más las de capacidades del personal y de los beneficiarios. El elemento del riesgo es Exposición, Fragilidad o Resiliencia."
+    },
+    "controles": [
+      {
+        "id": "inversion-infraestructura",
+        "hoja": "COSTO TOTAL",
+        "celda": "M47",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión en infraestructura de la alternativa 1, con gastos generales, utilidad e IGV (S/)"
+      },
+      {
+        "id": "inversion-intangibles",
+        "hoja": "COSTO TOTAL",
+        "celda": "M92",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión en intangibles (capacidades) de la alternativa 1, con costos indirectos e impuestos (S/)"
+      },
+      {
+        "id": "inversion-otros",
+        "hoja": "COSTO TOTAL",
+        "celda": "M101",
+        "bloque": "11.01",
+        "nombre": "Subtotal de otros costos de inversión de la alternativa 1: gestión, expediente técnico, supervisión y liquidación (S/)"
+      },
+      {
+        "id": "inversion-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "M103",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión de la alternativa 1 a precios de mercado (S/)"
+      },
+      {
+        "id": "inversion-total-alt2",
+        "hoja": "COSTO TOTAL",
+        "celda": "M193",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión de la alternativa 2 a precios de mercado (S/)"
+      },
+      {
+        "id": "cronograma-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "L578",
+        "bloque": "11.03",
+        "nombre": "Costo total de la inversión según el cronograma de la alternativa 1 (S/): debe coincidir con el costo total de inversión"
+      },
+      {
+        "id": "cronograma-total-alt2",
+        "hoja": "COSTO TOTAL",
+        "celda": "L652",
+        "bloque": "11.03",
+        "nombre": "Costo total de la inversión según el cronograma de la alternativa 2 (S/)"
+      },
+      {
+        "id": "van-social",
+        "hoja": "EVALUACION SOCIAL",
+        "celda": "F325",
+        "bloque": "12.02",
+        "nombre": "Valor actual neto social (VAN) de la alternativa 1 (S/)"
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "S11!F516",
+        "numero": "S11!F517",
+        "max": 8,
+        "montos": [
+          "I524:P568",
+          "D573:K576",
+          "J818:Q862"
+        ],
+        "agrupar": {
+          "mes": {
+            "en": "Trimestre",
+            "de": 3
+          },
+          "bimestre": {
+            "en": "Semestre",
+            "de": 3
+          },
+          "trimestre": {
+            "en": "Año",
+            "de": 4
+          },
+          "semestre": {
+            "en": "Año",
+            "de": 2
+          }
+        }
+      },
+      {
+        "tipo": "S11!F590",
+        "numero": "S11!F591",
+        "max": 8,
+        "montos": [
+          "I598:P642",
+          "D647:K650",
+          "J872:Q916"
+        ],
+        "agrupar": {
+          "mes": {
+            "en": "Trimestre",
+            "de": 3
+          },
+          "bimestre": {
+            "en": "Semestre",
+            "de": 3
+          },
+          "trimestre": {
+            "en": "Año",
+            "de": 4
+          },
+          "semestre": {
+            "en": "Año",
+            "de": 2
+          }
+        }
+      }
+    ],
+    "filasDe": [
+      {
+        "juegos": [
+          {
+            "nombres": "BAL!A101:A111",
+            "cuadros": [
+              "VNP!C18:C28",
+              "VNP!C30:C40",
+              "VNP!C42:C52",
+              "BAL!B220:M230"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "BAL!G101:G111",
+            "cuadros": [
+              "VNP!C127:C137",
+              "VNP!C139:C149",
+              "VNP!N151:N161",
+              "BAL!B235:M245"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S5!X104:X121",
+            "cuadros": [
+              "S8!I89:K106"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación",
+          "Adquisición"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S5!AG104:AG121",
+            "cuadros": [
+              "S8!I126:K143"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación",
+          "Adquisición"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!V21:V29",
+            "cuadros": [
+              "S11!M21:M29",
+              "S11!I524:P532",
+              "S11!J818:Q826"
+            ]
+          },
+          {
+            "nombres": "S11!V36:V44",
+            "cuadros": [
+              "S11!M54:M62",
+              "S11!I541:P549",
+              "S11!J835:Q843"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación",
+          "Adquisición"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!V111:V119",
+            "cuadros": [
+              "S11!M111:M119",
+              "S11!I598:P606",
+              "S11!J872:Q880"
+            ]
+          },
+          {
+            "nombres": "S11!V126:V134",
+            "cuadros": [
+              "S11!M144:M152",
+              "S11!I615:P623",
+              "S11!J889:Q897"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación",
+          "Adquisición"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!Y21:Y40",
+            "cuadros": [
+              "S12!C37:E176"
+            ]
+          }
+        ],
+        "cada": 7,
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación",
+          "Adquisición"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S3!B73:B85",
+            "cuadros": [
+              "S3!D73:XFD85"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S3!D96:D131",
+            "dentroDe": {
+              "celdas": "S3!B96:B131",
+              "filas": 6
+            },
+            "cuadros": [
+              "S3!F96:G131"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S8!D239:D274",
+            "dentroDe": {
+              "celdas": "S8!B239:B274",
+              "filas": 6
+            },
+            "cuadros": [
+              "S8!F239:I274"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S3!D163:D198",
+            "dentroDe": {
+              "celdas": "S3!B163:B198",
+              "filas": 6
+            },
+            "cuadros": [
+              "S3!G163:K198"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S8!D310:D345",
+            "dentroDe": {
+              "celdas": "S8!B310:B345",
+              "filas": 6
+            },
+            "cuadros": [
+              "S8!G310:K345"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "VUL!D8:D43",
+            "dentroDe": {
+              "celdas": "VUL!B8:B43",
+              "filas": 6
+            },
+            "cuadros": [
+              "VUL!F8:P43"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "VAT!D10:D45",
+            "dentroDe": {
+              "celdas": "VAT!B10:B45",
+              "filas": 6
+            },
+            "cuadros": [
+              "VAT!F10:P45"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "MRR!B7:B42",
+            "paso": 6,
+            "cuadros": [
+              "MRR!D7:P42"
+            ]
+          }
+        ],
+        "cada": 6
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "MRR!B61:B96",
+            "paso": 6,
+            "cuadros": [
+              "MRR!D61:P96"
+            ]
+          }
+        ],
+        "cada": 6
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S13!B24:B39",
+            "cuadros": [
+              "S13!E24:E39"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación",
+          "Adquisición"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S2!B123:B128",
+            "cuadros": [
+              "CAR!D15:F20",
+              "CAR!D33:K38",
+              "CAR!K15:K20",
+              "S4!H44:H49"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S2!B123:B128",
+            "cuadros": [
+              "IMP!B28:E195"
+            ]
+          }
+        ],
+        "cada": 28
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S2!B123:B128",
+            "cuadros": [
+              "VUL!D51:P74"
+            ]
+          }
+        ],
+        "cada": 4
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S2!B123:B128",
+            "cuadros": [
+              "VAT!D53:P76"
+            ]
+          }
+        ],
+        "cada": 4
+      }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "2.03",
+      "3.02",
+      "3.10",
+      "3.12",
+      "4.02",
+      "7.04",
+      "9.03",
+      "BAL.6",
+      "FUE",
+      "PRO",
+      "RES"
+    ],
+    "condicionales": {},
+    "reglas": [
+      {
+        "id": "tope-inversion",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M103"
+        ],
+        "max": 10230000,
+        "texto": "11.01: el costo total de inversión (S/ {valor}) supera el tope de la ficha técnica estándar: 1 860 UIT = S/ {max} (UIT 2026). Con ese monto corresponde un perfil."
+      },
+      {
+        "id": "tope-inversion-alt2",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M193"
+        ],
+        "max": 10230000,
+        "nivel": "aviso",
+        "texto": "11.01: el costo total de inversión de la alternativa 2 (S/ {valor}) supera el tope de la ficha técnica estándar: 1 860 UIT = S/ {max} (UIT 2026)."
+      },
+      {
+        "id": "minimo-inversion",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M103"
+        ],
+        "min": 4125000,
+        "nivel": "aviso",
+        "texto": "11.01: el costo total de inversión (S/ {valor}) no llega a 750 UIT = S/ {min} (UIT 2026). El instructivo aplica la ficha técnica estándar a montos mayores; por debajo corresponde la ficha técnica simplificada."
+      },
+      {
+        "id": "intangibles-2",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD2"
+        ],
+        "max": 2,
+        "ver": "M92",
+        "nivel": "aviso",
+        "texto": "11.01: la capacitación y asistencia (intangibles) son el {valor} % del costo total de inversión. El instructivo admite hasta {max} %."
+      },
+      {
+        "id": "caudal-canal",
+        "tipo": "rango",
+        "hoja": "UNIDAD PRODUCTORA",
+        "numeral": "3.04",
+        "celdas": [
+          "H31"
+        ],
+        "max": 1,
+        "texto": "3.04: el caudal ({valor} m3/s) supera los 1000 l/s que admite la ficha para el canal principal. Revisa también que esté en m3/s y no en litros por segundo."
+      },
+      {
+        "id": "anios-ejecucion",
+        "tipo": "rango",
+        "hoja": "HORIZONTE DE EVALUACIÓN",
+        "numeral": "6.01",
+        "celdas": [
+          "H17"
+        ],
+        "max": 2,
+        "texto": "6.01: la fase de ejecución ({valor} años) supera los {max} años que admite la ficha."
+      },
+      {
+        "id": "seis-peligros",
+        "tipo": "rango",
+        "hoja": "AREA DE ESTUDIO",
+        "numeral": "2.05",
+        "celdas": [
+          "XFD2"
+        ],
+        "max": 6,
+        "ver": "G90",
+        "nivel": "aviso",
+        "texto": "2.05: hay {valor} peligros marcados SI y las hojas de gestión del riesgo solo tienen lugar para {max}. Deja los que de verdad afectan a la Unidad Productora."
+      },
+      {
+        "id": "metas-sin-dimension",
+        "tipo": "rango",
+        "hoja": "ANALISIS TÉCNICO",
+        "numeral": "8.06",
+        "celdas": [
+          "XFD89"
+        ],
+        "max": 0,
+        "ver": "K89",
+        "texto": "8.06: {valor} meta(s) de infraestructura de la alternativa 1 no tienen dimensión física (columna K): el formato las costea por esa dimensión y su costo queda en 0."
+      },
+      {
+        "id": "metas-sin-dimension-alt2",
+        "tipo": "rango",
+        "hoja": "ANALISIS TÉCNICO",
+        "numeral": "8.06",
+        "celdas": [
+          "XFD126"
+        ],
+        "max": 0,
+        "ver": "K126",
+        "texto": "8.06: {valor} meta(s) de infraestructura de la alternativa 2 no tienen dimensión física (columna K): el formato las costea por esa dimensión y su costo queda en 0."
+      },
+      {
+        "id": "composicion-100",
+        "tipo": "rango",
+        "hoja": "EVALUACION SOCIAL",
+        "numeral": "12.02",
+        "celdas": [
+          "XFD2"
+        ],
+        "max": 0,
+        "ver": "C37",
+        "nivel": "aviso",
+        "texto": "12.02: en {valor} acción(es) con costo la composición no suma 100 %. El costo social queda mal calculado."
+      },
+      {
+        "id": "modalidad",
+        "tipo": "siEntonces",
+        "hoja": "GESTIÓN",
+        "numeral": "9.02",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "XFD52",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD53",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD54",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD55",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD56",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            }
+          ]
+        },
+        "texto": "9.02: marca la modalidad de ejecución de la alternativa 1."
+      },
+      {
+        "id": "financiamiento",
+        "tipo": "siEntonces",
+        "hoja": "GESTIÓN",
+        "numeral": "9.05",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "XFD85",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD86",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD87",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD88",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD89",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            }
+          ]
+        },
+        "texto": "9.05: marca la fuente de financiamiento de la alternativa 1."
+      },
+      {
+        "id": "cronograma-vacio",
+        "tipo": "siEntonces",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.03",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "L578",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "texto": "11.03: falta el cronograma de inversión de la alternativa 1 (el total del cronograma está en cero)."
+      },
+      {
+        "id": "van-positivo",
+        "tipo": "siEntonces",
+        "hoja": "EVALUACION SOCIAL",
+        "numeral": "12.04",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "F325",
+          "hoja": "EVALUACION SOCIAL",
+          "mayorQue": 0
+        },
+        "texto": "12.04: el VAN social no es positivo: el proyecto no muestra rentabilidad social. Revisa rendimientos, costos y precios por cultivo (hoja del valor neto de la producción) y los costos."
+      },
+      {
+        "id": "falta-R17",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R17",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nivel de gobierno (R17). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R19",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R19",
+          "lleno": true
+        },
+        "texto": "1.01: falta la entidad (R19). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R21",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R21",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nombre de la Unidad Formuladora (R21). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R23",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R23",
+          "lleno": true
+        },
+        "texto": "1.01: falta el responsable de la Unidad Formuladora (R23). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      }
+    ],
+    "prosa": [
+      "CONCLUSIONES!B6:B11",
+      "MARCO LOGICO!B12:N45"
+    ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "R19",
+        "nombre": "Entidad"
+      },
+      {
+        "celda": "R21",
+        "nombre": "Unidad formuladora"
+      },
+      {
+        "celda": "U44",
+        "nombre": "Localización (la arma la ficha con el área de influencia)"
+      }
+    ],
+    "alcance": [],
+    "consulta": "criterios de aplicación de la ficha técnica estándar de infraestructura de riego, contenido mínimo, consistencia de la información, balance hídrico, disponibilidad hídrica, eficiencias de riego, gestión del riesgo, criterios de viabilidad del proyecto de inversión"
+  }
+}

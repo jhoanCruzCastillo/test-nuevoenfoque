@@ -27,6 +27,21 @@ import Anthropic from '@anthropic-ai/sdk';
 import OpenAI from 'openai';
 
 const MAX_SALIDA = 16_000; // tokens de respuesta (la extracción de muchos campos devuelve un JSON largo)
+
+// Ajustes propios de Claude para la extracción (ver Extractor). Las instrucciones, plantillas y validaciones son
+// las mismas para todos los proveedores; aquí va solo lo que Claude necesita además. OpenAI no tiene ajustes:
+// sus llamadas no cambian.
+const AJUSTES_CLAUDE = {
+  maxSalida: 64_000, // un Excel grande no cabe en MAX_SALIDA: la respuesta se cortaba y se perdían tablas enteras
+  camposPorParte: 60, // con 120 devolvía a medias las partes con muchos datos (no corta cuadros: ver Esquema.partes)
+  esfuerzo: 'medium', // con 'low' se saltaba cuadros enteros (IA_ESFUERZO_EXTRACCION lo cambia)
+  reglas: [
+    'La "cita" es la línea o fila del documento donde está escrito el valor, y tiene que contenerlo junto con el rótulo de su fila. No cites el título del cuadro, el encabezado ni una frase general. Si un mismo valor va en varias celdas, repite la cita de su fila en cada una.',
+    'Sé exhaustivo: recorre la lista de campos de principio a fin, uno por uno, y compárala con todas las filas y columnas de cada cuadro del documento. Devuelve cada celda que el documento responde, también las cortas (X, Sí/No, una opción de lista, un número suelto). No dejes un cuadro a medias ni resumas varias filas en una.',
+    'Un cuadro que el documento da para el proyecto, sin decir que es de una sola alternativa, vale para cada alternativa que la ficha pide: llénalo también en las celdas de la otra. Lo que el documento da para una alternativa va solo en esa.',
+    'El rótulo de la fila manda: en una fila que es para algo concreto (una medida de riesgo, un rubro, una etapa) va solo lo que el documento presenta como eso. Que el valor esté en la lista de opciones o se le parezca no basta; si el documento no trae nada para esa fila, déjala vacía.',
+  ],
+};
 const MAX_TEXTO_ADJUNTO = 120_000; // caracteres por archivo en el chat (≈30 000 tokens)
 
 // ---------------------------------------------------------------- armado común (APIs)
@@ -90,8 +105,9 @@ export function registrarUsoEn(ruta, env = {}) {
 function registrarUso(proveedor, modelo, u, tarea) {
   if (!u) return;
   const cache = u.cache ?? 0;
+  const escrita = u.cacheEscrita ?? 0; // Anthropic cobra 1,25 veces lo que se guarda en la caché
   const flex = /flex/.test(modelo) ? 0.5 : 1;
-  const usd = (((u.entrada - cache) * precios.entrada + cache * precios.entrada * 0.1 + u.salida * precios.salida) / 1e6) * flex;
+  const usd = (((u.entrada - cache) * precios.entrada + cache * precios.entrada * 0.1 + escrita * precios.entrada * 0.25 + u.salida * precios.salida) / 1e6) * flex;
   console.log(
     `[ia] ${proveedor} ${modelo} (${tarea}): entrada ${u.entrada}${cache ? ` (${cache} de caché)` : ''}, salida ${u.salida} tokens ≈ US$ ${usd.toFixed(5)}`,
   );
@@ -188,6 +204,7 @@ function anthropicApi(env) {
   return {
     nombre: 'anthropic',
     modelo,
+    ajustes: { ...AJUSTES_CLAUDE, esfuerzo: env.IA_ESFUERZO_EXTRACCION || AJUSTES_CLAUDE.esfuerzo },
     modeloExtraccion: env.IA_MODELO_EXTRACCION || modelo,
     adjuntaArchivos: true,
     async *responder({ sistema, contexto, mensajes, adjuntos, documento, modelo: elegido, segundoPlano, esfuerzo: pedido, signal }) {
@@ -203,7 +220,7 @@ function anthropicApi(env) {
       ];
       const usado = elegido || modelo;
       const stream = cliente.messages.stream(
-        { model: usado, max_tokens: MAX_SALIDA, system: sistema, output_config: { effort: pedido || esfuerzo }, messages },
+        { model: usado, max_tokens: AJUSTES_CLAUDE.maxSalida, system: sistema, output_config: { effort: pedido || esfuerzo }, messages },
         { signal },
       );
       for await (const ev of stream) {
@@ -214,6 +231,7 @@ function anthropicApi(env) {
       registrarUso('anthropic', usado, {
         entrada: (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0),
         cache: u.cache_read_input_tokens,
+        cacheEscrita: u.cache_creation_input_tokens,
         salida: u.output_tokens,
       }, segundoPlano ? 'extraccion' : 'chat');
       if (final.stop_reason === 'refusal') {

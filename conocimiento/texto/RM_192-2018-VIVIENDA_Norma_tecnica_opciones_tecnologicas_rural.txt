@@ -1,0 +1,18 @@
+TRANSCRIPCIÓN PARCIAL (el PDF oficial es un escaneo sin capa de texto; datos copiados a la vista de las páginas indicadas; no es el texto completo).
+Norma Técnica de Diseño: Opciones Tecnológicas para Sistemas de Saneamiento en el Ámbito Rural - R.M. N° 192-2018-VIVIENDA (Anexo)
+
+[p. 16, Cap. II num. 2.1] Criterios de selección de disposición sanitaria de excretas
+Tabla 02.02 Dotación (l/hab.d): COSTA sin arrastre 60 / con arrastre 90; SIERRA 50 / 80; SELVA 70 / 100. Tabla 02.03: agua de lluvia 30.
+Nivel freático: mayor a 4 m puede considerarse arrastre hidráulico; menor a 4 m, opción de tipo seca.
+[p. 17] Pozo de agua: infiltración a 25 m o más del pozo; a menos de 25 m, tipo seca. Suelo difícil de excavar (roca): tipo seca.
+Suelo permeable: tiempo de percolación superior a 12 min/cm, tipo seco (test según Norma IS.020).
+Zona inundable: la opción elegida debe poder operarse y mantenerse en ese escenario.
+[p. 28-29, num. 2.6] Algoritmos de selección (1er grupo: 50-70 l/hab.d, sin arrastre; 2do grupo: 80-100 l/hab.d, con arrastre).
+UBS-HSV hoyo seco ventilado; UBS-COM compostera; UBS-COM2 compostera flotante familiar; UBS-COM3 compostera flotante multifamiliar; UBS-TSM tanque séptico mejorado (con arrastre).
+[p. 30, Cap. III num. 1.1] Tabla 03.01 Periodos de diseño máximos: fuente, captación, pozos, PTAP, reservorio, líneas y redes, estación de bombeo: 20 años. Equipos de bombeo: 10 años. UBS arrastre hidráulico, compostera y zona inundable: 10 años. UBS hoyo seco ventilado: 5 años.
+Población de diseño (método aritmético): Pd = Pi * (1 + r*t/100). Tasa intercensal de la localidad; si no existe, población similar o tasa distrital rural. Si r es negativa, r = 0 o solicitar opinión al INEI. Padrón de usuarios legalizado.
+[p. 31] Tabla 03.02 igual a 02.02. Piletas públicas: 30 l/hab.d. Tabla 03.03 (l/alumno.d): primaria e inferior sin residencia 20; secundaria y superior sin residencia 25; en general con residencia 50.
+Qp = Dot*Pd/86400. Qmd = 1,3*Qp. Qmh = 2,0*Qp.
+[p. 32] El rendimiento de la fuente debe ser mayor o igual al caudal máximo diario.
+[p. 33, Tabla 03.04] Diseño estandarizado (captación de ladera y otros): Qmd <= 0,50 l/s se diseña con 0,50; hasta 1,00 l/s con 1,00; y así sucesivamente.
+[p. 115, num. 2.14] Reservorio: volumen 25% de la demanda diaria promedio anual (Qp) si el suministro es continuo; mínimo 30% de Qp si es discontinuo. Volumen final múltiplo de 5 m3.

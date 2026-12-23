@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Biblioteca } from './biblioteca.mjs';
 import { mejorCita } from './buscador.mjs';
+import { opcionesPorClave } from '../llenado/valores.mjs';
 import { libroDe } from '../xlsx-celdas.mjs';
 import { mostrarFilasEnSync, ocultasDe } from '../xlsx-filas.mjs';
 import { huecosDeFormula, ponerFormulasEnSync } from '../xlsx-formulas.mjs';
@@ -33,6 +34,13 @@ export class Plantilla {
     this.secciones = leer(m.datos?.secciones ?? 'secciones.json');
     // Hojas que se llenan además de la principal (campos fijos y tablas de filas variables).
     this.anexos = m.datos?.anexos ? leer(m.datos.anexos) : { hojas: [] };
+    // Listas muy largas (distritos, provincias): a la IA no se le muestran, pero lo que escriba se ajusta a su opción.
+    const catalogos = new Map(Object.entries(this.anexos.catalogos ?? {}).map(([n, valores]) => [n, opcionesPorClave(valores)]));
+    for (const h of this.anexos.hojas)
+      for (const c of h.campos) {
+        const opciones = catalogos.get(c.validacion?.catalogo);
+        if (opciones) Object.defineProperty(c.validacion, 'opciones', { value: opciones }); // no viaja al navegador
+      }
     // Filas que el formato oficial oculta por error y el instructivo pide llenar (se muestran); lo que
     // siga oculto no se llena, no se revisa y no sale en la guía.
     this.mostrarFilas = m.mostrarFilas ?? [];

@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SANEAMIENTO RURAL (no es un documento oficial)
+
+Caso: Agua por bombeo y UBS con arrastre hidráulico en Nuevo Tallán (costa, núcleo ejecutor)
+Plantilla: fte-saneamiento-rural. Lo genera generar_casos.py con los datos de caso_tallan.py.
+
+Qué prueba: bombeo (impulsión, energía, horas de bombeo), núcleo ejecutor sin utilidad ni IGV, una sola unidad productora y un
+solo centro poblado, entidad nacional, subsidio de la cuota y dos alternativas.
+Conflictos: viviendas (02: 124; 01: 131).
+Fe de erratas: dotación con proyecto (60 -> 90 l/hab/día).
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-saneamiento-rural/caso-tallan

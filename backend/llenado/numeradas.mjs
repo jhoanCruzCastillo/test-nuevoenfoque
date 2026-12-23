@@ -12,6 +12,7 @@ import { clave, iguales } from './valores.mjs';
 const NUMERADA = /^(.*[a-zñáéíóú].*?)\s+(\d{1,2})$/i;
 // El número dice cuál es, no en qué orden se anotó: la alternativa 1, el año 5, el tercer grado.
 const NUMERO_PROPIO = /\b(alternativa|a[ñn]o|periodo|mes|bimestre|trimestre|semestre|etapa|fase|nivel|piso|grado|ciclo|edad|zona|grupo)$/i;
+const FECHA = /^\d{1,2}\/\d{1,2}\/\d{4}$/;
 const conLetras = (v) => typeof v === 'string' && (v.match(/[a-záéíóúñ]/gi) ?? []).length >= 4;
 const vacia = (v) => v === undefined || v === null || String(v).trim() === '' || String(v).trim() === '-';
 
@@ -301,16 +302,24 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
 
   /**
    * En una tabla sin nombres (un cronograma), la misma línea del documento con el mismo valor en la misma columna de
-   * dos filas: la segunda llamada empezó de nuevo por el primer elemento. Se queda la primera.
+   * dos filas: la segunda llamada empezó de nuevo por el primer elemento. Se queda la primera. Las fechas no, si todas
+   * las filas citan la misma línea («Intangibles 05/04/2027 24/09/2027»): es una sola fecha para todos. Dos filas seguidas
+   * de un cuadro con más elementos tampoco: el documento trae dos renglones iguales (dos captaciones, una cada una).
    */
   function sinLineasRepetidas(filas) {
-    const vistas = new Set();
+    const conFecha = filas.flatMap((f) => f.datos.filter(({ d }) => FECHA.test(String(d.valor))));
+    const unaSola = new Set(conFecha.map(({ d }) => clave(d.cita ?? ''))).size === 1;
+    const vistas = new Map(); // clave → la fila donde salió
+    const lineasDe = (f) => new Set(f.datos.map(({ d }) => clave(d.cita ?? '')));
+    const distintas = new Set(filas.flatMap((f) => [...lineasDe(f)])).size;
     for (const f of filas) {
       f.datos = f.datos.filter(({ d, col }) => {
+        if (unaSola && FECHA.test(String(d.valor))) return true;
         const cita = clave(d.cita ?? '');
         if (!/[a-zñ]{4}/.test(cita) || (cita.match(/\d[\d.,]*/g) ?? []).length < 2) return true;
         const k = `${col}|${clave(d.valor)}|${cita}`;
-        if (!vistas.has(k)) return !!vistas.add(k);
+        if (!vistas.has(k)) return !!vistas.set(k, f.k);
+        if (vistas.get(k) === f.k - 1 && distintas > 2) return true;
         destino.set(d, null);
         if (f.valores.get(col) === d.valor) f.valores.delete(col);
         return false;
@@ -340,8 +349,12 @@ export function seguirNombres(esquema, porArchivo, actuales = new Map()) {
   const tablas = todas.filter((t) => !t.libre);
   const tramos = (t) => /^(.*\.)\d+\.([a-z]|\d+)$/i.exec(String(t.seccion));
   const hojaDe = (t) => t.campo.values().next().value.hoja;
-  const familia = (t) => `${hojaDe(t)}|${t.rotulo}|${tramos(t)[1]}`;
+  // «Agua potable · Activo» y «Alcantarillado · Activo» son cuadros hermanos: el sistema no cuenta. Con número
+  // («Centro poblado 2 · Sistema», «UP de agua 1 · Activo») cada uno es de un lugar y no se mezclan.
+  const comun = (r) => (/\d/.test(r.split(' · ').slice(0, -1).join()) ? r : r.split(' · ').pop());
+  const familia = (t) => `${hojaDe(t)}|${comun(t.rotulo)}|${tramos(t)[1]}`;
   const textos = new Map(); // tabla → k → textos que dicen qué elemento es (el nombre primero)
+  const leidas = new Map(); // tabla → sus filas con datos
   for (const t of tablas.filter(tramos)) {
     const filas = t.filas.map((_, i) => {
       const valores = new Map();
@@ -357,8 +370,13 @@ export function seguirNombres(esquema, porArchivo, actuales = new Map()) {
         const l = deCampo.get(d.campo);
         if (l?.tabla === t && conLetras(d.valor) && !filas[l.k - 1].valores.has(l.col)) filas[l.k - 1].valores.set(l.col, d.valor);
       }
-    const llenas = filas.filter((f) => f.valores.size);
-    const col = columnaDeNombre(t, llenas);
+    leidas.set(t, filas.filter((f) => f.valores.size));
+  }
+  for (const [t, llenas] of leidas) {
+    // Con una sola fila («Construcción | Unidad Básica de Saneamiento (UBS)») no se ve qué columna es el nombre: es la
+    // misma que en el cuadro hermano que tiene más filas.
+    const hermana = llenas.length === 1 ? [...leidas].filter(([o, fs]) => familia(o) === familia(t) && fs.length > 1 && o.cols.join() === t.cols.join()).sort((a, b) => b[1].length - a[1].length)[0] : null;
+    const col = hermana ? columnaDeNombre(...hermana) : columnaDeNombre(t, llenas);
     if (col !== null)
       textos.set(t, llenas.filter((f) => conLetras(f.valores.get(col))).map((f) => ({ k: f.k, nombre: palabras(f.valores.get(col)), otros: [...f.valores].filter(([c]) => c !== col).map(([, v]) => palabras(v)) })));
   }
@@ -421,6 +439,8 @@ export function seguirNombres(esquema, porArchivo, actuales = new Map()) {
       lugares = mejores(lugares, (x) => x.nombre.length);
       if (lugares.some((x) => x.t === l.tabla)) lugares = lugares.filter((x) => x.t === l.tabla);
       lugares = mejores(lugares, (x) => x.otros.filter((o) => `${linea.slice(x.nombre.length)} `.includes(` ${o} `)).length);
+      // El nombre está dos veces en otro cuadro («Captación subterránea») y ninguna en este: aquí sobra seguro.
+      if (lugares.length > 1 && lugares.every((x) => x.t !== l.tabla)) va.set(d, null);
       if (lugares.length !== 1 || (lugares[0].t === l.tabla && lugares[0].k === l.k)) continue; // ya está, o no se sabe cuál
       const [a] = lugares;
       const c = a.t.campo.get(`${l.col}|${a.k}`);
@@ -433,6 +453,7 @@ export function seguirNombres(esquema, porArchivo, actuales = new Map()) {
     cambiados.set(id, datos.flatMap((d) => {
       if (!va.has(d)) return [d];
       const campo = va.get(d);
+      if (!campo) return [];
       if (llenas.has(filaDe(campo)) || puestos.has(campo)) return [];
       puestos.add(campo);
       return [{ ...d, campo }];

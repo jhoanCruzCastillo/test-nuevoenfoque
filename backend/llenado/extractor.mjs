@@ -482,7 +482,8 @@ function juntar(e, r) {
 }
 
 const NUMERO = /-?\d[\d.,]*\d|\d/g;
-const SUMA = /-?\d[\d.,]*(?:\s*\+\s*-?\d[\d.,]*)+/g;
+// «1 310 + 1 300»: los miles también van con espacio.
+const SUMA = /(?:-?\d{1,3}(?: \d{3})+(?:[.,]\d+)?|-?\d[\d.,]*)(?:\s*\+\s*(?:-?\d{1,3}(?: \d{3})+(?:[.,]\d+)?|-?\d[\d.,]*))+/g;
 
 /**
  * La suma que la IA dice haber hecho ("28 + 29 + 25 + 28 + 27 + 26"), con su resultado calculado aquí: la IA
@@ -508,6 +509,10 @@ export function corregirSuma(valor, nota) {
   if (!s) return null;
   const total = Math.round(s.total * 1e6) / 1e6;
   const cerca = (a, b) => Math.abs(a - b) <= 0.005 + Math.abs(b) * 1e-9;
+  // «Mes 6: 22. Suma de periodos: 25 + 40 + 40 + 22 = 127»: la suma ya está bien hecha y es una comprobación; el valor es un sumando
+  // («40 + 18 + 42 = 100» de un cuadro en %, con el valor en 0.4).
+  const dicho = String(nota).split(s.texto)[1]?.match(/^\s*=\s*(-?\d{1,3}(?: \d{3})+(?:[.,]\d+)?|-?\d[\d.,]*)/)?.[1];
+  if (dicho && cerca(aNumero(dicho.replace(/[.,]$/, '')) ?? NaN, total) && s.texto.split('+').some((x) => cerca(aNumero(x.trim()) ?? NaN, valor) || cerca((aNumero(x.trim()) ?? NaN) / 100, valor))) return null;
   if (cerca(total, valor) || cerca(total / 100, valor) || cerca(total * 100, valor)) return null;
   return { valor: total, nota: `${String(nota).trim()} [suma revisada: ${s.texto} = ${total}; la IA había puesto ${valor}]` };
 }
@@ -785,8 +790,11 @@ function sinFilasRepetidas(esquema, datos, descartados) {
     // Filas que el formato distingue con su rótulo ("Consultorio CRED", "Sala de inmunizaciones") pueden
     // llevar los mismos datos (un ambiente compartido): solo se comparan filas de igual rótulo, como las
     // filas en blanco de una lista de establecimientos.
-    const k = `${c.hoja ?? ''}|${c.seccion ?? ''}|${c.fila}|${c.fila_texto ?? ''}`;
-    if (!filas.has(k)) filas.set(k, { grupo: `${c.hoja ?? ''}|${c.seccion ?? ''}|${c.fila_texto ?? ''}`, fila: c.fila, celdas: [] });
+    // Donde el rótulo está en la etiqueta («Supervisión de la obra», «Supervisión del componente social») vale igual;
+    // sin sus números, porque «Activo 1» y «Activo 2» son filas en blanco de una misma lista.
+    const rotulo = c.fila_texto || (c.columna ? String(c.etiqueta ?? '').replace(/\d+/g, '') : '');
+    const k = `${c.hoja ?? ''}|${c.seccion ?? ''}|${c.fila}|${rotulo}`;
+    if (!filas.has(k)) filas.set(k, { grupo: `${c.hoja ?? ''}|${c.seccion ?? ''}|${rotulo}`, fila: c.fila, celdas: [] });
     filas.get(k).celdas.push({ d, col: c.col, id: typeof d.valor === 'string' && c.validacion?.tipo !== 'lista' && d.valor.trim().length >= 3 });
   }
   const vistas = new Set();
@@ -848,6 +856,7 @@ export class Extractor {
    */
   constructor({ proveedor, modelo, ficha }) {
     this.proveedor = proveedor;
+    this.ajustes = proveedor?.ajustes ?? {}; // lo propio de un proveedor (ver AJUSTES_CLAUDE en ia.mjs); OpenAI no tiene
     this.modelo = modelo;
     this.ficha = ficha;
   }
@@ -868,6 +877,7 @@ export class Extractor {
             documento,
             adjuntos,
             modelo: this.modelo,
+            ...(this.ajustes.esfuerzo ? { esfuerzo: this.ajustes.esfuerzo } : {}),
             segundoPlano: true, // corre en la cola, nadie espera la respuesta: OpenAI usa el nivel flex (mitad de precio)
             signal,
           }),
@@ -907,7 +917,7 @@ export class Extractor {
     const incompletos = [];
     let falla = null;
     if (numerales.length) {
-      const r1 = await this.extraerBloques(esquema, numerales, f, signal, '', esquema.partes(numerales), doc.texto == null);
+      const r1 = await this.extraerBloques(esquema, numerales, f, signal, '', this.partesDe(esquema, numerales), doc.texto == null);
       // Si no salió ninguna parte, es un error del análisis entero.
       if (r1.falla && r1.incompletos.length >= numerales.length) throw r1.falla;
       juntar(e, r1);
@@ -972,6 +982,11 @@ export class Extractor {
     return r;
   }
 
+  /** Partes en que se piden unos bloques (ver Esquema.partes); un proveedor puede pedirlas más pequeñas. */
+  partesDe(esquema, bloques) {
+    return this.ajustes.camposPorParte ? esquema.partes(bloques, undefined, this.ajustes.camposPorParte) : esquema.partes(bloques);
+  }
+
   promptClasificar(esquema) {
     return [
       `Ficha a llenar: ${this.ficha}. Estos son sus numerales (bloque. título — subnumerales):`,
@@ -989,7 +1004,7 @@ export class Extractor {
    * llamadas a la vez; el resultado se junta en el orden de las partes. Si una parte falla (aun con sus
    * reintentos), se guarda lo que sí salió y sus bloques van en `incompletos`, para volver a analizar.
    */
-  async extraerBloques(esquema, bloques, f, signal, foco = '', partes = esquema.partes(bloques), releerVacias = false) {
+  async extraerBloques(esquema, bloques, f, signal, foco = '', partes = this.partesDe(esquema, bloques), releerVacias = false) {
     const res = new Array(partes.length);
     const fallidas = [];
     let falla = null;
@@ -1098,8 +1113,7 @@ export class Extractor {
     const vacio = { datos: [], filas: [], totales: [], incompletos: [], falla: null };
     const validos = this.revisar(esquema, bloques, e, { resumen: '', t0: Date.now() });
     const llenos = new Set(validos.datos.map((d) => d.campo));
-    const partes = esquema
-      .partes(bloques)
+    const partes = this.partesDe(esquema, bloques)
       .map((p) => ({ ...p, ids: new Set([...p.ids].filter((id) => !llenos.has(id))), tablas: new Set(), sinControles: true }))
       .filter((p) => p.ids.size);
     if (!partes.length) return vacio;
@@ -1236,6 +1250,7 @@ export class Extractor {
         '- Tablas con filas numeradas (Terreno 01, Predio 01, ítem 1, 2…): llénalas en orden con lo que trae el documento.',
         '- Si el documento indica qué valor usar cuando hay dos (ej. "para la FTE se usa…"), usa ese y explícalo en "nota".',
         '- Omite los campos para los que el documento no trae el dato.',
+        ...(this.ajustes.reglas ?? []).map((r) => `- ${r}`),
         ...(conTablas
           ? [
               '- TABLAS: una fila por elemento que el documento detalla (cada ambiente, cada artículo…), solo con las columnas que trae; no inventes filas para completar.',

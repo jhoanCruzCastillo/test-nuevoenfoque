@@ -186,6 +186,11 @@ export class Adjuntos {
     return a.texto ? path.join(this.carpeta(idExcel), `${a.id}.txt`) : null;
   }
 
+  /** Dónde está el texto de un adjunto: el que se extrajo o, si el archivo ya es texto (txt, csv), él mismo. */
+  rutaLectura(idExcel, a) {
+    return this.rutaTexto(idExcel, a) ?? (a.clase === 'texto' || a.ext === 'csv' ? this.ruta(idExcel, a) : null);
+  }
+
   /** Datos públicos de un adjunto. */
   static publico(a) {
     const { id, nombre, ext, tamano, creado, clase, lectura, estado, error, origen, analisis } = a;

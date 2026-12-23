@@ -1,0 +1,607 @@
+INSTRUCTIVO
+
+FICHA TÉCNICA ESTÁNDAR PARA LA
+FORMULACIÓN DE PROYECTOS DE
+INVERSIÓN DE MEJORAMIENTO DE
+INFRAESTRUCTURA DE RIEGO
+Instrucvo - Ficha técnica estándar para la formulación de proyectos de inversión de
+mejoramiento de infraestructura de riego
+
+Autoría:
+Esta publicación es fruto del trabajo mulsectorial para la acción climáca de:
+
+Ministerio de Desarrollo Agrario y Riego
+
+Ministro de Desarrollo Agrario y Riego
+Federico Fernando Tenorio Calderón
+
+Secretaria general
+Ana Isabel Domínguez del Águila
+
+Oficina General de Planeamiento y Presupuesto
+Jesús Ruitón Cabanillas
+
+Oficina de Programación Mulanual de Inversiones
+Raúl Medianero Tantachuco
+
+Ministerio del Ambiente
+
+Viceministerio de Desarrollo Estratégico de los Recursos Naturales
+Dirección General de Cambio Climáco y Deserficación
+
+Editado por: © Ministerio de Desarrollo Agrario y Riego
+Secretaría General
+Oficina General de Planeamiento y Presupuesto
+Oficina de Programación Mulanual de Inversiones
+Alameda del Corregidor 155
+La Molina, Lima-Perú
+
+Esta publicación se realizó gracias al apoyo del "Proyecto Adaptación a los Impactos del Cambio
+Climáco en Recursos Hídricos de los Andes - AICCA". El proyecto es financiado por el Fondo para el
+Medio Ambiente Mundial (FMAM/GEF), implementado por CAF - banco de desarrollo de América
+Lana - y ejecutado por CONDESAN - Consorcio para el Desarrollo Sostenible de la Ecorregión Andina.
+
+                                                                               02
+                      Introducción
+
+ La ficha técnica estándar es un documento que contiene información
+   técnica y económica, a fin de analizar y decidir si la ejecución de un
+proyecto de inversión es viable. Además, se utiliza para los proyectos de
+inversión estándar y cuyos montos de inversión sean iguales o menores
+
+                          a mil ochocientos sesenta (1 860) UIT.
+
+ A través de la Resolución Ministerial N° 44-2021-MIDAGRI, se dispuso la
+            difusión de la ficha técnica estándar y de su instructivo.
+
+Importancia de la incorporación de Gestión del Riesgo (GdR) en un contexto de
+cambio climático en la Ficha Técnica Estándar (FTE)
+
+El objetivo de la incorporación de la GdR en un contexto de cambio climático en la Ficha
+Técnica Estándar obedece a la necesidad de reducir los niveles de exposición y vulnerabilidad
+frente a peligros asociados al cambio climático, así como los no climáticos a través de la
+incorporación de medidas de reducción del riesgo o medidas de adaptación al cambio
+climático, haciendo más sostenibles las inversiones en proyectos de inversión de servicios de
+agua para riego en el Perú.
+
+¿Cómo se incorpora la GdR en un contexto de cambio climático en la Ficha
+Técnica Estándar?
+
+El proceso de incorporación de la GdR en los proyectos de inversión parte de realizar el Análisis de
+Riesgo (AdR), el cual consiste en identificar y evaluar los potenciales daños, pérdidas y
+alteraciones severas del servicio de agua para riego del proyecto de inversión, sobre la base de
+los peligros climáticos a los cuales está expuesto y para los cuales presenta vulnerabilidad.
+
+                 Flujograma del proceso de incorporación de la Gestión
+
+                  del Riesgo en un contexto de cambio climático (CCC)
+
+                                                                                  Medidas de la GdR en CCC, que comprende:
+
+                                                                                  - Medidas de reducción del riesgo (MRR).
+                                                                                  - Medidas de adaptación al cambio
+
+                                                                                    climático (MACC).
+
+     Análisis de Peligro                                                              Análisis de                  Estimación de nivel
+                                                                                      Vulnerabilidad               de riesgo en CCC
+        Identificación y
+                                                                              3 Análisis de fragilidad.            Identificacón de probables
+1 caracterización de                                                                     Análisis de resiliencia.  daños y pérdidas.
+        los peligros.
+                                                                                                                   Estimación del nivel de riesgo
+                                     Análisis de                                                                   en un contexto de cambio
+                                     Exposición                                                                    climático.
+
+                                                      Unidad productora y/o
+                                                      elementos que están en
+                                                      el área de impacto de
+                                                      los peligros.
+
+Fuente: Lineamientos para la incorporación de la GdR en un contexto de cambio climático en los proyectos de inversión
+relacionados a agua para riego, en el marco del Sistema Nacional de Programación Multianual y Gestión de Inversiones.
+
+                                                                              03
+A. DATOS GENERALES
+
+Sección 1. Datos generales:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 7).
+
+Se describen los datos sobre la Unidad Formuladora, la responsabilidad funcional y tipología del
+proyecto de inversión. Asimismo, se consigna información sobre la brecha prioritaria a nivel de
+distrito, provincia o región, a la que el proyecto contribuirá a su reducción.
+
+B. IDENTIFICACIÓN DE PROYECTOS
+
+Sección 2. Diagnóstico del área de estudio:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 9).
+
+ Localización del proyecto                                                        Mapa de ubicación
+
+   Ingresa los datos sobre localización del                                       Inserta el croquis del área de estudio,
+área de estudio y del área de influencia, en                                 señalando el área de influencia del proyecto.
+
+   términos de departamento, provincia y                                                                   Tabla N° 2.03
+      distrito. Indica el código de UBIGEO.
+
+                         Tabla N° 2.01 y N° 2.02
+
+              Análisis de peligros                                            Análisis de características
+
+Indica los peligros de origen natural o antrópico que pueden                  Ingresa los datos sobre las características
+ocurrir en el área de estudio y sus principales características                   del entorno físico del área geográfica,
+
+    evidenciadas en períodos pasados. También consigna                         accesibilidad y disponibilidad de servicios
+información sobre nuevos peligros que puedan ocurrir en el                   básicos. También, añade información sobre
+                                                                             la dinámica económica donde corresponda.
+                             territorio bajo análisis.
+                                                                                                               Tabla N° 2.04
+                                                 Tabla N° 2.05
+
+                 Para mayor información se recomienda revisar el Anexo 1
+                    del instructivo de la Ficha Técnica Estándar (pág. 58).
+
+Se ha introducido la GdR en un contexto              Caracterización de peligros
+de cambio climático, y como primer
+paso se desarrolla el análisis de             Con el objetivo de analizar la caracterización de peligros que
+peligros, analizando los registros de      pueden ocurrir en el ámbito del área de estudio, se establecen las
+instituciones con información vinculada
+a la naturaleza de peligros, en la matriz      escalas y los criterios. Se debe precisar el área de impacto a
+de identificación de peligros, y luego su   través de mapas y realizar el análisis de frecuencia e intensidad.
+caracterización a través del área de
+impacto, la frecuencia e intensidad por                                                           Tabla N° 2.06
+cada peligro.
+                                                                     Para mayor información se recomienda revisar el Anexo 1
+                                                                       del instructivo de la Ficha Técnica Estándar (pág. 74).
+
+                                                     04
+Sección 3. Diagnóstico de la Unidad Productora (UP):
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 17).
+
+Se consigna información sobre el nombre de la UP sujeta de intervención, su código -en caso
+corresponda- y su localización.
+
+Información general de la UP
+
+     Identifica el proceso de producción del                   Diagnóstico de procesos
+servicio, en qué consiste y su situación actual.
+
+       Este proceso puede ser más de uno,
+  dependiendo de la naturaleza del servicio.
+
+                                     Tabla N° 3.04
+
+Diagnóstico de los activos                                         Consigna la información del
+                                                                     proceso de producción, el
+
+                                                               nombre, una descripción sobre en
+                                                               qué consiste y la situación actual
+
+                                                                               del proceso.
+
+                                                                                       Tabla N° 3.05
+
+ Identifica los activos esenciales asociados al proceso        Prácticas de Mantenimiento
+      de producción, así como referencias sobre sus
+                                                                            Describe las prácticas de
+principales características en relación al cumplimiento          mantenimiento de la UP, su frecuencia,
+   de estándares de calidad (según normas técnicas
+ sectoriales), estado situacional y la identificación de                  costo y órgano responsable.
+    posibles acciones correctivas (de corresponder).
+
+                                            Tabla N° 3.06
+
+                                                               Tabla N° 3.07
+
+                                                               Evolución histórica
+
+       Grado de exposición                                     Ingresa datos sobre la evolución
+                                                           histórica de la producción del servicio
+    Se plantea el grado de exposición de la UP
+frente a los peligros detectados en la tabla 2.05.                            bajo análisis.
+
+                                    Tabla N° 3.09                                      Tabla N° 3.08
+
+Para mayor información se recomienda revisar el Anexo 1
+  del instructivo de la Ficha Técnica Estándar (pág. 79).
+
+                                                               Estimación de daños y pérdidas
+
+Grado de vulnerabilidad                                        Comprende información sobre estimación de
+                                                                                    daños y pérdidas.
+
+  Define el grado de vulnerabilidad de                         Tabla N° 3.11
+     la UP, en términos de variables de
+              fragilidad y resiliencia.                        Mapa de peligros
+
+                               Tabla N° 3.10
+
+Para mayor información se recomienda revisar el Anexo 1
+  del instructivo de la Ficha Técnica Estándar (pág. 80).
+
+Se ha introducido la GdR en un contexto de cambio              Inserta un croquis que muestre
+climático, y como parte del proceso se desarrolla el           los peligros identificados en el
+análisis de exposición y vulnerabilidad por cada elemento        área de estudio que pueden
+de la UP, que posteriormente se estiman los probables
+daños, pérdidas y alteraciones por cada peligro.                      impactar sobre la UP.
+
+                                                                                     Tabla N° 3.12
+
+                                                           05
+Sección 4. Involucrados:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 22).
+
+Se analiza a la población afectada por la situación negativa que se quiere resolver con el proyecto, así como
+de otros agentes potencialmente perjudicados o beneficiados con el proyecto.
+
+Población afectada                     Caracterización de la población
+
+Consigna datos sobre el total de             Realiza una caracterización de la población
+  la población afectada, tipo de          afectada considerando: edad, género, acceso a
+   población, en qué unidad de
+  medida se expresa y la fuente                         servicios básicos, entre otros.
+
+de información empleada en las                                                  Tabla N° 4.02
+  estimaciones de la población.
+                                                         Matriz de involucrados
+                     Tabla N° 4.01
+                                                 Sintetiza la información relacionada a los diferentes agentes
+                                                  involucrados con el proyecto, que pueden potencialmente
+                                                        ser beneficiados o perjudicados, en términos de los
+                                                        problemas percibidos, intereses o expectativas y la
+                                                  identificación de posibles contribuciones como aportes de
+                                                           mano de obra que podrían realizar al proyecto.
+
+                                                                                                     Tabla N° 4.03
+
+En esta sección se realizó la           Percepción de riesgo por los pobladores
+introducción de la percepción del
+riesgo estimado para la UP, mediante    Identifica a los involucrados clave, y define cómo perciben el riesgo
+la aplicación de encuestas en los      frente a los peligros identificados respecto a la afectación del servicio
+principales involucrados.
+                                                                         o la unidad productora.
+
+                                                                                                Tabla N° 4.04
+
+                                                                    Para mayor información se recomienda revisar el Anexo 1
+                                                                       del instructivo de la Ficha Técnica Estándar (pág. 87).
+
+Sección 5. Problema y objetivo:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 26).
+
+Definición del problema                Definición de objetivos                Alternativas de solución
+
+  Consigna la información sobre la     Llena los datos del objetivo central,  Describe la alternativa o alternativas
+definición del problema central, sus       los medios y fines. Los medios     de solución, diferenciando el tipo de
+
+     causas y efectos, así como la     fundamentales se conectan con las           acciones que lo comprenden.
+       evidencia que la respalda.             acciones que permitan su
+                                                     materialización.                                 Tabla N° 5.03
+                        Tabla N° 5.01
+                                                              Tabla N° 5.02
+
+       La introducción de la GdR en esta sección se ve reflejado en la incorporación de una causa indirecta para el caso de
+mejoramiento. Dicha incorporación implica un cambio en cuanto a los medios fundamentales y posteriormente a las acciones
+
+                                                                       de la alternativas de solución.
+
+                                                                      06
+C. FORMULACIÓN DE PROYECTOS
+
+Sección 6. Horizonte de evaluación:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 33).
+
+                                    Horizonte de evaluación
+
+                                    Especifica el número de años en el que se realizará la evaluación
+                                     del proyecto, en términos de su horizonte de ejecución y su fase
+
+                                       de funcionamiento. Asimismo, se identifica el principal criterio
+                                          que fundamenta al horizonte de evaluación del proyecto.
+
+                                                                                                     Tabla N° 6.01
+
+Sección 7. Brecha del servicio:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 34) y el Anexo 2 sobre el Balance Hídrico (pág. 100).
+
+Se realizan las estimaciones de la brecha del servicio, para ello se realiza un análisis del servicio a intervenir,
+estimación de la demanda y estimación de la oferta. En el Anexo Nº 02 se detalla el cálculo de balance hídrico.
+
+Definición del servicio
+
+Realiza una breve caracterización               Análisis de la demanda del servicio
+    del servicio, tomando como
+    referencia la norma técnica                 Realiza un análisis de la población para identificar cuál es
+         sectorial pertinente.                  la población demandante. Luego ingresa los valores que
+                                                 ha identificado al año 1 para cada uno de estos niveles,
+                     Tabla N° 7.01
+                                                    los demás años se estimarán de forma automática.
+                                                      Consigna los parámetros, supuestos y fuente de
+
+                                                     información para estimar la demanda del servicio.
+
+                                                                                           Tabla N° 7.02
+
+Proyección de la demanda                        Para mayor información se recomienda revisar el Anexo 1
+                                                  del instructivo de la Ficha Técnica Estándar (pág. 88).
+      Introduce la proyección de la
+  demanda por el servicio o servicios       Proyección de oferta                Brecha del servicio
+
+           sujetos de intervención.           Introduce la proyección de             Introduce el resultado de la
+                                                la oferta del servicio sin     proyección de la brecha del servicio
+                             Tabla N° 7.03                                     sobre el cual interviene el proyecto.
+                                               proyecto (según la oferta
+ Estimación de la oferta                      actual u oferta optimizada                             Tabla N° 7.06
+                                              analizada en la tabla 7.04).
+  Consigna los datos para el análisis y la
+estimación de la oferta actual y la oferta                      Tabla N° 7.05
+
+            optimizada sin proyecto.
+
+                             Tabla N° 7.04
+
+                                            07
+Sección 8. Análisis técnico:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 38).
+
+Se realizará un análisis técnico de las alternativas de solución definidas, esto implica identificar el tamaño,
+localización y tecnología de la alternativa de solución. Asimismo, se deberá definir las metas físicas a nivel de
+acción, relacionado a cada uno de los componentes del proyecto.
+
+                            Resumen de alternativas técnicas
+
+                                            Especifica el tamaño o la capacidad de producción con el
+                                        proyecto de inversión, así como el factor condicionante de dicho
+
+                                          tamaño. Solo en los casos en que sea posible analizar más de
+                                        una alternativa de tamaño, se deberá indicar sus características.
+
+                                                                                                      Tabla N° 8.01
+
+        Análisis de exposición                                                    Metas físicas de los activos
+             y vulnerabilidad
+                                                                                       Especifica la localización del proyecto de
+     El análisis de exposición se realiza para cada                                inversión, y se hace explícito el criterio o factor
+  uno de los elementos mejorados del proyecto de                                  condicionante de dicha localización. Solo en los
+   inversión por cada peligro al que está expuesto,                                casos en que sea posible analizar más de una
+                                                                                 alternativa de localización, se deberá indicar sus
+          y el análisis de vulnerabilidad se realiza
+   determinando el análisis de fragilidad por cada                                      características (coordenadas y el factor
+                                                                                                          condicionante).
+       elemento expuesto y la resiliencia a toda la
+     propuesta de diseño preliminar del proyecto.                                                                         Tabla N° 8.02
+
+                                           Tabla N° 8.03                      Estimación del riesgo residual y
+                                                                             definición de medidas de GdR en
+            Para mayor información se recomienda revisar el Anexo 1          un contexto de cambio climático
+               del instructivo de la Ficha Técnica Estándar (pág. 88).
+                                                                                   Se identifican los probables daños, pérdidas y
+Se ha introducido la GdR incorporando el análisis de                         alteraciones, así como la medición del nivel del riesgo
+exposición, del mismo modo se realiza el análisis de                         por cada peligro. Finalmente, se identifica e incorpora
+vulnerabilidad por cada alternativa de solución planteada.
+Asimismo, se realiza la estimación del riesgo residual y de                       las medidas de GdR en un contexto de cambio
+los daños y pérdidas del proyecto de inversión. Y, finalmente,                climático, que incluye las medidas de adaptación al
+se identifica e incorpora las medidas de GdR en un contexto                 cambio climático y las medidas de reducción de riesgo.
+de cambio climático, que incluye las medidas de reducción
+del riesgo y las medidas de adaptación al cambio climático.                                                              Tabla N° 8.04
+
+                                                                                           Para mayor información se recomienda revisar el Anexo 1
+                                                                                             del instructivo de la Ficha Técnica Estándar (pág. 91 ).
+
+Sección 9. Costo del proyecto:
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 41).
+
+      Costo de ejecución física                                                                      Se ha introducido la GdR
+                                                                                                     incorporando las medidas
+Consigna los costos unitarios y totales asociados a las                                              de reducción de riesgos y
+metas físicas de los activos esenciales registrados en                                               medidas de adaptación al
+la tabla 8.06. Los costos de las acciones deben incluir                                              cambio climático del
+                                                                                                     proyecto y estimación de
+  el IGV, la utilidad y los gastos generales, en caso se                                             sus costos por cada
+trate de una administración indirecta. Adicionalmente,                                               alternativa planteada.
+
+  se debe incluir los costos del expediente técnico, la
+  supervisión, la gestión del proyecto y la liquidación.
+
+                                             Tabla N° 9.01
+
+          Para mayor información se recomienda revisar el Anexo 1
+             del instructivo de la Ficha Técnica Estándar (pág. 93).
+
+                                                                        08
+                                  Costos de operación y mantenimiento
+
+                                  Estima los costos de operación y mantenimiento, considerando
+                                     una situación con proyecto y sin proyecto, desglosando en
+                                                personal, bienes y servicios, principalmente.
+
+                                                                                    Tabla N° 9.02
+
+Cronograma de inversión de metas                                   Cronograma de metas físicas
+
+Señala la fecha de inicio de ejecución, el tipo y número de          Llena la información de las metas físicas en
+ periodos de ejecución. Llena la información de las metas          cada periodo, teniendo en cuenta las unidades
+ financieras por cada acción en cada periodo señalado.
+ Finalmente, indica si existe un aporte de los beneficiarios                     de medida representativas.
+para el financiamiento del proyecto y el monto del aporte.
+                                                                                                     Tabla N° 9.04
+                                               Tabla N° 9.03
+
+Resumen de la incorporación de la GdR en un contexto de cambio
+climático del proyecto de inversión (Identificación - Formulación)
+
+Para mayor información se recomienda revisar el Anexo 1 del instructivo de la Ficha Técnica Estándar (pág. 95).
+
+De acuerdo a los lineamientos, el proceso de incorporación de la GdR en un contexto de cambio climático
+dentro de los proyectos de inversión de mejoramiento de la infraestructura de riego, utiliza la información
+obtenida de los acápites del área de estudio, Unidad Formuladora, análisis técnico y costos totales.
+
+Asimismo, para el módulo de Identificación, se utiliza la información del área de estudio y Unidad Formuladora,
+exposición y fragilidad. Para el módulo de Formulación, se utiliza la información proveniente de los acápites
+análisis técnico y costos totales. Y finalmente, en el módulo de Evaluación, se utiliza la información obtenida de
+la sostenibilidad, evaluación social y del marco lógico.
+
+D. EVALUACIÓN DE PROYECTOS
+
+Sección 10. Gestión del proyecto
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 45).
+
+                                  Plan de implementación
+
+     En el plan de implementación del proyecto se detallará las        Modalidad
+ actividades y las tareas necesarias para el logro de las metas de
+productos, estableciendo la secuencia y la ruta crítica, la duración,
+los responsables y los recursos necesarios. Asimismo, se considera
+
+   los factores productivos, infraestructura, equipos e intangibles.
+
+                                                 Tabla N° 10.01
+
+                                  Entidad a cargo                       Selecciona la modalidad
+                                                                       de ejecución del proyecto.
+
+                                                                                    Tabla N° 10.02
+
+   Financiamiento                 Indica la entidad u órgano que          Requerimientos
+                                  se hará cargo de la operación y
+    Selecciona la fuente de                                        Identifica y marca las condiciones previas
+financiamiento del proyecto.        mantenimiento del proyecto.    relevantes y describe el estado situacional.
+
+                  Tabla N° 10.05                   Tabla N° 10.04                                Tabla N° 10.03
+
+                                  09
+Sección 11. Sostenibilidad
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 47).
+
+Se analiza la capacidad de producir los bienes y los servicios previstos de manera ininterrumpida a
+lo largo de su vida útil; esto supone la gestión de los riesgos que pueden afectar tal sostenibilidad.
+
+  Sostenibilidad financiera                                                        Capacidad institucional
+
+   Consigna la tarifa si es que se cobra por el                                     Describe la capacidad del área técnica,
+  servicio y calcula los índices de cobertura. El                                     operadores, recursos, entre otros, que
+   cálculo de los ingresos tarifa se obtienen a                                      permitan diagnosticar la capacidad de
+ través de la multiplicación de la tarifa que se                                       las instituciones que participan en el
+cobra a los usuarios y el volumen de agua que                                             proyecto para su sostenibilidad.
+   se destina para el riego. Para los costos de
+operación y mantenimiento, se calcula a través                                                                 Tabla N° 11.02
+  de la sumatoria de los costos con proyecto.
+
+                                  Tabla N° 11.01
+
+Sección 12. Evaluación social
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 48).
+
+El objetivo es calcular la rentabilidad de un proyecto de inversión para la sociedad en su conjunto,
+lo que se logra comparando los beneficios sociales y los costos sociales atribuibles al proyecto.
+
+ Beneficios sociales                                              Costos sociales
+
+  Consigna la información sobre el               Llena la información de costos de inversión y de operación y
+origen y el tipo de beneficios sociales            mantenimiento a precios de mercado de cada acción a
+                                                   través de su desagregación en insumos y recursos, de tal
+  (directo, indirecto, externalidades               forma de aplicar los factores de corrección social para
+positivas), su proceso de cálculo y la                            obtener los costos a precios sociales.
+
+  fuente de información empleada                                                                  Tabla N° 12.02
+          para las estimaciones.
+                                                                Flujos de beneficios y costos sociales
+                       Tabla N° 12.01
+                                                                             Agrega los flujos de beneficios y costos sociales por cada
+     Para mayor información se recomienda                                  alternativa durante el horizonte de evaluación, acorde con la
+       revisar el Anexo 2 del instructivo de la                       información de la tabla 10.01 y 10.02. Cuando la tipología del proyecto
+         Ficha Técnica Estándar (pág. 115).                                amerite la aplicación de la metodología de evaluación social,
+                                                                        inserta los valores de las unidades físicas en el flujo de beneficios.
+
+                                                                                                                                Tabla N° 12.03
+
+El cálculo se presenta en el Anexo Nº 02, donde se deberá                             Rentabilidad social
+consignar la información que corresponda los espacios
+del formato de cálculo de beneficios agrícolas.                                    Consigna los resultados de los criterios de
+                                                                                            decisión empleados, según la
+              Análisis de sensibilidad
+                                                                                   metodología de evaluación social utilizada
+   Realiza un análisis de sensibilidad considerando los efectos de                    (costo beneficio o costo efectividad).
+    las variaciones de demanda, costos y periodo de ejecución, a
+                                                                                                              Tabla N° 12.04
+       fin de determinar cómo pueden afectar a la viabilidad del
+         proyecto o la selección de las alternativas de solución.
+
+                                                       Tabla N° 12.05
+
+                                                                               10
+Sección 13. Marco lógico
+
+Para mayor información se recomienda revisar el instructivo de la Ficha Técnica Estándar (pág. 53).
+
+                                                             Tabla N° 13.01
+
+                                           Consignar en la matriz del marco lógico, a partir de la información que suministra el
+                                        proyecto, los indicadores relevantes y sus valores en el año base y esperados, a efectos
+
+                                                                               del seguimiento y evaluación ex post.
+
+                                                                                                                                      Tabla N° 13.01
+
+Sección 14. Conclusiones y recomendaciones
+
+Ingresa información de las conclusiones a partir del análisis y resultados del desarrollo de la
+Ficha Técnica Estándar, con énfasis en el cumplimiento de las condiciones de viabilidad del
+proyecto de inversión.
+
+Sección 15. Firmas
+
+Ingresa los datos del funcionario que se encargó de la formulación (si la ficha técnica se elaboró
+con el mismo personal de la Unidad Formuladora) o supervisión (si se contrató a un consultor o
+a una firma consultora), así como del responsable de la UF, quien declara viable el proyecto.
+
+Sección 16. Anexos
+
+                                                                  Anexos
+
+                                            Agrega los documentos o detalle de los análisis que la Unidad Formuladora juzgó
+                                        conveniente realizar para fundamentar su decisión de inversión, según el contexto del
+
+                                                                   proyecto de inversión o de la tipología de proyecto.
+
+                                                                                                                                     Tabla N° 16.01
+
+Sección 17. Protocolo de evaluación
+
+                                                    Protocolo de evaluación
+
+                                            Pasa revista del cumplimiento sobre cada una de las preguntas que se deberían haber
+                                        examinado o dado respuesta como parte de la elaboración de la Ficha Técnica. En los casos
+
+                                              o contextos particulares del análisis de un proyecto de inversión, puede que algunas
+                                         preguntas no hayan sido abordadas (como el caso en que no existe la unidad productora,
+
+                                               por ejemplo), por lo que en el campo de comentarios se debe indicar tal situación.
+
+                                                                                                                                      Tabla N° 17.01
+
+                                                                               11
+Ministerio de Desarrollo Agrario y Riego
+
+         Alameda del Corregidor 155
+              La Molina, Lima-Perú
+
+           Teléfono (+51) 209 8600
+             www.gob.pe/midagri
+
+Con el valioso apoyo de:
+
+Financiado por:  Liderado por:  En alianza con:
+

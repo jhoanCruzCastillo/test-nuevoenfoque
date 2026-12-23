@@ -1,0 +1,5 @@
+NOTA DE CORRECCIÓN
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+En el documento 03 (Problema, acciones y metas), la longitud total de los muros de encauzamiento es de 150 ml, no de 140 ml.

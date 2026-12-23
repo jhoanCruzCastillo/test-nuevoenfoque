@@ -1,6 +1,6 @@
 {
   "descripcion": "Documentos de referencia para llenar la Ficha Técnica Estándar (FTE) de Educación Básica Regular (EBR) del MINEDU. 'archivo' es la copia local (fuentes/), 'texto' su texto extraído (texto/). 'secciones' son los numerales de la ficha donde más se usa.",
-  "actualizado": "2026-12-12",
+  "actualizado": "2026-12-22",
   "documentos": [
     {
       "id": "formato-fte",
@@ -541,6 +541,100 @@
       ]
     },
     {
+      "id": "riego-formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar para la formulación y evaluación de proyectos de inversión de Infraestructura de Riego (libro Excel con macros)",
+      "emisor": "MIDAGRI – OPMI",
+      "norma": "R.M. N° 0044-2021-MIDAGRI",
+      "url": "https://www.gob.pe/institucion/midagri/normas-legales/1722498-0044-2021-midagri",
+      "archivo": "fuentes/midagri/1_FORMATO_FTE_RIEGO_MIDAGRI.xlsm",
+      "texto": null,
+      "uso": "El formato oficial tal como lo publica el MIDAGRI. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-riego/base.xlsx), sin macros y con sus cálculos como fórmulas.",
+      "secciones": []
+    },
+    {
+      "id": "riego-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar para proyectos de inversión de Infraestructura de Riego",
+      "emisor": "MIDAGRI – OPMI",
+      "norma": "R.M. N° 0044-2021-MIDAGRI",
+      "url": "https://www.gob.pe/institucion/midagri/normas-legales/1722498-0044-2021-midagri",
+      "archivo": "fuentes/midagri/2_INSTRUCTIVO_FTE_RIEGO_MIDAGRI.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_RIEGO_MIDAGRI.txt",
+      "uso": "Cómo se llena cada numeral, criterios de aplicación de la FTE, balance hídrico (Anexo 2) y ejemplo completo del sistema de riego La Menta. Numera las secciones 8 a 11 distinto que el formato.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "riego-aprobacion-fte",
+      "titulo": "Resolución Ministerial que dispone la difusión de la Ficha Técnica Estándar de Infraestructura de Riego y su instructivo",
+      "emisor": "MIDAGRI",
+      "norma": "R.M. N° 0044-2021-MIDAGRI",
+      "url": "https://www.gob.pe/institucion/midagri/normas-legales/1722498-0044-2021-midagri",
+      "archivo": "fuentes/midagri/3_RM_0044-2021-MIDAGRI.pdf",
+      "texto": "texto/3_RM_0044-2021-MIDAGRI.txt",
+      "uso": "Aprobación y ámbito de aplicación de la FTE.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "riego-instructivo-gdr",
+      "titulo": "Instructivo resumido de la Ficha Técnica Estándar de Infraestructura de Riego: gestión del riesgo en un contexto de cambio climático",
+      "emisor": "MIDAGRI – OPMI / MINAM (Proyecto AICCA)",
+      "norma": null,
+      "archivo": "fuentes/midagri/Resumen_FTE_RIEGO_gestion_riesgos_MIDAGRI.pdf",
+      "texto": "texto/Resumen_FTE_RIEGO_gestion_riesgos_MIDAGRI.txt",
+      "uso": "Cómo se llenan las hojas de gestión del riesgo: peligros, exposición, vulnerabilidad, medidas de reducción del riesgo (MRR) y de adaptación al cambio climático (MACC).",
+      "secciones": [
+        "2.05",
+        "2.06",
+        "3.09",
+        "3.10",
+        "3.11",
+        "8.04",
+        "8.07",
+        "8.08",
+        "8.09",
+        "FUE",
+        "IMP",
+        "CAR",
+        "VUL",
+        "VAT",
+        "MRR",
+        "RES"
+      ]
+    },
+    {
+      "id": "riego-estandares-tecnicos",
+      "titulo": "Niveles de servicio y estándares técnicos del servicio de provisión de agua para riego",
+      "emisor": "MIDAGRI",
+      "norma": "R.M. N° 0494-2022-MIDAGRI",
+      "archivo": "fuentes/midagri/RM_0494-2022-MIDAGRI_estandares_tecnicos_riego.pdf",
+      "texto": "texto/RM_0494-2022-MIDAGRI_estandares_tecnicos_riego.txt",
+      "uso": "Persistencia del 75 %, eficiencias mínimas, horas de riego por región, velocidades y criterios de diseño de cada activo de riego.",
+      "secciones": [
+        "3.06",
+        "8",
+        "BAL",
+        "BAL.1",
+        "BAL.5"
+      ]
+    },
+    {
+      "id": "riego-listado-activos",
+      "titulo": "Listado de activos de los servicios de provisión de agua para riego y de apoyo al desarrollo productivo",
+      "emisor": "MIDAGRI",
+      "norma": "R.M. N° 0185-2022-MIDAGRI",
+      "archivo": "fuentes/midagri/RM_0185-2022-MIDAGRI_listado_activos_riego.pdf",
+      "texto": "texto/RM_0185-2022-MIDAGRI_listado_activos_riego.txt",
+      "uso": "Activos estratégicos, unidades físicas y dimensiones de cada activo del servicio de riego: para 3.06, 5.02 y 8.06.",
+      "secciones": [
+        "3.06",
+        "5.02",
+        "8.06"
+      ]
+    },
+    {
       "id": "mtc-formato-fte",
       "titulo": "Formato de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos de Inversión en Carreteras Interurbanas (libro Excel con macros, V2.0)",
       "emisor": "MTC – OPMI",
@@ -640,6 +734,84 @@
       "archivo": "fuentes/mvcs/5_Preguntas_frecuentes_FTE_saneamiento_2021.pdf",
       "texto": "texto/5_Preguntas_frecuentes_FTE_saneamiento_2021.txt",
       "uso": "Dudas de aplicación de la versión anterior (costos per cápita, imprevistos, línea de corte del ICE, alternativas). Donde difiera del instructivo de 2026, vale el de 2026.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-rural-formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos del Servicio de Saneamiento Rural (libro Excel con macros)",
+      "emisor": "MVCS – OPMI",
+      "norma": "Oficio N° 47-2026/VIVIENDA-SG-OGPP-OI; Informe Técnico N° 170-2026-VIVIENDA/SG-OGPP-OI",
+      "url": "https://www.gob.pe/institucion/vivienda/informes-publicaciones/2120447-metodologias-especificas-denominadas-fichas-tecnicas-estandar-e-instructivos-para-la-formulacion-y-evaluacion-de-proyectos-de-inversion",
+      "archivo": "fuentes/mvcs/1_FORMATO_FTE_SANEAMIENTO_RURAL_MVCS.xlsm",
+      "texto": null,
+      "uso": "El formato oficial de abril de 2026 (mismos valores, fórmulas y validaciones que el que publica el MVCS en gob.pe). La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-saneamiento-rural/preparar_base.py).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-rural-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar para la Formulación y Evaluación de Proyectos del Servicio de Saneamiento Rural",
+      "emisor": "MVCS – OPMI",
+      "norma": "Oficio N° 47-2026/VIVIENDA-SG-OGPP-OI; Informe Técnico N° 170-2026-VIVIENDA/SG-OGPP-OI",
+      "url": "https://www.gob.pe/institucion/vivienda/informes-publicaciones/2120447-metodologias-especificas-denominadas-fichas-tecnicas-estandar-e-instructivos-para-la-formulacion-y-evaluacion-de-proyectos-de-inversion",
+      "archivo": "fuentes/mvcs/2_INSTRUCTIVO_FTE_SANEAMIENTO_RURAL_MVCS.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_SANEAMIENTO_RURAL_MVCS.txt",
+      "uso": "Cuándo aplica la FTE (ámbito rural, hasta 2,000 habitantes y S/ 69 millones, qué queda fuera), cómo se llena cada numeral, costos per cápita máximos por zona y un ejemplo desarrollado.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-rm-192-2018",
+      "titulo": "Norma Técnica de Diseño: Opciones Tecnológicas para Sistemas de Saneamiento en el Ámbito Rural",
+      "emisor": "MVCS",
+      "norma": "R.M. N° 192-2018-VIVIENDA",
+      "url": "https://www.gob.pe/institucion/vivienda/normas-legales/275920-192-2018-vivienda",
+      "archivo": "fuentes/mvcs/RM_192-2018-VIVIENDA_Norma_tecnica_opciones_tecnologicas_rural.pdf",
+      "texto": "texto/RM_192-2018-VIVIENDA_Norma_tecnica_opciones_tecnologicas_rural.txt",
+      "uso": "Dotaciones por región y tipo de UBS, coeficientes K1 y K2, periodos de diseño, reservorio y criterios para elegir la UBS (nivel freático, percolación, zona inundable). El PDF es un escaneo: el texto es una transcripción parcial con sus páginas.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-ds-009-2024",
+      "titulo": "Reglamento del D.Leg. N° 1280, Ley del Servicio Universal de Agua Potable y Saneamiento",
+      "emisor": "MVCS",
+      "norma": "D.S. N° 009-2024-VIVIENDA",
+      "url": "https://www.gob.pe/institucion/vivienda/normas-legales/6374419-009-2024-vivienda",
+      "archivo": "fuentes/mvcs/DS_009-2024-VIVIENDA_Reglamento_DLeg1280.pdf",
+      "texto": "texto/DS_009-2024-VIVIENDA_Reglamento_DLeg1280.txt",
+      "uso": "Ámbito rural (hasta 2,000 habitantes), prestadores (JASS, UGM, operador especializado), Área Técnica Municipal, cuota familiar y subsidio.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "sunass-rcd-028-2018",
+      "titulo": "Metodología para la fijación del valor de la cuota familiar por la prestación de los servicios de saneamiento en el ámbito rural",
+      "emisor": "SUNASS",
+      "norma": "R.C.D. N° 028-2018-SUNASS-CD",
+      "url": "https://www.gob.pe/institucion/sunass/normas-legales/1489618-028-2018-sunass-cd",
+      "archivo": "fuentes/mvcs/RCD_028-2018-SUNASS-CD_Metodologia_cuota_familiar.pdf",
+      "texto": "texto/RCD_028-2018-SUNASS-CD_Metodologia_cuota_familiar.txt",
+      "uso": "Cálculo de la cuota familiar de 4.6.1 y su tope: 5 % del ingreso mensual promedio si se presta más de un servicio y 3 % si es uno solo (num. 5.7).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mvcs-rm-336-2023",
+      "titulo": "Indicadores de brechas de infraestructura o de acceso a servicios del sector Vivienda, Construcción y Saneamiento",
+      "emisor": "MVCS",
+      "norma": "R.M. N° 336-2023-VIVIENDA",
+      "url": "https://www.gob.pe/institucion/vivienda/normas-legales/4465404-336-2023-vivienda",
+      "archivo": "fuentes/mvcs/RM_336-2023-VIVIENDA_indicadores_brecha.pdf",
+      "texto": "texto/RM_336-2023-VIVIENDA_indicadores_brecha.txt",
+      "uso": "Nombre y unidad de medida de los indicadores de brecha rurales de 1.4 y 2.5.5 (cobertura de agua, cobertura de saneamiento, cloro residual y continuidad).",
       "secciones": [
         "*"
       ]

@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+Caso: Canal de riego Vicús Alto – Chulucanas (costa)
+Plantilla: fte-riego. Lo genera generar_casos.py con los datos de caso_vicus.py.
+
+Qué prueba: caso completo de costa con dos alternativas, tres peligros, compuertas, un cultivo fuera del catálogo y otro que solo aparece con proyecto.
+Conflictos: usuarios (02: 318; 01: 326) y costo unitario de las obras de arte (09: 18 400; 08: 17 900).
+Fe de erratas: caudal de setiembre (1.28 -> 1.18) y rendimiento del arroz con proyecto (9 100 -> 8 900).
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-riego/caso-vicus

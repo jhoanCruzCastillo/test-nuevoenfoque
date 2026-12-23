@@ -1,0 +1,9 @@
+CORREO DEL FORMULADOR CON CORRECCIONES
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+Para: equipo de formulación. Dos correcciones a los documentos enviados:
+
+- En el documento 07, la temperatura máxima de marzo no es 18.6 °C sino 18.9 °C.
+
+- En el documento 08, el expediente técnico de la alternativa 1 cuesta S/ 168 000 y no S/ 162 000.

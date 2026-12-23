@@ -9,12 +9,14 @@ import { Extractor, corregirSuma, lineasSinUsar, opcionesSinUsar, palabrasDistin
 import { adjuntoSinDecir, armarPropuesta, copiasEntreGrupos, agruparPeriodos, guionSinNombrar, marcasOpuestas, noAplicaEnCondicional, marcasSinNombrar, palabrasDeRotulo, partesDeOtraLinea, filasCorridas, periodoNombrado, lineaEnDosFilas, lineaEnOtroCuadro, gemelasDeOtraLinea, fueraDePeriodos, marcaEnOtraColumna, grupoSinTitulo, totalDeVariasFilas } from '../../backend/llenado/propuesta.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { alternativaDe, alternativaDeLinea, dicenUnaSola, mismaLineaEnDosAlternativas, parDeLaAlternativa1, retoqueDeLaAlternativa1 } from '../../backend/llenado/alternativas.mjs';
-import { negativoPorAusencia, sinDato } from '../../backend/llenado/valores.mjs';
+import { negativoPorAusencia, opcionesPorClave, sinDato } from '../../backend/llenado/valores.mjs';
 import { controlesDelFormato } from '../../backend/llenado/revision.mjs';
 import { enProsa } from '../../backend/llenado/mapa.mjs';
 import { conEncabezado } from '../../backend/llenado/propuesta.mjs';
 import { separarGemelos, sinMarcasDeMas } from '../../backend/llenado/gemelos.mjs';
 import { alinearNumeradas, seguirNombres, tablasNumeradas } from '../../backend/llenado/numeradas.mjs';
+import { filasNombradas, filasPorNombre } from '../../backend/llenado/porNombre.mjs';
+import { leerHojas } from '../../backend/xlsx-celdas.mjs';
 import { filaConEncabezado, hojasPorContexto, columnaDeRotulo, montoDePeriodoCitado, periodosCorridos, repetidosPorSuFila } from '../../backend/llenado/extractor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -40,6 +42,9 @@ igual('nota sin "suma"/"total": no se toca', corregirSuma(7, 'dato de la fila 3 
 igual('porcentajes: no se tocan', corregirSuma(0.18, 'suma: 8 % + 10 %'), null);
 igual('miles con separador', corregirSuma(5000, 'total: 1,250.50 + 2,000 + 1,749.50')?.valor ?? null, null);
 igual('miles con separador, mal sumado', corregirSuma(5100, 'total: 1,250.50 + 2,000 + 1,749.50')?.valor, 5000);
+igual('la suma de la nota es una comprobación: el valor es uno de los sumandos', corregirSuma(22, 'Mes 6 (22 UBS). Suma de periodos: 25 + 40 + 40 + 22 = 127, igual al metrado.'), null);
+igual('miles con espacio', sumaDeclarada('Suma de periodos: 1 310 + 1 300 = 2 610')?.total, 2610);
+igual('miles con espacio: el valor es un sumando', corregirSuma(1300, 'Trimestre 3. Suma de periodos: 1 310 + 1 300 = 2 610.'), null);
 igual('el valor en otra escala (fracción) cuenta como bien sumado', corregirSuma(0.5, 'suma: 20 + 30'), null);
 
 log('\nrótulos');
@@ -180,6 +185,8 @@ for (const [nota, esperado] of [
   ['Se marca «Otros supuestos»; los demás supuestos de la lista no están afirmados explícitamente.', false],
   ['El supuesto explícito para primaria corresponde al máximo por aula con proyecto.', false],
   ['Monto del presupuesto de obra; suma: 1200 + 300', false],
+  ['Peligro 2 = Deslizamientos. Se asume el mismo orden que en 2.1.5.', false],
+  ['Se asume el mismo orden que en 2.1.5; se infiere el grado medio.', true],
   ['', false],
 ]) igual(`${esperado ? 'dudosa' : 'no dudosa'}: «${nota.slice(0, 60)}»`, notaDudosa(nota), esperado);
 
@@ -619,6 +626,61 @@ log('\nfila repetida en una tabla sin rótulos');
   const sin = { datos: [...fila(24, '00004497', [30, 33, 31]), ...fila(26, '00004496', [17, 19, 18])], filas: [], totales: [] };
   ex.correrFilasRepetidas(salud, ['G1.3'], sin, Date.now());
   igual('sin fila repetida no se mueve nada aquí (lo decide la propuesta, con los demás archivos)', sin.datos.filter((d) => d.c === 'G!C26').length, 1);
+}
+
+log('\nfilas iguales que el formato distingue con su rótulo');
+{
+  const rural = await esquemaListo(registro.get('fte-saneamiento-rural'));
+  const ex = new Extractor({ proveedor: null, ficha: 'FTE Saneamiento Rural' });
+  const fila = (f, rotulo, fechas, q) => {
+    const cita = `${rotulo} ${fechas.join(' ')} ${q}`;
+    return [{ c: `INVE!I${f}`, v: fechas[0], cita }, { c: `INVE!J${f}`, v: fechas[1], cita }, { c: `INVE!M${f}`, v: q, cita }];
+  };
+  const obra = ['05/04/2027', '30/09/2027'];
+  const e = { datos: [...fila(147, 'Supervisión de la obra', obra, 0.2), ...fila(148, 'Supervisión del componente social', obra, 0.2), ...fila(150, 'Liquidación', ['06/09/2027', '30/09/2027'], 1)], filas: [], totales: [] };
+  ex.correrFilasRepetidas(rural, ['3.6.3.F'], e, Date.now());
+  const r = ex.revisar(rural, ['3.6.3.F'], e, { resumen: '', t0: Date.now() });
+  igual('la supervisión social lleva las mismas fechas que la de la obra y no se descarta', ['INVE!I148', 'INVE!M148', 'INVE!M150'].map((id) => r.datos.find((d) => d.campo === id)?.valor), ['05/04/2027', 0.2, 1]);
+  const dos = (f) => [['D', 'Construcción'], ['F', 'Reservorio'], ['H', 'und'], ['I', 1], ['J', 64200]].map(([c, v]) => ({ c: `INVE!${c}${f}`, v, cita: 'Construcción Reservorio und 1 64 200' }));
+  const r2 = ex.revisar(rural, ['3.6.1.A'], { datos: [...dos(12), ...dos(13)], filas: [], totales: [] }, { resumen: '', t0: Date.now() });
+  igual('en una lista numerada la fila repetida sí sobra', r2.datos.filter((d) => /13$/.test(d.campo)).length, 0);
+}
+
+log('\ncronogramas: una sola fecha para todos y cuadros de un solo activo');
+{
+  const rural = await esquemaListo(registro.get('fte-saneamiento-rural'));
+  const d = (campo, valor, cita) => ({ campo, valor, cita });
+  const una = 'Intangibles (componente social) 05/04/2027 24/09/2027';
+  const fechas = [139, 140].flatMap((f) => [d(`INVE!I${f}`, '05/04/2027', una), d(`INVE!J${f}`, '24/09/2027', una)]);
+  const alineadas = alinearNumeradas(rural, new Map([['a', fechas]])).get('a') ?? fechas;
+  igual('la misma fecha para cada intangible se queda en todos', alineadas.map((x) => x.campo), ['INVE!I139', 'INVE!J139', 'INVE!I140', 'INVE!J140']);
+  const costos = [['Captación subterránea', 12], ['Línea de conducción', 13]].flatMap(([v, f]) => [d(`INVE!D${f}`, 'Construcción', v), d(`INVE!F${f}`, v, v)]);
+  const ubs = 'Unidad Básica de Saneamiento (UBS)';
+  const costosUbs = [d('INVE!D31', 'Construcción', ubs), d('INVE!F31', ubs, ubs)];
+  const crono = [d('INVE!L93', 1, 'Captación subterránea;und;1;;1;;'), d('INVE!M94', 1500, 'Línea de conducción;ml;1 500;;;1 500;'), d('INVE!M95', 20, `${ubs};und;34;;;20;14`), d('INVE!N95', 14, `${ubs};und;34;;;20;14`)];
+  const van = seguirNombres(rural, new Map([['p', [...costos, ...costosUbs]], ['c', crono]])).get('c') ?? crono;
+  igual('las UBS listadas tras el agua van en su cronograma', van.map((x) => x.campo), ['INVE!L93', 'INVE!M94', 'INVE!M111', 'INVE!N111']);
+}
+
+log('\ncuadros por centro poblado (lugares.mjs)');
+{
+  const { cadaUnoEnSuLugar } = await import('../../backend/llenado/lugares.mjs');
+  const rural = await esquemaListo(registro.get('fte-saneamiento-rural'));
+  const d = (campo, valor, cita) => ({ campo, valor, cita });
+  const lugares = [d('N39', 'Paccha Alta', 'Paccha Alta'), d('N40', 'Alto Paccha Alta', 'Alto Paccha Alta')];
+  const linea = 'Alto Paccha Alta | Sistema de saneamiento básico | Población | 12 %';
+  const mal = [d('GEST!C15', 'SISTEMA DE SANEAMIENTO BÁSICO', linea), d('GEST!E15', 'Población', linea)];
+  const ids = (m, k) => m.get(k)?.map((x) => x.campo);
+  igual('la fila del segundo centro poblado pasa a su cuadro, desde la primera fila', ids(cadaUnoEnSuLugar(rural, new Map([['a', [...lugares, ...mal]]])), 'a'), ['N39', 'N40', 'GEST!C17', 'GEST!E17']);
+  const yaEsta = d('GEST!C17', 'SISTEMA DE SANEAMIENTO BÁSICO', linea);
+  igual('si ya está en su cuadro, la de más se quita', ids(cadaUnoEnSuLugar(rural, new Map([['a', [...lugares, ...mal, yaEsta]]])), 'a'), ['N39', 'N40', 'GEST!C17']);
+  igual('si solo otro archivo lo llenó, se suma al cuadro de su lugar', ids(cadaUnoEnSuLugar(rural, new Map([['a', [...lugares, ...mal]], ['b', [yaEsta]]])), 'a'), ['N39', 'N40', 'GEST!C17', 'GEST!E17']);
+  igual('la fila de su propio centro poblado no se toca', cadaUnoEnSuLugar(rural, new Map([['a', [...lugares, d('GEST!C12', 'x', 'Paccha Alta | Sistema de agua | JASS')]]])).size, 0);
+  const metas = d('ALTE!J83', 34, 'Unidad Básica de Saneamiento (UBS) | und | 34');
+  const titulo = 'Metas del componente\nUBS de Alto Paccha Alta\nActivo | Unidad | Cantidad\nUnidad Básica de Saneamiento (UBS) | und | 34';
+  igual('sin nombre en la cita, manda el título del cuadro', ids(cadaUnoEnSuLugar(rural, new Map([['a', [...lugares, metas]]]), new Map([['a', titulo]])), 'a'), ['N39', 'N40', 'ALTE!J89']);
+  igual('si nada nombra el lugar, se queda', cadaUnoEnSuLugar(rural, new Map([['a', [...lugares, metas]]])).size, 0);
+  igual('una ficha sin cuadros por lugar no cambia', cadaUnoEnSuLugar(await esquemaListo(registro.get('fte-saneamiento-urbano')), new Map([['a', lugares]])).size, 0);
 }
 
 log('\nla vuelta que completa no copia un texto en otra columna de la fila');
@@ -1372,6 +1434,10 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
   igual('la errata sin ubicar va al campo que tiene el valor errado', erratasSinUbicar(adp, errata, [], ajeno).map((d) => [d.campo, d.valor]), [['S11!M24', 6500]]);
   igual('si el valor errado está en dos campos, no se adivina', erratasSinUbicar(adp, errata, [], [...ajeno, { ...ajeno[0], campo: 'S11!M25' }]).length, 0);
   igual('si la línea habla de otra cosa, tampoco', erratasSinUbicar(adp, errata, [], [{ ...ajeno[0], cita: 'Alquiler de camioneta\t5600' }]).length, 0);
+  const rural = await esquemaListo(registro.get('fte-saneamiento-rural'));
+  const enLinea = '1. Informe de campo (documento 03): el caudal mínimo de la quebrada Shitariyacu dice 3.8 l/s; debe decir 3.1 l/s, por error de copia del 21/07/2026.';
+  igual('«es de X, no de Y» también', erratasSinUbicar(rural, 'En el documento 03, el caudal de la quebrada Shitariyacu es de 3.1 l/s, no de 3.8 l/s.', [], [{ campo: 'AREA!L40', valor: 3.8, cita: 'Caudal quebrada Shitariyacu 3.8' }]).map((d) => [d.campo, d.valor]), [['AREA!L40', 3.1]]);
+  igual('la errata en una sola línea también se ubica', erratasSinUbicar(rural, enLinea, [], [{ campo: 'AREA!L40', valor: 3.8, cita: 'Quebrada Shitariyacu 21/07/2026 4.2 3.8 1 236' }]).map((d) => [d.campo, d.valor]), [['AREA!L40', 3.1]]);
 
   // 8.03: un archivo trae el cuadro con todas sus columnas; otro nombra los activos en otro orden.
   const tec = (n, activo, resto = {}) => [['E', activo], ...Object.entries(resto)].map(([col, valor]) => ({ campo: `S8!${col}${n}`, valor, cita: activo }));
@@ -1395,6 +1461,64 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
   igual('en una cantidad sí vale', cifraEnExplicacion({ etiqueta: 'Cantidad de medidores' }, { valor: 1070 }), false);
   igual('un cero con una cita que no está en el documento no vale', ceroInventado({ valor: 0, cita: 'No se reportan beneficios adicionales por año.' }, 'Tarifa media S/ 26.40\nUsuarios 2 600'), true);
   igual('si la frase está escrita, sí', ceroInventado({ valor: 0, cita: 'No se reportan beneficios adicionales' }, 'Nota: no se reportan beneficios adicionales.'), false);
+}
+
+log('\nfilas por nombre (ficha de riego)');
+{
+  const opciones = opcionesPorClave(['Elías Soplin Vargas', 'San Martín', 'San Martin', 'Rioja']);
+  const distrito = { id: 'K19', etiqueta: 'Distrito', validacion: { tipo: 'texto', opciones } };
+  igual('el distrito se escribe como en la lista de la ficha', validar(distrito, 'ELÍAS SOPLÍN VARGAS').valor, 'Elías Soplin Vargas');
+  igual('dos opciones que solo cambian la tilde: se deja como vino', validar(distrito, 'San Martín').valor, 'San Martín');
+  igual('uno que no está: se deja como vino', validar(distrito, 'Yuracyacu').valor, 'Yuracyacu');
+  const cedula = ['Papa', 'Maíz amarillo duro', 'Papa', 'Alfalfa', null];
+  igual('el nombre de la línea dice su fila', filasNombradas('Maíz amarillo duro | 53 | 3 500', cedula), [1]);
+  igual('el mismo cultivo dos veces: las dos filas', filasNombradas('Papa blanca\t6000', cedula), [0, 2]);
+  igual('una línea que nombra dos cultivos no dice cuál', filasNombradas('Papa y alfalfa: 5 000', cedula), null);
+  igual('sin nombre, nada', filasNombradas('Total 12 500', cedula), null);
+  const obras = ['Reforzamiento Estructural Canal de conducción', 'Construcción Canal de conduccion - Obras de arte', 'Implementación Capacidades del personal de la U.P. referente a la gestión.'];
+  const naturalezas = ['Construcción', 'Reforzamiento Estructural', 'Implementación'];
+  igual('«Canal de conducción» no son sus obras de arte', filasNombradas('Canal de conducción\tml\t2 450', obras, naturalezas), [0]);
+  igual('y al revés', filasNombradas('Obras de arte del canal de conducción\tund\t6', obras, naturalezas), [1]);
+
+  const riego = await esquemaListo(registro.get('fte-riego'));
+  const actuales = await leerHojas(path.join(ROOT, 'conocimiento/plantillas/fte-riego/base.xlsx'), riego.hojas);
+  const d = (campo, valor, cita) => ({ campo, valor, cita });
+  const cult = [...['Papa', 'Maíz', 'Alfalfa'].map((v, i) => d(`BAL!A${101 + i}`, v, v)), ...['Cebolla', 'Papa', 'Maíz'].map((v, i) => d(`BAL!G${101 + i}`, v, v))];
+  const costos = [d('VNP!C18', 3500, 'Maíz | 3 500'), d('VNP!C19', 3000, 'Alfalfa | 3 000'), d('VNP!C20', 6000, 'Papa | 6 000'), d('VNP!C139', 17000, 'Papa | 17 000 kg')];
+  const van = new Map(filasPorNombre(riego, new Map([['a', cult], ['b', costos]]), actuales).get('b').map((x) => [x.campo, x.valor]));
+  igual('el costo va a la fila de su cultivo en la cédula sin proyecto', [van.get('VNP!C18'), van.get('VNP!C19'), van.get('VNP!C20')], [6000, 3500, 3000]);
+  igual('y el rendimiento con proyecto, a la de la cédula con proyecto', van.get('VNP!C140'), 17000);
+
+  const acciones = [
+    d('S5!G56', 'Reforzamiento Estructural', 'x'), d('S5!I56', 'Estructura de Captación (Bocatoma)', 'x'),
+    d('S5!G59', 'Construcción', 'x'), d('S5!I59', 'Canal de conducción', 'x'),
+    d('S5!G65', 'Implementación', 'x'), d('S5!I65', 'Capacidades del personal de la U.P. referente a la gestión.', 'x'),
+    d('S5!F104', 'a 1.1', 'x'), d('S5!F105', 'a 2.1', 'x'), d('S5!J104', 'a 4.1', 'x'),
+    d('S5!J22', 'Inadecuada infraestructura de derivación/captación.', 'x'), d('S5!J23', 'Inadecuada infraestructura de conducción.', 'x'), d('S5!J24', 'Inadecuada infraestructura de distribución.', 'x'), d('S5!J27', 'Débil organización de usuarios en la gestión.', 'x'),
+  ];
+  const obra = [d('S8!K89', 2450, 'Construcción del canal de conducción\tml\t2 450'), d('S11!M21', 612.5, 'Canal de conducción\tml\t612.50'), d('S11!M23', 9000, 'Capacidades del personal de la UP en gestión\tund\t9 000'), d('S11!K524', 88000, 'Estructura de captación (bocatoma)\t88 000')];
+  const r = filasPorNombre(riego, new Map([['a', acciones], ['b', obra]]), actuales).get('b')?.map((x) => x.campo);
+  igual('la meta, el costo y el intangible van a la fila de su acción', r, ['S8!K90', 'S11!M22', 'S11!M54', 'S11!K524']);
+
+  const marcas = [d('S2!G90', 'NO', 'Inundaciones;No'), d('S2!G92', 'SI', 'Lluvias intensas;Sí'), d('S2!G96', 'SI', 'Sismos;Sí')];
+  const planilla = [...marcas, d('CAR!D15', 1, 'Lluvias intensas;1;11'), d('CAR!D16', 8, 'Sismos;8;1')];
+  const dePaso = [d('S2!G90', 'SI', 'Pierde la toma en cada creciente')];
+  igual('un «SI» deducido en otro archivo no corre los peligros de la planilla', filasPorNombre(riego, new Map([['m', dePaso], ['p', planilla]]), actuales).has('p'), false);
+  const expuestos = [...marcas, d('S3!B96', 'Estructura de Captación (Bocatoma)', 'x'), d('S3!B102', 'Canal de conducción', 'x')];
+  const fragil = [d('VUL!F8', 'Mampostería', 'Lluvias intensas | Canal de conducción | Mampostería | 2'), d('VUL!J8', 2, 'Lluvias intensas | Canal de conducción | Mampostería | 2')];
+  igual('peligro y activo juntos dicen la fila', filasPorNombre(riego, new Map([['a', [...expuestos, ...fragil]]]), actuales).get('a')?.slice(5).map((x) => x.campo), ['VUL!F9', 'VUL!J9']);
+  igual('con el activo solo, no se mueve', filasPorNombre(riego, new Map([['a', [...expuestos, d('VUL!F8', 'Mampostería', 'Canal de conducción | Mampostería')]]]), actuales).size, 0);
+  const medidas = [d('S3!B96', 'Estructura de Captación (Bocatoma)', 'x'), d('S3!B102', 'Canal de conducción', 'x'), d('MRR!D25', 'Canaletas de coronación', 'Canal de conducción | Canaletas de coronación | 48 000'), d('MRR!P25', 48000, 'Canal de conducción | Canaletas de coronación | 48 000')];
+  igual('la medida de riesgo va al bloque de su activo', filasPorNombre(riego, new Map([['a', medidas]]), actuales).get('a')?.slice(2).map((x) => x.campo), ['MRR!D13', 'MRR!P13']);
+  const { corregirSuma } = await import('../../backend/llenado/extractor.mjs');
+  igual('una comprobación de porcentajes no cambia el valor', corregirSuma(0.4, 'Suma: 40 + 18 + 10 + 12 + 15 + 5 = 100'), null);
+  igual('una suma mal hecha se corrige', corregirSuma(198, 'suma de 28 + 29 + 25 + 28 + 27 + 26')?.valor, 163);
+  const { erratasSinUbicar } = await import('../../backend/llenado/renglones.mjs');
+  const marzo = [{ campo: 'BAL!E61', valor: 18.6, cita: 'Marzo | 4.8 | 18.60 | 75 | 98 | 5' }];
+  igual('«no es X sino Y»', erratasSinUbicar(riego, '- En el documento 07, la temperatura máxima de marzo no es 18.6 °C sino 18.9 °C.', [], marzo).map((x) => [x.campo, x.valor]), [['BAL!E61', 18.9]]);
+  const activos = [d('S3!E48', 'Estructura de Captación (Bocatoma)', 'x'), d('S3!E53', 'Canal de conducción', 'x')];
+  const mant = [d('S3!G74', '10/02/2026', 'Canal de conducción 10/02/2026 | Rutinario'), d('S3!XFB74', 'VERDADERO', '10/02/2026 | Rutinario')];
+  igual('el mantenimiento va a la fila de su activo', filasPorNombre(riego, new Map([['a', [...activos, ...mant]]]), actuales).get('a')?.slice(2).map((x) => x.campo), ['S3!G78', 'S3!XFB78']);
 }
 
 log(`\n${ok}/${ok + mal}`);

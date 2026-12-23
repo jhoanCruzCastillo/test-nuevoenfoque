@@ -1,0 +1,12 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE INFRAESTRUCTURA DE RIEGO (no es un documento oficial)
+
+Caso: Canal de riego Qoriyacu – Zurite (sierra)
+Plantilla: fte-riego. Lo genera generar_casos.py con los datos de caso_zurite.py.
+
+Qué prueba: sierra con administración directa (sin utilidad ni IGV), datos en l/s y metros, Penman-Monteith, precipitación del USDA, el mismo cultivo dos veces en la
+cédula, un cultivo fuera del catálogo, costos de O&M que cambian por año, aporte de beneficiarios y cinco causas indirectas.
+Conflictos: población (02: 877; 06: 912) y caudal del canal (01: 340 l/s; 07: 360 l/s).
+Fe de erratas: temperatura máxima de marzo (18.6 -> 18.9) y expediente técnico de la alternativa 1 (162 000 -> 168 000).
+Sin dato: código de la unidad productora, otra población y otros costos de mantenimiento.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-riego/caso-zurite

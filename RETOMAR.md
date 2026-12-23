@@ -890,3 +890,49 @@ también para análisis ya guardados, sin IA):
   suelta en un campo que pide una explicación, un 0 cuya cita no está en el documento, ni el nombre del archivo como dato.
 - `alternativas.mjs`: «(solo si no hay alternativa 2)» no convierte al campo en uno de la alternativa 2.
 - Plantillas: `llenado.mismos` (campos que el formato pide iguales) y reglas `falta-<celda>` de la institucionalidad.
+
+## Plantilla nueva: saneamiento rural, `fte-saneamiento-rural` (2026-12-22)
+Formato e instructivo del MVCS (Oficio 47-2026); fuentes en `conocimiento/fuentes/mvcs/`. Otro formato que el urbano: 18 hojas.
+**Fórmulas del formato corregidas** (motivo de cada una en `preparar_base.py`, dict FORMULAS). La que más pesa: con costo sin
+proyecto cero (creación, o sin mantenimiento hoy) el formato dejaba celdas vacías y el VAN y la TIR salían mal.
+**Casos**: `pruebas/fte-saneamiento-rural/caso-{alonso,paccha,tallan}` (selva por gravedad, sierra con los cuatro sistemas,
+costa por bombeo). Se regeneran con `python generar_casos.py`; los totales esperados se calcularon con la propia ficha.
+**Resultado con Claude** (haiku; la última vuelta releyó solo los documentos afectados por cada ajuste): alonso 683/683, paccha 1226/1232, tallan 758/764,
+sin valores equivocados en lo esperado, pero con celdas de más (8 en tallan, 13 en paccha: una PTAR repetida y cantidades en una fila sin meta, INVE L136:N136); el resto son conflictos entre documentos y la tasa de descuento, que no leyó en paccha. «Revisar y
+llenar» escribió y verificó todas las celdas; VAN y TIR iguales a los recalculados aparte en alonso y tallan; en paccha solo la TIR (sin la tasa no hay VAN). Regla `sin-factor-*`: un costo sin su
+factor de corrección vale cero en la ficha oficial, sin aviso.
+**Probada solo con Claude** (haiku). Con OpenAI usa la misma plantilla y el mismo camino que las demás, pero falta probarla.
+
+**Reglas generales nuevas** (con pruebas en `pruebas/unidad/propuesta.mjs`):
+- `llenado/lugares.mjs` + `llenado.porLugar` en la plantilla: cuadros que se repiten por centro poblado; la fila que cita (o
+  cuyo título nombra) otro centro poblado va a su cuadro.
+- `adjuntos.rutaLectura`: el texto de los adjuntos .txt y .csv no llegaba a las reglas de la propuesta (erratas incluidas).
+- `renglones.mjs`: erratas en una sola línea («dice 3.8 l/s; debe decir 3.1 l/s»).
+- `numeradas.mjs`: un cuadro con un solo activo también guía su cronograma; una única fecha para todos los intangibles vale
+  para cada fila; un activo de otro sistema puesto en un cronograma se quita.
+- `extractor.mjs`: dos filas iguales no son repetidas si su rótulo las distingue (supervisión de obra y del componente social).
+- `renglones.mjs`: no se completa un renglón que el análisis ya puso en otro cuadro de la hoja. `corregirSuma`: si la nota da la
+  suma como comprobación y el valor es un sumando, no se cambia; lee miles con espacio («1 310 + 1 300»).
+- En un numeral con muchas filas el pedido va por partes: cada rótulo y cada nota tienen que entenderse sin ver los otros
+  cuadros («2.º centro poblado con letrinas», no «la UP 2 de 2.2.3 A»).
+
+## Plantilla nueva: infraestructura de riego, `fte-riego` (2026-12-22, afinada con Claude; con OpenAI falta probarla)
+Formato, instructivo y RM 0044-2021-MIDAGRI en `conocimiento/fuentes/midagri/`. Solo mejoramiento de riego por gravedad, entre
+750 y 1 860 UIT y con canal de hasta 1 m3/s. 31 hojas visibles; 4 257 campos.
+**Lo que hacían las macros ahora son fórmulas** (`preparar_base.py`, cada una con su motivo): balance hídrico (ETo, precipitación
+efectiva, Kc), metas, costos, cronogramas y evaluación social. También se corrigen fallas del formato: provincias con un espacio
+al final y búsqueda de ubigeo cortada en la fila 200, oferta 0 sin optimización, O&M vacío en la cobertura de 10.01, montos en
+«$», compuertas fuera de las listas de 5.02 y con costo 0, imágenes de ejemplo y un botón encima de las metas.
+**Comprobaciones sin IA** (Collabora local; máximo 2 conversiones a la vez):
+- `pruebas/fte-riego/probar_formulas.py` (contra un cálculo aparte de las macros), `probar_lugares.py` (los 1 873 distritos dan ubigeo).
+- `generar_casos.py` y `verificar_casos.py`: casos vicus (costa), zurite (sierra) y shimbillo (selva, una alternativa). Escribe lo
+  esperado en la ficha y compara los totales; en zurite y shimbillo difieren por la fe de erratas, a propósito.
+**Reglas generales nuevas**: `llenado/porNombre.mjs` + `llenado.filasDe` (la fila de un cuadro se elige por el nombre, p. ej. del
+cultivo; con `dentroDe`, por peligro y activo juntos; con `paso`, por bloques); `validacion.catalogo` + `anexos.json → catalogos` (el distrito se escribe como en la lista del formato); en la revisión,
+0.8 vale por la opción «0.80»; `formula.mjs` entiende VALUE, FIND, LEFT y MID; erratas «es de X, no de Y» y «no es X sino Y»; `corregirSuma` no toca un
+porcentaje cuando la nota solo comprueba que suman 100.
+**Llenado con Claude Haiku 5.5** (US$ 2,73 en total, todas las vueltas): shimbillo 610/615, vicus 1 161/1 199, zurite 1 029/1 035.
+Lección: una nota que dice «si el documento no dice…» hace que la IA lo repita en su nota y el dato se descarta por «no explícito».
+**Límite conocido**: en un PDF, un cuadro con celdas vacías cuyo rótulo ocupa dos líneas pierde las columnas vacías
+(`pdf-texto.mjs`: «30 % | 70 %»); la composición de costos de 12.02 queda vacía y no se adivina (32 celdas de vicus).
+En la plataforma: migración `2026-12-22-000117` (código `FTE-INFRA-RIEGO-D1`, nace archivada).

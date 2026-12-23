@@ -14,7 +14,9 @@ import { Adjuntos, VERSION_TEXTO_HOJA } from '../adjuntos.mjs';
 import { MAESTRO, derivarCronograma } from './cronograma.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { separarGemelos, sinMarcasDeMas } from './gemelos.mjs';
+import { cadaUnoEnSuLugar } from './lugares.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
+import { filasPorNombre } from './porNombre.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
 import { completarRenglones, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
 import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, clave, codigoSinCita, comoEnDocumento, esRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
@@ -1011,6 +1013,9 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     const limpios = sinMarcasDeMas(esquema, datos) ?? datos;
     if (limpios !== r?.datos) leidos.set(id, { r: { ...r, datos: limpios }, texto });
   }
+  // La fila de un centro poblado puesta en el cuadro de otro.
+  const enSuLugar = cadaUnoEnSuLugar(esquema, new Map([...leidos].map(([id, { r }]) => [id, r?.datos ?? []])), new Map([...leidos].map(([id, x]) => [id, x.texto])), actuales);
+  for (const [id, datos] of enSuLugar) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
   // Los cuadros leídos a medias (renglones.mjs): la lista que empezó más abajo, las celdas que faltan de un renglón y
   // las erratas que la IA no supo ubicar.
   const con = (id, datos) => leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
@@ -1028,9 +1033,10 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     if (mas.length) con(id, [...(r.datos ?? []), ...mas]);
   }
   // El mismo elemento («Emisor») va en la misma fila de una tabla numerada («Activo 1», «Activo 2»…) en todos los archivos.
-  // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres.
+  // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres, y los cuadros cuyos nombres están
+  // en otra parte de la ficha (los rendimientos de cada cultivo), las de esos nombres.
   const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
-  for (const ordenar of [alinearNumeradas, seguirNombres]) {
+  for (const ordenar of [alinearNumeradas, seguirNombres, filasPorNombre]) {
     const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales);
     for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
     for (const x of cambios.avisos ?? [])

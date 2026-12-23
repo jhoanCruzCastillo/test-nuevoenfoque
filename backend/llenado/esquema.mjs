@@ -9,6 +9,8 @@
 // propuesta las ubica en las primeras filas libres (ver propuesta.mjs).
 //
 // Opciones de la plantilla (plantilla.json → "llenado"):
+//   porLugar: cuadros que la ficha repite por centro poblado y las celdas con sus nombres (ver lugares.mjs)
+//   filasDe: cuadros cuyas filas son los elementos de otro cuadro y las celdas con sus nombres (ver porNombre.mjs)
 //   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
@@ -92,6 +94,8 @@ export class Esquema {
     this.hoja = plantilla.manifiesto.hojaPrincipal;
     this.notas = op.notas ?? {};
     this.notasNumeral = op.notasNumeral ?? {};
+    this.porLugar = op.porLugar ?? []; // cuadros que se repiten por centro poblado (lugares.mjs)
+    this.filasDe = op.filasDe ?? []; // cuadros cuyas filas nombra otro cuadro (porNombre.mjs)
     this.pistas = op.pistas ?? {};
     /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */
     this.periodos = (op.periodos ?? []).filter((p) => p?.tipo && p.numero && p.max);
@@ -338,9 +342,11 @@ export class Esquema {
    * filas numeradas («Componente 1», «Componente 2»…) que cabe en una parte no se corta: con la lista partida,
    * la IA empezaba de nuevo por el primer elemento en la primera fila que veía. Si no cabe, la parte lleva en
    * `cortadas` qué filas de la tabla le tocan.
+   * Con `objetivo` (menor que `max`) las partes se cierran antes, pero solo entre secciones: un cuadro que cabe
+   * en `max` sigue entero.
    * @returns {{ bloques: string[], ids: Set<string>, tablas: Set<string> }[]}
    */
-  partes(bloques, max = 120) {
+  partes(bloques, max = 120, objetivo = max) {
     const out = [];
     const numeradas = tablasNumeradas(this);
     let actual = null;
@@ -354,7 +360,7 @@ export class Esquema {
       const lista = this.bloques.get(b) ?? [];
       const tablas = this.tablasDe.get(b) ?? [];
       const peso = tablas.reduce((a, t) => a + (t.columnas?.length ?? 1), 0);
-      if (!actual || (n > 0 && n + Math.min(lista.length, max) + peso > max)) nueva();
+      if (!actual || (n > 0 && n + Math.min(lista.length, max) + peso > objetivo)) nueva();
       actual.bloques.push(b);
       if (tablas.length) actual.tablas.add(b);
       n += peso;
@@ -366,13 +372,20 @@ export class Esquema {
         if (t && c.fila === t.filas[0]) empiezan.set(`${c.hoja}|${c.fila}`, t.campo.size);
       }
       const noCabe = (f) => empiezan.has(f) && empiezan.get(f) <= max && n + empiezan.get(f) > max;
+      // Con `objetivo`: ¿empieza otra sección que ya no cabe en él?
+      const seccionDe = (c) => `${c.hoja}|${c.seccion}`;
+      const porSeccion = new Map();
+      if (objetivo < max) for (const c of lista) porSeccion.set(seccionDe(c), (porSeccion.get(seccionDe(c)) ?? 0) + 1);
+      let seccion = null;
+      const otraSeccion = (c) => objetivo < max && seccion !== null && seccionDe(c) !== seccion && n + porSeccion.get(seccionDe(c)) > objetivo;
       for (const c of lista) {
         const filaC = `${c.hoja}|${c.fila}`;
-        if (filaC !== fila && (n >= max || (n > 0 && noCabe(filaC)))) {
+        if (filaC !== fila && (n >= max || (n > 0 && (noCabe(filaC) || otraSeccion(c))))) {
           nueva();
           actual.bloques.push(b);
         }
         actual.ids.add(c.id);
+        seccion = seccionDe(c);
         fila = filaC;
         n++;
       }

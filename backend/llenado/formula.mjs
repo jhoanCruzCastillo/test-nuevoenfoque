@@ -422,6 +422,26 @@ export function evaluarFormula(f, hoja, valor, traza = null) {
         const t = aTexto(arg(0));
         return t === ERROR ? ERROR : t.trim().replace(/\s+/g, ' ');
       }
+      case 'VALUE':
+      case 'VALOR':
+        return aNumero(arg(0));
+      case 'FIND':
+      case 'ENCONTRAR': {
+        const [que, t, desde] = [aTexto(arg(0)), aTexto(arg(1)), args[2] ? aNumero(arg(2)) : 1];
+        if ([que, t, desde].includes(ERROR) || desde < 1) return ERROR;
+        const i = t.indexOf(que, desde - 1);
+        return i < 0 ? ERROR : i + 1;
+      }
+      case 'LEFT':
+      case 'IZQUIERDA': {
+        const [t, n] = [aTexto(arg(0)), args[1] ? aNumero(arg(1)) : 1];
+        return t === ERROR || n === ERROR || n < 0 ? ERROR : t.slice(0, n);
+      }
+      case 'MID':
+      case 'EXTRAE': {
+        const [t, i, n] = [aTexto(arg(0)), aNumero(arg(1)), aNumero(arg(2))];
+        return [t, i, n].includes(ERROR) || i < 1 || n < 0 ? ERROR : t.slice(i - 1, i - 1 + n);
+      }
       case 'UPPER':
       case 'MAYUSC': {
         const t = aTexto(arg(0));
