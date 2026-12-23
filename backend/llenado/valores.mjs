@@ -77,9 +77,29 @@ const DUDA =
  * opciones de la lista (y eligió otra, «la más cercana»)? Entonces no es un dato del documento: no se propone
  * y el campo queda como faltante, para que lo decida quien llena.
  */
-export function notaDudosa(nota) {
+export function notaDudosa(nota, campo = null) {
+  // Una causa directa que la ficha ya trae escrita (la única opción) se marca cuando el documento reconoce una de sus
+  // causas indirectas: que la nota lo explique así no es una duda.
+  const fija = campo?.validacion?.tipo === 'lista' && campo.validacion.valores?.length === 1;
+  const texto = fija ? String(nota ?? '').replace(/\b(?:se )?(?:deduc|infer|infier)\w+ (?:de|por|a partir de) (?:las? )?causas? indirectas?\b[^.;]*/gi, '') : String(nota ?? '');
   // «Se asume el mismo orden que en 2.1.5» habla de la fila en que va, no del valor.
-  return DUDA.test(String(nota ?? '').replace(/\bse asum(?:e|ió) (?:que es |que sigue )?(?:el|en el) mismo orden\b[^.;]*/gi, ''));
+  return DUDA.test(texto.replace(/\bse asum(?:e|ió) (?:que es |que sigue )?(?:el|en el) mismo orden\b[^.;]*/gi, '')
+      // «Se asume 2025 como año -1» dice a qué columna va el año del cuadro, no de dónde sale el valor.
+      .replace(/\bse asum(?:e|ió) (?:que )?(?:el (?:año )?)?20\d\d (?:como|es|corresponde a) (?:el )?(?:últim[oa] año[^.;()-]{0,20}\(?\s*)?(?:año\s*)?[-–−]\s?\d\b[^.;]*/gi, ''));
+}
+
+/**
+ * Respuesta Sí / No que la nota de la IA da al revés que el valor («el documento responde No…, por lo que el valor
+ * es No», y puso «Sí»): vale la de la nota, que es la que explica. null si la nota no la dice o dice lo mismo.
+ */
+export function respuestaDeLaNota(campo, valor, nota) {
+  const v = campo?.validacion;
+  if (v?.tipo !== 'lista' || v.valores.length !== 2) return null;
+  const m = /\b(?:el valor|la respuesta)(?: correct[oa])? es «?(s[ií]|no)»?(?=\s*(?:[.,;)]|$))/i.exec(String(nota ?? ''));
+  if (!m) return null;
+  const dicha = v.valores.find((x) => clave(x) === clave(m[1]));
+  const otra = v.valores.find((x) => clave(x) === (clave(m[1]) === 'no' ? 'si' : 'no'));
+  return dicha !== undefined && otra !== undefined && clave(valor) === clave(otra) ? dicha : null;
 }
 
 /**
@@ -203,6 +223,25 @@ export function cantidadEnUnidad(campo, valor) {
 const COLUMNA_DE_CANTIDAD = /^(cantidad|cant\.?|n°|nº|nro\.?|numero de\b|monto|costo|precio|importe)/;
 
 /**
+ * Lo que sigue al rótulo de la fila en la cita, cuando la IA copió solo el rótulo («Aprendizaje infantil (cuidado y
+ * juego)» de «Aprendizaje infantil (cuidado y juego) Las sesiones de juego se hacen por turnos»). null si no es el caso.
+ */
+export function textoTrasRotulo(campo, valor, cita, texto = null) {
+  if (campo.validacion || typeof valor !== 'string' || /\d/.test(valor)) return null;
+  const v = palabrasDe(valor);
+  if (!v || ![campo.etiqueta, campo.fila_texto].filter(Boolean).some((t) => palabrasDe(String(t).split(' · ')[0]) === v)) return null;
+  const c = String(cita ?? '').trim();
+  if (!c.toLowerCase().startsWith(valor.trim().toLowerCase())) return null;
+  const resto = c.slice(valor.trim().length).replace(/^[\s|:;,.\t–—-]+/, '').trim();
+  if (resto.length < 20) return null;
+  // La cita va cortada a 90 caracteres: la celda entera está en el documento.
+  const igual = (t) => t.replace(/\s+/g, ' ').toLowerCase();
+  const comienzo = igual(resto.replace(/(?:…|\.\.\.)$/, '').trim());
+  const celda = String(texto ?? '').split(/\r?\n|\t|\s\|\s/).map((x) => x.trim()).find((x) => igual(x).startsWith(comienzo));
+  return celda ?? (/(?:…|\.\.\.)$/.test(resto) ? null : resto);
+}
+
+/**
  * ¿El valor es el rótulo de su propia fila («Consultorio» en la cantidad de consultorios, «Exclusivo» en
  * «Funcional con» de un ambiente exclusivo) o un texto sin números en una columna de cantidad? La IA copia a
  * veces el rótulo en vez del dato. Un campo con lista no pasa por aquí: su lista decide.
@@ -253,6 +292,111 @@ export function opcionesPorClave(valores) {
   return m;
 }
 
+// «Distrito de San Sebastián, provincia de Cusco» → «san sebastian cusco»: los nombres, sin lo que los une.
+const soloNombres = (t) =>
+  clave(t)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(?:distrito|provincia|departamento|region|de|del)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Catálogo de códigos con sus nombres («080105 | San Sebastian | Cusco | Cusco»): el formato guarda el código, pero
+ * los documentos traen los nombres. Vale el código o sus nombres juntos, en cualquiera de los dos sentidos.
+ */
+export function codigosPorNombre(filas) {
+  const m = new Map();
+  for (const f of filas) {
+    const [codigo, ...nombres] = f.split('|').map((x) => x.trim());
+    const n = nombres.map(soloNombres);
+    for (const k of [codigo, n.join(' '), [...n].reverse().join(' ')]) m.set(k, m.has(k) && m.get(k)?.codigo !== codigo ? null : { codigo, nombre: n[0] });
+  }
+  return m;
+}
+
+/** ¿La cita nombra lo que significa el código? «…en la localidad de San Antonio, distrito de San Sebastián» y 080105. */
+export function citaNombraCodigo(campo, valor, cita) {
+  const nombre = campo?.validacion?.tipo === 'catalogo' ? campo.validacion.opciones?.get(String(valor ?? '').trim())?.nombre : null;
+  return !!nombre && ` ${soloNombres(cita)} `.includes(` ${nombre} `);
+}
+
+// Texto de una opción para compararla sin signos. «Concejo» y «consejo» se escriben uno por otro en los documentos.
+const palabrasDe = (t) =>
+  clave(t)
+    .replace(/[^a-z0-9ñ]+/g, ' ')
+    .trim()
+    .replace(/\bconcejo/g, 'consejo');
+const NEGACION = /^(?:no|sin|ni|nunca|tampoco)$/;
+
+/**
+ * Opción de una lista de frases largas que la IA escribió a su manera: marcó con «X» la única que hay, la cortó
+ * (en el índice va recortada) o la copió sin alguna frase intermedia. Vale solo si lleva a una sola opción y lo que
+ * falta no es una negación. null si no se sabe cuál es.
+ */
+export function opcionAbreviada(valores, valor) {
+  const k = palabrasDe(String(valor).replace(/\s*(?:…|\.\.\.)$/, ''));
+  if (!k) return null;
+  if (valores.length === 1 && /^(?:x|si|marcado|verdadero|true)$/.test(k) && palabrasDe(valores[0]).length >= 20) return valores[0];
+  const opciones = valores.map((x) => ({ x, o: palabrasDe(x) }));
+  // Solo el código con que empieza («Acción 1.1.1»).
+  if (/^[a-zñ]* ?\d+(?: \d+)+$/.test(k)) {
+    const suyas = opciones.filter(({ o }) => o.startsWith(`${k} `));
+    return suyas.length === 1 ? suyas[0].x : null;
+  }
+  if (k.length < 20) return null;
+  const empiezan = opciones.filter(({ o }) => o.startsWith(k));
+  if (empiezan.length) return empiezan.length === 1 ? empiezan[0].x : null;
+  // La IA ve las opciones largas cortadas a 60 caracteres y a veces las termina a su manera: decide el comienzo.
+  const comun = (a, b) => {
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return i;
+  };
+  const mismas = opciones.filter(({ o }) => comun(o, k) >= 54);
+  if (mismas.length === 1) {
+    // Lo que difiere, de los dos lados, no lleva una negación («no se puede optimizar» / «se puede optimizar»).
+    const i = comun(mismas[0].o, k);
+    if (![mismas[0].o, k].some((t) => t.slice(i).split(' ').some((p) => NEGACION.test(p)))) return mismas[0].x;
+  }
+  const mias = k.split(' ');
+  if (mias.length < 8) return null;
+  const caben = opciones.filter(({ o }) => {
+    let i = 0;
+    let saltada = false;
+    for (const p of o.split(' ')) {
+      if (p === mias[i]) i++;
+      else if (NEGACION.test(p)) saltada = true;
+    }
+    return i === mias.length && !saltada;
+  });
+  return caben.length === 1 ? caben[0].x : null;
+}
+
+/**
+ * Respuesta Sí / No que contradice al renglón citado («Alejado de botaderos y otros peligros | No», y puso «Sí»): vale la
+ * del renglón, si pregunta lo mismo que el campo: comparten dos palabras, ninguno de los dos está en negativo y la nota
+ * no explica el cambio. null si no es el caso.
+ */
+export function respuestaDeLaCita(campo, valor, cita, nota = '') {
+  const v = campo.validacion;
+  if (v?.tipo !== 'lista' || v.valores?.length !== 2 || String(nota ?? '').trim()) return null;
+  if (!v.valores.every((x) => /^(?:si|no)$/.test(clave(x)))) return null;
+  const celdas = celdasDe(String(cita ?? '')).filter(Boolean);
+  if (celdas.length !== 2 || !/^(?:si|no)$/.test(clave(celdas[1])) || clave(celdas[1]) === clave(valor)) return null;
+  // «(Sí/No)», «que no puedan ser mitigados» y «no mitigables» no ponen la pregunta en negativo.
+  const de = (t) => palabrasDe(String(t).replace(/\(\s*s[ií]\s*\/\s*no\s*\)/gi, '').replace(/\bque no\b.*$|\bno \w+[ai]bles?\b/gi, '')).split(' ');
+  const [suya, fila] = [de(campo.etiqueta ?? ''), de(celdas[0])];
+  if ([suya, fila].some((ps) => ps.some((p) => NEGACION.test(p) || p === 'ningun' || p === 'ninguna'))) return null;
+  if (fila.filter((p) => p.length >= 5 && suya.includes(p)).length < 2) return null;
+  return v.valores.find((x) => clave(x) === clave(celdas[1])) ?? null;
+}
+
+/** Primera línea del texto (o dos seguidas, si el nombre está partido) que nombra lo que significa el código. */
+export function lineaQueNombra(campo, valor, texto) {
+  const l = String(texto ?? '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  return l.find((x) => citaNombraCodigo(campo, valor, x) || x.includes(String(valor))) ?? l.map((x, i) => `${x} ${l[i + 1] ?? ''}`).find((x) => citaNombraCodigo(campo, valor, x)) ?? null;
+}
+
 /**
  * Ajusta un valor a la regla del campo.
  * @returns {{ ok: true, valor: string|number } | { ok: false, motivo: string }}
@@ -292,6 +436,13 @@ export function validar(campo, valor, cita = '') {
       const empiezan = v.valores.filter((x) => clave(x).startsWith(p));
       if (empiezan.length === 1) return { ok: true, valor: empiezan[0] };
     }
+    // Dos opciones, una la negación de la otra («Se incluye en el PI» / «No se incluye en el PI»), y un Sí o un No.
+    if (v.valores.length === 2 && /^(?:si|no)$/.test(k)) {
+      const [negada, otra] = [v.valores.find((x) => /^no\s/.test(clave(x))), v.valores.find((x) => !/^no\b/.test(clave(x)))];
+      if (negada !== undefined && otra !== undefined && clave(negada) === `no ${clave(otra)}`) return { ok: true, valor: k === 'no' ? negada : otra };
+    }
+    const abreviada = opcionAbreviada(v.valores, valor);
+    if (abreviada !== null) return { ok: true, valor: abreviada };
     return { ok: false, motivo: `no está en la lista (${v.valores.slice(0, 6).join(' | ')})` };
   }
   if (v?.tipo === 'numero') {
@@ -315,6 +466,11 @@ export function validar(campo, valor, cita = '') {
   if (v?.tipo === 'fecha') {
     const f = fechaTexto(valor);
     return f ? { ok: true, valor: f } : { ok: false, motivo: 'no es una fecha completa (dd/mm/aaaa)' };
+  }
+  if (v?.tipo === 'catalogo') {
+    const texto = String(valor).trim();
+    const fila = v.opciones?.get(texto) ?? v.opciones?.get(soloNombres(texto));
+    return fila ? { ok: true, valor: fila.codigo } : { ok: false, motivo: 'no está en el catálogo (va el código de 6 dígitos o «distrito, provincia, departamento»)' };
   }
   const deLista = v?.opciones?.get(clave(valor));
   if (deLista) return { ok: true, valor: deLista };

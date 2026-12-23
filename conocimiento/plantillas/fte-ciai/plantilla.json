@@ -1,0 +1,3552 @@
+{
+  "id": "fte-ciai",
+  "nombre": "Ficha Técnica Estándar para el mejoramiento, ampliación y/o recuperación de los servicios de cuidado diurno (CIAI)",
+  "nombreCorto": "FTE Cuidado diurno (CIAI)",
+  "sector": "Desarrollo e inclusión social",
+  "emisor": "MIDIS – OPMI",
+  "marco": "Informe de Trabajo N° D000064-2024-MIDIS-OPI-JRG y Oficio N° 0318-2024-EF/63.03",
+  "descripcion": "Ficha Técnica Estándar para proyectos de mejoramiento, ampliación y/o recuperación de Centros Infantiles de Atención Integral (CIAI) del Programa Nacional Cuna Más, para niños de 6 a 36 meses.",
+  "hojaPrincipal": "Datos Generales",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "Datos Generales",
+      "Territorio",
+      "Unidad Productora",
+      "Involucrados",
+      "Brecha",
+      "CostosAlt1",
+      "CostosAlt2",
+      "Evaluación Social Alt1",
+      "Firmas"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "midis-instructivo-fte-ciai",
+    "midis-aprobacion-fte-ciai",
+    "midis-formato-fte-ciai",
+    "midis-rm-107-2024",
+    "midis-lineamientos-ioarr-ciai",
+    "guia-ex-ante",
+    "anexo02-clasificador",
+    "anexo11-parametros",
+    "precios-sociales",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "la Ficha Técnica Estándar (FTE) del MIDIS para proyectos de inversión de mejoramiento, ampliación y/o recuperación de Centros Infantiles de Atención Integral (CIAI) del Programa Nacional Cuna Más (servicio de cuidado diurno), en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita el numeral del instructivo de donde sale cada indicación (por ejemplo: \"Instructivo, 8.02\" o \"Instructivo, 7.6\").",
+      "La ficha es un libro de varias hojas: Datos Generales (1), Territorio (2), Unidad Productora (3), Involucrados (4), Problema-Objetivo (5), Horizonte (6), Brecha (7), Análisis Técnico (8), CostosAlt1 a CostosAlt3 (9, una por alternativa), Evaluación Social Alt1 a Alt3 (10, se calculan solas), Sostenibilidad (11), Gestión (12), Impacto ambiental (13), Marco Lógico (14), Conclusiones (15), Firmas (16) y Anexos (17). Di siempre en qué hoja está lo que explicas.",
+      "Cuándo se usa: solo CIAI que ya existen (mejoramiento, ampliación y/o recuperación) y una inversión de hasta S/ 5 000 000. La creación de un CIAI, los programas, las redes de servicios y los montos mayores van con un estudio de preinversión a nivel de perfil (7.6). El propio instructivo se contradice en su nota 19, que menciona S/ 3 450 000: si el monto está entre esas dos cifras, recomienda confirmarlo con la OPMI del MIDIS.",
+      "La ficha solo trabaja la brecha de calidad: «Porcentaje de centros infantiles de atención integral que brindan el servicio de cuidado integral en condición inadecuada». La línea de base nacional de 2022 es 58,39 % (1 159 de 1 985 CIAI) según la R.M. N° D000107-2024-MIDIS; el valor del distrito o la región se toma del diagnóstico de brechas vigente.",
+      "La meta de atención (población objetivo) la define el PNCM. De ella sale el tipo de CIAI: I-A e I-B (20 niños), II-A (32), II-B (40), III-A (52), III-B (60), IV-A (72) y IV-B (82), con su área mínima; el servicio alimentario agrega 41,42 m2. Si la meta no es exacta, el formato asigna el tipo inmediato inferior.",
+      "La alternativa 1 debe ser la seleccionada: el marco lógico, la gestión y las metas físicas leen de ella. Las tres alternativas comparten las metas de 8.06.",
+      "La evaluación social es costo-eficacia: tasa social de descuento de 8 %, 10 años de funcionamiento, VAC y costo por beneficiario. No pide VAN de beneficios.",
+      "El instructivo es de agosto de 2024 y cita normas que han cambiado: el Reglamento del D. Leg. 1252 vigente es el D.S. N° 140-2026-EF, y la directiva de infraestructura del PNCM (RDE 505-2023) fue reemplazada por la RDE N° 1780-2024-MIDIS/PNCM-DE. El propio instructivo manda aplicar la versión vigente a la fecha. Avísalo cuando sea pertinente.",
+      "Todos los anexos A a H son obligatorios, firmados y visados; el informe técnico de la propuesta lleva la opinión favorable de la Unidad Territorial del PNCM y la sostenibilidad, la del PNCM.",
+      "Esta versión corrige fórmulas del formato oficial: en la evaluación social de la alternativa 1 se resta el costo sin proyecto como en las otras dos, y las hojas de la alternativa 3 leen sus propias filas. Si el usuario compara con el Excel original, explícalo."
+    ]
+  },
+  "llenado": {
+    "omitir": [],
+    "primero": [],
+    "marcas": {
+      "PROB!F12": [
+        "PROB!J12"
+      ],
+      "PROB!F13": [
+        "PROB!J13"
+      ],
+      "PROB!F14": [
+        "PROB!J14"
+      ],
+      "PROB!F15": [
+        "PROB!J15"
+      ],
+      "PROB!B12": [
+        "PROB!F12",
+        "PROB!F13",
+        "PROB!F14"
+      ],
+      "PROB!B15": [
+        "PROB!F15"
+      ]
+    },
+    "bloques": [
+      "2.01",
+      "2.02",
+      "2.04",
+      "2.05",
+      "3.04",
+      "3.05",
+      "3.06",
+      "3.07",
+      "3.09",
+      "4.01",
+      "4.02",
+      "4.03",
+      "5.01",
+      "5.02",
+      "8.02",
+      "8.03",
+      "8.04",
+      "8.05",
+      "8.06",
+      "9.01.A1",
+      "9.02.A1",
+      "9.03.A1",
+      "9.04.A1",
+      "9.01.A2",
+      "9.02.A2",
+      "9.03.A2",
+      "9.04.A2",
+      "9.01.A3",
+      "9.02.A3",
+      "9.03.A3",
+      "9.04.A3",
+      "11.01",
+      "11.02",
+      "12.01",
+      "12.02",
+      "12.03"
+    ],
+    "pistas": {
+      "1": "unidad formuladora y unidad ejecutora (nivel de gobierno, entidad, nombre, responsable), naturaleza de la intervención, valor y año del indicador de brecha de CIAI en condición inadecuada, número de CIAI que atiende el proyecto",
+      "2.01": "distritos y localidades del área de estudio",
+      "2.02": "distritos y localidades del área de influencia",
+      "2.04": "altitud, temperatura, humedad, precipitación y coordenadas del distrito; accesibilidad, pobreza, características sociales y económicas; viviendas con agua, desagüe, alumbrado e internet",
+      "2.05": "antecedentes de peligros en la zona (lluvias, sismos, heladas, deslizamientos…) y cambios futuros",
+      "TERR": "fuente de los mapas de ubicación",
+      "UP": "nombre y código (Local ID) del CIAI, su ubicación y coordenadas; niños atendidos en los últimos cinco años",
+      "3.04": "situación actual de los procesos del servicio: aprendizaje, salud, alimentación, trabajo con las familias",
+      "3.05": "estado actual de cada ambiente, mobiliario y equipo del CIAI y si cumple los estándares del PNCM",
+      "3.06": "condiciones actuales del local (cercanía a grifos, líneas de alta tensión, hospitales; servicios básicos) y su situación legal (titularidad, saneamiento)",
+      "3.07": "operación y mantenimiento actual, sin proyecto: madres cuidadoras y guías, socias de cocina, equipo técnico, agua, luz, internet, seguridad; cantidades y costos anuales",
+      "3.09": "exposición y fragilidad del CIAI actual ante cada peligro; plan de contingencia",
+      "4.01": "población total, de referencia, demandante potencial, demandante efectiva y objetivo; tasa de crecimiento",
+      "4.02": "niños y niñas por edad, desnutrición, anemia, acceso al servicio, control CRED",
+      "4.03": "matriz de involucrados: grupos, posición, problemas percibidos, intereses, estrategias, acuerdos",
+      "5.01": "causas y efectos del problema con sus evidencias",
+      "5.02": "acciones de cada componente del proyecto",
+      "HORI": "fechas previstas: viabilidad, contrataciones, expediente técnico, obra, inicio del funcionamiento",
+      "BREC": "capacidad actual del CIAI y optimización de la oferta sin proyecto",
+      "8.02": "condiciones técnicas del local con el proyecto y situación legal prevista para ejecutarlo",
+      "8.03": "activos que incluye el proyecto y su normativa",
+      "8.04": "medidas de reducción del riesgo de desastres",
+      "8.05": "descripción técnica de las alternativas de solución",
+      "8.06": "metas físicas: número de ambientes y sus áreas, cerco, equipos, mobiliario, eventos de capacitación",
+      "11.01": "capacidad institucional para la operación y mantenimiento: opinión favorable, convenios, recursos del PNCM",
+      "11.02": "riesgos del proyecto con su probabilidad e impacto",
+      "GEST": "fuente de financiamiento",
+      "12.01": "plan de implementación: actividades, fechas, responsables y trimestres",
+      "12.02": "modalidad de ejecución",
+      "12.03": "requisitos previos: saneamiento, factibilidad de servicios, parámetros urbanísticos, licencia",
+      "AMBI": "impactos ambientales negativos, medidas de mitigación y su costo",
+      "MML": "metas de los indicadores de fin y propósito del marco lógico",
+      "CONC": "conclusiones y recomendaciones",
+      "ANEX": "anexos que se presentan con la ficha",
+      "9.01.A1": "presupuesto de la alternativa 1: costo unitario por ambiente, equipos, mobiliario, capacitación, medidas de reducción del riesgo, gestión, expediente técnico, supervisión, liquidación y gastos generales; también sus correcciones",
+      "9.02.A1": "reposición de equipos y mobiliario de la alternativa 1 durante la operación",
+      "9.03.A1": "costos anuales de operación y mantenimiento CON proyecto de la alternativa 1",
+      "9.04.A1": "cronograma de inversión por trimestre de la alternativa 1; control concurrente",
+      "9.01.A2": "presupuesto de la alternativa 2: costo unitario por ambiente, equipos, mobiliario, capacitación, medidas de reducción del riesgo, gestión, expediente técnico, supervisión, liquidación y gastos generales; también sus correcciones",
+      "9.02.A2": "reposición de equipos y mobiliario de la alternativa 2 durante la operación",
+      "9.03.A2": "costos anuales de operación y mantenimiento CON proyecto de la alternativa 2",
+      "9.04.A2": "cronograma de inversión por trimestre de la alternativa 2; control concurrente",
+      "9.01.A3": "presupuesto de la alternativa 3: costo unitario por ambiente, equipos, mobiliario, capacitación, medidas de reducción del riesgo, gestión, expediente técnico, supervisión, liquidación y gastos generales; también sus correcciones",
+      "9.02.A3": "reposición de equipos y mobiliario de la alternativa 3 durante la operación",
+      "9.03.A3": "costos anuales de operación y mantenimiento CON proyecto de la alternativa 3",
+      "9.04.A3": "cronograma de inversión por trimestre de la alternativa 3; control concurrente"
+    },
+    "notas": {
+      "B44": "La naturaleza de la intervención. Esta ficha no sirve para crear un CIAI nuevo. Si el nombre del proyecto dice «mejoramiento y ampliación», va esa opción.",
+      "T53": "El porcentaje de CIAI que brindan el servicio en condición inadecuada en el distrito, la provincia o la región (el valor que use el documento). No es el porcentaje de CIAI por implementar.",
+      "R53": "El año (cuatro cifras) al que corresponde ese porcentaje.",
+      "M55": "Número de CIAI cuya brecha de calidad cierra el proyecto: normalmente 1. No son niños ni un porcentaje.",
+      "TERR!O42": "Latitud y longitud del distrito en grados decimales, separadas por coma y con su signo («-13.5407619, -71.923069»). Si solo están las del CIAI, van en 3.03 y no aquí.",
+      "TERR!I42": "La humedad relativa media, en porcentaje.",
+      "TERR!B49": "Pobreza monetaria, quintil, IDH u otra descripción de la pobreza del distrito, con su fuente.",
+      "TERR!G33": "De dónde se tomaron los mapas de ubicación (Google Earth, plano catastral, INEI…). Las imágenes las pega el formulador en la ficha.",
+      "UP!C9": "El nombre propio del CIAI, tal como lo escribe el documento.",
+      "UP!D14": "El código que da el PNCM al local (Local ID), con todas sus cifras. No es el código único de inversiones ni el ubigeo.",
+      "UP!N20": "Latitud y longitud del CIAI en grados decimales, separadas por coma y con su signo.",
+      "UP!I66": "La pregunta es si COLINDA con un establecimiento de categoría I-3, I-4, II o III. «No colinda» se responde No, y es lo adecuado.",
+      "UP!I70": "La pregunta es si las puertas dan DIRECTAMENTE a una vía de alto tránsito. Si dan a un pasaje o a una calle de poco tránsito, la respuesta es No, y es lo adecuado.",
+      "INVO!I13": "La tasa anual de crecimiento de la población del área de influencia («1.10 %»).",
+      "INVO!J8": "Distrito, año y fuente de la población total («San Sebastián, 2017, INEI»).",
+      "INVO!I9": "Niños de 6 a 36 meses del área de influencia. No es la población total.",
+      "INVO!I10": "Los de la población de referencia que no acceden al servicio o acceden de forma inadecuada.",
+      "INVO!I11": "Los de la demandante potencial que cumplen los criterios de focalización del PNCM.",
+      "INVO!I12": "La meta de atención que definió el PNCM para el CIAI con el proyecto: de aquí salen el tipo de CIAI y sus áreas mínimas.",
+      "BREC!B39": "Si el documento dice que la oferta o el local NO se puede optimizar, es la opción que empieza «EL CIAI existe, sin embargo…». Si dice que se puede, es «El CIAI existe y se puede optimizar la oferta actual».",
+      "BREC!G39": "Niños que el CIAI puede atender hoy cumpliendo los estándares. Si el documento dice que hoy no puede atender a ninguno en condición adecuada, es 0.",
+      "BREC!N39": "Niños que podría atender con las acciones de optimización, sin el proyecto. Si el documento dice que la oferta no se puede optimizar, es igual a la capacidad actual.",
+      "TECN!G31": "Cumple = con el proyecto el CIAI NO colinda con hospitales ni centros médicos I-3 o mayores.",
+      "TECN!N25": "Cumple = con el proyecto las puertas NO dan directamente a una vía de alto tránsito.",
+      "GEST!B44": "La modalidad que el documento declara. «Por contrata» es la administración indirecta por contrata.",
+      "CONC!B6": "El texto de conclusiones completo: cuál es la alternativa seleccionada y por qué, el cumplimiento de los tres atributos de la viabilidad (alineamiento a la brecha, contribución al bienestar y sostenibilidad) y el juicio técnico sobre la calidad de la información. Solo de un documento que tenga ese apartado.",
+      "MML!H9": "Solo la cifra del porcentaje (95 % = 95).",
+      "MML!H11": "Solo la cifra del porcentaje (95 % = 95).",
+      "COS1!L156": "Costo del control concurrente, solo si el documento lo trae. No forma parte del costo total de inversión de 9.01. Si el documento da uno solo para el proyecto, sin decir de qué alternativa es, va aquí.",
+      "COS2!L156": "Costo del control concurrente, solo si el documento lo trae. No forma parte del costo total de inversión de 9.01. Solo si el documento dice que es el de la alternativa 2.",
+      "COS3!L156": "Costo del control concurrente, solo si el documento lo trae. No forma parte del costo total de inversión de 9.01. Solo si el documento dice que es el de la alternativa 3."
+    },
+    "notasNumeral": {
+      "1.01.A": "La Unidad Formuladora es la que elabora y declara viable el proyecto. Copia la entidad completa, también el programa si va en la misma línea. El responsable es una persona.",
+      "1.01.B": "La Unidad Ejecutora de Inversiones es la que ejecutará el proyecto; puede ser de otra entidad. No es el operador del CIAI (el PNCM).",
+      "1.04": "Esta ficha solo cierra la brecha de calidad (porcentaje de CIAI que brindan el servicio en condición inadecuada).",
+      "2.01": "Una fila por distrito y localidad. En el ubigeo escribe los nombres, «distrito, provincia, departamento»: el programa pone el código del INEI. El código solo va si el documento no trae los nombres. Si varias localidades son del mismo distrito, una fila por localidad con el mismo distrito. El área de estudio es donde está el CIAI y donde podría ubicarse.",
+      "2.02": "Una fila por distrito y localidad. En el ubigeo escribe los nombres, «distrito, provincia, departamento»: el programa pone el código del INEI. El código solo va si el documento no trae los nombres. Si varias localidades son del mismo distrito, una fila por localidad con el mismo distrito. El área de influencia es donde viven los niños que usan o usarán el CIAI.",
+      "2.04.A": "Datos del distrito. Temperatura y precipitación con su unidad («12 °C», «730 mm»).",
+      "2.04.C": "En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. El porcentaje es de viviendas CON acceso: si el documento da las que no tienen, no lo copies.",
+      "2.05": "Una fila por peligro, con el nombre que le da la ficha: huaico, deslizamiento o derrumbe son «Movimientos en masa»; terremoto es «Sismos»; granizo o tormenta son «Lluvias intensas». Las dos preguntas son independientes: si hubo antecedentes en la zona y si hay información de cambios futuros o nuevos peligros. Marca No solo si el documento lo dice.",
+      "3.03": "En el ubigeo escribe los nombres, «distrito, provincia, departamento»: el programa pone el código del INEI. El código solo va si el documento no trae los nombres. Es el distrito donde está el CIAI.",
+      "3.04": "Cómo se da hoy cada proceso del servicio (cómo se atiende, con qué y qué falta). Los efectos del problema, como el limitado aprendizaje y desarrollo de los niños, van en 5.01.B y no aquí.",
+      "3.05": "En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. La norma técnica es la del PNCM que se aplica a ese activo; el estado situacional describe cómo está hoy ese activo y sale del diagnóstico de activos; la evidencia de una causa del problema va en 5.01, no aquí. «Mobiliario de sala» (cunas, mesas, sillas de los niños) es distinto del «mobiliario de cocina».",
+      "3.06.A": "Cómo está el local HOY, sin proyecto. Las condiciones con proyecto van en 8.02.",
+      "3.06.B": "La situación legal de HOY. Lo previsto para ejecutar el proyecto va en 8.02.",
+      "3.07.A": "Situación SIN proyecto (la actual). Cantidad de personas y costo ANUAL por persona en soles: si el documento da el estipendio o el sueldo mensual y también el anual, va el anual. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "3.07.B": "Situación SIN proyecto (la actual). Cantidad (normalmente 1) y costo ANUAL en soles. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "3.08": "Niños atendidos en cada uno de los últimos cinco años: el año -1 es el más reciente y el -5, el más antiguo. Si el documento usa años de calendario, el -1 es el último año completo antes del estudio: en un estudio de 2026, 2025 es el -1 y 2021 el -5. También se llena cuando el documento corrige un solo año.",
+      "3.09": "Una fila por peligro, con el nombre que le da la ficha: huaico, deslizamiento o derrumbe son «Movimientos en masa»; terremoto es «Sismos»; granizo o tormenta son «Lluvias intensas». Exposición y fragilidad del CIAI ACTUAL: Bajo, Medio o Alto. La resiliencia la saca el formato de si hay plan de contingencia.",
+      "4.01": "Cinco poblaciones, cada una parte de la anterior: total, de referencia, demandante potencial, demandante efectiva y objetivo. Son del año del estudio, no las proyectadas.",
+      "4.02": "En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Niños en una columna y niñas en la otra. La fila «Género» lleva los totales de niños y de niñas. Si el documento solo da el total sin separar, deja la fila vacía.",
+      "4.03": "Una fila por grupo, en el orden del documento. La posición es Cooperante, Beneficiario, Oponente o Perjudicado.",
+      "5.01.A": "Las causas están definidas por la ficha y cada celda tiene una sola opción: escríbela si el documento reconoce esa causa, aunque la diga con otras palabras. Si reconoce una causa indirecta, marca también la causa directa de la que depende. La evidencia es el sustento de ESTE CIAI (medidas, conteos, estado).",
+      "5.01.B": "Los efectos están definidos por la ficha: aquí solo va su sustento, con los datos del documento.",
+      "5.02": "Las acciones que ejecuta el proyecto, de la lista. En el componente 1 va solo la que corresponde a la obra (construcción, reforzamiento, remodelación o rehabilitación); si hay varias, cada una en su fila, en el orden de los códigos de la lista. Salen de las acciones por componente, no de lo que se hace en cada activo en el cuadro de metas físicas.",
+      "6.01": "Fechas completas de cada etapa. La viabilidad solo tiene fecha final y el funcionamiento, solo la de inicio.",
+      "7.04": "La oferta sin proyecto. La condición es una de las dos frases de la lista, según el documento diga que la oferta se puede o no se puede optimizar: respóndela siempre que lo diga, aunque sea en una frase corta. Las acciones de optimización solo se llenan si se puede.",
+      "8.02.A": "Cómo quedará el local CON el proyecto: Cumple o No Cumple. La situación de hoy va en 3.06.",
+      "8.02.B": "La situación legal prevista para EJECUTAR el proyecto, tal como la dice la propuesta técnica. La de hoy va en 3.06 y el avance del trámite como requisito previo, en 12.03.",
+      "8.03": "Una fila por activo: si es parte del proyecto y la norma que se aplica en el DISEÑO del proyecto. La norma del diagnóstico del local actual va en 3.05 y no aquí. Un «No» en la columna que pregunta si es parte del proyecto es «No se incluye en el PI»; si el documento no dice nada del activo, no lo respondas. «Equipos» o «mobiliario de sala» son los de la sala de cuidado diurno.",
+      "8.04": "Una fila por peligro, con el nombre que le da la ficha: huaico, deslizamiento o derrumbe son «Movimientos en masa»; terremoto es «Sismos»; granizo o tormenta son «Lluvias intensas». La medida de reducción del riesgo que el proyecto ejecutará frente a ese peligro, descrita con palabras (qué se construye o se hace). Un cuadro que solo trae unidad, cantidad y costo va en 9.01 y no aquí.",
+      "8.05": "La tecnología de cada alternativa (sistema constructivo, materiales, equipamiento). La alternativa 1 de la ficha es la SELECCIONADA (de ella salen el marco lógico, la gestión y las conclusiones). Si el documento elige otra, igual va en su propio número y se corrige al revisar.",
+      "8.06.A": "En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. La unidad física es el número de ambientes (2 salas); la dimensión física es el área TOTAL de esa fila en m2 (o los metros lineales del cerco), no la de cada ambiente ni la mínima normativa. «La sala», sin más, es la sala de cuidado diurno. Son las metas de la alternativa seleccionada.",
+      "8.06.B": "Número total de equipos de la cocina.",
+      "8.06.C": "Número total de muebles, separando los de la sala de los de la cocina.",
+      "8.06.D": "Número de eventos (talleres o cursos) de capacitación. La acción tiene una sola opción: escríbela junto con el número.",
+      "11.01": "De cada condición, su descripción y el documento del PNCM que la respalda (convenio, oficio, informe), con su número.",
+      "11.02": "Una fila por riesgo. La probabilidad se escribe con su valor: Muy Alta 0.9, Alta 0.7, Moderada 0.5, Baja 0.3, Muy Baja 0.1. El impacto también: Muy Alto 0.8, Alto 0.4, Moderado 0.2, Bajo 0.1, Muy Bajo 0.05. La estimación y la medida las pone la ficha.",
+      "12.03": "La X va en los requisitos que el proyecto necesita; el estado situacional dice si ya se tiene o cuándo se tramita.",
+      "17.01": "Sí en los anexos que el documento declara que se presentan con la ficha. Que un documento exista no basta.",
+      "12.01.A": "Actividades de el expediente técnico, una por fila en el orden del documento, con sus fechas, su órgano responsable y una X en cada trimestre que abarca. Solo las que el documento pone en esa fase (el plan de implementación separa expediente técnico, supervisión y ejecución), todas desde la primera, también la selección o contratación si está en esa fase. No salen del calendario general de etapas (va en 6.01) ni del cronograma de costos con montos por trimestre (va en 9.04). No marques trimestres que el documento no muestra.",
+      "12.01.B": "Actividades de la supervisión, una por fila en el orden del documento, con sus fechas, su órgano responsable y una X en cada trimestre que abarca. Solo las que el documento pone en esa fase (el plan de implementación separa expediente técnico, supervisión y ejecución), todas desde la primera, también la selección o contratación si está en esa fase. No salen del calendario general de etapas (va en 6.01) ni del cronograma de costos con montos por trimestre (va en 9.04). No marques trimestres que el documento no muestra.",
+      "12.01.C": "Actividades de la ejecución, una por fila en el orden del documento, con sus fechas, su órgano responsable y una X en cada trimestre que abarca. Solo las que el documento pone en esa fase (el plan de implementación separa expediente técnico, supervisión y ejecución), todas desde la primera, también la selección o contratación si está en esa fase. No salen del calendario general de etapas (va en 6.01) ni del cronograma de costos con montos por trimestre (va en 9.04). No marques trimestres que el documento no muestra.",
+      "13.01.A": "Impactos negativos durante la EJECUCIÓN (obra), uno por fila: el impacto, su medida de mitigación y el costo de esa medida en soles. Salen del análisis ambiental: lo que temen los vecinos u otros involucrados va en 4.03 y no aquí.",
+      "13.01.B": "Impactos negativos durante el FUNCIONAMIENTO del CIAI, uno por fila: el impacto, su medida de mitigación y el costo de esa medida en soles. Salen del análisis ambiental: lo que temen los vecinos u otros involucrados va en 4.03 y no aquí.",
+      "9.01.A1.1": "Alternativa 1. Infraestructura: el COSTO UNITARIO (S/ por m2 de cada ambiente, S/ por metro lineal del cerco), no el total: el formato lo multiplica por la dimensión de 8.06. Equipos, mobiliario y capacitación: el costo TOTAL. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01.A1.2": "Alternativa 1. Una fila por peligro, con el nombre que le da la ficha: huaico, deslizamiento o derrumbe son «Movimientos en masa»; terremoto es «Sismos»; granizo o tormenta son «Lluvias intensas». El costo de la medida de reducción del riesgo o de mitigación ambiental de esa fila: unidad, cantidad, costo unitario y costo total. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01.A1.3": "Alternativa 1. Los costos indirectos en SOLES. Si el documento los da como porcentaje y como monto, va el monto.",
+      "9.02.A1": "Alternativa 1. Una fila por activo que se repone en la fase de funcionamiento, con su costo en el año en que se repone. Los años son los de operación (año 1 a año 10); los años sin reposición quedan vacíos.",
+      "9.03.A1": "Alternativa 1. Situación CON proyecto: cantidad y costo ANUAL por unidad en soles. La situación sin proyecto va en 3.07. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.04.A1": "Alternativa 1. El MONTO en soles de cada componente y de cada costo indirecto en cada trimestre. El trimestre 1 empieza con el expediente técnico. En un trimestre sin gasto la celda queda VACÍA. Los trimestres de una fila suman su costo de 9.01. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01.A2.1": "Alternativa 2. Infraestructura: el COSTO UNITARIO (S/ por m2 de cada ambiente, S/ por metro lineal del cerco), no el total: el formato lo multiplica por la dimensión de 8.06. Equipos, mobiliario y capacitación: el costo TOTAL. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.  Solo si el documento da los costos de la alternativa 2 por separado.",
+      "9.01.A2.2": "Alternativa 2. Una fila por peligro, con el nombre que le da la ficha: huaico, deslizamiento o derrumbe son «Movimientos en masa»; terremoto es «Sismos»; granizo o tormenta son «Lluvias intensas». El costo de la medida de reducción del riesgo o de mitigación ambiental de esa fila: unidad, cantidad, costo unitario y costo total. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01.A2.3": "Alternativa 2. Los costos indirectos en SOLES. Si el documento los da como porcentaje y como monto, va el monto.",
+      "9.02.A2": "Alternativa 2. Una fila por activo que se repone en la fase de funcionamiento, con su costo en el año en que se repone. Los años son los de operación (año 1 a año 10); los años sin reposición quedan vacíos.",
+      "9.03.A2": "Alternativa 2. Situación CON proyecto: cantidad y costo ANUAL por unidad en soles. La situación sin proyecto va en 3.07. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.  Solo si el documento da los costos de la alternativa 2 por separado.",
+      "9.04.A2": "Alternativa 2. El MONTO en soles de cada componente y de cada costo indirecto en cada trimestre. El trimestre 1 empieza con el expediente técnico. En un trimestre sin gasto la celda queda VACÍA. Los trimestres de una fila suman su costo de 9.01. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01.A3.1": "Alternativa 3. Infraestructura: el COSTO UNITARIO (S/ por m2 de cada ambiente, S/ por metro lineal del cerco), no el total: el formato lo multiplica por la dimensión de 8.06. Equipos, mobiliario y capacitación: el costo TOTAL. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.  Solo si el documento da los costos de la alternativa 3 por separado.",
+      "9.01.A3.2": "Alternativa 3. Una fila por peligro, con el nombre que le da la ficha: huaico, deslizamiento o derrumbe son «Movimientos en masa»; terremoto es «Sismos»; granizo o tormenta son «Lluvias intensas». El costo de la medida de reducción del riesgo o de mitigación ambiental de esa fila: unidad, cantidad, costo unitario y costo total. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01.A3.3": "Alternativa 3. Los costos indirectos en SOLES. Si el documento los da como porcentaje y como monto, va el monto.",
+      "9.02.A3": "Alternativa 3. Una fila por activo que se repone en la fase de funcionamiento, con su costo en el año en que se repone. Los años son los de operación (año 1 a año 10); los años sin reposición quedan vacíos.",
+      "9.03.A3": "Alternativa 3. Situación CON proyecto: cantidad y costo ANUAL por unidad en soles. La situación sin proyecto va en 3.07. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.  Solo si el documento da los costos de la alternativa 3 por separado.",
+      "9.04.A3": "Alternativa 3. El MONTO en soles de cada componente y de cada costo indirecto en cada trimestre. El trimestre 1 empieza con el expediente técnico. En un trimestre sin gasto la celda queda VACÍA. Los trimestres de una fila suman su costo de 9.01. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. "
+    },
+    "controles": [
+      {
+        "id": "inversion-total",
+        "hoja": "CostosAlt1",
+        "celda": "E78",
+        "bloque": "9.01.A1",
+        "nombre": "Costo total de inversión de la alternativa 1 a precios de mercado, sin control concurrente (S/)"
+      },
+      {
+        "id": "costo-directo",
+        "hoja": "CostosAlt1",
+        "celda": "M64",
+        "bloque": "9.01.A1",
+        "nombre": "Subtotal de costos directos de la alternativa 1 (S/)"
+      },
+      {
+        "id": "costos-indirectos",
+        "hoja": "CostosAlt1",
+        "celda": "E76",
+        "bloque": "9.01.A1",
+        "nombre": "Subtotal de otros costos de inversión (indirectos) de la alternativa 1 (S/)"
+      },
+      {
+        "id": "oym-con",
+        "hoja": "CostosAlt1",
+        "celda": "P122",
+        "bloque": "9.03.A1",
+        "nombre": "Costo anual total de operación y mantenimiento CON proyecto de la alternativa 1, a precios de mercado (S/)"
+      },
+      {
+        "id": "oym-sin",
+        "hoja": "CostosAlt1",
+        "celda": "H122",
+        "bloque": "3.07",
+        "nombre": "Costo anual total de operación y mantenimiento SIN proyecto, a precios de mercado (S/)"
+      },
+      {
+        "id": "vac",
+        "hoja": "Evaluación Social Alt1",
+        "celda": "F64",
+        "bloque": "9.01.A1",
+        "nombre": "Valor actual de los costos (VAC) de la alternativa 1 a precios sociales (S/)"
+      },
+      {
+        "id": "costo-beneficiario",
+        "hoja": "Evaluación Social Alt1",
+        "celda": "F65",
+        "bloque": "9.01.A1",
+        "nombre": "Costo por beneficiario directo (costo eficacia) de la alternativa 1 a precios sociales (S/)"
+      },
+      {
+        "id": "inversion-total-alt2",
+        "hoja": "CostosAlt2",
+        "celda": "E78",
+        "bloque": "9.01.A2",
+        "nombre": "Costo total de inversión de la alternativa 2 a precios de mercado, sin control concurrente (S/)"
+      },
+      {
+        "id": "costo-directo-alt2",
+        "hoja": "CostosAlt2",
+        "celda": "M64",
+        "bloque": "9.01.A2",
+        "nombre": "Subtotal de costos directos de la alternativa 2 (S/)"
+      },
+      {
+        "id": "vac-alt2",
+        "hoja": "Evaluación Social Alt2",
+        "celda": "F64",
+        "bloque": "9.01.A2",
+        "nombre": "Valor actual de los costos (VAC) de la alternativa 2 a precios sociales (S/)"
+      },
+      {
+        "id": "costo-beneficiario-alt2",
+        "hoja": "Evaluación Social Alt2",
+        "celda": "F65",
+        "bloque": "9.01.A2",
+        "nombre": "Costo por beneficiario directo (costo eficacia) de la alternativa 2 a precios sociales (S/)"
+      },
+      {
+        "id": "inversion-total-alt3",
+        "hoja": "CostosAlt3",
+        "celda": "E78",
+        "bloque": "9.01.A3",
+        "nombre": "Costo total de inversión de la alternativa 3 a precios de mercado, sin control concurrente (S/)"
+      },
+      {
+        "id": "costo-directo-alt3",
+        "hoja": "CostosAlt3",
+        "celda": "M64",
+        "bloque": "9.01.A3",
+        "nombre": "Subtotal de costos directos de la alternativa 3 (S/)"
+      },
+      {
+        "id": "vac-alt3",
+        "hoja": "Evaluación Social Alt3",
+        "celda": "F64",
+        "bloque": "9.01.A3",
+        "nombre": "Valor actual de los costos (VAC) de la alternativa 3 a precios sociales (S/)"
+      },
+      {
+        "id": "costo-beneficiario-alt3",
+        "hoja": "Evaluación Social Alt3",
+        "celda": "F65",
+        "bloque": "9.01.A3",
+        "nombre": "Costo por beneficiario directo (costo eficacia) de la alternativa 3 a precios sociales (S/)"
+      }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "3.02",
+      "8.04",
+      "9.01.A1.2",
+      "9.01.A2.2",
+      "9.01.A3.2",
+      "7.04"
+    ],
+    "condicionales": {
+      "9.01.A2": {
+        "celda": "H99",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.02.A2": {
+        "celda": "H99",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.03.A2": {
+        "celda": "H99",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.04.A2": {
+        "celda": "H99",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.01.A3": {
+        "celda": "H100",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.02.A3": {
+        "celda": "H100",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.03.A3": {
+        "celda": "H100",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "9.04.A3": {
+        "celda": "H100",
+        "hoja": "Análisis Técnico",
+        "lleno": true
+      },
+      "8.06.B": {
+        "celda": "L65",
+        "hoja": "Análisis Técnico",
+        "es": "Se incluye en el PI"
+      },
+      "8.06.C": {
+        "o": [
+          {
+            "celda": "L66",
+            "hoja": "Análisis Técnico",
+            "es": "Se incluye en el PI"
+          },
+          {
+            "celda": "L67",
+            "hoja": "Análisis Técnico",
+            "es": "Se incluye en el PI"
+          }
+        ]
+      },
+      "8.06.D": {
+        "celda": "L68",
+        "hoja": "Análisis Técnico",
+        "es": "Se incluye en el PI"
+      }
+    },
+    "reglas": [
+      {
+        "id": "falta-H8",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.A",
+        "si": {
+          "o": [
+            {
+              "celda": "H10",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H12",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H14",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H8",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nivel de gobierno de la Unidad Formuladora (H8)."
+      },
+      {
+        "id": "falta-H10",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.A",
+        "si": {
+          "o": [
+            {
+              "celda": "H8",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H12",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H14",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H10",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta la entidad de la Unidad Formuladora (H10)."
+      },
+      {
+        "id": "falta-H12",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.A",
+        "si": {
+          "o": [
+            {
+              "celda": "H8",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H10",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H14",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H12",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nombre de la Unidad Formuladora (H12)."
+      },
+      {
+        "id": "falta-H14",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.A",
+        "si": {
+          "o": [
+            {
+              "celda": "H8",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H10",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H12",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H14",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta el responsable de la Unidad Formuladora (H14)."
+      },
+      {
+        "id": "falta-H18",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.B",
+        "si": {
+          "o": [
+            {
+              "celda": "H20",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H22",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H24",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H18",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nivel de gobierno de la Unidad Ejecutora de Inversiones (H18)."
+      },
+      {
+        "id": "falta-H20",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.B",
+        "si": {
+          "o": [
+            {
+              "celda": "H18",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H22",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H24",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H20",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta la entidad de la Unidad Ejecutora de Inversiones (H20)."
+      },
+      {
+        "id": "falta-H22",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.B",
+        "si": {
+          "o": [
+            {
+              "celda": "H18",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H20",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H24",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H22",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nombre de la Unidad Ejecutora de Inversiones (H22)."
+      },
+      {
+        "id": "falta-H24",
+        "tipo": "siEntonces",
+        "hoja": "Datos Generales",
+        "numeral": "1.01.B",
+        "si": {
+          "o": [
+            {
+              "celda": "H18",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H20",
+              "hoja": "Datos Generales",
+              "lleno": true
+            },
+            {
+              "celda": "H22",
+              "hoja": "Datos Generales",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "H24",
+          "hoja": "Datos Generales",
+          "lleno": true
+        },
+        "texto": "1.01: falta el responsable de la Unidad Ejecutora de Inversiones (H24)."
+      },
+      {
+        "id": "brecha-valor",
+        "tipo": "rango",
+        "hoja": "Datos Generales",
+        "numeral": "1.04",
+        "celdas": [
+          "T53"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "1.04: el indicador de brecha es un porcentaje de CIAI: va de 0 a 100 %."
+      },
+      {
+        "id": "brecha-contribucion",
+        "tipo": "rango",
+        "hoja": "Datos Generales",
+        "numeral": "1.04",
+        "celdas": [
+          "M55"
+        ],
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "1.04: la contribución al cierre de brecha ({valor}) es de más de un CIAI. Esta ficha es para un solo CIAI: una red de servicios se formula con un perfil (instructivo, 7.6)."
+      },
+      {
+        "id": "poblacion-9",
+        "tipo": "rango",
+        "hoja": "Involucrados",
+        "numeral": "4.01",
+        "celdas": [
+          "XFD9"
+        ],
+        "max": 0,
+        "ver": "I9",
+        "texto": "4.01: la población de referencia supera a la población total en {valor} personas, y debe ser parte de ella."
+      },
+      {
+        "id": "poblacion-10",
+        "tipo": "rango",
+        "hoja": "Involucrados",
+        "numeral": "4.01",
+        "celdas": [
+          "XFD10"
+        ],
+        "max": 0,
+        "ver": "I10",
+        "texto": "4.01: la población demandante potencial supera a la población de referencia en {valor} personas, y debe ser parte de ella."
+      },
+      {
+        "id": "poblacion-11",
+        "tipo": "rango",
+        "hoja": "Involucrados",
+        "numeral": "4.01",
+        "celdas": [
+          "XFD11"
+        ],
+        "max": 0,
+        "ver": "I11",
+        "texto": "4.01: la población demandante efectiva supera a la población demandante potencial en {valor} personas, y debe ser parte de ella."
+      },
+      {
+        "id": "poblacion-12",
+        "tipo": "rango",
+        "hoja": "Involucrados",
+        "numeral": "4.01",
+        "celdas": [
+          "XFD12"
+        ],
+        "max": 0,
+        "ver": "I12",
+        "texto": "4.01: la población objetivo supera a la población demandante efectiva en {valor} personas, y debe ser parte de ella."
+      },
+      {
+        "id": "genero-edad",
+        "tipo": "rango",
+        "hoja": "Involucrados",
+        "numeral": "4.02",
+        "celdas": [
+          "XFD25"
+        ],
+        "min": 0,
+        "max": 0,
+        "ver": "G25",
+        "nivel": "aviso",
+        "texto": "4.02: la suma de niños y niñas por edad no coincide con los totales de la fila «Género» (diferencia: {valor})."
+      },
+      {
+        "id": "tasa-crecimiento",
+        "tipo": "rango",
+        "hoja": "Involucrados",
+        "numeral": "4.01",
+        "celdas": [
+          "I13"
+        ],
+        "min": -0.05,
+        "max": 0.1,
+        "nivel": "aviso",
+        "texto": "4.01: la tasa de crecimiento parece fuera de lo normal: revisa que sea anual y esté en porcentaje («1.10 %»)."
+      },
+      {
+        "id": "oferta-optimizada",
+        "tipo": "rango",
+        "hoja": "Brecha",
+        "numeral": "7.04",
+        "celdas": [
+          "XFD39"
+        ],
+        "max": 0,
+        "ver": "N39",
+        "texto": "7.04: la capacidad optimizada es menor que la actual en {valor} niños. El instructivo no lo admite en ningún caso."
+      },
+      {
+        "id": "fechas-10",
+        "tipo": "rango",
+        "hoja": "Horizonte",
+        "numeral": "6.01",
+        "celdas": [
+          "XFD10"
+        ],
+        "max": 0,
+        "ver": "K10",
+        "texto": "6.01: la contratación del expediente técnico termina antes de empezar."
+      },
+      {
+        "id": "fechas-12",
+        "tipo": "rango",
+        "hoja": "Horizonte",
+        "numeral": "6.01",
+        "celdas": [
+          "XFD12"
+        ],
+        "max": 0,
+        "ver": "K12",
+        "texto": "6.01: la elaboración del expediente técnico termina antes de empezar."
+      },
+      {
+        "id": "fechas-14",
+        "tipo": "rango",
+        "hoja": "Horizonte",
+        "numeral": "6.01",
+        "celdas": [
+          "XFD14"
+        ],
+        "max": 0,
+        "ver": "K14",
+        "texto": "6.01: la contratación de la obra termina antes de empezar."
+      },
+      {
+        "id": "fechas-16",
+        "tipo": "rango",
+        "hoja": "Horizonte",
+        "numeral": "6.01",
+        "celdas": [
+          "XFD16"
+        ],
+        "max": 0,
+        "ver": "K16",
+        "texto": "6.01: la ejecución física termina antes de empezar."
+      },
+      {
+        "id": "fechas-18",
+        "tipo": "rango",
+        "hoja": "Horizonte",
+        "numeral": "6.01",
+        "celdas": [
+          "XFD18"
+        ],
+        "max": 0,
+        "ver": "I18",
+        "texto": "6.01: el funcionamiento empieza antes de que termine la ejecución física."
+      },
+      {
+        "id": "capacidad-tipo",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.01",
+        "celdas": [
+          "XFD11"
+        ],
+        "max": 0,
+        "ver": "H11",
+        "nivel": "aviso",
+        "texto": "8.01: la meta tiene {valor} niños más que la capacidad del tipo de CIAI que asigna la ficha (el formato toma el tipo inmediato inferior). Revisa la meta con el PNCM o sustenta el tamaño: las áreas mínimas salen de ese tipo."
+      },
+      {
+        "id": "meta-minima",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "G11",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "G11",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 19
+        },
+        "texto": "8.01: la meta es menor de 20 niños y el tipo de CIAI más pequeño (I-A) es de 20."
+      },
+      {
+        "id": "condiciones-local",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.02.A",
+        "celdas": [
+          "XFD12"
+        ],
+        "max": 0,
+        "ver": "G25",
+        "texto": "8.02: hay {valor} condición(es) del local en «No Cumple». La ficha exige que, con el proyecto, se cumplan todas."
+      },
+      {
+        "id": "area-minima-110",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD110"
+        ],
+        "max": 0,
+        "ver": "N110",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «sala de cuidado diurno» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "area-minima-111",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD111"
+        ],
+        "max": 0,
+        "ver": "N111",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «sala de usos múltiples» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "area-minima-112",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD112"
+        ],
+        "max": 0,
+        "ver": "N112",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «ambiente de recreación activa» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "area-minima-113",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD113"
+        ],
+        "max": 0,
+        "ver": "N113",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «ambiente de servicios generales» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "area-minima-114",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD114"
+        ],
+        "max": 0,
+        "ver": "N114",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «cocina» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "area-minima-115",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD115"
+        ],
+        "max": 0,
+        "ver": "N115",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «almacén» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "area-minima-118",
+        "tipo": "rango",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "celdas": [
+          "XFD118"
+        ],
+        "max": 0,
+        "ver": "N118",
+        "nivel": "aviso",
+        "texto": "8.06: el área de «otros ambientes» está {valor} m2 por debajo de la mínima del PNCM para ese tipo de CIAI."
+      },
+      {
+        "id": "meta-110",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L56",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L110",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N110",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «sala de cuidado diurno» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-11",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N110",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N11",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «sala de cuidado diurno» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-111",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L57",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L111",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N111",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «sala de usos múltiples» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-12",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N111",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N12",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «sala de usos múltiples» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-112",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L58",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L112",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N112",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «ambiente de recreación activa» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-13",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N112",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N13",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «ambiente de recreación activa» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-113",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L59",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L113",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N113",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «ambiente de servicios generales» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-14",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N113",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N14",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «ambiente de servicios generales» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-114",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L60",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L114",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N114",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «cocina» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-15",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N114",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N15",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «cocina» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-115",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L61",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L115",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N115",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «almacén» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-16",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N115",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N16",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «almacén» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-116",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L62",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L116",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N116",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «cerco perimétrico» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-17",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N116",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N17",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «cerco perimétrico» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-117",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L63",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L117",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N117",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «muro de contención» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-18",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N117",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N18",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «muro de contención» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-118",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.A",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L64",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "L118",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N118",
+              "hoja": "Análisis Técnico",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "8.06: 8.03 dice que «otros ambientes» es parte del proyecto, pero falta su cantidad o su dimensión."
+      },
+      {
+        "id": "costo-19",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "N118",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "N19",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: «otros ambientes» tiene meta física en 8.06 y no tiene costo unitario en la alternativa 1."
+      },
+      {
+        "id": "meta-124",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.B",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L65",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "celda": "L124",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "texto": "8.06: 8.03 dice que el equipo de cocina es parte del proyecto, pero falta su cantidad."
+      },
+      {
+        "id": "costo-M25",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L124",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "M25",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: el equipo de cocina tiene meta en 8.06 y no tiene costo en la alternativa 1."
+      },
+      {
+        "id": "meta-131",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.C",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L66",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "celda": "L131",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "texto": "8.06: 8.03 dice que el mobiliario de la sala es parte del proyecto, pero falta su cantidad."
+      },
+      {
+        "id": "costo-M32",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L131",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "M32",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: el mobiliario de la sala tiene meta en 8.06 y no tiene costo en la alternativa 1."
+      },
+      {
+        "id": "meta-132",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.C",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L67",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "celda": "L132",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "texto": "8.06: 8.03 dice que el mobiliario de la cocina es parte del proyecto, pero falta su cantidad."
+      },
+      {
+        "id": "costo-M33",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L132",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "M33",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: el mobiliario de la cocina tiene meta en 8.06 y no tiene costo en la alternativa 1."
+      },
+      {
+        "id": "meta-138",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.06.D",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L68",
+          "hoja": "Análisis Técnico",
+          "es": "Se incluye en el PI"
+        },
+        "entonces": {
+          "celda": "L138",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "texto": "8.06: 8.03 dice que la capacitación es parte del proyecto, pero falta su cantidad."
+      },
+      {
+        "id": "costo-M40",
+        "tipo": "siEntonces",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.1",
+        "nivel": "aviso",
+        "si": {
+          "celda": "L138",
+          "hoja": "Análisis Técnico",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "M40",
+          "hoja": "CostosAlt1",
+          "mayorQue": 0
+        },
+        "texto": "9.01: la capacitación tiene meta en 8.06 y no tiene costo en la alternativa 1."
+      },
+      {
+        "id": "exposicion-1",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G66",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O66",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G128",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H128",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Inundaciones» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-1",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G66",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O66",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G128",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G76",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Inundaciones» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-2",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G67",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O67",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G129",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H129",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Movimientos en masa» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-2",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G67",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O67",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G129",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G77",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Movimientos en masa» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-3",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G68",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O68",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G130",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H130",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Lluvias intensas» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-3",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G68",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O68",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G130",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G78",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Lluvias intensas» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-4",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G69",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O69",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G131",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H131",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Helada» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-4",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G69",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O69",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G131",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G79",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Helada» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-5",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G70",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O70",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G132",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H132",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Nevadas» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-5",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G70",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O70",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G132",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G80",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Nevadas» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-6",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G71",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O71",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G133",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H133",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Friaje» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-6",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G71",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O71",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G133",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G81",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Friaje» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-7",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G72",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O72",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G134",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H134",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Sismos» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-7",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G72",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O72",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G134",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G82",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Sismos» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-8",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G73",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O73",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G135",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H135",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Sequías» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-8",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G73",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O73",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G135",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G83",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Sequías» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-9",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G74",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O74",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G136",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H136",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Vulcanismo» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-9",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G74",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O74",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G136",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G84",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Vulcanismo» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-10",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G75",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O75",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G137",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H137",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Tsunamis» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-10",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G75",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O75",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G137",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G85",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Tsunamis» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-11",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G76",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O76",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G138",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H138",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Incendios forestales» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-11",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G76",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O76",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G138",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G86",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Incendios forestales» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-12",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G77",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O77",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G139",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H139",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Erosión» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-12",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G77",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O77",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G139",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G87",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Erosión» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-13",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G78",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O78",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G140",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H140",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Vientos fuertes» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-13",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G78",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O78",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G140",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G88",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Vientos fuertes» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-14",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G79",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O79",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G141",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H141",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Incendios urbanos» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-14",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G79",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O79",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G141",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G89",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Incendios urbanos» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-15",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G80",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O80",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G142",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H142",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Radiación solar» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-15",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G80",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O80",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G142",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G90",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Radiación solar» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "exposicion-16",
+        "tipo": "siEntonces",
+        "hoja": "Unidad Productora",
+        "numeral": "3.09",
+        "nivel": "aviso",
+        "si": {
+          "o": [
+            {
+              "celda": "G81",
+              "hoja": "Territorio",
+              "es": "Sí"
+            },
+            {
+              "celda": "O81",
+              "hoja": "Territorio",
+              "es": "Sí"
+            }
+          ]
+        },
+        "entonces": {
+          "y": [
+            {
+              "celda": "G143",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            },
+            {
+              "celda": "H143",
+              "hoja": "Unidad Productora",
+              "lleno": true
+            }
+          ]
+        },
+        "texto": "3.09: «Otros» se marcó como peligro en 2.05 y falta la exposición o la fragilidad del CIAI."
+      },
+      {
+        "id": "medida-16",
+        "tipo": "siEntonces",
+        "hoja": "Análisis Técnico",
+        "numeral": "8.04",
+        "nivel": "aviso",
+        "si": {
+          "y": [
+            {
+              "o": [
+                {
+                  "celda": "G81",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                },
+                {
+                  "celda": "O81",
+                  "hoja": "Territorio",
+                  "es": "Sí"
+                }
+              ]
+            },
+            {
+              "celda": "G143",
+              "hoja": "Unidad Productora",
+              "es": [
+                "Medio",
+                "Alto"
+              ]
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "G91",
+          "hoja": "Análisis Técnico",
+          "lleno": true
+        },
+        "texto": "8.04: el CIAI tiene exposición media o alta a «Otros» y falta la medida de reducción del riesgo."
+      },
+      {
+        "id": "tope-inversion-1",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1",
+        "celdas": [
+          "E78"
+        ],
+        "max": 5000000,
+        "texto": "9.01: el costo total de inversión de la alternativa 1 (S/ {valor}) supera S/ {max}. Con ese monto el instructivo pide un estudio de preinversión a nivel de perfil (7.6)."
+      },
+      {
+        "id": "medida-total-1",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.2",
+        "celdas": [
+          "XFD47",
+          "XFD48",
+          "XFD49",
+          "XFD50",
+          "XFD51",
+          "XFD52",
+          "XFD53",
+          "XFD54",
+          "XFD55",
+          "XFD56",
+          "XFD57",
+          "XFD58",
+          "XFD59",
+          "XFD60",
+          "XFD61",
+          "XFD62"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "N47",
+        "nivel": "aviso",
+        "texto": "9.01: en una medida de reducción del riesgo la cantidad por el costo unitario no da el costo total (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-135",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD135"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I135",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «infraestructura» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-137",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD137"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I137",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «equipos» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-139",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD139"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I139",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «mobiliario» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-141",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD141"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I141",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «recursos humanos» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-143",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD143"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I143",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «reducción del riesgo y mitigación» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-148",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD148"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D148",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «gestión del proyecto» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-149",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD149"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D149",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «expediente técnico» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-150",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD150"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D150",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «supervisión» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-151",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD151"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D151",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «liquidación» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-1-152",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD152"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D152",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «gastos generales» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "control-concurrente-1",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.04.A1",
+        "celdas": [
+          "XFD156"
+        ],
+        "max": 0.02,
+        "ver": "L156",
+        "nivel": "aviso",
+        "texto": "9.04: el control concurrente supera el 2 % del costo total de inversión."
+      },
+      {
+        "id": "tope-inversion-2",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.01.A2",
+        "celdas": [
+          "E78"
+        ],
+        "max": 5000000,
+        "nivel": "aviso",
+        "texto": "9.01: el costo total de inversión de la alternativa 2 (S/ {valor}) supera S/ {max}. Con ese monto el instructivo pide un estudio de preinversión a nivel de perfil (7.6)."
+      },
+      {
+        "id": "medida-total-2",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.01.A2.2",
+        "celdas": [
+          "XFD47",
+          "XFD48",
+          "XFD49",
+          "XFD50",
+          "XFD51",
+          "XFD52",
+          "XFD53",
+          "XFD54",
+          "XFD55",
+          "XFD56",
+          "XFD57",
+          "XFD58",
+          "XFD59",
+          "XFD60",
+          "XFD61",
+          "XFD62"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "N47",
+        "nivel": "aviso",
+        "texto": "9.01: en una medida de reducción del riesgo la cantidad por el costo unitario no da el costo total (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-135",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD135"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I135",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «infraestructura» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-137",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD137"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I137",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «equipos» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-139",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD139"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I139",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «mobiliario» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-141",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD141"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I141",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «recursos humanos» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-143",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD143"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I143",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «reducción del riesgo y mitigación» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-148",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD148"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D148",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «gestión del proyecto» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-149",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD149"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D149",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «expediente técnico» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-150",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD150"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D150",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «supervisión» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-151",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD151"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D151",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «liquidación» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-2-152",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD152"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D152",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «gastos generales» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "control-concurrente-2",
+        "tipo": "rango",
+        "hoja": "CostosAlt2",
+        "numeral": "9.04.A2",
+        "celdas": [
+          "XFD156"
+        ],
+        "max": 0.02,
+        "ver": "L156",
+        "nivel": "aviso",
+        "texto": "9.04: el control concurrente supera el 2 % del costo total de inversión."
+      },
+      {
+        "id": "tope-inversion-3",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.01.A3",
+        "celdas": [
+          "E78"
+        ],
+        "max": 5000000,
+        "nivel": "aviso",
+        "texto": "9.01: el costo total de inversión de la alternativa 3 (S/ {valor}) supera S/ {max}. Con ese monto el instructivo pide un estudio de preinversión a nivel de perfil (7.6)."
+      },
+      {
+        "id": "medida-total-3",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.01.A3.2",
+        "celdas": [
+          "XFD47",
+          "XFD48",
+          "XFD49",
+          "XFD50",
+          "XFD51",
+          "XFD52",
+          "XFD53",
+          "XFD54",
+          "XFD55",
+          "XFD56",
+          "XFD57",
+          "XFD58",
+          "XFD59",
+          "XFD60",
+          "XFD61",
+          "XFD62"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "N47",
+        "nivel": "aviso",
+        "texto": "9.01: en una medida de reducción del riesgo la cantidad por el costo unitario no da el costo total (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-135",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD135"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I135",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «infraestructura» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-137",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD137"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I137",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «equipos» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-139",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD139"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I139",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «mobiliario» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-141",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD141"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I141",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «recursos humanos» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-143",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD143"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "I143",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «reducción del riesgo y mitigación» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-148",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD148"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D148",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «gestión del proyecto» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-149",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD149"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D149",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «expediente técnico» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-150",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD150"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D150",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «supervisión» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-151",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD151"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D151",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «liquidación» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "cronograma-3-152",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD152"
+        ],
+        "min": -1,
+        "max": 1,
+        "ver": "D152",
+        "nivel": "aviso",
+        "texto": "9.04: los trimestres de «gastos generales» no suman su costo de 9.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "control-concurrente-3",
+        "tipo": "rango",
+        "hoja": "CostosAlt3",
+        "numeral": "9.04.A3",
+        "celdas": [
+          "XFD156"
+        ],
+        "max": 0.02,
+        "ver": "L156",
+        "nivel": "aviso",
+        "texto": "9.04: el control concurrente supera el 2 % del costo total de inversión."
+      },
+      {
+        "id": "mitigacion-costeada",
+        "tipo": "rango",
+        "hoja": "CostosAlt1",
+        "numeral": "9.01.A1.2",
+        "celdas": [
+          "XFD144"
+        ],
+        "max": 0,
+        "ver": "N47",
+        "nivel": "aviso",
+        "texto": "13.01: las medidas de mitigación ambiental cuestan S/ {valor} más que lo presupuestado en 9.01. Su costo debe formar parte de la inversión."
+      },
+      {
+        "id": "vac-alt2",
+        "tipo": "rango",
+        "hoja": "Evaluación Social Alt2",
+        "numeral": "10.04.A2",
+        "celdas": [
+          "XFD64"
+        ],
+        "max": 0,
+        "ver": "F64",
+        "nivel": "aviso",
+        "texto": "10.04: el valor actual de los costos de la alternativa 2 es menor que el de la alternativa 1 en S/ {valor}. El marco lógico y la gestión toman la alternativa 1: registra ahí la seleccionada o sustenta la elección."
+      },
+      {
+        "id": "vac-alt3",
+        "tipo": "rango",
+        "hoja": "Evaluación Social Alt3",
+        "numeral": "10.04.A3",
+        "celdas": [
+          "XFD64"
+        ],
+        "max": 0,
+        "ver": "F64",
+        "nivel": "aviso",
+        "texto": "10.04: el valor actual de los costos de la alternativa 3 es menor que el de la alternativa 1 en S/ {valor}. El marco lógico y la gestión toman la alternativa 1: registra ahí la seleccionada o sustenta la elección."
+      },
+      {
+        "id": "marco-logico-metas",
+        "tipo": "rango",
+        "hoja": "Marco Lógico",
+        "numeral": "14.01",
+        "celdas": [
+          "H9",
+          "H11"
+        ],
+        "min": 0,
+        "max": 100,
+        "texto": "14.01: el valor meta es un porcentaje: va de 0 a 100."
+      },
+      {
+        "id": "anexo-A",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P7",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P7",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo A. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-B",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P8",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P8",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo B. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-C",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P9",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P9",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo C. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-D",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P10",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P10",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo D. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-E",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P11",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P11",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo E. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-F",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P12",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P12",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo F. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-G",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P13",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P13",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo G. El instructivo exige presentar todos los anexos, firmados y visados."
+      },
+      {
+        "id": "anexo-H",
+        "tipo": "siEntonces",
+        "hoja": "Anexos",
+        "numeral": "17.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "P14",
+          "hoja": "Anexos",
+          "es": "No"
+        },
+        "entonces": {
+          "celda": "P14",
+          "hoja": "Anexos",
+          "es": "Sí"
+        },
+        "texto": "17: falta el anexo H. El instructivo exige presentar todos los anexos, firmados y visados."
+      }
+    ],
+    "prosa": [
+      "Marco Lógico!B9:N16",
+      "Problema-Objetivo!F65:N67",
+      "Sostenibilidad!M17:Z24"
+    ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "H10",
+        "nombre": "Entidad"
+      },
+      {
+        "celda": "H12",
+        "nombre": "Unidad Formuladora"
+      },
+      {
+        "celda": "B44",
+        "nombre": "Naturaleza de la intervención"
+      }
+    ],
+    "alcance": [],
+    "consulta": "criterios de aplicación de la ficha técnica estándar de CIAI, consistencia de la información, tipo de CIAI según la meta de atención, condiciones técnicas del local, saneamiento físico legal, opinión favorable del PNCM, costo eficacia, criterios de viabilidad del proyecto de inversión"
+  }
+}

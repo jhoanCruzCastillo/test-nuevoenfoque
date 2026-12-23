@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CUIDADO DIURNO EN CIAI (no es un documento oficial)
+
+Caso: CIAI Semillitas del Lago – Yarinacocha (selva)
+Plantilla: fte-ciai. Lo genera generar_casos.py con los datos de caso_yarinacocha.py.
+
+Qué prueba: selva con obras por impuestos, siete peligros con nombres locales, cinco grupos de involucrados, dos distritos en el área de influencia, archivo CSV y dos alternativas costeadas.
+Conflictos: costo del equipo de cocina de la alternativa 1 (08: 29 850; 11: 31 200).
+Fe de erratas: área de servicios generales (28.2 -> 29.4) y altitud (154 -> 156).
+Sin dato: muro de contención, agua sin proyecto, acompañantes técnicos y riesgo de núcleos ejecutores.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-ciai/caso-yarinacocha

@@ -15,6 +15,8 @@
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
 //             (ej. el código de local, que alimenta las fórmulas del padrón)
+//   marcas:   celdas con una sola opción que se marcan si hay dato en otras ({ "PROB!B12": ["PROB!F12", …] }): la
+//             causa directa ya escrita en el formato, cuando el documento da una de sus causas indirectas
 //   notas:    aclaraciones por celda para la IA ({ "H100": "código de local de 6 dígitos…" })
 //   notasNumeral: aclaraciones para todo un numeral (cómo está armada una tabla, qué es cada columna),
 //             se dan una vez al inicio del numeral ({ "G2.1": "las filas 44-48 son…" })
@@ -76,6 +78,7 @@ function regla(v) {
     return `lista: ${vals}${v.ayuda ? ` (${v.ayuda})` : ''}`;
   }
   if (v?.tipo === 'numero') return `${v.detalle}${v.ayuda ? ` (${v.ayuda})` : ''}`;
+  if (v?.tipo === 'catalogo') return v.detalle;
   if (v?.tipo === 'fecha') return 'fecha dd/mm/aaaa (si el documento solo da mes y año, escribe "mes de año")';
   return 'texto';
 }
@@ -100,6 +103,7 @@ export class Esquema {
     /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */
     this.periodos = (op.periodos ?? []).filter((p) => p?.tipo && p.numero && p.max);
     // Campos que el formato pide iguales («periodicidad del cronograma físico: la misma del financiero»): grupos de ids.
+    this.marcas = Object.entries(op.marcas ?? {}).filter(([, de]) => Array.isArray(de) && de.length);
     this.mismos = (op.mismos ?? []).filter((g) => Array.isArray(g) && g.length >= 2);
     /** Totales que se cuadran contra los documentos (ver "controles" arriba). */
     this.controles = (op.controles ?? []).filter((k) => k?.id && k.hoja && k.celda && k.bloque);

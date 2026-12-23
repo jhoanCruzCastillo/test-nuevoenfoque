@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Biblioteca } from './biblioteca.mjs';
 import { mejorCita } from './buscador.mjs';
-import { opcionesPorClave } from '../llenado/valores.mjs';
+import { codigosPorNombre, opcionesPorClave } from '../llenado/valores.mjs';
 import { libroDe } from '../xlsx-celdas.mjs';
 import { mostrarFilasEnSync, ocultasDe } from '../xlsx-filas.mjs';
 import { huecosDeFormula, ponerFormulasEnSync } from '../xlsx-formulas.mjs';
@@ -35,7 +35,8 @@ export class Plantilla {
     // Hojas que se llenan además de la principal (campos fijos y tablas de filas variables).
     this.anexos = m.datos?.anexos ? leer(m.datos.anexos) : { hojas: [] };
     // Listas muy largas (distritos, provincias): a la IA no se le muestran, pero lo que escriba se ajusta a su opción.
-    const catalogos = new Map(Object.entries(this.anexos.catalogos ?? {}).map(([n, valores]) => [n, opcionesPorClave(valores)]));
+    // Un catálogo «código | nombre | …» (el ubigeo) convierte los nombres en su código.
+    const catalogos = new Map(Object.entries(this.anexos.catalogos ?? {}).map(([n, valores]) => [n, / \| /.test(valores[0] ?? '') ? codigosPorNombre(valores) : opcionesPorClave(valores)]));
     for (const h of this.anexos.hojas)
       for (const c of h.campos) {
         const opciones = catalogos.get(c.validacion?.catalogo);
@@ -230,6 +231,7 @@ export class Plantilla {
     if (c.columna) lineas.push(`- Encabezado de la columna: ${c.columna}`);
     if (c.predefinido) lineas.push(`- Valor predefinido en el formato: ${c.ejemplo}`);
     if (c.validacion?.tipo === 'lista') lineas.push(`- Valores permitidos (lista desplegable): ${c.validacion.valores.join(' | ')}`);
+    if (c.validacion?.tipo === 'catalogo') lineas.push(`- Qué se escribe: ${c.validacion.detalle}`);
     if (c.validacion?.tipo === 'numero') lineas.push(`- Regla de validación: ${c.validacion.detalle}`);
     if (c.validacion?.tipo === 'fecha') lineas.push('- Tipo de dato: fecha calendario (dd/mm/aaaa), no un número de periodo');
     if (c.validacion?.ayuda) lineas.push(`- Mensaje de ayuda del formato: ${c.validacion.ayuda}`);

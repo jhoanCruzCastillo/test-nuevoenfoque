@@ -1,0 +1,9 @@
+CORRECCIONES
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CUIDADO DIURNO EN CIAI (no es un documento oficial)
+
+Correcciones a los documentos enviados:
+
+- Documento 07, metas físicas: los servicios generales suman 29.4 m2 (dice 28.2).
+
+- Documento 02: la altitud del distrito es 156 m s. n. m. (dice 154).

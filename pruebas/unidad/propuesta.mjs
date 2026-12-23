@@ -1521,5 +1521,94 @@ log('\nfilas por nombre (ficha de riego)');
   igual('el mantenimiento va a la fila de su activo', filasPorNombre(riego, new Map([['a', [...activos, ...mant]]]), actuales).get('a')?.slice(2).map((x) => x.campo), ['S3!G78', 'S3!XFB78']);
 }
 
+// ---------------------------------------------------------------- catálogo de códigos (ubigeo del CIAI)
+{
+  const { codigosPorNombre, citaNombraCodigo } = await import('../../backend/llenado/valores.mjs');
+  const ciai = await esquemaListo(registro.get('fte-ciai'));
+  const c = ciai.porId.get('TERR!C7');
+  const v = (x) => validar(c, x);
+  igual('el código tal cual', v('080105').valor, '080105');
+  igual('distrito, provincia y departamento', v('San Sebastián, Cusco, Cusco').valor, '080105');
+  igual('escritos con sus títulos', v('Distrito de San Sebastián, provincia de Cusco, departamento de Cusco').valor, '080105');
+  igual('del departamento al distrito', v('Piura / Piura / Cura Mori').valor, '200107');
+  igual('solo el distrito no basta: hay homónimos', v('San Sebastián').ok, false);
+  igual('un código que no existe', v('999999').ok, false);
+  igual('dos lugares con los mismos nombres: no se elige', codigosPorNombre(['01 | A | B | C', '02 | A | B | C']).get('a b c'), null);
+  igual('la cita nombra el distrito del código', citaNombraCodigo(c, '080105', 'Ubicación: San Sebastián – Cusco'), true);
+  igual('la cita habla de otro distrito', citaNombraCodigo(c, '080105', 'Ubicación: Santiago – Cusco'), false);
+  igual('en un campo sin catálogo no vale', citaNombraCodigo(ciai.porId.get('UP!D14'), '080105', 'San Sebastián'), false);
+}
+
+// ---------------------------------------------------------------- opciones de lista marcadas, cortadas o abreviadas
+{
+  const { opcionAbreviada } = await import('../../backend/llenado/valores.mjs');
+  const ciai = await esquemaListo(registro.get('fte-ciai'));
+  const v = (id, x) => validar(ciai.porId.get(id), x);
+  igual('«X» en una lista de una sola frase', v('PROB!B12', 'X').valor, 'Inadecuadas condiciones físicas para brindar el servicio de cuidado diurno');
+  igual('«No» no marca la única frase', v('PROB!B12', 'No').ok, false);
+  igual('«X» no elige entre varias', v('BREC!B39', 'X').ok, false);
+  igual('cortada donde la corta el índice', String(v('PROB!G46', 'Acción 2.1.1 Implementación de capacidades humanas a los a').valor).replace(/\s+/g, ' ').startsWith('Acción 2.1.1 Implementación de capacidades humanas a los actores'), true);
+  igual('cortada donde empiezan dos: no se elige', opcionAbreviada(['Transferencia de dominio a favor del Estado', 'Transferencia de dominio a favor del PNCM'], 'Transferencia de dominio a favor'), null);
+  igual('«concejo» por «consejo»', String(v('UP!G85', 'Caso Municipalidad: Resolución de alcaldía y/o acuerdo de concejo').valor).startsWith('Caso Municipalidad'), true);
+  igual('sin una frase intermedia', String(v('BREC!B39', 'El CIAI existe, sin embargo, dadas las condiciones de la infraestructura no se puede optimizar la oferta actual').valor).includes('factor de producción'), true);
+  const { respuestaDeLaNota } = await import('../../backend/llenado/valores.mjs');
+  const cond = ciai.porId.get('UP!I60');
+  igual('la nota explica la respuesta contraria', respuestaDeLaNota(cond, 'Sí', 'El documento responde No: el local no está alejado, por lo que el valor es No.'), 'No');
+  igual('la nota dice lo mismo que el valor', respuestaDeLaNota(cond, 'No', 'La pregunta está al revés, por lo que la respuesta es No.'), null);
+  igual('la nota habla de otra cosa', respuestaDeLaNota(cond, 'Sí', 'El valor es No aplicable en el cuadro anterior'), null);
+  const { corrigeAqui } = await import('../../backend/llenado/propuesta.mjs');
+  const [antes, errata] = [{ valor: '28/05/2027', fuentes: [{ cita: 'Ejecución física' }] }, { valor: '11/06/2027', fuentes: [{ corrige: true, cita: 'termina el 11/06/2027 (dice 28/05/2027)' }] }];
+  igual('una fecha corregida en la fe de erratas va primero', corrigeAqui(errata, [antes, errata]), 1);
+  igual('terminada a su manera donde la corta el índice', v('PROB!F15', 'Insuficiente capacitación de recursos humanos que operan en el servicio').valor, 'Insuficiente capacitación de recursos humanos que operan en el CIAI');
+  igual('«No» en una lista de dos con su negación', v('TECN!L66', 'No').valor, 'No se incluye en el PI');
+  igual('«Sí» en una lista de dos con su negación', v('TECN!L66', 'Sí').valor, 'Se incluye en el PI');
+  const directa = 'Causa directa deducida de las causas indirectas 1 y 2 que el documento reconoce.';
+  igual('causa directa marcada por sus causas indirectas', notaDudosa(directa, ciai.porId.get('PROB!B12')), false);
+  igual('esa explicación no sirve en un campo cualquiera', notaDudosa(directa, ciai.porId.get('UP!C9')), true);
+  igual('«se asume 2025 como año -1» no es una duda del valor', notaDudosa('Se asume 2025 como año -1.'), false);
+  igual('«se asume 2025 como último año completo (año -1)» tampoco', notaDudosa('Año -5 = 2021. Se asume 2025 como último año completo (año -1), según el periodo del documento.'), false);
+  const { textoTrasRotulo } = await import('../../backend/llenado/valores.mjs');
+  const juego = 'Aprendizaje infantil (cuidado y juego)';
+  igual('copió solo el rótulo de la fila: vale lo que sigue', textoTrasRotulo(ciai.porId.get('UP!I28'), juego, `${juego} Las sesiones de juego se hacen por turnos`), 'Las sesiones de juego se hacen por turnos');
+  igual('un texto que no es el rótulo se queda como está', textoTrasRotulo(ciai.porId.get('UP!I28'), 'Las sesiones', 'Las sesiones de juego se hacen por turnos'), null);
+  igual('«se asume que son 30» sí lo es', notaDudosa('Se asume que son 30 niños en 2025.'), true);
+  const { completarPorRotulo, erratasSinUbicar } = await import('../../backend/llenado/renglones.mjs');
+  const { conHojaDeSuParte } = await import('../../backend/llenado/extractor.mjs');
+  const anexos = ['A. Resumen ejecutivo', 'B. Informe técnico de la situación actual del CIAI', 'C. Evidencias de talleres, reuniones y acuerdos', 'D. Informe técnico de la propuesta de infraestructura', 'E. Opinión favorable del PNCM a la propuesta'];
+  const txAnexos = ['Anexo\t¿Se presenta?', ...anexos.map((x, i) => `${x}\t${i === 4 ? '-' : 'Sí'}`)].join('\n');
+  const dA = anexos.slice(0, 3).map((x, i) => ({ campo: `ANEX!P${7 + i}`, valor: 'Sí', cita: `${x} | Sí` }));
+  igual('filas saltadas de un cuadro de rótulos fijos', completarPorRotulo(ciai, dA, txAnexos).map((d) => [d.campo, d.valor]), [['ANEX!P10', 'Sí']]);
+  igual('con una sola fila leída no se sabe qué cuadro es', completarPorRotulo(ciai, dA.slice(0, 1), txAnexos), []);
+  igual('una fila que el análisis descartó no se completa', completarPorRotulo(ciai, dA, txAnexos, [{ campo: 'ANEX!P10' }]), []);
+  const riesgo = (n, xs) => [`Medidas, alternativa ${n}`, 'Peligro\tUnidad\tCantidad\tCosto unitario (S/)\tCosto total (S/)', ...xs, ''];
+  const dR = (n, fila, l) => ['J', 'L', 'M', 'N'].map((col, i) => ({ campo: `COS${n}!${col}${fila}`, valor: i ? Number(l.split('\t')[i + 1]) : l.split('\t')[1], cita: l.replace(/\t/g, ' ') }));
+  const [inu, inc, llu] = ['Inundaciones\tund\t32\t1450\t46400', 'Incendios urbanos\tml\t14\t760\t10640', 'Lluvias torrenciales\tml\t96\t118\t11328'];
+  const inu2 = 'Inundaciones\tund\t32\t1690\t54080';
+  const llu2 = 'Lluvias torrenciales\tml\t90\t118\t10620';
+  const filaDe = (r) => ciai.campos.find((c) => c.id.startsWith('COS1!J') && c.etiqueta === `Medida frente a: ${r}`).fila;
+  const dRiesgo = [...dR(1, filaDe('Inundaciones'), inu), ...dR(1, filaDe('Incendios urbanos'), inc), ...dR(1, filaDe('Lluvias intensas'), llu), ...dR(2, filaDe('Inundaciones'), inu2), ...dR(2, filaDe('Incendios urbanos'), inc)]
+    .map((d) => (d.campo.startsWith('COS2') && d.cita.startsWith('Incendios') ? { ...d, cita: 'Incendios urbanos ml 15 760 11400', valor: { J: 'ml', L: 15, M: 760, N: 11400 }[d.campo[5]] } : d));
+  const txRiesgo = [...riesgo(1, [inu, inc, llu]), ...riesgo(2, [inu2, 'Incendios urbanos\tml\t15\t760\t11400', llu2])].join('\n');
+  igual('fila que falta en la alternativa 2, con el nombre leído en la 1', completarPorRotulo(ciai, dRiesgo, txRiesgo).map((d) => d.valor), ['ml', 90, 118, 10620]);
+  const parte = conHojaDeSuParte({ datos: [{ c: 'I11', v: 104 }, { c: 'AMBI!I9', v: 1 }, { c: 'Z99', v: 1 }] }, new Set(['INVO!I11', 'AMBI!I9']));
+  igual('celda sin prefijo: la de la hoja de su parte', parte.datos.map((d) => d.c), ['INVO!I11', 'AMBI!I9', 'Z99']);
+  igual('celda que está en dos hojas de la parte: no se toca', conHojaDeSuParte({ datos: [{ c: 'I11' }] }, new Set(['INVO!I11', 'AMBI!I11'])).datos[0].c, 'I11');
+  igual('celda que también está en la hoja principal: no se toca', conHojaDeSuParte({ datos: [{ c: 'B44' }] }, new Set(['GEST!B44']), ciai).datos[0].c, 'B44');
+  const usuarios = [{ campo: 'UP!F121', valor: 30, cita: '2 021 | 30' }, { campo: 'UP!G121', valor: 30, cita: '2 022 | 30' }];
+  igual('errata con el año: el del año que nombra', erratasSinUbicar(ciai, '- En el informe situacional (04), en 2021 el CIAI atendió a 31 niñas y niños, no a 30.', [], usuarios).map((d) => [d.campo, d.valor]), [['UP!F121', 31]]);
+  igual('solo el código de la acción', String(v('PROB!G40', 'Acción 1.1.4').valor).includes('Rehabilitación'), true);
+  igual('un código que no está', v('PROB!G40', 'Acción 1.1.9').ok, false);
+  const { respuestaDeLaCita } = await import('../../backend/llenado/valores.mjs');
+  igual('el renglón citado dice No', respuestaDeLaCita(cond, 'Sí', 'Alejado de botaderos, canales y otros peligros no mitigables | No'), 'No');
+  igual('el renglón está en negativo: no se toca', respuestaDeLaCita(cond, 'Sí', 'No está alejado de agentes contaminantes | No'), null);
+  igual('la nota explica el cambio: no se toca', respuestaDeLaCita(cond, 'Sí', 'Alejado de agentes contaminantes y otros peligros | No', 'La pregunta está al revés.'), null);
+  igual('el renglón habla de otra cosa', respuestaDeLaCita(cond, 'Sí', 'Cuenta con cerco perimétrico | No'), null);
+  const { marcasPorSustento } = await import('../../backend/llenado/propuesta.mjs');
+  const sust = new Map([['PROB!J15', [{ valor: 'Ninguna cuidadora recibió formación', fuentes: [{ cita: 'x' }] }]]]);
+  marcasPorSustento(ciai, sust);
+  igual('la evidencia marca la causa indirecta y esta, la directa', [...sust.keys()], ['PROB!J15', 'PROB!F15', 'PROB!B15']);
+  igual('sin la negación no es la misma opción', v('BREC!B39', 'El CIAI existe, sin embargo, dadas las condiciones de la infraestructura se puede optimizar la oferta actual').ok, false);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

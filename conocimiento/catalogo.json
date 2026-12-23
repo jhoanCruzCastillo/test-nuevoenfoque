@@ -1,6 +1,6 @@
 {
   "descripcion": "Documentos de referencia para llenar la Ficha Técnica Estándar (FTE) de Educación Básica Regular (EBR) del MINEDU. 'archivo' es la copia local (fuentes/), 'texto' su texto extraído (texto/). 'secciones' son los numerales de la ficha donde más se usa.",
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "documentos": [
     {
       "id": "formato-fte",
@@ -812,6 +812,67 @@
       "archivo": "fuentes/mvcs/RM_336-2023-VIVIENDA_indicadores_brecha.pdf",
       "texto": "texto/RM_336-2023-VIVIENDA_indicadores_brecha.txt",
       "uso": "Nombre y unidad de medida de los indicadores de brecha rurales de 1.4 y 2.5.5 (cobertura de agua, cobertura de saneamiento, cloro residual y continuidad).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "midis-instructivo-fte-ciai",
+      "titulo": "Instructivo de la Ficha Técnica Estándar para el mejoramiento, ampliación y/o recuperación de los servicios de cuidado diurno (CIAI)",
+      "emisor": "MIDIS – OPMI",
+      "norma": "Informe de Trabajo N° D000064-2024-MIDIS-OPI-JRG; Oficio N° 0318-2024-EF/63.03",
+      "archivo": "fuentes/midis/2_INSTRUCTIVO_FTE_CIAI_MIDIS.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_CIAI_MIDIS.txt",
+      "uso": "Cuándo aplica la FTE (CIAI existentes, hasta S/ 5 000 000), cómo se llena cada numeral, condiciones del local, criterios de valoración de riesgos, anexos obligatorios y un ejemplo completo (CIAI San Antonio).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "midis-aprobacion-fte-ciai",
+      "titulo": "Informe y oficio que aprueban la Ficha Técnica Estándar para el mejoramiento, ampliación y/o recuperación de los servicios de cuidado diurno (CIAI)",
+      "emisor": "MIDIS / MEF",
+      "norma": "Informe de Trabajo N° D000064-2024-MIDIS-OPI-JRG; Oficio N° 0318-2024-EF/63.03",
+      "archivo": "fuentes/midis/3_APROBACION_FTE_CIAI_MIDIS.pdf",
+      "texto": "texto/3_APROBACION_FTE_CIAI_MIDIS.txt",
+      "uso": "Sustento de la aprobación de la FTE y conformidad del MEF.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "midis-formato-fte-ciai",
+      "titulo": "Formato de la Ficha Técnica Estándar para el mejoramiento, ampliación y/o recuperación de los servicios de cuidado diurno (CIAI) (libro Excel)",
+      "emisor": "MIDIS – OPMI",
+      "norma": "Informe de Trabajo N° D000064-2024-MIDIS-OPI-JRG; Oficio N° 0318-2024-EF/63.03",
+      "archivo": "fuentes/midis/1_FORMATO_FTE_CIAI_MIDIS.xlsx",
+      "texto": null,
+      "uso": "El formato oficial de agosto de 2024. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-ciai/preparar_base.py), con sus fórmulas corregidas.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "midis-rm-107-2024",
+      "titulo": "Indicadores de brechas de infraestructura o de acceso a servicios del sector Desarrollo e Inclusión Social",
+      "emisor": "MIDIS",
+      "norma": "R.M. N° D000107-2024-MIDIS",
+      "url": "https://mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/RM/9_RM_MIDIS.pdf",
+      "archivo": "fuentes/midis/RM_D000107-2024-MIDIS_indicadores_brecha.pdf",
+      "texto": "texto/RM_D000107-2024-MIDIS_indicadores_brecha.txt",
+      "uso": "Nombre, unidad de medida y línea de base de los indicadores de brecha de CIAI (condición inadecuada y por implementar) de 1.04.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "midis-lineamientos-ioarr-ciai",
+      "titulo": "Lineamientos para la identificación y registro de las IOARR en Centros Infantiles de Atención Integral",
+      "emisor": "MIDIS – OPMI",
+      "url": "https://mef.gob.pe/contenidos/inv_publica/docs/metodologia_sectorial/Lineamientos_IOARR_CIAI.pdf",
+      "archivo": "fuentes/midis/Lineamientos_IOARR_CIAI_MIDIS.pdf",
+      "texto": "texto/Lineamientos_IOARR_CIAI_MIDIS.txt",
+      "uso": "Cuándo una intervención en un CIAI es una IOARR y no un proyecto, activos estratégicos, salas de 20 niños con 2,5 m2 por niño y servicio alimentario.",
       "secciones": [
         "*"
       ]

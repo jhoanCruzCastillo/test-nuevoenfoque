@@ -18,8 +18,8 @@ import { cadaUnoEnSuLugar } from './lugares.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
 import { filasPorNombre } from './porNombre.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
-import { completarRenglones, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
-import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, clave, codigoSinCita, comoEnDocumento, esRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
+import { completarPorRotulo, completarRenglones, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
+import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, esRotulo, textoTrasRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
 // `corrige`: el archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda).
 const fuenteDe = (a, d, corrige = false) => ({
@@ -41,10 +41,13 @@ const corrige = (o) => (o.fuentes.some((f) => f.corrige) ? 1 : 0);
  * cambiadas de lugar (41 → 14, el error de digitación típico), aunque no se parezca en tamaño.
  */
 const DICE_QUE_CORRIGE = /\b(debe\s+decir|l[eé]ase|donde\s+dice|en\s+lugar\s+de|se\s+corrige|corregido)\b/i;
+const esFecha = (v) => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(String(v ?? '').trim());
 const cifras = (n) => String(Math.abs(n)).replace(/[^0-9]/g, '').replace(/^0+/, '');
 const mismasCifras = (n, m) => cifras(n).length >= 2 && cifras(n) !== cifras(m) && [...cifras(n)].sort().join('') === [...cifras(m)].sort().join('');
 export function corrigeAqui(o, opciones) {
   if (!corrige(o)) return 0;
+  // Una fecha por otra: no se comparan como números (el 11/06 no es «menos de la mitad» del 28/05).
+  if (esFecha(o.valor) && opciones.some((x) => x !== o && !corrige(x) && esFecha(x.valor))) return 1;
   const n = numeroDe(o.valor);
   if (n === null || n === 0) return 1;
   const otros = opciones.filter((x) => x !== o && !corrige(x)).map((x) => numeroDe(x.valor)).filter((m) => m !== null && m !== 0);
@@ -817,6 +820,23 @@ export function mismoDato(esquema, porCampo) {
   }
 }
 
+/**
+ * Celdas de una sola opción que el formato pide marcar cuando se llena otra (`llenado.marcas`): la causa directa ya
+ * escrita, si el documento reconoce una de sus causas indirectas; la causa indirecta, si trae su evidencia. En el orden
+ * de la plantilla: una marca puede dar pie a la siguiente.
+ */
+export function marcasPorSustento(esquema, porCampo) {
+  for (const [id, de] of esquema.marcas ?? []) {
+    const campo = esquema.porId.get(id);
+    const v = campo?.validacion;
+    if (v?.tipo !== 'lista' || v.valores?.length !== 1 || (porCampo.get(id) ?? []).length) continue;
+    const origen = de.find((x) => (porCampo.get(x) ?? []).length);
+    if (!origen) continue;
+    const rotulo = String(esquema.porId.get(origen)?.etiqueta ?? origen);
+    porCampo.set(id, [{ valor: v.valores[0], fuentes: porCampo.get(origen)[0].fuentes.map((f) => ({ ...f, nota: `Se marca porque el documento da el dato de «${rotulo}».` })) }]);
+  }
+}
+
 const NO_HAY = /^\s*(?:no\s+(?:hay|existen?|se\s+cuenta\s+con|cuentan?\s+con|se\s+tienen?|tienen?|se\s+dispone\s+de|disponen?\s+de)|sin|ningun[oa]?)\s+/;
 
 /**
@@ -1024,7 +1044,8 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     const va = listasDesdeArriba(esquema, r.datos);
     const datos = va.size ? r.datos.map((d) => (va.has(d) ? { ...d, campo: va.get(d) } : d)) : r.datos;
     const mas = completarRenglones(esquema, datos, texto, r.descartados);
-    if (va.size || mas.length) con(id, [...datos, ...mas]);
+    const porRotulo = completarPorRotulo(esquema, [...datos, ...mas], texto, r.descartados);
+    if (va.size || mas.length || porRotulo.length) con(id, [...datos, ...mas, ...porRotulo]);
   }
   for (const [id, { r, texto }] of leidos) {
     if (!r?.corrige) continue;
@@ -1104,9 +1125,11 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
       // El rótulo de la fila copiado como dato, o un valor que la propia IA dice que dedujo o que no está
       // explícito (análisis anteriores a esas reglas): no se propone. Tampoco un dato sin cita ni nota: no hay
       // de dónde sale (un «No» de un escaneado sin nada escrito al lado).
+      const tras = textoTrasRotulo(campo, dato.valor, dato.cita, texto);
+      if (tras) dato = { ...dato, valor: tras };
       if (campo.validacion?.tipo !== 'lista' && esRotulo(campo, dato.valor)) continue;
       if (!String(dato.cita ?? '').trim() && !String(dato.nota ?? '').trim()) continue;
-      if (notaDudosa(dato.nota) || negativoPorAusencia(dato.valor, dato.nota) || sinDato(String(dato.valor ?? '')) || sinDato(dato.cita) || codigoSinCita(dato.valor, dato.cita, texto) || ceroPorRaya(dato.valor, dato.cita)) continue;
+      if (notaDudosa(dato.nota, campo) || negativoPorAusencia(dato.valor, dato.nota) || sinDato(String(dato.valor ?? '')) || sinDato(dato.cita) || (codigoSinCita(dato.valor, dato.cita, texto) && !citaNombraCodigo(campo, dato.valor, dato.cita)) || ceroPorRaya(dato.valor, dato.cita)) continue;
       if (socialSinRespaldo(campo, { texto, resumen: r.resumen ?? '', cita: dato.cita, nota: dato.nota })) continue;
       if (texto && typeof dato.valor === 'string') dato = { ...dato, valor: comoEnDocumento(dato.valor, texto) };
       const enUnidad = cantidadEnUnidad(campo, dato.valor);
@@ -1159,6 +1182,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     );
   avisos.push(...periodoNombrado(esquema, porCampo, actuales));
   mismoDato(esquema, porCampo);
+  marcasPorSustento(esquema, porCampo);
 
   // Desempate: un número que también aparece en otros campos de la ficha está corroborado (ej. la población
   // afectada 325 coincide con la capacidad actual y los beneficiarios; 318 no aparece en otro lado).

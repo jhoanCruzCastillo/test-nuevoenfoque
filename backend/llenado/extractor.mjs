@@ -12,7 +12,7 @@
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { conReintentos } from './reintentos.mjs';
 import { filasCorridas, tablaOrdinal } from './propuesta.mjs';
-import { aNumero, ceroPorRaya, clave, codigoSinCita, comoEnDocumento, negativoPorAusencia, notaDudosa, opcionDelTexto, socialSinRespaldo, validar } from './valores.mjs';
+import { aNumero, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, lineaQueNombra, negativoPorAusencia, notaDudosa, opcionDelTexto, respuestaDeLaCita, respuestaDeLaNota, socialSinRespaldo, validar } from './valores.mjs';
 
 /** Espera `ms` (antes si se cancela la tarea). */
 const sleep = (ms, signal) =>
@@ -441,6 +441,29 @@ export function hojasPorContexto(datos, pedidos, estricto = false) {
     if ((a ?? b) && (!a || !b || a === b)) out.set(d, a ?? b);
   }
   return out;
+}
+
+/**
+ * Respuesta de una parte con sus celdas sin prefijo («I11») ya con el de su hoja, cuando un solo campo de esa parte la
+ * tiene. Hay que hacerlo antes de juntar las partes: entre los datos de otras, la hoja que tiene cerca es otra (la
+ * población «INVO!I11» quedaba como un costo ambiental, «AMBI!I11»). Una celda que también está en la hoja principal no
+ * se toca: puede ser de ella.
+ */
+export function conHojaDeSuParte(r, ids, esquema = null) {
+  if (!Array.isArray(r?.datos) || !ids?.size) return r;
+  const con = new Map(); // celda → ids de la parte que la tienen
+  for (const id of ids) {
+    const celda = String(id).split('!').pop();
+    con.set(celda, [...(con.get(celda) ?? []), id]);
+  }
+  return {
+    ...r,
+    datos: r.datos.map((d) => {
+      const c = String(d?.c ?? '').trim().toUpperCase();
+      const suyos = c.includes('!') || esquema?.porId.has(c) ? [] : con.get(c) ?? [];
+      return suyos.length === 1 && suyos[0] !== c ? { ...d, c: suyos[0] } : d;
+    }),
+  };
 }
 
 /** ¿El campo es un monto de un cronograma cuyo tipo de periodo (meses, trimestres) elige la ficha? */
@@ -923,6 +946,18 @@ export class Extractor {
       juntar(e, r1);
       incompletos.push(...r1.incompletos);
       falla = r1.falla;
+      // Claude a veces se salta un numeral que él mismo dijo que el documento trae (las conclusiones, los anexos) o
+      // escribe el numeral en vez de la celda. Los que quedaron sin ningún dato válido se piden una vez más, solos.
+      if (this.ajustes.releerVacias) {
+        const con = new Set(this.revisar(esquema, numerales, e, { resumen: '', t0 }).datos.map((d) => esquema.bloqueDe(d.campo)));
+        const vacios = numerales.filter((b) => !con.has(b) && !incompletos.includes(b) && !esquema.tablasDe.get(b)?.length);
+        if (vacios.length) {
+          // Sin los totales de control: si el documento los trae, a veces responde solo eso.
+          const partes = this.partesDe(esquema, vacios).map((p) => ({ ...p, sinControles: true }));
+          const otra = await this.extraerBloques(esquema, vacios, f, signal, `${RELEER} En "c" va el código de la celda tal como está en la lista de campos, nunca el número del numeral.`, partes);
+          juntar(e, otra);
+        }
+      }
     }
 
     // 3. Repesca: líneas del documento cuyo contenido no se usó en ningún dato. La IA dice a qué numerales
@@ -1056,7 +1091,7 @@ export class Extractor {
     const incompletos = fallidas.flatMap((i) => partes[i].bloques);
     if (!incompletos.length) falla = null;
     const e = { datos: [], filas: [], totales: [] };
-    for (const r of res) juntar(e, r);
+    res.forEach((r, i) => juntar(e, conHojaDeSuParte(r, partes[i].ids, esquema)));
     return { ...e, incompletos, falla };
   }
 
@@ -1363,11 +1398,24 @@ export class Extractor {
         descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: r.motivo });
         continue;
       }
-      if ((texto || resumen) && codigoSinCita(d.v, d.cita, texto)) {
+      const explicada = respuestaDeLaNota(campo, r.valor, d.nota);
+      if (explicada !== null) r.valor = explicada;
+      const dicha = respuestaDeLaCita(campo, r.valor, d.cita, d.nota);
+      if (dicha !== null) r.valor = dicha;
+      if (campo.validacion?.tipo === 'catalogo' && !citaNombraCodigo(campo, r.valor, d.cita)) {
+        // La IA citó el encabezado del cuadro: la cita es la línea que nombra el lugar; si ninguna lo nombra, no es un dato.
+        const suya = lineaQueNombra(campo, r.valor, texto);
+        if (suya) d = { ...d, cita: suya };
+        else if (texto) {
+          descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: 'el documento no nombra ese lugar' });
+          continue;
+        } else if (!/^\d+$/.test(String(d.v ?? '').trim())) d = { ...d, cita: `${d.cita ?? ''} (${d.v})`.trim() };
+      }
+      if ((texto || resumen) && codigoSinCita(d.v, d.cita, texto) && !citaNombraCodigo(campo, d.v, d.cita)) {
         descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: 'el código no está en su cita' });
         continue;
       }
-      if (notaDudosa(d.nota) || negativoPorAusencia(r.valor, d.nota)) {
+      if (notaDudosa(d.nota, campo) || negativoPorAusencia(r.valor, d.nota)) {
         descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: `no está explícito en el documento (nota: ${String(d.nota).slice(0, 120)})` });
         continue;
       }

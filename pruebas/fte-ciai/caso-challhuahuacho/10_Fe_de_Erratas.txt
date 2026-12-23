@@ -1,0 +1,9 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CUIDADO DIURNO EN CIAI (no es un documento oficial)
+
+Se corrige lo siguiente:
+
+- Documento 08, calendario: la ejecución física termina el 11/06/2027 (dice 28/05/2027).
+
+- Documento 06, presupuesto: el costo unitario de los servicios generales es S/ 1 710 por m2 (dice S/ 1 640).

@@ -936,3 +936,30 @@ Lección: una nota que dice «si el documento no dice…» hace que la IA lo rep
 **Límite conocido**: en un PDF, un cuadro con celdas vacías cuyo rótulo ocupa dos líneas pierde las columnas vacías
 (`pdf-texto.mjs`: «30 % | 70 %»); la composición de costos de 12.02 queda vacía y no se adivina (32 celdas de vicus).
 En la plataforma: migración `2026-12-22-000117` (código `FTE-INFRA-RIEGO-D1`, nace archivada).
+
+## Plantilla nueva: centros infantiles de atención integral (CIAI, cuidado diurno), `fte-ciai` (2026-12-23, afinada con Claude; con OpenAI falta probarla)
+Formato, instructivo e informe de aprobación del MIDIS (agosto de 2024), lineamientos de IOARR y RM de brechas en
+`conocimiento/fuentes/midis/`. Solo CIAI existentes y hasta S/ 5 000 000 (instructivo 7.6; su nota 19 dice S/ 3 450 000). 1 736 campos.
+**Fallas del formato corregidas** (motivo de cada una en `preparar_base.py`): años de calendario, metros lineales sumados a m2, O&M sin
+proyecto que no se restaba, alternativas sin costo con ahorro, alternativa 3 una fila más arriba, área mínima de la sala de usos
+múltiples vacía, listas de otra columna, fechas y cantidades sin su formato, valor de la brecha como «###».
+**Ubigeo**: `anexos.json → catalogos.ubigeo` («código | distrito | provincia | departamento»); se acepta el código o los tres nombres en
+cualquier orden y se escribe el código (`valores.mjs`: `codigosPorNombre`, `citaNombraCodigo`). Solo el distrito no basta: hay homónimos.
+**Comprobaciones sin IA** (Collabora local; máximo 2 conversiones a la vez): `probar_formulas.py` (ejemplo resuelto oficial: 0 diferencias
+sin explicar), `generar_casos.py` y `verificar_casos.py` (catacaos, costa; challhuahuacho, sierra; yarinacocha, selva: totales, VAC y costo
+por beneficiario iguales a un cálculo aparte). Las peticiones a OpenAI de las otras siete fichas no cambian ni un byte.
+**Reglas generales nuevas** (valen para todas las fichas; ninguna cambia lo que ya proponían los 21 análisis guardados de las otras):
+- `renglones.mjs`, `completarPorRotulo`: filas que la IA se saltó en un cuadro de rótulos fijos o en la hoja gemela de otra alternativa.
+- `valores.mjs`: `opcionAbreviada` (opción larga cortada, solo su código o marcada con «X»), `respuestaDeLaNota` y `respuestaDeLaCita`
+  (puso «Sí» y el renglón citado dice «No»), `textoTrasRotulo`, `lineaQueNombra`. En `propuesta.mjs`, una fecha corregida va primero.
+- `llenado.marcas` (plantilla.json): celdas de una sola opción que se marcan si hay dato en otra (causa directa por la indirecta).
+- Solo Claude (`AJUSTES_CLAUDE.releerVacias`): los numerales que quedan sin ningún dato se piden otra vez, sin los totales de control.
+**Llenado con Claude Haiku 5.5** (≈ US$ 3,1 en total; unos US$ 0,40 por ficha analizada), vuelta final con el código definitivo: catacaos
+568/568, challhuahuacho 385/385, yarinacocha 630/632. La vuelta anterior se escribió en el Excel desde la web (1 593 datos verificados) y
+los totales difieren de los documentos justo en las erratas y en el equipo de cocina
+recotizado de yarinacocha. De una vuelta a otra Haiku varía: revisar siempre los faltantes.
+Lecciones: la IA ve las opciones cortadas a 60 caracteres (si dos se distinguen más adelante, la nota debe decirlo); una nota «copia
+todas las filas» en un cuadro repetido por fases las copia en todas.
+**Límite conocido**: el cronograma del formato es trimestral; uno mensual no se reagrupa. Si dos archivos traen las etapas del proyecto,
+el calendario general puede colarse como filas de más en 12.01.
+En la plataforma: migración `2026-12-23-000118` (código `FTE-CUIDADO-DIURNO-D1`, nace archivada).

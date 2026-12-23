@@ -1,0 +1,12 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CUIDADO DIURNO EN CIAI (no es un documento oficial)
+
+Caso: CIAI Sumaq Wawa – Challhuahuacho (sierra)
+Plantilla: fte-ciai. Lo genera generar_casos.py con los datos de caso_challhuahuacho.py.
+
+Qué prueba: CIAI pequeño con reforzamiento y rehabilitación, muro de contención, oferta que se puede optimizar, solo una alternativa costeada, columnas de trimestres vacías y peligros con nombres locales.
+Conflictos: área de la sala (06: 54 m2; 08: 58 m2).
+Fe de erratas: fin de la ejecución física (28/05/2027 -> 11/06/2027) y costo unitario de servicios generales (1 640 -> 1 710).
+Sin dato: responsable de la UF, código del local, saneamiento actual, internet, varias características de los niños, mobiliario y control concurrente.
+Trampa: la población del distrito (15 250) no es la del área de influencia.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-ciai/caso-challhuahuacho

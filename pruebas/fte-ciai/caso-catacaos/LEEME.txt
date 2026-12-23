@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CUIDADO DIURNO EN CIAI (no es un documento oficial)
+
+Caso: CIAI Los Algarrobos – Catacaos (costa)
+Plantilla: fte-ciai. Lo genera generar_casos.py con los datos de caso_catacaos.py.
+
+Qué prueba: costa con dos alternativas costeadas, estipendios mensuales y anuales juntos, peligros con otros nombres, trimestres con celdas vacías, foto y acta escaneada.
+Conflictos: población demandante efectiva (02: 96; 09: 104).
+Fe de erratas: expediente técnico de la alternativa 1 (72 500 -> 74 800) y usuarios del año -5 (30 -> 31).
+Sin dato: muro de contención, desarrollo cognitivo, riesgo de núcleos ejecutores y tercera alternativa.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-ciai/caso-catacaos

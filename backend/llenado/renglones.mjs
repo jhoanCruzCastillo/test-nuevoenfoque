@@ -179,12 +179,150 @@ export function listasDesdeArriba(esquema, datos) {
   return va;
 }
 
+// Palabras con que se reconoce el rótulo de una fila, sin las que no distinguen.
+const VACIAS = new Set(['del', 'los', 'las', 'una', 'para', 'por', 'con', 'que', 'frente', 'medida', 'presenta', 'anexo', 'otros', 'otras', 'etc']);
+const deRotulo = (t) => new Set(clave(t).split(/[^a-z0-9ñ]+/).filter((w) => w.length >= 3 && !VACIAS.has(w)).map((w) => (w.length > 4 ? w.replace(/(?<=[lrndz])es$|s$/, '') : w)));
+/** Parecido de dos rótulos (0 a 1) y qué parte del rótulo del documento está en el de la ficha. */
+function parecido(ficha, documento) {
+  const comunes = [...documento].filter((w) => ficha.has(w)).length;
+  return { j: comunes / (ficha.size + documento.size - comunes || 1), dentro: comunes / (documento.size || 1) };
+}
+/** El de mayor parecido, si le gana con claridad al segundo. null si no. */
+function mejorDe(xs) {
+  const o = xs.filter((x) => x.dentro >= 0.75).sort((a, b) => b.j - a.j);
+  return o.length && (o.length === 1 || o[0].j - o[1].j >= 0.1) ? o[0] : null;
+}
+
+/**
+ * Filas de un cuadro con rótulos fijos que el análisis se saltó («D. Informe técnico… | Sí» cuando ya sacó A, B y C).
+ * Las filas que sí leyó dicen qué cuadro del documento es y qué celda del renglón va en cada columna. La fila que falta
+ * se reconoce por su rótulo o porque el mismo rótulo ya se leyó en la hoja gemela (los costos de la alternativa 1 y
+ * los de la 2). El rótulo solo vale si también acierta todas las filas ya leídas y no hay otro parecido.
+ * @returns {object[]} datos nuevos
+ */
+export function completarPorRotulo(esquema, datos, texto, descartados = []) {
+  if (!texto || !datos?.length) return [];
+  const lineas = String(texto).split(/\r?\n/).map((l) => ({ l, p: plano(l), celdas: celdasDe(l) }));
+  const cuadroDe = []; // línea → cuadro del documento: renglones seguidos con las mismas celdas
+  lineas.forEach((x, i) => {
+    if (x.celdas.length < 2 || letras(x.celdas[0]) < 3) return;
+    cuadroDe[i] = i && cuadroDe[i - 1] !== undefined && lineas[i - 1].celdas.length === x.celdas.length ? cuadroDe[i - 1] : i;
+  });
+  const memo = new Map();
+  const lineasDe = (cita) => {
+    const k = plano(cita).replace(/…|\.\.\./g, ' ').trim();
+    if (letras(k) < 4) return [];
+    if (!memo.has(k)) memo.set(k, lineas.flatMap((x, i) => (cuadroDe[i] !== undefined && x.p.includes(` ${k} `) ? [i] : [])));
+    return memo.get(k);
+  };
+  const hay = new Set(datos.map((d) => d.campo));
+  const no = new Set(descartados.map((d) => String(d?.campo ?? '')));
+  const deFicha = new Map(); // hoja|numeral → fila → col → campo
+  for (const c of esquema.campos) {
+    if (c.virtual || !Number.isInteger(c.fila) || !Number.isInteger(c.col)) continue;
+    const k = `${c.hoja}|${c.seccion}`;
+    if (!deFicha.has(k)) deFicha.set(k, new Map());
+    if (!deFicha.get(k).has(c.fila)) deFicha.get(k).set(c.fila, new Map());
+    deFicha.get(k).get(c.fila).set(c.col, c);
+  }
+  const porCuadro = new Map(); // hoja|numeral → [{ c, d, en }]
+  for (const d of datos) {
+    const c = esquema.porId.get(d.campo);
+    if (!c || c.virtual || !Number.isInteger(c.fila) || !Number.isInteger(c.col)) continue;
+    const k = `${c.hoja}|${c.seccion}`;
+    if (!porCuadro.has(k)) porCuadro.set(k, []);
+    porCuadro.get(k).push({ c, d, en: lineasDe(d.cita) });
+  }
+
+  const leidos = []; // { k, t, filaDe: fila → línea, fija: col → posición }
+  for (const [k, xs] of porCuadro) {
+    const cuadros = new Set(xs.filter((x) => x.en.length === 1).map((x) => cuadroDe[x.en[0]]));
+    for (const t of cuadros) {
+      const filaDe = new Map();
+      let choca = false;
+      const suyos = [];
+      for (const x of xs) {
+        const en = x.en.filter((i) => cuadroDe[i] === t);
+        if (en.length !== 1) continue;
+        if (filaDe.has(x.c.fila) && filaDe.get(x.c.fila) !== en[0]) choca = true;
+        filaDe.set(x.c.fila, en[0]);
+        suyos.push({ ...x, i: en[0] });
+      }
+      if (choca || filaDe.size < 2 || new Set(filaDe.values()).size !== filaDe.size) continue;
+      const deCol = new Map();
+      const malas = new Set();
+      for (const { c, d, i } of suyos) {
+        const pos = lineas[i].celdas.flatMap((x, p) => {
+          if (!p || !x || RAYA.test(x)) return [];
+          if (iguales(numeroSiEs(x), numeroSiEs(d.valor))) return [p];
+          const v = c.validacion ? validar(c, x, lineas[i].l) : null;
+          return v?.ok && iguales(v.valor, d.valor) ? [p] : [];
+        });
+        const quedan = deCol.has(c.col) ? deCol.get(c.col).filter((p) => pos.includes(p)) : pos;
+        if (!quedan.length) malas.add(c.col);
+        deCol.set(c.col, quedan);
+      }
+      const fija = new Map([...deCol].filter(([col, p]) => p.length === 1 && !malas.has(col)).map(([col, p]) => [col, p[0]]));
+      for (const [col, p] of [...fija]) if ([...fija].some(([o, q]) => o !== col && q === p)) fija.delete(col);
+      if (fija.size) leidos.push({ k, t, filaDe, fija });
+    }
+  }
+
+  const nuevos = [];
+  for (const x of leidos) {
+    const filas = deFicha.get(x.k);
+    const usadas = new Set(x.filaDe.values());
+    const renglones = lineas.flatMap((_, i) => (cuadroDe[i] === x.t ? [i] : []));
+    const rotuloDe = (f) => deRotulo([...filas.get(f).values()][0].etiqueta ?? '');
+    const conColumna = [...filas.keys()].filter((f) => [...x.fija.keys()].some((col) => filas.get(f).has(col)));
+    const comparar = (f, i) => parecido(rotuloDe(f), deRotulo(lineas[i].celdas[0]));
+    const renglonDe = (f) => mejorDe(renglones.map((i) => ({ i, ...comparar(f, i) })))?.i;
+    const filaDe = (i) => mejorDe(conColumna.map((f) => ({ f, ...comparar(f, i) })))?.f;
+    const fiable = [...x.filaDe].every(([f, i]) => !conColumna.includes(f) || (renglonDe(f) === i && filaDe(i) === f));
+    const nuevas = new Map();
+    for (const f of conColumna) {
+      if (x.filaDe.has(f) || [...filas.get(f).values()].some((c) => hay.has(c.id) || no.has(c.id) || no.has(c.celda))) continue;
+      if (fiable) {
+        const i = renglonDe(f);
+        if (i !== undefined && !usadas.has(i) && filaDe(i) === f) {
+          nuevas.set(f, i);
+          continue;
+        }
+      }
+      // La hoja gemela: las mismas filas y rótulos, y al menos dos leídas en las dos con el mismo primer texto.
+      const primero = (i) => clave(lineas[i].celdas[0]);
+      for (const g of leidos) {
+        if (g === x || g.t === x.t || g.k.split('|')[0] === x.k.split('|')[0] || !g.filaDe.has(f)) continue;
+        const otra = deFicha.get(g.k);
+        const mismas = [...x.filaDe.keys()].filter((r) => g.filaDe.has(r));
+        if (mismas.length < 2 || mismas.some((r) => primero(g.filaDe.get(r)) !== primero(x.filaDe.get(r)))) continue;
+        if (clave([...otra.get(f).values()][0].etiqueta ?? '') !== clave([...filas.get(f).values()][0].etiqueta ?? '')) continue;
+        const en = renglones.filter((i) => primero(i) === primero(g.filaDe.get(f)) && !usadas.has(i));
+        if (en.length === 1) nuevas.set(f, en[0]);
+      }
+    }
+    for (const [f, i] of nuevas) {
+      if ([...nuevas].some(([o, j]) => o !== f && j === i)) continue;
+      const { celdas, l } = lineas[i];
+      for (const [col, p] of x.fija) {
+        const c = filas.get(f).get(col);
+        if (!c || !celdas[p] || RAYA.test(celdas[p])) continue;
+        const ok = validar(c, celdas[p], l);
+        if (!ok.ok) continue;
+        hay.add(c.id);
+        nuevos.push({ campo: c.id, valor: ok.valor ?? numeroSiEs(celdas[p]), pagina: null, cita: celdas.filter(Boolean).join(' | ').slice(0, 300), nota: 'Tomado del mismo cuadro del documento, del renglón con este rótulo.' });
+      }
+    }
+  }
+  return nuevos;
+}
+
 const DICE = /^\s*[-•*]?\s*(?:donde\s+)?dice\s*:?\s*(.+)$/i;
 const DEBE = /^\s*[-•*]?\s*debe\s+decir\s*:?\s*(.+)$/i;
 // En una sola línea: «la dotación dice 60 l/hab/día; debe decir 90 l/hab/día».
 const DICE_DEBE = /^(.*?)\bdicen?\s*:?\s*(.+?)[;,.]?\s+(?:y\s+)?deben?\s+decir\s*:?\s*(.+)$/i;
 // Sin «dice»: «la longitud de los muros es de 150 ml, no de 140 ml» (los dos con cifra).
-const VERBO = '(?:es|son|cuestan?|miden?|tienen?|asciende|suman?)(?:\\s+(?:de|a))?';
+const VERBO = '(?:es|son|cuestan?|miden?|tienen?|asciende|suman?|atendi[oó]|atienden?|fue|fueron|recibi[oó])(?:\\s+(?:de|a))?';
 const ES_Y_NO = new RegExp(`^(.*?)\\b${VERBO}\\s+([^,;]*\\d[^,;]*?)[,;]?\\s+(?:y\\s+)?no\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
 // «la temperatura de marzo no es 18.6 °C sino 18.9 °C».
 const NO_SINO = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
@@ -218,16 +356,20 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     const cambian = a.flatMap((x, n) => (x !== b[n] ? [n] : []));
     if (cambian.length !== 1) return;
     const [mal, bien] = [a[cambian[0]], b[cambian[0]]];
-    const tema = palabras(junto ? junto[1] : `${lineas.slice(Math.max(0, i - 2), i).filter((x) => !DEBE.test(x)).join(' ')} ${dice[1]}`);
+    const tema = palabras(alReves ? l : junto ? junto[1] : `${lineas.slice(Math.max(0, i - 2), i).filter((x) => !DEBE.test(x)).join(' ')} ${dice[1]}`);
     const campos = new Map();
     for (const d of ajenos) {
       if (typeof numeroSiEs(d.valor) !== 'number' || numeroSiEs(d.valor) !== mal) continue;
       const c = esquema.porId.get(d.campo);
       const comunes = [...palabras(`${d.cita ?? ''} ${c?.etiqueta ?? ''} ${c?.columna ?? ''}`)].filter((w) => tema.has(w)).length;
-      if (c && comunes >= 2) campos.set(c.id, c);
+      if (c && comunes >= 2) campos.set(c.id, { c, cita: String(d.cita ?? '') });
     }
+    // Varios con ese valor: el de la línea que trae la otra cifra de la errata («en 2021 atendió a 31, no a 30»).
+    const otras = alReves ? cifras(junto[1]).filter((x) => x >= 100) : [];
+    if (campos.size > 1 && otras.length)
+      for (const [id, x] of [...campos]) if (!otras.every((n) => x.cita.replace(/\D/g, '').includes(String(n).replace(/\D/g, '')))) campos.delete(id);
     if (campos.size !== 1) return;
-    const [c] = campos.values();
+    const [{ c }] = campos.values();
     if (ya.has(c.id)) return;
     const ok = validar(c, bien, debe);
     if (ok.ok) nuevos.push({ campo: c.id, valor: ok.valor ?? bien, pagina: null, cita: `DEBE DECIR: ${debe.trim()}`.slice(0, 300), nota: `Corrige el valor ${mal} de otro archivo.` });

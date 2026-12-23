@@ -1,0 +1,214 @@
+[
+ {
+  "celda": "H8",
+  "rango": "H8:T8",
+  "fila": 8,
+  "col": 8,
+  "filaFin": 8,
+  "colFin": 20,
+  "seccion": "1.01.A",
+  "etiqueta": "Unidad Formuladora (UF): nivel de gobierno",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Gobierno Nacional",
+    "Gobierno Regional",
+    "Gobierno Local"
+   ]
+  },
+  "id": "H8"
+ },
+ {
+  "celda": "H10",
+  "rango": "H10:T10",
+  "fila": 10,
+  "col": 8,
+  "filaFin": 10,
+  "colFin": 20,
+  "seccion": "1.01.A",
+  "etiqueta": "Unidad Formuladora (UF): entidad",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H10"
+ },
+ {
+  "celda": "H12",
+  "rango": "H12:T12",
+  "fila": 12,
+  "col": 8,
+  "filaFin": 12,
+  "colFin": 20,
+  "seccion": "1.01.A",
+  "etiqueta": "Unidad Formuladora (UF): nombre de la UF",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H12"
+ },
+ {
+  "celda": "H14",
+  "rango": "H14:T14",
+  "fila": 14,
+  "col": 8,
+  "filaFin": 14,
+  "colFin": 20,
+  "seccion": "1.01.A",
+  "etiqueta": "Unidad Formuladora (UF): responsable de la UF",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H14"
+ },
+ {
+  "celda": "H18",
+  "rango": "H18:T18",
+  "fila": 18,
+  "col": 8,
+  "filaFin": 18,
+  "colFin": 20,
+  "seccion": "1.01.B",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): nivel de gobierno",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Gobierno Nacional",
+    "Gobierno Regional",
+    "Gobierno Local"
+   ]
+  },
+  "id": "H18"
+ },
+ {
+  "celda": "H20",
+  "rango": "H20:T20",
+  "fila": 20,
+  "col": 8,
+  "filaFin": 20,
+  "colFin": 20,
+  "seccion": "1.01.B",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): entidad",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H20"
+ },
+ {
+  "celda": "H22",
+  "rango": "H22:T22",
+  "fila": 22,
+  "col": 8,
+  "filaFin": 22,
+  "colFin": 20,
+  "seccion": "1.01.B",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): nombre de la UEI",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H22"
+ },
+ {
+  "celda": "H24",
+  "rango": "H24:T24",
+  "fila": 24,
+  "col": 8,
+  "filaFin": 24,
+  "colFin": 20,
+  "seccion": "1.01.B",
+  "etiqueta": "Unidad Ejecutora de Inversiones (UEI): responsable de la UEI",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "H24"
+ },
+ {
+  "celda": "B44",
+  "rango": "B44:D44",
+  "fila": 44,
+  "col": 2,
+  "filaFin": 44,
+  "colFin": 4,
+  "seccion": "1.03",
+  "etiqueta": "Naturaleza de intervención",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Mejoramiento",
+    "Ampliación",
+    "Mejoramiento y ampliación",
+    "Recuperación"
+   ]
+  },
+  "id": "B44"
+ },
+ {
+  "celda": "R53",
+  "rango": "R53",
+  "fila": 53,
+  "col": 18,
+  "filaFin": 53,
+  "colFin": 18,
+  "seccion": "1.04",
+  "etiqueta": "Año al que corresponde el valor del indicador de brecha",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "R53"
+ },
+ {
+  "celda": "T53",
+  "rango": "T53",
+  "fila": 53,
+  "col": 20,
+  "filaFin": 53,
+  "colFin": 20,
+  "seccion": "1.04",
+  "etiqueta": "Valor del indicador de brecha en el espacio geográfico (% de CIAI en condición inadecuada)",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Porcentaje con su signo: «12 %» (la celda guarda 0.12)",
+   "porcentaje": true
+  },
+  "id": "T53"
+ },
+ {
+  "celda": "M55",
+  "rango": "M55:T55",
+  "fila": 55,
+  "col": 13,
+  "filaFin": 55,
+  "colFin": 20,
+  "seccion": "1.04",
+  "etiqueta": "Contribución al cierre de brecha (número de CIAI)",
+  "columna": "",
+  "fila_texto": "",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "M55"
+ }
+]

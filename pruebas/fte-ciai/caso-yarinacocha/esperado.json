@@ -1,0 +1,1438 @@
+{
+ "plantilla": "fte-ciai",
+ "caso": "CIAI Semillitas del Lago – Yarinacocha (selva)",
+ "celdas": {
+  "H8": "Gobierno Regional",
+  "H10": {
+   "~": "Gobierno Regional de Ucayali"
+  },
+  "H12": {
+   "~": "Unidad Formuladora de la Gerencia Regional de Desarrollo Social"
+  },
+  "H14": {
+   "~": "Lic. Teodoro Ríos Murayari"
+  },
+  "H18": "Gobierno Regional",
+  "H20": {
+   "~": "Gobierno Regional de Ucayali"
+  },
+  "H22": {
+   "~": "Gerencia Regional de Infraestructura"
+  },
+  "H24": {
+   "~": "Ing. Karina Sangama Pezo"
+  },
+  "B44": "Mejoramiento",
+  "R53": 2023,
+  "T53": "73.4 %",
+  "M55": 1,
+  "TERR!C7": "250105",
+  "TERR!S7": "Asentamiento Humano Las Palmeras",
+  "TERR!C18": "250105",
+  "TERR!S18": "Asentamiento Humano Las Palmeras",
+  "TERR!C19": "250105",
+  "TERR!S19": "San José de Tushmo",
+  "TERR!C20": "250105",
+  "TERR!S20": "Caserío San Lorenzo",
+  "TERR!C21": "250107",
+  "TERR!S21": "Asentamiento Humano Nueva Era",
+  "UP!C9": {
+   "~": "Semillitas del Lago"
+  },
+  "UP!D14": "25018806",
+  "UP!C20": "250105",
+  "UP!L20": {
+   "~": "Asentamiento Humano Las Palmeras"
+  },
+  "UP!N20": {
+   "~": "-8.3547"
+  },
+  "TERR!G33": {
+   "~": "imágenes de"
+  },
+  "HORI!K8": "27/02/2026",
+  "HORI!I10": "09/03/2026",
+  "HORI!K10": "12/06/2026",
+  "HORI!I12": "15/06/2026",
+  "HORI!K12": "13/11/2026",
+  "HORI!I14": "16/11/2026",
+  "HORI!K14": "12/02/2027",
+  "HORI!I16": "15/02/2027",
+  "HORI!K16": "17/12/2027",
+  "HORI!I18": "10/01/2028",
+  "TECN!H98": {
+   "~": "Estructura de concreto"
+  },
+  "TECN!H99": {
+   "~": "Estructura metálica con"
+  },
+  "PROB!G40": "Acción 1.1.1. Construcción de infraestructura del CIAI, que cumpla con los estándares de calidad",
+  "PROB!G41": "Acción 1.1.3  Remodelación de infraestructura del CIAI, que cumpla con los estándares de calidad",
+  "PROB!G44": "Acción 1.2.1 Adquisición y/o reposición de equipos para el CIAI, de acuerdo a los estándares definidos por el PNCM.",
+  "PROB!G45": "Acción 1.3.1 Adquisición y/o reposición de mobiliario para el CIAI, de acuerdo a los estándares definidos por el PNCM.",
+  "PROB!G46": "Acción 2.1.1  Implementación de capacidades humanas a los actores comunitarios que operan el CIAI",
+  "PROB!G47": "Acción 2.1.2 Implementación de capacidades organizacionales a los actores comunitarios que operarán el CIAI.",
+  "TERR!B42": 156,
+  "TERR!E42": {
+   "~": "26.8"
+  },
+  "TERR!I42": "84 %",
+  "TERR!L42": {
+   "~": "1"
+  },
+  "TERR!O42": {
+   "~": "-8.3500"
+  },
+  "TERR!B47": {
+   "~": "A 7 km"
+  },
+  "TERR!B49": {
+   "~": "Quintil 2; el"
+  },
+  "TERR!B51": {
+   "~": "Familias mestizas y"
+  },
+  "TERR!H55": "29.7 %",
+  "TERR!L55": 2017,
+  "TERR!O55": {
+   "~": "INEI"
+  },
+  "TERR!H56": "21.6 %",
+  "TERR!L56": 2017,
+  "TERR!O56": {
+   "~": "INEI"
+  },
+  "TERR!H57": "86.4 %",
+  "TERR!L57": 2017,
+  "TERR!O57": {
+   "~": "INEI"
+  },
+  "TERR!H58": "12.1 %",
+  "TERR!L58": 2017,
+  "TERR!O58": {
+   "~": "INEI"
+  },
+  "INVO!I8": 18640,
+  "INVO!I9": 1385,
+  "INVO!I10": 602,
+  "INVO!I11": 71,
+  "INVO!I12": 40,
+  "INVO!I13": "2.18 %",
+  "INVO!J8": {
+   "~": "INEI"
+  },
+  "INVO!G22": 112,
+  "INVO!H22": 118,
+  "INVO!J22": {
+   "~": "Red"
+  },
+  "INVO!G23": 229,
+  "INVO!H23": 236,
+  "INVO!J23": {
+   "~": "Red"
+  },
+  "INVO!G24": 341,
+  "INVO!H24": 349,
+  "INVO!J24": {
+   "~": "Red"
+  },
+  "INVO!G25": 682,
+  "INVO!H25": 703,
+  "INVO!J25": {
+   "~": "Red"
+  },
+  "INVO!G26": 118,
+  "INVO!H26": 109,
+  "INVO!J26": {
+   "~": "Red"
+  },
+  "INVO!G27": 402,
+  "INVO!H27": 417,
+  "INVO!J27": {
+   "~": "Red"
+  },
+  "INVO!G28": 13,
+  "INVO!H28": 11,
+  "INVO!J28": {
+   "~": "Aplicación"
+  },
+  "INVO!G29": 13,
+  "INVO!H29": 11,
+  "INVO!J29": {
+   "~": "Aplicación"
+  },
+  "INVO!G30": 6,
+  "INVO!H30": 7,
+  "INVO!J30": {
+   "~": "Escala"
+  },
+  "INVO!G31": 318,
+  "INVO!H31": 334,
+  "INVO!J31": {
+   "~": "Red"
+  },
+  "TERR!G66": "Sí",
+  "TERR!H66": {
+   "~": "Crecida de"
+  },
+  "TERR!O66": "Sí",
+  "TERR!P66": {
+   "~": "Riberas más"
+  },
+  "TERR!G68": "Sí",
+  "TERR!H68": {
+   "~": "De noviembre"
+  },
+  "TERR!O68": "No",
+  "TERR!G71": "Sí",
+  "TERR!H71": {
+   "~": "Tres a"
+  },
+  "TERR!O71": "No",
+  "TERR!G78": "Sí",
+  "TERR!H78": {
+   "~": "Voladura de"
+  },
+  "TERR!O78": "Sí",
+  "TERR!P78": {
+   "~": "Ráfagas mayores"
+  },
+  "TERR!G79": "Sí",
+  "TERR!H79": {
+   "~": "Incendio de"
+  },
+  "TERR!O79": "No",
+  "TERR!G72": "No",
+  "TERR!O72": "No",
+  "TERR!G74": "No",
+  "TERR!O74": "No",
+  "UP!G128": "Medio",
+  "UP!H128": "Alto",
+  "UP!I128": "No",
+  "UP!G130": "Alto",
+  "UP!H130": "Alto",
+  "UP!I130": "No",
+  "UP!G133": "Medio",
+  "UP!H133": "Medio",
+  "UP!I133": "Sí",
+  "UP!G140": "Medio",
+  "UP!H140": "Alto",
+  "UP!I140": "No",
+  "UP!G141": "Alto",
+  "UP!H141": "Alto",
+  "UP!I141": "No",
+  "TECN!G76": {
+   "~": "Piso terminado a"
+  },
+  "TECN!G78": {
+   "~": "Aleros de 1.50"
+  },
+  "TECN!G88": {
+   "~": "Anclaje de la"
+  },
+  "TECN!G89": {
+   "~": "Muro cortafuego y"
+  },
+  "TECN!G81": {
+   "~": "Ventanas con persiana"
+  },
+  "UP!I28": {
+   "~": "Se trabaja con"
+  },
+  "UP!I29": {
+   "~": "El personal de"
+  },
+  "UP!I30": {
+   "~": "El servicio alimentario"
+  },
+  "UP!I31": {
+   "~": "Hay reuniones familiares"
+  },
+  "UP!G41": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I41": "No",
+  "UP!J41": {
+   "~": "Dos ambientes de"
+  },
+  "UP!G42": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I42": "No",
+  "UP!J42": {
+   "~": "Techo roto, se"
+  },
+  "UP!G43": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I43": "No",
+  "UP!J43": {
+   "~": "Área libre inundable"
+  },
+  "UP!G44": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I44": "No",
+  "UP!J44": {
+   "~": "Letrina de hoyo"
+  },
+  "UP!G45": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I45": "No",
+  "UP!J45": {
+   "~": "Fogón fuera del"
+  },
+  "UP!G46": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I46": "Sí",
+  "UP!J46": {
+   "~": "Almacén elevado y"
+  },
+  "UP!G47": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I47": "No",
+  "UP!J47": {
+   "~": "Cerco de madera"
+  },
+  "UP!G49": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I49": "No",
+  "UP!J49": {
+   "~": "Mesas y sillas"
+  },
+  "UP!G50": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I50": "No",
+  "UP!J50": {
+   "~": "Sin repisas ni"
+  },
+  "UP!G51": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "UP!I51": "No",
+  "UP!J51": {
+   "~": "Congeladora con óxido"
+  },
+  "UP!I60": "Sí",
+  "UP!I62": "No",
+  "UP!I64": "Sí",
+  "UP!I66": "No",
+  "UP!I68": "Sí",
+  "UP!I70": "Sí",
+  "UP!I74": "No",
+  "UP!I76": "No",
+  "UP!I78": "Sí",
+  "UP!G83": {
+   "~": "Propiedad del Estado"
+  },
+  "UP!G85": {
+   "~": "Caso Gobierno Regional: Resolución"
+  },
+  "UP!F121": 36,
+  "UP!G121": 34,
+  "UP!H121": 35,
+  "UP!I121": 30,
+  "UP!J121": 24,
+  "BREC!B39": {
+   "~": "no se puede optimizar"
+  },
+  "BREC!G39": 0,
+  "BREC!N39": 0,
+  "PROB!F12": "Infraestructura del CIAI no cumple con los estándares de calidad",
+  "PROB!J12": {
+   "~": "Las maderas de"
+  },
+  "PROB!F13": "Equipos del CIAI no cumplen con los estándares de calidad",
+  "PROB!J13": {
+   "~": "La congeladora y"
+  },
+  "PROB!F14": "Mobiliario del CIAI no cumple con los estándares de calidad",
+  "PROB!J14": {
+   "~": "Las mesas miden"
+  },
+  "PROB!F15": "Insuficiente capacitación de recursos humanos que operan en el CIAI",
+  "PROB!J15": {
+   "~": "Solo una de"
+  },
+  "PROB!B12": "Inadecuadas condiciones físicas para brindar el servicio de cuidado diurno",
+  "PROB!B15": "Insuficiente capacidad para la gestión y atención del servicio de cuidado diurno",
+  "PROB!J19": {
+   "~": "La mitad de"
+  },
+  "PROB!J22": {
+   "~": "Cada mes hay"
+  },
+  "INVO!B38": {
+   "~": "Gobierno Regional"
+  },
+  "INVO!D38": "Cooperante",
+  "INVO!E38": {
+   "~": "Baja ejecución en"
+  },
+  "INVO!H38": {
+   "~": "Cerrar la brecha"
+  },
+  "INVO!K38": {
+   "~": "Priorizar el proyecto"
+  },
+  "INVO!N38": {
+   "~": "Firmar el convenio"
+  },
+  "INVO!B39": {
+   "~": "Empresa financista"
+  },
+  "INVO!D39": "Cooperante",
+  "INVO!E39": {
+   "~": "Demoras en los"
+  },
+  "INVO!H39": {
+   "~": "Obtener el certificado"
+  },
+  "INVO!K39": {
+   "~": "Cronograma compartido de"
+  },
+  "INVO!N39": {
+   "~": "Financiar y ejecutar"
+  },
+  "INVO!B40": {
+   "~": "Federación shipibo"
+  },
+  "INVO!D40": "Beneficiario",
+  "INVO!E40": {
+   "~": "El servicio no"
+  },
+  "INVO!H40": {
+   "~": "Materiales en shipibo"
+  },
+  "INVO!K40": {
+   "~": "Mediador intercultural en"
+  },
+  "INVO!N40": {
+   "~": "Difundir el servicio"
+  },
+  "INVO!B41": {
+   "~": "Comité de"
+  },
+  "INVO!D41": "Beneficiario",
+  "INVO!E41": {
+   "~": "No tiene ambientes"
+  },
+  "INVO!H41": {
+   "~": "Local propio y"
+  },
+  "INVO!K41": {
+   "~": "Capacitación en administración"
+  },
+  "INVO!N41": {
+   "~": "Cuidar los bienes"
+  },
+  "INVO!B42": {
+   "~": "Dueños de"
+  },
+  "INVO!D42": "Oponente",
+  "INVO!E42": {
+   "~": "Temen perder el"
+  },
+  "INVO!H42": {
+   "~": "Mantener la zona"
+  },
+  "INVO!K42": {
+   "~": "Rediseño del ingreso"
+  },
+  "INVO!N42": {
+   "~": "Mover dos puestos"
+  },
+  "UP!F95": 3,
+  "UP!G95": 7200,
+  "UP!F96": 1,
+  "UP!G96": 7920,
+  "UP!F97": 1,
+  "UP!G97": 6600,
+  "UP!F98": 2,
+  "UP!G98": 5160,
+  "UP!F99": 1,
+  "UP!G99": 3000,
+  "UP!F112": 1,
+  "UP!G112": 1260,
+  "UP!F114": 1,
+  "UP!G114": 2400,
+  "UP!F115": 1,
+  "UP!G115": 900,
+  "UP!I94": {
+   "~": "Las cuidadoras rotan"
+  },
+  "UP!I110": {
+   "~": "Se cambia la"
+  },
+  "COS1!N105": 5,
+  "COS1!O105": 7200,
+  "COS1!N106": 1,
+  "COS1!O106": 7920,
+  "COS1!N107": 1,
+  "COS1!O107": 6600,
+  "COS1!N108": 2,
+  "COS1!O108": 5160,
+  "COS1!N109": 1,
+  "COS1!O109": 3000,
+  "COS1!N110": 1,
+  "COS1!O110": 4500,
+  "COS1!N113": 1,
+  "COS1!O113": 38400,
+  "COS1!N117": 1,
+  "COS1!O117": 1980,
+  "COS1!N118": 1,
+  "COS1!O118": 3840,
+  "COS1!N119": 1,
+  "COS1!O119": 1320,
+  "COS1!N120": 1,
+  "COS1!O120": 4800,
+  "COS1!N121": 1,
+  "COS1!O121": 9700,
+  "COS2!N105": 5,
+  "COS2!O105": 7200,
+  "COS2!N106": 1,
+  "COS2!O106": 7920,
+  "COS2!N107": 1,
+  "COS2!O107": 6600,
+  "COS2!N108": 2,
+  "COS2!O108": 5160,
+  "COS2!N109": 1,
+  "COS2!O109": 3000,
+  "COS2!N110": 1,
+  "COS2!O110": 4500,
+  "COS2!N113": 1,
+  "COS2!O113": 38400,
+  "COS2!N117": 1,
+  "COS2!O117": 1980,
+  "COS2!N118": 1,
+  "COS2!O118": 4260,
+  "COS2!N119": 1,
+  "COS2!O119": 1320,
+  "COS2!N120": 1,
+  "COS2!O120": 4800,
+  "COS2!N121": 1,
+  "COS2!O121": 15400,
+  "COS1!B86": {
+   "~": "Congeladora"
+  },
+  "COS1!D86": {
+   "~": "und"
+  },
+  "COS1!E86": 1,
+  "COS1!J86": 4600,
+  "COS1!B87": {
+   "~": "Mobiliario de"
+  },
+  "COS1!D87": {
+   "~": "glb"
+  },
+  "COS1!E87": 1,
+  "COS1!K87": 20650,
+  "COS1!B88": {
+   "~": "Persianas"
+  },
+  "COS1!D88": {
+   "~": "und"
+  },
+  "COS1!E88": 18,
+  "COS1!I88": 5400,
+  "COS1!M88": 5400,
+  "COS2!B86": {
+   "~": "Congeladora"
+  },
+  "COS2!D86": {
+   "~": "und"
+  },
+  "COS2!E86": 1,
+  "COS2!J86": 4600,
+  "COS2!B87": {
+   "~": "Planchas de"
+  },
+  "COS2!D87": {
+   "~": "m2"
+  },
+  "COS2!E87": 240,
+  "COS2!L87": 16800,
+  "TECN!G25": "Cumple",
+  "TECN!G27": "Cumple",
+  "TECN!G29": "Cumple",
+  "TECN!G31": "Cumple",
+  "TECN!N25": "Cumple",
+  "TECN!N27": "Cumple",
+  "TECN!N29": "Cumple",
+  "TECN!N31": "Cumple",
+  "TECN!G37": {
+   "~": "Propiedad del Estado"
+  },
+  "TECN!G39": {
+   "~": "Inscrito en Registros Públicos a f"
+  },
+  "TECN!L56": "Se incluye en el PI",
+  "TECN!M56": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L57": "Se incluye en el PI",
+  "TECN!M57": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L58": "Se incluye en el PI",
+  "TECN!M58": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L59": "Se incluye en el PI",
+  "TECN!M59": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L60": "Se incluye en el PI",
+  "TECN!M60": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L61": "No se incluye en el PI",
+  "TECN!L62": "Se incluye en el PI",
+  "TECN!M62": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L63": "No se incluye en el PI",
+  "TECN!L64": "Se incluye en el PI",
+  "TECN!M64": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L65": "Se incluye en el PI",
+  "TECN!M65": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L66": "Se incluye en el PI",
+  "TECN!M66": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L67": "Se incluye en el PI",
+  "TECN!M67": {
+   "~": "RDE 1780-2024-MIDIS/PNCM-DE"
+  },
+  "TECN!L68": "Se incluye en el PI",
+  "TECN!M68": {
+   "~": "Plan de"
+  },
+  "TECN!G64": {
+   "~": "lavandería, patio tendal"
+  },
+  "TECN!B110": "Construcción",
+  "TECN!L110": 2,
+  "TECN!N110": 104.4,
+  "TECN!B111": "Remodelación",
+  "TECN!L111": 1,
+  "TECN!N111": 33,
+  "TECN!B112": "Construcción",
+  "TECN!L112": 1,
+  "TECN!N112": 41.6,
+  "TECN!B113": "Construcción",
+  "TECN!L113": 3,
+  "TECN!N113": 29.4,
+  "TECN!B114": "Construcción",
+  "TECN!L114": 1,
+  "TECN!N114": 24.8,
+  "TECN!B116": "Construcción",
+  "TECN!L116": 1,
+  "TECN!N116": 78.5,
+  "TECN!B118": "Construcción",
+  "TECN!L118": 3,
+  "TECN!N118": 31.9,
+  "TECN!B124": "Adquisición",
+  "TECN!L124": 7,
+  "TECN!B131": "Adquisición",
+  "TECN!L131": 36,
+  "TECN!B132": "Adquisición",
+  "TECN!L132": 8,
+  "TECN!B138": "Implementación de capacidades",
+  "TECN!L138": 6,
+  "COS1!N11": 3360,
+  "COS1!N12": 1720,
+  "COS1!N13": 890,
+  "COS1!N14": 3580,
+  "COS1!N15": 3740,
+  "COS1!N17": 530,
+  "COS1!N19": 2980,
+  "COS1!M32": 41300,
+  "COS1!M33": 11600,
+  "COS1!M40": 27400,
+  "COS1!J47": {
+   "~": "und"
+  },
+  "COS1!L47": 32,
+  "COS1!M47": 1450,
+  "COS1!N47": 46400,
+  "COS1!J59": {
+   "~": "kg"
+  },
+  "COS1!L59": 1260,
+  "COS1!M59": 9.8,
+  "COS1!N59": 12348.0,
+  "COS1!J60": {
+   "~": "ml"
+  },
+  "COS1!L60": 14,
+  "COS1!M60": 760,
+  "COS1!N60": 10640,
+  "COS1!J49": {
+   "~": "ml"
+  },
+  "COS1!L49": 96,
+  "COS1!M49": 118,
+  "COS1!N49": 11328,
+  "COS1!E70": 36000,
+  "COS1!E71": 58000,
+  "COS1!E72": 47500,
+  "COS1!E73": 14000,
+  "COS1!E74": 93600,
+  "COS2!N11": 3490,
+  "COS2!N12": 1810,
+  "COS2!N13": 890,
+  "COS2!N14": 3690,
+  "COS2!N15": 3820,
+  "COS2!N17": 530,
+  "COS2!N19": 3060,
+  "COS2!M25": 29850,
+  "COS2!M32": 41300,
+  "COS2!M33": 11600,
+  "COS2!M40": 27400,
+  "COS2!J47": {
+   "~": "und"
+  },
+  "COS2!L47": 32,
+  "COS2!M47": 1690,
+  "COS2!N47": 54080,
+  "COS2!J59": {
+   "~": "kg"
+  },
+  "COS2!L59": 1980,
+  "COS2!M59": 9.8,
+  "COS2!N59": 19404.0,
+  "COS2!J60": {
+   "~": "ml"
+  },
+  "COS2!L60": 14,
+  "COS2!M60": 760,
+  "COS2!N60": 10640,
+  "COS2!J49": {
+   "~": "ml"
+  },
+  "COS2!L49": 96,
+  "COS2!M49": 118,
+  "COS2!N49": 11328,
+  "COS2!E70": 36000,
+  "COS2!E71": 61000,
+  "COS2!E72": 49000,
+  "COS2!E73": 14000,
+  "COS2!E74": 97800,
+  "COS1!M135": 154988.6,
+  "COS1!N135": 271230.05,
+  "COS1!O135": 232482.9,
+  "COS1!P135": 116241.45,
+  "COS1!P137": 29850,
+  "COS1!O139": 26450.0,
+  "COS1!P139": 26450.0,
+  "COS1!N141": 8220.0,
+  "COS1!O141": 8220.0,
+  "COS1!P141": 10960.0,
+  "COS1!M143": 32286.4,
+  "COS1!N143": 32286.4,
+  "COS1!O143": 16143.2,
+  "COS1!D148": 3600.0,
+  "COS1!E148": 3600.0,
+  "COS1!F148": 3600.0,
+  "COS1!G148": 3600.0,
+  "COS1!H148": 5400.0,
+  "COS1!I148": 5400.0,
+  "COS1!J148": 5400.0,
+  "COS1!K148": 5400.0,
+  "COS1!E149": 29000.0,
+  "COS1!F149": 29000.0,
+  "COS1!H150": 11875.0,
+  "COS1!I150": 11875.0,
+  "COS1!J150": 11875.0,
+  "COS1!K150": 11875.0,
+  "COS1!K151": 14000,
+  "COS1!H152": 28080.0,
+  "COS1!I152": 28080.0,
+  "COS1!J152": 18720.0,
+  "COS1!K152": 18720.0,
+  "COS2!M135": 159824.6,
+  "COS2!N135": 279693.05,
+  "COS2!O135": 239736.9,
+  "COS2!P135": 119868.45,
+  "COS2!P137": 29850,
+  "COS2!O139": 26450.0,
+  "COS2!P139": 26450.0,
+  "COS2!N141": 8220.0,
+  "COS2!O141": 8220.0,
+  "COS2!P141": 10960.0,
+  "COS2!M143": 38180.8,
+  "COS2!N143": 38180.8,
+  "COS2!O143": 19090.4,
+  "COS2!D148": 3600.0,
+  "COS2!E148": 3600.0,
+  "COS2!F148": 3600.0,
+  "COS2!G148": 3600.0,
+  "COS2!H148": 5400.0,
+  "COS2!I148": 5400.0,
+  "COS2!J148": 5400.0,
+  "COS2!K148": 5400.0,
+  "COS2!E149": 30500.0,
+  "COS2!F149": 30500.0,
+  "COS2!H150": 12250.0,
+  "COS2!I150": 12250.0,
+  "COS2!J150": 12250.0,
+  "COS2!K150": 12250.0,
+  "COS2!K151": 14000,
+  "COS2!H152": 29340.0,
+  "COS2!I152": 29340.0,
+  "COS2!J152": 19560.0,
+  "COS2!K152": 19560.0,
+  "COS1!L156": 19850,
+  "GEST!B10": {
+   "~": "Selección de"
+  },
+  "GEST!F10": "09/03/2026",
+  "GEST!G10": "12/06/2026",
+  "GEST!H10": {
+   "~": "Comité especial"
+  },
+  "GEST!J10": "X",
+  "GEST!K10": "X",
+  "GEST!B11": {
+   "~": "Elaboración del"
+  },
+  "GEST!F11": "15/06/2026",
+  "GEST!G11": "16/10/2026",
+  "GEST!H11": {
+   "~": "Empresa financista"
+  },
+  "GEST!K11": "X",
+  "GEST!L11": "X",
+  "GEST!B12": {
+   "~": "Aprobación del"
+  },
+  "GEST!F12": "19/10/2026",
+  "GEST!G12": "13/11/2026",
+  "GEST!H12": {
+   "~": "Gerencia Regional"
+  },
+  "GEST!L12": "X",
+  "GEST!B20": {
+   "~": "Selección de"
+  },
+  "GEST!F20": "16/11/2026",
+  "GEST!G20": "12/02/2027",
+  "GEST!H20": {
+   "~": "Comité especial"
+  },
+  "GEST!L20": "X",
+  "GEST!M20": "X",
+  "GEST!B21": {
+   "~": "Supervisión de"
+  },
+  "GEST!F21": "15/02/2027",
+  "GEST!G21": "17/12/2027",
+  "GEST!H21": {
+   "~": "Entidad privada"
+  },
+  "GEST!M21": "X",
+  "GEST!N21": "X",
+  "GEST!O21": "X",
+  "GEST!P21": "X",
+  "GEST!Q21": "X",
+  "GEST!B30": {
+   "~": "Pilotes y"
+  },
+  "GEST!F30": "15/02/2027",
+  "GEST!G30": "30/07/2027",
+  "GEST!H30": {
+   "~": "Empresa financista"
+  },
+  "GEST!M30": "X",
+  "GEST!N30": "X",
+  "GEST!O30": "X",
+  "GEST!B31": {
+   "~": "Acabados y"
+  },
+  "GEST!F31": "02/08/2027",
+  "GEST!G31": "12/11/2027",
+  "GEST!H31": {
+   "~": "Empresa financista"
+  },
+  "GEST!O31": "X",
+  "GEST!P31": "X",
+  "GEST!B32": {
+   "~": "Equipamiento y"
+  },
+  "GEST!F32": "04/10/2027",
+  "GEST!G32": "03/12/2027",
+  "GEST!H32": {
+   "~": "Empresa financista"
+  },
+  "GEST!P32": "X",
+  "GEST!Q32": "X",
+  "GEST!B33": {
+   "~": "Talleres interculturales"
+  },
+  "GEST!F33": "01/06/2027",
+  "GEST!G33": "30/11/2027",
+  "GEST!H33": {
+   "~": "PNCM Ucayali"
+  },
+  "GEST!O33": "X",
+  "GEST!P33": "X",
+  "GEST!Q33": "X",
+  "GEST!G51": "X",
+  "GEST!H51": {
+   "~": "Transferencia aprobada, inscripción"
+  },
+  "GEST!G52": "X",
+  "GEST!H52": {
+   "~": "Factibilidad de Emapacop"
+  },
+  "GEST!G53": "X",
+  "GEST!H53": {
+   "~": "Solicitado a la"
+  },
+  "GEST!G54": "X",
+  "GEST!H54": {
+   "~": "La gestiona la"
+  },
+  "SOST!G8": {
+   "~": "La Unidad Territorial"
+  },
+  "SOST!M8": {
+   "~": "Oficio 230-2025-MIDIS/PNCM-UTUC"
+  },
+  "SOST!G9": {
+   "~": "El presupuesto de"
+  },
+  "SOST!M9": {
+   "~": "Memorando 611-2025-MIDIS/PNCM-UPPM"
+  },
+  "SOST!G10": {
+   "~": "Acuerdo de consejo"
+  },
+  "SOST!M10": {
+   "~": "Acuerdo 118-2021-GRU-CR"
+  },
+  "SOST!J17": 0.3,
+  "SOST!K17": 0.8,
+  "SOST!J18": 0.5,
+  "SOST!K18": 0.2,
+  "SOST!J19": 0.3,
+  "SOST!K19": 0.2,
+  "SOST!J20": 0.3,
+  "SOST!K20": 0.4,
+  "SOST!J22": 0.7,
+  "SOST!K22": 0.8,
+  "SOST!J23": 0.1,
+  "SOST!K23": 0.1,
+  "SOST!J24": 0.5,
+  "SOST!K24": 0.1,
+  "AMBI!B9": {
+   "~": "Turbidez de la"
+  },
+  "AMBI!F9": {
+   "~": "Barreras de sedimento"
+  },
+  "AMBI!I9": 5400,
+  "AMBI!B10": {
+   "~": "Ruido cerca de"
+  },
+  "AMBI!F10": {
+   "~": "Trabajo solo de"
+  },
+  "AMBI!I10": 900,
+  "AMBI!B11": {
+   "~": "Residuos de madera"
+  },
+  "AMBI!F11": {
+   "~": "Quema controlada autorizada"
+  },
+  "AMBI!I11": 2100,
+  "AMBI!B13": {
+   "~": "Aguas grises de"
+  },
+  "AMBI!F13": {
+   "~": "Trampa de grasa"
+  },
+  "AMBI!I13": 780,
+  "AMBI!B14": {
+   "~": "Residuos orgánicos"
+  },
+  "AMBI!F14": {
+   "~": "Compostera del comité"
+  },
+  "AMBI!I14": 350,
+  "MML!H9": 80,
+  "MML!H11": 95,
+  "CONC!B6": "*",
+  "ANEX!P7": "Sí",
+  "ANEX!P8": "Sí",
+  "ANEX!P9": "Sí",
+  "ANEX!P10": "Sí",
+  "ANEX!P11": "Sí",
+  "ANEX!P12": "Sí",
+  "ANEX!P13": "Sí",
+  "ANEX!P14": "No",
+  "GEST!B44": "Administración indirecta – Ley 29230 (Obras por Impuestos)",
+  "GEST!B64": "Donaciones y transferencias"
+ },
+ "conflictos": {
+  "COS1!M25": [
+   29850,
+   31200
+  ]
+ },
+ "vacias": [
+  "TERR!C8",
+  "TERR!S8",
+  "TERR!C9",
+  "TERR!S9",
+  "TERR!C22",
+  "TERR!S22",
+  "TECN!H100",
+  "PROB!G42",
+  "PROB!G43",
+  "TERR!H67",
+  "TERR!P67",
+  "TERR!H69",
+  "TERR!P69",
+  "TERR!H70",
+  "TERR!P70",
+  "TERR!H73",
+  "TERR!P73",
+  "TERR!H75",
+  "TERR!P75",
+  "TERR!H76",
+  "TERR!P76",
+  "TERR!H77",
+  "TERR!P77",
+  "TERR!H80",
+  "TERR!P80",
+  "UP!G129",
+  "UP!H129",
+  "UP!I129",
+  "UP!G131",
+  "UP!H131",
+  "UP!I131",
+  "UP!G132",
+  "UP!H132",
+  "UP!I132",
+  "UP!G134",
+  "UP!H134",
+  "UP!I134",
+  "UP!G135",
+  "UP!H135",
+  "UP!I135",
+  "UP!G136",
+  "UP!H136",
+  "UP!I136",
+  "UP!G137",
+  "UP!H137",
+  "UP!I137",
+  "UP!G138",
+  "UP!H138",
+  "UP!I138",
+  "UP!G139",
+  "UP!H139",
+  "UP!I139",
+  "UP!G142",
+  "UP!H142",
+  "UP!I142",
+  "UP!G143",
+  "UP!H143",
+  "UP!I143",
+  "TECN!G77",
+  "TECN!G79",
+  "TECN!G80",
+  "TECN!G82",
+  "TECN!G83",
+  "TECN!G84",
+  "TECN!G85",
+  "TECN!G86",
+  "TECN!G87",
+  "TECN!G90",
+  "TECN!G91",
+  "UP!G48",
+  "UP!I48",
+  "UP!J48",
+  "BREC!H39",
+  "BREC!J39",
+  "BREC!H40",
+  "BREC!J40",
+  "INVO!B43",
+  "INVO!D43",
+  "INVO!E43",
+  "INVO!H43",
+  "INVO!K43",
+  "INVO!N43",
+  "INVO!B44",
+  "INVO!D44",
+  "INVO!E44",
+  "INVO!H44",
+  "INVO!K44",
+  "INVO!N44",
+  "UP!F100",
+  "UP!G100",
+  "UP!F102",
+  "UP!G102",
+  "UP!F103",
+  "UP!G103",
+  "UP!F104",
+  "UP!G104",
+  "UP!F111",
+  "UP!G111",
+  "UP!F113",
+  "UP!G113",
+  "COS1!N112",
+  "COS1!O112",
+  "COS1!N114",
+  "COS1!O114",
+  "COS2!N112",
+  "COS2!O112",
+  "COS2!N114",
+  "COS2!O114",
+  "COS1!F86",
+  "COS1!G86",
+  "COS1!H86",
+  "COS1!I86",
+  "COS1!K86",
+  "COS1!L86",
+  "COS1!M86",
+  "COS1!N86",
+  "COS1!O86",
+  "COS1!F87",
+  "COS1!G87",
+  "COS1!H87",
+  "COS1!I87",
+  "COS1!J87",
+  "COS1!L87",
+  "COS1!M87",
+  "COS1!N87",
+  "COS1!O87",
+  "COS1!F88",
+  "COS1!G88",
+  "COS1!H88",
+  "COS1!J88",
+  "COS1!K88",
+  "COS1!L88",
+  "COS1!N88",
+  "COS1!O88",
+  "COS1!B89",
+  "COS1!E89",
+  "COS2!F86",
+  "COS2!G86",
+  "COS2!H86",
+  "COS2!I86",
+  "COS2!K86",
+  "COS2!L86",
+  "COS2!M86",
+  "COS2!N86",
+  "COS2!O86",
+  "COS2!F87",
+  "COS2!G87",
+  "COS2!H87",
+  "COS2!I87",
+  "COS2!J87",
+  "COS2!K87",
+  "COS2!M87",
+  "COS2!N87",
+  "COS2!O87",
+  "COS2!B88",
+  "COS2!E88",
+  "TECN!B115",
+  "TECN!N115",
+  "TECN!B117",
+  "TECN!N117",
+  "COS1!N16",
+  "COS1!N18",
+  "COS1!L48",
+  "COS1!M48",
+  "COS1!N48",
+  "COS1!L50",
+  "COS1!M50",
+  "COS1!N50",
+  "COS1!L51",
+  "COS1!M51",
+  "COS1!N51",
+  "COS1!L52",
+  "COS1!M52",
+  "COS1!N52",
+  "COS1!L53",
+  "COS1!M53",
+  "COS1!N53",
+  "COS1!L54",
+  "COS1!M54",
+  "COS1!N54",
+  "COS1!L55",
+  "COS1!M55",
+  "COS1!N55",
+  "COS1!L56",
+  "COS1!M56",
+  "COS1!N56",
+  "COS1!L57",
+  "COS1!M57",
+  "COS1!N57",
+  "COS1!L58",
+  "COS1!M58",
+  "COS1!N58",
+  "COS1!L61",
+  "COS1!M61",
+  "COS1!N61",
+  "COS1!L62",
+  "COS1!M62",
+  "COS1!N62",
+  "COS2!N16",
+  "COS2!N18",
+  "COS2!L48",
+  "COS2!M48",
+  "COS2!N48",
+  "COS2!L50",
+  "COS2!M50",
+  "COS2!N50",
+  "COS2!L51",
+  "COS2!M51",
+  "COS2!N51",
+  "COS2!L52",
+  "COS2!M52",
+  "COS2!N52",
+  "COS2!L53",
+  "COS2!M53",
+  "COS2!N53",
+  "COS2!L54",
+  "COS2!M54",
+  "COS2!N54",
+  "COS2!L55",
+  "COS2!M55",
+  "COS2!N55",
+  "COS2!L56",
+  "COS2!M56",
+  "COS2!N56",
+  "COS2!L57",
+  "COS2!M57",
+  "COS2!N57",
+  "COS2!L58",
+  "COS2!M58",
+  "COS2!N58",
+  "COS2!L61",
+  "COS2!M61",
+  "COS2!N61",
+  "COS2!L62",
+  "COS2!M62",
+  "COS2!N62",
+  "COS1!I135",
+  "COS1!J135",
+  "COS1!K135",
+  "COS1!L135",
+  "COS1!I137",
+  "COS1!J137",
+  "COS1!K137",
+  "COS1!L137",
+  "COS1!M137",
+  "COS1!N137",
+  "COS1!O137",
+  "COS1!I139",
+  "COS1!J139",
+  "COS1!K139",
+  "COS1!L139",
+  "COS1!M139",
+  "COS1!N139",
+  "COS1!I141",
+  "COS1!J141",
+  "COS1!K141",
+  "COS1!L141",
+  "COS1!M141",
+  "COS1!I143",
+  "COS1!J143",
+  "COS1!K143",
+  "COS1!L143",
+  "COS1!P143",
+  "COS1!D149",
+  "COS1!G149",
+  "COS1!H149",
+  "COS1!I149",
+  "COS1!J149",
+  "COS1!K149",
+  "COS1!D150",
+  "COS1!E150",
+  "COS1!F150",
+  "COS1!G150",
+  "COS1!D151",
+  "COS1!E151",
+  "COS1!F151",
+  "COS1!G151",
+  "COS1!H151",
+  "COS1!I151",
+  "COS1!J151",
+  "COS1!D152",
+  "COS1!E152",
+  "COS1!F152",
+  "COS1!G152",
+  "COS2!I135",
+  "COS2!J135",
+  "COS2!K135",
+  "COS2!L135",
+  "COS2!I137",
+  "COS2!J137",
+  "COS2!K137",
+  "COS2!L137",
+  "COS2!M137",
+  "COS2!N137",
+  "COS2!O137",
+  "COS2!I139",
+  "COS2!J139",
+  "COS2!K139",
+  "COS2!L139",
+  "COS2!M139",
+  "COS2!N139",
+  "COS2!I141",
+  "COS2!J141",
+  "COS2!K141",
+  "COS2!L141",
+  "COS2!M141",
+  "COS2!I143",
+  "COS2!J143",
+  "COS2!K143",
+  "COS2!L143",
+  "COS2!P143",
+  "COS2!D149",
+  "COS2!G149",
+  "COS2!H149",
+  "COS2!I149",
+  "COS2!J149",
+  "COS2!K149",
+  "COS2!D150",
+  "COS2!E150",
+  "COS2!F150",
+  "COS2!G150",
+  "COS2!D151",
+  "COS2!E151",
+  "COS2!F151",
+  "COS2!G151",
+  "COS2!H151",
+  "COS2!I151",
+  "COS2!J151",
+  "COS2!D152",
+  "COS2!E152",
+  "COS2!F152",
+  "COS2!G152",
+  "GEST!L10",
+  "GEST!M10",
+  "GEST!N10",
+  "GEST!O10",
+  "GEST!P10",
+  "GEST!Q10",
+  "GEST!J11",
+  "GEST!M11",
+  "GEST!N11",
+  "GEST!O11",
+  "GEST!P11",
+  "GEST!Q11",
+  "GEST!J12",
+  "GEST!K12",
+  "GEST!M12",
+  "GEST!N12",
+  "GEST!O12",
+  "GEST!P12",
+  "GEST!Q12",
+  "GEST!B13",
+  "GEST!F13",
+  "GEST!G13",
+  "GEST!H13",
+  "GEST!J20",
+  "GEST!K20",
+  "GEST!N20",
+  "GEST!O20",
+  "GEST!P20",
+  "GEST!Q20",
+  "GEST!J21",
+  "GEST!K21",
+  "GEST!L21",
+  "GEST!B22",
+  "GEST!F22",
+  "GEST!G22",
+  "GEST!H22",
+  "GEST!J30",
+  "GEST!K30",
+  "GEST!L30",
+  "GEST!P30",
+  "GEST!Q30",
+  "GEST!J31",
+  "GEST!K31",
+  "GEST!L31",
+  "GEST!M31",
+  "GEST!N31",
+  "GEST!Q31",
+  "GEST!J32",
+  "GEST!K32",
+  "GEST!L32",
+  "GEST!M32",
+  "GEST!N32",
+  "GEST!O32",
+  "GEST!J33",
+  "GEST!K33",
+  "GEST!L33",
+  "GEST!M33",
+  "GEST!N33",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "SOST!J21",
+  "SOST!K21",
+  "AMBI!B15",
+  "AMBI!F15",
+  "AMBI!I15"
+ ],
+ "prohibidos": {
+  "TECN!N113": [
+   28.2
+  ],
+  "TERR!B42": [
+   154
+  ]
+ },
+ "controles": {
+  "oym-sin": 54000,
+  "oym-con": 128380,
+  "inversion-total": 1214909.0,
+  "costo-directo": 965809.0,
+  "costos-indirectos": 249100,
+  "inversion-total-alt2": 1262525.0,
+  "costo-directo-alt2": 1004725.0,
+  "vac": 1402752.16,
+  "costo-beneficiario": 3188.07,
+  "vac-alt2": 1467053.65,
+  "costo-beneficiario-alt2": 3334.21
+ },
+ "final": {},
+ "hojas": {
+  "TERR": "Territorio",
+  "UP": "Unidad Productora",
+  "INVO": "Involucrados",
+  "PROB": "Problema-Objetivo",
+  "HORI": "Horizonte",
+  "BREC": "Brecha",
+  "TECN": "Análisis Técnico",
+  "COS1": "CostosAlt1",
+  "COS2": "CostosAlt2",
+  "COS3": "CostosAlt3",
+  "SOC1": "Evaluación Social Alt1",
+  "SOC2": "Evaluación Social Alt2",
+  "SOC3": "Evaluación Social Alt3",
+  "SOST": "Sostenibilidad",
+  "GEST": "Gestión",
+  "AMBI": "Impacto ambiental",
+  "MML": "Marco Lógico",
+  "CONC": "Conclusiones",
+  "ANEX": "Anexos"
+ }
+}

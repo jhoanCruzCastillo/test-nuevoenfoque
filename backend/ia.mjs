@@ -34,6 +34,7 @@ const MAX_SALIDA = 16_000; // tokens de respuesta (la extracción de muchos camp
 const AJUSTES_CLAUDE = {
   maxSalida: 64_000, // un Excel grande no cabe en MAX_SALIDA: la respuesta se cortaba y se perdían tablas enteras
   camposPorParte: 60, // con 120 devolvía a medias las partes con muchos datos (no corta cuadros: ver Esquema.partes)
+  releerVacias: true, // a veces se salta un numeral que el documento sí trae (el marco lógico, las conclusiones)
   esfuerzo: 'medium', // con 'low' se saltaba cuadros enteros (IA_ESFUERZO_EXTRACCION lo cambia)
   reglas: [
     'La "cita" es la línea o fila del documento donde está escrito el valor, y tiene que contenerlo junto con el rótulo de su fila. No cites el título del cuadro, el encabezado ni una frase general. Si un mismo valor va en varias celdas, repite la cita de su fila en cada una.',

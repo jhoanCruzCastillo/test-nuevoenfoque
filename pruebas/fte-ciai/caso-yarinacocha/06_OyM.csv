@@ -1,0 +1,81 @@
+﻿Operación, mantenimiento y reposición
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE CUIDADO DIURNO EN CIAI (no es un documento oficial)
+
+O&M actual
+
+Personal sin proyecto
+Actor;N.° de personas;Estipendio mensual (S/);Meses;Costo anual por persona (S/)
+Madre cuidadora;3;600;12;7 200
+Madre guía;1;660;12;7 920
+Guía de familia;1;550;12;6 600
+Socia de cocina;2;430;12;5 160
+Repartidor;1;250;12;3 000
+
+Servicios y mantenimiento sin proyecto
+Concepto;Cantidad;Costo anual (S/)
+Energía eléctrica;1;1 260
+Seguridad;1;2 400
+Mantenimiento;1;900
+
+Costo anual total de operación y mantenimiento sin proyecto: S/ 54 000.
+
+Prácticas de operación. Las cuidadoras rotan cada semana entre salas y registran la asistencia en una aplicación del programa.
+
+"Mantenimiento y servicios. Se cambia la cobertura de palma cada dos años con aporte de las familias; el agua se compra en bidones."
+
+O&M alternativa 1
+
+Personal con (alternativa 1) proyecto
+Actor;N.° de personas;Estipendio mensual (S/);Meses;Costo anual por persona (S/)
+Madre cuidadora;5;600;12;7 200
+Madre guía;1;660;12;7 920
+Guía de familia;1;550;12;6 600
+Socia de cocina;2;430;12;5 160
+Repartidor;1;250;12;3 000
+Apoyo de limpieza y vigilancia;1;375;12;4 500
+Especialista integral;1;3 200;12;38 400
+
+Servicios y mantenimiento con (alternativa 1) proyecto
+Concepto;Cantidad;Costo anual (S/)
+Agua y alcantarillado;1;1 980
+Energía eléctrica;1;3 840
+Internet;1;1 320
+Seguridad;1;4 800
+Mantenimiento;1;9 700
+
+Costo anual total de operación y mantenimiento con (alternativa 1) proyecto: S/ 128 380.
+
+O&M alternativa 2
+
+Personal con (alternativa 2) proyecto
+Actor;N.° de personas;Estipendio mensual (S/);Meses;Costo anual por persona (S/)
+Madre cuidadora;5;600;12;7 200
+Madre guía;1;660;12;7 920
+Guía de familia;1;550;12;6 600
+Socia de cocina;2;430;12;5 160
+Repartidor;1;250;12;3 000
+Apoyo de limpieza y vigilancia;1;375;12;4 500
+Especialista integral;1;3 200;12;38 400
+
+Servicios y mantenimiento con (alternativa 2) proyecto
+Concepto;Cantidad;Costo anual (S/)
+Agua y alcantarillado;1;1 980
+Energía eléctrica;1;4 260
+Internet;1;1 320
+Seguridad;1;4 800
+Mantenimiento;1;15 400
+
+Costo anual total de operación y mantenimiento con (alternativa 2) proyecto: S/ 134 500.
+
+Reposición de activos durante la operación
+
+Reposición, alternativa 1 (S/)
+Activo;Unidad;Cantidad;Año 4;Año 5;Año 6;Año 8
+Congeladora;und;1;;4 600;;
+Mobiliario de sala;glb;1;;;20 650;
+Persianas;und;18;5 400;;;5 400
+
+Reposición, alternativa 2 (S/)
+Activo;Unidad;Cantidad;Año 5;Año 7
+Congeladora;und;1;4 600;
+Planchas de fibrocemento;m2;240;;16 800
