@@ -297,6 +297,8 @@ const soloNombres = (t) =>
   clave(t)
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\b(?:distrito|provincia|departamento|region|de|del)\b/g, ' ')
+    .replace(/\bnasca\b/g, 'nazca') // el catálogo del INEI y los documentos los escriben distinto
+    .replace(/\becharati\b/g, 'echarate')
     .replace(/\s+/g, ' ')
     .trim();
 

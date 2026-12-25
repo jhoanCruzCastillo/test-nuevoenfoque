@@ -153,6 +153,30 @@
       ]
     },
     {
+      "id": "mef-formato-6a",
+      "titulo": "Formato N° 06-A: Ficha Técnica General Simplificada",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "archivo": "fuentes/mef/Formato06A_directiva001_2019EF6301.xlsm",
+      "uso": "El formato oficial (versión 1.0, enero de 2019). La plataforma usa una ficha en blanco preparada a partir de él (plantillas/ftg-6a/preparar_base.py), con sus cuadros ampliados y sin macros.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mef-directiva-001-2019",
+      "titulo": "Directiva General del Sistema Nacional de Programación Multianual y Gestión de Inversiones",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01, con las modificaciones de las R.D. N° 006-2020-EF/63.01 y N° 008-2020-EF/63.01",
+      "archivo": "fuentes/mef/Directiva_001-2019-EF-63.01.pdf",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/1893442/directiva001_2019EF6301.pdf.pdf",
+      "texto": "texto/Directiva_001-2019-EF-63.01.txt",
+      "uso": "Niveles de documentos técnicos y sus topes en UIT (art. 22), contenido mínimo de las fichas (art. 23) y reglas de la formulación y evaluación (art. 24).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
       "id": "guia-ex-ante",
       "titulo": "Guía general para la identificación, formulación y evaluación de proyectos de inversión",
       "emisor": "MEF – DGPMI",

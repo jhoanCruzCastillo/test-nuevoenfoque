@@ -1,0 +1,950 @@
+{
+ "plantilla": "ftg-6a",
+ "caso": "Central de videovigilancia de Yarinacocha (selva)",
+ "celdas": {
+  "R9": "Gobierno Regional",
+  "R11": {
+   "~": "Gobierno Regional de Ucayali"
+  },
+  "R13": {
+   "~": "Subgerencia de Formulación de Inversiones"
+  },
+  "R15": {
+   "~": "Ing. Dévora Pacaya Ruiz"
+  },
+  "G21": {
+   "~": "Orden Público y Seguridad"
+  },
+  "G23": {
+   "~": "Orden interno"
+  },
+  "G25": {
+   "~": "Seguridad vecinal y comunal"
+  },
+  "G27": {
+   "~": "Interior"
+  },
+  "G29": {
+   "~": "Seguridad ciudadana regional y local"
+  },
+  "B36": "Creación",
+  "J36": {
+   "~": "servicio de seguridad ciudadana mediante"
+  },
+  "Q36": {
+   "~": "distrito de Yarinacocha"
+  },
+  "M43": {
+   "~": "Servicio de seguridad ciudadana"
+  },
+  "M52": 5475,
+  "B47": {
+   "~": "Porcentaje de unidades de serenazgo"
+  },
+  "M47": "Porcentaje",
+  "Q47": {
+   "~": "Departamento de"
+  },
+  "U47": 2025,
+  "Y47": 93.3,
+  "AREA!C10": "Ucayali",
+  "AREA!G10": "Coronel Portillo",
+  "AREA!K10": "Yarinacocha",
+  "AREA!O10": "Puerto Callao",
+  "AREA!S10": "250105",
+  "AREA!C11": "Ucayali",
+  "AREA!G11": "Coronel Portillo",
+  "AREA!K11": "Yarinacocha",
+  "AREA!O11": "San José de Yarinacocha",
+  "AREA!S11": "250105",
+  "AREA!C25": "Ucayali",
+  "AREA!G25": "Coronel Portillo",
+  "AREA!K25": "Yarinacocha",
+  "AREA!O25": "Puerto Callao",
+  "AREA!S25": "250105",
+  "AREA!C26": "Ucayali",
+  "AREA!G26": "Coronel Portillo",
+  "AREA!K26": "Yarinacocha",
+  "AREA!O26": "San José de Yarinacocha",
+  "AREA!S26": "250105",
+  "UP!F5": {
+   "~": "Central de videovigilancia de"
+  },
+  "UP!C14": "Ucayali",
+  "UP!F14": "Coronel Portillo",
+  "UP!I14": "Yarinacocha",
+  "UP!L14": "Puerto Callao",
+  "UP!O14": {
+   "~": "-8.3519"
+  },
+  "UP!B24": {
+   "~": "dos motocicletas"
+  },
+  "AREA!T41": {
+   "~": "los puntos rojos son las cámaras"
+  },
+  "AREA!G42": {
+   "~": "Mapa del delito de"
+  },
+  "PROB!B7": {
+   "~": "Población de Yarinacocha con limitado"
+  },
+  "PROB!F7": {
+   "~": "Tasa de victimización"
+  },
+  "PROB!J7": {
+   "~": "Personas de 15 años"
+  },
+  "PROB!M7": "Porcentaje",
+  "PROB!N7": 34.7,
+  "PROB!B11": {
+   "~": "Limitada capacidad de vigilancia y"
+  },
+  "PROB!F11": {
+   "~": "Dos motocicletas para 103 000"
+  },
+  "PROB!J11": {
+   "~": "Inexistencia de una central de"
+  },
+  "PROB!J12": {
+   "~": "Insuficientes vehículos de patrullaje"
+  },
+  "PROB!J13": {
+   "~": "Falta de equipos de comunicación"
+  },
+  "PROB!B14": {
+   "~": "Escasa organización vecinal"
+  },
+  "PROB!F14": {
+   "~": "Solo 6 de 41 juntas"
+  },
+  "PROB!J14": {
+   "~": "Desconocimiento de los protocolos de"
+  },
+  "PROB!B29": {
+   "~": "Incremento de los delitos contra"
+  },
+  "PROB!F29": {
+   "~": "Las denuncias pasaron de 812"
+  },
+  "PROB!J29": {
+   "~": "Reducción de la actividad comercial"
+  },
+  "PROB!B45": {
+   "~": "Población de Yarinacocha con adecuado"
+  },
+  "PROB!C52": {
+   "~": "Adecuada capacidad de vigilancia y"
+  },
+  "PROB!G52": {
+   "~": "Construcción de la central de"
+  },
+  "PROB!G53": {
+   "~": "Adquisición de vehículos y equipos"
+  },
+  "PROB!C62": {
+   "~": "Adecuada organización vecinal"
+  },
+  "PROB!G62": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "PROB!B84": {
+   "~": "Disminución de los delitos contra"
+  },
+  "PROB!F84": {
+   "~": "Aumento de la actividad comercial"
+  },
+  "PROB!B99": {
+   "~": "Construcción de una central elevada"
+  },
+  "HORI!H7": 1.5,
+  "HORI!H10": 10,
+  "BREC!B9": {
+   "~": "El servicio detecta por cámaras"
+  },
+  "BREC!B15": {
+   "~": "Vigilancia y patrullaje"
+  },
+  "BREC!C15": {
+   "~": "Intervenciones de serenazgo"
+  },
+  "BREC!E15": "Intervenciones/año",
+  "BREC!F15": 6570,
+  "BREC!G15": 6688,
+  "BREC!H15": 6809,
+  "BREC!I15": 6931,
+  "BREC!J15": 7056,
+  "BREC!K15": 7183,
+  "BREC!L15": 7312,
+  "BREC!M15": 7444,
+  "BREC!N15": 7578,
+  "BREC!O15": 7714,
+  "BREC!B23": {
+   "~": "Se proyecta con la tasa"
+  },
+  "BREC!B29": {
+   "~": "Vigilancia y patrullaje"
+  },
+  "BREC!C29": {
+   "~": "Intervenciones de serenazgo"
+  },
+  "BREC!E29": "Intervenciones/año",
+  "BREC!F29": 1095,
+  "BREC!G29": 1095,
+  "BREC!H29": 1095,
+  "BREC!I29": 1095,
+  "BREC!J29": 1095,
+  "BREC!K29": 1095,
+  "BREC!L29": 1095,
+  "BREC!M29": 1095,
+  "BREC!N29": 1095,
+  "BREC!O29": 1095,
+  "BREC!B37": [
+   {
+    "~": "Se mantiene la capacidad de"
+   }
+  ],
+  "BREC!B43": {
+   "~": "Vigilancia y patrullaje"
+  },
+  "BREC!C43": {
+   "~": "Intervenciones de serenazgo"
+  },
+  "BREC!E43": "Intervenciones/año",
+  "BREC!F43": 5475,
+  "BREC!G43": 5593,
+  "BREC!H43": 5714,
+  "BREC!I43": 5836,
+  "BREC!J43": 5961,
+  "BREC!K43": 6088,
+  "BREC!L43": 6217,
+  "BREC!M43": 6349,
+  "BREC!N43": 6483,
+  "BREC!O43": 6619,
+  "TECN!B10": {
+   "~": "La central tendrá 12 puestos"
+  },
+  "TECN!B16": {
+   "~": "Se ubica en Puerto Callao"
+  },
+  "TECN!B22": {
+   "~": "Construcción sobre pilotes de concreto"
+  },
+  "COST!B10": {
+   "~": "Central de videovigilancia"
+  },
+  "COST!B21": {
+   "~": "Patrullaje integrado"
+  },
+  "COST!B28": {
+   "~": "Organización vecinal"
+  },
+  "COST!B11": {
+   "~": "Construcción de la central"
+  },
+  "COST!E11": {
+   "~": "Edificio"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Módulo",
+  "COST!J11": 1,
+  "COST!K11": "m2",
+  "COST!L11": 236,
+  "COST!N11": 687940,
+  "COST!M11": 2915,
+  "COST!B12": {
+   "~": "Instalación de cámaras de vigilancia"
+  },
+  "COST!E12": {
+   "~": "Cámaras"
+  },
+  "COST!G12": "Equipamiento",
+  "COST!I12": "Cámara",
+  "COST!J12": 48,
+  "COST!N12": 352800,
+  "COST!M12": 7350,
+  "COST!B13": {
+   "~": "Tendido de fibra óptica"
+  },
+  "COST!E13": {
+   "~": "Red de"
+  },
+  "COST!G13": "Infraestructura",
+  "COST!I13": "Red",
+  "COST!J13": 1,
+  "COST!K13": "km",
+  "COST!L13": 27.4,
+  "COST!N13": 597320.0,
+  "COST!M13": 21800,
+  "COST!B22": {
+   "~": "Adquisición de camionetas"
+  },
+  "COST!E22": {
+   "~": "Camionetas"
+  },
+  "COST!G22": "Vehículo",
+  "COST!I22": "Vehículo",
+  "COST!J22": 3,
+  "COST!N22": 445500,
+  "COST!B23": {
+   "~": "Adquisición de motocicletas"
+  },
+  "COST!E23": {
+   "~": "Motocicletas"
+  },
+  "COST!G23": "Vehículo",
+  "COST!I23": "Vehículo",
+  "COST!J23": 8,
+  "COST!N23": 143200,
+  "COST!B24": {
+   "~": "Adquisición de radios portátiles"
+  },
+  "COST!E24": {
+   "~": "Radios"
+  },
+  "COST!G24": "Equipamiento",
+  "COST!I24": "Equipo",
+  "COST!J24": 40,
+  "COST!N24": 79200,
+  "COST!B29": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Taller",
+  "COST!J29": 41,
+  "COST!N29": 51250,
+  "COST!M29": 1250,
+  "COST!E58": 72000,
+  "COST!E59": 81600,
+  "COST!E60": 96400,
+  "COST!E61": 24000,
+  "COST!G84": [
+   "noviembre de 2028",
+   {
+    "~": "noviembre de 2028"
+   },
+   {
+    "~": "11/2028"
+   },
+   {
+    "~": "noviembre 2028"
+   }
+  ],
+  "COST!G85": 10,
+  "COST!F91": 118600,
+  "COST!G91": 118600,
+  "COST!H91": 118600,
+  "COST!I91": 118600,
+  "COST!J91": 118600,
+  "COST!K91": 118600,
+  "COST!L91": 118600,
+  "COST!M91": 118600,
+  "COST!N91": 118600,
+  "COST!O91": 118600,
+  "COST!F92": 9400,
+  "COST!G92": 9400,
+  "COST!H92": 9400,
+  "COST!I92": 9400,
+  "COST!J92": 9400,
+  "COST!K92": 9400,
+  "COST!L92": 9400,
+  "COST!M92": 9400,
+  "COST!N92": 9400,
+  "COST!O92": 9400,
+  "COST!F93": 684300,
+  "COST!G93": 684300,
+  "COST!H93": 684300,
+  "COST!I93": 684300,
+  "COST!J93": 684300,
+  "COST!K93": 684300,
+  "COST!L93": 684300,
+  "COST!M93": 684300,
+  "COST!N93": 684300,
+  "COST!O93": 684300,
+  "COST!F94": 97200,
+  "COST!G94": 97200,
+  "COST!H94": 97200,
+  "COST!I94": 97200,
+  "COST!J94": 97200,
+  "COST!K94": 97200,
+  "COST!L94": 97200,
+  "COST!M94": 97200,
+  "COST!N94": 97200,
+  "COST!O94": 97200,
+  "COST!F102": [
+   "mayo de 2027",
+   {
+    "~": "mayo de 2027"
+   },
+   {
+    "~": "05/2027"
+   },
+   {
+    "~": "mayo 2027"
+   }
+  ],
+  "COST!F103": "Trimestres",
+  "COST!F104": 6,
+  "COST!J111": 98277.14,
+  "COST!K111": 294831.42,
+  "COST!L111": 294831.44,
+  "COST!M112": 352800,
+  "COST!L113": 447990,
+  "COST!M113": 149330,
+  "COST!M122": 445500,
+  "COST!M123": 143200,
+  "COST!M124": 79200,
+  "COST!L129": 12812.5,
+  "COST!M129": 38437.5,
+  "COST!D152": 12000,
+  "COST!E152": 12000,
+  "COST!F152": 12000,
+  "COST!G152": 12000,
+  "COST!H152": 12000,
+  "COST!I152": 12000,
+  "COST!D153": 54400,
+  "COST!E153": 27200,
+  "COST!E154": 9640,
+  "COST!F154": 28920,
+  "COST!G154": 28920,
+  "COST!H154": 28920,
+  "COST!I155": 24000,
+  "COST!K176": 33.71,
+  "COST!L176": 101.13,
+  "COST!M176": 101.16,
+  "COST!N177": 48,
+  "COST!M178": 20.55,
+  "COST!N178": 6.85,
+  "COST!N186": 3,
+  "COST!N187": 8,
+  "COST!N188": 40,
+  "COST!M192": 10,
+  "COST!N192": 31,
+  "EVAL!F12": 5963810.97,
+  "EVAL!F13": 888783.7,
+  "EVAL!F14": 1089.28,
+  "EVAL!F15": 57.68,
+  "COST!C167": "X",
+  "GEST!G52": "X",
+  "GEST!G62": "X",
+  "GEST!B68": {
+   "~": "El terreno está saneado e"
+  },
+  "GEST!F4": 1,
+  "GEST!G4": 6,
+  "GEST!F15": "01/06/2027",
+  "GEST!G15": "31/08/2027",
+  "GEST!H15": {
+   "~": "Empresa privada financista"
+  },
+  "GEST!F22": "01/10/2027",
+  "GEST!G22": "31/07/2028",
+  "GEST!H22": {
+   "~": "Entidad privada supervisora"
+  },
+  "GEST!B30": {
+   "~": "Construcción de la central"
+  },
+  "GEST!F30": "01/10/2027",
+  "GEST!G30": "28/04/2028",
+  "GEST!H30": {
+   "~": "Empresa privada financista"
+  },
+  "GEST!B31": {
+   "~": "Fibra óptica y cámaras"
+  },
+  "GEST!F31": "01/02/2028",
+  "GEST!G31": "31/07/2028",
+  "GEST!H31": {
+   "~": "Empresa privada financista"
+  },
+  "GEST!B32": {
+   "~": "Vehículos y radios"
+  },
+  "GEST!F32": "01/06/2028",
+  "GEST!G32": "31/07/2028",
+  "GEST!H32": {
+   "~": "Empresa privada financista"
+  },
+  "GEST!F40": "01/08/2028",
+  "GEST!G40": "15/08/2028",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "01/09/2028",
+  "GEST!G41": "16/10/2028",
+  "GEST!H41": {
+   "~": "Gerencia Regional de"
+  },
+  "GEST!F42": "17/10/2028",
+  "GEST!G42": "31/10/2028",
+  "GEST!H42": {
+   "~": "Gerencia Regional de"
+  },
+  "SOST!G7": {
+   "~": "Gerencia de Seguridad Ciudadana de"
+  },
+  "SOST!K7": {
+   "~": "Convenio interinstitucional 012-2026"
+  },
+  "SOST!G8": {
+   "~": "La municipalidad asumirá S/ 781"
+  },
+  "SOST!K8": {
+   "~": "Acuerdo de concejo"
+  },
+  "SOST!G9": {
+   "~": "Convenio con la Policía Nacional"
+  },
+  "SOST!K9": {
+   "~": "Convenio marco 2025"
+  },
+  "SOST!G10": {
+   "~": "La gerencia cuenta con 34"
+  },
+  "SOST!K10": {
+   "~": "Cuadro de personal"
+  },
+  "SOST!B18": {
+   "~": "Operacional"
+  },
+  "SOST!E18": {
+   "~": "Corte del fluido eléctrico"
+  },
+  "SOST!H18": "Alta",
+  "SOST!J18": "Mayor",
+  "SOST!L18": {
+   "~": "Grupo electrógeno y baterías"
+  },
+  "SOST!B19": {
+   "~": "Contexto de"
+  },
+  "SOST!E19": {
+   "~": "Tormentas que dañan la"
+  },
+  "SOST!H19": "Media",
+  "SOST!J19": "Moderado",
+  "SOST!L19": {
+   "~": "Cable autosoportado y cuadrilla"
+  },
+  "AMBI!B9": {
+   "~": "Retiro de vegetación"
+  },
+  "AMBI!F9": {
+   "~": "Reposición de 30 árboles"
+  },
+  "AMBI!B15": {
+   "~": "Residuos electrónicos"
+  },
+  "AMBI!F15": {
+   "~": "Entrega a un operador"
+  },
+  "AMBI!I15": 1500,
+  "CONC!B6": {
+   "~": "cierra 5 475 intervenciones"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "B48",
+  "M48",
+  "Q48",
+  "U48",
+  "Y48",
+  "B49",
+  "M49",
+  "Q49",
+  "U49",
+  "Y49",
+  "AREA!C12",
+  "AREA!G12",
+  "AREA!K12",
+  "AREA!O12",
+  "AREA!S12",
+  "AREA!C13",
+  "AREA!G13",
+  "AREA!K13",
+  "AREA!O13",
+  "AREA!S13",
+  "AREA!C27",
+  "AREA!G27",
+  "AREA!K27",
+  "AREA!O27",
+  "AREA!S27",
+  "AREA!C28",
+  "AREA!G28",
+  "AREA!K28",
+  "AREA!O28",
+  "AREA!S28",
+  "UP!J7",
+  "UP!C15",
+  "UP!F15",
+  "UP!I15",
+  "UP!L15",
+  "UP!O15",
+  "UP!C16",
+  "UP!F16",
+  "UP!I16",
+  "UP!L16",
+  "UP!O16",
+  "PROB!J15",
+  "PROB!J16",
+  "PROB!B17",
+  "PROB!F17",
+  "PROB!J17",
+  "PROB!B20",
+  "PROB!F20",
+  "PROB!J20",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J30",
+  "PROB!J31",
+  "PROB!B32",
+  "PROB!F32",
+  "PROB!J32",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!G54",
+  "PROB!G55",
+  "PROB!G63",
+  "PROB!G64",
+  "PROB!C68",
+  "PROB!G68",
+  "PROB!C72",
+  "PROB!G72",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B87",
+  "PROB!F87",
+  "PROB!B90",
+  "PROB!F90",
+  "PROB!B102",
+  "PROB!B105",
+  "HORI!J7",
+  "HORI!L7",
+  "HORI!J10",
+  "HORI!L10",
+  "BREC!B16",
+  "BREC!C16",
+  "BREC!E16",
+  "BREC!F16",
+  "BREC!G16",
+  "BREC!H16",
+  "BREC!I16",
+  "BREC!J16",
+  "BREC!K16",
+  "BREC!L16",
+  "BREC!M16",
+  "BREC!N16",
+  "BREC!O16",
+  "BREC!B17",
+  "BREC!C17",
+  "BREC!E17",
+  "BREC!F17",
+  "BREC!G17",
+  "BREC!H17",
+  "BREC!I17",
+  "BREC!J17",
+  "BREC!K17",
+  "BREC!L17",
+  "BREC!M17",
+  "BREC!N17",
+  "BREC!O17",
+  "BREC!B30",
+  "BREC!C30",
+  "BREC!E30",
+  "BREC!F30",
+  "BREC!G30",
+  "BREC!H30",
+  "BREC!I30",
+  "BREC!J30",
+  "BREC!K30",
+  "BREC!L30",
+  "BREC!M30",
+  "BREC!N30",
+  "BREC!O30",
+  "BREC!B31",
+  "BREC!C31",
+  "BREC!E31",
+  "BREC!F31",
+  "BREC!G31",
+  "BREC!H31",
+  "BREC!I31",
+  "BREC!J31",
+  "BREC!K31",
+  "BREC!L31",
+  "BREC!M31",
+  "BREC!N31",
+  "BREC!O31",
+  "BREC!B44",
+  "BREC!C44",
+  "BREC!E44",
+  "BREC!F44",
+  "BREC!G44",
+  "BREC!H44",
+  "BREC!I44",
+  "BREC!J44",
+  "BREC!K44",
+  "BREC!L44",
+  "BREC!M44",
+  "BREC!N44",
+  "BREC!O44",
+  "BREC!B45",
+  "BREC!C45",
+  "BREC!E45",
+  "BREC!F45",
+  "BREC!G45",
+  "BREC!H45",
+  "BREC!I45",
+  "BREC!J45",
+  "BREC!K45",
+  "BREC!L45",
+  "BREC!M45",
+  "BREC!N45",
+  "BREC!O45",
+  "COST!K12",
+  "COST!L12",
+  "COST!M22",
+  "COST!K22",
+  "COST!L22",
+  "COST!M23",
+  "COST!K23",
+  "COST!L23",
+  "COST!M24",
+  "COST!K24",
+  "COST!L24",
+  "COST!K29",
+  "COST!L29",
+  "COST!B14",
+  "COST!N14",
+  "COST!B15",
+  "COST!N15",
+  "COST!B25",
+  "COST!N25",
+  "COST!B26",
+  "COST!N26",
+  "COST!B30",
+  "COST!N30",
+  "COST!B31",
+  "COST!N31",
+  "COST!B34",
+  "COST!N34",
+  "COST!B35",
+  "COST!N35",
+  "COST!B33",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B44",
+  "COST!N44",
+  "COST!B45",
+  "COST!N45",
+  "COST!E62",
+  "COST!B73",
+  "COST!D73",
+  "COST!F73",
+  "COST!I111",
+  "COST!M111",
+  "COST!N111",
+  "COST!I112",
+  "COST!J112",
+  "COST!K112",
+  "COST!L112",
+  "COST!N112",
+  "COST!I113",
+  "COST!J113",
+  "COST!K113",
+  "COST!N113",
+  "COST!I122",
+  "COST!J122",
+  "COST!K122",
+  "COST!L122",
+  "COST!N122",
+  "COST!I123",
+  "COST!J123",
+  "COST!K123",
+  "COST!L123",
+  "COST!N123",
+  "COST!I124",
+  "COST!J124",
+  "COST!K124",
+  "COST!L124",
+  "COST!N124",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!N129",
+  "COST!F153",
+  "COST!G153",
+  "COST!H153",
+  "COST!I153",
+  "COST!D154",
+  "COST!I154",
+  "COST!D155",
+  "COST!E155",
+  "COST!F155",
+  "COST!G155",
+  "COST!H155",
+  "COST!D156",
+  "COST!E156",
+  "COST!J176",
+  "COST!N176",
+  "COST!O176",
+  "COST!J177",
+  "COST!K177",
+  "COST!L177",
+  "COST!M177",
+  "COST!O177",
+  "COST!J178",
+  "COST!K178",
+  "COST!L178",
+  "COST!O178",
+  "COST!J186",
+  "COST!K186",
+  "COST!L186",
+  "COST!M186",
+  "COST!O186",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!M187",
+  "COST!O187",
+  "COST!J188",
+  "COST!K188",
+  "COST!L188",
+  "COST!M188",
+  "COST!O188",
+  "COST!J192",
+  "COST!K192",
+  "COST!L192",
+  "COST!O192",
+  "EVAL!F9",
+  "EVAL!F10",
+  "EVAL!F11",
+  "EVAL!G9",
+  "EVAL!H9",
+  "EVAL!G12",
+  "EVAL!H12",
+  "COST!C165",
+  "COST!H165",
+  "GEST!G48",
+  "GEST!G49",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G58",
+  "GEST!G59",
+  "GEST!G60",
+  "GEST!G61",
+  "GEST!F11",
+  "GEST!G11",
+  "GEST!H11",
+  "GEST!F12",
+  "GEST!G12",
+  "GEST!H12",
+  "GEST!F13",
+  "GEST!G13",
+  "GEST!H13",
+  "GEST!F14",
+  "GEST!G14",
+  "GEST!H14",
+  "GEST!F18",
+  "GEST!G18",
+  "GEST!H18",
+  "GEST!F19",
+  "GEST!G19",
+  "GEST!H19",
+  "GEST!F20",
+  "GEST!G20",
+  "GEST!H20",
+  "GEST!F21",
+  "GEST!G21",
+  "GEST!H21",
+  "GEST!F25",
+  "GEST!G25",
+  "GEST!H25",
+  "GEST!F26",
+  "GEST!G26",
+  "GEST!H26",
+  "GEST!F27",
+  "GEST!G27",
+  "GEST!H27",
+  "GEST!F28",
+  "GEST!G28",
+  "GEST!H28",
+  "GEST!B33",
+  "GEST!F33",
+  "GEST!G33",
+  "GEST!H33",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "SOST!B20",
+  "SOST!E20",
+  "SOST!H20",
+  "SOST!J20",
+  "SOST!L20",
+  "SOST!B21",
+  "SOST!E21",
+  "SOST!H21",
+  "SOST!J21",
+  "SOST!L21",
+  "AMBI!B10",
+  "AMBI!F10",
+  "AMBI!I10",
+  "AMBI!B11",
+  "AMBI!F11",
+  "AMBI!I11",
+  "AMBI!I9",
+  "AMBI!B16",
+  "AMBI!F16",
+  "AMBI!I16",
+  "AMBI!B17",
+  "AMBI!F17",
+  "AMBI!I17"
+ ],
+ "prohibidos": {
+  "R11": [
+   {
+    "~": "Municipalidad Distrital de Yarinacocha"
+   }
+  ]
+ },
+ "controles": {
+  "costo-directo": 2357210.0,
+  "otros-costos": 274000,
+  "costo-total": 2631210.0
+ },
+ "final": {
+  "HORI!H12": 11.5,
+  "COST!M49": 2357210.0,
+  "COST!E66": 2631210.0,
+  "COST!F95": 565700,
+  "COST!F96": 87800,
+  "COST!P158": 2631210.0,
+  "COST!H167": 2631210.0
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS"
+ }
+}

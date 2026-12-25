@@ -17,6 +17,7 @@ import { VERSION_ESQUEMA } from './esquema.mjs';
 import { separarGemelos, sinMarcasDeMas } from './gemelos.mjs';
 import { cadaUnoEnSuLugar } from './lugares.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
+import { accionesEnSuGrupo, cronogramaPorNombre, sinDeducidos, filasConCifras, ubigeosPorNombre } from './porCuadro.mjs';
 import { filasPorNombre } from './porNombre.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
 import { completarPorRotulo, completarRenglones, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
@@ -1104,9 +1105,11 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   }
   // El mismo elemento («Emisor») va en la misma fila de una tabla numerada («Activo 1», «Activo 2»…) en todos los archivos.
   // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres, y los cuadros cuyos nombres están
-  // en otra parte de la ficha (los rendimientos de cada cultivo), las de esos nombres.
+  // en otra parte de la ficha (los rendimientos de cada cultivo), las de esos nombres. Las acciones de un archivo que no
+  // nombra los componentes van a su componente y los cronogramas se leen por el nombre de la acción (porCuadro.mjs).
   const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
-  for (const ordenar of [alinearNumeradas, seguirNombres, filasPorNombre]) {
+  const conTexto = (f) => (e, datos, escrito) => f(e, datos, new Map([...leidos].map(([k, x]) => [k, x.texto])), escrito);
+  for (const ordenar of [conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, filasConCifras, conTexto(cronogramaPorNombre), ubigeosPorNombre]) {
     const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales);
     for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
     for (const x of cambios.avisos ?? [])

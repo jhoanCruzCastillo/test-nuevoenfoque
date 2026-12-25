@@ -1,0 +1,1062 @@
+{
+ "plantilla": "ftg-6a",
+ "caso": "Biblioteca pública de Samegua (costa sur)",
+ "celdas": {
+  "R9": "Gobierno Nacional",
+  "R11": {
+   "~": "Ministerio de Cultura"
+  },
+  "R13": {
+   "~": "Unidad Formuladora de la Oficina"
+  },
+  "R15": {
+   "~": "Arq. Leandra Vizcarra Ochoa"
+  },
+  "G21": {
+   "~": "Cultura y Deporte"
+  },
+  "G23": {
+   "~": "Cultura"
+  },
+  "G25": {
+   "~": "Promoción y desarrollo cultural"
+  },
+  "G27": {
+   "~": "Cultura"
+  },
+  "G29": {
+   "~": "Bibliotecas públicas"
+  },
+  "B36": "Mejoramiento y ampliación",
+  "J36": {
+   "~": "servicio de lectura e información"
+  },
+  "Q36": {
+   "~": "distrito de Samegua"
+  },
+  "M43": {
+   "~": "Servicio bibliotecario público"
+  },
+  "M52": 18200,
+  "B47": {
+   "~": "Porcentaje de bibliotecas públicas en"
+  },
+  "M47": "Porcentaje",
+  "Q47": {
+   "~": "Departamento de"
+  },
+  "U47": 2025,
+  "Y47": 71.4,
+  "B48": {
+   "~": "Porcentaje de distritos sin servicio"
+  },
+  "M48": "Porcentaje",
+  "Q48": {
+   "~": "Provincia de"
+  },
+  "U48": 2025,
+  "Y48": 50,
+  "AREA!C10": "Moquegua",
+  "AREA!G10": "Mariscal Nieto",
+  "AREA!K10": "Samegua",
+  "AREA!O10": "Samegua",
+  "AREA!S10": "180104",
+  "AREA!C11": "Moquegua",
+  "AREA!G11": "Mariscal Nieto",
+  "AREA!K11": "Moquegua",
+  "AREA!O11": "San Francisco",
+  "AREA!S11": "180101",
+  "AREA!C25": "Moquegua",
+  "AREA!G25": "Mariscal Nieto",
+  "AREA!K25": "Samegua",
+  "AREA!O25": "Samegua",
+  "AREA!S25": "180104",
+  "AREA!T41": {
+   "~": "el recuadro azul es la biblioteca"
+  },
+  "AREA!G42": {
+   "~": "Plano catastral de Samegua"
+  },
+  "UP!F5": {
+   "~": "Biblioteca pública José Carlos"
+  },
+  "UP!J7": "BP-18-0107",
+  "UP!C14": "Moquegua",
+  "UP!F14": "Mariscal Nieto",
+  "UP!I14": "Samegua",
+  "UP!L14": "Samegua",
+  "UP!O14": {
+   "~": "-17.1817"
+  },
+  "UP!B24": {
+   "~": "cedido por la parroquia"
+  },
+  "PROB!B7": {
+   "~": "Población de Samegua con inadecuado"
+  },
+  "PROB!F7": {
+   "~": "Porcentaje de lectores no atendidos"
+  },
+  "PROB!J7": {
+   "~": "Personas que acuden a"
+  },
+  "PROB!M7": "Porcentaje",
+  "PROB!N7": 62.8,
+  "PROB!B11": {
+   "~": "Ambientes insuficientes e inseguros"
+  },
+  "PROB!F11": {
+   "~": "El local tiene 96 m2"
+  },
+  "PROB!J11": {
+   "~": "Local sin salas diferenciadas por"
+  },
+  "PROB!J12": {
+   "~": "Ausencia de accesibilidad para personas"
+  },
+  "PROB!B14": {
+   "~": "Escaso material bibliográfico y tecnológico"
+  },
+  "PROB!F14": {
+   "~": "Hay 0.4 libros por habitante"
+  },
+  "PROB!J14": {
+   "~": "Colección sin renovar desde 2009"
+  },
+  "PROB!B17": {
+   "~": "Débil gestión del servicio bibliotecario"
+  },
+  "PROB!F17": {
+   "~": "No hay reglamento ni registro"
+  },
+  "PROB!J17": {
+   "~": "Personal sin formación en bibliotecología"
+  },
+  "PROB!J18": {
+   "~": "Escasa promoción de la lectura"
+  },
+  "PROB!B29": {
+   "~": "Bajo nivel de comprensión lectora"
+  },
+  "PROB!F29": {
+   "~": "Solo el 31 % de"
+  },
+  "PROB!J29": {
+   "~": "Menores oportunidades de estudio superior"
+  },
+  "PROB!B32": {
+   "~": "Pérdida del hábito de lectura"
+  },
+  "PROB!F32": {
+   "~": "Los préstamos cayeron de 2"
+  },
+  "PROB!J32": {
+   "~": "Uso inadecuado del tiempo libre"
+  },
+  "PROB!B45": {
+   "~": "Población de Samegua con adecuado"
+  },
+  "PROB!C52": {
+   "~": "Ambientes suficientes y seguros"
+  },
+  "PROB!G52": {
+   "~": "Construcción del local de la"
+  },
+  "PROB!G53": {
+   "~": "Habilitación de accesos"
+  },
+  "PROB!C62": {
+   "~": "Suficiente material bibliográfico y tecnológico"
+  },
+  "PROB!G62": {
+   "~": "Adquisición de libros y computadoras"
+  },
+  "PROB!C68": {
+   "~": "Eficiente gestión del servicio bibliotecario"
+  },
+  "PROB!G68": {
+   "~": "Capacitación del personal"
+  },
+  "PROB!G69": {
+   "~": "Plan de promoción de la"
+  },
+  "PROB!B84": {
+   "~": "Mejor nivel de comprensión lectora"
+  },
+  "PROB!F84": {
+   "~": "Mayores oportunidades de estudio superior"
+  },
+  "PROB!B87": {
+   "~": "Recuperación del hábito de lectura"
+  },
+  "PROB!F87": {
+   "~": "Uso adecuado del tiempo libre"
+  },
+  "PROB!B99": {
+   "~": "Construcción de un local de"
+  },
+  "PROB!B102": {
+   "~": "Construcción de un local de"
+  },
+  "HORI!H7": 1.67,
+  "HORI!H10": 10,
+  "HORI!J7": 1.67,
+  "HORI!J10": 10,
+  "BREC!B9": {
+   "~": "El servicio bibliotecario ofrece lectura"
+  },
+  "BREC!B15": {
+   "~": "Lectura en sala"
+  },
+  "BREC!C15": {
+   "~": "Escolares y público"
+  },
+  "BREC!E15": "Atenciones/año",
+  "BREC!F15": 14800,
+  "BREC!G15": 15000,
+  "BREC!H15": 15200,
+  "BREC!I15": 15400,
+  "BREC!J15": 15600,
+  "BREC!K15": 15800,
+  "BREC!L15": 16000,
+  "BREC!M15": 16200,
+  "BREC!N15": 16400,
+  "BREC!O15": 16600,
+  "BREC!B16": {
+   "~": "Préstamo a domicilio"
+  },
+  "BREC!C16": {
+   "~": "Usuarios con carné"
+  },
+  "BREC!E16": "Atenciones/año",
+  "BREC!F16": 4600,
+  "BREC!G16": 4680,
+  "BREC!H16": 4760,
+  "BREC!I16": 4840,
+  "BREC!J16": 4920,
+  "BREC!K16": 5000,
+  "BREC!L16": 5080,
+  "BREC!M16": 5160,
+  "BREC!N16": 5240,
+  "BREC!O16": 5320,
+  "BREC!B23": {
+   "~": "Cada escolar acude cuatro veces"
+  },
+  "BREC!B29": {
+   "~": "Lectura en sala"
+  },
+  "BREC!C29": {
+   "~": "Escolares y público"
+  },
+  "BREC!E29": "Atenciones/año",
+  "BREC!F29": 4050,
+  "BREC!G29": 4050,
+  "BREC!H29": 4050,
+  "BREC!I29": 4050,
+  "BREC!J29": 4050,
+  "BREC!K29": 4050,
+  "BREC!L29": 4050,
+  "BREC!M29": 4050,
+  "BREC!N29": 4050,
+  "BREC!O29": 4050,
+  "BREC!B30": {
+   "~": "Préstamo a domicilio"
+  },
+  "BREC!C30": {
+   "~": "Usuarios con carné"
+  },
+  "BREC!E30": "Atenciones/año",
+  "BREC!F30": 1150,
+  "BREC!G30": 1150,
+  "BREC!H30": 1150,
+  "BREC!I30": 1150,
+  "BREC!J30": 1150,
+  "BREC!K30": 1150,
+  "BREC!L30": 1150,
+  "BREC!M30": 1150,
+  "BREC!N30": 1150,
+  "BREC!O30": 1150,
+  "BREC!B37": [
+   {
+    "~": "Con mejoras de gestión no"
+   }
+  ],
+  "BREC!B43": {
+   "~": "Lectura en sala"
+  },
+  "BREC!C43": {
+   "~": "Escolares y público"
+  },
+  "BREC!E43": "Atenciones/año",
+  "BREC!F43": 10750,
+  "BREC!G43": 10950,
+  "BREC!H43": 11150,
+  "BREC!I43": 11350,
+  "BREC!J43": 11550,
+  "BREC!K43": 11750,
+  "BREC!L43": 11950,
+  "BREC!M43": 12150,
+  "BREC!N43": 12350,
+  "BREC!O43": 12550,
+  "BREC!B44": {
+   "~": "Préstamo a domicilio"
+  },
+  "BREC!C44": {
+   "~": "Usuarios con carné"
+  },
+  "BREC!E44": "Atenciones/año",
+  "BREC!F44": 3450,
+  "BREC!G44": 3530,
+  "BREC!H44": 3610,
+  "BREC!I44": 3690,
+  "BREC!J44": 3770,
+  "BREC!K44": 3850,
+  "BREC!L44": 3930,
+  "BREC!M44": 4010,
+  "BREC!N44": 4090,
+  "BREC!O44": 4170,
+  "TECN!B10": {
+   "~": "El local tendrá 436 m2"
+  },
+  "TECN!B16": {
+   "~": "Se ubica en la calle"
+  },
+  "TECN!B22": {
+   "~": "Pórticos de concreto armado con"
+  },
+  "COST!B10": {
+   "~": "Local de la biblioteca"
+  },
+  "COST!B21": {
+   "~": "Material bibliográfico y tecnológico"
+  },
+  "COST!B28": {
+   "~": "Gestión del servicio"
+  },
+  "COST!B11": {
+   "~": "Construcción del local de lectura"
+  },
+  "COST!E11": {
+   "~": "Edificio"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Local",
+  "COST!J11": 1,
+  "COST!K11": "m2",
+  "COST!L11": 436,
+  "COST!N11": 1081280,
+  "COST!M11": 2480,
+  "COST!B12": {
+   "~": "Habilitación de rampas y ascensor"
+  },
+  "COST!E12": {
+   "~": "Accesos"
+  },
+  "COST!G12": "Infraestructura",
+  "COST!I12": "Conjunto",
+  "COST!J12": 1,
+  "COST!N12": 118400,
+  "COST!M12": 118400,
+  "COST!B22": {
+   "~": "Adquisición de libros"
+  },
+  "COST!E22": {
+   "~": "Colección bibliográfica"
+  },
+  "COST!G22": "Equipamiento",
+  "COST!I22": "Ejemplar",
+  "COST!J22": 6500,
+  "COST!N22": 247000,
+  "COST!M22": 38,
+  "COST!B23": {
+   "~": "Adquisición de computadoras"
+  },
+  "COST!E23": {
+   "~": "Computadoras"
+  },
+  "COST!G23": "Equipamiento",
+  "COST!I23": "Equipo",
+  "COST!J23": 20,
+  "COST!N23": 69000,
+  "COST!M23": 3450,
+  "COST!B24": {
+   "~": "Adquisición de estantería y mesas"
+  },
+  "COST!E24": {
+   "~": "Mobiliario"
+  },
+  "COST!G24": "Mobiliario",
+  "COST!I24": "Unidad",
+  "COST!J24": 142,
+  "COST!N24": 73840,
+  "COST!M24": 520,
+  "COST!B29": {
+   "~": "Capacitación en bibliotecología"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Curso",
+  "COST!J29": 5,
+  "COST!N29": 31000,
+  "COST!M29": 6200,
+  "COST!B30": {
+   "~": "Elaboración del plan de lectura"
+  },
+  "COST!E30": {
+   "~": "Instrumentos de"
+  },
+  "COST!G30": "Intangible",
+  "COST!I30": "Documento",
+  "COST!J30": 1,
+  "COST!N30": 18500,
+  "COST!M30": 18500,
+  "COST!B44": {
+   "~": "Instalación de sistema contra incendios"
+  },
+  "COST!E44": {
+   "~": "Sistema de"
+  },
+  "COST!G44": "Infraestructura",
+  "COST!I44": "Sistema",
+  "COST!J44": 1,
+  "COST!N44": 42700,
+  "COST!M44": 42700,
+  "COST!E58": 58000,
+  "COST!E59": 64900,
+  "COST!E60": 72300,
+  "COST!E61": 19800,
+  "COST!E62": 14500,
+  "COST!G84": [
+   "enero de 2029",
+   {
+    "~": "enero de 2029"
+   },
+   {
+    "~": "01/2029"
+   },
+   {
+    "~": "enero 2029"
+   }
+  ],
+  "COST!G85": 10,
+  "COST!F91": 46800,
+  "COST!G91": 46800,
+  "COST!H91": 46800,
+  "COST!I91": 46800,
+  "COST!J91": 46800,
+  "COST!K91": 46800,
+  "COST!L91": 46800,
+  "COST!M91": 46800,
+  "COST!N91": 46800,
+  "COST!O91": 46800,
+  "COST!F92": 3200,
+  "COST!G92": 3200,
+  "COST!H92": 3200,
+  "COST!I92": 3200,
+  "COST!J92": 3200,
+  "COST!K92": 3200,
+  "COST!L92": 3200,
+  "COST!M92": 3200,
+  "COST!N92": 3200,
+  "COST!O92": 3200,
+  "COST!F93": 158400,
+  "COST!G93": 158400,
+  "COST!H93": 158400,
+  "COST!I93": 158400,
+  "COST!J93": 158400,
+  "COST!K93": 158400,
+  "COST!L93": 158400,
+  "COST!M93": 158400,
+  "COST!N93": 158400,
+  "COST!O93": 158400,
+  "COST!F94": 24600,
+  "COST!G94": 24600,
+  "COST!H94": 24600,
+  "COST!I94": 24600,
+  "COST!J94": 24600,
+  "COST!K94": 24600,
+  "COST!L94": 24600,
+  "COST!M94": 24600,
+  "COST!N94": 24600,
+  "COST!O94": 24600,
+  "COST!F102": [
+   "mayo de 2027",
+   {
+    "~": "mayo de 2027"
+   },
+   {
+    "~": "05/2027"
+   },
+   {
+    "~": "mayo 2027"
+   }
+  ],
+  "COST!F103": "Cuatrimestres",
+  "COST!F104": 5,
+  "COST!J111": 270320,
+  "COST!K111": 540640,
+  "COST!L111": 270320,
+  "COST!L112": 118400,
+  "COST!L122": 123500,
+  "COST!M122": 123500,
+  "COST!M123": 69000,
+  "COST!L124": 73840,
+  "COST!M129": 31000,
+  "COST!K130": 18500,
+  "COST!L144": 42700,
+  "COST!D152": 11600,
+  "COST!E152": 11600,
+  "COST!F152": 11600,
+  "COST!G152": 11600,
+  "COST!H152": 11600,
+  "COST!D153": 64900,
+  "COST!E154": 18075,
+  "COST!F154": 18075,
+  "COST!G154": 18075,
+  "COST!H154": 18075,
+  "COST!H155": 19800,
+  "COST!D156": 14500,
+  "COST!K176": 109,
+  "COST!L176": 218,
+  "COST!M176": 109,
+  "COST!M177": 1,
+  "COST!M186": 3250,
+  "COST!N186": 3250,
+  "COST!N187": 20,
+  "COST!M188": 142,
+  "COST!N192": 5,
+  "COST!L193": 1,
+  "COST!M204": 1,
+  "EVAL!F12": 2383111.7,
+  "EVAL!F13": 355153.92,
+  "EVAL!F14": 130.94,
+  "EVAL!F15": 269.58,
+  "EVAL!G12": 2724264.47,
+  "EVAL!G13": 405995.74,
+  "EVAL!G14": 149.68,
+  "EVAL!G15": 308.17,
+  "COST!C167": "X",
+  "SOST!G7": {
+   "~": "Dirección Desconcentrada de Cultura de"
+  },
+  "SOST!K7": {
+   "~": "Resolución ministerial 188-2026-MC"
+  },
+  "SOST!G8": {
+   "~": "El ministerio programará S/ 183"
+  },
+  "SOST!K8": {
+   "~": "Informe 077-2026-OGPP/MC"
+  },
+  "SOST!G9": {
+   "~": "Convenio con la UGEL Mariscal"
+  },
+  "SOST!K9": {
+   "~": "Convenio 005-2026"
+  },
+  "SOST!G10": {
+   "~": "La dirección ya administra dos"
+  },
+  "SOST!K10": {
+   "~": "Memoria institucional 2025"
+  },
+  "SOST!B18": {
+   "~": "Operacional"
+  },
+  "SOST!E18": {
+   "~": "Robo de libros y"
+  },
+  "SOST!H18": "Media",
+  "SOST!J18": "Moderado",
+  "SOST!L18": {
+   "~": "Arcos antihurto y registro"
+  },
+  "SOST!B19": {
+   "~": "Financiero"
+  },
+  "SOST!E19": {
+   "~": "Demora en la asignación"
+  },
+  "SOST!H19": "Baja",
+  "SOST!J19": "Mayor",
+  "SOST!L19": {
+   "~": "Programación multianual de la"
+  },
+  "AMBI!B9": {
+   "~": "Ruido por demolición"
+  },
+  "AMBI!F9": {
+   "~": "Trabajo en horario diurno"
+  },
+  "AMBI!I9": 3600,
+  "AMBI!B10": {
+   "~": "Desmonte de obra"
+  },
+  "AMBI!F10": {
+   "~": "Traslado a un botadero"
+  },
+  "AMBI!I10": 5200,
+  "AMBI!B15": {
+   "~": "Consumo de energía"
+  },
+  "AMBI!F15": {
+   "~": "Luminarias LED y sensores"
+  },
+  "CONC!B6": {
+   "~": "reduce la brecha de bibliotecas inadecuadas"
+  },
+  "GEST!F4": 1,
+  "GEST!G4": 8,
+  "GEST!F15": "03/05/2027",
+  "GEST!G15": "27/08/2027",
+  "GEST!H15": {
+   "~": "Consultor contratado"
+  },
+  "GEST!F22": "06/09/2027",
+  "GEST!G22": "30/11/2028",
+  "GEST!H22": {
+   "~": "Supervisor contratado"
+  },
+  "GEST!F25": "02/08/2027",
+  "GEST!G25": "06/08/2027",
+  "GEST!H25": {
+   "~": "Oficina de Abastecimiento"
+  },
+  "GEST!F26": "12/08/2027",
+  "GEST!G26": "13/08/2027",
+  "GEST!H26": {
+   "~": "Oficina de Abastecimiento"
+  },
+  "GEST!F27": "20/08/2027",
+  "GEST!G27": "20/08/2027",
+  "GEST!H27": {
+   "~": "Comité de selección"
+  },
+  "GEST!F28": "01/09/2027",
+  "GEST!G28": "01/09/2027",
+  "GEST!H28": {
+   "~": "Oficina General de"
+  },
+  "GEST!B30": {
+   "~": "Obras civiles del local"
+  },
+  "GEST!F30": "06/09/2027",
+  "GEST!G30": "30/06/2028",
+  "GEST!H30": {
+   "~": "Empresa constructora"
+  },
+  "GEST!B31": {
+   "~": "Accesos y seguridad"
+  },
+  "GEST!F31": "02/05/2028",
+  "GEST!G31": "25/08/2028",
+  "GEST!H31": {
+   "~": "Empresa constructora"
+  },
+  "GEST!B32": {
+   "~": "Libros, equipos y mobiliario"
+  },
+  "GEST!F32": "03/07/2028",
+  "GEST!G32": "31/10/2028",
+  "GEST!H32": {
+   "~": "Oficina de Abastecimiento"
+  },
+  "GEST!B33": {
+   "~": "Capacitación del personal"
+  },
+  "GEST!F33": "02/10/2028",
+  "GEST!G33": "30/11/2028",
+  "GEST!H33": {
+   "~": "Dirección Desconcentrada de"
+  },
+  "GEST!F40": "01/12/2028",
+  "GEST!G40": "07/12/2028",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "11/12/2028",
+  "GEST!G41": "22/12/2028",
+  "GEST!H41": {
+   "~": "Oficina General de"
+  },
+  "GEST!F42": "26/12/2028",
+  "GEST!G42": "29/12/2028",
+  "GEST!H42": {
+   "~": "Dirección Desconcentrada de"
+  },
+  "GEST!G49": "X",
+  "GEST!G58": "X",
+  "GEST!B68": {
+   "~": "El lote está inscrito a"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "B49",
+  "M49",
+  "Q49",
+  "U49",
+  "Y49",
+  "AREA!C12",
+  "AREA!G12",
+  "AREA!K12",
+  "AREA!O12",
+  "AREA!S12",
+  "AREA!C13",
+  "AREA!G13",
+  "AREA!K13",
+  "AREA!O13",
+  "AREA!S13",
+  "AREA!C26",
+  "AREA!G26",
+  "AREA!K26",
+  "AREA!O26",
+  "AREA!S26",
+  "AREA!C27",
+  "AREA!G27",
+  "AREA!K27",
+  "AREA!O27",
+  "AREA!S27",
+  "UP!C15",
+  "UP!F15",
+  "UP!I15",
+  "UP!L15",
+  "UP!O15",
+  "UP!C16",
+  "UP!F16",
+  "UP!I16",
+  "UP!L16",
+  "UP!O16",
+  "PROB!J13",
+  "PROB!J15",
+  "PROB!J16",
+  "PROB!J19",
+  "PROB!B20",
+  "PROB!F20",
+  "PROB!J20",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J30",
+  "PROB!J31",
+  "PROB!J33",
+  "PROB!J34",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!G54",
+  "PROB!G55",
+  "PROB!G63",
+  "PROB!G64",
+  "PROB!G70",
+  "PROB!G71",
+  "PROB!C72",
+  "PROB!G72",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B90",
+  "PROB!F90",
+  "PROB!B105",
+  "HORI!L7",
+  "HORI!L10",
+  "BREC!B17",
+  "BREC!C17",
+  "BREC!E17",
+  "BREC!F17",
+  "BREC!G17",
+  "BREC!H17",
+  "BREC!I17",
+  "BREC!J17",
+  "BREC!K17",
+  "BREC!L17",
+  "BREC!M17",
+  "BREC!N17",
+  "BREC!O17",
+  "BREC!B18",
+  "BREC!C18",
+  "BREC!E18",
+  "BREC!F18",
+  "BREC!G18",
+  "BREC!H18",
+  "BREC!I18",
+  "BREC!J18",
+  "BREC!K18",
+  "BREC!L18",
+  "BREC!M18",
+  "BREC!N18",
+  "BREC!O18",
+  "BREC!B31",
+  "BREC!C31",
+  "BREC!E31",
+  "BREC!F31",
+  "BREC!G31",
+  "BREC!H31",
+  "BREC!I31",
+  "BREC!J31",
+  "BREC!K31",
+  "BREC!L31",
+  "BREC!M31",
+  "BREC!N31",
+  "BREC!O31",
+  "BREC!B32",
+  "BREC!C32",
+  "BREC!E32",
+  "BREC!F32",
+  "BREC!G32",
+  "BREC!H32",
+  "BREC!I32",
+  "BREC!J32",
+  "BREC!K32",
+  "BREC!L32",
+  "BREC!M32",
+  "BREC!N32",
+  "BREC!O32",
+  "BREC!B45",
+  "BREC!C45",
+  "BREC!E45",
+  "BREC!F45",
+  "BREC!G45",
+  "BREC!H45",
+  "BREC!I45",
+  "BREC!J45",
+  "BREC!K45",
+  "BREC!L45",
+  "BREC!M45",
+  "BREC!N45",
+  "BREC!O45",
+  "BREC!B46",
+  "BREC!C46",
+  "BREC!E46",
+  "BREC!F46",
+  "BREC!G46",
+  "BREC!H46",
+  "BREC!I46",
+  "BREC!J46",
+  "BREC!K46",
+  "BREC!L46",
+  "BREC!M46",
+  "BREC!N46",
+  "BREC!O46",
+  "COST!K12",
+  "COST!L12",
+  "COST!K22",
+  "COST!L22",
+  "COST!K23",
+  "COST!L23",
+  "COST!K24",
+  "COST!L24",
+  "COST!K29",
+  "COST!L29",
+  "COST!K30",
+  "COST!L30",
+  "COST!K44",
+  "COST!L44",
+  "COST!B13",
+  "COST!N13",
+  "COST!B14",
+  "COST!N14",
+  "COST!B25",
+  "COST!N25",
+  "COST!B26",
+  "COST!N26",
+  "COST!B31",
+  "COST!N31",
+  "COST!B32",
+  "COST!N32",
+  "COST!B34",
+  "COST!N34",
+  "COST!B35",
+  "COST!N35",
+  "COST!B33",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B45",
+  "COST!N45",
+  "COST!B46",
+  "COST!N46",
+  "COST!B73",
+  "COST!D73",
+  "COST!F73",
+  "COST!I111",
+  "COST!M111",
+  "COST!I112",
+  "COST!J112",
+  "COST!K112",
+  "COST!M112",
+  "COST!I122",
+  "COST!J122",
+  "COST!K122",
+  "COST!I123",
+  "COST!J123",
+  "COST!K123",
+  "COST!L123",
+  "COST!I124",
+  "COST!J124",
+  "COST!K124",
+  "COST!M124",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!L129",
+  "COST!I130",
+  "COST!J130",
+  "COST!L130",
+  "COST!M130",
+  "COST!I144",
+  "COST!J144",
+  "COST!K144",
+  "COST!M144",
+  "COST!E153",
+  "COST!F153",
+  "COST!G153",
+  "COST!H153",
+  "COST!D154",
+  "COST!D155",
+  "COST!E155",
+  "COST!F155",
+  "COST!G155",
+  "COST!E156",
+  "COST!F156",
+  "COST!G156",
+  "COST!H156",
+  "COST!J176",
+  "COST!N176",
+  "COST!J177",
+  "COST!K177",
+  "COST!L177",
+  "COST!N177",
+  "COST!J186",
+  "COST!K186",
+  "COST!L186",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!M187",
+  "COST!J188",
+  "COST!K188",
+  "COST!L188",
+  "COST!N188",
+  "COST!J192",
+  "COST!K192",
+  "COST!L192",
+  "COST!M192",
+  "COST!J193",
+  "COST!K193",
+  "COST!M193",
+  "COST!N193",
+  "COST!J204",
+  "COST!K204",
+  "COST!L204",
+  "COST!N204",
+  "EVAL!F9",
+  "EVAL!F10",
+  "EVAL!F11",
+  "EVAL!G9",
+  "EVAL!G10",
+  "EVAL!G11",
+  "EVAL!H9",
+  "EVAL!H12",
+  "COST!C165",
+  "COST!H165",
+  "SOST!B20",
+  "SOST!E20",
+  "SOST!H20",
+  "SOST!J20",
+  "SOST!L20",
+  "SOST!B21",
+  "SOST!E21",
+  "SOST!H21",
+  "SOST!J21",
+  "SOST!L21",
+  "AMBI!B11",
+  "AMBI!F11",
+  "AMBI!I11",
+  "AMBI!B12",
+  "AMBI!F12",
+  "AMBI!I12",
+  "AMBI!B16",
+  "AMBI!F16",
+  "AMBI!I16",
+  "AMBI!B17",
+  "AMBI!F17",
+  "AMBI!I17",
+  "AMBI!I15",
+  "GEST!F11",
+  "GEST!G11",
+  "GEST!H11",
+  "GEST!F12",
+  "GEST!G12",
+  "GEST!H12",
+  "GEST!F13",
+  "GEST!G13",
+  "GEST!H13",
+  "GEST!F14",
+  "GEST!G14",
+  "GEST!H14",
+  "GEST!F18",
+  "GEST!G18",
+  "GEST!H18",
+  "GEST!F19",
+  "GEST!G19",
+  "GEST!H19",
+  "GEST!F20",
+  "GEST!G20",
+  "GEST!H20",
+  "GEST!F21",
+  "GEST!G21",
+  "GEST!H21",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "GEST!B35",
+  "GEST!F35",
+  "GEST!G35",
+  "GEST!H35",
+  "GEST!G48",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G52",
+  "GEST!G59",
+  "GEST!G60",
+  "GEST!G61",
+  "GEST!G62"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-directo": 1681720,
+  "otros-costos": 229500,
+  "costo-total": 1911220
+ },
+ "final": {
+  "HORI!H12": 11.67,
+  "HORI!J12": 11.67,
+  "COST!M49": 1681720,
+  "COST!E66": 1911220,
+  "COST!F95": 111600,
+  "COST!F96": 21400,
+  "COST!P158": 1911220,
+  "COST!H167": 1911220
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS"
+ }
+}

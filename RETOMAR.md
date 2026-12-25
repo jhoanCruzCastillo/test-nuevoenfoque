@@ -989,3 +989,30 @@ ese mismo análisis: moyobamba 783/783, huanta 1 213/1 226, sunampe 1 296/1 305.
 verificados, revisión sin errores. Lo que falta varía de una vuelta a otra (a Haiku se le salta un cuadro): revisar los faltantes.
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas y del tamaño de las otras fichas); sin gasto.
 En la plataforma: migración `2026-12-25-000119` (código `FTE-CSMC-D1`, nace archivada).
+
+## Plantilla nueva: Formato N° 06-A, ficha técnica general simplificada, `ftg-6a` (2026-12-25, afinada con Claude; con OpenAI falta probarla)
+Primera ficha GENERAL: vale para cualquier sector que no tenga ficha propia, hasta 750 UIT (S/ 4 125 000 con la UIT 2026 de S/ 5 500).
+Formato oficial y Directiva 001-2019-EF/63.01 en `conocimiento/fuentes/mef/`. 1 990 campos en 14 hojas, 149 reglas de revisión.
+No se encontró un 06-A más nuevo ni su instructivo oficial; la web del MEF pide captcha, así que no se comprobó que el archivo sea idéntico
+al publicado hoy. Las indicaciones por numeral (`indicaciones.md`) son propias y citan la Directiva y la Guía General.
+**Formato** (motivo de cada arreglo en `preparar_base.py`): sin macros ni hojas auxiliares, cuadros ampliados (10 localidades, 5 causas,
+5 componentes, 12 periodos), celdas combinadas donde el texto no cabía, columnas de montos más anchas.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA**: `probar_formulas.py` (12 errores a propósito, cada uno hace saltar su regla), `generar_casos.py` y
+`verificar_casos.py`: nasca (costa, 10 meses, 13 archivos, fe de erratas), quillabamba (sierra, 8 bimestres, costo-beneficio), pucallpa
+(selva, 18 meses → 6 trimestres, datos que faltan) y moquegua (control: se llenó cuando el resto ya estaba afinado; 5 cuatrimestres).
+**Motor** (`llenado/porCuadro.mjs`, solo si la plantilla lo pide; las 32 fichas guardadas de otras plantillas proponen lo mismo):
+- `filasDe[].juegos[].grupo/filas`: las acciones de un archivo que no nombra los componentes van a su componente.
+- `filasDe[].totales`: el cronograma se lee por el nombre de la acción y se comprueba con su costo o su meta; agrupa meses en trimestres.
+- `cronogramas`: lo mismo para filas con nombre fijo (gestión, expediente, supervisión, liquidación).
+- `deOtroCuadro`: una medida del cuadro de riesgos o de impactos no se suma además como acción de 8.01.
+- `conCifras`: un archivo que solo menciona el servicio no agrega una fila sin cifras a demanda, oferta o brecha.
+- `ubigeos`: el código sale de los nombres de la fila. `fechas`: un cronograma de montos no da fechas de actividades.
+- `soloSi`: nada para la alternativa 3 si nadie la describe. `literales`: gana la frase del documento a la que arma la IA.
+- `valores.mjs`: «Nasca» y «Echarati» se reconocen como el catálogo los escribe (Nazca, Echarate).
+**Con Claude** (US$ 1,22 de un tope de 5, cuatro casos). Con el motor final y sin valores falsos: pucallpa 318/318 y moquegua 403/403 en una
+vuelta limpia; nasca 518/519 y quillabamba 566/567 (lo que falta es un conflicto entre dos frases que sí están en los documentos).
+Nasca se llenó también desde la web: 519 escritos y verificados, totales iguales a los del documento. Entre vueltas Haiku varía un poco
+(en una pasada dejó pucallpa en 315/318): revisar los conflictos y los faltantes.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
+En la plataforma: migración `2026-12-25-000120` (código `6A-D1`, nace archivada).

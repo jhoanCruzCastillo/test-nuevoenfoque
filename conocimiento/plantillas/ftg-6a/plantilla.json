@@ -1,0 +1,2446 @@
+{
+  "id": "ftg-6a",
+  "nombre": "Formato N° 06-A: Ficha Técnica General Simplificada",
+  "nombreCorto": "Formato 6A (ficha simplificada)",
+  "sector": "Formatos Generales",
+  "emisor": "MEF – DGPMI",
+  "marco": "Directiva N° 001-2019-EF/63.01 (R.D. N° 001-2019-EF/63.01 y modificatorias)",
+  "descripcion": "Ficha Técnica General Simplificada para proyectos de inversión de cualquier sector con un monto de hasta 750 UIT, cuando el Sector no ha aprobado una ficha propia.",
+  "hojaPrincipal": "DATOS GENERALES",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "DATOS GENERALES",
+      "AREA DE ESTUDIO",
+      "UNIDAD PRODUCTORA",
+      "PROBLEMA-OBJETIVO",
+      "HORIZONTE DE EVALUACIÓN",
+      "BRECHA DE SERVICIO",
+      "ANALISIS TÉCNICO",
+      "COSTO TOTAL",
+      "EVALUACION SOCIAL",
+      "SOSTENIBILIDAD",
+      "GESTIÓN",
+      "IMPACTO AMBIENTAL",
+      "CONCLUSIONES"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "mef-formato-6a",
+    "mef-directiva-001-2019",
+    "guia-ex-ante",
+    "anexo02-clasificador",
+    "anexo11-parametros",
+    "precios-sociales",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "el Formato N° 06-A, Ficha Técnica General Simplificada del MEF, para formular y evaluar proyectos de inversión de hasta 750 UIT en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita de dónde sale cada indicación (por ejemplo: \"Formato 06-A, 8.01\", \"Directiva N° 001-2019-EF/63.01, art. 22\" o \"Guía General, 1.2.3\").",
+      "La ficha tiene una hoja por sección: DATOS GENERALES (1), AREA DE ESTUDIO (2), UNIDAD PRODUCTORA (3), PROBLEMA-OBJETIVO (4), HORIZONTE DE EVALUACIÓN (5), BRECHA DE SERVICIO (6), ANALISIS TÉCNICO (7), COSTO TOTAL (8), EVALUACION SOCIAL (9), SOSTENIBILIDAD (10), GESTIÓN (11), IMPACTO AMBIENTAL (12), CONCLUSIONES (13) y FIRMAS (14). Di siempre en qué hoja está lo que explicas.",
+      "Cuándo se usa: proyectos de inversión de hasta 750 UIT a precios de mercado (S/ 4 125 000 con la UIT 2026 de S/ 5 500) cuyo Sector no aprobó una ficha simplificada o estándar para esa tipología. Si el Sector tiene ficha propia, se usa la del Sector (Directiva, art. 23.6). Por encima de ese monto corresponde el Formato N° 06-B u otro documento.",
+      "La Directiva N° 001-2019-EF/63.01 sigue aplicándose hasta que la DGPMI apruebe la que la reemplace; el Reglamento del Decreto Legislativo 1252 vigente es el D.S. N° 140-2026-EF (antes, el D.S. N° 284-2018-EF). Avísalo cuando sea pertinente.",
+      "La ficha de la plataforma trae los cuadros ya ampliados: 10 localidades, 5 causas directas, 5 componentes (10, 6, 4, 4 y 4 acciones), 4 medidas de riesgo y mitigación, 10 años y 12 periodos. Si el proyecto necesita más, sugiere agrupar.",
+      "Salen solos: el objetivo toma el indicador de 1.04; 8.04 y 8.05 toman las acciones de 8.01; los totales, los costos incrementales, y las marcas de los periodos del plan de implementación (con sus fechas). El costo total de cada acción sí se escribe."
+    ]
+  },
+  "llenado": {
+    "primero": [
+      "COST!B11",
+      "COST!B12",
+      "COST!B13",
+      "COST!B14",
+      "COST!B15",
+      "COST!B16",
+      "COST!B17",
+      "COST!B18",
+      "COST!B19",
+      "COST!B20",
+      "COST!B22",
+      "COST!B23",
+      "COST!B24",
+      "COST!B25",
+      "COST!B26",
+      "COST!B27",
+      "COST!B29",
+      "COST!B30",
+      "COST!B31",
+      "COST!B32",
+      "COST!B34",
+      "COST!B35",
+      "COST!B36",
+      "COST!B37",
+      "COST!B39",
+      "COST!B40",
+      "COST!B41",
+      "COST!B42",
+      "COST!B44",
+      "COST!B45",
+      "COST!B46",
+      "COST!B47"
+    ],
+    "bloques": [
+      "4.01",
+      "4.02",
+      "6.02",
+      "6.03",
+      "6.04",
+      "8.01",
+      "8.02",
+      "8.03",
+      "8.04",
+      "8.05",
+      "9.01",
+      "10.01",
+      "10.02",
+      "11.01",
+      "12.01"
+    ],
+    "pistas": {
+      "1.01": "entidad, unidad formuladora y su responsable, nivel de gobierno",
+      "1.02": "función, división funcional, grupo funcional, sector responsable, tipología",
+      "1.03": "nombre del proyecto de inversión",
+      "1.04": "servicio con brecha, indicador de brecha, unidad de medida, espacio geográfico, año, valor, contribución al cierre de brecha",
+      "2.01": "área de estudio: localidades, distritos, ubigeo",
+      "2.02": "área de influencia: localidades de los beneficiarios",
+      "2.03": "croquis: leyenda y fuente de información",
+      "3.01": "nombre de la unidad productora",
+      "3.02": "código de la unidad productora (modular, RENIPRESS)",
+      "3.03": "ubicación y coordenadas de la unidad productora",
+      "3.04": "diagnóstico de la unidad productora: infraestructura, equipos, personal, estado, capacidad",
+      "4.01.A": "problema central e indicador",
+      "4.01.B": "causas directas e indirectas y su sustento",
+      "4.01.C": "efectos directos e indirectos y su sustento",
+      "4.02.A": "objetivo central",
+      "4.02.B": "medios fundamentales, componentes y acciones",
+      "4.02.C": "fines directos e indirectos",
+      "4.03": "descripción de las alternativas de solución",
+      "5.01": "horizonte de evaluación: años de ejecución y de funcionamiento",
+      "6.01": "definición y caracterización del servicio",
+      "6.02": "demanda proyectada por año, parámetros, supuestos y fuentes",
+      "6.03": "oferta optimizada por año, parámetros, supuestos y fuentes",
+      "6.04": "brecha oferta-demanda por año",
+      "TECN": "análisis técnico: tamaño, localización y tecnología",
+      "8.01.A": "costo de inversión por componente y acción: activo, metrado, costo unitario y costo total",
+      "8.01.B": "gestión del proyecto, expediente técnico, supervisión, liquidación, línea de base",
+      "8.02": "reinversiones y reposición de activos por año",
+      "8.03": "costos de operación y mantenimiento sin y con proyecto, inicio de operaciones",
+      "8.04.A": "cronograma financiero por acción y periodo, inicio de ejecución, tipo y número de periodos",
+      "8.04.B": "cronograma financiero de gestión, expediente, supervisión y liquidación",
+      "8.04.C": "aporte de los beneficiarios y fondos públicos",
+      "8.05": "cronograma de metas físicas por acción y periodo",
+      "9.01": "evaluación social: VAN, TIR, VAC, CAE, costo por beneficiario, por alternativa",
+      "10.01": "sostenibilidad: responsable de la operación y mantenimiento, recursos, arreglos institucionales, capacidad del operador",
+      "10.02": "matriz de riesgos: probabilidad, impacto y medidas",
+      "11.01": "plan de implementación: actividades con fecha de inicio, fecha de fin y responsable",
+      "11.02": "modalidad de ejecución",
+      "11.03": "fuente de financiamiento",
+      "11.04": "saneamiento del terreno, factibilidad de servicios, permisos, licencias",
+      "12.01": "impactos ambientales negativos, medidas de mitigación y costo",
+      "13.01": "conclusiones y recomendaciones, viabilidad"
+    },
+    "notas": {
+      "R9": "El de la entidad de la Unidad Formuladora: ministerio u organismo nacional, gobierno regional, o municipalidad.",
+      "R15": "El nombre de la persona responsable de la Unidad Formuladora. No es quien elabora ni el responsable de la unidad ejecutora.",
+      "G27": "El Sector que tiene a cargo el servicio según el clasificador funcional (Educación, Vivienda, Interior…), aunque formule una municipalidad.",
+      "B36": "Solo la naturaleza («Mejoramiento», «Creación», «Mejoramiento y ampliación»…): la primera parte del nombre del proyecto.",
+      "J36": "La parte central del nombre: el servicio y la unidad productora, sin la naturaleza ni la localización, copiada tal como está en el nombre.",
+      "Q36": "La parte final del nombre: centro poblado, distrito, provincia y departamento.",
+      "M52": "Solo el número: la capacidad que aporta el proyecto (con proyecto menos la oferta optimizada), en la unidad del servicio. No es el valor del indicador de brecha.",
+      "UP!J7": "El código que el Sector da a la unidad productora (código modular, RENIPRESS…). Si son varios, separados por comas. No es el código del proyecto.",
+      "UP!B24": "El diagnóstico completo de la unidad productora: terreno, infraestructura, equipos, personal, operación, capacidad actual y peligros.",
+      "AREA!T41": "Qué representa cada símbolo o color del croquis.",
+      "PROB!B7": "La frase del problema central.",
+      "PROB!F7": "El nombre del indicador del problema central.",
+      "PROB!J7": "Qué mide ese indicador o cómo se calcula.",
+      "PROB!N7": "El valor actual del indicador.",
+      "PROB!B45": "La frase del objetivo central. Su indicador, su unidad y su valor salen solos de 1.04.",
+      "HORI!H7": "En AÑOS, contando el expediente técnico, la ejecución física y la liquidación. Si el documento lo da en meses, conviértelo: 18 meses = 1.5.",
+      "HORI!J7": "En AÑOS, contando el expediente técnico, la ejecución física y la liquidación. Si el documento lo da en meses, conviértelo: 18 meses = 1.5.",
+      "HORI!L7": "En AÑOS, contando el expediente técnico, la ejecución física y la liquidación. Si el documento lo da en meses, conviértelo: 18 meses = 1.5.",
+      "BREC!B9": "La explicación completa: qué es el servicio, a quién se presta y cómo. No basta el nombre del servicio.",
+      "BREC!B23": "El texto completo sobre la demanda y su fuente, copiado del documento.",
+      "BREC!B37": "El texto completo sobre la oferta y su fuente, copiado del documento.",
+      "COST!B21": "Solo el nombre del componente, sin «Componente». «Medidas de reducción del riesgo y de mitigación ambiental» no es un componente: tiene su propio grupo al final.",
+      "COST!B28": "Solo el nombre del componente, sin «Componente». «Medidas de reducción del riesgo y de mitigación ambiental» no es un componente: tiene su propio grupo al final.",
+      "COST!B33": "Solo el nombre del componente, sin «Componente». «Medidas de reducción del riesgo y de mitigación ambiental» no es un componente: tiene su propio grupo al final.",
+      "COST!B38": "Solo el nombre del componente, sin «Componente». «Medidas de reducción del riesgo y de mitigación ambiental» no es un componente: tiene su propio grupo al final.",
+      "TECN!B10": "El texto completo del análisis de tamaño, que explica por qué se elige esa capacidad. No es la contribución al cierre de la brecha.",
+      "TECN!B16": "El texto completo del análisis de localización, que explica por qué se elige ese lugar. No es la descripción del local ni del terreno que hace el diagnóstico.",
+      "TECN!B22": "El texto completo que explica el sistema constructivo, los materiales y los equipos elegidos.",
+      "COST!G84": "El mes y el año en que empieza a operar («enero de 2028»).",
+      "COST!F102": "El mes y el año en que empieza el cronograma de inversión («marzo de 2027»).",
+      "COST!F103": "La unidad de las columnas del cronograma de inversión del documento.",
+      "COST!F104": "Cuántas columnas de periodos tiene el cronograma de inversión del documento.",
+      "COST!E62": "Otros costos de inversión que no tienen fila propia: línea de base, control concurrente, estudios.",
+      "COST!C165": "X solo si el documento dice que los beneficiarios aportan a la inversión.",
+      "COST!C167": "X solo si el documento dice que los beneficiarios no aportan, o que todo se financia con fondos públicos.",
+      "GEST!F4": "Los años completos que dura el plan de implementación: 18 meses son 1 año y 6 meses. Si no llega a un año, 0.",
+      "GEST!G4": "Los meses que quedan después de los años completos: 18 meses son 1 año y 6 meses.",
+      "GEST!B68": "El texto completo de los requisitos: saneamiento del terreno, factibilidad de servicios, parámetros urbanísticos, permisos.",
+      "CONC!B6": "El texto completo de las conclusiones y recomendaciones: si es viable o no y los argumentos que lo sustentan."
+    },
+    "notasNumeral": {
+      "1.01": "La Unidad Formuladora (UF) es la que elabora la ficha. No uses los datos de la Unidad Ejecutora de Inversiones.",
+      "1.02": "Función, división y grupo funcional van con su código y su nombre («22 Educación»).",
+      "1.04": "Un indicador por fila. El valor es solo el número: si está en porcentaje, 58.39 % se escribe 58.39 y la unidad de medida es «Porcentaje».",
+      "2.01": "Una fila por localidad del ÁREA DE ESTUDIO. Repite el departamento, la provincia y el distrito en cada fila. En el ubigeo escribe los nombres, «distrito, provincia, departamento»: el programa pone el código del INEI.",
+      "2.02": "Una fila por localidad del ÁREA DE INFLUENCIA. Repite el departamento, la provincia y el distrito en cada fila. En el ubigeo escribe los nombres, «distrito, provincia, departamento»: el programa pone el código del INEI. Si el documento dice que coincide con el área de estudio, van las mismas localidades.",
+      "3.03": "Una fila por unidad productora o localización. Las coordenadas, latitud y longitud juntas, tal como las da el documento.",
+      "4.01.B": "Escribe la causa sin su numeración («CD 1»): el formato la pone. El sustento es la evidencia de esa causa directa, completa. Las causas indirectas van junto a su causa directa: la 2.1 es la primera de la causa directa 2.",
+      "4.01.C": "Escribe el efecto sin su numeración («ED 1»): el formato la pone. El sustento es la evidencia de ese efecto directo. Los efectos indirectos van junto a su efecto directo.",
+      "4.02.B": "Un medio fundamental por componente, y sus acciones a su lado: la acción 2.1 es la primera del medio 2. Son las acciones que el documento presenta con los medios, no el detalle de los costos. Sin su numeración.",
+      "4.02.C": "Sin su numeración. Cada fin indirecto va junto a su fin directo.",
+      "4.03": "El texto completo de cada alternativa, sin «Alternativa 1:», que lo pone el formato.",
+      "6.02": "Una fila por servicio o por tipo de población, en el orden del documento, con un valor por año de funcionamiento (año 1 a año 10). En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "6.03": "Oferta optimizada SIN proyecto, una fila por servicio, con un valor por año de funcionamiento. No es la capacidad con proyecto. Un «0» del documento sí se escribe. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "6.04": "La brecha (demanda menos oferta) que da el documento, una fila por servicio, con un valor por año. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "8.01.A": "Costos de la alternativa SELECCIONADA, a precios de mercado. Cada acción va en su componente, en el orden del documento; las medidas de reducción del riesgo y de mitigación ambiental tienen su propio grupo al final. Unidad física = cuántas aulas, equipos o eventos; dimensión física = su tamaño (m2, m, ha), si el documento lo da. Si la cantidad es 1, el costo unitario y el costo total son el mismo número y van los dos. No calcules lo que el documento no dice. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "8.01.B": "Costos que no son de una acción: gestión, expediente técnico, supervisión, liquidación y otros, a precios de mercado.",
+      "8.02": "Reposición de activos durante el funcionamiento: el monto va en el año en que se repone. Los años sin reposición quedan vacíos. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "8.03": "Un monto por año, del 1 al 10. Si el documento da un solo monto anual o dice que es el mismo todos los años, va en los diez. Los incrementales salen solos. Un «0» del documento sí se escribe. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "8.04.A": "Cronograma FINANCIERO de las acciones: los soles de cada acción en cada periodo. Cada fila es la acción que está en la misma posición de 8.01 (componente y número de acción). Las celdas sin monto del documento quedan vacías. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "8.04.B": "Soles de cada otro costo de inversión en cada periodo. Las celdas sin monto quedan vacías. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "8.05": "Cronograma FÍSICO: cuánto se avanza de cada acción en cada periodo, en su unidad de medida (m2, unidades, eventos), nunca soles ni porcentajes. Cada fila es la acción que está en la misma posición de 8.01. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "9.01": "Indicadores a precios SOCIALES, uno por alternativa. Solo los de la metodología que usa el documento: las demás filas quedan vacías.",
+      "10.02": "Una fila por riesgo. Probabilidad: Baja, Media o Alta. Impacto: Bajo, Moderado o Mayor («alto» del documento es Mayor; «medio», Moderado).",
+      "11.01": "Fechas de inicio y de fin de cada actividad, dd/mm/aaaa, y su órgano responsable. Hay tres etapas con las mismas actividades (convocatoria, bases, buena pro, contrato): expediente técnico, supervisión y ejecución; usa la fila de la etapa que dice el documento. Las acciones de la ejecución van una por fila, en su orden. No pongas las fechas de una etapa completa en una actividad. Las fechas son las que el documento escribe con día, mes y año: un cronograma de montos por mes no las da. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "11.02": "Marca X solo en la modalidad que dice el documento. «Por contrata» es la administración indirecta por contrata.",
+      "11.03": "Marca X en cada fuente que dice el documento. Canon, regalías, FONCOMUN e impuestos municipales son recursos determinados.",
+      "12.01": "Una fila por impacto negativo, en su etapa (ejecución o funcionamiento), con su medida de mitigación y el costo de esa medida. Si el documento dice que el costo está incluido en otra partida y no da el monto, el costo queda vacío."
+    },
+    "controles": [
+      {
+        "id": "costo-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "E66",
+        "bloque": "8.01.B",
+        "nombre": "Costo total de inversión del proyecto (alternativa seleccionada), a precios de mercado, en S/"
+      },
+      {
+        "id": "costo-directo",
+        "hoja": "COSTO TOTAL",
+        "celda": "M49",
+        "bloque": "8.01.A",
+        "nombre": "Subtotal de los componentes o acciones (sin gestión, expediente, supervisión ni liquidación), a precios de mercado, en S/"
+      },
+      {
+        "id": "otros-costos",
+        "hoja": "COSTO TOTAL",
+        "celda": "E64",
+        "bloque": "8.01.B",
+        "nombre": "Subtotal de otros costos de inversión (gestión, expediente, supervisión, liquidación y otros), en S/"
+      }
+    ],
+    "filasDe": [
+      {
+        "juegos": [
+          {
+            "grupo": "COST!B10",
+            "filas": "COST!B11:N20",
+            "nombres": "COST!B11:B20",
+            "cuadros": [
+              "COST!I111:T120",
+              "COST!J176:U185"
+            ]
+          },
+          {
+            "grupo": "COST!B21",
+            "filas": "COST!B22:N27",
+            "nombres": "COST!B22:B27",
+            "cuadros": [
+              "COST!I122:T127",
+              "COST!J186:U191"
+            ]
+          },
+          {
+            "grupo": "COST!B28",
+            "filas": "COST!B29:N32",
+            "nombres": "COST!B29:B32",
+            "cuadros": [
+              "COST!I129:T132",
+              "COST!J192:U195"
+            ]
+          },
+          {
+            "grupo": "COST!B33",
+            "filas": "COST!B34:N37",
+            "nombres": "COST!B34:B37",
+            "cuadros": [
+              "COST!I134:T137",
+              "COST!J196:U199"
+            ]
+          },
+          {
+            "grupo": "COST!B38",
+            "filas": "COST!B39:N42",
+            "nombres": "COST!B39:B42",
+            "cuadros": [
+              "COST!I139:T142",
+              "COST!J200:U203"
+            ]
+          },
+          {
+            "filas": "COST!B44:N47",
+            "nombres": "COST!B44:B47",
+            "cuadros": [
+              "COST!I144:T147",
+              "COST!J204:U207"
+            ]
+          }
+        ],
+        "totales": [
+          [
+            "N"
+          ],
+          [
+            "J",
+            "L"
+          ]
+        ]
+      }
+    ],
+    "cronogramas": [
+      {
+        "nombres": [
+          "Gestión del proyecto",
+          "Expediente técnico",
+          "Supervisión",
+          "Liquidación"
+        ],
+        "totales": "COST!E58:E61",
+        "cuadro": "COST!D152:O155"
+      }
+    ],
+    "fechas": [
+      "GEST!B7:H42"
+    ],
+    "soloSi": [
+      {
+        "campos": [
+          "HORI!J7:J10"
+        ],
+        "con": "PROB!B102",
+        "nombre": "alternativa 2"
+      },
+      {
+        "campos": [
+          "HORI!L7:L10"
+        ],
+        "con": "PROB!B105",
+        "nombre": "alternativa 3"
+      }
+    ],
+    "deOtroCuadro": [
+      {
+        "campos": [
+          "COST!B44:N47"
+        ],
+        "cuadros": [
+          "SOST!B18:O27",
+          "AMBI!B9:J18"
+        ]
+      }
+    ],
+    "conCifras": [
+      {
+        "filas": "BREC!B15:E20",
+        "cifras": "BREC!F15:O20"
+      },
+      {
+        "filas": "BREC!B29:E34",
+        "cifras": "BREC!F29:O34"
+      },
+      {
+        "filas": "BREC!B43:E48",
+        "cifras": "BREC!F43:O48"
+      }
+    ],
+    "literales": [
+      "BREC!B9",
+      "BREC!B23",
+      "BREC!B37",
+      "TECN!B10",
+      "TECN!B16",
+      "TECN!B22"
+    ],
+    "ubigeos": [
+      {
+        "ubigeo": "AREA!S10:S19",
+        "nombres": [
+          "K",
+          "G",
+          "C"
+        ]
+      },
+      {
+        "ubigeo": "AREA!S25:S34",
+        "nombres": [
+          "K",
+          "G",
+          "C"
+        ]
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "COST!F103",
+        "numero": "COST!F104",
+        "max": 12,
+        "montos": [
+          "I110:T147",
+          "D152:O156",
+          "J176:U207"
+        ],
+        "agrupar": {
+          "meses": {
+            "en": "Trimestres",
+            "de": 3
+          }
+        }
+      }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "3.02",
+      "8.02",
+      "2.03"
+    ],
+    "condicionales": {},
+    "reglas": [
+      {
+        "id": "tope-uit",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01",
+        "celdas": [
+          "E66"
+        ],
+        "max": 4125000,
+        "nivel": "error",
+        "texto": "8.01: el costo total de inversión (S/ {valor}) pasa de 750 UIT = S/ {max} (UIT 2026). Esta ficha es solo para proyectos simplificados: por encima corresponde el Formato N° 06-B u otro documento técnico."
+      },
+      {
+        "id": "costo-11",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD11"
+        ],
+        "ver": "N11",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 1 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-12",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD12"
+        ],
+        "ver": "N12",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 2 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-13",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD13"
+        ],
+        "ver": "N13",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 3 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-14",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD14"
+        ],
+        "ver": "N14",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 4 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-15",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD15"
+        ],
+        "ver": "N15",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 5 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-16",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD16"
+        ],
+        "ver": "N16",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 6 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-17",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD17"
+        ],
+        "ver": "N17",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 7 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-18",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD18"
+        ],
+        "ver": "N18",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 8 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-19",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD19"
+        ],
+        "ver": "N19",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 9 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-20",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD20"
+        ],
+        "ver": "N20",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 10 del componente 1 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-22",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD22"
+        ],
+        "ver": "N22",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 1 del componente 2 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-23",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD23"
+        ],
+        "ver": "N23",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 2 del componente 2 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-24",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD24"
+        ],
+        "ver": "N24",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 3 del componente 2 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-25",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD25"
+        ],
+        "ver": "N25",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 4 del componente 2 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-26",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD26"
+        ],
+        "ver": "N26",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 5 del componente 2 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-27",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD27"
+        ],
+        "ver": "N27",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 6 del componente 2 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-29",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD29"
+        ],
+        "ver": "N29",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 1 del componente 3 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-30",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD30"
+        ],
+        "ver": "N30",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 2 del componente 3 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-31",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD31"
+        ],
+        "ver": "N31",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 3 del componente 3 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-32",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD32"
+        ],
+        "ver": "N32",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 4 del componente 3 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-34",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD34"
+        ],
+        "ver": "N34",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 1 del componente 4 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-35",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD35"
+        ],
+        "ver": "N35",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 2 del componente 4 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-36",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD36"
+        ],
+        "ver": "N36",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 3 del componente 4 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-37",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD37"
+        ],
+        "ver": "N37",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 4 del componente 4 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-39",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD39"
+        ],
+        "ver": "N39",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 1 del componente 5 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-40",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD40"
+        ],
+        "ver": "N40",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 2 del componente 5 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-41",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD41"
+        ],
+        "ver": "N41",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 3 del componente 5 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-42",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD42"
+        ],
+        "ver": "N42",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la acción 4 del componente 5 no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-44",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD44"
+        ],
+        "ver": "N44",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la medida 1 de riesgo y mitigación no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-45",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD45"
+        ],
+        "ver": "N45",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la medida 2 de riesgo y mitigación no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-46",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD46"
+        ],
+        "ver": "N46",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la medida 3 de riesgo y mitigación no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "costo-47",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD47"
+        ],
+        "ver": "N47",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.01: el costo total de la medida 4 de riesgo y mitigación no es su costo unitario por su cantidad ni por su dimensión física (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-111",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD111"
+        ],
+        "ver": "I111",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 1 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-112",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD112"
+        ],
+        "ver": "I112",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 2 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-113",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD113"
+        ],
+        "ver": "I113",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 3 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-114",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD114"
+        ],
+        "ver": "I114",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 4 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-115",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD115"
+        ],
+        "ver": "I115",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 5 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-116",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD116"
+        ],
+        "ver": "I116",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 6 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-117",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD117"
+        ],
+        "ver": "I117",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 7 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-118",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD118"
+        ],
+        "ver": "I118",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 8 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-119",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD119"
+        ],
+        "ver": "I119",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 9 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-120",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD120"
+        ],
+        "ver": "I120",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 10 del componente 1 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-122",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD122"
+        ],
+        "ver": "I122",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 1 del componente 2 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-123",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD123"
+        ],
+        "ver": "I123",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 2 del componente 2 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-124",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD124"
+        ],
+        "ver": "I124",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 3 del componente 2 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-125",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD125"
+        ],
+        "ver": "I125",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 4 del componente 2 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-126",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD126"
+        ],
+        "ver": "I126",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 5 del componente 2 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-127",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD127"
+        ],
+        "ver": "I127",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 6 del componente 2 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-129",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD129"
+        ],
+        "ver": "I129",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 1 del componente 3 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-130",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD130"
+        ],
+        "ver": "I130",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 2 del componente 3 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-131",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD131"
+        ],
+        "ver": "I131",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 3 del componente 3 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-132",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD132"
+        ],
+        "ver": "I132",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 4 del componente 3 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-134",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD134"
+        ],
+        "ver": "I134",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 1 del componente 4 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-135",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD135"
+        ],
+        "ver": "I135",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 2 del componente 4 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-136",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD136"
+        ],
+        "ver": "I136",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 3 del componente 4 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-137",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD137"
+        ],
+        "ver": "I137",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 4 del componente 4 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-139",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD139"
+        ],
+        "ver": "I139",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 1 del componente 5 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-140",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD140"
+        ],
+        "ver": "I140",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 2 del componente 5 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-141",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD141"
+        ],
+        "ver": "I141",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 3 del componente 5 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-142",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD142"
+        ],
+        "ver": "I142",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la acción 4 del componente 5 no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-144",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD144"
+        ],
+        "ver": "I144",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la medida 1 de riesgo y mitigación no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-145",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD145"
+        ],
+        "ver": "I145",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la medida 2 de riesgo y mitigación no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-146",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD146"
+        ],
+        "ver": "I146",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la medida 3 de riesgo y mitigación no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-147",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "XFD147"
+        ],
+        "ver": "I147",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para la medida 4 de riesgo y mitigación no coincide con su costo total en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-otros-0",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.B",
+        "celdas": [
+          "XFD152"
+        ],
+        "ver": "D152",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para «Gestión del proyecto» no coincide con su costo en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-otros-1",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.B",
+        "celdas": [
+          "XFD153"
+        ],
+        "ver": "D153",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para «Expediente técnico» no coincide con su costo en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-otros-2",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.B",
+        "celdas": [
+          "XFD154"
+        ],
+        "ver": "D154",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para «Supervisión» no coincide con su costo en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-otros-3",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.B",
+        "celdas": [
+          "XFD155"
+        ],
+        "ver": "D155",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para «Liquidación» no coincide con su costo en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-otros-4",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.B",
+        "celdas": [
+          "XFD156"
+        ],
+        "ver": "D156",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "8.04: lo programado para «Otros costos» no coincide con su costo en 8.01 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-176",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD176"
+        ],
+        "ver": "J176",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 1 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-177",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD177"
+        ],
+        "ver": "J177",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 2 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-178",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD178"
+        ],
+        "ver": "J178",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 3 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-179",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD179"
+        ],
+        "ver": "J179",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 4 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-180",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD180"
+        ],
+        "ver": "J180",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 5 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-181",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD181"
+        ],
+        "ver": "J181",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 6 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-182",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD182"
+        ],
+        "ver": "J182",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 7 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-183",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD183"
+        ],
+        "ver": "J183",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 8 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-184",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD184"
+        ],
+        "ver": "J184",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 9 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-185",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD185"
+        ],
+        "ver": "J185",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 10 del componente 1 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-186",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD186"
+        ],
+        "ver": "J186",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 1 del componente 2 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-187",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD187"
+        ],
+        "ver": "J187",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 2 del componente 2 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-188",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD188"
+        ],
+        "ver": "J188",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 3 del componente 2 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-189",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD189"
+        ],
+        "ver": "J189",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 4 del componente 2 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-190",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD190"
+        ],
+        "ver": "J190",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 5 del componente 2 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-191",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD191"
+        ],
+        "ver": "J191",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 6 del componente 2 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-192",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD192"
+        ],
+        "ver": "J192",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 1 del componente 3 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-193",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD193"
+        ],
+        "ver": "J193",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 2 del componente 3 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-194",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD194"
+        ],
+        "ver": "J194",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 3 del componente 3 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-195",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD195"
+        ],
+        "ver": "J195",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 4 del componente 3 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-196",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD196"
+        ],
+        "ver": "J196",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 1 del componente 4 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-197",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD197"
+        ],
+        "ver": "J197",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 2 del componente 4 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-198",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD198"
+        ],
+        "ver": "J198",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 3 del componente 4 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-199",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD199"
+        ],
+        "ver": "J199",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 4 del componente 4 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-200",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD200"
+        ],
+        "ver": "J200",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 1 del componente 5 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-201",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD201"
+        ],
+        "ver": "J201",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 2 del componente 5 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-202",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD202"
+        ],
+        "ver": "J202",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 3 del componente 5 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-203",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD203"
+        ],
+        "ver": "J203",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la acción 4 del componente 5 no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-204",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD204"
+        ],
+        "ver": "J204",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la medida 1 de riesgo y mitigación no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-205",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD205"
+        ],
+        "ver": "J205",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la medida 2 de riesgo y mitigación no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-206",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD206"
+        ],
+        "ver": "J206",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la medida 3 de riesgo y mitigación no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "metas-207",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.05",
+        "celdas": [
+          "XFD207"
+        ],
+        "ver": "J207",
+        "min": -0.01,
+        "max": 0.01,
+        "nivel": "aviso",
+        "texto": "8.05: la suma de las metas físicas de la medida 4 de riesgo y mitigación no es la meta de 8.01 (diferencia: {valor})."
+      },
+      {
+        "id": "periodos",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.A",
+        "celdas": [
+          "F104"
+        ],
+        "min": 1,
+        "max": 12,
+        "texto": "8.04: el número de periodos es {valor}, pero el cronograma tiene {max} columnas: no entra. Usa un periodo mayor (trimestres, por ejemplo)."
+      },
+      {
+        "id": "aporte-dos",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.C",
+        "celdas": [
+          "XFD165"
+        ],
+        "ver": "C165",
+        "min": 0,
+        "max": 1,
+        "nivel": "error",
+        "texto": "8.04: están marcados a la vez el SÍ y el NO del aporte de los beneficiarios. Deja uno solo."
+      },
+      {
+        "id": "aporte-monto",
+        "tipo": "siEntonces",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.04.C",
+        "si": {
+          "celda": "C165",
+          "hoja": "COSTO TOTAL",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H165",
+          "hoja": "COSTO TOTAL",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "8.04: los beneficiarios aportan, pero falta el monto del aporte."
+      },
+      {
+        "id": "mitigacion",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "8.01.A",
+        "celdas": [
+          "XFD66"
+        ],
+        "ver": "N44",
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "12.01: las medidas de mitigación durante la ejecución cuestan S/ {valor} más que lo presupuestado en 8.01 para riesgo y mitigación ambiental."
+      },
+      {
+        "id": "brecha-negativa-0",
+        "tipo": "rango",
+        "hoja": "BRECHA DE SERVICIO",
+        "numeral": "6.04",
+        "celdas": [
+          "XFD43"
+        ],
+        "ver": "F43",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "6.04: la brecha del servicio 1 es negativa en {valor} año(s): la oferta sin proyecto ya cubriría la demanda. Revisa el signo (demanda menos oferta) o el sustento del proyecto."
+      },
+      {
+        "id": "brecha-negativa-1",
+        "tipo": "rango",
+        "hoja": "BRECHA DE SERVICIO",
+        "numeral": "6.04",
+        "celdas": [
+          "XFD44"
+        ],
+        "ver": "F44",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "6.04: la brecha del servicio 2 es negativa en {valor} año(s): la oferta sin proyecto ya cubriría la demanda. Revisa el signo (demanda menos oferta) o el sustento del proyecto."
+      },
+      {
+        "id": "brecha-negativa-2",
+        "tipo": "rango",
+        "hoja": "BRECHA DE SERVICIO",
+        "numeral": "6.04",
+        "celdas": [
+          "XFD45"
+        ],
+        "ver": "F45",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "6.04: la brecha del servicio 3 es negativa en {valor} año(s): la oferta sin proyecto ya cubriría la demanda. Revisa el signo (demanda menos oferta) o el sustento del proyecto."
+      },
+      {
+        "id": "brecha-negativa-3",
+        "tipo": "rango",
+        "hoja": "BRECHA DE SERVICIO",
+        "numeral": "6.04",
+        "celdas": [
+          "XFD46"
+        ],
+        "ver": "F46",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "6.04: la brecha del servicio 4 es negativa en {valor} año(s): la oferta sin proyecto ya cubriría la demanda. Revisa el signo (demanda menos oferta) o el sustento del proyecto."
+      },
+      {
+        "id": "brecha-negativa-4",
+        "tipo": "rango",
+        "hoja": "BRECHA DE SERVICIO",
+        "numeral": "6.04",
+        "celdas": [
+          "XFD47"
+        ],
+        "ver": "F47",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "6.04: la brecha del servicio 5 es negativa en {valor} año(s): la oferta sin proyecto ya cubriría la demanda. Revisa el signo (demanda menos oferta) o el sustento del proyecto."
+      },
+      {
+        "id": "brecha-negativa-5",
+        "tipo": "rango",
+        "hoja": "BRECHA DE SERVICIO",
+        "numeral": "6.04",
+        "celdas": [
+          "XFD48"
+        ],
+        "ver": "F48",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "6.04: la brecha del servicio 6 es negativa en {valor} año(s): la oferta sin proyecto ya cubriría la demanda. Revisa el signo (demanda menos oferta) o el sustento del proyecto."
+      },
+      {
+        "id": "indicador-valor",
+        "tipo": "rango",
+        "hoja": "DATOS GENERALES",
+        "numeral": "4.01.A",
+        "celdas": [
+          "XFD47"
+        ],
+        "ver": "Y47",
+        "min": -0.005,
+        "max": 0.005,
+        "nivel": "aviso",
+        "texto": "1.04 y 4.01 usan el mismo indicador con valores distintos (diferencia: {valor})."
+      },
+      {
+        "id": "modalidad",
+        "tipo": "unaMarca",
+        "hoja": "GESTIÓN",
+        "numeral": "11.02",
+        "celdas": [
+          "G48:G52"
+        ],
+        "min": 1,
+        "max": 1,
+        "texto": "11.02: marca con X una sola modalidad de ejecución."
+      },
+      {
+        "id": "fuente",
+        "tipo": "unaMarca",
+        "hoja": "GESTIÓN",
+        "numeral": "11.03",
+        "celdas": [
+          "G58:G62"
+        ],
+        "min": 1,
+        "max": 5,
+        "texto": "11.03: marca con X al menos una fuente de financiamiento."
+      },
+      {
+        "id": "duracion",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD4"
+        ],
+        "ver": "F4",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "11.01: la duración del plan (años y meses) no coincide con las fechas de sus actividades (diferencia: {valor} meses)."
+      },
+      {
+        "id": "fechas-11",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD11"
+        ],
+        "ver": "G11",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-12",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD12"
+        ],
+        "ver": "G12",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-13",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD13"
+        ],
+        "ver": "G13",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-14",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD14"
+        ],
+        "ver": "G14",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-15",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD15"
+        ],
+        "ver": "G15",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-18",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD18"
+        ],
+        "ver": "G18",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-19",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD19"
+        ],
+        "ver": "G19",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-20",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD20"
+        ],
+        "ver": "G20",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-21",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD21"
+        ],
+        "ver": "G21",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-22",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD22"
+        ],
+        "ver": "G22",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-25",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD25"
+        ],
+        "ver": "G25",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-26",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD26"
+        ],
+        "ver": "G26",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-27",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD27"
+        ],
+        "ver": "G27",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-28",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD28"
+        ],
+        "ver": "G28",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-30",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD30"
+        ],
+        "ver": "G30",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-31",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD31"
+        ],
+        "ver": "G31",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-32",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD32"
+        ],
+        "ver": "G32",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-33",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD33"
+        ],
+        "ver": "G33",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-34",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD34"
+        ],
+        "ver": "G34",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-35",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD35"
+        ],
+        "ver": "G35",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-36",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD36"
+        ],
+        "ver": "G36",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-37",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD37"
+        ],
+        "ver": "G37",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-38",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD38"
+        ],
+        "ver": "G38",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-39",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD39"
+        ],
+        "ver": "G39",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-40",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD40"
+        ],
+        "ver": "G40",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-41",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD41"
+        ],
+        "ver": "G41",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "fechas-42",
+        "tipo": "rango",
+        "hoja": "GESTIÓN",
+        "numeral": "11.01",
+        "celdas": [
+          "XFD42"
+        ],
+        "ver": "G42",
+        "max": 0,
+        "nivel": "error",
+        "texto": "11.01: la fecha de fin es anterior a la de inicio."
+      },
+      {
+        "id": "horizonte-H",
+        "tipo": "rango",
+        "hoja": "HORIZONTE DE EVALUACIÓN",
+        "numeral": "5.01",
+        "celdas": [
+          "H7"
+        ],
+        "max": 5,
+        "nivel": "aviso",
+        "texto": "5.01: {valor} años de ejecución es mucho para una ficha simplificada: revisa que no sean meses."
+      },
+      {
+        "id": "horizonte-J",
+        "tipo": "rango",
+        "hoja": "HORIZONTE DE EVALUACIÓN",
+        "numeral": "5.01",
+        "celdas": [
+          "J7"
+        ],
+        "max": 5,
+        "nivel": "aviso",
+        "texto": "5.01: {valor} años de ejecución es mucho para una ficha simplificada: revisa que no sean meses."
+      },
+      {
+        "id": "horizonte-L",
+        "tipo": "rango",
+        "hoja": "HORIZONTE DE EVALUACIÓN",
+        "numeral": "5.01",
+        "celdas": [
+          "L7"
+        ],
+        "max": 5,
+        "nivel": "aviso",
+        "texto": "5.01: {valor} años de ejecución es mucho para una ficha simplificada: revisa que no sean meses."
+      },
+      {
+        "id": "anio-0",
+        "tipo": "rango",
+        "hoja": "DATOS GENERALES",
+        "numeral": "1.04",
+        "celdas": [
+          "U47"
+        ],
+        "min": 2000,
+        "max": 2040,
+        "nivel": "error",
+        "texto": "1.04: el año del indicador debe tener cuatro cifras ({valor} no lo es)."
+      },
+      {
+        "id": "anio-1",
+        "tipo": "rango",
+        "hoja": "DATOS GENERALES",
+        "numeral": "1.04",
+        "celdas": [
+          "U48"
+        ],
+        "min": 2000,
+        "max": 2040,
+        "nivel": "error",
+        "texto": "1.04: el año del indicador debe tener cuatro cifras ({valor} no lo es)."
+      },
+      {
+        "id": "anio-2",
+        "tipo": "rango",
+        "hoja": "DATOS GENERALES",
+        "numeral": "1.04",
+        "celdas": [
+          "U49"
+        ],
+        "min": 2000,
+        "max": 2040,
+        "nivel": "error",
+        "texto": "1.04: el año del indicador debe tener cuatro cifras ({valor} no lo es)."
+      }
+    ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "R11",
+        "nombre": "Entidad"
+      },
+      {
+        "celda": "R13",
+        "nombre": "Unidad Formuladora"
+      },
+      {
+        "celda": "J36",
+        "nombre": "Objeto de la intervención"
+      }
+    ],
+    "alcance": [],
+    "consulta": "niveles de documentos técnicos, ficha técnica simplificada 750 UIT, contenido mínimo, criterios de viabilidad, contribución al cierre de brechas, sostenibilidad, saneamiento físico legal, evaluación social costo eficacia"
+  }
+}

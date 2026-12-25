@@ -1,0 +1,5 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-A (no es un documento oficial)
+
+Presupuesto (06_Costos.xlsx), otros costos de inversión: donde dice «Expediente técnico, S/ 46 800», debe decir «Expediente técnico, S/ 48 600».

@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-A (no es un documento oficial)
+
+Caso: Complejo deportivo Las Dunas – Vista Alegre, Nasca (costa)
+Plantilla: ftg-6a. Lo genera generar_casos.py con los datos de caso_nasca.py.
+
+Qué prueba: expediente completo en 13 archivos (PDF, Word, Excel, láminas, foto y escaneo), dos indicadores de brecha, dos alternativas, metodología costo – eficiencia, costos por unidad física y por dimensión física, cronograma de 10 meses.
+Fe de erratas: expediente técnico, S/ 48 600.
+Sin dato: código de la unidad productora, alternativa 3, VAN y TIR, proceso de selección del expediente técnico, costo de la medida contra el ruido.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ftg-6a/caso-nasca

@@ -4,7 +4,7 @@
 // y los meses 13 a 15 se pierden.
 import { aNumero, clave, validar } from './valores.mjs';
 
-const UNIDADES = { ano: 'ano', mes: 'mes', trimestre: 'trimestre', semestre: 'semestre', bimestre: 'bimestre' };
+const UNIDADES = { ano: 'ano', mes: 'mes', trimestre: 'trimestre', semestre: 'semestre', bimestre: 'bimestre', cuatrimestre: 'cuatrimestre' };
 const unidad = (x) => UNIDADES[clave(x).trim().replace(/(?<=mes|bre)(?:es|s)$|(?<=ano)s$/, '')] ?? null;
 const plana = (x) => clave(String(x ?? '').replace(/[|\t]/g, ' ')).replace(/\s+/g, ' ').trim();
 const colNum = (l) => [...l].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);

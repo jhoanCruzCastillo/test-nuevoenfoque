@@ -1,0 +1,1347 @@
+{
+ "plantilla": "ftg-6a",
+ "caso": "Complejo deportivo Las Dunas – Vista Alegre, Nasca (costa)",
+ "celdas": {
+  "R9": "Gobierno Local",
+  "R11": {
+   "~": "Municipalidad Distrital de Vista Alegre"
+  },
+  "R13": {
+   "~": "Subgerencia de Estudios y Proyectos"
+  },
+  "R15": {
+   "~": "Ing. Marleni Quispe Uchuya"
+  },
+  "G21": {
+   "~": "Cultura y Deporte"
+  },
+  "G23": {
+   "~": "Deportes"
+  },
+  "G25": {
+   "~": "Infraestructura deportiva y recreativa"
+  },
+  "G27": {
+   "~": "Educación"
+  },
+  "G29": {
+   "~": "Práctica deportiva y/o recreativa"
+  },
+  "B36": "Mejoramiento y ampliación",
+  "J36": {
+   "~": "servicio de práctica deportiva y"
+  },
+  "Q36": {
+   "~": "distrito de Vista Alegre"
+  },
+  "M43": {
+   "~": "Servicio de práctica deportiva"
+  },
+  "M52": 1840,
+  "B47": {
+   "~": "Porcentaje de personas que no"
+  },
+  "M47": "Porcentaje",
+  "Q47": {
+   "~": "Distrito de"
+  },
+  "U47": 2025,
+  "Y47": 81.6,
+  "B48": {
+   "~": "Porcentaje de instalaciones deportivas y/o"
+  },
+  "M48": "Porcentaje",
+  "Q48": {
+   "~": "Provincia de"
+  },
+  "U48": 2025,
+  "Y48": 74.25,
+  "AREA!C10": "Ica",
+  "AREA!G10": "Nasca",
+  "AREA!K10": "Vista Alegre",
+  "AREA!O10": "Las Dunas",
+  "AREA!S10": "110305",
+  "AREA!C11": "Ica",
+  "AREA!G11": "Nasca",
+  "AREA!K11": "Vista Alegre",
+  "AREA!O11": "Nueva Unión",
+  "AREA!S11": "110305",
+  "AREA!C12": "Ica",
+  "AREA!G12": "Nasca",
+  "AREA!K12": "Vista Alegre",
+  "AREA!O12": "Nueva Villa",
+  "AREA!S12": "110305",
+  "AREA!C13": "Ica",
+  "AREA!G13": "Nasca",
+  "AREA!K13": "Nasca",
+  "AREA!O13": "Cajuca",
+  "AREA!S13": "110301",
+  "AREA!C25": "Ica",
+  "AREA!G25": "Nasca",
+  "AREA!K25": "Vista Alegre",
+  "AREA!O25": "Las Dunas",
+  "AREA!S25": "110305",
+  "AREA!C26": "Ica",
+  "AREA!G26": "Nasca",
+  "AREA!K26": "Vista Alegre",
+  "AREA!O26": "Nueva Unión",
+  "AREA!S26": "110305",
+  "AREA!C27": "Ica",
+  "AREA!G27": "Nasca",
+  "AREA!K27": "Vista Alegre",
+  "AREA!O27": "Nueva Villa",
+  "AREA!S27": "110305",
+  "AREA!T41": {
+   "~": "en rojo, el complejo deportivo"
+  },
+  "AREA!G42": {
+   "~": "Plano catastral de la"
+  },
+  "UP!F5": {
+   "~": "Complejo deportivo Las Dunas"
+  },
+  "UP!C14": "Ica",
+  "UP!F14": "Nasca",
+  "UP!I14": "Vista Alegre",
+  "UP!L14": "Las Dunas",
+  "UP!O14": {
+   "~": "-14.8412"
+  },
+  "UP!B24": {
+   "~": "partida 11048827"
+  },
+  "PROB!B7": {
+   "~": "Población de Las Dunas accede"
+  },
+  "PROB!F7": {
+   "~": "Porcentaje de personas que no"
+  },
+  "PROB!J7": {
+   "~": "Personas de 5 a"
+  },
+  "PROB!M7": "Porcentaje",
+  "PROB!N7": 81.6,
+  "PROB!B11": {
+   "~": "Inadecuada infraestructura para la práctica"
+  },
+  "PROB!F11": {
+   "~": "Losa fisurada en 60 %"
+  },
+  "PROB!J11": {
+   "~": "Deterioro de la losa por"
+  },
+  "PROB!J12": {
+   "~": "Ausencia de graderías, sombra e"
+  },
+  "PROB!B14": {
+   "~": "Insuficiente equipamiento deportivo"
+  },
+  "PROB!F14": {
+   "~": "Solo quedan dos arcos oxidados"
+  },
+  "PROB!J14": {
+   "~": "Falta de reposición de implementos"
+  },
+  "PROB!B17": {
+   "~": "Limitada gestión del servicio deportivo"
+  },
+  "PROB!F17": {
+   "~": "No hay programación de actividades"
+  },
+  "PROB!J17": {
+   "~": "Desconocimiento de la gestión de"
+  },
+  "PROB!J18": {
+   "~": "Escasa organización de los usuarios"
+  },
+  "PROB!B29": {
+   "~": "Reducida práctica de actividad física"
+  },
+  "PROB!F29": {
+   "~": "El 72 % de los"
+  },
+  "PROB!J29": {
+   "~": "Aumento del sobrepeso infantil"
+  },
+  "PROB!J30": {
+   "~": "Uso inadecuado del tiempo libre"
+  },
+  "PROB!B32": {
+   "~": "Práctica del deporte en la"
+  },
+  "PROB!F32": {
+   "~": "El puesto de salud atendió"
+  },
+  "PROB!J32": {
+   "~": "Mayor riesgo de accidentes de"
+  },
+  "PROB!B45": {
+   "~": "Población de Las Dunas accede"
+  },
+  "PROB!C52": {
+   "~": "Adecuada infraestructura para la práctica"
+  },
+  "PROB!G52": {
+   "~": "Construcción de una losa multiuso"
+  },
+  "PROB!G53": {
+   "~": "Construcción de graderías con cobertura"
+  },
+  "PROB!G54": {
+   "~": "Construcción de servicios higiénicos y"
+  },
+  "PROB!G55": {
+   "~": "Instalación de iluminación LED"
+  },
+  "PROB!C62": {
+   "~": "Suficiente equipamiento deportivo"
+  },
+  "PROB!G62": {
+   "~": "Adquisición de implementos deportivos"
+  },
+  "PROB!C68": {
+   "~": "Adecuada gestión del servicio deportivo"
+  },
+  "PROB!G68": {
+   "~": "Capacitación en gestión de instalaciones"
+  },
+  "PROB!B84": {
+   "~": "Mayor práctica de actividad física"
+  },
+  "PROB!F84": {
+   "~": "Disminución del sobrepeso infantil"
+  },
+  "PROB!F85": {
+   "~": "Uso adecuado del tiempo libre"
+  },
+  "PROB!B87": {
+   "~": "Práctica del deporte en espacios"
+  },
+  "PROB!F87": {
+   "~": "Menor riesgo de accidentes de"
+  },
+  "PROB!B99": {
+   "~": "Demolición de la losa existente"
+  },
+  "PROB!B102": {
+   "~": "Mismo programa, con una losa"
+  },
+  "HORI!H7": 1,
+  "HORI!H10": 10,
+  "HORI!J7": 1,
+  "HORI!J10": 10,
+  "BREC!B9": {
+   "~": "El servicio consiste en poner"
+  },
+  "BREC!B15": {
+   "~": "Práctica deportiva libre"
+  },
+  "BREC!C15": {
+   "~": "Vecinos de 15"
+  },
+  "BREC!E15": "Usuarios/año",
+  "BREC!F15": 1980,
+  "BREC!G15": 2012,
+  "BREC!H15": 2044,
+  "BREC!I15": 2077,
+  "BREC!J15": 2110,
+  "BREC!K15": 2144,
+  "BREC!L15": 2178,
+  "BREC!M15": 2213,
+  "BREC!N15": 2248,
+  "BREC!O15": 2284,
+  "BREC!B16": {
+   "~": "Talleres deportivos"
+  },
+  "BREC!C16": {
+   "~": "Niñas, niños y"
+  },
+  "BREC!E16": "Usuarios/año",
+  "BREC!F16": 820,
+  "BREC!G16": 833,
+  "BREC!H16": 847,
+  "BREC!I16": 860,
+  "BREC!J16": 874,
+  "BREC!K16": 888,
+  "BREC!L16": 902,
+  "BREC!M16": 916,
+  "BREC!N16": 931,
+  "BREC!O16": 946,
+  "BREC!B23": {
+   "~": "La demanda crece 1.62 %"
+  },
+  "BREC!B29": {
+   "~": "Práctica deportiva libre"
+  },
+  "BREC!C29": {
+   "~": "Vecinos de 15"
+  },
+  "BREC!E29": "Usuarios/año",
+  "BREC!F29": 960,
+  "BREC!G29": 960,
+  "BREC!H29": 960,
+  "BREC!I29": 960,
+  "BREC!J29": 960,
+  "BREC!K29": 960,
+  "BREC!L29": 960,
+  "BREC!M29": 960,
+  "BREC!N29": 960,
+  "BREC!O29": 960,
+  "BREC!B30": {
+   "~": "Talleres deportivos"
+  },
+  "BREC!C30": {
+   "~": "Niñas, niños y"
+  },
+  "BREC!E30": "Usuarios/año",
+  "BREC!F30": 0,
+  "BREC!G30": 0,
+  "BREC!H30": 0,
+  "BREC!I30": 0,
+  "BREC!J30": 0,
+  "BREC!K30": 0,
+  "BREC!L30": 0,
+  "BREC!M30": 0,
+  "BREC!N30": 0,
+  "BREC!O30": 0,
+  "BREC!B37": [
+   {
+    "~": "La oferta optimizada supone usar"
+   }
+  ],
+  "BREC!B43": {
+   "~": "Práctica deportiva libre"
+  },
+  "BREC!C43": {
+   "~": "Vecinos de 15"
+  },
+  "BREC!E43": "Usuarios/año",
+  "BREC!F43": 1020,
+  "BREC!G43": 1052,
+  "BREC!H43": 1084,
+  "BREC!I43": 1117,
+  "BREC!J43": 1150,
+  "BREC!K43": 1184,
+  "BREC!L43": 1218,
+  "BREC!M43": 1253,
+  "BREC!N43": 1288,
+  "BREC!O43": 1324,
+  "BREC!B44": {
+   "~": "Talleres deportivos"
+  },
+  "BREC!C44": {
+   "~": "Niñas, niños y"
+  },
+  "BREC!E44": "Usuarios/año",
+  "BREC!F44": 820,
+  "BREC!G44": 833,
+  "BREC!H44": 847,
+  "BREC!I44": 860,
+  "BREC!J44": 874,
+  "BREC!K44": 888,
+  "BREC!L44": 902,
+  "BREC!M44": 916,
+  "BREC!N44": 931,
+  "BREC!O44": 946,
+  "TECN!B10": {
+   "~": "La losa multiuso de 32"
+  },
+  "TECN!B16": {
+   "~": "Se mantiene en el terreno"
+  },
+  "TECN!B22": {
+   "~": "Se eligió concreto pulido de"
+  },
+  "COST!B10": {
+   "~": "Adecuada infraestructura deportiva"
+  },
+  "COST!B21": {
+   "~": "Suficiente equipamiento deportivo"
+  },
+  "COST!B28": {
+   "~": "Adecuada gestión del servicio deportivo"
+  },
+  "COST!B11": {
+   "~": "Demolición de la losa existente"
+  },
+  "COST!E11": {
+   "~": "Losa"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Losa",
+  "COST!J11": 1,
+  "COST!K11": "m2",
+  "COST!L11": 640,
+  "COST!N11": 27200.0,
+  "COST!M11": 42.5,
+  "COST!B12": {
+   "~": "Construcción de losa multiuso"
+  },
+  "COST!E12": {
+   "~": "Losa multiuso"
+  },
+  "COST!G12": "Infraestructura",
+  "COST!I12": "Losa",
+  "COST!J12": 1,
+  "COST!K12": "m2",
+  "COST!L12": 576,
+  "COST!N12": 179942.4,
+  "COST!M12": 312.4,
+  "COST!B13": {
+   "~": "Construcción de graderías con cobertura"
+  },
+  "COST!E13": {
+   "~": "Graderías"
+  },
+  "COST!G13": "Infraestructura",
+  "COST!I13": "Tribuna",
+  "COST!J13": 2,
+  "COST!K13": "m2",
+  "COST!L13": 184,
+  "COST!N13": 232760,
+  "COST!M13": 1265,
+  "COST!B14": {
+   "~": "Construcción de servicios higiénicos y"
+  },
+  "COST!E14": {
+   "~": "Servicios higiénicos"
+  },
+  "COST!G14": "Infraestructura",
+  "COST!I14": "Ambiente",
+  "COST!J14": 4,
+  "COST!K14": "m2",
+  "COST!L14": 68.5,
+  "COST!N14": 169880.0,
+  "COST!M14": 2480,
+  "COST!B15": {
+   "~": "Instalación de iluminación LED"
+  },
+  "COST!E15": {
+   "~": "Sistema de"
+  },
+  "COST!G15": "Infraestructura",
+  "COST!I15": "Poste",
+  "COST!J15": 6,
+  "COST!N15": 89100,
+  "COST!M15": 14850,
+  "COST!B16": {
+   "~": "Construcción de cerco perimétrico"
+  },
+  "COST!E16": {
+   "~": "Cerco"
+  },
+  "COST!G16": "Infraestructura",
+  "COST!I16": "Cerco",
+  "COST!J16": 1,
+  "COST!K16": "m",
+  "COST!L16": 238,
+  "COST!N16": 164220,
+  "COST!M16": 690,
+  "COST!B22": {
+   "~": "Adquisición de tableros y arcos"
+  },
+  "COST!E22": {
+   "~": "Tableros y"
+  },
+  "COST!G22": "Equipamiento",
+  "COST!I22": "Juego",
+  "COST!J22": 2,
+  "COST!N22": 17800,
+  "COST!M22": 8900,
+  "COST!B23": {
+   "~": "Adquisición de implementos para talleres"
+  },
+  "COST!E23": {
+   "~": "Implementos deportivos"
+  },
+  "COST!G23": "Equipamiento",
+  "COST!I23": "Kit",
+  "COST!J23": 12,
+  "COST!N23": 17400,
+  "COST!M23": 1450,
+  "COST!B29": {
+   "~": "Capacitación en gestión de instalaciones"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Taller",
+  "COST!J29": 4,
+  "COST!N29": 24800,
+  "COST!M29": 6200,
+  "COST!B44": {
+   "~": "Instalación de barreras cortaviento"
+  },
+  "COST!E44": {
+   "~": "Cerco"
+  },
+  "COST!G44": "Infraestructura",
+  "COST!I44": "Barrera",
+  "COST!J44": 2,
+  "COST!K44": "m",
+  "COST!L44": 64,
+  "COST!N44": 24640,
+  "COST!M44": 385,
+  "COST!B45": {
+   "~": "Riego y control de polvo"
+  },
+  "COST!E45": {
+   "~": "Obra"
+  },
+  "COST!G45": "Infraestructura",
+  "COST!I45": "Mes",
+  "COST!J45": 6,
+  "COST!N45": 9000,
+  "COST!M45": 1500,
+  "COST!E58": 28500,
+  "COST!E59": 48600,
+  "COST!E60": 58200,
+  "COST!E61": 14500,
+  "COST!E62": 9000,
+  "COST!B73": {
+   "~": "Reposición de equipamiento deportivo"
+  },
+  "COST!D73": {
+   "~": "Tableros y arcos"
+  },
+  "COST!F73": "Equipamiento",
+  "COST!M73": 17800,
+  "COST!D74": {
+   "~": "Implementos deportivos"
+  },
+  "COST!F74": "Equipamiento",
+  "COST!K74": 17400,
+  "COST!N74": 17400,
+  "COST!F102": [
+   "mayo de 2027",
+   {
+    "~": "mayo de 2027"
+   },
+   {
+    "~": "05/2027"
+   },
+   {
+    "~": "mayo 2027"
+   }
+  ],
+  "COST!F103": "Meses",
+  "COST!F104": 10,
+  "COST!K111": 27200,
+  "COST!L112": 53982.72,
+  "COST!M112": 89971.2,
+  "COST!N112": 35988.48,
+  "COST!M113": 58190,
+  "COST!N113": 93104,
+  "COST!O113": 81466,
+  "COST!L114": 33976,
+  "COST!M114": 50964,
+  "COST!N114": 50964,
+  "COST!O114": 33976,
+  "COST!O115": 44550,
+  "COST!P115": 44550,
+  "COST!K116": 65688,
+  "COST!L116": 98532,
+  "COST!P122": 17800,
+  "COST!P123": 17400,
+  "COST!P129": 12400,
+  "COST!Q129": 12400,
+  "COST!O144": 24640,
+  "COST!K145": 1500,
+  "COST!L145": 1500,
+  "COST!M145": 1500,
+  "COST!N145": 1500,
+  "COST!O145": 1500,
+  "COST!P145": 1500,
+  "COST!D152": 2850,
+  "COST!E152": 2850,
+  "COST!F152": 2850,
+  "COST!G152": 2850,
+  "COST!H152": 2850,
+  "COST!I152": 2850,
+  "COST!J152": 2850,
+  "COST!K152": 2850,
+  "COST!L152": 2850,
+  "COST!M152": 2850,
+  "COST!D153": 28080,
+  "COST!E153": 18720,
+  "COST!F154": 9700,
+  "COST!G154": 9700,
+  "COST!H154": 9700,
+  "COST!I154": 9700,
+  "COST!J154": 9700,
+  "COST!K154": 9700,
+  "COST!L155": 7250,
+  "COST!M155": 7250,
+  "COST!E156": 9000,
+  "COST!L176": 640,
+  "COST!M177": 172.8,
+  "COST!N177": 288,
+  "COST!O177": 115.2,
+  "COST!N178": 46,
+  "COST!O178": 73.6,
+  "COST!P178": 64.4,
+  "COST!M179": 13.7,
+  "COST!N179": 20.55,
+  "COST!O179": 20.55,
+  "COST!P179": 13.7,
+  "COST!P180": 3,
+  "COST!Q180": 3,
+  "COST!L181": 95.2,
+  "COST!M181": 142.8,
+  "COST!Q186": 2,
+  "COST!Q187": 12,
+  "COST!Q192": 2,
+  "COST!R192": 2,
+  "COST!P204": 64,
+  "COST!L205": 1,
+  "COST!M205": 1,
+  "COST!N205": 1,
+  "COST!O205": 1,
+  "COST!P205": 1,
+  "COST!Q205": 1,
+  "COST!G84": [
+   "abril de 2028",
+   {
+    "~": "abril de 2028"
+   },
+   {
+    "~": "04/2028"
+   },
+   {
+    "~": "abril 2028"
+   }
+  ],
+  "COST!G85": 10,
+  "COST!F91": 0,
+  "COST!G91": 0,
+  "COST!H91": 0,
+  "COST!I91": 0,
+  "COST!J91": 0,
+  "COST!K91": 0,
+  "COST!L91": 0,
+  "COST!M91": 0,
+  "COST!N91": 0,
+  "COST!O91": 0,
+  "COST!F92": 3200,
+  "COST!G92": 3200,
+  "COST!H92": 3200,
+  "COST!I92": 3200,
+  "COST!J92": 3200,
+  "COST!K92": 3200,
+  "COST!L92": 3200,
+  "COST!M92": 3200,
+  "COST!N92": 3200,
+  "COST!O92": 3200,
+  "COST!F93": 46800,
+  "COST!G93": 46800,
+  "COST!H93": 46800,
+  "COST!I93": 46800,
+  "COST!J93": 46800,
+  "COST!K93": 46800,
+  "COST!L93": 46800,
+  "COST!M93": 46800,
+  "COST!N93": 46800,
+  "COST!O93": 46800,
+  "COST!F94": 18400,
+  "COST!G94": 18400,
+  "COST!H94": 18400,
+  "COST!I94": 18400,
+  "COST!J94": 18400,
+  "COST!K94": 18400,
+  "COST!L94": 18400,
+  "COST!M94": 18400,
+  "COST!N94": 18400,
+  "COST!O94": 18400,
+  "EVAL!F12": 1300302.33,
+  "EVAL!F13": 193783.39,
+  "EVAL!F14": 464.39,
+  "EVAL!F15": 416.76,
+  "EVAL!G12": 1660041.12,
+  "EVAL!G13": 247395.08,
+  "EVAL!G14": 592.87,
+  "EVAL!G15": 532.06,
+  "COST!C167": "X",
+  "SOST!G7": {
+   "~": "Subgerencia de Educación, Cultura y"
+  },
+  "SOST!K7": {
+   "~": "ROF aprobado por"
+  },
+  "SOST!G8": {
+   "~": "La municipalidad asignará S/ 65"
+  },
+  "SOST!K8": {
+   "~": "Informe 118-2026-GPP"
+  },
+  "SOST!G9": {
+   "~": "Convenio con el comité de"
+  },
+  "SOST!K9": {
+   "~": "Acta de asamblea"
+  },
+  "SOST!G10": {
+   "~": "La subgerencia administra otros dos"
+  },
+  "SOST!K10": {
+   "~": "Memoria anual 2025"
+  },
+  "SOST!B18": {
+   "~": "Operacional"
+  },
+  "SOST!E18": {
+   "~": "Vandalismo en los tableros"
+  },
+  "SOST!H18": "Media",
+  "SOST!J18": "Moderado",
+  "SOST!L18": {
+   "~": "Guardianía nocturna y cámaras"
+  },
+  "SOST!B19": {
+   "~": "Contexto de"
+  },
+  "SOST!E19": {
+   "~": "Vientos con arena más"
+  },
+  "SOST!H19": "Alta",
+  "SOST!J19": "Moderado",
+  "SOST!L19": {
+   "~": "Barreras cortaviento y limpieza"
+  },
+  "SOST!B20": {
+   "~": "Financiero"
+  },
+  "SOST!E20": {
+   "~": "Recorte de los recursos"
+  },
+  "SOST!H20": "Baja",
+  "SOST!J20": "Mayor",
+  "SOST!L20": {
+   "~": "Tarifa por uso nocturno"
+  },
+  "GEST!F4": 0,
+  "GEST!G4": 10,
+  "GEST!F15": "03/05/2027",
+  "GEST!G15": "30/06/2027",
+  "GEST!H15": {
+   "~": "Subgerencia de Estudios"
+  },
+  "GEST!F18": "01/06/2027",
+  "GEST!G18": "07/06/2027",
+  "GEST!H18": {
+   "~": "Subgerencia de Logística"
+  },
+  "GEST!F19": "10/06/2027",
+  "GEST!G19": "11/06/2027",
+  "GEST!H19": {
+   "~": "Subgerencia de Logística"
+  },
+  "GEST!F20": "18/06/2027",
+  "GEST!G20": "18/06/2027",
+  "GEST!H20": {
+   "~": "Comité de selección"
+  },
+  "GEST!F21": "28/06/2027",
+  "GEST!G21": "28/06/2027",
+  "GEST!H21": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!F22": "01/07/2027",
+  "GEST!G22": "31/12/2027",
+  "GEST!H22": {
+   "~": "Supervisor externo contratado"
+  },
+  "GEST!F25": "02/06/2027",
+  "GEST!G25": "08/06/2027",
+  "GEST!H25": {
+   "~": "Subgerencia de Logística"
+  },
+  "GEST!F26": "14/06/2027",
+  "GEST!G26": "15/06/2027",
+  "GEST!H26": {
+   "~": "Subgerencia de Logística"
+  },
+  "GEST!F27": "21/06/2027",
+  "GEST!G27": "21/06/2027",
+  "GEST!H27": {
+   "~": "Comité de selección"
+  },
+  "GEST!F28": "30/06/2027",
+  "GEST!G28": "30/06/2027",
+  "GEST!H28": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!B30": {
+   "~": "Demolición y movimiento de"
+  },
+  "GEST!F30": "01/07/2027",
+  "GEST!G30": "31/07/2027",
+  "GEST!H30": {
+   "~": "Contratista de obra"
+  },
+  "GEST!B31": {
+   "~": "Construcción de losa, graderías"
+  },
+  "GEST!F31": "02/08/2027",
+  "GEST!G31": "30/11/2027",
+  "GEST!H31": {
+   "~": "Contratista de obra"
+  },
+  "GEST!B32": {
+   "~": "Equipamiento y capacitación"
+  },
+  "GEST!F32": "01/12/2027",
+  "GEST!G32": "31/01/2028",
+  "GEST!H32": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!F40": "10/01/2028",
+  "GEST!G40": "21/01/2028",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "24/01/2028",
+  "GEST!G41": "25/02/2028",
+  "GEST!H41": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!F42": "28/02/2028",
+  "GEST!G42": "29/02/2028",
+  "GEST!H42": {
+   "~": "Alcaldía y Subgerencia"
+  },
+  "GEST!G49": "X",
+  "GEST!G62": "X",
+  "GEST!B68": {
+   "~": "El terreno está inscrito a"
+  },
+  "AMBI!B9": {
+   "~": "Generación de polvo"
+  },
+  "AMBI!F9": {
+   "~": "Riego de la zona"
+  },
+  "AMBI!I9": 9000,
+  "AMBI!B10": {
+   "~": "Ruido de la"
+  },
+  "AMBI!F10": {
+   "~": "Trabajo solo de 8:00"
+  },
+  "AMBI!B11": {
+   "~": "Acumulación de desmonte"
+  },
+  "AMBI!F11": {
+   "~": "Traslado a la escombrera"
+  },
+  "AMBI!I11": 4600,
+  "AMBI!B15": {
+   "~": "Residuos sólidos de"
+  },
+  "AMBI!F15": {
+   "~": "Contenedores segregados y recojo"
+  },
+  "AMBI!I15": 1800,
+  "CONC!B6": {
+   "~": "VIABLE con la alternativa 1"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "B49",
+  "M49",
+  "Q49",
+  "U49",
+  "Y49",
+  "AREA!C14",
+  "AREA!G14",
+  "AREA!K14",
+  "AREA!O14",
+  "AREA!S14",
+  "AREA!C15",
+  "AREA!G15",
+  "AREA!K15",
+  "AREA!O15",
+  "AREA!S15",
+  "AREA!C28",
+  "AREA!G28",
+  "AREA!K28",
+  "AREA!O28",
+  "AREA!S28",
+  "AREA!C29",
+  "AREA!G29",
+  "AREA!K29",
+  "AREA!O29",
+  "AREA!S29",
+  "UP!J7",
+  "UP!C15",
+  "UP!F15",
+  "UP!I15",
+  "UP!L15",
+  "UP!O15",
+  "UP!C16",
+  "UP!F16",
+  "UP!I16",
+  "UP!L16",
+  "UP!O16",
+  "PROB!J13",
+  "PROB!J15",
+  "PROB!J16",
+  "PROB!J19",
+  "PROB!B20",
+  "PROB!F20",
+  "PROB!J20",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J31",
+  "PROB!J33",
+  "PROB!J34",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!G56",
+  "PROB!G57",
+  "PROB!G63",
+  "PROB!G64",
+  "PROB!G69",
+  "PROB!G70",
+  "PROB!C72",
+  "PROB!G72",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B90",
+  "PROB!F90",
+  "PROB!B105",
+  "HORI!L7",
+  "HORI!L10",
+  "BREC!B17",
+  "BREC!C17",
+  "BREC!E17",
+  "BREC!F17",
+  "BREC!G17",
+  "BREC!H17",
+  "BREC!I17",
+  "BREC!J17",
+  "BREC!K17",
+  "BREC!L17",
+  "BREC!M17",
+  "BREC!N17",
+  "BREC!O17",
+  "BREC!B18",
+  "BREC!C18",
+  "BREC!E18",
+  "BREC!F18",
+  "BREC!G18",
+  "BREC!H18",
+  "BREC!I18",
+  "BREC!J18",
+  "BREC!K18",
+  "BREC!L18",
+  "BREC!M18",
+  "BREC!N18",
+  "BREC!O18",
+  "BREC!B31",
+  "BREC!C31",
+  "BREC!E31",
+  "BREC!F31",
+  "BREC!G31",
+  "BREC!H31",
+  "BREC!I31",
+  "BREC!J31",
+  "BREC!K31",
+  "BREC!L31",
+  "BREC!M31",
+  "BREC!N31",
+  "BREC!O31",
+  "BREC!B32",
+  "BREC!C32",
+  "BREC!E32",
+  "BREC!F32",
+  "BREC!G32",
+  "BREC!H32",
+  "BREC!I32",
+  "BREC!J32",
+  "BREC!K32",
+  "BREC!L32",
+  "BREC!M32",
+  "BREC!N32",
+  "BREC!O32",
+  "BREC!B45",
+  "BREC!C45",
+  "BREC!E45",
+  "BREC!F45",
+  "BREC!G45",
+  "BREC!H45",
+  "BREC!I45",
+  "BREC!J45",
+  "BREC!K45",
+  "BREC!L45",
+  "BREC!M45",
+  "BREC!N45",
+  "BREC!O45",
+  "BREC!B46",
+  "BREC!C46",
+  "BREC!E46",
+  "BREC!F46",
+  "BREC!G46",
+  "BREC!H46",
+  "BREC!I46",
+  "BREC!J46",
+  "BREC!K46",
+  "BREC!L46",
+  "BREC!M46",
+  "BREC!N46",
+  "BREC!O46",
+  "COST!K15",
+  "COST!L15",
+  "COST!K22",
+  "COST!L22",
+  "COST!K23",
+  "COST!L23",
+  "COST!K29",
+  "COST!L29",
+  "COST!K45",
+  "COST!L45",
+  "COST!B17",
+  "COST!N17",
+  "COST!B18",
+  "COST!N18",
+  "COST!B24",
+  "COST!N24",
+  "COST!B25",
+  "COST!N25",
+  "COST!B30",
+  "COST!N30",
+  "COST!B31",
+  "COST!N31",
+  "COST!B34",
+  "COST!N34",
+  "COST!B35",
+  "COST!N35",
+  "COST!B33",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B46",
+  "COST!N46",
+  "COST!B47",
+  "COST!N47",
+  "COST!H73",
+  "COST!I73",
+  "COST!J73",
+  "COST!K73",
+  "COST!L73",
+  "COST!N73",
+  "COST!O73",
+  "COST!P73",
+  "COST!Q73",
+  "COST!H74",
+  "COST!I74",
+  "COST!J74",
+  "COST!L74",
+  "COST!M74",
+  "COST!O74",
+  "COST!P74",
+  "COST!Q74",
+  "COST!B76",
+  "COST!D76",
+  "COST!F76",
+  "COST!I111",
+  "COST!J111",
+  "COST!L111",
+  "COST!M111",
+  "COST!N111",
+  "COST!O111",
+  "COST!P111",
+  "COST!Q111",
+  "COST!R111",
+  "COST!I112",
+  "COST!J112",
+  "COST!K112",
+  "COST!O112",
+  "COST!P112",
+  "COST!Q112",
+  "COST!R112",
+  "COST!I113",
+  "COST!J113",
+  "COST!K113",
+  "COST!L113",
+  "COST!P113",
+  "COST!Q113",
+  "COST!R113",
+  "COST!I114",
+  "COST!J114",
+  "COST!K114",
+  "COST!P114",
+  "COST!Q114",
+  "COST!R114",
+  "COST!I115",
+  "COST!J115",
+  "COST!K115",
+  "COST!L115",
+  "COST!M115",
+  "COST!N115",
+  "COST!Q115",
+  "COST!R115",
+  "COST!I116",
+  "COST!J116",
+  "COST!M116",
+  "COST!N116",
+  "COST!O116",
+  "COST!P116",
+  "COST!Q116",
+  "COST!R116",
+  "COST!I122",
+  "COST!J122",
+  "COST!K122",
+  "COST!L122",
+  "COST!M122",
+  "COST!N122",
+  "COST!O122",
+  "COST!Q122",
+  "COST!R122",
+  "COST!I123",
+  "COST!J123",
+  "COST!K123",
+  "COST!L123",
+  "COST!M123",
+  "COST!N123",
+  "COST!O123",
+  "COST!Q123",
+  "COST!R123",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!L129",
+  "COST!M129",
+  "COST!N129",
+  "COST!O129",
+  "COST!R129",
+  "COST!I144",
+  "COST!J144",
+  "COST!K144",
+  "COST!L144",
+  "COST!M144",
+  "COST!N144",
+  "COST!P144",
+  "COST!Q144",
+  "COST!R144",
+  "COST!I145",
+  "COST!J145",
+  "COST!Q145",
+  "COST!R145",
+  "COST!F153",
+  "COST!G153",
+  "COST!H153",
+  "COST!I153",
+  "COST!J153",
+  "COST!K153",
+  "COST!L153",
+  "COST!M153",
+  "COST!D154",
+  "COST!E154",
+  "COST!L154",
+  "COST!M154",
+  "COST!D155",
+  "COST!E155",
+  "COST!F155",
+  "COST!G155",
+  "COST!H155",
+  "COST!I155",
+  "COST!J155",
+  "COST!K155",
+  "COST!D156",
+  "COST!F156",
+  "COST!G156",
+  "COST!H156",
+  "COST!I156",
+  "COST!J156",
+  "COST!K156",
+  "COST!L156",
+  "COST!M156",
+  "COST!J176",
+  "COST!K176",
+  "COST!M176",
+  "COST!N176",
+  "COST!O176",
+  "COST!P176",
+  "COST!Q176",
+  "COST!R176",
+  "COST!S176",
+  "COST!J177",
+  "COST!K177",
+  "COST!L177",
+  "COST!P177",
+  "COST!Q177",
+  "COST!R177",
+  "COST!S177",
+  "COST!J178",
+  "COST!K178",
+  "COST!L178",
+  "COST!M178",
+  "COST!Q178",
+  "COST!R178",
+  "COST!S178",
+  "COST!J179",
+  "COST!K179",
+  "COST!L179",
+  "COST!Q179",
+  "COST!R179",
+  "COST!S179",
+  "COST!J180",
+  "COST!K180",
+  "COST!L180",
+  "COST!M180",
+  "COST!N180",
+  "COST!O180",
+  "COST!R180",
+  "COST!S180",
+  "COST!J181",
+  "COST!K181",
+  "COST!N181",
+  "COST!O181",
+  "COST!P181",
+  "COST!Q181",
+  "COST!R181",
+  "COST!S181",
+  "COST!J186",
+  "COST!K186",
+  "COST!L186",
+  "COST!M186",
+  "COST!N186",
+  "COST!O186",
+  "COST!P186",
+  "COST!R186",
+  "COST!S186",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!M187",
+  "COST!N187",
+  "COST!O187",
+  "COST!P187",
+  "COST!R187",
+  "COST!S187",
+  "COST!J192",
+  "COST!K192",
+  "COST!L192",
+  "COST!M192",
+  "COST!N192",
+  "COST!O192",
+  "COST!P192",
+  "COST!S192",
+  "COST!J204",
+  "COST!K204",
+  "COST!L204",
+  "COST!M204",
+  "COST!N204",
+  "COST!O204",
+  "COST!Q204",
+  "COST!R204",
+  "COST!S204",
+  "COST!J205",
+  "COST!K205",
+  "COST!R205",
+  "COST!S205",
+  "EVAL!F9",
+  "EVAL!F10",
+  "EVAL!F11",
+  "EVAL!G9",
+  "EVAL!G10",
+  "EVAL!G11",
+  "EVAL!H9",
+  "EVAL!H12",
+  "COST!C165",
+  "COST!H165",
+  "SOST!B21",
+  "SOST!E21",
+  "SOST!H21",
+  "SOST!J21",
+  "SOST!L21",
+  "SOST!B22",
+  "SOST!E22",
+  "SOST!H22",
+  "SOST!J22",
+  "SOST!L22",
+  "GEST!F11",
+  "GEST!G11",
+  "GEST!H11",
+  "GEST!F12",
+  "GEST!G12",
+  "GEST!H12",
+  "GEST!F13",
+  "GEST!G13",
+  "GEST!H13",
+  "GEST!F14",
+  "GEST!G14",
+  "GEST!H14",
+  "GEST!B33",
+  "GEST!F33",
+  "GEST!G33",
+  "GEST!H33",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "GEST!G48",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G52",
+  "GEST!G58",
+  "GEST!G59",
+  "GEST!G60",
+  "GEST!G61",
+  "AMBI!B12",
+  "AMBI!F12",
+  "AMBI!I12",
+  "AMBI!B13",
+  "AMBI!F13",
+  "AMBI!I13",
+  "AMBI!I10",
+  "AMBI!B16",
+  "AMBI!F16",
+  "AMBI!I16",
+  "AMBI!B17",
+  "AMBI!F17",
+  "AMBI!I17"
+ ],
+ "prohibidos": {
+  "COST!E59": [
+   46800
+  ]
+ },
+ "controles": {
+  "costo-directo": 956742.4,
+  "otros-costos": 157000,
+  "costo-total": 1113742.4
+ },
+ "final": {
+  "HORI!H12": 11,
+  "HORI!J12": 11,
+  "COST!M49": 956742.4,
+  "COST!E66": 1115542.4,
+  "COST!P158": 1113742.4,
+  "COST!F95": 46800,
+  "COST!F96": 15200,
+  "COST!H167": 1115542.4
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS"
+ }
+}

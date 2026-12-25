@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-A (no es un documento oficial)
+
+Caso: Biblioteca pública de Samegua (costa sur)
+Plantilla: ftg-6a. Lo genera generar_casos.py con los datos de caso_moquegua.py.
+
+Qué prueba: caso de CONTROL, no usado para afinar. Entidad del gobierno nacional, casi todo en un solo Word largo, cronograma de 5 cuatrimestres en un PDF que no nombra los componentes, dos indicadores de brecha, área de influencia menor que el área de estudio.
+Sin dato: alternativa 3, reinversiones, procesos de selección del expediente y de la supervisión, costo de una medida ambiental.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ftg-6a/caso-moquegua

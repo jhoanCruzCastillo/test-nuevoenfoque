@@ -18,6 +18,7 @@ import { alinearNumeradas, seguirNombres, tablasNumeradas } from '../../backend/
 import { filasNombradas, filasPorNombre } from '../../backend/llenado/porNombre.mjs';
 import { leerHojas } from '../../backend/xlsx-celdas.mjs';
 import { montosAgrupados } from '../../backend/llenado/agrupar.mjs';
+import { accionesEnSuGrupo, cronogramaPorNombre, sinDeducidos, filasConCifras, ubigeosPorNombre } from '../../backend/llenado/porCuadro.mjs';
 import { marcasPorCodigo } from '../../backend/llenado/matriz.mjs';
 import { filaConEncabezado, hojasPorContexto, columnaDeRotulo, montoDePeriodoCitado, periodosCorridos, repetidosPorSuFila } from '../../backend/llenado/extractor.mjs';
 
@@ -1548,6 +1549,65 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
   igual('si la frase está escrita, sí', ceroInventado({ valor: 0, cita: 'No se reportan beneficios adicionales' }, 'Nota: no se reportan beneficios adicionales.'), false);
 }
 
+log('\nacciones y cronogramas de otro archivo (Formato 6A, porCuadro.mjs)');
+{
+  const f6 = await esquemaListo(registro.get('ftg-6a'));
+  const d = (campo, valor, cita = String(valor)) => ({ campo, valor, cita });
+  const costos = [
+    d('COST!B10', 'Central'), d('COST!B11', 'Construcción de la central'), d('COST!K11', 'm2'), d('COST!L11', 236), d('COST!J11', 1), d('COST!N11', 700),
+    d('COST!B21', 'Patrullaje'), d('COST!B22', 'Adquisición de camionetas'), d('COST!J22', 3), d('COST!N22', 445),
+    d('COST!B23', 'Adquisición de motocicletas'), d('COST!J23', 8), d('COST!N23', 143),
+  ];
+  const suelto = [
+    d('COST!B11', 'Adquisición de camionetas'), d('COST!N11', 445), d('COST!B12', 'Construcción de la central'), d('COST!J12', 236), d('COST!N12', 700),
+    d('COST!F103', 'Trimestres'), d('COST!F104', 5), d('COST!O176', 78, 'x'),
+  ];
+  const enGrupo = accionesEnSuGrupo(f6, new Map([['a', costos], ['b', suelto]]));
+  igual('las acciones de un archivo sin componentes van al suyo; el metrado puesto en la cantidad se quita', enGrupo.get('b').slice(0, 4).map((x) => `${x.campo}=${x.valor}`), ['COST!B22=Adquisición de camionetas', 'COST!N22=445', 'COST!B11=Construcción de la central', 'COST!N11=700']);
+  igual('el archivo que nombra los componentes no cambia', enGrupo.has('a'), false);
+  igual('si ninguno los nombra, no se toca nada', accionesEnSuGrupo(f6, new Map([['b', suelto]])).size, 0);
+
+  const enc = ['Acción', ...Array.from({ length: 15 }, (_, i) => `Mes ${i + 1}`), 'Total'].join('\t');
+  const fila = (n, en, total) => [n, ...Array.from({ length: 15 }, (_, i) => en[i + 1] ?? ''), total].join('\t');
+  const financiero = [enc, fila('Adquisición de camionetas', { 14: 445 }, 445), fila('Construcción de la central', { 2: 300, 3: 300, 4: 100 }, 700), fila('Adquisición de motocicletas', { 13: 143 }, 143)].join('\n');
+  const fisico = [enc, fila('Construcción de la central', { 2: 78, 3: 78, 4: 80 }, 236), fila('Adquisición de camionetas', { 14: 3 }, 3), fila('Adquisición de motocicletas', { 13: 8 }, 8)].join('\n');
+  const leido = (texto, datos = enGrupo.get('b')) => (cronogramaPorNombre(f6, new Map([['a', costos], ['b', datos]]), new Map([['b', texto]])).get('b') ?? []).filter((x) => x.agrupado || /Periodo \d/.test(x.nota ?? '')).map((x) => `${x.campo}=${x.valor}`).sort();
+  igual('cada fila en su acción, de tres en tres meses, y cada cuadro en el suyo', leido(`${financiero}\n\n${fisico}`), ['COST!I111=600', 'COST!J111=100', 'COST!J176=156', 'COST!K176=80', 'COST!M122=445', 'COST!M123=143', 'COST!N186=3', 'COST!N187=8']);
+  igual('un mes puesto como trimestre se corrige', cronogramaPorNombre(f6, new Map([['a', costos], ['b', enGrupo.get('b')]]), new Map([['b', fisico]])).get('b').some((x) => x.campo === 'COST!O176'), false);
+  igual('un cuadro que no suma con las acciones no se usa', leido(financiero.replace(/\b(445|143|300|100)\b/g, '7')), []);
+  igual('con otro tipo de periodo en la ficha, tampoco', leido(financiero, [d('COST!F103', 'Semestres')]), []);
+  const otros = [d('COST!E58', 150), d('COST!E59', 60), d('COST!E60', 90)];
+  const deOtros = [enc, fila('Gestión del proyecto', Object.fromEntries(Array.from({ length: 15 }, (_, i) => [i + 1, 10])), 150), fila('Expediente técnico', { 2: 40, 4: 20 }, 60), fila('Supervisión', { 7: 90 }, 90)].join('\n');
+  igual('los otros costos, por el nombre fijo de su fila, aunque la IA se salte el cuadro', cronogramaPorNombre(f6, new Map([['a', otros], ['b', [d('COST!F103', 'Meses')]]]), new Map([['b', deOtros]])).get('b').slice(1).map((x) => `${x.campo}=${x.valor}`), ['COST!D152=30', 'COST!E152=30', 'COST!F152=30', 'COST!G152=30', 'COST!H152=30', 'COST!D153=40', 'COST!E153=20', 'COST!F154=90']);
+
+  const lugar = [d('AREA!C10', 'Ucayali'), d('AREA!G10', 'Coronel Portillo'), d('AREA!K10', 'Yarinacocha'), d('AREA!C11', 'Ucayali')];
+  igual('el ubigeo que falta sale de los nombres de su fila', ubigeosPorNombre(f6, new Map([['a', lugar]])).get('a').slice(4).map((x) => `${x.campo}=${x.valor}`), ['AREA!S10=250105']);
+  igual('y no se toca si ya está', ubigeosPorNombre(f6, new Map([['a', [...lugar, d('AREA!S10', '250101')]]])).size, 0);
+
+  const quedan = (datos, texto = null, otros = {}) => {
+    const por = new Map(Object.entries({ a: datos, ...otros }));
+    return (sinDeducidos(f6, por, new Map([['a', texto]])).get('a') ?? datos).map((x) => x.campo);
+  };
+  const deMontos = [d('GEST!B30', 'Construcción de la central', 'Construcción de la central | | 300 | 300 | 100'), d('GEST!F30', '01/06/2027', 'Construcción de la central | | 300…'), d('GEST!F15', '03/05/2027', 'Expediente técnico | 03/05/2027 | 30/06/2027')];
+  igual('un cronograma de montos no da las fechas de las actividades', quedan(deMontos, financiero), ['GEST!F15']);
+  igual('sin ese cronograma en el archivo, se quedan', quedan(deMontos, 'Construcción de la central | 01/06/2027').length, 3);
+  const anios = [d('HORI!H10', 10, 'El horizonte es de 10 años'), d('HORI!L10', 10, 'El horizonte es de 10 años')];
+  igual('la alternativa 3 que nadie describe no se llena', quedan(anios), ['HORI!H10']);
+  igual('salvo que la cita la nombre', quedan([d('HORI!L10', 10, 'Alternativa 3: 10 años de funcionamiento')]), ['HORI!L10']);
+  igual('o que otro archivo la describa', quedan(anios, null, { b: [d(f6.soloSi[1].con, 'Losa de asfalto')] }).length, 2);
+  const impacto = [d('AMBI!F9', 'Riego diario', 'Polvo en obra\tRiego diario\t3 600'), d('COST!B46', 'Riego diario', 'Polvo en obra | Riego diario | 3 600'), d('COST!N46', 3600, 'Polvo en obra | Riego diario | 3 600')];
+  igual('una medida del cuadro de impactos no es además una acción de 8.01', quedan(impacto), ['AMBI!F9']);
+  igual('la que sí está en el cuadro de costos, se queda', quedan([impacto[0], d('COST!B46', 'Riego diario', 'M.3 Riego diario | Mes | 6 | 600 | 3 600')]), ['AMBI!F9', 'COST!B46']);
+  const deCostos = 'M.2 | Riego y control de polvo | Obra | Mes | 6 | 1 500 | 9 000';
+  igual('ni se quita si es el cuadro ambiental el que copió la fila de costos', quedan([d('AMBI!F9', 'Riego y control de polvo', deCostos), d('COST!B46', 'Riego y control de polvo', deCostos), d('COST!J46', 6, deCostos), d('COST!N46', 9000, deCostos)]).length, 4);
+  const soloMencion = [d('BREC!B30', 'Servicio de seguridad', 'el servicio de seguridad'), d('BREC!B29', 'Patrullaje', 'el patrullaje')];
+  igual('quien no da cifras de la oferta no agrega un servicio que nadie más tiene', filasConCifras(f6, new Map([['a', soloMencion], ['b', [d('BREC!B29', 'Patrullaje'), d('BREC!F29', 1095)]]])).get('a').map((x) => x.campo), ['BREC!B29']);
+  igual('y si nadie las da, se queda lo que hay', filasConCifras(f6, new Map([['a', soloMencion]])).size, 0);
+  const frase = 'El servicio consiste en poner a disposición de la población un espacio seguro';
+  igual('la frase del documento gana a la que arma la IA', quedan([d('BREC!B9', 'Servicios deportivos: práctica libre', 'Práctica libre | Vecinos de 15 a 64 años')], null, { b: [d('BREC!B9', frase)] }), []);
+  igual('si nadie trae la frase, no se quita ninguna', quedan([d('BREC!B9', 'Servicios deportivos: práctica libre', 'Práctica libre | Vecinos de 15 a 64 años')], null, { b: [d('BREC!B9', 'Otro texto armado', 'Vecinos de 15 a 64 años')] }), ['BREC!B9']);
+}
+
 log('\nfilas por nombre (ficha de riego)');
 {
   const opciones = opcionesPorClave(['Elías Soplin Vargas', 'San Martín', 'San Martin', 'Rioja']);
@@ -1615,6 +1675,7 @@ log('\nfilas por nombre (ficha de riego)');
   igual('el código tal cual', v('080105').valor, '080105');
   igual('distrito, provincia y departamento', v('San Sebastián, Cusco, Cusco').valor, '080105');
   igual('escritos con sus títulos', v('Distrito de San Sebastián, provincia de Cusco, departamento de Cusco').valor, '080105');
+  igual('Nasca y Echarati, que el catálogo escribe Nazca y Echarate', [v('Vista Alegre, Nasca, Ica').valor, v('Echarati, La Convención, Cusco').valor], ['110305', '080902']);
   igual('del departamento al distrito', v('Piura / Piura / Cura Mori').valor, '200107');
   igual('solo el distrito no basta: hay homónimos', v('San Sebastián').ok, false);
   igual('un código que no existe', v('999999').ok, false);

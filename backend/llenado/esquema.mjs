@@ -10,7 +10,10 @@
 //
 // Opciones de la plantilla (plantilla.json → "llenado"):
 //   porLugar: cuadros que la ficha repite por centro poblado y las celdas con sus nombres (ver lugares.mjs)
-//   filasDe: cuadros cuyas filas son los elementos de otro cuadro y las celdas con sus nombres (ver porNombre.mjs)
+//   filasDe: cuadros cuyas filas son los elementos de otro cuadro y las celdas con sus nombres (ver porNombre.mjs y porCuadro.mjs)
+//   cronogramas: cronogramas de filas con nombre fijo que se leen por ese nombre (ver porCuadro.mjs)
+//   ubigeos: códigos de ubigeo que salen del distrito, la provincia y el departamento de su fila (ver porCuadro.mjs)
+//   fechas, soloSi, deOtroCuadro, conCifras, literales: datos deducidos que no se proponen (ver porCuadro.mjs)
 //   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
@@ -98,7 +101,15 @@ export class Esquema {
     this.notas = op.notas ?? {};
     this.notasNumeral = op.notasNumeral ?? {};
     this.porLugar = op.porLugar ?? []; // cuadros que se repiten por centro poblado (lugares.mjs)
-    this.filasDe = op.filasDe ?? []; // cuadros cuyas filas nombra otro cuadro (porNombre.mjs)
+    this.filasDe = op.filasDe ?? []; // cuadros cuyas filas nombra otro cuadro (porNombre.mjs y porCuadro.mjs)
+    this.cronogramas = op.cronogramas ?? []; // cronogramas de filas con nombre fijo (porCuadro.mjs)
+    this.ubigeos = op.ubigeos ?? []; // códigos que salen de los nombres de su fila (porCuadro.mjs)
+    // Lo que la IA deduce y no se propone (porCuadro.mjs, sinDeducidos).
+    this.fechas = op.fechas ?? [];
+    this.soloSi = op.soloSi ?? [];
+    this.deOtroCuadro = op.deOtroCuadro ?? [];
+    this.conCifras = op.conCifras ?? [];
+    this.literales = op.literales ?? [];
     this.matrices = op.matrices ?? []; // cuadros cuyas columnas son códigos de otras celdas (matriz.mjs)
     this.pistas = op.pistas ?? {};
     /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */

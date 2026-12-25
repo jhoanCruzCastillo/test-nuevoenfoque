@@ -119,9 +119,9 @@ function numeroDeCelda(x) {
   const n = Number(v);
   return /^-?\d/.test(v) && Number.isFinite(n) ? n : null;
 }
-const UNIDADES = { periodo: 'periodo', periodos: 'periodo', ano: 'ano', anos: 'ano', mes: 'mes', meses: 'mes', trimestre: 'trimestre', trimestres: 'trimestre', semestre: 'semestre', semestres: 'semestre', bimestre: 'bimestre', bimestres: 'bimestre' };
+const UNIDADES = { periodo: 'periodo', periodos: 'periodo', ano: 'ano', anos: 'ano', mes: 'mes', meses: 'mes', trimestre: 'trimestre', trimestres: 'trimestre', semestre: 'semestre', semestres: 'semestre', bimestre: 'bimestre', bimestres: 'bimestre', cuatrimestre: 'cuatrimestre', cuatrimestres: 'cuatrimestre' };
 const unidadDe = (t) => {
-  const m = /\b(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?)\b/.exec(clave(t));
+  const m = /\b(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?|cuatrimestres?)\b/.exec(clave(t));
   return m ? UNIDADES[m[1]] : null;
 };
 
@@ -231,7 +231,7 @@ export function valorDePeriodo(texto, campo, cita, { variable = false, distintiv
   const leidos = resto.map(numeroDeCelda).filter((n) => n !== null);
   const lineas = String(texto).split('\n');
   const numeroDeEncabezado = (x) => {
-    const m = /^(?:(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?)\s*)?(\d{1,2})$/.exec(clave(x));
+    const m = /^(?:(periodos?|anos?|mes|meses|trimestres?|semestres?|bimestres?|cuatrimestres?)\s*)?(\d{1,2})$/.exec(clave(x));
     return m ? { n: +m[2], unidad: m[1] ? UNIDADES[m[1]] : null } : null;
   };
   const encabezadoDe = (i) => {

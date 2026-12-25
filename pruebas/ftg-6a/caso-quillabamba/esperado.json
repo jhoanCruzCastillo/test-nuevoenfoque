@@ -1,0 +1,1423 @@
+{
+ "plantilla": "ftg-6a",
+ "caso": "Mercado de abastos San Isidro – Quillabamba (sierra y ceja de selva)",
+ "celdas": {
+  "R9": "Gobierno Local",
+  "R11": {
+   "~": "Municipalidad Provincial de La Convención"
+  },
+  "R13": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "R15": {
+   "~": "Econ. Wilfredo Ccori Huallpa"
+  },
+  "G21": {
+   "~": "Comercio"
+  },
+  "G23": {
+   "~": "Comercio"
+  },
+  "G25": {
+   "~": "Promoción del comercio interno"
+  },
+  "G27": {
+   "~": "Producción"
+  },
+  "G29": {
+   "~": "Mercado de abastos"
+  },
+  "B36": "Mejoramiento",
+  "J36": {
+   "~": "servicio de accesibilidad a la"
+  },
+  "Q36": {
+   "~": "distrito de Santa Ana"
+  },
+  "M43": {
+   "~": "Servicio de accesibilidad a"
+  },
+  "M52": 96,
+  "B47": {
+   "~": "Porcentaje de mercados de abastos"
+  },
+  "M47": "Porcentaje",
+  "Q47": {
+   "~": "Provincia de"
+  },
+  "U47": 2024,
+  "Y47": 88.9,
+  "AREA!C10": "Cusco",
+  "AREA!G10": "La Convención",
+  "AREA!K10": "Santa Ana",
+  "AREA!O10": "Quillabamba",
+  "AREA!S10": "080901",
+  "AREA!C11": "Cusco",
+  "AREA!G11": "La Convención",
+  "AREA!K11": "Santa Ana",
+  "AREA!O11": "Pavayoc",
+  "AREA!S11": "080901",
+  "AREA!C12": "Cusco",
+  "AREA!G12": "La Convención",
+  "AREA!K12": "Maranura",
+  "AREA!O12": "Maranura",
+  "AREA!S12": "080904",
+  "AREA!C13": "Cusco",
+  "AREA!G13": "La Convención",
+  "AREA!K13": "Echarati",
+  "AREA!O13": "Echarati",
+  "AREA!S13": "080902",
+  "AREA!C14": "Cusco",
+  "AREA!G14": "La Convención",
+  "AREA!K14": "Huayopata",
+  "AREA!O14": "Huyro",
+  "AREA!S14": "080903",
+  "AREA!C25": "Cusco",
+  "AREA!G25": "La Convención",
+  "AREA!K25": "Santa Ana",
+  "AREA!O25": "Quillabamba",
+  "AREA!S25": "080901",
+  "AREA!C26": "Cusco",
+  "AREA!G26": "La Convención",
+  "AREA!K26": "Santa Ana",
+  "AREA!O26": "Pavayoc",
+  "AREA!S26": "080901",
+  "AREA!C27": "Cusco",
+  "AREA!G27": "La Convención",
+  "AREA!K27": "Maranura",
+  "AREA!O27": "Maranura",
+  "AREA!S27": "080904",
+  "AREA!C28": "Cusco",
+  "AREA!G28": "La Convención",
+  "AREA!K28": "Echarati",
+  "AREA!O28": "Echarati",
+  "AREA!S28": "080902",
+  "AREA!C29": "Cusco",
+  "AREA!G29": "La Convención",
+  "AREA!K29": "Huayopata",
+  "AREA!O29": "Huyro",
+  "AREA!S29": "080903",
+  "AREA!T41": {
+   "~": "rombo verde, el mercado San Isidro"
+  },
+  "AREA!G42": {
+   "~": "Elaboración propia sobre imagen"
+  },
+  "UP!F5": {
+   "~": "Mercado de abastos San"
+  },
+  "UP!J7": "MA-0809-017",
+  "UP!C14": "Cusco",
+  "UP!F14": "La Convención",
+  "UP!I14": "Santa Ana",
+  "UP!L14": "Quillabamba",
+  "UP!O14": {
+   "~": "-12.8661"
+  },
+  "UP!B24": {
+   "~": "96 puestos de madera"
+  },
+  "PROB!B7": {
+   "~": "Comerciantes y consumidores de Quillabamba"
+  },
+  "PROB!F7": {
+   "~": "Porcentaje de puestos en condiciones"
+  },
+  "PROB!J7": {
+   "~": "Puestos que no cumplen"
+  },
+  "PROB!M7": "Porcentaje",
+  "PROB!N7": 100,
+  "PROB!B11": {
+   "~": "Inadecuadas condiciones físicas para la"
+  },
+  "PROB!F11": {
+   "~": "Los 96 puestos son de"
+  },
+  "PROB!J11": {
+   "~": "Puestos deteriorados y sin zonificación"
+  },
+  "PROB!J12": {
+   "~": "Cobertura e instalaciones eléctricas en"
+  },
+  "PROB!B14": {
+   "~": "Deficiente conservación de los productos"
+  },
+  "PROB!F14": {
+   "~": "Se pierde el 9 %"
+  },
+  "PROB!J14": {
+   "~": "Inexistencia de cámara de frío"
+  },
+  "PROB!J15": {
+   "~": "Falta de balanzas y equipos"
+  },
+  "PROB!B17": {
+   "~": "Débil gestión del mercado"
+  },
+  "PROB!F17": {
+   "~": "El mercado no tiene reglamento"
+  },
+  "PROB!J17": {
+   "~": "Limitadas capacidades de los conductores"
+  },
+  "PROB!J18": {
+   "~": "Ausencia de instrumentos de gestión"
+  },
+  "PROB!B29": {
+   "~": "Pérdidas económicas de los comerciantes"
+  },
+  "PROB!F29": {
+   "~": "Cada puesto de carnes pierde"
+  },
+  "PROB!J29": {
+   "~": "Disminución de los ingresos familiares"
+  },
+  "PROB!B32": {
+   "~": "Riesgo para la salud de"
+  },
+  "PROB!F32": {
+   "~": "El centro de salud reportó"
+  },
+  "PROB!J32": {
+   "~": "Mayor gasto de las familias"
+  },
+  "PROB!J33": {
+   "~": "Preferencia por la compra ambulatoria"
+  },
+  "PROB!B45": {
+   "~": "Comerciantes y consumidores de Quillabamba"
+  },
+  "PROB!C52": {
+   "~": "Adecuadas condiciones físicas para la"
+  },
+  "PROB!G52": {
+   "~": "Construcción del módulo de puestos"
+  },
+  "PROB!G53": {
+   "~": "Construcción de la cobertura metálica"
+  },
+  "PROB!G54": {
+   "~": "Instalación de redes eléctricas y"
+  },
+  "PROB!C62": {
+   "~": "Eficiente conservación de los productos"
+  },
+  "PROB!G62": {
+   "~": "Adquisición de cámara de frío"
+  },
+  "PROB!G63": {
+   "~": "Adquisición de balanzas y equipos"
+  },
+  "PROB!C68": {
+   "~": "Fortalecida gestión del mercado"
+  },
+  "PROB!G68": {
+   "~": "Capacitación en manipulación de alimentos"
+  },
+  "PROB!G69": {
+   "~": "Elaboración del reglamento interno"
+  },
+  "PROB!B84": {
+   "~": "Mayores ingresos de los comerciantes"
+  },
+  "PROB!F84": {
+   "~": "Aumento de los ingresos familiares"
+  },
+  "PROB!B87": {
+   "~": "Menor riesgo para la salud"
+  },
+  "PROB!F87": {
+   "~": "Menor gasto de las familias"
+  },
+  "PROB!B99": {
+   "~": "Construcción de un módulo de"
+  },
+  "PROB!B102": {
+   "~": "Construcción de un módulo de"
+  },
+  "PROB!B105": {
+   "~": "Reubicación del mercado en el"
+  },
+  "HORI!H7": 1.25,
+  "HORI!H10": 10,
+  "HORI!J7": 1.5,
+  "HORI!J10": 10,
+  "HORI!L7": 1.25,
+  "HORI!L10": 10,
+  "BREC!B9": {
+   "~": "Es el servicio que presta"
+  },
+  "BREC!B15": {
+   "~": "Venta de alimentos frescos"
+  },
+  "BREC!C15": {
+   "~": "Carnes, frutas y"
+  },
+  "BREC!E15": "Puestos",
+  "BREC!F15": 64,
+  "BREC!G15": 64,
+  "BREC!H15": 65,
+  "BREC!I15": 65,
+  "BREC!J15": 66,
+  "BREC!K15": 66,
+  "BREC!L15": 67,
+  "BREC!M15": 67,
+  "BREC!N15": 68,
+  "BREC!O15": 68,
+  "BREC!B16": {
+   "~": "Venta de abarrotes"
+  },
+  "BREC!C16": {
+   "~": "Abarrotes y productos"
+  },
+  "BREC!E16": "Puestos",
+  "BREC!F16": 22,
+  "BREC!G16": 22,
+  "BREC!H16": 22,
+  "BREC!I16": 23,
+  "BREC!J16": 23,
+  "BREC!K16": 23,
+  "BREC!L16": 23,
+  "BREC!M16": 24,
+  "BREC!N16": 24,
+  "BREC!O16": 24,
+  "BREC!B17": {
+   "~": "Venta de comidas"
+  },
+  "BREC!C17": {
+   "~": "Jugos y comidas"
+  },
+  "BREC!E17": "Puestos",
+  "BREC!F17": 10,
+  "BREC!G17": 10,
+  "BREC!H17": 10,
+  "BREC!I17": 10,
+  "BREC!J17": 11,
+  "BREC!K17": 11,
+  "BREC!L17": 11,
+  "BREC!M17": 11,
+  "BREC!N17": 11,
+  "BREC!O17": 12,
+  "BREC!B23": {
+   "~": "El número de puestos demandados"
+  },
+  "BREC!B29": {
+   "~": "Venta de alimentos frescos"
+  },
+  "BREC!C29": {
+   "~": "Carnes, frutas y"
+  },
+  "BREC!E29": "Puestos",
+  "BREC!F29": 0,
+  "BREC!G29": 0,
+  "BREC!H29": 0,
+  "BREC!I29": 0,
+  "BREC!J29": 0,
+  "BREC!K29": 0,
+  "BREC!L29": 0,
+  "BREC!M29": 0,
+  "BREC!N29": 0,
+  "BREC!O29": 0,
+  "BREC!B30": {
+   "~": "Venta de abarrotes"
+  },
+  "BREC!C30": {
+   "~": "Abarrotes y productos"
+  },
+  "BREC!E30": "Puestos",
+  "BREC!F30": 0,
+  "BREC!G30": 0,
+  "BREC!H30": 0,
+  "BREC!I30": 0,
+  "BREC!J30": 0,
+  "BREC!K30": 0,
+  "BREC!L30": 0,
+  "BREC!M30": 0,
+  "BREC!N30": 0,
+  "BREC!O30": 0,
+  "BREC!B31": {
+   "~": "Venta de comidas"
+  },
+  "BREC!C31": {
+   "~": "Jugos y comidas"
+  },
+  "BREC!E31": "Puestos",
+  "BREC!F31": 0,
+  "BREC!G31": 0,
+  "BREC!H31": 0,
+  "BREC!I31": 0,
+  "BREC!J31": 0,
+  "BREC!K31": 0,
+  "BREC!L31": 0,
+  "BREC!M31": 0,
+  "BREC!N31": 0,
+  "BREC!O31": 0,
+  "BREC!B37": [
+   {
+    "~": "La oferta optimizada es cero"
+   },
+   {
+    "~": "ningún puesto cumple"
+   }
+  ],
+  "BREC!B43": {
+   "~": "Venta de alimentos frescos"
+  },
+  "BREC!C43": {
+   "~": "Carnes, frutas y"
+  },
+  "BREC!E43": "Puestos",
+  "BREC!F43": 64,
+  "BREC!G43": 64,
+  "BREC!H43": 65,
+  "BREC!I43": 65,
+  "BREC!J43": 66,
+  "BREC!K43": 66,
+  "BREC!L43": 67,
+  "BREC!M43": 67,
+  "BREC!N43": 68,
+  "BREC!O43": 68,
+  "BREC!B44": {
+   "~": "Venta de abarrotes"
+  },
+  "BREC!C44": {
+   "~": "Abarrotes y productos"
+  },
+  "BREC!E44": "Puestos",
+  "BREC!F44": 22,
+  "BREC!G44": 22,
+  "BREC!H44": 22,
+  "BREC!I44": 23,
+  "BREC!J44": 23,
+  "BREC!K44": 23,
+  "BREC!L44": 23,
+  "BREC!M44": 24,
+  "BREC!N44": 24,
+  "BREC!O44": 24,
+  "BREC!B45": {
+   "~": "Venta de comidas"
+  },
+  "BREC!C45": {
+   "~": "Jugos y comidas"
+  },
+  "BREC!E45": "Puestos",
+  "BREC!F45": 10,
+  "BREC!G45": 10,
+  "BREC!H45": 10,
+  "BREC!I45": 10,
+  "BREC!J45": 11,
+  "BREC!K45": 11,
+  "BREC!L45": 11,
+  "BREC!M45": 11,
+  "BREC!N45": 11,
+  "BREC!O45": 12,
+  "TECN!B10": {
+   "~": "Se requieren 96 puestos: 64"
+  },
+  "TECN!B16": {
+   "~": "Se eligió el terreno actual"
+  },
+  "TECN!B22": {
+   "~": "La estructura metálica con bloques"
+  },
+  "COST!B10": {
+   "~": "Infraestructura para la comercialización"
+  },
+  "COST!B21": {
+   "~": "Equipamiento para la conservación"
+  },
+  "COST!B28": {
+   "~": "Gestión del mercado"
+  },
+  "COST!B11": {
+   "~": "Construcción del módulo de puestos"
+  },
+  "COST!E11": {
+   "~": "Puestos de"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Puesto",
+  "COST!J11": 96,
+  "COST!K11": "m2",
+  "COST!L11": 864,
+  "COST!N11": 1197072.0,
+  "COST!M11": 1385.5,
+  "COST!B12": {
+   "~": "Construcción de la cobertura metálica"
+  },
+  "COST!E12": {
+   "~": "Cobertura"
+  },
+  "COST!G12": "Infraestructura",
+  "COST!I12": "Cobertura",
+  "COST!J12": 1,
+  "COST!K12": "m2",
+  "COST!L12": 1420,
+  "COST!N12": 380560,
+  "COST!M12": 268,
+  "COST!B13": {
+   "~": "Construcción de servicios higiénicos"
+  },
+  "COST!E13": {
+   "~": "Servicios higiénicos"
+  },
+  "COST!G13": "Infraestructura",
+  "COST!I13": "Batería",
+  "COST!J13": 2,
+  "COST!K13": "m2",
+  "COST!L13": 54,
+  "COST!N13": 124740,
+  "COST!M13": 2310,
+  "COST!B14": {
+   "~": "Instalación de redes eléctricas"
+  },
+  "COST!E14": {
+   "~": "Redes eléctricas"
+  },
+  "COST!G14": "Infraestructura",
+  "COST!I14": "Sistema",
+  "COST!J14": 1,
+  "COST!N14": 128400,
+  "COST!M14": 128400,
+  "COST!B15": {
+   "~": "Instalación de redes sanitarias"
+  },
+  "COST!E15": {
+   "~": "Redes sanitarias"
+  },
+  "COST!G15": "Infraestructura",
+  "COST!I15": "Sistema",
+  "COST!J15": 1,
+  "COST!N15": 96750,
+  "COST!M15": 96750,
+  "COST!B22": {
+   "~": "Adquisición de cámara de frío"
+  },
+  "COST!E22": {
+   "~": "Cámara de"
+  },
+  "COST!G22": "Equipamiento",
+  "COST!I22": "Equipo",
+  "COST!J22": 1,
+  "COST!N22": 87600,
+  "COST!M22": 87600,
+  "COST!B23": {
+   "~": "Adquisición de balanzas electrónicas"
+  },
+  "COST!E23": {
+   "~": "Balanzas"
+  },
+  "COST!G23": "Equipamiento",
+  "COST!I23": "Equipo",
+  "COST!J23": 96,
+  "COST!N23": 36960,
+  "COST!M23": 385,
+  "COST!B24": {
+   "~": "Adquisición de equipos de limpieza"
+  },
+  "COST!E24": {
+   "~": "Equipos de"
+  },
+  "COST!G24": "Equipamiento",
+  "COST!I24": "Equipo",
+  "COST!J24": 4,
+  "COST!N24": 20960,
+  "COST!M24": 5240,
+  "COST!B29": {
+   "~": "Capacitación en manipulación de alimentos"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Curso",
+  "COST!J29": 6,
+  "COST!N29": 29100,
+  "COST!M29": 4850,
+  "COST!B30": {
+   "~": "Elaboración del reglamento interno"
+  },
+  "COST!E30": {
+   "~": "Instrumentos de"
+  },
+  "COST!G30": "Intangible",
+  "COST!I30": "Documento",
+  "COST!J30": 1,
+  "COST!N30": 9500,
+  "COST!M30": 9500,
+  "COST!B44": {
+   "~": "Construcción de canaletas de drenaje"
+  },
+  "COST!E44": {
+   "~": "Drenaje"
+  },
+  "COST!G44": "Infraestructura",
+  "COST!I44": "Canaleta",
+  "COST!J44": 4,
+  "COST!K44": "m",
+  "COST!L44": 212,
+  "COST!N44": 31376,
+  "COST!M44": 148,
+  "COST!B45": {
+   "~": "Instalación de trampas de grasa"
+  },
+  "COST!E45": {
+   "~": "Redes sanitarias"
+  },
+  "COST!G45": "Infraestructura",
+  "COST!I45": "Trampa",
+  "COST!J45": 3,
+  "COST!N45": 11700,
+  "COST!M45": 3900,
+  "COST!E58": 64800,
+  "COST!E59": 92500,
+  "COST!E60": 118600,
+  "COST!E61": 31200,
+  "COST!B73": {
+   "~": "Reposición de equipos"
+  },
+  "COST!D73": {
+   "~": "Balanzas"
+  },
+  "COST!F73": "Equipamiento",
+  "COST!M73": 36960,
+  "COST!D74": {
+   "~": "Equipos de limpieza"
+  },
+  "COST!F74": "Equipamiento",
+  "COST!L74": 20960,
+  "COST!P74": 20960,
+  "COST!B76": {
+   "~": "Reposición de la cámara"
+  },
+  "COST!D76": {
+   "~": "Compresor"
+  },
+  "COST!F76": "Equipamiento",
+  "COST!N76": 24500,
+  "COST!G84": [
+   "setiembre de 2028",
+   {
+    "~": "setiembre de 2028"
+   },
+   {
+    "~": "09/2028"
+   },
+   {
+    "~": "setiembre 2028"
+   }
+  ],
+  "COST!G85": 10,
+  "COST!F91": 31200,
+  "COST!G91": 31200,
+  "COST!H91": 31200,
+  "COST!I91": 31200,
+  "COST!J91": 31200,
+  "COST!K91": 31200,
+  "COST!L91": 31200,
+  "COST!M91": 31200,
+  "COST!N91": 31200,
+  "COST!O91": 31200,
+  "COST!F92": 6800,
+  "COST!G92": 6800,
+  "COST!H92": 6800,
+  "COST!I92": 6800,
+  "COST!J92": 6800,
+  "COST!K92": 6800,
+  "COST!L92": 6800,
+  "COST!M92": 6800,
+  "COST!N92": 6800,
+  "COST!O92": 6800,
+  "COST!F93": 98400,
+  "COST!G93": 98400,
+  "COST!H93": 100900,
+  "COST!I93": 100900,
+  "COST!J93": 103400,
+  "COST!K93": 103400,
+  "COST!L93": 106000,
+  "COST!M93": 106000,
+  "COST!N93": 108700,
+  "COST!O93": 108700,
+  "COST!F94": 27300,
+  "COST!G94": 27300,
+  "COST!H94": 27300,
+  "COST!I94": 34800,
+  "COST!J94": 27300,
+  "COST!K94": 27300,
+  "COST!L94": 34800,
+  "COST!M94": 27300,
+  "COST!N94": 27300,
+  "COST!O94": 34800,
+  "COST!F103": "Bimestres",
+  "COST!F104": 8,
+  "COST!O122": 87600,
+  "COST!O123": 36960,
+  "COST!O124": 20960,
+  "COST!K111": 239414.4,
+  "COST!L111": 418975.2,
+  "COST!M111": 359121.6,
+  "COST!N111": 179560.8,
+  "COST!L112": 152224,
+  "COST!M112": 228336,
+  "COST!M113": 62370,
+  "COST!N113": 62370,
+  "COST!M114": 64200,
+  "COST!N114": 64200,
+  "COST!K115": 29025,
+  "COST!L115": 67725,
+  "COST!K144": 31376,
+  "COST!L145": 11700,
+  "COST!N129": 14550,
+  "COST!O129": 14550,
+  "COST!N130": 9500,
+  "COST!D152": 8100,
+  "COST!E152": 8100,
+  "COST!F152": 8100,
+  "COST!G152": 8100,
+  "COST!H152": 8100,
+  "COST!I152": 8100,
+  "COST!J152": 8100,
+  "COST!K152": 8100,
+  "COST!D153": 41625,
+  "COST!E153": 50875,
+  "COST!F154": 23720,
+  "COST!G154": 23720,
+  "COST!H154": 23720,
+  "COST!I154": 23720,
+  "COST!J154": 23720,
+  "COST!K155": 31200,
+  "COST!P186": 1,
+  "COST!P187": 96,
+  "COST!P188": 4,
+  "COST!L176": 172.8,
+  "COST!M176": 302.4,
+  "COST!N176": 259.2,
+  "COST!O176": 129.6,
+  "COST!M177": 568,
+  "COST!N177": 852,
+  "COST!N178": 27,
+  "COST!O178": 27,
+  "COST!N179": 0.5,
+  "COST!O179": 0.5,
+  "COST!L180": 0.3,
+  "COST!M180": 0.7,
+  "COST!L204": 212,
+  "COST!M205": 3,
+  "COST!O192": 3,
+  "COST!P192": 3,
+  "COST!O193": 1,
+  "EVAL!F9": 1393040.03,
+  "EVAL!F10": "21.19 %",
+  "EVAL!F11": 207604.04,
+  "EVAL!G9": 744350.99,
+  "EVAL!G10": "13.7 %",
+  "EVAL!G11": 110930.25,
+  "EVAL!H9": 1037307.33,
+  "EVAL!H10": "16.68 %",
+  "EVAL!H11": 154589.38,
+  "COST!C165": "X",
+  "COST!H165": 86400,
+  "SOST!G7": {
+   "~": "Subgerencia de Comercialización, con un"
+  },
+  "SOST!K7": {
+   "~": "ROF municipal, artículo"
+  },
+  "SOST!G8": {
+   "~": "Los ingresos por alquiler de"
+  },
+  "SOST!K8": {
+   "~": "Estudio de tarifas"
+  },
+  "SOST!G9": {
+   "~": "Contrato de concesión de puestos"
+  },
+  "SOST!K9": {
+   "~": "Convenio 004-2026-MPLC"
+  },
+  "SOST!G10": {
+   "~": "El administrador tendrá apoyo de"
+  },
+  "SOST!K10": {
+   "~": "Reglamento interno propuesto"
+  },
+  "SOST!B18": {
+   "~": "Mercado"
+  },
+  "SOST!E18": {
+   "~": "Apertura de un supermercado"
+  },
+  "SOST!H18": "Media",
+  "SOST!J18": "Mayor",
+  "SOST!L18": {
+   "~": "Diferenciar la oferta con"
+  },
+  "SOST!B19": {
+   "~": "Operacional"
+  },
+  "SOST!E19": {
+   "~": "Falla de la cámara"
+  },
+  "SOST!H19": "Baja",
+  "SOST!J19": "Moderado",
+  "SOST!L19": {
+   "~": "Contrato de mantenimiento preventivo"
+  },
+  "SOST!B20": {
+   "~": "Contexto de"
+  },
+  "SOST!E20": {
+   "~": "Lluvias más intensas que"
+  },
+  "SOST!H20": "Media",
+  "SOST!J20": "Moderado",
+  "SOST!L20": {
+   "~": "Canaletas sobredimensionadas y limpieza"
+  },
+  "SOST!B21": {
+   "~": "Legal"
+  },
+  "SOST!E21": {
+   "~": "Reclamos por la reasignación"
+  },
+  "SOST!H21": "Media",
+  "SOST!J21": "Bajo",
+  "SOST!L21": {
+   "~": "Sorteo público con notario"
+  },
+  "SOST!B22": {
+   "~": "Financiero"
+  },
+  "SOST!E22": {
+   "~": "Morosidad en el alquiler"
+  },
+  "SOST!H22": "Alta",
+  "SOST!J22": "Bajo",
+  "SOST!L22": {
+   "~": "Cobro diario con recibo"
+  },
+  "GEST!F4": 1,
+  "GEST!G4": 4,
+  "GEST!F11": "03/05/2027",
+  "GEST!G11": "07/05/2027",
+  "GEST!H11": {
+   "~": "Unidad de Abastecimiento"
+  },
+  "GEST!F12": "12/05/2027",
+  "GEST!G12": "12/05/2027",
+  "GEST!H12": {
+   "~": "Unidad de Abastecimiento"
+  },
+  "GEST!F13": "19/05/2027",
+  "GEST!G13": "19/05/2027",
+  "GEST!H13": {
+   "~": "Comité de selección"
+  },
+  "GEST!F14": "28/05/2027",
+  "GEST!G14": "28/05/2027",
+  "GEST!H14": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!F15": "01/06/2027",
+  "GEST!G15": "27/08/2027",
+  "GEST!H15": {
+   "~": "Consultor externo contratado"
+  },
+  "GEST!F22": "01/09/2027",
+  "GEST!G22": "30/06/2028",
+  "GEST!H22": {
+   "~": "Oficina de Supervisión"
+  },
+  "GEST!B30": {
+   "~": "Drenaje, módulo de puestos"
+  },
+  "GEST!F30": "01/09/2027",
+  "GEST!G30": "28/04/2028",
+  "GEST!H30": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!B31": {
+   "~": "Redes eléctricas y sanitarias"
+  },
+  "GEST!F31": "04/10/2027",
+  "GEST!G31": "28/04/2028",
+  "GEST!H31": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "GEST!B32": {
+   "~": "Equipamiento del mercado"
+  },
+  "GEST!F32": "02/05/2028",
+  "GEST!G32": "30/06/2028",
+  "GEST!H32": {
+   "~": "Unidad de Abastecimiento"
+  },
+  "GEST!B33": {
+   "~": "Capacitación y reglamento interno"
+  },
+  "GEST!F33": "01/03/2028",
+  "GEST!G33": "16/06/2028",
+  "GEST!H33": {
+   "~": "Gerencia de Desarrollo"
+  },
+  "GEST!F40": "03/07/2028",
+  "GEST!G40": "14/07/2028",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "17/07/2028",
+  "GEST!G41": "18/08/2028",
+  "GEST!H41": {
+   "~": "Oficina de Supervisión"
+  },
+  "GEST!F42": "21/08/2028",
+  "GEST!G42": "31/08/2028",
+  "GEST!H42": {
+   "~": "Gerencia Municipal"
+  },
+  "GEST!G48": "X",
+  "GEST!G59": "X",
+  "GEST!G62": "X",
+  "GEST!B68": {
+   "~": "Se cuenta con el título"
+  },
+  "AMBI!B9": {
+   "~": "Polvo y ruido"
+  },
+  "AMBI!F9": {
+   "~": "Mallas de protección y"
+  },
+  "AMBI!I9": 6200,
+  "AMBI!B10": {
+   "~": "Residuos de demolición"
+  },
+  "AMBI!F10": {
+   "~": "Eliminación en botadero municipal"
+  },
+  "AMBI!I10": 14800,
+  "AMBI!B15": {
+   "~": "Residuos orgánicos"
+  },
+  "AMBI!F15": {
+   "~": "Compostera y recojo diario"
+  },
+  "AMBI!I15": 7200,
+  "AMBI!B16": {
+   "~": "Aguas con grasa"
+  },
+  "AMBI!F16": {
+   "~": "Limpieza mensual de las"
+  },
+  "AMBI!I16": 2400,
+  "CONC!B6": {
+   "~": "mayor valor actual neto social"
+  }
+ },
+ "conflictos": {
+  "COST!F102": [
+   {
+    "~": "mayo de 2027"
+   },
+   {
+    "~": "julio de 2027"
+   }
+  ]
+ },
+ "vacias": [
+  "B48",
+  "M48",
+  "Q48",
+  "U48",
+  "Y48",
+  "B49",
+  "M49",
+  "Q49",
+  "U49",
+  "Y49",
+  "AREA!C15",
+  "AREA!G15",
+  "AREA!K15",
+  "AREA!O15",
+  "AREA!S15",
+  "AREA!C16",
+  "AREA!G16",
+  "AREA!K16",
+  "AREA!O16",
+  "AREA!S16",
+  "AREA!C30",
+  "AREA!G30",
+  "AREA!K30",
+  "AREA!O30",
+  "AREA!S30",
+  "AREA!C31",
+  "AREA!G31",
+  "AREA!K31",
+  "AREA!O31",
+  "AREA!S31",
+  "UP!C15",
+  "UP!F15",
+  "UP!I15",
+  "UP!L15",
+  "UP!O15",
+  "UP!C16",
+  "UP!F16",
+  "UP!I16",
+  "UP!L16",
+  "UP!O16",
+  "PROB!J13",
+  "PROB!J16",
+  "PROB!J19",
+  "PROB!B20",
+  "PROB!F20",
+  "PROB!J20",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J30",
+  "PROB!J31",
+  "PROB!J34",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!G55",
+  "PROB!G56",
+  "PROB!G64",
+  "PROB!G65",
+  "PROB!G70",
+  "PROB!G71",
+  "PROB!C72",
+  "PROB!G72",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B90",
+  "PROB!F90",
+  "BREC!B18",
+  "BREC!C18",
+  "BREC!E18",
+  "BREC!F18",
+  "BREC!G18",
+  "BREC!H18",
+  "BREC!I18",
+  "BREC!J18",
+  "BREC!K18",
+  "BREC!L18",
+  "BREC!M18",
+  "BREC!N18",
+  "BREC!O18",
+  "BREC!B19",
+  "BREC!C19",
+  "BREC!E19",
+  "BREC!F19",
+  "BREC!G19",
+  "BREC!H19",
+  "BREC!I19",
+  "BREC!J19",
+  "BREC!K19",
+  "BREC!L19",
+  "BREC!M19",
+  "BREC!N19",
+  "BREC!O19",
+  "BREC!B32",
+  "BREC!C32",
+  "BREC!E32",
+  "BREC!F32",
+  "BREC!G32",
+  "BREC!H32",
+  "BREC!I32",
+  "BREC!J32",
+  "BREC!K32",
+  "BREC!L32",
+  "BREC!M32",
+  "BREC!N32",
+  "BREC!O32",
+  "BREC!B33",
+  "BREC!C33",
+  "BREC!E33",
+  "BREC!F33",
+  "BREC!G33",
+  "BREC!H33",
+  "BREC!I33",
+  "BREC!J33",
+  "BREC!K33",
+  "BREC!L33",
+  "BREC!M33",
+  "BREC!N33",
+  "BREC!O33",
+  "BREC!B46",
+  "BREC!C46",
+  "BREC!E46",
+  "BREC!F46",
+  "BREC!G46",
+  "BREC!H46",
+  "BREC!I46",
+  "BREC!J46",
+  "BREC!K46",
+  "BREC!L46",
+  "BREC!M46",
+  "BREC!N46",
+  "BREC!O46",
+  "BREC!B47",
+  "BREC!C47",
+  "BREC!E47",
+  "BREC!F47",
+  "BREC!G47",
+  "BREC!H47",
+  "BREC!I47",
+  "BREC!J47",
+  "BREC!K47",
+  "BREC!L47",
+  "BREC!M47",
+  "BREC!N47",
+  "BREC!O47",
+  "COST!K14",
+  "COST!L14",
+  "COST!K15",
+  "COST!L15",
+  "COST!K22",
+  "COST!L22",
+  "COST!K23",
+  "COST!L23",
+  "COST!K24",
+  "COST!L24",
+  "COST!K29",
+  "COST!L29",
+  "COST!K30",
+  "COST!L30",
+  "COST!K45",
+  "COST!L45",
+  "COST!B16",
+  "COST!N16",
+  "COST!B17",
+  "COST!N17",
+  "COST!B25",
+  "COST!N25",
+  "COST!B26",
+  "COST!N26",
+  "COST!B31",
+  "COST!N31",
+  "COST!B32",
+  "COST!N32",
+  "COST!B34",
+  "COST!N34",
+  "COST!B35",
+  "COST!N35",
+  "COST!B33",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B46",
+  "COST!N46",
+  "COST!B47",
+  "COST!N47",
+  "COST!E62",
+  "COST!H73",
+  "COST!I73",
+  "COST!J73",
+  "COST!K73",
+  "COST!L73",
+  "COST!N73",
+  "COST!O73",
+  "COST!P73",
+  "COST!Q73",
+  "COST!H74",
+  "COST!I74",
+  "COST!J74",
+  "COST!K74",
+  "COST!M74",
+  "COST!N74",
+  "COST!O74",
+  "COST!Q74",
+  "COST!H76",
+  "COST!I76",
+  "COST!J76",
+  "COST!K76",
+  "COST!L76",
+  "COST!M76",
+  "COST!O76",
+  "COST!P76",
+  "COST!Q76",
+  "COST!B79",
+  "COST!D79",
+  "COST!F79",
+  "COST!I122",
+  "COST!J122",
+  "COST!K122",
+  "COST!L122",
+  "COST!M122",
+  "COST!N122",
+  "COST!P122",
+  "COST!I123",
+  "COST!J123",
+  "COST!K123",
+  "COST!L123",
+  "COST!M123",
+  "COST!N123",
+  "COST!P123",
+  "COST!I124",
+  "COST!J124",
+  "COST!K124",
+  "COST!L124",
+  "COST!M124",
+  "COST!N124",
+  "COST!P124",
+  "COST!I111",
+  "COST!J111",
+  "COST!O111",
+  "COST!P111",
+  "COST!I112",
+  "COST!J112",
+  "COST!K112",
+  "COST!N112",
+  "COST!O112",
+  "COST!P112",
+  "COST!I113",
+  "COST!J113",
+  "COST!K113",
+  "COST!L113",
+  "COST!O113",
+  "COST!P113",
+  "COST!I114",
+  "COST!J114",
+  "COST!K114",
+  "COST!L114",
+  "COST!O114",
+  "COST!P114",
+  "COST!I115",
+  "COST!J115",
+  "COST!M115",
+  "COST!N115",
+  "COST!O115",
+  "COST!P115",
+  "COST!I144",
+  "COST!J144",
+  "COST!L144",
+  "COST!M144",
+  "COST!N144",
+  "COST!O144",
+  "COST!P144",
+  "COST!I145",
+  "COST!J145",
+  "COST!K145",
+  "COST!M145",
+  "COST!N145",
+  "COST!O145",
+  "COST!P145",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!L129",
+  "COST!M129",
+  "COST!P129",
+  "COST!I130",
+  "COST!J130",
+  "COST!K130",
+  "COST!L130",
+  "COST!M130",
+  "COST!O130",
+  "COST!P130",
+  "COST!F153",
+  "COST!G153",
+  "COST!H153",
+  "COST!I153",
+  "COST!J153",
+  "COST!K153",
+  "COST!D154",
+  "COST!E154",
+  "COST!K154",
+  "COST!D155",
+  "COST!E155",
+  "COST!F155",
+  "COST!G155",
+  "COST!H155",
+  "COST!I155",
+  "COST!J155",
+  "COST!D156",
+  "COST!E156",
+  "COST!J186",
+  "COST!K186",
+  "COST!L186",
+  "COST!M186",
+  "COST!N186",
+  "COST!O186",
+  "COST!Q186",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!M187",
+  "COST!N187",
+  "COST!O187",
+  "COST!Q187",
+  "COST!J188",
+  "COST!K188",
+  "COST!L188",
+  "COST!M188",
+  "COST!N188",
+  "COST!O188",
+  "COST!Q188",
+  "COST!J176",
+  "COST!K176",
+  "COST!P176",
+  "COST!Q176",
+  "COST!J177",
+  "COST!K177",
+  "COST!L177",
+  "COST!O177",
+  "COST!P177",
+  "COST!Q177",
+  "COST!J178",
+  "COST!K178",
+  "COST!L178",
+  "COST!M178",
+  "COST!P178",
+  "COST!Q178",
+  "COST!J179",
+  "COST!K179",
+  "COST!L179",
+  "COST!M179",
+  "COST!P179",
+  "COST!Q179",
+  "COST!J180",
+  "COST!K180",
+  "COST!N180",
+  "COST!O180",
+  "COST!P180",
+  "COST!Q180",
+  "COST!J204",
+  "COST!K204",
+  "COST!M204",
+  "COST!N204",
+  "COST!O204",
+  "COST!P204",
+  "COST!Q204",
+  "COST!J205",
+  "COST!K205",
+  "COST!L205",
+  "COST!N205",
+  "COST!O205",
+  "COST!P205",
+  "COST!Q205",
+  "COST!J192",
+  "COST!K192",
+  "COST!L192",
+  "COST!M192",
+  "COST!N192",
+  "COST!Q192",
+  "COST!J193",
+  "COST!K193",
+  "COST!L193",
+  "COST!M193",
+  "COST!N193",
+  "COST!P193",
+  "COST!Q193",
+  "EVAL!F12",
+  "EVAL!F13",
+  "EVAL!F14",
+  "EVAL!F15",
+  "EVAL!G12",
+  "EVAL!G13",
+  "EVAL!G14",
+  "EVAL!G15",
+  "EVAL!H12",
+  "EVAL!H13",
+  "EVAL!H14",
+  "EVAL!H15",
+  "COST!C167",
+  "SOST!B23",
+  "SOST!E23",
+  "SOST!H23",
+  "SOST!J23",
+  "SOST!L23",
+  "SOST!B24",
+  "SOST!E24",
+  "SOST!H24",
+  "SOST!J24",
+  "SOST!L24",
+  "GEST!F18",
+  "GEST!G18",
+  "GEST!H18",
+  "GEST!F19",
+  "GEST!G19",
+  "GEST!H19",
+  "GEST!F20",
+  "GEST!G20",
+  "GEST!H20",
+  "GEST!F21",
+  "GEST!G21",
+  "GEST!H21",
+  "GEST!F25",
+  "GEST!G25",
+  "GEST!H25",
+  "GEST!F26",
+  "GEST!G26",
+  "GEST!H26",
+  "GEST!F27",
+  "GEST!G27",
+  "GEST!H27",
+  "GEST!F28",
+  "GEST!G28",
+  "GEST!H28",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "GEST!B35",
+  "GEST!F35",
+  "GEST!G35",
+  "GEST!H35",
+  "GEST!G49",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G52",
+  "GEST!G58",
+  "GEST!G60",
+  "GEST!G61",
+  "AMBI!B11",
+  "AMBI!F11",
+  "AMBI!I11",
+  "AMBI!B12",
+  "AMBI!F12",
+  "AMBI!I12",
+  "AMBI!B17",
+  "AMBI!F17",
+  "AMBI!I17",
+  "AMBI!B18",
+  "AMBI!F18",
+  "AMBI!I18"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-directo": 2154718.0,
+  "otros-costos": 307100,
+  "costo-total": 2461818.0
+ },
+ "final": {
+  "HORI!H12": 11.25,
+  "HORI!J12": 11.5,
+  "HORI!L12": 11.25,
+  "COST!M49": 2154718.0,
+  "COST!E66": 2461818.0,
+  "COST!F95": 67200,
+  "COST!F96": 20500,
+  "COST!P158": 2461818.0,
+  "COST!H167": 2375418.0
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS"
+ }
+}
