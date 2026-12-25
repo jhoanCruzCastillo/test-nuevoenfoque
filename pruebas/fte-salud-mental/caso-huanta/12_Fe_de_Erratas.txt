@@ -1,0 +1,9 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SALUD MENTAL COMUNITARIA (no es un documento oficial)
+
+Estudio de preinversión del CSMC Bella Esmeralda.
+
+1. En el documento 02, principales causas de referencia: donde dice psicosis aguda 21 referencias, debe decir 24 referencias.
+
+2. En el documento 09, operación y mantenimiento actual sin proyecto: donde dice servicios (luz, agua, internet, limpieza) 21 960 soles al año, debe decir 23 460 soles al año.

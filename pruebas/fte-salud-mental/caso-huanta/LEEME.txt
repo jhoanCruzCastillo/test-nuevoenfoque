@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SALUD MENTAL COMUNITARIA (no es un documento oficial)
+
+Caso: CSMC Bella Esmeralda – Huanta (sierra)
+Plantilla: fte-salud-mental. Lo genera generar_casos.py con los datos de caso_huanta.py.
+
+Qué prueba: sierra, 27 meses en 9 trimestres (3 años de ejecución), terreno nuevo sin desagüe, entidades distintas en UF y UEI, grado de seguridad con X, personal por tramos, presentación, foto y acuerdo escaneado.
+Conflictos: área del terreno (08 y 11: 1 480.50; 09: 1 465).
+Fe de erratas: referencias por psicosis aguda (21 -> 24) y gasto actual en servicios (21 960 -> 23 460).
+Sin dato: plan de contingencia, otros gastos de operación, infraestructura de rehabilitación, segundo destino de las referencias actuales, riesgos de sostenibilidad de la alternativa 2, otro CSMC cercano.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-salud-mental/caso-huanta

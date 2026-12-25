@@ -414,6 +414,60 @@
       ]
     },
     {
+      "id": "csmc-formato-fte",
+      "titulo": "Ficha Técnica Estándar para la formulación de proyectos de inversión de Centros de Salud Mental Comunitaria (formato)",
+      "emisor": "MINSA (OGPPM-OPMI)",
+      "norma": "Informe N° D000011-2026-OGPPM-OPMI-MINSA",
+      "archivo": "fuentes/minsa/1_FORMATO_FTE_CSMC.xlsm",
+      "texto": null,
+      "uso": "Plantilla oficial (secciones A a K). De aquí salen los campos de plantillas/fte-salud-mental. Viene llena con un ejemplo: preparar_base.py la vacía y corrige sus fórmulas.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "csmc-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar de Centros de Salud Mental Comunitaria",
+      "emisor": "MINSA (OGPPM-OPMI)",
+      "norma": "Informe N° D000011-2026-OGPPM-OPMI-MINSA",
+      "archivo": "fuentes/minsa/2_INSTRUCTIVO_FTE_CSMC.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_CSMC.txt",
+      "uso": "Fuente principal: qué va en cada sección (A a K) y sus anexos 01-09 (RIS, diagnóstico de infraestructura, PMF, RRHH, UPS, equipamiento, saneamiento, terreno, EVAR).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "csmc-aprobacion-fte",
+      "titulo": "Informe de aprobación de la FTE de Centros de Salud Mental Comunitaria",
+      "emisor": "MINSA (OGPPM-OPMI)",
+      "norma": "Informe N° D000011-2026-OGPPM-OPMI-MINSA (12.01.2026)",
+      "archivo": "fuentes/minsa/3_APROBACION_FTE_CSMC.pdf",
+      "texto": "texto/3_APROBACION_FTE_CSMC.txt",
+      "uso": "Alcance de la FTE (mejoramiento, ampliación, recuperación; no creación), monto tope de S/ 10 millones y conformidad del MEF.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "csmc-sustento-fte",
+      "titulo": "Sustento técnico de la FTE de Centros de Salud Mental Comunitaria",
+      "emisor": "MINSA (OGPPM-OPMI)",
+      "norma": "Anexo del Informe N° D000011-2026-OGPPM-OPMI-MINSA",
+      "archivo": "fuentes/minsa/4_SUSTENTO_FTE_CSMC.pdf",
+      "texto": "texto/4_SUSTENTO_FTE_CSMC.txt",
+      "uso": "Parámetros de la demanda (prevalencias, concentraciones), estándares de rendimiento, ambientes y costos por m2 con que se construyó la ficha.",
+      "secciones": [
+        "E1",
+        "E2",
+        "E3",
+        "G",
+        "H",
+        "I",
+        "J"
+      ]
+    },
+    {
       "id": "salud-reglamento-ris",
       "titulo": "Reglamento de la Ley N° 30885 que establece la conformación y funcionamiento de las Redes Integradas de Salud (RIS)",
       "emisor": "MINSA",

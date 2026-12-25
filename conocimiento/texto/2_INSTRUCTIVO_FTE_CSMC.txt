@@ -1,0 +1,3778 @@
+--- página 1 ---
+1
+
+--- página 2 ---
+   RESEÑA DE LA IMPLEMENTACIÓN DE LOS CENTROS DE SALUD MENTAL
+   COMUNITARIA1
+
+La atención de la salud mental en el Perú ha atravesado un proceso de transformación progresiva
+orientada a garantizar que las personas reciban atención oportuna, cercana y respetuosa de sus
+derechos. Este proceso se inicia en el año 2012 con la aprobación de la Ley N° 29889, que
+modifica la Ley General de Salud y establece la obligación del Estado de garantizar la atención
+en salud mental, promoviendo el respeto a la dignidad humana, la no discriminación y un enfoque
+comunitario e intercultural. Posteriormente, en el año 2015, se aprueba su reglamento,
+consolidando el camino hacia un nuevo modelo de atención.
+
+A partir de esta normativa se impulsa la reforma de la atención en salud mental, dejando
+progresivamente el enfoque centrado en hospitales especializados y adoptando el modelo de
+salud mental comunitaria. Este modelo pone en el centro a la persona, su familia y la comunidad,
+y promueve una atención integral brindada por equipos interdisciplinarios que trabajan de manera
+articulada dentro de un territorio definido, fortaleciendo la participación comunitaria y
+contribuyendo a la reducción de la estigmatización asociada a los problemas de salud mental.
+
+En el año 2019 se da un paso clave con la aprobación de la Ley N° 30947, Ley de Salud Mental,
+y su reglamento en el año 2020. Esta norma consolida el marco legal de la reforma, garantizando
+el acceso a servicios de promoción, prevención, tratamiento y rehabilitación en salud mental como
+parte del derecho a la salud y al bienestar de las personas. Asimismo, reconoce la autonomía de
+las personas, promueve la articulación intersectorial para abordar los determinantes sociales de
+la salud mental y asegura el acceso a servicios y medicamentos mediante políticas de
+aseguramiento y cobertura.
+
+El modelo de salud mental comunitaria se implementa en el marco de las Redes Integradas de
+Salud y contempla el fortalecimiento de los establecimientos del primer nivel de atención,
+mediante la capacitación del personal de salud, la incorporación de profesionales de psicología y
+la disponibilidad de medicamentos esenciales. De manera complementaria, impulsa la creación y
+consolidación de servicios especializados en salud mental, entre los que destacan los Centros de
+Salud Mental Comunitaria, las Unidades de Hospitalización en Salud Mental y Adicciones en
+hospitales generales, los Hogares y Residencias Protegidas, y los Centros de Rehabilitación
+Psicosocial y Laboral.
+
+Los establecimientos del primer nivel de atención cumplen un rol fundamental, al encontrarse más
+cerca de la población. En estos espacios se desarrollan acciones de promoción, prevención y
+atención integral, incluyendo la detección temprana y el tratamiento de problemas de salud mental
+de leve y mediana complejidad. Los casos que requieren atención especializada son referidos de
+manera oportuna a los Centros de Salud Mental Comunitaria, asegurando la continuidad del
+cuidado dentro de la red de servicios.
+
+Los Centros de Salud Mental Comunitaria forman parte del primer nivel de atención y son servicios
+especializados en salud mental que dependen de las redes de servicios de salud. Se implementan
+considerando un criterio poblacional de cobertura de entre 40 000 y 80 000 habitantes por centro
+y cuentan con equipos interdisciplinarios conformados por médicos psiquiatras, médicos de
+familia, psicólogos, personal de enfermería, tecnólogos médicos, trabajadores sociales, químicos
+farmacéuticos, personal técnico y administrativo, así como personal de apoyo.
+
+Estos centros brindan atención ambulatoria especializada en salud mental y cumplen, además,
+funciones de asistencia técnica, supervisión y capacitación a los equipos del primer nivel de
+atención. Asimismo, articulan acciones con las autoridades locales, organizaciones sociales y
+otros actores comunitarios para promover el cuidado de la salud mental de la población. Su
+
+1 Nota: Imágenes de la portada generadas mediante inteligencia artificial (ChatGPT, modelo DALL·E), a partir de ambientes del Centro
+de Salud Mental del Hospital de Ipswich, 2026
+
+   2
+
+--- página 3 ---
+organización funcional comprende cuatro servicios principales: atención a niñas, niños y
+adolescentes; atención a personas adultas y adultas mayores; prevención y tratamiento de
+adicciones; y participación social y comunitaria.
+
+   Reforma del modelo de atención en salud mental comunitaria y articulación de servicios
+
+ Fuente: Minsa, 2015
+La implementación de los Centros de Salud Mental Comunitaria se inició en el año 2015. Al cierre
+del año 2025, el país cuenta con 305 centros en funcionamiento, distribuidos en 131 provincias
+(70.9% de las 196) y en 232 distritos existentes en el país.
+Como parte del modelo de salud mental comunitaria, se han implementado dispositivos
+complementarios que fortalecen la continuidad del cuidado de las personas con problemas de
+salud mental. Entre ellos se encuentran los Hogares Protegidos, orientados a personas con
+trastorno mental grave que presentan estabilidad clínica y requieren apoyo social temporal, como
+estrategia para promover su autonomía personal y su integración progresiva a la comunidad.
+Asimismo, el modelo contempla la articulación con Unidades de Hospitalización en Salud Mental
+y Adicciones en hospitales generales de nivel II y III, destinadas a la atención de episodios agudos
+que requieren internamiento para la estabilización clínica. Estos servicios se complementan con
+modalidades de atención ambulatoria especializada, como los Hospitales de Día en Salud Mental,
+facilitando la continuidad del tratamiento y la referencia oportuna hacia los Centros de Salud
+Mental Comunitaria, que constituyen el eje del cuidado comunitario en el territorio.
+De este modo, la implementación de los servicios de salud mental comunitaria se ha desarrollado
+de forma sostenida año a año y continuará consolidándose a nivel nacional.
+
+   3
+
+--- página 4 ---
+   FICHA TÉCNICA ESTÁNDAR (FTE) PARA LA FORMULACIÓN DE PROYECTOS DE
+   INVERSIÓN DE CENTROS DE SALUD MENTAL COMUNITARIA
+
+   Contenido
+
+1. FINALIDAD ........................................................................................................... 5
+2. ÁMBITO DE APLICACIÓN.................................................................................... 6
+3. CONSIDERACIONES GENERALES ..................................................................... 6
+
+   3.1. SIGLAS Y ACRONIMOS .................................................................................... 6
+   3.2. DEFINICIONES ESPECÍFICAS.......................................................................... 7
+4. ESTRUCTURA DE LA FICHA TÉCNICA ESTÁNDAR........................................ 10
+   SECCIÓN B. DATOS GENERALES ........................................................................ 15
+   SECCIÓN C. ALINEAMIENTO A UNA BRECHA PRIORITARIA ............................. 16
+   SECCIÓN D. INSTITUCIONALIDAD ....................................................................... 17
+   SECCIÓN E. IDENTIFICACIÓN, FORMULACIÓN Y EVALUACIÓN ....................... 18
+
+   E1 IDENTIFICACIÓN........................................................................................... 18
+   E2 FORMULACIÓN ............................................................................................. 41
+   E3. EVALUACIÓN SOCIAL ................................................................................. 65
+SECCIÓN F: CONCLUSIONES Y RECOMENDACIONES ......................................... 67
+5. CONSIDERACIONES FINALES.......................................................................... 69
+6. ANEXOS.............................................................................................................. 69
+   ANEXO N°01 -ENFOQUE DE LA RIS ..................................................................... 70
+   ANEXO N° 02- SECCION H DIAGNOSTICO DE INFRAESTRUCTURA ................. 80
+   ANEXO N° 03- PROGRAMA MEDICIO FUNCIONAL - PRECISIONES DE LAS UPSS Y
+   ACTIVIDADES ........................................................................................................ 83
+   ANEXO N° 04: SECCIÓN J-PROGRAMA DE RECURSOS HUMANOS EN SALUD85
+   ANEXO N° 05- PRECISIONES A LAS UPS ............................................................ 88
+   ANEXO N° 06- PROGRAMA DE EQUIPAMIENTO DEL PROYECTO .................... 94
+   ANEXO N° 07- SANEAMIENTO FÍSICO LEGAL O DOCUMENTO DE ARREGLO
+   INSTITUCIONAL Y LIBRE DISPONIBILIDAD DEL PREDIO ................................... 95
+   ANEXO N° 08 -SECCION K .................................................................................... 97
+   ANEXO N° 09 -ESTRUCTURA INFORME EVAR.................................................. 103
+
+   4
+
+--- página 5 ---
+   INSTRUCTIVO
+
+   FICHA TÉCNICA ESTÁNDAR (FTE) PARA LA FORMULACIÓN DE PROYECTOS DE
+   INVERSIÓN DE CENTROS DE SALUD MENTAL COMUNITARIA
+
+El objetivo de este instructivo es orientar a las Unidades Formuladoras (UF) del ámbito local,
+regional y/o nacional, en el proceso del registro de la información de sustento para la identificación,
+formulación y evaluación de Proyectos de Inversión (PI) mediante la Ficha Técnica Estándar (FTE)
+para el mejoramiento y/o ampliación, y recuperación de los Centros de Salud Mental Comunitaria2,
+en adelante “FTE CSMC”.
+
+La Ley N° 30947, Ley de Salud Mental, establece la implementación progresiva de Centros de
+Salud Mental Comunitaria (CSMC) a nivel nacional3, en el marco de las Redes Integradas de
+Salud (RIS) en el ámbito comunitario. En concordancia con esta disposición, el Ministerio de Salud
+(MINSA), en articulación con las Direcciones Regionales de Salud (DIRESA)/Gerencias
+Regionales de Salud (GERESA) y Direcciones de Redes Integradas de Salud (DIRIS), en el marco
+del cumplimiento del Plan Nacional de Fortalecimiento de Servicios de Salud Mental Comunitario
+2024-2028, ha programado la implementación de 300 CSMC, lo que representa el 51 % del total
+proyectado de 587 establecimientos.
+
+Los CSMC son establecimientos de salud de atención especializada en salud mental que brindan
+prestaciones de salud a personas con problemas de salud mental (trastornos mentales y de
+comportamiento y problemas psicosociales), articula con los establecimientos de salud
+pertenecientes a las Redes Integradas de Salud (RIS) para garantizar la continuidad de cuidados
+y realiza el fortalecimiento técnico de establecimientos de salud del primer nivel de atención. Los
+CSMC al no contar con población asignada, atienden a personas referidas de los establecimientos
+de salud (ES) vinculados, rol de puerta de entrada y zona sanitaria.
+
+Para el desarrollo de la presente FTE CSMC, se debe trabajar las intervenciones bajo el enfoque
+de la RIS y bajo lo establecido en el Norma Técnica de Salud 574-2017/MINSA, Norma Técnica
+de Salud Centros de Salud Mental Comunitaria.
+
+La FTE CSMC, constituye una herramienta para la formulación de Proyectos de Inversión (PI) que
+contemplen una cartera de servicios proyectada en el análisis de la oferta y demanda del PI para
+los Centros de Salud Mental Comunitaria, cuyo monto de inversión sea menor o igual a S/
+10,000,0004.
+
+La información contenida en la FTE CSMC tiene carácter de declaración jurada, la misma que
+deberá ser complementada con la documentación de sustento técnico que se describan en el
+presente instructivo.
+
+1. FINALIDAD
+
+   Un proyecto de inversión de salud estándar en Centros de Salud Mental Comunitaria
+   responde a la necesidad prioritaria de cerrar brechas de infraestructura y/o servicios de salud
+   mental comunitaria en zonas urbanas y rurales del país de manera planificada, reduciendo
+   dichas brechas originadas por situaciones negativas o necesidades insatisfechas.
+
+   La FTE CSMC aplica para la intervención integral, mediante proyecto de inversión, de los
+   Centros de Salud Mental Comunitaria que vienen brindando los servicios de salud para la
+
+2 RM N° 574-2017/MINSA, Norma Técnica de Salud Centros de Salud Mental Comunitaria, Julio 2017.
+3 Ley N°30947, Ley de Salud Mental
+4 Basado en el promedio de proyectos de inversión de mejoramiento de Centros de Salud Mental Comunitaria registrados en el Banco
+
+  de Inversiones.
+
+   5
+
+--- página 6 ---
+   atención de la moderada a severa complejidad de trastornos mentales y del comportamiento
+   y problemas psicosociales, en el contexto de una RIS; por lo tanto, tienen alcance para
+   proyectos de inversión con la naturaleza5 de “Mejoramiento” y/o “Ampliación” y
+   “Recuperación”. Para casos de creación de nuevos CSMC se deberá formular el PI a nivel
+   de perfil.
+
+   La FTE para el mejoramiento y/o ampliación, y recuperación del servicio de salud de los
+   Centros de Salud Mental Comunitaria tiene como finalidad facilitar la orientación adecuada
+   del uso de recursos públicos, y solucionar el problema central identificado en el PI a partir de
+   la alternativa de solución preestablecida en la FTE CSMC a efectos de alcanzar el objetivo
+   central del PI mediante la aplicación de diseños homogéneos y replicables de los servicios
+   de salud, respetando los estándares de calidad o especificaciones técnicas mínimas
+   indicadas en las normas técnicas aprobadas por el Ministerio de Salud (MINSA), permitiendo
+   de esta manera, una intervención eficiente en términos de alcance, calidad, tiempo y costo.
+   Con el enfoque de Redes Integradas de Salud (RIS).
+
+2. ÁMBITO DE APLICACIÓN
+   El presente instructivo se aplica en el ámbito nacional, regional y local para proyectos de
+   inversión de Centros de Salud Mental Comunitaria previamente implementados. Es
+   referencial para otros sectores, subsectores y organizaciones que conforman el Sistema de
+   Salud.
+
+3. CONSIDERACIONES GENERALES
+   La FTE CSMC denominada “Ficha técnica estándar para el mejoramiento y/o ampliación, y
+   recuperación del servicio de salud de los Centros de Salud Mental Comunitaria” en
+   funcionamiento, ubicados en cualquier ámbito del territorio nacional, ya sea en zona urbana
+   o rural, en costa, sierra o selva.
+
+   Los gobiernos regionales y locales6 son competentes para formular, evaluar y ejecutar
+   proyectos de inversión en establecimientos de salud de primer nivel de atención en general
+   y por ende de los Centros de Salud Mental Comunitaria; según se puede visualizar en el
+   Anexo 02 de la Directiva Nº 001-2019-EF/63.01 “Directiva General del Sistema Nacional de
+   Programación Multianual y Gestión de Inversiones”, aprobada por la Resolución Directoral Nº
+   001-2019-EF/63.01 y modificatorias; sin embargo, la identificación de un Centro de Salud
+   Mental Comunitaria solo le corresponde a la autoridad sanitaria respectiva.
+
+   Para consignar la información requerida en la FTE CSMC, la UF deberá tener como marco
+   de orientación la “Guía General para la Identificación, Formulación y Evaluación de Proyectos
+   de Inversión” vigente.
+
+   3.1. SIGLAS Y ACRONIMOS
+
+   CSMC: Centro de Salud Mental Comunitaria
+   DGAIN: Dirección General de Aseguramiento e Intercambio Prestacional
+   DIPOS: Dirección de Intercambio Prestacional, Organización y Servicios de Salud
+   DIRESA: Dirección Regional de Salud
+   DIRIS: Dirección de Redes Integradas de Salud
+   ES: Establecimiento de Salud
+   FTE: Ficha Técnica Estándar
+   GERESA: Gerencia Regional de Salud
+   GEO RIS: Sistema Geoespacial de las Redes Integradas de Salud
+
+5 Se excluye la naturaleza de “creación” de la presente FTE dada su complejidad en el análisis del territorio, la UP y sus activos a ser
+intervenidos, así como la población afectada dado el nivel de información requerido para el módulo de identificación y el análisis del
+mercado, análisis técnico de la alternativa y su costeo en el módulo de formulación por el nivel de profundidad de información en la
+definición del proyecto y alcances de ingeniería.
+6 Las Municipalidades Distritales y Provinciales son competentes para formular y aprobar proyectos de establecimientos de salud del
+primer nivel de atención, en concordancia con lo establecido en el artículo 80 de la Ley Orgánica de Municipalidades y en la ley de Bases
+de la Descentralización. Los gobiernos locales se sujetan a las disposiciones del Ministerio de Salud.
+
+   6
+
+--- página 7 ---
+   GDU: Grado de Utilización del Ambiente
+   GL: Gobierno Local
+   GR: Gobierno Regional
+   INEI: Instituto Nacional de Estadística e Informática
+   MINSA: Ministerio de Salud
+   NTS: Norma Técnica de Salud
+   OPMI: Oficina de Programación Multianual de Inversiones
+   PA: Programa Arquitectónico
+   PE: Programa de Equipamiento
+   PI: Proyecto de Inversión
+   PMF: Programa Médico Funcional
+   PNA: Primer Nivel de Atención
+   PRH: Programa de Recursos Humanos
+   RENIPRESS: Registro Nacional de Instituciones Prestadoras de Servicios de Salud
+   REUNIS: Repositorio Único Nacional de Información en Salud
+   RIS: Red Integrada de Salud
+   RM: Resolución Ministerial
+   SNPMGI: Sistema Nacional de Programación Multianual y Gestión de Inversiones
+   UEI: Unidad Ejecutora de Inversiones
+   UF: Unidad Formuladora
+   UP: Unidad Productora
+   UTS: Unidad Territorial Sanitaria
+
+   3.2. DEFINICIONES ESPECÍFICAS7
+
+   Con la finalidad de determinar el alcance del proyecto de inversión para un registro
+   adecuado en el Banco de Inversiones, se deberá tener en cuenta las siguientes
+   definiciones:
+
+   a) Autoridad Sanitaria: la autoridad Sanitaria Nacional es el Ministerio de Salud y las
+   Autoridades Sanitarias Regionales son las DIRESAS/GERESAS y la autoridad
+   Sanitaria en Lima Metropolitana son las DIRIS.
+
+   b) Cartera de servicios de salud8: Conjunto de diferentes prestaciones de salud
+   individual y de salud pública que brinda la RIS, a través de los establecimientos
+   de salud y servicios médico de apoyo, basado en sus recursos humanos y recursos
+   tecnológicos que responde a las necesidades de salud de la población y a las
+   prioridades de políticas sanitarias sectoriales.
+
+   c) Capacidad de oferta: es la capacidad que tienen los recursos de un establecimiento
+   para producir el número de servicios para atender el volumen de necesidades
+   existentes en la población (depende de la cantidad de recursos disponibles).
+
+   d) Centro de Salud Mental Comunitaria: Es un establecimiento de salud de atención
+   especializada en salud mental de categoría I-3 o I-4, que dispone de una Unidad
+   Productora de Servicios de Salud (UPSS) de consulta externa en modalidades de
+   oferta fija, móvil y telemedicina. Su finalidad es brindar prestaciones integrales y
+   continuas a personas con problemas de salud mental, articulándose con la red de
+   salud para asegurar la continuidad de cuidados y fortaleciendo la capacidad técnica
+   de los establecimientos del primer nivel de atención9.
+
+7 Las definiciones relacionadas con servicios de salud se han tomado de la Norma Técnica de Salud N° 021-MINSA/DGSP-V.03
+"Categorías de Establecimientos del Sector Salud”, aprobada con Resolución Ministerial N° 546-2011/MINSA y de la Resolución
+Ministerial N° 327-2022-MINSA que aprueba la Directiva Administrativa N° 329-MINSA/DGAIN-2022 "Directiva Administrativa de
+Conformación de Redes Integradas de Salud-RIS".
+8 Reglamento de la ley N° 30885, Ley que establece la conformación y el funcionamiento de las Redes Integradas de Salud – RIS
+Decreto Supremo, N° 019-2024-SA
+9 Resolución Ministerial N° 686-2024-MINSA que aprueba el Plan Nacional de Fortalecimiento de Servicios de Salud Mental
+Comunitaria 2024-2028"
+
+   7
+
+--- página 8 ---
+   e) Complementariedad de la Cartera de Servicios de Salud11: Es la interacción entre
+   diferentes establecimientos de salud y servicios médicos de apoyo que integran la
+   RIS, para completar o añadir prestaciones de salud de la cartera de servicios de salud,
+   de acuerdo con las necesidades de salud de la persona, familia y comunidad,
+   optimizando la utilización de sus recursos, así como su capacidad resolutiva y/o
+   capacidad de oferta de servicios de salud.
+
+   f) Establecimientos de salud (ES): son aquellos que realizan atención de salud en
+   régimen ambulatorio o de internamiento, con fines de prevención, promoción,
+   diagnóstico, tratamiento y rehabilitación, para mantener o restablecer el estado de
+   salud de las personas.
+
+   g) Grado de Utilización del Ambiente (GDU): es la relación entre el tiempo utilizado y
+   el tiempo disponible de un ambiente donde se realiza una prestación de salud.
+
+   h) Inversiones10: son intervenciones temporales y comprenden a los proyectos de
+   inversión y a las inversiones de optimización, de ampliación marginal, de
+   rehabilitación y de reposición (IOARR). No comprenden gastos de operación y
+   mantenimiento.
+
+   i) Nivel de atención: constituye una de las formas de organización de la oferta de los
+   servicios de salud, en la cual se relacionan la magnitud y severidad de las
+   necesidades de salud de la población con la capacidad resolutiva. De acuerdo con el
+   comportamiento de la demanda se reconoce tres niveles:
+
+   ▪ Primer Nivel de Atención (PNA): es la puerta de entrada de la población al
+   sistema de salud, en donde se desarrollan principalmente actividades de
+   promoción de la salud, prevención de riesgos y control de daños a la salud,
+   diagnóstico precoz y tratamiento oportuno, teniendo como eje de intervención las
+   necesidades de salud más frecuentes de la persona, familia y comunidad (ES
+   Categoría I-1al I-4).
+
+   ▪ Segundo Nivel de Atención (SNA): es el nivel que complementa la atención
+   integral iniciada en el nivel precedente, agregando un grado de mayor
+   especialización tanto de recursos humanos como tecnológicos, brindando un
+   conjunto de servicios de salud dirigidos a solucionar los problemas de las
+   personas referidas del primer nivel de atención o aquellas que por urgencia o
+   emergencia acudan a los ES de este nivel.
+
+   ▪ Tercer Nivel de Atención (TNA): es el nivel de mayor especialización y
+   capacidad resolutiva en cuanto a recursos humanos y tecnológicos dirigidos a la
+   solución de las necesidades de salud que son referidas de los niveles de atención
+   precedentes, o aquellas que por urgencia o emergencia acudan a los ES de este
+   nivel.
+
+   j) Programa Medico Funcional (PMF): es el instrumento técnico que a partir del
+   estudio de oferta y demanda por servicios asistenciales en una población
+   determinada; señala entre otros aspectos, el dimensionamiento funcional de las
+   UPSS y actividades de un establecimiento de salud.
+
+   k) Programa Arquitectónico (PA)11: es el listado dimensionado en metros cuadrados
+   (m2) de los ambientes de un establecimiento de salud, que define su organización
+   espacial y funcional. Tiene como sustento los resultados de un Programa Medico
+   Funcional y se organiza por UPSS y UPS. Adicionalmente, considera un porcentaje
+   de circulación y muros.
+
+10 Decreto Supremo N° 284-2018-EF “Aprueban el reglamento del Decreto Legislativo N° 1252, Decreto Legislativo que crea el Sistema
+  Nacional de Programación Multianual y Gestión de Inversiones”
+
+11 La NTS N°113-MINSA/DGIEM-V.01 y N°110-MINSA/DGIEM-V.01, infraestructura y equipamiento de los establecimientos de salud
+  del primer y según nivel
+
+   8
+
+--- página 9 ---
+   l) Programa de Equipamiento (PE)12: es un conjunto de bienes de un establecimiento
+   de salud necesario para el desarrollo de prestaciones de salud o actividades
+   administrativas. Comprende: equipos, mobiliario, instrumental y vehículos.
+
+   m) Programa de Recursos Humanos (PRH): cálculo de la brecha de Recursos
+   Humanos en Salud para los servicios asistenciales para el ES.
+
+   n) Proyecto de inversión (PI): corresponde a intervenciones temporales que se
+   financian, total o parcialmente, con recursos públicos, destinadas a la formación de
+   capital físico, humano, institucional, intelectual y/o natural, que tenga como propósito
+   crear, ampliar, mejorar o recuperar la capacidad de producción de bienes y/o
+   servicios.
+
+   o) Proyecto de Inversión Estándar: según el Reglamento del Decreto Legislativo N°
+   1252, es aquel proyecto que se caracteriza por tener un diseño homogéneo del
+   proceso de producción del servicio público, que lo hace susceptible de ser replicable
+   o repetible.
+
+   p) Red Integrada de Salud (RIS). conjunto de organizaciones que presta, o hace los
+   arreglos institucionales para prestar una cartera de atención de salud equitativa e
+   integral a una población definida, a través de la articulación, coordinación y
+   complementación, y que rinde cuentas por los resultados sanitarios y administrativos
+   y por el estado de salud de la población a la que sirve. Dentro de esta organización
+   se tiene, entre otros lo siguiente:
+
+   ▪ Unidad Territorial Sanitaria (UTS): corresponde a la organización sanitaria del
+   territorio para responder a las necesidades de salud de la población en forma
+   equitativa e integral. El territorio se organiza en las siguientes unidades
+   territoriales sanitarias: sector sanitario, zona sanitaria, área sanitaria, región
+   sanitaria y macro región sanitaria
+
+   ▪ Sector Sanitario: corresponde a la unidad territorial sanitaria mínima, definida
+   con el propósito de cuidar, proteger y mantener la salud de la población que vive
+   en esta unidad territorial sanitaria, de acuerdo con sus características sociales,
+   demográficas, culturales y epidemiológicas.
+
+   ▪ Zona Sanitaria: unidad territorial sanitaria que comprende dos o más sectores
+   sanitarios. Excepcionalmente, en algunos casos comprende un Sector Sanitario.
+
+   ▪ Zona Rural: de acuerdo con el INEI se considera área rural o centros
+   poblados rurales, aquellos que tienen menos de 2 mil habitantes
+
+   ▪ Zona Urbana: de acuerdo con el INEI se denomina zona urbana o centros
+   poblados urbanos aquellos con 2 mil y más habitantes.
+
+   q) RENIPRES - Registro Nacional de IPRESS13: aplicativo informático que contiene
+   información respecto a la infraestructura, equipamiento, recursos humanos y
+   organización para la atención de las IPRESS públicas, privadas y mixtas, autorizadas
+   para brindar servicios de salud.
+
+   r) Unidad Productora (UP): es el conjunto de recursos o factores productivos
+   (infraestructura, equipos, personal, organización, capacidades de gestión, entre otros)
+   que, articulados entre sí, tienen la capacidad de proveer bienes o servicios a la
+   población objetivo14. Para el caso del sector Salud, las Unidad Productoras son
+   Establecimientos de Salud y Servicios Médicos de Apoyo (IPRESS-públicos)
+   identificados con un código RENIPRESS; adicionalmente se consideran Unidades
+
+12 La NTS N°113-MINSA/DGIEM-V.01 y N°110-MINSA/DGIEM-V.01, infraestructura y equipamiento de los establecimientos de salud
+  del primer y según nivel
+
+13 Instituciones Prestadoras de Servicios de salud (IPRESS): son aquellos establecimientos de salud y servicios médicos de apoyo,
+   públicos, privados o mixtos, creados o por crearse, que realizan atención de salud con fines de prevención, promoción,
+   diagnóstico, tratamiento y/o rehabilitación; así como aquellos servicios complementarios o auxiliares de la atención médica, que
+   tienen por finalidad coadyuvar en la prevención, promoción, diagnóstico, tratamiento y/o rehabilitación de la salud.
+
+14 Artículo 5 de la Directiva General del Sistema Nacional de Programación Multianual y Gestión de Inversiones y sus modificaciones
+
+   9
+
+--- página 10 ---
+   Productoras a los Centros de Promoción y Vigilancia Comunal (CPVC) Laboratorios
+   de Salud Pública e Institutos Especializados. Para el caso de esta FTE CSMC solo
+   se intervendrán en los Establecimientos de Salud que estén catalogados previamente
+   por la autoridad sanitaria, como “Centro de Salud Mental Comunitaria”.
+
+   s) Unidad Productora de servicios (UPS): es la unidad básica funcional del
+   establecimiento de salud constituida por el conjunto de recursos humanos y
+   tecnológicos en salud (infraestructura, equipamiento, medicamentos, procedimientos
+   clínicos, entre otros) organizada para desarrollar funciones homogéneas y producir
+   determinados servicios, en relación directa con su nivel de complejidad15.
+
+   t) Unidad Productora de servicios de Salud (UPSS): es la Unidad Productora de
+   Servicios (UPS) organizada para desarrollar funciones homogéneas y producir
+   determinados servicios de salud, en relación directa con su nivel de complejidad.
+
+   u) Unidad Formuladora (UF): las UF son los órganos del Sistema Nacional de
+   Programación Multianual y Gestión de Inversiones responsables de la Fase de
+   Formulación y Evaluación del Ciclo de la Inversión. Así como de la consistencia de
+   los PI.
+
+   v) Unidad Ejecutora de Inversiones (UEI): las UEI son los órganos del Sistema
+   Nacional de Programación Multianual y Gestión de Inversiones responsables de la
+   fase de Ejecución del Ciclo de la Inversión16.
+
+4. ESTRUCTURA DE LA FICHA TÉCNICA ESTÁNDAR
+
+   La Ficha Técnica Estándar presenta diez (10) secciones:
+   ▪ Sección A: Análisis Previo de la Intervención
+   ▪ FTE Sección B-F
+   Sección B: Datos Generales
+   Sección C: Alineamiento a una brecha prioritaria
+   Sección D: Institucionalidad
+   Sección E: Identificación, Formulación y Evaluación (Alt 2)
+   Sección F: Conclusiones y Recomendaciones
+   ▪ Sección G: Análisis de Red Servicios de Salud
+   ▪ Sección H: Evaluación de Infraestructura de la UP
+   ▪ Sección I: Programa Medico Funcional
+   ▪ Sección J: Programa de Recursos Humanos en Salud
+   ▪ Sección K: Análisis del Terreno
+
+   Nota Importante:
+   El formulador sólo podrá ingresar información de forma manual en las celdas resaltadas con
+   color gris claro y blanco con borde, es indispensable que el formulador ingrese los datos
+   requeridos para que sea posible la aparición de información en otras celdas. Las celdas de
+   color amarillo de la Ficha Técnica Estándar contienen listas desplegables para que el
+   formulador seleccione la opción correspondiente.
+
+   Las celdas de color verde claro (aguamarina) contienen fórmulas que hacen posible que se
+   muestre información de acuerdo con los datos ingresados en otras celdas; dependiendo de
+   la disponibilidad de información específica, el formulador puede conservar tales fórmulas o
+   sobrescribir en las celdas que las contienen.
+
+15 R.M. N°099-2014/MINSA
+16 Párrafos 13.1 del artículo 13 del Reglamento del Decreto Legislativo Nº 1252
+
+   10
+
+--- página 11 ---
+   La información contenida en la Ficha Técnica Estándar se registra en el Banco de inversiones
+   mediante el “Formato N° 07-A: Registro de Proyecto de Inversión” de la Directiva N° 001-
+   2019-EF/63.01, “Directiva General del Sistema Nacional de Programación Multianual y
+   Gestión de Inversiones” Asimismo, la Ficha Técnica Estándar se adjunta en formato PDF con
+   el sello y firma del responsable de la UF y del profesional que elabora el PI en formato PDF.
+   La Ficha Técnica Estándar carece de validez en caso el archivo no se adjunte según lo
+   especificado. Asimismo, antes de la declaratoria de viabilidad se debe registrar en el banco
+   de inversiones todos los documentos señalados en la sección F3 “Documentos que deben
+   registrarse en el banco de inversiones antes de la viabilidad del PI”; cabe precisar que la FTE
+   CSMC y todos los documentos técnicos elaborados, deben de conservarse en custodia de la
+   UF perteneciente al pliego competente.
+
+   Antes de consignar la información requerida en la Ficha Técnica Estándar, es obligación del
+   formulador a cargo del proyecto, realizar el diagnóstico de la situación actual, con base al
+   análisis detallado de los factores de producción del o de los servicios de salud: infraestructura,
+   equipamiento, recursos humanos y capacidad de gestión, establecidos en la “Guía General
+   para la Identificación, Formulación y Evaluación de Proyectos de Inversión”.
+
+La FTE CSMC puede ser empleada de manera referencial por las UF de otros sectores que
+formulen proyectos de inversión en salud.
+
+   SECCIÓN A: ANÁLISIS PREVIO A LA INTERVENCIÓN
+
+La sección del ANÁLISIS PREVIO A LA INTERVENCIÓN que constituye el inicio del proceso de
+la formulación y evaluación de un proyecto de inversión en salud se encuentra en una hoja de
+cálculo de Excel separada para diferenciarla del resto de la ficha técnica, destinada a la
+formulación del proyecto de inversión.
+
+Las UF de los tres niveles de gobierno, en el marco de sus competencias, previo al desarrollo de
+la Ficha Técnica Estándar debe determinar la pertinencia de la formulación del proyecto de
+inversión, seleccionando según corresponda, las diferentes alternativas referidas al alcance de la
+intervención, la verificación de duplicidad de inversiones, el saneamiento físico legal o arreglo
+institucional17 y la localización en una zonificación compatible con las actividades de salud. Si el
+resultado del análisis previo a la intervención concluye la pertinencia de la elaboración del
+proyecto de inversión en salud, el formulador procederá con el desarrollo de la ficha técnica; en
+caso contrario, deberá abstenerse de formular y/o declarar viable el proyecto de inversión, bajo
+responsabilidad.
+
+  A1. DETERMINACIÓN DEL TIPO DE INVERSIÓN
+
+   A1.1. Alcance de la idea de Intervención: existe una lista desplegable del alcance de las
+   intervenciones posibles, donde el formulador debe seleccionar el que corresponda a la
+   UP (Centro de Salud Mental Comunitaria) que desea intervenir:
+   ▪ Todo el Establecimiento de Salud.
+   ▪ Solo se requiere intervenir en algunos servicios del ES, siendo la intervención menor
+   al 40% del área construida.
+   ▪ Se incrementará la capacidad de atención en más del 20% de las atenciones de la
+   capacidad de diseño.
+   ▪ Es necesario recuperar el establecimiento de salud en más del 40% de su área
+   construida.
+   ▪ Adecuación de una edificación para el uso de un ES.
+
+17 Según el Anexo N°07 del presente Instructivo
+
+   11
+
+--- página 12 ---
+   ▪ No se requiere incrementar la capacidad de atención en más del 20%.
+   ▪ No se requiere incrementar la capacidad de atención, sino una intervención menor
+
+   que garantice la prestación del servicio.
+   ▪ Solo se requiere reponer equipamiento.
+   ▪ Solo se requiere rehabilitar todas las instalaciones eléctricas.
+   ▪ Solo se requiere rehabilitar todas las instalaciones sanitarias.
+   ▪ Solo se requiere rehabilitar todas las instalaciones de telecomunicaciones.
+   ▪ Solo se requiere rehabilitar el establecimiento de salud hasta el 40% del área total.
+
+Fuente: FTE CSMC
+
+   Seleccionado el alcance de la intervención, automáticamente la ficha determinará el tipo de
+   inversión y la pertinencia de continuar con el registro de la FTE CSMC.
+   A1.2. Tipo de Inversión: esta sección esta predeterminado en función a lo señalado en el ítem
+   A1.1, mostrará el tipo de inversión que debe realizar la UF.
+   A1.3. Acción Pertinente: esta sección esta predeterminado en función a lo señalado en el
+   ítem A1.1 y A1.2, mostrará la acción que debe realizar la UF.
+  A2. VERIFICACIÓN DE DUPLICIDAD DE INVERSIONES
+   A2.1. Situación de la idea de PI con otras inversiones: existe una lista desplegable que
+   considera lo ítems descritos a continuación, donde el formulador debe seleccionar el que
+   corresponde a su estudio:
+   ▪ Existe otra inversión con el mismo objetivo
+   ▪ Existe otra inversión con el mismo componente (es)
+   ▪ Existe otra inversión que incluye el mismo factor productivo (infraestructura,
+
+   equipamiento, otros)
+   ▪ Existe otra inversión con los mismos beneficiarios directos
+   ▪ Existe otro PI para el mismo establecimiento de salud sin el registro de cierre
+   ▪ La inversión no se duplica con el objetivo de otro PI o los activos estratégicos de
+
+   una IOARR
+
+   Fuente: FTE CSMC
+
+   A2.2. Condición de duplicación: esta sección esta predeterminado en función a lo señalado
+   en el ítem A2.1, mostrará si existe duplicidad o no de la inversión.
+
+   A2.3. Acción pertinente: esta sección esta predeterminado en función a lo señalado en el
+   ítem A2.1 y A2.2, mostrará la acción que debe realizar la UF.
+
+   12
+
+--- página 13 ---
+  A3. SANEAMIENTO FÍSICO LEGAL
+   A3.1. Tenencia legal del terreno donde se ejecutaría el PI: existe una lista desplegable que
+
+   considera los ítems descritos a continuación, donde el formulador debe seleccionar el
+   que corresponde a su estudio:
+   ▪ Partida Registral a nombre del GR o del MINSA
+   ▪ Cesión en uso18
+   ▪ Afectación en uso
+   ▪ Escritura Pública
+   ▪ Minuta
+   ▪ Contrato de transferencia de dominio
+   ▪ Convenio Interinstitucional
+   ▪ Acuerdo de Concejo Municipal y Resolución Administrativa de cesión en uso
+   ▪ Acuerdo de Concejo Municipal y Resolución Administrativa de transferencia
+   ▪ Acuerdo de Concejo Regional y Resolución Administrativa de transferencia
+   ▪ Acuerdo de Concejo Regional y Resolución Administrativa de cesión en uso
+   ▪ Constancia de posesión del predio a nombre del ES o del GR
+   ▪ Certificado de posesión del predio a nombre del ES o del GR
+   ▪ Documento de preexistencia del servicio público de salud
+   ▪ Acta de asamblea y/o declaración jurada del área de libre disponibilidad
+   ▪ Acta de entrega del terreno por el titular de dominio
+   ▪ Carta de intención del propietario que declare su voluntad de venta
+   ▪ No existe documento que acredite la propiedad del terreno
+
+   Fuente: FTE CSMC
+
+   Tener en cuenta que para continuar con el registro de la FTE se debe contar la evidencia
+   de la libre disponibilidad del terreno.
+   A3.2. Situación real del predio: esta predeterminado en función a lo señalado en el ítem
+
+   A3.1, mostrará si existe las condiciones de saneamiento del predio.
+
+   A3.3. Acción pertinente: esta predeterminado en función a lo señalado en el ítem A3.1 y
+   A3.2, mostrará la acción que debe realizar la UF.
+
+  A4. LOCALIZACIÓN Y ZONIFICACIÓN COMPATIBLE CON LAS ACTIVIDADES DE SALUD
+
+18 Respecto de los predios estatales de dominio público o privado los actos de administrar (Afectación o Cesión u otros) debe indicar: a
+  favor de la entidad/ órgano de línea, plazo indeterminado/indefinido y el destino o finalidad a centro de salud.
+
+   13
+
+--- página 14 ---
+   A4.1. Cumplimiento de criterios de localización19, existe una lista desplegable que
+   considera lo siguiente ítems donde el formulador debe seleccionar el que corresponde:
+   ▪ Cumple con criterios de localización de terreno nuevo
+   ▪ Cumple con disposiciones legales para uso de terreno
+   ▪ No cumple con todos los criterios de localización
+   ▪ Se ha previsto mitigar vulnerabilidad
+
+   Fuente: FTE CSMC
+
+   A4.2. Zonificación compatible, existe una lista desplegable que considera los siguientes
+   ítems donde el formulador debe seleccionar el que corresponde:
+   ▪ Terreno destinado al uso de salud
+   ▪ Terreno destinado a otros usos
+   ▪ Terreno no compatible con salud
+   ▪ Se prevé propuesta de zonificación urbana
+
+   Fuente: FTE CSMC
+
+  A5). PERTINENCIA: Aquí señala la pertinencia de seguir el estudio a nivel de proyecto, o
+   elaborar una IOARR, o si la intervención no corresponde.
+
+   Fuente: FTE CSMC
+
+   Fuente: FTE CSMC
+
+19 NTS 113-MINSA/DGIEM -V.01, Norma Técnica en Salud de Equipamiento e Infraestructura del Primer Nivel de Atención.
+   14
+
+--- página 15 ---
+SECCIÓN B. DATOS GENERALES
+
+B1 NOMBRE DEL PROYECTO
+
+  El nombre del proyecto se genera automáticamente cuando se selecciona la naturaleza de
+  intervención aplicable al Sector Salud (mejoramiento y/o ampliación y recuperación) y se
+  consigna el código único RENIPRESS de la ES (UP) con todos sus dígitos; así como el nombre
+  del Centro Poblado.
+
+   MEJORAMIENTO Y  DEL SERVICIO DE ATENCIÓN DE SALUD BÁSICA DE CENTRO DE SALUD MENTAL COMUNITARIO EL
+   AMPLIACIÓN   AGUSTINO , DISTRITO DE EL AGUSTINO, PROVINCIA DE LIMA, DEPARTAMENTO DE LIMA
+
+Fuente: FTE CSMC
+
+Mejoramiento: Intervenciones sobre uno o más factores de producción de un ES existente
+orientadas a aumentar la calidad del servicio; lo cual implica cumplir con los estándares de
+calidad para la prestación de servicios establecidos por el Sector. Conlleva la prestación de
+servicios de mayor calidad a los usuarios que ya disponen de ellos o a igual número de
+usuarios en mejores condiciones.
+
+Ejemplo: “Mejoramiento del servicio de atención de salud básica de la UP Centro de
+Salud Mental Comunitaria El Agustino, distrito de El Agustino, provincia de Lima,
+departamento de Lima”. (Adecuación a normas técnicas de salud respecto a
+infraestructura, equipamiento o estándares de atención)
+
+Ampliación: Intervenciones orientadas a incrementar la capacidad productora de un ES
+existente para atender a una mayor cantidad de usuarios. Se incrementa la cobertura del
+servicio.
+
+   Ejemplo: “Ampliación del servicio de atención de salud básica de la UP Centro de Salud
+   Mental Comunitaria El Agustino, distrito de El Agustino, provincia de Lima,
+   departamento de Lima” (Construcción de nuevos ambientes, adquisición de
+   equipamiento y/o incremento de capacidades del personal de salud)
+
+Mejoramiento y Ampliación: Aplica cuando se requiere aumentar la calidad del servicio a
+los usuarios que se viene atendiendo, con los estándares de calidad del Sector Salud y
+además es necesario incrementar la capacidad productora para atender a nuevos usuarios.
+
+   Ejemplo: “Mejoramiento y ampliación del servicio de atención de salud básica de la UP
+   Centro de Salud Mental Comunitaria El Agustino, distrito de El Agustino, provincia de
+   Lima, departamento de Lima” (Adecuación del ES existente a las normas técnicas de
+   salud respecto a infraestructura y equipamiento, además de la construcción de
+   ambientes adicionales con nuevo equipamiento)
+
+Recuperación: Aplica cuando se pretende recuperar la capacidad de producción de un ES
+existente, en forma total o parcial, afectada por el tiempo y/o algún desastre natural. Implica
+la misma cobertura y mejor calidad de los servicios de salud.
+
+   Ejemplo: “Recuperación del servicio de atención de salud básica de la UP Centro de
+   Salud Mental Comunitaria El Agustino, distrito de El Agustino, provincia de Lima,
+   departamento de Lima” (Intervención en infraestructura y equipamiento).
+
+   15
+
+--- página 16 ---
+SECCIÓN C. ALINEAMIENTO A UNA BRECHA PRIORITARIA
+
+  La función, división funcional, grupo funcional y sector responsable se encuentran predefinidos
+  en la Ficha Técnica Estándar, en concordancia con el indicador de producto y el servicio público
+  con brecha identificada.
+
+  C1 RESPONSABILIDAD FUNCIONAL
+   Tiene como objetivo identificar y relacionar adecuadamente la inversión con el clasificador de
+   responsabilidad funcional20 del Sistema Nacional de Programación Multianual y Gestión de
+   Inversiones. En este sentido, esta predeterminado en la FTE:
+
+   Fuente: FTE CSMC
+
+  C2 ARTICULACIÓN CON LA PROGRAMACIÓN MULTIANUAL DE INVERSIONES
+   Este ítem tiene como objetivo identificar y relacionar adecuadamente la inversión con la
+   Programación Multianual de Inversiones, para lo cual se debe asociar la inversión a las brechas
+   prioritarias de los servicios que se van a intervenir (brecha de calidad y/o cobertura), así como
+   a sus indicadores de brecha y tipología de proyecto.
+
+   C2.1 Servicios públicos con brecha identificada y priorizada:
+   A nivel nacional, la brecha de los Centros de Salud Mental Comunitaria se ha identificado
+   dentro de la brecha de los servicios brindados por los ES del primer nivel de atención. En
+   concordancia con la Programación Multianual de Inversiones en Salud, aquel servicio para el
+   que corresponde aplicar la Ficha Técnica Estándar es: “Servicio de Atención de Salud
+   Básica”. Por lo que esta predeterminada.
+
+   Fuente: FTE CSMC
+
+   C2.2 Indicador de producto asociado a la brecha de servicios:
+   Los indicadores correspondientes al Servicio de Atención de Salud Básica con brecha
+   identificada y priorizada son los siguientes:
+   ▪ Porcentaje de establecimientos de salud del primer nivel de atención con capacidad
+   instalada inadecuada (brecha de calidad).
+   Esta sección esta predeterminada en función a: los proyectos cuya naturaleza de
+   intervención sea “Mejoramiento”, “Ampliación”, “Recuperación” o “Mejoramiento y
+   Ampliación”, la intervención se asocia con el cierre de brechas de “Calidad” ya que se
+   interviene la infraestructura existente de la UP para cumplir con sus estándares de
+   calidad establecidos en la NTS.
+
+20 Según Anexo N° 02 de la Directiva N° 001-2019-EF/63.01, Directiva General del Sistema Nacional de Programación Multianual
+  y Gestión de Inversiones. https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=100275&lang=es-
+  ES&view=article&id=3070
+
+   16
+
+--- página 17 ---
+   Fuente: FTE CSMC
+
+   Para cada uno de los indicadores que se asocian a la inversión, se deben describir las
+   siguientes características:
+
+▪ Espacio geográfico: Representa el ámbito de aplicación territorial al cual pertenece el
+   valor numérico del indicador de brecha, para lo cual se deberá elegir de una lista
+   desplegable uno de los siguientes espacios geográficos:
+
+   Fuente: FTE CSMC
+
+▪ Año Base: Esta predeterminado al año 2025, es el año al cual corresponde la medición
+   del valor numérico de los indicadores de brecha publicados en el diagnóstico de
+   brechas del sector para un año determinado.
+
+   Año   2025
+
+   Fuente: FTE CSMC
+
+▪ Valor: Esta predeterminado en función a brecha que maneja la OPMI a nivel distrital
+
+▪ Contribución al cierre de brecha: La contribución al cierre de brechas es el valor
+   numérico de uno “01” a razón que la unidad de medida de un establecimiento de salud
+   es la propia unidad productora.
+   Así mismo, la característica principal de un proyecto de inversión es que interviene
+   sobre todos los fatores productivos lo cual constituye una intervención integral, por lo
+   que concluida la ejecución del proyecto de inversión se cerrará la brecha de calidad.
+
+▪ Unidad de medida del indicador: es “Establecimiento de Salud”
+
+▪ Tipología del Proyecto de Inversión: es “Establecimientos de salud del primer nivel
+   de atención”
+
+Unidad de medida Establecimiento de  Espacio geográfico  DISTRITAL  Año 2025  Valor 93.75%   Contribución al   1
+   de la UP   cierre de brechas
+del indicador  Sa l ud
+
+TIPOLOGÍA DEL PROYECTO DE INVERSIÓN   ESTABLECIMIENTOS DE SALUD DEL PRIMER NIVEL DE ATENCIÓN
+
+ Fuente: FTE CSMC
+
+SECCIÓN D. INSTITUCIONALIDAD
+
+D1. OFICINA DE PROGRAMACIÓN MULTIANUAL DE INVERSIONES-OPMI
+
+  Seleccionado el Sector, se coloca el nombre del Pliego y de la Unidad Orgánica que hace las
+  veces de OPMI; así como el nombre completo de la persona responsable de la OPMI. Si el
+  proyecto es formulado por una mancomunidad regional, seleccionar Mancomunidades
+  Regionales y Municipales.
+
+   17
+
+--- página 18 ---
+   Fuente: FTE CSMC
+
+  D2. UNIDAD FORMULADORA - UF
+   Seleccionado el Sector, se coloca el nombre del Pliego, nombre de la UF, responsable de la
+   UF y el responsable de la Formulación (datos completos – nombre y apellidos).
+
+   Fuente: FTE CSMC
+
+  D3. UNIDAD EJECUTORA DE INVERSIONES - UEI
+   Seleccionado el Sector, se coloca el nombre del Pliego y de la Unidad Ejecutora de Inversiones
+   que se recomienda para ejecutar el proyecto de inversión. Asimismo, se consigna el nombre
+   completo del responsable de la Unidad Ejecutora de Inversiones.
+
+   Fuente: FTE CSMC
+
+SECCIÓN E. IDENTIFICACIÓN, FORMULACIÓN Y EVALUACIÓN
+
+ E1 IDENTIFICACIÓN
+
+   Antes de proseguir con el llenado de la “Sección E” de la FTE, el formulador debe llenar la
+   “Sección G” Análisis de servicios de Salud” de acuerdo con lo señalado en el Anexo N°01 de
+   la presente FTE. Este análisis se realizará en el marco de la configuración de las Redes
+   Integradas de Salud (RIS) a nivel nacional; que viene siendo desarrollado por el MINSA en
+   coordinación con las DIRESAS/GERESAS o DIRIS de acuerdo con lo establecido en la Ley
+   N°30885 Ley que establece la conformación y el funcionamiento de las Redes Integradas de
+   Salud RIS, y su Reglamento D.S. N°019-2024-SA, así como lo normado en el NTS de Centros
+   de Salud Mental Comunitarios, aprobado mediante RM 574-2017/MINSA
+
+   El “Análisis de Servicios de Salud”, que integra el análisis del área de estudio e influencia del
+   proyecto de inversión, la población, el sistema de referencia, las carteras de servicios,
+   morbilidad, entre otros; considerando la delimitación territorial y poblacional de cada UTS al
+   cual pertenece el CSMC (UP) permitiendo el análisis conjunto de organizaciones que presta,
+   servicios de salud equitativa e integral a una población definida, a través de la articulación,
+   coordinación y complementación, y que rinde cuentas por los resultados sanitarios y
+   administrativos y por el estado de salud de la población a la que sirve
+
+   18
+
+--- página 19 ---
+A la fecha, se encuentran en funcionamiento 292 Centros de Salud Mental Comunitarios
+(CSMC), lo que representa un avance del 43,3 % respecto del total proyectado de 674
+establecimientos.
+E1.1 DIAGNÓSTICO
+
+  E1.1.1 El Territorio
+  El área de estudio y de influencia esta predeterminado a los datos consignados en la
+  “Sección G” “Análisis de Servicios de Salud”. En términos generales podríamos resumir que:
+
+   ▪ Área de Estudio de un Centro de Salud Mental Comunitaria. es igual al Área de
+   Influencia de un Centro de Salud Mental Comunitaria, y esto corresponde a la suma de
+   los Sectores Sanitarios o suma de la población de los ES de referencias que tiene a
+   cargo.
+
+  Cabe precisar, que es muy importante que el formulador trabaje en forma coordinada con la
+  DIRESA/GERESA o DIRIS, porque son los que determinan la RIS: población de los sectores,
+  de los ES Vinculados, de los ES de 12 horas con rol Puerta de Entrada y ES zona sanitaria
+  que refieren a los CSMC.
+  En este sentido, el formulador deberá llenar de forma manual los datos de localización y
+  coordenadas geográficas (sección gris).
+  Cabe precisar que en la ilustración siguiente deviene de la sección “G” debidamente llenada
+
+   Fuente: FTE CSMC
+
+   La descripción del cuadro resultante precedente es como sigue; la primera fila producto del
+   registro del CSMC y las subsiguientes filas el registro de los establecimientos de salud de
+   referencia, en el caso que se identifiquen según la determinación de la RIS o lo determinado
+   por la DIRESA/GERESA/DIRIS.
+   Asimismo, al lado derecho están dos variables importantes para el cálculo de la demanda:
+   Región y Zona, el formulador deberá seleccionar el que corresponda a la UP en función a
+   la lista de desplegables:
+
+   ▪ Región: costa, sierra, selva, Lima Metropolitana y Callao, seleccionar el que
+   corresponda
+
+   ▪ Zona: urbana y rural; considerar lo señalado en el numeral 3.2) Definiciones
+   Específicas.
+
+   19
+
+--- página 20 ---
+   Nota:
+   1. Previamente se debe de registrar información en la “Sección G: Análisis de Red de
+
+   Servicios de Salud”, considerando las indicaciones de llenado establecidos en el Anexo
+   N° 01 del presente instructivo. Este desarrollo deberá estar enmarcado en la RIS21.
+   2. En los proyectos de inversión en establecimientos de salud del primer nivel de atención,
+   el área de estudio contiene el área de influencia y por lo general ambos vienen a ser
+   similares, ya que, la población beneficiaria del proyecto de inversión sería la suma de la
+   población con necesidades sentidas por problemas de salud, de los ES de referencia,
+   que se encuentran dentro del área de influencia.
+
+   E1.1.2 La Población
+
+   Dado que la FTE está dirigida a CSMC en funcionamiento, la población de la ficha esta
+   predeterminada, por la información registrada por el formulador en la “Sección G” Análisis de
+   Servicios de Salud” tablas G1.2) y G1.3); con enfoque de RIS. Esta información debe ser
+   coordinada y validada con la DIRESA/GERESA o DIRIS correspondiente quien verificará si
+   los datos consignados son los que corresponden al CSMC.
+
+   Cabe precisar que los CSMC no cuentan con población asignada y se rigen bajo dos marcos
+   normativos que delimitan su implementación, la Norma Técnica de Salud N° 138-
+   MINSA/2017/DGIESP: Norma Técnica de Salud de Centros de Salud Mental Comunitarios,
+   aprobado con Resolución Ministerial N° 574-2017/MINSA, el cual establece una población
+   general de 100 000 habitantes; y el Plan Nacional de Fortalecimiento de Servicios de Salud
+   Mental Comunitaria, aprobada con Resolución Ministerial N° 686-2024/MINSA, el cual
+   considera una población de 50 000 habitantes.
+
+   Teniendo en cuenta aspectos heterogeneidad territorial y aplicando criterios de acceso
+   geográfico, dispersión, densidad poblacional y continuidad territorial, se determina que el
+   rango poblacional óptimo para los CSMC se sitúa entre 40 000 y 80 000 habitantes
+
+   El límite superior de 80 000 habitantes se sustenta en criterios de capacidad operativa, dado
+   que la experiencia de funcionamiento de los CSMC evidencia que coberturas poblacionales
+   superiores generan sobrecarga asistencial y afectan la calidad y oportunidad de la atención,
+   considerando la dotación estándar de recursos humanos prevista para estos servicios.
+
+   En el caso de espacios territoriales con poblaciones menores de 40,000, siendo que, por lo
+   general a poblaciones rurales, distantes o dispersas, la estrategia de intervención se orienta
+   al fortalecimiento del CSMC más cercano, dentro de la RIS, para la oferta móvil de salud
+   mental o telemedicina (dependiendo de la disponibilidad de conectividad) y el desarrollo de
+   capacidades de establecimiento de salud existente en el lugar.
+
+   En ese sentido, para determinar la implementación de un CSMC dentro de una RIS, se debe
+   tener en cuenta los establecimientos de salud, que serán principalmente los que refieran a
+   este CSMC, considerando que la población asignada a estos establecimientos de salud no
+   sea inferior a 40 000 habitantes ni supere los 80 000 habitantes.
+
+   Tal como se muestra en el siguiente ejemplo, donde los establecimientos de salud de Ancieta
+   Baja y Primavera, dentro de la RIS El Agustino, dan un total de 72 890 habitantes, por lo que
+   se requiere un CSMC para atender esta demanda.
+
+21 Documentos emitidos por la DIRESA/GERESA o DIRIS correspondiente, el documento que sustente la RIS: conformada (resolución
+directoral), estructurada (Oficio señalando la RIS – sus EESS y sus roles, adjuntando el “acta de talleres de estructuración”) o simulada
+(Oficio señalando la RIS – sus ES y sus roles, adjuntando el “Acta de tele reunión de simulación”).
+
+   20
+
+--- página 21 ---
+Ejemplo
+
+Fuente: FTE CSMC
+
+Con la “Sección G” debidamente llenado, permitirá tener la población asignada de cada ES
+de referencia al CSMC del ámbito de influencia; juntos hacen la población total del ámbito de
+influencia del proyecto de inversión y/o del ES.
+
+   Fuente: FTE CSMC
+
+   Población total del CSMC = Pob. asignada al CSMC + Σ (i = 1 … n) Pob. asignada del establecimiento de salud i
+
+
+Donde:
+   ▪ Pob. asignada al CSMC: Población asignada al Centro de Salud Mental Comunitaria,
+   que es igual a 0, ya que no tienen población asignada
+   ▪ Σ Pob. asignada ES: Es la suma de las Poblaciones de los ES
+   de 6 horas vinculados ,ES de12 horas con rol puerta de entrada y ES zona sanitaria.
+   ▪ La Población Total: Será la sumatoria de las poblaciones del ámbito de influencia
+   83,269 habitantes.
+
+El formulador debe coordinar con la DIRESA/GERESA o DIRIS, sobre la población del ámbito
+de los CSMC (UP). Asimismo, el formulador puede obtener la información REUNIS22 y GEO
+RIS23.
+
+En esta sección el formulador debe digitalizar en forma manual la tasa de crecimiento
+poblacional (distrito, provincial), se sugiere utilizar la tasa de INEI. Así como la fuente
+verificable de la misma. Esto servirá para la proyección de la demanda del PI
+
+   En el caso de que las tasas de crecimiento mencionadas no se encontraran disponibles, el
+   formulador puede calcular una tasa de crecimiento utilizando la siguiente fórmula:
+
+      Pt    1       X 100
+   TC =  P0   − 1
+    t 
+      
+   
+
+Donde:
+
+   TC = Tasa de crecimiento promedio anual de la población
+
+   Pt = Población del año “t” (por ejemplo, población según Censo del año 2017)
+   P0 = Población inicial (por ejemplo, población según Censo del año 2007)
+
+   t = Diferencia entre Pt y P0 en años.
+La proyección de la población deberá respetar la tendencia que se estime de su
+
+evolución histórica, aun cuando sea decreciente.
+
+22 https://www.minsa.gob.pe/reunis/data/poblacion_asignada.asp
+23 https://geominsa.minsa.gob.pe/geominsaportal/apps/webappviewer/index.html?id=7358ce1c142846e2bc5df45964303bcd
+
+   21
+
+--- página 22 ---
+E1.1.3 Unidad Productora
+
+ E1.1.3.1 Datos Generales de la UP (CSMC):
+ El formulador debe consignar el código único RENIPRESS con todos sus dígitos
+ (incluyendo los ceros), se genera automáticamente el nombre del ES24 existente, la
+ categoría actual, el distrito, la provincia, el departamento y las coordenadas geográficas del
+ ES; en caso corresponden describir la localidad.
+
+   Ejemplo: ES con código único RENIPRESS 00027290
+
+Código Único  Categoría del ES  Nombre del Establecimiento  Departamento  Provincia  Distrito   Localidad  Coordenadas Geográficas del ES
+ RENIPRESS   de Salud   (NORTE/ESTE)
+
+00027290   I-2   CENTRO DE SALUD MENTAL   LIMA   LIMA   EL AGUSTINO   -12.03286184 -77.00244761
+   COMUNITARIO EL AGUSTINO
+
+Fuente: FTE CSMC
+
+ E1.1.3.2 Evolución de la Producción del Servicio de la UP (Centro de Salud Mental
+ Comunitaria)
+ El formulador debe consignar los servicios que brinda actualmente el ES, su unidad de
+ medida y su producción de los últimos 5 años.
+
+ Ejemplo
+
+   Fuente: FTE CSMC
+
+   E1.1.3.3 Diagnostico de las UP (Factores Productivos)
+   Considerando las definiciones de la FTE, la Unidad Productora (UP) es el Centro de Salud
+   Mental Comunitaria, que es un conjunto de recursos o factores productivos (infraestructura,
+   equipos, personal, organización, capacidades de gestión, entre otros) que, articulados entre
+   sí, tienen la capacidad de proveer servicios de salud a la población objetivo; en este sentido
+   es imprescindible analizar el estado situacional de los mismos.
+
+   Infraestructura: En la Ficha Técnica Estándar se han predefinido los ambientes
+   prestacionales, el formulador deberá marcar la condición de la infraestructura entre bueno,
+   malo y regular; asimismo deberá hacer una descripción breve del estado situacional de
+   cada uno de los ambientes prestacionales de acuerdo “Sección H” el mismo que esta
+   explicado detalladamente en el Anexo N°02 “Diagnóstico de la infraestructura”.
+
+   Equipo: De la misma manera, es importante mencionar datos del equipo por estado de
+   conservación según tipo de equipo.
+   ▪ Bueno: equipo en perfectas condiciones técnicas y físicas; se encuentra dentro de su
+
+   tiempo de vida útil y no ha tenido intervenciones de mantenimiento correctivo.
+
+24 Correspondiente de la lista de los establecimientos de salud registrados en el Registro Nacional de Instituciones Prestadoras de
+Servicios de Salud (RENIPRESS) en el siguiente enlace web: http://app12.susalud.gob.pe/.
+
+   22
+
+--- página 23 ---
+▪ Regular o deficiente: equipo que se encuentra operando en condiciones normales
+   técnicas y físicas y dentro de sus parámetros técnicos; ha superado su tiempo de vida
+   útil y ha tenido intervenciones de mantenimiento correctivo.
+
+▪ Malo: equipo que se encuentra en condiciones deficientes técnicas y físicas, opera
+   sin cumplir los parámetros técnicos establecidos en los lineamientos de los planes de
+   equipamiento vigentes del Sector Salud o no opera; ha superado su tiempo de vida
+   útil; independientemente de si haya o no tenido intervenciones de mantenimiento
+
+La fuente de información será el inventario de equipos (Empleando el Formato N°01:
+Evaluación integral del equipamiento existente y Formato N°02: Equipamiento existente
+recuperable contenidos en Directiva N°004-2013-DGIEM/MINSA)25. Elaborado por el
+especialista en materia de equipamiento, a fin de determinar las acciones correctivas por
+cada unidad de equipamiento.
+
+Recursos humanos: Corresponde al especialista en recursos humanos y/o al formulador
+del proyecto de inversión realizar el análisis de los recursos humanos asistenciales y
+administrativos del CSMC considerando su cartera de servicios aprobada y el número de
+ambientes; es decir lo que tienen en la actualidad frente a lo que debería tener en términos
+de cantidad26. Y describir el análisis de la situación encontrada en Estado Situacional.
+
+Otros Factores Productivos: el formulador podrá considerar otros factores productivos
+que formen parte del proceso de la prestación del servicio de salud.
+
+Ejemplo:
+
+   Cumplimiento de las NTS
+
+   UPSS   Factores Productivos   Estado Situacional
+UPSS Consulta Externa   Infraestructura
+   Documento   N° R M
+
+   Se tiene dos módulos uno de material concreto de 25 años de antigüedad y no
+
+   cumplen el con las dimensiones mínimas establecidas en la NTS N° 113-
+
+   MINSA/DGIEM, su estado de conservación es Regular, los elementos
+
+   estructurales: columnas y muros no presentan grietas, humedad. En los
+
+   techos no presentan fisuras ni humedad. Los acabados e instalaciones
+
+   NTS 113-   5   2   2   eléctricas y sanitarias presentan ligero deterioro
+   MINSA/DGIEM   Tres (03) ambientes No cumple con las dimensiones mínimas establecidas en
+
+   la NTS N° 113-MINSA/DGIEM. Su estado de conservación es Malo, los
+
+   elementos estructurales: columnas y muros presentan grietas, humedad y los
+
+   techos presentan fisuras y humedad que generan filtraciones cuando llueve.
+
+   Los acabados e instalaciones eléctricas y sanitarias presentan deterioro
+
+   visible
+
+   Equipamiento (biomédicos,   Los ambientes no cumplen con el listado de equipos establecido en la NTS N°
+
+   compl ementa ri os ,   113-MINSA/DGIEM. Los equipos biomédicos se encuentran en condiciones
+
+   instrumental, informático, NTS 113-   30  10   15  deficientes sin cumplir los parámetros técnicos), 15 de ellos ya culmino su
+   vida útil
+   el ectromecá ni co,   MINSA/DGIEM
+
+   mobiliario clínico y   El mobiliario clínico y/o administrativo es suficiente y su estado de
+
+   administrativo, vehículos)   conservación es Regular
+
+   Recursos Humanos   R.M. N°176-  5   Existe una brecha de recursos humanos, respecto a la cantidad, así como de
+   2014/MINSA   la calidad.
+
+   Infraestructura   NTS 113-   7   51
+   MINSA/DGIEM
+
+UPSS Centro de Rehabilitación  Equipamiento (biomédicos,   NTS 113-   10 10
+Psicosocial   compl ementa ri os ,   MINSA/DGIEM
+   instrumental, informático,
+
+   Recursos Humanos   R.M. N°176-  3
+   2014/MINSA
+
+Fuente: FTE CSMC
+
+25 Parámetros para evaluación de un proyecto de preinversión de infraestructura y equipamiento para establecimientos de salud.
+26 “Guía técnica para la metodología de cálculo de las brechas de recursos humanos en salud para los servicios asistenciales del primer
+
+  nivel de atención”, aprobada por la Resolución Ministerial N° 176- 2014/MINSA
+
+   23
+
+--- página 24 ---
+E1.1.3.4 Determinación de la Oferta sin proyecto de la UP
+
+Sobre la base de la evaluación de los factores de producción (infraestructura27,
+equipamiento y recursos humanos principalmente en salud), se debe realizar la estimación
+de la oferta actual o en situación sin proyecto de la UP.
+
+Ejemplo:
+▪ Si la limitante proviene por el deterioro temporal de un equipo, la oferta sin PI solo
+
+   debería ser consideradas aquellas atenciones que se brindaron en el año con el
+   funcionamiento del equipo y aquellas atenciones realizadas con el equipo malogrado
+   pues deben ser consideradas como cero (por la mala calidad del servicio).
+▪ Si la limitante proviene de una falla del factor productivo infraestructura, es decir
+   cuentan con informes de inhabitabilidad emitido por defensa civil del gobierno
+   subnacional y/o por recomendación de un ingeniero civil estructuralista que cuenta con
+   un informe concluyente donde se indica los problemas estructurales de la
+   infraestructura para su demolición, este caso sería posible plantear una oferta sin
+   proyecto de cero.
+
+Con estos datos, se calcula la oferta de la UP (CSMC) con base en los recursos humanos,
+equipamiento e infraestructura; consignar el mínimo factor productivo (OH, OI, OE).
+
+   TABLA N°1
+PARÁMETROS PARA LA ESTIMACIÓN DE LA OFERTA de la UP (ES)
+
+Factor Productivo  Variable   Descripción
+
+   H1   Cantidad de personal que brinda el servicio
+
+   H2   N° de horas anuales que trabaja el personal
+
+Recursos Humanos   H3   Tiempo efectivo que el personal le dedica a la atención
+
+   H4   N° horas promedio de atención efectiva anual
+
+   H5   N° atenciones por hora
+
+   OH   Oferta actual de recursos humanos del ES
+
+   I1   Cantidad de ambientes disponibles en regular y buen estado
+
+   I2   N° horas en que se utilizan los ambientes por día
+
+   I3   N° horas en que se utilizan los ambientes al año
+
+Infraestructura
+
+   I4   Estándar de rendimiento del ambiente por hora
+
+   I5   Evaluación de Infraestructura “Sección H” FTE
+
+   OI   Oferta actual de Infraestructura del ES
+
+   E1   Cantidad de ambientes equipados de acuerdo NTS
+
+   E2   N° horas en que se utilizan los equipos por día
+
+Equipamiento   E3   N° horas en que se utilizan los equipos al año
+
+   E4   Estándar de rendimiento del equipo por hora
+
+   OE   Oferta actual de Equipamiento del ES
+
+27 Entendiéndose como diagnóstico de arquitectónica, estructura y/o de especialidades.
+   24
+
+--- página 25 ---
+   CÁLCULO DE LA OFERTA SIN PROYECTO
+   SERVICIO DE CONSULTA EXTERNA DE MEDICINA
+   Capacidad de atención a partir del Recurso Humano (OH):
+   ✓ N° personal médico (H1): 1 médico nombrado (gozan de 1 mes de vacaciones)
+   ✓ N° horas médico mensual: 150 horas por cada médico general o especialista (06 horas por turno por 25
+   días laborados al mes.
+   ✓ N° horas promedio de atención anual de consulta externa (H2): N° horas médico mensual x11 – (6
+   horas diarias x número de feriados al año) = 150 x 11(debido que se considera 1 mes de vacaciones)-
+   9028 horas de feriados = 1560 horas anuales.
+   ✓ Proporción de tiempo efectivo para consulta externa (H3): es 0.8 El resto del tiempo es para labores
+   administrativas
+   ✓ N° horas promedio de atención efectiva anual (H4) de consulta externa de medicina:
+
+   H2 x H3= 1560 x 0.8 = 1 246 h
+   ✓ N° de atenciones por hora, estándar rendimiento hora / médico (H5): 4 atenciones por hora
+
+   OH = H1 x H4 x H5 = N° médicos x N° h. prom. atención anual x rendimiento
+   Ejemplo 1
+   Si tengo un médico de medicina familiar y comunitaria (MEDFAMYCOM) que presta los servicios de
+   adulto, adulto mayor y adicciones, por lo que se asigna la mitad a cada servicio.
+   OHMEDFAMYCOM = 0.5 x 1246 (1560x0.8) horas atención año x 2= 1248 atenciones / año
+   OHMEDFAMYCOM = 0.5 x 1246 (1560x0.8) horas atención año x 2= 1248 atenciones / año
+   Ejemplo 2
+   Si tengo un psiquiatra que realiza las labores de niña, niño y adolescente, adulto y adulto mayor y
+   adicciones y atención de urgencia y emergencia, como es un psiquiatra que brinda 4 servicios se asigna
+   la tercera parte a cada uno.
+   OHpsiquiatrianiña/niño/adoles = 0.25 x 1246 (1560x0.8) horas atención año x 2= 624 atenciones / año
+   OHpsiquiatriaadulto/adultomayor = 0.25 x 1246 (1560x0.8) horas atención año x 2= 624 atenciones / año
+   OHpsiquiatriaadicciones = 0.25 x 1246 (1560x0.8) horas atención año x 2= 624 atenciones / año
+   OHpsiquiatriaurgenyemerg = 0.25 x 1246 (1560x0.8) horas atención año x 2=624 atenciones/año
+
+28 Se consideran 15 días de feriado
+
+   25
+
+--- página 26 ---
+UPSS/UPS/Servicio/Actividad   Unidad de Medida  H1   H2   H3   H4  H5 OH
+
+   Consultorio de Psiquiatría-niñas, niños y adolesncentes  Atenciones   0.25  1,560   0.8  1,248 2.0   624
+   Consultorio de Psiquiatría -adulto y adulto mayor   Atenciones   624
+   Consultorio de Psiquiatría- adicciones   Atenciones   0.25  1,560   0.8  1,248 2.0   624
+   Consultorio de niñas, niños y adolesncentes   Atenciones   2,496
+   Consultorio de adulto y adulto mayor   Atenciones   0.25  1,560   0.8  1,248 2.0  1,248
+   Consultorio de-adicciones   Atenciones   1,248
+   Teleconsultorio   Atenciones   1.00  1,560   0.8  1,248 2.0  2,496
+   Consultorio de Psicología-niñas, niños y adolescentes   Atenciones   3,744
+   Consultorio de Psicología-adulto y adulto mayor   Atenciones   0.50  1,560   0.8  1,248 2.0  1,872
+   Consultorio de Psicología-adicciones   Atenciones   1,872
+   Sala de acogida y de valoración inicial   Atenciones   0.50  1,560   0.8  1,248 2.0   535
+   Sala de Seguimiento y continuidad de cuidados   Atenciones   824
+   Sala evaluación integral en salud mental   Atenciones   1.00  1,560   0.8  1,248 2.0  1,248
+   Sala de terapia del Lenguaje   Atenciones   2,496
+   Sala de rehabilitación psicosocial   Atenciones   2.00  1,560   0.8  1,248 1.5  2,496
+   Sala de rehabilitación laboral   Atenciones   2,496
+   Actividad Atenciòn de Urgencia y Emergencia   Atenciones   1.00  1,560   0.8  1,248 1.5   624
+   Actividad de prubas rápidas y toma de muestra   Atenciones   9,984
+   UPSS Farmacia   Atenciones   1.00  1,560   0.8  1,248 1.5  4,992
+   Desinfección y Esterilización   Atenciones   412
+   Actividad de Salud Familiar y Comunitaria   Atenciones   0.33  1,560   0.8  1,248 1.3  2,496
+
+Fuente: FTE CSMC   0.33  1,560   0.8  1,248 2.0
+
+   1.00  1,560   0.8  1,248 1.0
+
+   1.00  1,560   0.8  1,248 2.0
+
+   1.00  1,560   0.8  1,248 2.0
+
+   1.00  1,560   0.8  1,248 2.0
+
+   0.25  1,560   0.8  1,248 2.0
+
+   1.00  1,560   0.8  1,248 8.0
+
+   1.0   1,560   0.8  1,248 4.0
+
+   0.3   1,560   0.8  1,248 1.0
+
+   2.00  1,560   0.8  1,248 1.0
+
+Capacidad de atención a partir de la Infraestructura (OI):
+ ✓ N° ambientes disponibles29 (I1) = 1
+
+ ✓ N° horas que se utilizan los ambiente por día (I2): 12 h
+
+ ✓ N° horas utilizadas al año (I3): I1xI2 x uso anual = 1 x12 horas x (25 díasx12 meses) = 3,600 h
+
+ ✓ Estándar de rendimiento hora por ambientes (I4) = 2
+
+ ✓ (I5) = Evaluación de Infraestructura “Sección H” FTE
+
+ ✓ Para el ejemplo la infraestructura está buen estado
+   OI = I3 x I4 x I5= 3,600 N° hrs. prom. de uso anual x 2 rendimiento (N° atenciones / hora)x 1 estado
+   de infraestructura. OI = 3,600 x 2 x 1 = 7200 atenciones / año
+
+ ✓ Evaluación de la infraestructura “Hoja Excel A-04”, que da resultado los valores de 0 a 1, de acuerdo a la
+   evaluación efectuada.
+
+Para el ejemplo se toma una infraestructura que tiene 4 módulos, tres módulos de concreto de
+más de 20 años de antigüedad (Consulta servicios médicos especializados) y los no médicos y
+un módulo de tapial de más de 25 años de antigüedad (terapia de lenguaje, rehabilitación
+psicosocial y rehabilitación laboral)
+
+29 Considerar los ambientes que están en condición de bueno y regular
+   26
+
+--- página 27 ---
+Ejemplo 1
+La UP (ES) tiene un consultorio funcional para la prestación de servicio de Psiquiatría de niñas, niños y
+adolescente y de medicina familiar y comunitaria de niñas, niños y adolescentes, por lo que se asigna la
+mitad a cada servicio.
+OIpsiquiatrianiñaniño = 0.5 x 12h x 25d x 12m x 2 x 0.55 (valor evaluación de la infraestructura) = 1980
+atenciones / año
+OImedicinafamiliarycomunidadniñaniño = 0.5 x 12h x 25d x 12m x 2 x 0.55 (valor evaluación de la infraestructura) =
+1980 atenciones / año
+
+Ejemplo 2
+La UP (ES) tiene un consultorio funcional para la prestación de servicio de: Psicología para niñas, niños
+y adolescente, adulto y adulto mayor y adicciones, por lo que se asigna la tercera parte de cada servicio.
+El diagnostico de infraestructura ha determinado que para Psicología adulto y adulto mayor la
+infraestructura está en regular estado, sin embargo, para la prestación de niña, niño y adolescente es
+malo.
+OIpsicologia niña niño adolesc = 0.33 x 12h x 25d x 12m x 1.5 x 0.5530 (valor evaluación de la infraestructura) =
+980 atenciones / año
+OIpsicologiaadultoadultomayor = 0.33 x 12h x 25d x 12m x 1.5 x 0.55 (valor evaluación de la infraestructura) = 980
+atenciones / año
+OIpsicologiaadiicones= 0.33 x 12h x 25d x 12m x 1.5 x 0.55 (valor evaluación de la infraestructura) = 980
+atenciones / año
+
+UPSS/UPS/Servicio/Actividad   Unidad de Medida  I1   I2   I3  I4   I5 OI
+
+Consultorio de Psiquiatría-niñas, niños y adolesncentes  Atenciones   0.50   12  1,800 2.0   0.55   1,980
+Consultorio de Psiquiatría -adulto y adulto mayor   Atenciones
+Consultorio de Psiquiatría- adicciones   Atenciones   1.00   12  3,600 2.0   0.55   3,960
+Consultorio de niñas, niños y adolesncentes   Atenciones
+Consultorio de adulto y adulto mayor   Atenciones   0.33   12  1,188 2.0   0.55   1,307
+Consultorio de-adicciones   Atenciones
+Teleconsultorio   Atenciones   0.50   12  1,800 2.0   0.55   1,980
+Consultorio de Psicología-niñas, niños y adolescentes   Atenciones
+Consultorio de Psicología-adulto y adulto mayor   Atenciones   1.00   12  3,600 2.0   0.55   3,960
+Consultorio de Psicología-adicciones   Atenciones
+Sala de acogida y de valoración inicial   Atenciones   0.25   12   900 2.0  0.55   990
+Sala de Seguimiento y continuidad de cuidados   Atenciones
+Sala evaluación integral en salud mental   Atenciones   0.33   12  1,188 2.0   0.55   1,307
+Sala de terapia del Lenguaje   Atenciones
+Sala de rehabilitación psicosocial   Atenciones   0.33   12  1,188 1.5   0.55   980
+Sala de rehabilitación laboral   Atenciones
+Actividad Atenciòn de Urgencia y Emergencia   Atenciones   0.33   12  1,188 1.5   0.55   980
+Actividad de prubas rápidas y toma de muestra   Atenciones
+UPSS Farmacia   Atenciones   0.33   12  1,188 1.5   0.55   980
+Desinfección y Esterilización   Atenciones
+Actividad de Salud Familiar y Comunitaria   Atenciones   0.50   12  1,800 1.3   0.29   667
+
+   Fuente: FTE CSMC   0.50   12  1,800 2.0   0.29   1,026
+
+   0.25   12   900 1.0  0.29   257
+
+   0.25   12   900 2.0  0.29   513
+
+   0.25   12   900 2.0  0.29   513
+
+   0.25   12   900 2.0  0.29   513
+
+   0.33   12  1,188 2.0   0.55   1,307
+
+   0.25   12   900 8.0  0.29   2,052
+
+   1.0   12  3,600 4.0   0.55   7,920
+
+   0.33   12  1,188 1.0   0.55   653
+
+   1.00   12  3,600 1.0   0.29   1,026
+
+30 El valor contiene decimales.
+   27
+
+--- página 28 ---
+ Capacidad de atención a partir del Equipamiento (OE):
+
+✓ N° consultorios equipados (E1) =1 cuenta con equipamiento operativo que define la capacidad de
+   producción.
+
+✓ N° horas que se utilizan los ambiente por día (E2): 12 h
+
+✓ N° horas utilizadas al año (E3): E1xE2 x uso anual = 1 x 12 horas x (25 días x 12 meses) =3 600 h
+
+✓ Estándar de rendimiento hora por ambientes (E4) = 2
+   OE = E3 x E4 = 3600 N° hrs. prom. de uso anual x 2 rendimiento (n° atenciones / hora)
+   OE = 3 600 x 2 = 7200 atenciones / año
+
+   Ejemplo 1
+   Del diagnóstico de equipamiento dio como resultado que los equipos están en estado regular de servicio
+   de Psiquiatría de niñas, niños y adolescente y de medicina familiar y comunitaria de niñas, niños y
+   adolescentes, por lo que se asigna la mitad a cada servicio.
+
+   OEpsiquiatrianiñaniño = 0.5 x 12h x 25d x 12m x 2= 3600 atenciones / año
+   OEmediciafamiliaycomunidadniñaniño = 0.5 x 12h x 25d x 12m x 2= 3600 atenciones / año
+
+   Ejemplo 2
+   Del diagnóstico de equipamiento dio como resultado que el consultorio de CRED e inmunizaciones tiene
+   los equipos en buen estado y estimulación temprana en regular estado.
+   OE psicologia niña niño adolesc = 0.33 x 12h x 25d x 12m x 1.5= 1782 atenciones / año
+   OEpsicologiaadultoadultomayor = 0.33 x 12h x 25d x 12m x 1.5= 1782 atenciones / año
+   OIpsicologiaadiicones= 0.33 x 12h x 25d x 12m x 1.5= 1782 atenciones / año
+
+  UPSS/UPS/Servicio/Actividad   Unidad de Medida  E1   E2   E3  E4   OE
+
+   Consultorio de Psiquiatría-niñas, niños y adolesncentes   Atenci ones   0.50   12   1,800 2.0   3,600
+  Consultorio de Psiquiatría -adulto y adulto mayor   Atenci ones   1.00   12   3,600 2.0   7,200
+  Consultorio de Psiquiatría- adicciones   Atenci ones   0.33   12   1,188 2.0   2,376
+  Consultorio de niñas, niños y adolesncentes   Atenci ones   0.50   12   1,800 2.0   3,600
+  Consultorio de adulto y adulto mayor   Atenci ones   1.00   12   3,600 2.0   7,200
+  Consultorio de-adicciones   Atenci ones   0.25   12   1,800
+  Tel econs ul tori o   Atenci ones   0.33   12   900 2.0   2,376
+  Consultorio de Psicología-niñas, niños y adolescentes   Atenci ones   0.33   12   1,188 2.0   1,782
+  Consultorio de Psicología-adulto y adulto mayor   Atenci ones   0.33   12   1,188 1.5   1,782
+  Consultorio de Psicología-adicciones   Atenci ones   0.33   12   1,188 1.5   1,782
+  Sala de acogida y de valoración inicial   Atenci ones   0.50   12   1,188 1.5   2,340
+  Sala de Seguimiento y continuidad de cuidados   Atenci ones   0.50   12   1,800 1.3   3,600
+  Sala evaluación integral en salud mental   Atenci ones   0.25   12   1,800 2.0
+  Sala de terapia del Lenguaje   Atenci ones   0.25   12   900
+  Sala de rehabilitación psicosocial   Atenci ones   0.25   12   900 1.0   1,800
+  Sala de rehabilitación laboral   Atenci ones   0.25   12   900 2.0   1,800
+  Actividad Atenciòn de Urgencia y Emergencia   Atenci ones   0.33   12   900 2.0   1,800
+  Actividad de prubas rápidas y toma de muestra   Atenci ones   0.25   12   900 2.0   2,376
+  UPSS Farmacia   Atenci ones   12   1,188 2.0   7,200
+  Desinfección y Esterilización   Atenci ones   1.0   12   900 8.0   14,400
+  Actividad de Salud Familiar y Comunitaria   Atenci ones   0.33   12   3,600 4.0   1,188
+   1.00   1,188 1.0   3,600
+Fuente: FTE CSMC   3,600 1.0
+
+   28
+
+--- página 29 ---
+Oferta de Sin Proyecto del ejemplo:
+
+La oferta de la UP (ES) en situación sin proyecto y con base a la Oferta: recursos humanos, equipamiento e
+infraestructura; se debe consignar el mínimo factor productivo (OH, OI, OE).
+
+   Ejemplo
+
+ UPSS/UPS/Servicio/Actividad   Unidad de Medida  Oferta sin  OH   OI   OE
+   Proyecto
+  Consultorio de Psiquiatría-niñas, niños y adolesncentes   3,600
+ Consultorio de Psiquiatría -adulto y adulto mayor   Atenci ones   624   624   1,980   7,200
+ Consultorio de Psiquiatría- adicciones   Atenci ones   624   624   3,960   2,376
+ Consultorio de niñas, niños y adolesncentes   Atenci ones   624   624   1,307   3,600
+ Consultorio de adulto y adulto mayor   Atenci ones   1,980   2,496   1,980   7,200
+ Consultorio de-adicciones   Atenci ones   1,248   1,248   3,960   1,800
+ Tel econs ul tori o   Atenci ones   990   1,248   2,376
+ Consultorio de Psicología-niñas, niños y adolescentes   Atenci ones   1,307   2,496   990   1,782
+ Consultorio de Psicología-adulto y adulto mayor   Atenci ones   980   3,744   1,307   1,782
+ Consultorio de Psicología-adicciones   Atenci ones   980   1,872   1,800
+ Sala de acogida y de valoración inicial   Atenci ones   990   1,872   980   2,340
+ Sala de Seguimiento y continuidad de cuidados   Atenci ones   535   535   980   3,600
+ Sala evaluación integral en salud mental   Atenci ones   824   824   990
+ Sala de terapia del Lenguaje   Atenci ones   257   1,248   667   900
+ Sala de rehabilitación psicosocial   Atenci ones   513   2,496   1,026   1,800
+ Sala de rehabilitación laboral   Atenci ones   513   2,496   257   1,800
+ Actividad Atenciòn de Urgencia y Emergencia   Atenci ones   513   2,496   513   1,800
+ Actividad de prubas rápidas y toma de muestra   Atenci ones   624   624   513   2,376
+ UPSS Farmacia   Atenci ones   2,052   9,984   513   7,200
+ Desinfección y Esterilización   Atenci ones   4,992   4,992   1,307   14,400
+ Actividad de Salud Familiar y Comunitaria   Atenci ones   412   412   2,052   1,188
+   Atenci ones   1,026   2,496   7,920   3,600
+Fuente: FTE CSMC   653
+   1,026
+
+   29
+
+--- página 30 ---
+   ANÁLISIS DE LA OFERTA OPTIMIZADA31
+
+La optimización se enfoca en identificar aquellos factores productivos que restringen una adecuada prestación
+del servicio, debido a que están siendo subutilizados o mal empleados.
+
+Considerando la oferta sin proyecto
+
+ ▪ Para Psiquiatría el factor limitante es Recurso Humano por lo que podremos optimizar el servicio
+   contratando nuevo personal.
+
+   UPSS/UPS/Servicio/Actividad   Unidad de Medida   Oferta sin   OH   OI   OE
+   Proyecto
+
+   Consultorio de Psiquiatría-niñas, niños y adolesncentes   Atenci ones   624   624   1,980   3,600
+   UCoPnSsSu/UltPoSri/oSedrevPicsioiq/uAicattivríiada-dadulto y adulto mayor   UnidAatedndcei oMneesdida   624 OI   3,960   OE 7,200
+   Oferta sin   OH
+   Proyec6to24
+
+   CFounseunlttoer:ioFdTeEPsiCquSiaMtrCía- adicciones   Atenci ones   624   624   1,307   2,376
+
+   Consultorio de Psiquiatría-niñas, niños y adolesncentes   Atenci ones   624   624   1,980   3,600
+   Consultorio de niñas, niños y adolesncentes   Atenci ones   3,600
+▪   factor   1,980   2,496   1,980
+   PCaonrsaul ltoorsi o sdeePrsviiqcuiioa tsríad-aeduPl tso iycaodluol tgo ímaa,yoerl   limitaAntetneci  eoonnseessinfraestruc1t,62u24r48a,   por l6o24que   no  s3e,96p0odría   optim7iz,2a00r.
+
+   Consultorio de adulto y adulto mayor   Atenci   1,248   3,960   7,200
+
+   CCoonnssuullttoorriioo ddee-Pasdiiqcuciiaotnreías- adicciones   AAtteennccii oonneess   Oferta 69si29n40   OH  1,622484   1,390970   21,,387060
+   UPSS/UPS/Servicio/Actividad   Unidad de Medida   Proye11c,,93to8007   OI   11,,938007   OE
+   CTeolnescuolntosurilotodreioniñas, niños y adolesncentes
+   AAtteennccii oonneess   22,,449966   32,,630706
+
+   CCCooonnnsssuuullltttooorrriiiooodddeeeaPPdssiuicqlotuoloiaygtíaraíd-anu-nilñtioañsam,san, yinñoioñr sosyyadaodloelsecsenncteenstes   AAtteennccii oonneess   1,962824048   13,,62724448   31,,996800   371,,627008002
+   UPSS/UPS/Servicio/Actividad   Unidad de Medida   Oferta sin   3,9969800   OE
+   CCoonnssuullttoorriioo ddee-Pasdiicqcoucliioagtnríeaías-a-adudlutlotoyyadaudlutlotommayaoyror   Proye96c982to04   OH   OI
+   AAtteennccii oonneess   1,628247824   17,,872080020
+
+   TCCeoolnenscsuoulnlttosourriliotoodrdeieoPPssicqiqouulioaiagtrtíaríaí-aa--danidicñicaicsoi,noneniseñsos y adolesncentes   AAtteenncci oi onneess   1,963692020474   21,648629726244   11,39,0997080   21,338,7066000
+   AAAttteeennncccii ooi onnneeesss   1,956832054   32,574634924654   13,96,8690760   123,,7736,84022000
+   FCSuaoelnasnudtleetoa: rcFiooTgdi EdeaPnCysi ñidScaqeosuMlv,ioaanCgtliíroñaíroa-ans-ciayñi dóaunsdl,oitnnol eii cñysionaascdl eyunlatteodsoml easycoerntes
+
+▪ PCSCaaoolnnrassauudlletteooSlreriigsooueddimeerivPaesdinciutcqoliotouoylioacydgtoíraaenída-taui-nedlatuuvdoilidatmcoacladuiyoydaaonedrecucsiluótiodnmadaionysoter gral en saludAAAttmteeennncceciiooinonnnteeaesssl el factor 1li,982m68242048i4tante11e,,8826s2742844la infrae13s1,099t,r2683u6007ctura, por lo137,,2762q,803207u6e
+
+   nCSCoaoolnnasss uueevll ttaooplrruiioaoocdddi óreeín-Pnaasiidnñiioctcaeocspgli,orotnagniilmíeñaeso-naiszdsyaiacalrcud.idoonlmeesesnntcaelntes   AAAttteeennncccii ooi onnneeesss   1929,99580700   112,,82,4749286   1929,95907080   11,,3988,0060000
+
+   SSTCaaeollneaascdduoeelntsoateurcriloaotgopdiridieaoaadydedlueLlteovnagyluoaardajueclitóonminaiycoiar l   AAAttteeennncccii ooi onnneeesss   11,553,231045378   21,54,2394658   13,365,061977360   212,,7383,407200600
+   USCaoPlnSasSud/UletPoreSrih/oSaedbreivl-iPatcsaidoicic/icoóAclnciootgpinvísaeiids-cnaodisñoacsi,anliños y adolescentes   UnidAAattedenndccei oi oMnneeesdsida   Oferta sin   231,47,294468 OI   591893090   OE 1,187,0880200
+   Sala de Seguimiento y continuidad de cuidados   Proyec859t9o21894300   OH
+   Atenci ones   824   1,026   3,600
+
+   SCTaeolneascudolentosreurihlotaodbreiloiPtsaiccioólnoglaíab-oardaullto y adulto mayor   AAtteenncci oi onneess   159,31803 7   212,48,4979626   159,183307   1,287,0830276
+   SCaolnaseuvlatoluriaocidóenPisnitqeugiraatlreían-nsaiñluads,mnieñnotsaly adolesncentes   AAtteennccii oonneess   265274   1,622448   1,928507   3,690000
+   ACoctni svui dl taodriAotednecPi òsni cdoel ooUggrííaga-e-andicñi cacsyi,oEnnmieñseorsgeynacdi aol es centes   AAtteenncci oi onneess   699298400   13,68,72424   1,39097080   21,138,7076082
+
+   FSCuaoelnasnudtleetot:errFioaTpdiEea PdCseilSqLuMeinagCtruíaaj-eadulto y adulto mayor   AAtteennccii oonneess   561234   2,642964   3,956103   17,,820000
+   AAtteenncci oi onneess   2,509358520   91,59,837452   2,065692780   72,123,047082
+   ASCacotlniavsidudelatoadrcidooegdipderauPbysaidcseorvláoapgloiíadr-aascdiyuóltntooimnyiacaiddaeul mltouemstaryaor
+
+▪  PliCSUSCmaaaooPllnnSraaisSstaaudduFleelanlttooorSrtemrerseihigoaoaucsedbidimeeiaesliiPPretsavisnnicitiqcoicfuóoryinlaoaocptgesorsíínasaidct--itaonreadsuudioicitccdcceiacitaoiudrlonadrneapeessc,iaupiddoaerdolsloenqguueanjeo, sreehpaobAAAdAtttiteeelreinnntíncccaaciiioooicoonnnineeeópesssnstimpsizicaor soc4i,6589a92129l943420y reh24a1,,6849b,82299i76244li2tación o171c,,3905u0219p706390acional, el1f4213a,,,14386c,0708t0600o0r
+
+   CSDSaaoellnsaaisnudedfvleetacoralceruciihoaóoagcndbidóyeilanEintsyiiañntcedatireósigl,nvirnzalaialñocbeoironóasrncsyaialóalnuddoinlmeisceninactleanl tes   AAAAtttteeeennnncccciii oooi onnnneeeessss   1,542951158332705   221,,,444251994366825   1,95628156033767   311,,,29681,00803008040
+
+   CAASSaaoccttllniiaavsviuiddddleeataotSddererdiAgoaeutpediSnimeacilaideuòdendnultFoldLtaeoeymnUycgiorulaginadaetjurnienlyctuioCai domyamaEduymonderietragcreuiniadcai ados   AAAAtttteeeennnncccciii oooi onnnneeeessss  Ofer11ta,,65208s2142i243n864   12,,624824928644   OI   3111,,,9305,60210076326   7231,,,32368,070606000
+   UPSS/UPS/Servicio/Actividad   Unidad de Medida   Proy2e,950c291t5o50327   OH   2,095591220357   OE
+   CASSaaoctllniaasvuidedvletaaordleruihdaoaecdbipóeirl-nuiatbaidnacictsieócrgináorappnlisediescanosssyaoltcuoiadmlma denetmaluestra
+   AAAAtttteeeennnncccciii oooi onnnneeeessss   1921,,,294,248948468   171,,,828000900000
+
+   TUSSCaeaPollSeanaScsddoFueenaltsrrtoeuemrhliataoocpbridiiaaeolidtPaescliiqLóuennialgaturbaíaoj-ernailñas, niños y adolesncentes   AAAttteeennncccii ooi onnneeesss   14,,539561091237234   242,,49,6499296246   171,,395,021957038103   1421,,31438,0706806000
+
+   CDASCaocoetlnsniaisvsnuiuddflleetatcoordcerriiihAóooatneddbnyeeiclEiPPitsòssatniieccqridouóiellinoiazUgpatrírsacgíiai-ecónno-niacñsidoaucsyli,tanoElimñyeoarsdgyeunlatcodi oaml easycoerntes  AAAttteeennncccii ooi onnneeesss   946568121202434   32,467,64124294464   13,396,085957036103   112,,17713,8878228600
+
+   CASCaocotlnniavssiuuddlleattoorderrdiihooeaddbSpeeiarluliPPutbssadiaiccqFsiouóarlinmoáagplitaílriaidíbaa-aoar-srdayayudCllittocoomcmiyuoaannddieteusalmrtiouamesatryaor   AAAttteeennncccii ooi onnneeesss   12,90568251206234   1292,,849,647982926464   121,09,258356200173   137,,12762,8083200706
+   AAAttteeennncccii ooi onnneeesss   41,99,6999280240   142,,89,6479292264   71,99,2939000870   141,,2348,0036007060
+   FCUACuoocPtnenSi sSsvnuuiFdtllaettaoord:mrriiFAoaotTceddinEeaecPni òCsi ñincSaodsMle,onUgCiírñago-easndcyiicacdiyooEnl emessenrcgeenntceisa   AAAttteeennncccii ooi onnneeesss   2154,0231545228   9154,9231845248   2366,6509735620   21,,731,4820800
+   AAtteenncci oi onneess   14,0,929602   241,4,92994628   17,0,296290   31,416,048000
+   DACocetsniisvnuifdletacodcriidóoendpyerEuasbdtaeurslitlroiázypaaicdidóaunsltyotmomayaodre muestra   Atenci ones   1,026   3,600
+   Sala de acogida y de valoración inicial   Atenci ones   824   824   1,360573
+   AUCcoPtnSivsSiudFlaatordmrdioaecdSieaa-lauddiFcacimoinleiasr y Comunitaria   Atenci ones   1,431027   2,41962   12,50972860   12,138786
+   Sala de Seguimiento y continuidad de cuidados   Atenci ones   12,90582706   123,2,47494864   319,06700802
+   DTeelseicnofencscuilótonryi oEs teri l i za ci ón   519380
+   SACaocltniavsieudvlataodl rudiaoecdiSóeanlPuisndi tcFeoaglrmoagilílaiea-nnr siyñaaCl usod,mnmui ñneoni tstaayrli a dol es centes   AAtteenncci oi onneess   59183 0   21,4,89762   1,18,07082
+
+   SCaolnasdueltoterriaopdiea PdseilcLoelnogguíaa-jaedulto y adulto mayor
+
+   SCaolnas duel torerhi oa bdiel iPtas ci ci óonl opgsíai c-aods ioccciiaolnes   AAtteenncci oi onneess   59193 0   21,4,89762   519390   1,18,08000
+
+31 Si la ofertSaaloapdteimraecihozaagbiddilaaityadcediepónveanlaldobreoarcsaiolólnaminiecniatle de la incorporación deAAntteuenneccivoioonneresescurso human5o5133o5 adqu2is,4ic59i36ó5n o reposic5ió1636n7equipamient1o,2,8,03040
+
+esto se podrASíacatliarveiddseaoSdlevAgeuterinmmciieeònndtoidaeynUctoregneltaninccuiaoidnyatEdrmadeteragcceuiniódcnaiaddoes mayor recurso hAuAtmteennaccinoioonneyessotras inversio6n822e44s.   68224 4   11,3,00726   2,33,76600
+
+   ASactliaviedvaadludaecipórnubinatsergáraplideanssyaltuodmma denetmaluestra   AAtteenncci oi onneess   2,025527   91,9,28448   2,052257   7,209000
+
+   USaPlSaSdFeartemraacpiiaa del Lenguaje   AAtteenncci oi onneess   4,959123   42,9,49926   7,925013   30
+
+   Sala de rehabilitación psicosocial   Atenci ones   513   2,496   513   14,14,08000
+   Desinfección y Esterilización   Atenci ones   412   412   653
+   Sala de rehabilitación laboral   Atenci ones   513   2,496   1,800
+   Actividad de Salud Familiar y Comunitaria   Atenci ones   1,026   2,496   513   1,188
+   1,026
+   1,800
+   3,600
+
+--- página 31 ---
+   UCoPnSSs/uUltPoSr/ioSedreviPcsioiq/Auicatitvriídaa-dadulto y adulto mayor   UnidAatdendcei oMneeds ida   Oferta s6in24   OH   624 OI   3,960   OE 7,200
+   Consultorio de Psiquiatría- adicciones   Atenciones   624   2,376
+   Proyecto   1,307
+   Consultorio de Psiquiatría-niñas, niños y adolesncentes   Atenci ones   624   3,600
+   624   1,980
+   CCoonnssuullttoorriioo ddee Pnsiñiqausi,antirñíaos-aydaudltooleysandcuelntotems ayor   AAtteenncciioonneess   26,42946   7,32,06000
+   624   31,9,9680 0
+
+   16,92840
+
+   CCoonnssuullttoorriioo ddee Pasdiuqlutoiaytraíad-ualtdoicmciaoynoers   AAtteenncciioonneess   16,22448   16,22448   13,3,9067 0   2,73,72600
+
+   Consultorio de niñas, niños y adolesncentes   Atenci ones   1,980   2,496   1,980   3,600
+
+   Consultorio de-adicciones   Atenciones   990   1,248   990   1,800
+
+   Consultorio de adulto y adulto mayor   Atenci ones   1,248   1,248   3,960   7,200
+
+   CTeolnescuolntos urilotodrei o-a di cci ones   AAtteenncciioonneess   19,39007   12,2,44986   19,3900 7   1,28,03076
+
+▪ Los servicios de acogida y valorización inicial y seguimiento y continuidad de cuidados si pudiesen
+   oTCpeoltneiscmuolnitszourailotrosdrieeoPcsioconlotrgaíat-nainñadso, niuñons ny audeovleoscernetecsurso humAaAtnteenoncciioeonnneesscada serv1ic,39i0o870 23,4,79464   1,390870   2,13,77682
+
+   Consultorio de Psicología-niñas, niños y adolescentes   Atenci ones   980   3,744   980   1,782
+
+   Consultorio de Psicología-adulto y adulto mayor   Atenciones   980   1,872   980   1,782
+
+   Consultorio de Psicología-adulto y adulto mayor   Atenci ones   Oferta 9si8n0   OH  1,872   980   1,782
+
+   UCCooPnnSsSsu/uUllttPooSrri/iooSeddreevPiPcssioiicc/ooAllcootgigvííaiad--aaadddiicccciioonneess   UnidAAattedenndcceiiooMnneeesdsida   Proyec9t9o9900   11,8,87722 OI   99990 0   OE 1,18,08000
+
+   SSCaaollnaasddueeltaaoccrooioggiidddeaaPyysdidqeeuvviaaltloroírraaa-cnciióóñnnasiin,nniicciiñiaaolls y adolesncentes   AAAttteeennnccciiiooonnneeesss   655233455   655233455   1,966866077   32,,263,0430040
+
+   CSSaaollnaas uddleetoSSreeiggouudiimme iiPeesnnittqoouyyi acctoorínnattii-nnauudiiuddlaatoddyddeaedccuuuliitddoaamddooassyor   AAAttteeennnccciiiooonnneeesss   688222444   688222444   311,,90,0622066   73,,326,0060000
+
+   FCSuaolneasnuetvletao:lruiFaocTdiEóenPCsiniSqteuMgiraaCtrl íean- asdailcucdiomneenstal   AAtteenncciioonneess   622547   1,622448   1,320577   2,397060
+
+▪  TCSSóaaollnpaasiudecvletoaotlerurdiaoaecpdiióeaunndriiegñnlateLesegn,nrngaciulñiaaeojnseysyaaeldumodlmeesenrncgteaenltnescia también se puAAAtteteeenndnccceiiiooonnoneeepssstimizar co1n,59t218r530a7tand22o1,,44,u299466n8 recurso1,95h281u5037mano.   31,,680090000
+
+   CSSaaollnaas uddleetorterrihoaapdbieial iadtdaeucl ilLóteonnypguas iadcjuoelstoocmi aalyor   AAAttteeennnccciiiooonnneeesss   1,525141383   122,,24,4499866   3,955611033   71,,128,0080000
+
+   CSSaaollnaas uddleetorreerihhoaadbbeiill-iiattaadcicciiócóinnolnpaesbsi ocorasloci a l   AAAttteeennnccciiiooonnneeesss   OPfreory1tea,9563c55s9t120io110n34733   122,,24,4499866   OI   955911033   11,,188,0080000
+   TAUecPltSeivSci/odUnaPsduS/lAtStoeernrivociicòion/dAecUtirvgideandcia y Emergencia   UniAdtaedncdieonMesedida   OH 2,469264   OE 2,376
+   Sala de rehabilitación laboral   2,908502   1,307
+   Atenciones   2,496   1,800
+   CAoctnisvuidltaodridoedperuPbsiacsorloágpíiad-ansiñyatso,mniañdoes my audesotlreascentes   39,79484   513
+   Atenci ones   17,728020
+   CUACocPotnSni sSvsuiFudlaltatorodmrriAioaotcedidneaecPiPòssinci qoduleoi aUgtírargí-aean-dncuiiñal taoysy,Enmaideñuroglsteonycmai daaoyol ers ncentes   4,996689220244   14,,89667922244   2,908502
+   AAAAtttteeeennnncccciiiioooonnnneeeessss   1143,,274,,6803020706
+   711,99,,938280007
+
+   FCDCAuoocetensniissvnnuui ftdlleettacoo:dcrriFidóooeTnddpEyeerEuPPCsbsstiiaeScqsrouiMlrioiáazCgpatíriacídai-óaa-nsdaiydcuctoli tomonayesdaeduml tuoesmtraayor  AAAttteeennnccciiiooonnneeesss   294,6091250242   19,84,6971282244   3296,,9095650302  1,7781,,0822080000
+
+   SAactliaviddeaadcdoegiSdaaluyddFeavmailloiraarcyióCnominuicniiatal ria   AAtteenncciioonneess   1,503256   2,543956   1,606276   23,,364000
+
+   CUoPnSsSuFlatormrioacdiea Psiquiatría- adicciones   AAtteenncciioonneess   4,692942   4,692942   17,,390270   124,,347060
+
+   Sala de Seguimiento y continuidad de cuidados   Atenci ones   824   824   1,026   3,600
+
+   SCDaoelnsaisneufvletacolcruiiaóocndi óyenEnsiinñtetaersigl,rinazailñceoinósnsyaal uddolmesentcaelntes   AAAttteeennnccciiiooonnneeesss   12,49518720   12,2,4491862   12,96585703   319,,06100808
+
+   SCAaocltniavsidudelatotderrdiaoepdSieaaladudedul FLlteaonmgyiulaiadajurelytoCommauyonritaria   AAAttteeennnccciiiooonnneeesss   115,,20142386   212,4,,24949686   315,,90162306   1,738,,02600000
+
+   Sala de rehabilitación psicosocial   Atenci ones   513   2,496   513   1,800
+
+   Consultorio de-adicciones   Atenciones   990   1,248   990   1,800
+
+   Sala de rehabilitación laboral   Atenci ones   513   2,496   513   1,800
+
+   ATeclteivciodnasduAlttoernicoiòn de Urgencia y Emergencia   AAtteenncci ioonneess   16,32047   26,42946   11,3,3007 7   2,23,73676
+
+   ACcotni vs iudl atodridoedperuPbsai csorláopgiíad-ansi ñyatso,mnai ñdoes my uaedsotrl eas centes   AAtteenncci ioonneess   2,095820   93,9,78444   2,095820   7,12,07082
+
+   UPSS Farmacia   Atenci ones   4,992   4,992   7,920   14,400
+
+   Consultorio de Psicología-adulto y adulto mayor   Atenciones   980   1,872   980   1,782
+
+   Desinfección y Esterilización   Atenci ones   412   412   653   1,188
+
+   ACcotni vsiudlatodrdi oe dSea lPusdi cFoalmogi líiaa-ra dy iCcocimounnesi ta ri a   AAtteenncci ioonneess   1,092960   21,4,89762   1,092960   3,16,08000
+
+   Sala de acogida y de valoración inicial   Atenciones   535   535   667   2,340
+
+   Sala de Seguimiento y continuidad de cuidados   Atenciones   824   824   1,026   3,600
+
+   Sala evaluación integral en salud mental   Atenciones   257   1,248   257   900
+
+   Sala de terapia del Lenguaje   Atenciones   513   2,496   513   1,800
+
+   Sala de rehabilitación psicosocial   Atenciones   513   2,496   513   1,800
+
+   Sala de rehabilitación laboral   Atenciones   513   2,496   513   1,800
+
+   Actividad Atenciòn de Urgencia y Emergencia   Atenciones   624   624   1,307   2,376
+
+   Actividad de prubas rápidas y toma de muestra   Atenciones   2,052   9,984   2,052   7,200
+
+   UPSS Farmacia   Atenciones   4,992   4,992   7,920   14,400
+
+   Desinfección y Esterilización   Atenciones   412   412   653   1,188
+
+   Actividad de Salud Familiar y Comunitaria   Atenciones   1,026   2,496   1,026   3,600
+
+   31
+
+--- página 32 ---
+Recursos Humanos:
+Ejemplo 1: Si se hace el esfuerzo y se contrata un psiquiatra para cada uno de los servicios de psiquiatría y
+tópico de urgencia y emergencia para cubrir los turnos de mañana y tarde:
+OHpsiquiatrianiña/niño/adoles = 1 x 1246 (1560x0.8) horas atención año x 2= 2496 atenciones / año
+OHpsiquiatriaadulto/adultomayor = 1 x 1246 (1560x0.8) horas atención año x 2= 2496 atenciones / año
+OHpsiquiatriaadicciones = 1 x 1246 (1560x0.8) horas atención año x 2= 2496 atenciones / año
+OHpsiquiatriaurgenciayemergencia = 1 x 1246 (1560x0.8) horas atención año x 2=2496 atenciones/año.
+OHacogida= 1x 1246 (1560x0.8) horas atención año x 1.3=1622 atenciones/año
+OHseguimiento = 1x 1246 (1560x0.8) horas atención año x 2 =2496 atenciones/año
+
+  Fuente: FTE CSMC
+
+   32
+
+--- página 33 ---
+Oferta Optimizada de los ejemplos:
+La oferta de la UP (ES) en situación sin proyecto y con base a la Oferta: recursos humanos, equipamiento e
+infraestructura; se debe consignar el valor menor entre los factores productivos de (OH, OI, OE).
+
+   Ejemplo
+
+  Fuente: FTE CSMC
+
+   En el numeral E1.3.4, el formulador describirá el factor productivo que estaría optimizando.
+   La optimización de la oferta es posible mediante intervenciones en los factores limitantes
+   de la producción de servicios, se estima nuevamente la oferta de cada factor productivo,
+   ingresando los nuevos valores de los parámetros utilizados para estimar la capacidad de
+   producción (H1, H3, H5, I1, I2, I4, E1, E2 y E4). La capacidad menor que resulte de este
+   nuevo cálculo constituye la oferta optimizada de cada servicio.
+   El formulador debe completar la oferta sin proyecto y desarrollar la oferta optimizada,
+   considerando el factor productivo a ser optimizado.
+   Ejemplo:
+
+   La optimización se enfoca en identificar aquellos factores productivos que restringen una adecuada prestación del
+   servicio, debido a que están siendo subutilizados o mal empleados. Considerando la oferta sin proyecto: i) Para
+
+   Psiquitaria el factor limitante es Recurso Humano por lo que podremos optimizar el servicio contratando nuevo personal.
+   ii)Para el servicio de Acogida y Valoración inicial si podríamos optimizar contratando un nuevo recursos humano. iii)
+   Tópico de urgencia y emergencia también se puede optimizar, contratando un recurso humano.
+
+   33
+
+--- página 34 ---
+   Fuente: FTE CSMC
+34
+
+--- página 35 ---
+   E1.1.4 Análisis de Involucrados
+   En esta sección se realiza una descripción analítica de la población afectada por la situación
+   negativa que se quiere resolver con el proyecto, así como de otros agentes potencialmente
+   perjudicados o beneficiados con el proyecto.
+
+   E1.1.4.1 Descripción de la población afectada
+   En esta tabla se visualiza los datos sobre la cantidad total de la población afectada, tipo de
+   población, en qué unidad de medida se expresa y la fuente de información empleada en las
+   estimaciones de la población; así como las características de la población afectada, siendo
+   la principal variable la edad, y las categorías por grupo etario (principalmente que son
+   atendidos en el CSMC), el valor total por cada grupo. Esta información es principalmente
+   vinculada a la Sección G de la FTE CSMC, por lo que solo se debe consignar la fuente de
+   la información obtenida.
+
+   Fuente: FTE CSMC
+
+35
+
+--- página 36 ---
+   E1.1.4.2 Matriz de Involucrados
+   En esta tabla se sintetiza la información relacionada a los diferentes agentes involucrados
+   con el proyecto, que pueden potencialmente ser beneficiados o perjudicados, en términos
+   de los problemas percibidos, intereses o expectativas y la identificación de posibles
+   contribuciones (como aportes de mano de obra de la población beneficiaria para la
+   ejecución de la obra, por ejemplo) que podrían realizar al proyecto.
+
+   Fuente: FTE CSMC
+
+E1.2 DEFINICIÓN DEL PROBLEMA Y SUS CAUSAS
+  E1.2.1 Problema Central
+  La FTE identifica un problema Central, planteado desde el lado de la demanda del servicio
+  (necesidad insatisfecha) la cual ha sido determinado basado en el análisis del diagnóstico.
+   “Población del área de influencia del [………………] accede a
+   inadecuados y limitados servicios de salud mental”
+   Ejemplo:
+   “Población del área de influencia del Centro de Salud Mental Comunitaria El Agustino
+   accede a inadecuados y limitados servicios de salud mental”
+
+   36
+
+--- página 37 ---
+E1.2.2 Causas Directa
+En la Ficha Técnica Estándar ya se cuenta, de manera predeterminada, con las causas
+directas, las mismas que son:
+▪ Inadecuada e insuficiente capacidad operativa y funcional en los servicios de salud.
+▪ Existencia de barreras socioeconómicas y culturales que limitan el acceso a los servicios
+
+   de salud
+
+   Fuente: FTE CSMC
+
+E1.2.2 Causas indirecta
+En la Ficha Técnica ya se cuenta, de manera predeterminada, con las causas indirectas, las
+mismas que son:
+▪ Limitada e inadecuada infraestructura física para la prestación de servicios de salud
+▪ Equipamiento inadecuado e insuficiente para brindar los servicios de Salud
+▪ Inadecuado mantenimiento preventivo y correctivo de infraestructura y equipamiento.
+▪ Limitado recursos humanos para la prestación de los servicios de salud (sin embargo, el
+
+   proyecto no intervendrá en este factor porque más corresponde a gastos corriente y/o a
+   un tema de ordenamiento de la oferta)
+▪ Inadecuada y limitada promoción de la cartera de servicios a la comunidad.
+
+   Ejemplo
+
+   Fuente: FTE CSMC
+
+E1.3 PLANTEAMIENTO DEL PROYECTO
+  E1.3.1. Definición del objetivo del proyecto de inversión
+  El objetivo central es la situación deseada que se pretende lograr luego de la intervención
+  con el proyecto de inversión.
+
+   Problema Central   Objetivo Central
+
+Población del área de influencia  Población del área de influencia
+   del [……………] accede a   del [……………] accede a
+   inadecuados y limitados
+   servicios de salud mental   adecuados servicios de salud
+   mental
+
+   37
+
+--- página 38 ---
+Ejemplo:   Objetivo Central
+
+   Problema Central   “Población del área de influencia
+   del Centro de Salud Mental
+   “Población del área de influencia
+   del Centro de Salud Mental   Comunitaria El Agustino accede
+   Comunitaria El Agustino accede   a adecuados servicios de salud
+   a inadecuados y limitados
+   servicios de salud mental”   mental”
+
+El formulador seleccionará un indicador que se relacionen al objetivo central del proyecto de
+inversión, acorde con la situación actual del CSMC, se sugiere población atendida, cuyas
+unidades de medida son atenciones. La unidad de medida se genera una vez seleccionado
+el indicador.
+
+Es muy importante que el formulador consigne la línea base del indicador y su valor al final
+del PI; así como la fuente de verificación (publicaciones mensuales o anuales, boletines,
+informes de gestión, ASIS local o regional, etc.).
+
+  Fuente: FTE CSMC
+
+  A continuación, se definen los fines para el proyecto:
+
+Fines
+Fin Directo 1:
+• A. Oportuna prevención y control de la salud de la población vulnerable.
+
+Fines Indirectos:
+   ❖ A.1 Mejora prevención de las enfermedades
+   ❖ A.2 Disminución de los costos sociales de parte de la población
+   ❖ A.3 Reducción de la población excluida a adecuados servicios de salud
+
+   38
+
+--- página 39 ---
+ Fin Directo 2:
+ • B. Disminución de la población desatendida e insatisfecha a servicios de
+
+   salud.
+ Fines Indirectos:
+
+   ❖ B.1 Mayor grado de satisfacción de las personas
+   ❖ B.2 Menor vulnerabilidad para contraer o agravar una enfermedad de la
+
+   población.
+ Fin último:
+ En ese contexto, todo lo anterior genera como fin último:
+ «Reducción de la mortalidad en el ámbito de influencia del establecimiento de salud
+ xyx”.
+E1.3. 2. Definición de acciones para el proyecto
+El formulador podrá determinar las acciones correspondientes y la clasificación de las
+acciones; estando predeterminados los medios fundamentales, de la(s) alternativa(s) de
+solución al problema planteado.
+
+   39
+
+--- página 40 ---
+   Fuente: FTE CSMC
+40
+
+--- página 41 ---
+   E1.3.3 Descripción de la alternativa de solución
+   Con el objetivo central y los medios fundamentales identificados, se debe plantear la(s)
+   alternativa(s) de solución.
+
+   ALTERNATIVA 1   ALTERNATIVA 2
+
+   Construcción de infraestructura en terreno Nuevo+ Construcción de cerco perimétrico + Construcción de infraestructura en terreno actual+ Construcción de cerco perimétrico +
+
+   Adquisición de equipamiento electromecánico +Adquisición de equipamiento  Construcción de edificación temporal en otro terreno (contingencia)+ Adquisición de
+
+   ALTERNATIVAS DE SOLUCIÓN  informático + Adquisición de instrumental + Adquisición de mobiliario clínico y equipamiento electromecánico +Adquisición de equipamiento informático + Adquisición de
+
+   administrativo+ Instalación de sistema de información + Adquisición de ambulancia+ instrumental + Adquisición de mobiliario clínico y administrativo+ Instalación de sistema de
+
+   Elaboración del Plan mantenimiento preventivo y correctivo de infraestructura y información + Adquisición de ambulancia+ Elaboración del Plan mantenimiento preventivo y
+
+   equipamiento + Campañas de difusión sobre la cartera de servicios que brinda el correctivo de infraestructura y equipamiento + Campañas de difusión sobre la cartera de
+
+   Establecimiento de salud   servicios que brinda el Establecimiento de salud
+
+Fuente: FTE CSMC
+
+E2 FORMULACIÓN
+
+  E2.1 HORIZONTE DE EVALUACIÓN
+
+  El horizonte de evaluación surge de la suma de tiempos que demandan el horizonte de
+  ejecución (elaboración del expediente técnico y ejecución física) más la fase de
+  funcionamiento, para ello en la Ficha Técnica Estándar está diseñada para tener un horizonte
+  de 13 años, el periodo de la fase de ejecución deberá ser predeterminada por la Unidad
+  Formuladora, así como el periodo de la fase de Funcionamiento (operación y mantenimiento)
+
+  Ejemplo:
+  1) 3 años fase de ejecución y 10 años fase de funcionamiento (operación y mantenimiento)
+  2) 2 años fase de ejecución y 11 años fase de funcionamiento (operación y mantenimiento)
+  3) 1 años fase de ejecución y 12 años fase de funcionamiento (operación y mantenimiento)
+
+   FASES DEL PI   ALTERNATIVA 1   ALTERNATIVA 2
+
+FASE DE EJECUCIÓN   N° Meses   Acumulado   Años  N° Meses   Acumulado  Años
+Elaboración y aprobación de Expediente Técnico   36   3   36   3
+   1   1
+   Contratación del Expediente Técnico   2   2
+   Elaboración del Expediente Técnico   2   2
+   Revisión y aprobación del Expediente Técnico  5   10   5   10
+   Otro (especificar)   2   2
+   Ejecución y liquidación del proyecto de inversión
+   Contratación de la ejecución del proyecto   1   1
+   Ejecución del proyecto
+   Recepción y liquidación del proyecto   5   5
+   Otros (especificar)
+FASE DE FUNCIONAMIENTO   16   26   16   26
+HORIZONTE DE EVALUACIÓN   3   3
+
+Siempre debe ser años enteros   2   2
+
+  Fuente: FTE CSMC   10 años   10 años
+
+   13 años   13 años
+
+41
+
+--- página 42 ---
+   E2.2 DEMANDA DE LOS SERVICIOS DE SALUD
+
+   A fin de determinar el cálculo de la demanda de servicios de salud y el número de ambientes
+   de un PMF, el formulador empleará fuentes de información primaria, a fin de registrar lo
+   siguiente:
+
+   i. “Sección G” Análisis de Servicios de salud.
+   ▪ Área de estudio y área de influencia del proyecto de inversión, numeral G1.1)
+   ▪ Población del ES y de los ES vinculados del proyecto, numeral G1.2) y G1.3)
+   ▪ Referencia actual de los ES del área de influencia, con su mapa de flujo actual
+   ▪ Referencia proyectada de los ES del área de influencia y su mapa de flujo proyectado,
+   numerales G2.1) y G2.2)
+   ▪ Cartera de servicios del área de influencia del proyecto, numeral G2.3)
+   ▪ Otros servicios que existan en un radio de dos horas, numeral G2.4)
+   ▪ Perfil epidemiológico y principales indicadores de la salud, numeral G2.5)
+
+   ii. “Sección G” Datos para el cálculo de la demanda de servicios médicos
+
+   ▪ El cálculo de la demanda de servicios médicos se hará con base en información
+   primaria32, considerando la cartera de servicios de salud proyectada, el formulador
+   rellenará los datos en la tabla del numeral G3.1 “Producción de los servicios médicos
+   del ES o del ES de referencia”.
+
+   Ejemplo
+   Si en la cartera proyectada está todos los servicios médicos, el formulador deberá llenar
+   el número de atenciones de los últimos 5 años de cada uno de estos servicios Médicos.
+   Esto permitirá el cálculo de la demanda de servicios médicos en cada una de ellas.
+
+   Fuente: FTE CSMC
+
+   iii. Región y Zona
+   El formulador debe haber escogido la región y zona del proyecto, señalada en el numeral
+   E1.1.1), de la presente FTE
+
+   iv. Tasa de Crecimiento
+   El formulador empleará la tasa de crecimiento, señalada en el numeral E1.1.2 La
+   Población), de la presente FTE
+
+   v. Información predeterminada para el cálculo de la demanda
+   La información predeterminada corresponde a:
+   ▪ Población demanda efectiva33: porcentaje de patologías de moderada a severa
+   establecida por el MINSA
+   ▪ Ratios de concentración estandarizados por el MINSA.
+   ▪ Estratégicas Sanitarias
+
+   Considerando toda la información señalada, la FTE proyectará la demanda de atenciones
+   de la cartera de servicios al año 13, tal como se muestra en la tabla siguiente:
+
+32 Del ES o del ES de referencia que tenga los servicios, o en su defecto tendrá que elaborarse por morbilidad de área de
+  influencia que debe estar debidamente sustentado.
+
+33 En la presente FTE la Población demandante efectiva es igual a la población objetivo.
+
+   42
+
+--- página 43 ---
+  Ejemplo
+
+Fuente: FTE CSMC
+
+E2.3. BALANCE DE OFERTA Y DEMANDA (O Y D) DE LOS SERVICIOS DE SALUD
+Información preestablecida de la demanda y la oferta optimizada de servicios de salud
+desarrollada en el numeral E1.1.3.4) da como resultado la brecha y/o balance oferta y
+demanda.
+
+   43
+
+--- página 44 ---
+Fuente: FTE CSMC
+   44
+
+--- página 45 ---
+   E2.4 ANÁLISIS TÉCNICO DEL PROYECTO
+   E2.3.1 Aspectos Técnicos
+   Para efectos del desarrollo de la Ficha Técnica Estándar, es recomendable emplear la
+   Ingeniería Conceptual 34,, debido a que permite optimizar información relevante y la toma
+   de decisiones para conseguir un dimensionamiento apropiado del proyecto de inversión.
+   a) Tamaño
+   a.1. Programa Médico Funcional (PMF)
+   El PMF es el instrumento técnico que, a partir del estudio de oferta y demanda por
+   servicios asistenciales, en una población determinada, señala el dimensionamiento
+   funcional de los servicios de salud expresado en unidades productoras de servicios de
+   salud de un establecimiento de salud.
+   Considerando la cartera de servicios para los Centros de Salud Mental Comunitario,
+   establecida, de acuerdo con lo señalado en el Memorándum N°D000674-2025-DGAIN-
+   MINSA e Informe N° D000380-2025-DGAIN-DIPOS-MINSA. La FTE presenta cartera de
+   servicios, el número de atenciones de los 13 años, su valor referencial de producción
+   optimizada y el grado de utilización del servicio.
+   Ejemplo
+
+   Fuente: FTE CSMC
+
+34 En la Ingeniería Conceptual se define los servicios, cantidad de ambientes, tecnología a utilizar; los productos que se requieren
+son: Programa Médico Funcional, Programa Arquitectónico, Programa de Equipamiento, Costos referenciales y otros
+documentos relacionados definidos por el Sector en sus pautas.
+45
+
+--- página 46 ---
+   El Formulador deberá remitir en forma digital a la DIRESA/GERESA o DIRIS según
+   corresponda, la pestaña del Excel denominada “FTE Sección B-F” que contiene el PMF
+   acorde a la Sección E2.4.1, así mismo, de forma impresa y firmado por el responsable
+   de la Unidad Formuladora la Sección G “Análisis de Servicios de Salud” y la Sección I
+   “PMF”.
+
+   La DIRESA/GERESA o DIRIS deberá evaluar y aprobar el PMF según corresponda en
+   el marco del Decreto Legislativo N° 1157, que aprueba la Modernización de la Gestión
+   de las Inversiones en Salud.
+
+   En el caso que la DIRESA/GERESA o DIRIS en el proceso de la evaluación identifique
+   la necesidad de incrementar el número de ambientes, este deberá estar sustentado
+   técnicamente en función a su grado de utilización, perfil epidemiológico, densidad
+   poblacional, accesibilidad, distancias y tiempo, que avalen dicho incremento. Lo cual se
+   debe de realizar con oficio e informe que contenga el PMF (“Sección I”) y el análisis de
+   servicios de salud (“Sección G”) de la FTE, para ser remitido a la unidad formuladora
+   considerando la APROBACIÓN/observación correspondiente.
+
+   Considerando que la DIRESA/GERESA o DIRIS puede modificar cantidad de ambientes
+   o hacer precisiones correspondientes, se requiere que el formulador compatibilice el
+   PMF y análisis de red de salud aprobado con la información que está registrada en la
+   FTE. Cabe precisar que la FTE en la “Sección G” y “Sección I” debe ser igual en toda
+   su extensión al documento aprobado por la DIRESA/GERESA o DIRIS bajo
+   responsabilidad de la Unidad Formuladora.
+
+   Nota:
+   El PMF se aprueba mediante oficio e informe emitido por la DIRESA/GERESA o DIRIS,
+   adjuntando obligatoriamente el PMF de la “Sección I” y el análisis de servicios de salud
+   consignado en la “Sección G” de la presente FTE. Siendo este requisito indispensable
+   para la continuidad de la formulación de la FTE y para la declaratoria de viabilidad
+   del proyecto de inversión.
+
+   ▪ Diseño Técnico Preliminar
+
+   Se recomienda que la propuesta del diseño técnico preliminar de los Centros de Salud
+   Mental Comunitaria considere un conjunto de condiciones esenciales para este tipo de
+   infraestructura:
+
+   • Brindar calidez, seguridad y soporte emocional a los pacientes, sus
+   familias y la comunidad.
+
+   Conforme al enfoque de diseño centrado en las personas considerar los
+   principios de dignidad, accesibilidad universal y ambientes confortables en
+   coherencia con los requerimientos funcionales del CSMC. Asimismo, aplicar
+   criterios de diseño basado en evidencia (EBD) como referencia de buenas
+   prácticas internacionales para infraestructura de salud mental.
+
+   Adicionalmente, se recomienda priorizar la presencia de espacios exteriores y
+   patios terapéuticos, permitiendo conexión con la naturaleza, ventilación natural y
+   mayor ingreso de luz natural, especialmente en salas de espera y consultorios,
+   según factibilidad del terreno; seleccionar materiales y paletas cromáticas
+   cálidas, que contribuyan a la percepción de seguridad, cercanía y contención
+   emocional; y garantizar confort térmico acorde a la zona climática y soluciones
+   acústicas que aseguren privacidad, reduciendo reverberación y ruido en áreas
+   de atención.
+
+46
+
+--- página 47 ---
+• Cumplir con criterios técnicos como elasticidad y flexibilidad, entendidos
+   como la capacidad de crecer y de transformarse ante nuevas demandas del
+   servicio.
+
+A través del uso de la modulación, entendiéndola como, el adaptar el proyecto a
+un módulo definido, generalmente a una medida base, para facilitar el proceso
+de diseño y hacerlo más eficiente y sostenible.
+
+La propuesta para el diseño técnico preliminar de los Centros de Salud Mental
+Comunitaria estará fundamentada, principalmente, en cuatro ítems de la NTS
+Nº113-MINSA/DGIEM-V.01 y NTS N° 110-MINSA/DGIEM-V.0135 y sus
+modificatorias, así como, en las precisiones emitidas por la Dirección de
+Equipamiento y Mantenimiento (DIEM)36 de la Dirección General de Operaciones
+en Salud (DGOS) del
+a continuación, se muestran consideraciones a tener en cuenta en el diseño
+técnico.
+
+   TABLA N°2
+   CONSIDERACIONES EN EL DISEÑO TÉCNICO
+
+ Numeral 5.2  Los establecimientos de salud deben elaborar su
+ Numeral 5.8  Programa Arquitectónico en razón al Programa Medico
+   Funcional, obtenido de la cartera de servicios de salud
+   determinada en el estudio de preinversión.
+
+   Las áreas de los ambientes de las UPSS y UPS
+   establecidas en la presente Norma Técnica de Salud son
+   estándares mínimos referenciales. El área final está
+   determinada por la cantidad y disposición del
+   equipamiento, funcionalidad y el número de usuarios
+   (externos e internos).
+
+   Los ES deben ser diseñados y construidos con los
+
+   elementos necesarios para lograr un ambiente
+
+   confortable, de acuerdo con la función, mobiliario, equipo,
+
+ Numeral   condiciones climáticas de la región, materiales y
+
+6.2.1.3   distribución adecuados para su adaptación al medio
+
+Funcionalidad ambiente; El diseño de la edificación debe ser modular y
+
+   flexible, con posibilidad de adaptación y crecimiento. La
+
+   interrelación eficiente de espacios y áreas deben
+
+   optimizar tiempos y flujos de desplazamiento.
+
+Fuente: NTS N° 113-MINSA/DGIEM-V01
+
+El diseño técnico preliminar es la representación gráfica o esquemática de un
+proyecto de inversión en su fase de formulación y evaluación que describe las
+características físicas y funcionales principales de las Alternativas Técnicas
+Factibles (ATF), con el propósito de contar con una base referencial para la
+estimación de costos.
+
+Cuando haya la posibilidad de elegir entre el sistema constructivo convencional
+y el no convencional37, la UF deberá evaluar las características más convenientes
+
+para la situación particular que se requiera atender, prefiriendo la más eficaz y
+
+35 En la FTE CSMC se incluye servicios a nivel hospitalario como, por ejemplo: Consulta ambulatoria por médico especialista en
+psiquiatría, Atención de centro de rehabilitación psicosocial mediante terapia de lenguaje.
+36 Informe N° D000039-2025-DGOS-DIEM-MGS-MINSA - Aplicación de la NTS N° 110 y 113-MINSA/DGIEM-V.01 para los Centros de
+Salud Mental Comunitaria
+37 https://www.gob.pe/institucion/sencico/informes-publicaciones/887231-sistemas-constructivos-no-convencionales
+
+   47
+
+--- página 48 ---
+   operativa para una atención asistencial oportuna y analizando el tiempo de
+   ejecución, complejidad de instalación o construcción.
+   a.2. Programa Arquitectónico PA para la(s) alternativa(s) de solución planteada(s)
+   El programa arquitectónico es una lista de los ambientes de un establecimiento de salud
+   dimensionada en metros cuadrados (m2). Tiene como sustento los resultados de un
+   Programa Médico Funcional aprobado por la DIRESA/GERESAS o DIRIS, respectiva, y
+   se organiza por Unidad Productora de Servicios de Salud (UPSS) y Unidad Productora
+   de Servicios (UPS). Adicionalmente, se considera un porcentaje para circulación y
+   muros. El programa arquitectónico no considera las áreas externas complementarias a
+   la volumetría del proyecto38.
+   El programa arquitectónico se elaborará teniendo como referencia la estructura
+   presentada en la presente FTE CSMC y con base a lo establecido en la NTS N° 113 y
+   110-MINSA/DGIEM-V01, para el caso de la UPS debe tener en cuenta lo señalado en el
+   Anexo N°06 de la presente FTE CSMC.
+   Este programa arquitectónico debe estar firmado por un especialista y la
+   DIRESA/GERESA o DIRIS deberá verificar la correspondencia con el PMF aprobado.
+
+38 Artículo 27 del Reglamento del Decreto Legislativo N° 1157.
+   48
+
+--- página 49 ---
+   Estructura del Programa Arquitectónico (PA)39
+   El PA está compuesto de tres partes: el encabezado, el cuerpo y la tabla resumen.
+   1. Encabezado
+
+   En el encabezado se debe colocar: el título, el nombre del establecimiento de salud, departamento, provincia y distrito al que pertenece.
+   FIGURA 1: ESQUEMA DEL PROGRAMA ARQUITECTÓNICO
+
+39 El presente Programa Arquitectónico que se presenta en este apartado es principalmente para conocimiento de la estructura que debe tener un PA de Establecimiento de Salud, referencial para la aplicación
+  de un CSMC.
+
+49
+
+--- página 50 ---
+2. Cuerpo
+   Esta parte del PA está conformada por 7 columnas que se distribuyen de la siguiente manera: En la primera columna va el nombre del
+   ambiente; en la segunda, la cantidad de ambientes; la tercera, cuarta y quinta columna contienen las áreas modulares de los ambientes y se
+   dividen en tres: el área del ambiente propiamente dicho, el área del SH si lo tuviera y el área de depósito o cualquier otro ambiente que
+   complemente al ambiente principal; en la sexta columna va el área propuesta, que es el resultado de multiplicar la cantidad por la sumatoria
+   de las tres áreas modulares; y, por último, en la séptima columna, se anotan todas las indicaciones o las características especiales de los
+   ambientes, si las tuvieran; por ejemplo, si dos ambientes se han fusionado por funcionabilidad, si va a contener equipamiento extra al indicado
+   en la norma o cualquier otra indicación realizada en el PMF o que sea producto del desarrollo del análisis técnico del PI, según lo indicado en
+   la Guía General de I,FyE.
+   FIGURA 2: DESCRIPCIÓN DEL PROGRAMA ARQUITECTÓNICO
+
+   50
+
+--- página 51 ---
+3. Resumen
+   Para la tabla Resumen es importante tener en cuenta lo siguiente:
+   • El área resultante final debe ser la sumatoria de todas las áreas totales de las UPSS y UPS que conforman el establecimiento de salud.
+   • El área total de cada UPSS y UPS es la sumatoria del total de las áreas netas, el área de circulación y el área que ocupan los muros.
+   • No pueden quedar áreas sueltas de circulación y muros; de darse el caso, deben asignarse esas áreas como parte de la UPSS o UPS más
+   próxima.
+   • El cuadro resumen debe contener solamente las áreas de las UPSS y UPS que conforman el establecimiento de salud sin ningún agregado.
+   FIGURA 3: RESUMEN DEL PROGRAMA ARQUITECTÓNICO
+
+   51
+
+--- página 52 ---
+   4. Recomendaciones para la Elaboración del Programa Arquitectónico
+   Para una buena, rápida, efectiva y precisa elaboración del PA es recomendable seguir
+   las siguientes recomendaciones:
+   • Debe ser sencillo, ordenado y práctico. Evitar el uso de muchos títulos y el excesivo
+   desagregado de los ambientes. Mientras más sencillo sea el instrumento, mejor se
+   entenderá.
+   • La composición del PA se realiza con el mismo orden utilizado en la NTS Nº 113 y
+   110 tanto para las UPSS como para las UPS, ya que esto facilita su consulta y
+   también la evaluación del instrumento.
+   • Utilizar texto con una dimensión que facilite la lectura.
+   • Evitar el uso de muchos colores para remarcar los títulos o cualquier elemento que
+   origine cansancio o confusión visual.
+   • El orden de lectura debe ser claro y lógico.
+
+   a.3. Programa de Equipamiento para la(s) alternativa(s) de solución planteada(s)
+   El Programa de Equipamiento debe ser elaborado en base a lo establecido en la NTS
+   N° 113 y 110-MINSA/DGIEM-V01, teniendo como referencia el PMF aprobado y el PA
+   resultante del Proyecto de Inversión, de acuerdo con el Anexo N°06 de la FTE; este
+   debe estar firmado y sellado por el especialista correspondiente.
+   En la FTE solo deberá considerar el equipamiento por grandes grupos, considerando
+   la unidad de medida, cantidad y costo.
+
+   a.4. Otras acciones para la(s) alternativa(s) de solución planteada(s)
+   Debe desarrollar las otras acciones señaladas en Proyecto de Inversión.
+   1. Plan de Contingencia temporal (el mismo debe estar aprobado por la
+   DIRESA/GERESA o DIRIS correspondiente)
+   2. Plan de mantenimiento de infraestructura y estructuras
+   3. Campañas de promoción y difusión.
+   En la FTE solo deberá considerar su unidad de medida, cantidad y costo.
+
+   a.5. Programa de Recursos Humanos en Salud para la(s) alternativa(s) de solución
+   planteada(s)
+
+   Se debe elaborar el Programa de Recursos Humanos Incrementales en base a lo
+   establecido en la “Guía técnica para la metodología de cálculo de las brechas de
+   recursos humanos en salud para los servicios asistenciales del primer nivel de
+   atención”, aprobada por la Resolución Ministerial N° 176- 2014/MINSA”, teniendo como
+   referencia el PMF aprobado.
+   El PRHUS deberá estar firmado y sellado por el profesional especialista en la materia;
+   asimismo, debe contar con la opinión favorable, mediante informe, por la
+   DIRESA/GERESA o DIRIS respectiva (Ver Anexo N° 4 del presente instructivo).
+
+52
+
+--- página 53 ---
+Considerando la(s) alternativa(s) de solución planteada se debe proceder de
+acuerdo con lo siguiente:
+
+   1. Alternativa 1 de Solución, llenar los datos correspondientes en la hoja Excel
+   “FTE Sección B-F”, desde el ítem “b. Localización” hasta el numeral “E3.3
+   Mitigación de riesgo”
+
+   2. Alternativa 2 de Solución, llenar los datos correspondientes en la hoja Excel “Alt
+   2”, desde el ítem “b. Localización” hasta el numeral “E3.3 Mitigación de riesgo”
+
+   ALTERNATIVA 1 DE SOLUCIÓN
+
+   (Hoja Excel Alt 2)
+
+b). Localización
+   Se detalla un resumen de los criterios establecido en la Sección K de la FTE
+
+TERRENO  Terreno Nuevo 1
+
+Descripción y caracteristicas del Terreno, o de la alternativa planteada
+
+El terreno actual que ocupa el Centro de Salud Mental Comunitaria se ubica en la intersección de dos vías correspondientes a la Calle Lirios
+   y la calle San José Distrito de El Agustino departamento de Lima.
+
+   La ubicación geográfica del terreno corresponde con las coordenadas UTM: E-77.00244761 / N-12.03286184.
+ Se encuentra inscrito en la Partida Registral N° xxxxxxx de la Oficina Registral de la Zona Registral N° xxxxxxxx con un área total de 1000m2
+
+   Fuente: FTE CSMC
+
+c) Tecnología
+   El formulador seleccionará el sistema constructivo a utilizar:
+
+   Fuente: FTE CSMC
+
+   Sistema Constructivo40: es el conjunto integral de materiales de construcción que,
+   combinado según lineamientos técnicos precisos, es decir, según un determinado
+   proceso constructivo, se constituye en edificio u obra de ingeniería.
+   Pueden ser:
+
+   ▪ Sistema Constructivo ejecutados de manera Convencional (SCC): mediante la
+   aplicación de las normas técnicas del Reglamento Nacional de Edificaciones
+   (RNE).
+
+   ▪ Sistema Constructivo ejecutados de manera No Convencional41 (SCNC):
+   mediante el empleo de materiales y/o procesos constructivos producto de la
+   innovación, tecnología u otros, no previstos en el RNE.
+
+40 De acuerdo con lo establecido en la Norma Técnica G.040 Definiciones del Reglamento Nacional de Edificaciones
+41 La aprobación de un SCNC se rige por el Reglamento para la Aprobación de Utilización de SCNC aprobado en sesión del
+Consejo Directivo Nº 948 DEL 28.11.2007, actualizado en sesión del Consejo Directivo del SENCICO Nº1266 del 30.06.2021.
+
+   53
+
+--- página 54 ---
+Para efectos del desarrollo de la FTE, el alcance de la profundidad de información
+recomendable es la Ingeniería Conceptual, toda vez que, con esta ingeniería se permite
+una profundización de los datos e información relevante para lograr una aproximación
+de la magnitud de las inversiones, los costos y los beneficios.
+
+SISTEMA CONSTRUCTIVO   CONVENCIONAL
+   Sistema Constructivo
+
+   Para efectos del desarrollo de la presente FTE, el alcance de la profundidad de información recomendable es la Ingeniería Conceptual, toda vez que,
+   con esta ingeniería se permite una profundización de los datos e información relevante para lograr una aproximación de la magnitud de las
+   inversiones, los costos y los beneficios
+
+   Fuente: FTE CSMC
+
+   Asimismo, en este ítem deberá desarrolla la tecnología propuesta para telemedicina.
+
+d). Impacto ambiental42
+
+   El formulador seleccionará el impacto ambiental que se generará en la fase de ejecución
+   y en la fase de funcionamiento (operación y mantenimiento), asimismo deberá identificar
+   el tipo de impacto (positivo /negativo), medidas de mitigación, y precisiones con relación
+   a las medidas de mitigación.
+
+   Fuente: FTE CSMC
+
+42 De acuerdo al Comunicado N°06-2024-DIGESA/MINSA42, los establecimientos de salud I-1 y I-2 (ES vinculados) no requieren
+contar con certificación ambiental. Requieren tener Certificación Ambiental los ES II-1, II-2, II-E, III-1, III-2, III-E. Cabe precisar
+que en virtud a lo establecido en la Resolución Ministerial Nº 009-2024-MINAM, los establecimientos de salud (I-3) ES con rol
+puerta de entrada que cumplan una de las siguientes condiciones: i) Que cuenten con más de 20 camas de internamiento de
+pacientes, ii) Se ubique en Área Natural Protegida, Zona de Amortiguamiento o Área de Conservación Regional, ecosistemas
+frágiles o zonas donde hayan comprobado la presencia de bienes materiales con valor arqueológico integrantes del Patrimonio
+Cultural de la Nación, iii) Se encuentre ubicado en zonas que no tengan acceso a la red pública de agua y/o alcantarillado;
+también requieren su certificación ambiental.
+
+   54
+
+--- página 55 ---
+E.2.4.2. GESTIÓN INTEGRAL DEL RIESGOS
+El formulador describirá tipo de riesgo, la descripción del riesgo, la posibilidad de ocurrencia
+el impacto y las medidas de mitigación, la misma que deberán ser concordantes con lo
+señalado en el numeral E3.3) y en la Sección K:
+
+   Fuente: FTE CSMC
+
+E.2.4.2. METAS FISICAS
+Las metas físicas de la propuesta técnica de los activos que se busca modificar con el PI
+deberán estar justificadas de acuerdo con los ambientes establecidos en el PMF sustentado
+en el Programa de Recursos Humanos, así como a través del Programa Arquitectónico y
+Programa de Equipamiento,
+FTE considera el diseño preliminar de acuerdo con la alternativa técnica factible
+preestablecido y por ende los activos del ES en los factores productivos de infraestructura,
+equipamiento e Intangibles;
+a) Infraestructura: el formulador consignará llenar la cantidad de ambientes, así como los
+
+   metros cuadrados de cada uno de ellos; asimismo podrá agregar obras complementarias
+   y Plan de Contingencia en caso corresponda.
+b) Equipamiento: la unidad de medida y la cantidad de equipos, mobiliario, entre otros.
+c) Elaboración del plan de mantenimiento y campañas de difusión; consignar la unidad de
+   medida y las metas programas para cada una de ellas y así para las otras acciones que
+   tiene el PI.
+
+   55
+
+--- página 56 ---
+   Fuente: FTE CSMC
+56
+
+--- página 57 ---
+   E2.4.4 COSTOS DEL PROYECTO A PRECIOS DE MERCADO
+
+   E2.4.4.2 Estimación de los Costos de Inversión
+
+   Cada unidad formuladora deberá desarrollar e ingresar manualmente el costo de
+   inversión: infraestructura, equipamiento, mobiliario, entre otros; así como su fecha de inicio
+   de término del expediente técnico y/o documento equivalente y su ejecución física.
+
+   ✓ Infraestructura
+
+   a) Sistema constructivo convencional
+   Para la estimación de costos del sistema constructivo convencional se utilizará lo
+   establecido en la R.D 041-2013-DGIEM que aprueba la Directiva N°003- 2013-
+   DGIEM/MINSA “Estimación de costos por metro cuadrado de construcción de
+   infraestructura física de los establecimientos de salud en la etapa de formulación
+   de la FTE CSMC”.
+
+   Teniendo en consideración los cuadros de Valores Unitarios Oficiales de
+   Edificaciones para la costa, sierra y selva, vigentes, según corresponda.
+
+   Programa Arquitectónico (PA) resultante, producto del Diseño Técnico Preliminar
+   de los Establecimientos de Salud Puerta de Entrada es una estimación inicial del
+   área total a construir; no obstante, con el fin de reducir las diferencias con el
+   anteproyecto de arquitectura, se requiere identificar detalladamente los ambientes
+   requeridos para las Unidades Productoras de Servicios de Salud (UPSS) y las
+   Unidades Productoras de Servicios (UPS) que permitan clasificar áreas con sus
+   respectivos porcentajes de circulaciones (internas y externas), según los valores
+   determinados.
+
+   Asimismo, se precisan las obras complementarias (exteriores) necesarias para
+   generar condiciones adecuadas para la prestación de los servicios de salud y sus
+   respectivas metas, tales como cerco perimétrico, instalaciones de control de
+   ingreso (vehicular, peatonal), veredas exteriores e interiores; y, de ser el caso,
+   detallar las intervenciones necesarias para acceder a los servicios básicos (por
+   ejemplo energía, agua potable); así como para la evacuación de aguas residuales
+   a la red de alcantarillado, de acuerdo con lo señalado en los documentos de
+   disponibilidad o factibilidad de servicios emitidos por las entidades responsables
+
+   Cuyos valores de las obras exteriores, se calculan en base al cuadro de valores
+   unitarios a costo directo de obras complementarias e instalaciones fijas
+   permanentes de la costa, sierra y selva, publicado en el diario oficial peruano
+   vigente.
+
+   b) Sistema constructivo no convencional
+   El SENCICO se encarga de la evaluación técnica de estos sistemas para su
+   posterior aprobación43. Con dicha aprobación, para el caso de sistema constructivo
+   no convencional, los costos deberán estar sustentado por cotizaciones,
+   considerando el Programa Arquitectónico (PA) resultante producto del Diseño
+   Técnico Preliminar de los Establecimientos de Salud Puerta de Entrada, dichos
+   costo es una estimación inicial del área total a construir; no obstante, con el fin de
+   reducir las diferencias con el anteproyecto de arquitectura, se requiere identificar
+   detalladamente los ambientes requeridos para las Unidades Productoras de
+   Servicios de Salud (UPSS) y las Unidades Productoras de Servicios (UPS) que
+   permitan clasificar áreas con sus respectivos porcentajes de circulaciones
+   (internas y externas), según los valores determinados.
+
+43 https://www.gob.pe/institucion/sencico/informes-publicaciones/887231-sistemas-constructivos-no-convencionales
+
+57
+
+--- página 58 ---
+✓ Equipamiento
+   El costo de equipo se estima en base a los costos referenciales publicados por el Sector
+   Salud o con el respaldo de cotizaciones o adquisiciones de otras entidades de equipos
+   similares.
+
+✓ Otros componentes
+   Es necesario tener presente que las cotizaciones de otros componentes, según
+   corresponda
+
+✓ Costo de Control Concurrente
+   Las inversiones a las cuales les aplica el registro del CCC, deben incorporar el CCC
+   hasta por el 0.6% o el porcentaje establecido por la Ley 31358 y sus modificatorios, del
+   costo total de inversión viable/aprobado, en el Formato N° 7ª
+
+ Costo a Precio Social
+  El formulador en base a lo estableció en la Guía General para la identificación,
+  formulación y evaluación de los proyectos de inversión del SNPMGI deberá colocar en
+  forma manual los costos a precios sociales de cada una de las acciones del proyecto
+
+Fuente: FTE CSMC
+
+   58
+
+--- página 59 ---
+Se presentan acciones y unidades de medida típicas, las mismas que pueden ser cambiadas por el formulador, siempre que las introducidas
+sean consistentes con los productos definidos. Las fechas de inicio y término del expediente técnico y la ejecución física se consignan en mes
+y año.
+
+E2.4.4.3 Cronograma de Ejecución: El formulador debe incorporar la fecha (día, mes y año) del inicio de ejecución del PI, tipo de periodo de
+ejecución hay opciones (semestral o trimestral) seleccionar la que convenientemente corresponda, finalmente consignar el número de periodos
+considerando el tipo de periodo seleccionado.
+
+Fecha prevista de inicio de ejecución:  15/09/2025  (día, mes y año)
+Tipo de periodo   meses   (meses / trimestres)
+Número de periodos   12   (va l or)
+
+Fuente: FTE CSMC
+
+▪ Cronograma de Ejecución Física: Para cada tipo de ítem, consignar la unidad física y/o dimensión física (unidad de medida y cantidad)
+   e indicar la programación correspondiente.
+
+   Fuente: FTE CSMC
+59
+
+--- página 60 ---
+▪ Cronograma de Ejecución Financiera: En cada periodo, el formulador debe ingresar el costo de mercado en soles para cada una de las
+   unidades de medida identificadas en el cronograma previo.
+
+Fuente: FTE CSMC
+
+   Ambos cronogramas deberán de guardar concordancia con el plazo de ejecución señalado en el horizonte de evaluación.
+
+   60
+
+--- página 61 ---
+   E2.4.4.4 Estimación de los Costos de inversión en la fase de funcionamiento
+   Durante la fase de funcionamiento es posible que se requiera realizar inversiones para reponer el equipamiento, considerando el promedio de
+   vida útil44 de equipos, se estiman como el 20% en el año 5 de la operación y mantenimiento y 30% en el año 9 de la operación y mantenimiento
+   del proyecto; las misma que deben ser llenadas manual mente por el formulador de acuerdo con los años de ejecución.
+
+   Fuente: FTE CSMC
+
+   E2.4.4.5 Estimación de los costos de Operación y Mantenimiento incrementales
+   ✓ Costos de operación y mantenimiento sin proyecto: En la situación sin proyecto, la Unidad Formuladora debe consignar los costos en
+
+   los que incurre el ES para la operación (remuneraciones, servicios, insumos y, de corresponder, otros gastos) y mantenimiento, a precios
+   de mercado y los precios sociales aparecerán ya predeterminados. La fuente de información es el establecimiento de salud que se
+   intervendrá (planillas de remuneración, reportes de gastos, inventario, facturas, recibos, rendición de cuentas)
+
+   Fuente: FTE CSMC
+
+44 RM N°533-2016-MINSA
+61
+
+--- página 62 ---
+   ✓ Costos de operación y mantenimiento con proyecto:
+   ▪ Costo Anual de Recursos Humanos con Proyecto: Consignar los datos de los recursos humanos que se requiere para el ES, por
+   grupo ocupacional (Médico Cirujano, Médico Cirujano con especialidad en Medicina Familiar y Comunitaria, Médico cirujano con
+   especialidad en Psiquiatría, Licenciada en Enfermería, Licenciado en Psicólogo, etc.) y personal administrativo, la cantidad, condición
+   laboral de cada recurso humano, remuneración anual, aguinaldo o gratificación anual y costo total anual del recurso humano. La
+   estimación de la brecha de recursos humanos se realiza de acuerdo con lo establecido en la “Guía Técnica para la Metodología de
+   Cálculo de las Brechas de Recursos Humanos en Salud para los Servicios Asistenciales del Primer Nivel de Atención”, aprobada con
+   Resolución Ministerial N° 176-2014/MINSA.
+
+   Fuente: FTE CSMC
+
+   Al costo anual, se multiplica con la cantidad de recursos humanos proyectado en el Programa de Recursos Humanos45, por cada grupo
+   ocupación, se suman los totales a precios de mercado anules y esta es la información que se consigna en la FTE.
+   En la FTE CSMC debe registrarse el costo anual de las remuneraciones en el punto J5 de la Sección J.46:
+
+45 Del Programa del Recursos Humanos en Salud desarrollado en la Sección J.
+46 Costos de operación y mantenimiento con proyecto” consideran tanto los costos mantenimiento de la infraestructura provisional, en caso se haya previsto dicha contingencia
+
+   62
+
+--- página 63 ---
+   Fuente: FTE CSMC
+
+   ▪ Los servicios considerados para un Centro de Salud Mental Comunitaria son los siguientes: energía eléctrica, agua, telefonía fija,
+   internet, cable, limpieza, seguridad.
+
+   ▪ Los Insumos comprenden: materiales de laboratorio, material médico, reactivos, oxígeno.
+   ▪ El pago de Otros Gastos corresponde a aquellos gastos que podrían presentarse por alguna situación atípica y que no se encuentran
+
+   comprendidos en lo señalado anteriormente.
+   En la FTE se generan automáticamente una aproximación a los costos en los que incurrirá el Centro de Salud Mental Comunitaria con la
+   implementación del proyecto de inversión47.
+   ✓ Costos de operación y mantenimiento incrementales: los costos incrementales que se aprecian en la Ficha Técnica Estándar resultan
+
+   de restar los costos de operación y mantenimiento con proyecto menos los costos de operación y mantenimiento sin proyecto.
+
+   Fuente: FTE CSMC
+
+47 Se consideran tanto los costos mantenimiento de la infraestructura provisional, en caso se haya previsto dicha contingencia o parte de la infraestructura que aún funcione
+   63
+
+--- página 64 ---
+   Para poder determinar el indicador de rentabilidad, se procede a considerar todos los costos a precio de mercado, el costo de inversión estará en
+   función al tiempo de ejecución y funcionamiento señalado en el numeral “E2.1) Horizonte del Proyecto” y reflejado en el numeral E2.4.4.3) de la
+   presente FTE.
+   Ejemplo:
+   1. Si se determina 3 años de ejecución, se tendrá 10 años de operación y mantenimiento
+   2. Si se determina 2 años de ejecución, se tendrá 11 años de operación y mantenimiento
+   3. Si se determina 1 año es de ejecución, se tendrá 12 años de operación y mantenimiento
+   La Unidad Formuladora debe digitar el costo de inversión a precio social; así como los costos de operación y mantenimiento a precio social.
+
+Fuente: FTE CSMC
+
+   64
+
+--- página 65 ---
+E3. EVALUACIÓN SOCIAL
+
+  E3.1. BENEFICIOS SOCIALES
+
+  Los beneficios sociales de este tipo de proyecto resultan complejos de estimar monetariamente
+  (habría que diseñar complejos modelos econométricos, lo cual no es objetivo de un proyecto).
+  Por el contrario, sí que podemos valorarlos cualitativamente, en este sentido la presente
+  sección busca identificar los efectos o beneficios positivos atribuibles a la implementación del
+  proyecto sobre los usuarios del proyecto, corresponderá describir los primeros efectos o los
+  beneficios directos y automáticos que genere el proyecto.
+
+   Ejemplo:
+
+   ▪ Reducir la morbilidad y mortalidad en un determinado ámbito
+   ▪ Mejora prevención de las enfermedades
+   ▪ Mayor grado de satisfacción de las personas.
+   ▪ Disminución de los gastos de los familiares de los pacientes, por la disminución de las
+
+   referencias a hospitales de mayor capacidad resolutiva
+   ▪ Mejora de la Calidad de Vida, como resultado de las acciones recuperativas.
+   ▪ Años de vida ganados y ajustados por mejoramiento del nivel de bienestar y elevación
+
+   de la calidad de vida en los pacientes gracias a la mejora en las prestaciones de salud.
+   ▪ Mejora de la calidad de los servicios de salud que ofrecen los establecimientos de salud
+
+   en el ámbito de influencia del proyecto.
+   ▪ Mejora de la calidad de atención en salud en términos de oportunidad, continuidad y
+
+   pertinencia, orientados a mejorar la calidad de vida de la población, previniendo y
+   reduciendo las enfermedades, lo que contribuirá al potencial del capital humano,
+   evitando consecuencias como la pérdida de horas hombre, pérdida de productividad y
+   dependencia de las personas.
+
+E3.2. SOSTENIBILIDAD
+
+El formulador consignará los datos de la Unidad Ejecutora Presupuestal encargada de la
+Operación y Mantenimiento del PI. Así mismo, consignará el documento del compromiso de
+Operación y Mantenimiento, elaborado por el área competente de la Autoridad de Salud
+(DIRESA/GERESA o DIRIS)48 y suscrito por el titular de la entidad (Director o Gerente General
+de corresponder) .
+
+E3.1 SOSTENIBILIDAD   DIRIS LIMA ESTE
+
+E3.1.1 Unidad Ejecutora Presupuestal - Responsable de la Operación y Mantenimiento del PI:   41%   LA ENTIDAD GESTIONARÁ LA ASIGNACIÓN DE RECURSOS PARA CUBRIR LOS COSTOS DE O y M
+
+E3.1.2 Documento de compromiso de Operación y Mantenimiento - incluye disponibilidad de Recursos Humanos para la operación del ES:
+E3.1.3. Índice de cobertura de los costos de operación y mantenimiento incrementales:
+
+  Fuente: FTE CSMC
+
+Asimismo, se debe calcular en una hoja Excel complementaria el índice de cobertura
+considerando la proyección de la demanda; es decir, el número de atenciones por el tarifario
+del CSMC y del SIS, esto permitirá obtener el índice de cobertura de la operación y
+mantenimiento. El índice de cobertura se calcula dividiendo la proyección de los ingresos
+incrementales a precios de mercado (derivados de las tarifas cobradas en los servicios que el
+proyecto intervendrá), entre los costos incrementales de operación y mantenimiento a precios
+de mercado. El resultado se multiplica por 100.
+
+48 En algunas regiones son la Redes de salud las Unidad Ejecutora Presupuestal. Sin embargo, siendo la Autoridad Sanitara
+(DIRESA/GERESA o DIRIS) es necesario que ellos asuman los costos de Operación y mantenimiento del ES puerta de entrada.
+
+65
+
+--- página 66 ---
+E3.2 MITIGACIÓN DE RIESGO
+
+Identificar el riesgo operacional, asociado al cambio climático, de mercado, financiero, etc. y el
+impacto. Asimismo, señalar las acciones o medidas que considera el PI para mitigar el riesgo
+de ocurrencia de desastres.
+
+Evaluar que el desastre puede ser causado por una inundación, fuertes lluvias, aluviones o
+avalanchas, terremotos, etc. De corresponder, los costos de inversión asociados a las medidas
+de reducción de riesgos en el contexto de cambio climático, no se desagregan, a menos que
+sean obras complementarias del PI como diques, muro contención, etc.
+
+Por ejemplo, en el caso de que la ubicación del proyecto se encuentre expuesta a fenómenos
+de erosión, se podría plantear sembrar árboles para evitar los deslizamientos de tierra o
+construir muros de contención para hacer frente a posibles huaicos o desbordes de ríos.
+
+  Tipo de riesgo   Descripción del riesgo   Impacto (bajo,  Medidas consideradas   Costo
+Cambio Climático   medio, alto)   en el proyecto para   15,200.00
+Cambio Climático  proyecto se encuentre expuesta a fenómenos   mitigar el riesgo  36,200.00
+   de erosión
+   proyecto se encuentre expuesta a fenómenos  Alto   Siembra de arboles
+   de erosión
+   Alto   Muro de contención
+
+Fuente: FTE CSMC
+
+   Fin de la(s) alternativa(s) de solución
+
+E3.3. CRITERIOS DE DECISIÓN DE INVERSIÓN
+
+Los indicadores de evaluación social se calculan automáticamente, solo se debe digitar
+manualmente el número de atenciones, considerado lo señalado en el numeral “E2.1)
+Horizonte del Proyecto.
+
+ Tipo   Alternativa 1   Alternativa 2
+ Costo de Inversión a precios sociales   7,030,380.15   7,920,224
+ Tasa Social de Descuento   8%   8%
+ VACST   25,746,257.10   26,720,428
+ IE (ATENCIONES)   920,947
+ CE   920,947   29.01
+ Beneficiarios   63,284
+ Costo por Beneficirio   27.96   422
+   63,284
+Fuente: FTE CSMC   406.84
+
+   66
+
+--- página 67 ---
+   E3.4 MODALIDAD DE EJECUCIÓN DE LA ALTERNATIVA SELECCIONADA
+   Seleccionar la modalidad de ejecución para cada uno de los componentes del proyecto de
+   inversión.
+
+   Fuente: FTE CSMC
+
+   E3.4.1 Fuente de Financiamiento de la alternativa seleccionada
+   Seleccionar de la lista desplegable la fuente de financiamiento que se utilizará para la fase
+   de ejecución del proyecto de inversión estándar.
+
+   Fuente: FTE CSMC
+
+SECCIÓN F: CONCLUSIONES Y RECOMENDACIONES
+
+   F1. RESULTADO DE LA FORMULACIÓN Y EVALUACIÓN
+   En el cuadro siguiente se deberá indicar el resultado de la evaluación, marcando con “X” la
+   opción si el PI ha sido declarado “VIABLE” o “NO VIABLE”.
+
+   Fuente: FTE CSMC
+
+   F2. PRINCIPALES ARGUMENTOS QUE SUSTENTAN EL RESULTADO DE LA
+   FORMULACIÓN Y EVALUACIÓN
+   En este ítem se ha dispuesto un cuadro en donde se deberá describir las principales
+   conclusiones y recomendaciones obtenidas con el PI referidas al cierre de brechas,
+   accesibilidad a servicios públicos, los niveles de intervención que aborda el PI, la población
+   beneficiaria en el horizonte del proyecto, la sostenibilidad del proyecto, entre otras.
+   Asimismo, el formulador recomendará las acciones en la fase de Ejecución que aseguren la
+   consistencia con la concepción técnica y dimensionamiento del proyecto de inversión
+   aprobado, en particular la consecución de saneamiento físico legal si fuera el caso, así como
+   los compromisos de las entidades tales como obras de mitigación, entre otros.
+
+   67
+
+--- página 68 ---
+F3 DOCUMENTOS QUE DEBEN REGISTRARSE EN EL BANCO DE INVERSIONES ANTES
+DE LA VIABILIDAD DE LA FTE CSMC (PI)-ALTERNATIVA SELECCIONADA
+
+Se presenta en la tabla todos los documentos que deben ser subidos al banco de
+inversiones previa a la declaratoria de viabilidad de la FTE CSMC, no puede otorgarse la
+viabilidad si la FTE no tiene registrado en el Banco de Inversiones estos documentos, bajo
+responsabilidad de la Unidad Formuladora de Inversiones.
+
+   DOCUMENTOS QUE DEBEN REGISTRARSE EN EL BANCO DE INVERSIONES   Marcar
+   ANTES DE VIABILIDAD DE LA FTE (PI)   con (X)
+
+F3.1. Ficha técnica estándar   X
+   Anexo N° F3.1.1. Registro del Formato 07-A impreso desde el aplicativo   X
+   X
+   Anexo N°F3.1.2 Ficha Técnica Estándar firmada   X
+
+   Anexo N°F3.1.3 Resumen Ejecutivo   X
+
+  Anexo N° F3.1.4 Resolución Directoral RIS conformada y/o estructurada o Documento   X
+ emitido por la DIRESA/GERESA o DIRIS sobre la RIS simulada que contenga el "Acta
+ de tele reunión de simulación"
+
+   Anexo N° F3.1.5. Documento Oficio e informe de aprobación del Programa Médico
+   Funcional (DIRESA/GERESA/DIRIS) que contenga el PMF aprobado y Análisis de Red
+   de Servicios de Salud de acuerdo con la Sección I - Anexo 01"
+   Anexo N°F3.1.6. Documento de compromiso de O&M - señalando la disponibilidad de
+   Recursos Humanos para la operación del ES firmado por la Autoridad Sanitaria
+   (DIRESA/GERESA/DIRIS)
+
+F3.2. Otros documentos de sustento
+
+Anexo N° F3.2.1 Documento del Terreno   X
+
+Anexo N°F3. 2.1.1 Saneamiento físico legal (partida registral) o arreglos
+
+institucionales (escritura pública, minuta, acto administrativo, convenio, resolución o  X
+acuerdo) o disponibilidad física del terreno (constancia, certificado, documento de
+
+preexistencia, acta o carta de intención) Ver Anexo 07 del instructivo
+
+Anexo N° F3.2.1.2 Certificado de Parámetros Urbanísticos y Edificatorios, para la   X
+edificación en área urbana
+
+Anexo N° F3.2.1.3 Evaluación de Riesgos de Desastres (EVAR) Ver Anexo 09   X
+Instructivo
+
+Anexo N° F3.2.1.4 Informe Técnico Legal (ITL)   X
+
+Anexo N° F3.2.2 Programa Arquitectónico resultante firmado y sellado por el
+
+especialista y la Unidad Formuladora, quien deberá verificar la correspondencia con   X
+
+el PMF.
+
+Anexo N°F3. 2.3 Programa Equipamiento firmado y sellado por el especialista y la   X
+unidad formuladora, quien deberá verificar la correspondencia con el PMF y el PA.
+
+Anexo N° F3.2.4 Programa RRHH incrementales, aprobado por la
+
+DIRESA/GERESA/DIRIS, además debe estar firmado por el especialista y suscrito   X
+
+por la UF
+
+Anexo N° F3.2.5 Sustento de costo de inversión (infraestructura, equipamiento, entre   X
+otros)
+
+Anexo N° F3.2.6 Factibilidad de servicios, emitido por las entidades prestadoras de   X
+servicios de agua, alcantarillado, energía eléctrica y comunicaciones.
+
+Anexo N°F3. 2.7 Plan de reubicación temporal de los servicios de salud (plan de
+contingencia) aprobado por la autoridad de salud, en caso sea necesario ejecutar el
+PI sobre la infraestructura actual (de corresponder)
+Fuente: FTE CSMC
+
+   68
+
+--- página 69 ---
+   FECHA DE CULMINACIÓN DE LA PROPUESTA DE INVERSIÓN
+   El responsable de la formulación de la FTE registrará el día, mes y año como fecha de
+   culminación prevista del proyecto de inversión.
+   FIRMAS
+   La Ficha Técnica Estándar debe ser suscrita por el formulador y por el responsable de la unidad
+   formuladora.
+
+   Nota: Al momento de registra la FTE del Centro de Salud Mental Comunitaria deberá
+   imprimir desde la “Sección A” hasta la “Sección J”, debiendo contar con la firma y sello del
+   responsable de la Unida Formuladora todas las hojas
+
+5. CONSIDERACIONES FINALES
+  5.1. El presente instructivo permitirá a las unidades formuladoras agilizar el proceso de
+   formulación y evaluación de los proyectos de inversión para Centro de Salud Mental
+   Comunitaria y cuyo monto de inversión sea menor S/ 10,000,000.00.
+  5.3. Se recomienda a los órganos del Sistema Nacional de Programación Multianual y Gestión
+   de Inversiones y a los gestores en inversiones adscritos a una entidad pública, contribuyan
+   con la difusión del presente instructivo
+
+6. ANEXOS
+   ANEXO N°01: ENFOQUE DE LA RIS- SECCIÓN G
+   ANEXO N°02: SECCION H DIAGNOSTICO DE INFRAESTRUCTURA
+   ANEXO N°03: PROGRAMA MEDICO FUNCIONAL- PRECISIONES DE LAS UPSS Y
+   ACTIVIDADES
+   ANEXO N°04: SECCIÓN J-PROGRAMA DE RECURSOS HUMANOS EN SALUD
+   ANEXO N°05: PRECISIONES A LAS UPS
+   ANEXO N°06: PROGRAMA DE EQUIPAMIENTO DEL PROYECTO
+   ANEXO N°07: SANEAMIENTO FÍSICO LEGAL O DOCUMENTO DE ARREGLO
+   INSTITUCIONAL Y LIBRE DISPONIBILIDAD DEL PREDIO
+   ANEXO N°08: SECCION K-DEL TERRENO ALTENATIVA DE SELECCIONADA
+   ANEXO N°09: ESTRUCTURA INFORME EVAR
+
+   69
+
+--- página 70 ---
+   ANEXO N°01 -ENFOQUE DE LA RIS
+El Sector Salud en coordinación con la DIRESA/GERESA o DIRIS vienen trabajando en la
+conformación de la Redes Integradas de Salud (RIS) a nivel nacional, considerando lo establecido
+en la Ley N°30885 Ley que establece la conformación y el funcionamiento de las Redes Integradas
+de Salud RIS, y su Reglamento D.S. N°019-2024-SA, desde el año 2024, para determinar la RIS
+ha sido necesario analizar la red de servicios de salud en función del territorio, población y
+accesibilidad a los servicios, enfocándose en la persona respecto a su familia y comunidad. La
+siguiente imagen estructura el enfoque de RIS:
+
+   Gráfico N° 01: ENFOQUE DE RIS
+
+   Fuente: DIPOS-DGAIN- MINSA
+
+Los criterios para la conformación de la RIS son: tamaño poblacional, densidad poblacional,
+accesibilidad geográfica, cobertura prestacional y relación con la circunscripción Política
+Administrativa.
+
+   70
+
+--- página 71 ---
+   Gráfico N° 2: CRITERIOS PARA LA CONFORMACIÓN DE LA RIS
+
+   Fuente: DIPOS-DGAIN- MINSA
+Como se muestra la imagen una RIS puede estar conformada por: Macro Región Sanitaria,
+Región Sanitaria, Área Sanitaria, Zona Sanitaria y Sector Sanitario; los mismos que se definen de
+la siguiente manera:
+▪ Sector Sanitario: es una Unidad Territorial de Salud mínima con población asignada (ES
+
+   categoría I-1 al I-3)
+▪ Zona Sanitaria: es una Unidad Territorial de Salud comprendida por dos o más sectores
+
+   sanitarios. (ES categoría I-1 al I-4)
+▪ Área Sanitaria: es una Unidad Territorial de Salud comprendida por dos o más zona
+
+   sanitaria. (ES categoría I-1 al II-1, II-2)
+▪ Región Sanitaria: es una Unidad Territorial de Salud comprendida por dos o más Área
+
+   sanitaria. (ES categoría I-1 al II-1, III-1)
+▪ Macro Región Sanitaria: es una Unidad Territorial de Salud comprendida por dos o más
+
+   regiones sanitarias. ES macro regionales.
+El MINSA en coordinación con las DIRESA/GERESA o DIRIS, tiene definido en el ámbito nacional
+208 RIS y un avance del 97%49; asimismo ha identificado a 2907 ES de 12 horas con rol puerta
+de entrada50.
+
+49 Se tiene 208 RIS de 215. Fuente GEO RIS (31.03.2025)
+https://geominsa.minsa.gob.pe/geominsaportal/apps/webappviewer/index.html?id=7358ce1c142846e2bc5df45964303bcd
+50 Rol exclusivo de establecimiento de salud de 12 horas del primer nivel de atención de salud
+
+   71
+
+--- página 72 ---
+Los ES de 12 horas con rol puerta de entrada, son los ES del primer nivel de atención los cuales
+son el punto de entrada al Sistema Nacional de Salud (con 12 horas de funcionamiento), y a través
+del cual la población accede a las prestaciones de salud para los cuidados integrales de la salud
+brindados por un Equipo Multidisciplinario de Salud (EMS). Estos establecimientos de salud han
+sido definidos como tal en el marco de las Redes Integradas de Salud (RIS)
+Asimismo, el enfoque RIS ha determinado las dimensiones de la oferta de los servicios de salud
+de los sectores, zonas, áreas, regiones sanitarias, las mismas que se describen en el grafico
+siguiente:
+✓ ES de 12 horas con rol puerta de entrada: ES de primer nivel de atención de salud, para
+
+   brindar una cartera de servicios de salud de primer contacto a la población de uno o más
+   sectores sanitarios, en un horario de atención de 12 horas.
+✓ ES de 24 horas relacionado a la zona sanitaria: ES del primer nivel de atención, brinda una
+   cartera de servicios de salud que contienen prestaciones adicionales y complementarias a la
+   cartera de servicios de salud de Primer contacto de la población con atención de 24 horas.
+✓ Es con Rol Área Sanitaria: Establecimiento de salud de atención general del segundo nivel
+   de atención de salud identificado en la conformación de RIS, complementa las carteras de
+   servicio con los establecimientos de salud del primer nivel de atención
+
+   Gráfico N° 3: Dimensión prestacional- Oferta de Servicios de Salud
+
+   Fuente: DIPOS-DGAIN- MINSA
+
+Considerando que la RIS es un conjunto de organizaciones que presta, o hace los arreglos
+institucionales para prestar una cartera de atención de salud equitativa e integral a una población
+definida, a través de la articulación, coordinación y complementación, y que rinde cuentas por los
+resultados sanitarios y administrativos y por el estado de salud de la población a la que sirve; este
+conjunto de organizaciones que presta servicio debe estar claramente definido;
+
+   72
+
+--- página 73 ---
+Las DIRESA o GERESAS en el marco de la RIS, y de las dimensiones de la oferta de servicios
+en una unidad territorio, deben considerar todas las intervenciones a realizarse en dicho RIS, tales
+como: inversión en ES, la atención en zonas dispersas con equipos AISPED y/o Oferta móvil, y
+su complementariedad servicios con los PIAS; que permita lograr lo que establece la RIS.
+En este marco, se debe realizar el “Análisis de la Red de Servicios de Salud” del Centro de Salud
+Mental Comunitaria; esto permitirá determinar el área de estudio e influencia del PI, puesto que el
+análisis realizado en el marco de la RIS está en función del territorio, población y accesibilidad a
+los servicios, enfocándose en la persona respecto a su familia y comunidad.
+Para el desarrollo de la presente FTE, se debe trabajar las intervenciones bajo el enfoque de la
+RIS conformada, estructurada o simulada. En este sentido, la UF deberá solicitar a la
+DIRESA/GERESA o DIRIS correspondiente, el documento que sustente la RIS: conformada
+(resolución directoral), estructurada (Oficio señalando la RIS – sus ES y sus roles, adjuntando el
+“acta de talleres de estructuración”) o simulada (Oficio señalando la RIS – sus ES y sus roles,
+adjuntando el “Acta de tele reunión de simulación”).
+Cabe precisar, que es muy importante que el formulador trabaje en forma coordinada con la
+DIRESA/GERESA/DIRIS, porque son los que determinan y validan la población de los sectores
+sanitarios establecidos en las RIS para cada ES de 12 horas con rol puerta de entrada y vinculado
+que refiere a los CSMC.
+Parte de la información de la RIS se encuentra en el siguiente enlace:
+https://geominsa.minsa.gob.pe/geominsaportal/apps/webappviewer/index.html?id=7358ce1c
+142846e2bc5df45964303bcd
+
+   73
+
+--- página 74 ---
+   SECCION G
+
+   ANALISIS DE SERVICIOS DE SALUD
+G.1 DETERMINACIÓN DE LA RIS, ZONA Y SECTOR SANITARIOS DEL PROYECTO Y SU
+
+   POBLACIÓN
+   Para el desarrollo de este análisis, deben coordinar en forma directa con la
+   DIRESA/GERESA/DIRIS correspondiente.
+
+   G.1.1. Determinación de la RIS
+   La identificación de la RIS permite identificar la Zona Sanitaria que será el Área de Estudio
+   del proyecto y los Sectores Sanitarios que será el Área de Influencia del proyecto.
+
+   https://geominsa.minsa.gob.pe/geominsaportal/apps/webappviewer/index.html?id=7358ce1c142846e2bc5df45964303b
+   cd
+
+   ▪ La UF deberá solicitar a la DIRESA/GERESA o DIRIS correspondiente, el
+   documento que sustente la RIS: conformada (resolución directoral), estructurada
+   (Oficio señalando la RIS – sus ES y sus roles, adjuntando el “acta de talleres de
+   estructuración”) o simulada (Oficio señalando la RIS – sus ES y sus roles,
+   adjuntando el “Acta de tele reunión de simulación”).
+
+   ▪ Deberá colocar el nombre del ES de 24 horas con rol de Zona Sanitaria
+   correspondiente además de su abigeo, que forma parte del área de estudio del
+   proyecto.
+
+   ▪ Asimismo, deberá colocar los sectores sanitarios correspondientes y el ubigeo de
+   cada uno de ellos, esto nos permitirá determinar el área de influencia del proyecto.
+   La información primero lo podrán obtener del GEORIS, pero para tener mayor
+   precisión deberán coordinar con la DIRESA/GERESA o DIRIS correspondiente
+
+   G1.2 Centro de Salud Mental Comunitaria
+   Es necesario identificar el Centro de Salud Mental Comunitaria relacionada a uno o más
+   sectores sanitarios y/o establecimientos de salud vinculados, rol puerta de entrada o de zona
+   sanitaria (en este caso 8 sectores pertenecientes a los establecimientos que refieren al
+   CSMC ubicados en el distrito del Agustino).
+   ▪ La UF coloca el código RENIPRESS con todos sus ceros.
+   ▪ Los Centros de Salud Mental Comunitaria no cuenta con población asignada.
+
+   74
+
+--- página 75 ---
+   G1.3 Establecimiento de Salud que refieren (vinculados, rol puerta de entrada o zona
+   sanitaria) al Centro de Salud Mental Comunitaria
+
+   Es necesario identificar el Centro de Salud Mental Comunitaria el mismo que recibe
+   referencias de otros establecimientos de salud ya sean vinculados, rol puerta de entrada o
+   zona sanitaria (en este caso 8 sectores ubicados en el distrito de El Agustino)
+
+   ▪ La UF coloca el código RENIPRESS con todos sus ceros de cada uno de los
+   establecimientos de salud que refieren al CSMC.
+
+   ▪ Se sugiere considerar la población asignada por grupo etario, edades especiales,
+   nacimientos, población femenina, población femenina por grupos especiales,
+   gestantes esperadas; emitido cada año por la DIRESA/GERESA/DIRIS
+   correspondiente, u otras fuentes oficiales.
+
+   ▪
+
+   Nota: Esta población deberá ser validada por la DIRESA/GERESA o DIRIS junto al PMF
+
+   G1.4 Población del área de influencia
+   De la información consignada en el punto G1.2) y G1.3) del análisis de red, permite
+   determinar de manera automática la población total del área de influencia del proyecto.
+
+   Esta información es muy importante, porque permite estimar la demanda proyectada de
+   servicios del ES (UP), por lo que debe tener mucho cuidado al ingresarlo. Asimismo, es
+   insumo para la FTE CSMC.
+G2. PRESTACIÓN DE SERVICIOS DE SALUD
+   G2.1 Referencia actual de los Establecimiento del ámbito de influencia
+   Se debe analizar cómo es la referencia de pacientes actualmente, a que ES refieren su
+   categoría, su distancia, tiempo, vías de acceso, medios de comunicación y forma de traslado
+   del paciente, así como a la UPSS/Actividades a las realizan la referencia. Considerar los tres
+   principales ES de referencia del ES.
+
+   75
+
+--- página 76 ---
+   G2.1.1 Mapa de Flujo actual de las referencias
+   Se deberá presentar el mapa de flujo actual, mediante un diseño básico.
+   Mapa de Flujo actual
+
+   G2.1.2 Principales causas de referencia
+
+G2.2 Referencia Proyectada de los Establecimiento del ámbito de influencia
+   Se debe analizar cómo será el flujo de referencias proyectado del paciente con el PI, a que
+   ES refieren su categoría, su distancia, tiempo, vías de acceso, medios de comunicación y
+   forma de traslado del paciente.
+
+   76
+
+--- página 77 ---
+   G.2.2.1 Mapa de Flujo proyectado de las referencias
+   Se deberá presentar el mapa de flujo proyectado, mediante un diseño básico.
+
+   Mapa de Flujo Proyectado de las referencias
+
+G2.3 Cartera de servicio actual.
+   Se debe presentar la cartera de servicios actual de los ES del área de estudio del Proyecto
+   mediante formato siguiente, donde marcaran con una x, puede agregar o reducir las filas que
+   sean necesarias según corresponda.
+
+   77
+
+--- página 78 ---
+ Nota: debe considerarse la Cartera de Servicios del ES de referencia (establecimientos de salud de mayor
+capacidad resolutiva de referencia).
+
+   78
+
+--- página 79 ---
+   G2.4 Otros servicios existentes en un radio menor o igual a 2 horas
+   También debe verificar la existencia de cualquiera de estos dos servicios en un radio menor
+   o igual a 2 horas
+
+   G2.5 Perfil epidemiológico y principales indicadores de salud
+   Debe consignar las 10 principales causas de morbilidad y otros indicadores de salud
+
+   G3 Datos para el cálculo de la demanda de servicios médicos
+
+   El cálculo de la demanda de servicios médicos se hará en base a información primaria51,
+   considerando la cartera de salud proyectada, el formulador deberá llenar los datos
+   consignados en la tabla del numeral 3.1, Atenciones y atendidos de los últimos 5 años
+   Ejemplo 1
+   Si en la cartera proyectada está todos los servicios médicos, el formulador deberá llenar el
+   número de atenciones de los últimos 5 años de cada uno de estos servicios especialidades.
+   Esto permitirá el cálculo de la demanda de servicios médicos en cada una de ellas.
+
+51 Del ES o del ES de referencia que tenga los servicios, o en su defecto tendrá que elaborarse por morbilidad de área de influencia que
+debe estar debidamente sustentado.
+
+   79
+
+--- página 80 ---
+ANEXO N° 02- SECCION H DIAGNOSTICO DE INFRAESTRUCTURA
+
+Esta evaluación deberá ser elabora mínimamente por un Arquitecto y un Ingeniero Civil (especialista en Estructura = opcional detalle), tendrá su firma
+y sello.
+
+   Nota: No Aplica (NA)
+
+   Fuente: FTE CSMC
+80
+
+--- página 81 ---
+El especialista realizará la evaluación del grado de seguridad considerando lo señalado en la descripción de cada uno de los 11 ítems. Una vez llenado
+el grado de seguridad, se deberá multiplica con el peso de la variable correspondiente 0.15 x 0.50= 0.08, esto dará el valor resultante y la sumatoria
+de los 11 valores resultantes se considera en los criterios de calidad.
+Consulta Externa
+
+Fuente: FTE CSMC
+   81
+
+--- página 82 ---
+Fuente: FTE CSMC
+
+La evaluación se dará en función al número de módulos y/o bloques que tenga la infraestructura, por lo que deberá anexar tantas tablas que requiere
+para la evaluación de calidad que sea necesarios.
+
+   82
+
+--- página 83 ---
+   ANEXO N° 03- PROGRAMA MEDICIO FUNCIONAL - PRECISIONES DE LAS
+   UPSS Y ACTIVIDADES
+
+Para dimensionar y evaluar el número de ambientes del PMF establecido en la FTE en la Sección
+E2.4.1 y Sección I”, se debe tener en cuenta lo siguiente:
+
+   1. El PMF es el instrumento técnico que, a partir del estudio de oferta y demanda por servicios
+   asistenciales, en una población determinada, señala el dimensionamiento funcional de
+   los servicios de salud expresado en Unidades Productoras de Servicios de Salud (UPSS)
+   de un establecimiento de salud.
+
+   2. Análisis de Red de servicios de salud en el marco de la RIS
+   3. FTE sección I que contenga la propuesta de cartera de servicios de salud expresada en el
+
+   PMF, conteniendo la demanda y el GDU de los ambientes.
+   4. El Programa Médico Funcional (PMF) de la FTE deberá ser desarrollado en función a la
+
+   Cartera de Servicios de Salud del Centro de Salud Mental Comunitaria acorde a la indicada en
+   por la Dirección General de Aseguramiento e Intercambio Prestacional-DGAIN en su Informe
+   N° D000380-2025-DGAIN-DIPOS-MINSA:
+   Cartera de Servicios de Salud Proyectada para los Centros de Salud Mental Comunitaria
+
+   83
+
+--- página 84 ---
+Fuente: FTE CSMC
+
+  5. El Horizonte de evaluación es de 13 años, por lo que la FT dividirá el número de atenciones
+   del último periodo del horizonte de evaluación entre la producción optimizada del ambiente, lo
+   cual nos da como resultado el grado de utilización (GDU) del servicio.
+
+  6. En la hoja de cálculo se ha considerado el uso de los ambientes en 2 turnos de atención (12
+   horas de funcionamiento), por lo cual los indicadores de producción óptima así lo reflejan. A
+   efectos de determinar la cantidad de ambientes se consideran las siguientes referencias
+   técnicas:
+   ✓ Si el GDU>0.25 y <0.50, podrá considerarse la funcionalidad del ambiente para la
+   prestación del servicio de salud.
+   ✓ Si el GDU=>0.50, se considera ambiente funcional o un ambiente.
+   ✓ Si el GDU=>1 se considera 1 ambientes.
+   ✓ Si el GDU=>1.50, se considera 2 ambientes
+
+   84
+
+--- página 85 ---
+ANEXO N° 04: SECCIÓN J-PROGRAMA DE RECURSOS HUMANOS EN SALUD
+
+Durante el registro de la FTE CSMC, una vez obtenida la demanda efectiva al último año del horizonte
+de evaluación (al año 13), esta automáticamente, en la “Sección J”, estimará la necesidad de recursos
+humanos en salud para el Centro de Salud Mental Comunitaria, como se muestra a continuación:
+
+Fuente: FTE CSMC
+
+La Unidad Formuladora, de acuerdo a la planilla de profesionales de la salud, técnicos, tecnólogos y
+personal administrativo del Centro de Salud Comunitaria, procederá a llenar completar el punto “J.2
+“Disponibilidad de RHUS por grupo ocupacional”, teniendo en
+
+Fuente: FTE CSMC
+   85
+
+--- página 86 ---
+Posterior al registro de la tabla de disponibilidad, automáticamente se estimará la brecha de recursos
+humanos en el punto “J3. Brecha de RHUS por grupo ocupacional:
+
+Fuente: FTE CSMC
+
+Basado en la necesidad y en la brecha de recursos humanos, la Unidad Formuladora debe plantear,
+en el punto “J4. Programación para el cierre de brecha de RHUS por grupo ocupacional”, la propuesta
+de cierre progresivo que se podría dar en el CSMC; esto a razón de que no es fácil ni rápido contratar
+a la diferencia profesionales estimados en la brecha, basado en la disponibilidad de profesionales en
+el mercado laboral, así como la velocidad de formación de profesionales de salud por parte de las
+universidades e institutos.
+
+Fuente: FTE CSMC
+
+Finalmente, la “Sección J” debe ser remitida a la Autoridad de Salud correspondiente, mediante informe
+de sustento por parte de la Unidad Formuladora, para su opinión técnica favorable sobre la información
+vertida del recurso humano en salud, la disponibilidad y la estrategia progresiva de cierre de la brecha
+de recurso humano.
+
+   86
+
+--- página 87 ---
+Por otro lado, en esta misma sección, en el punto J5, la UF registrará los costos de las remuneraciones
+de los profesionales de la salud y administrativos del CSMC. Los costos pueden ser obtenidos de
+acuerdo a las planillas de las oficinas de recursos humanos de la DIRESA/GERESA/DIRIS.
+
+   Fuente: FTE CSMC
+
+Posterior al registro de las remuneraciones, en el punto J6, automáticamente, se realizará la
+programación de los costos totales de las remuneraciones de todos los profesionales de salud y
+administrativo que se requiere en el CSMC.
+
+Fuente: FTE CSMC
+
+   87
+
+--- página 88 ---
+   ANEXO N° 05- PRECISIONES A LAS UPS
+
+Las UPS (unidades productoras de servicio deben ser optimizados según nivel de complejidad y organización de la RIS. El tamaño debe guardar consistencia
+con lo establecido en la norma y los ambientes que tiene el ES con rol puerta de entrada.
+
+   UNIDAD PRODUCTORA DE SERVICIOS (**)
+
+ UPS ADMINISTRACIÓN
+ UPS GESTIÓN DE LA INFORMACIÓN
+ UPS DE CASA DE FUERZA
+ UPS ALMACEN
+ UPS SALUD AMBIENTAL
+Precisiones para definir el dimensionamiento de las UPS de la aplicación de la NTS N° 113-MINSA/DGIEM-V01 y NTS N° 110-MINSA/DGIEM-V01.
+Precisiones remitidas por la Dirección General de Operaciones en Salud a través del Memorándum N°D001535-2024-DGOS-MINSA, Nota Informativa N°
+D001716-2024-DGOS-DIEM-MINSA e Informe N°D00027-2024-DGOS-DIEM-MGS-MINSA, ver lo marcado en el cuadro rojo.
+
+   88
+
+--- página 89 ---
+Unidades Productoras de Servicios de Salud   Primer Nivel  I-1   I-2   I-3   Precisiones a la aplicación de la Norma
+UPS
+   Si   -   -   Si
+   UPS Administración
+   Dirección   15.00   - (*)  - (*)  - (*)   * Según la demanda podrá fusionarse con la Sala de Espera de
+   Sala de Espera   3.00   Consulta Externa
+   Servicios Higiénicos Hombres
+   2.50   - (*)  - (*)  - (*)   * Según la demanda podrá fusionarse con los SS.HH públicos de
+   Servicios Higiénicos Mujeres  15.00   Consulta Externa
+   Jefatura / Dirección   10.00
+   Secretaría   15.00   - (*)  - (*)  - (*)   * Según la demanda podrá fusionarse con los SS.HH públicos de
+   Sala de Reuniones   Consulta Externa
+   Apoyo Administrativo
+   Pool Administrativo   -   -   Si (*) * Incluye área de reuniones
+   Oficina de Seguros
+   -   -   -
+   Apoyo técnico administrativo
+   -   -   -
+   Archivo (pool administrativo)
+   Ambientes complementarios   24.00   -   -   -
+   15.00
+   Servicios Higiénicos Personal Hombres   - (*)  - (*)  - (*)   * La actividad puede realizarse en el ambiente multifuncional del
+   8.00   Apoyo Técnico Administrativo
+   Servicios Higiénicos Personal Mujeres  10.00
+   * Ambiente multifuncional: Recursos humanos, Referencia y
+   Cuarto de Limpieza
+   -   -   Si (*)  Contrarreferencia, Vigilancia Epidemiológica, Seguros, Estadística
+   Depósito Temporal de Residuos Sólidos
+   -   -   -
+
+   3.00   - (*)  - (*)  - (*)   * Funcionalmente se consideran los ambientes de Consulta
+   Externa
+
+   2.50   - (*)  - (*)  - (*)   * Funcionalmente se consideran los ambientes de Consulta
+   Externa
+
+   4.00   - (*)  - (*)  - (*)   * Funcionalmente se consideran los ambientes de Consulta
+   Externa
+
+   4.00   - (*)  - (*)  - (*)   * Funcionalmente se consideran los ambientes de Consulta
+   Externa
+
+   89
+
+--- página 90 ---
+Unidades Productoras de Servicios de Salud   Primer Nivel  I-1   I-2   I-3   Precisiones a la aplicación de la Norma
+
+   UPS Gestión de la información   Si   Si   Si   Si
+   Unidad Básica I de Gestión de la Información
+   Estadística   8.00   *Considerar lo indicado en el numeral 6.2.6.3 Sistema de cableado
+   Sala de Equipos I   12.00
+   6.00   estructurado de la Norma.
+   Central de Comunicaciones I
+   8.00   - (*)   - (*)   - (*)   * La actividad puede realizarse en el ambiente de apoyo
+   Unidad Básica II de Gestión de la Información   6.60   administrativo
+   12.00
+   Estadística   9.00   -   -   -
+   9.00
+   Sala de Telecomunicaciones I   - (*)   - (*)   Opc.   * En EE.SS. I-1, I-2, el equipo de radiocomunicaciones puede
+   Sala de Equipos II   12.00   ubicarse en el ambiente de Jefatura
+   Central de Comunicaciones II   3.00
+   Centro de Cómputo I   6.60   *Considerar lo indicado en el numeral 6.2.6.3 Sistema de cableado
+   Unidad Intermedia I de Gestión de la Información   14.00   estructurado de la Norma.
+   Estadística   9.00
+   Cuarto de Ingreso de Servicios I   9.00   - (*)   - (*)   - (*)   * La actividad puede realizarse en el ambiente de apoyo
+   Sala de Telecomunicaciones II   12.00   administrativo
+   Sala de Equipos III   12.00
+   Central de Vigilancia y Seguridad I   -   -   -
+   Central de Comunicaciones II
+   Centro de Cómputo II   -   -   -
+   Soporte Informático
+   UPS Servicios generales   -   -   -
+   Estar de Choferes (incl. SH)
+   -   -   -
+   1/2 SSHH incluido
+   Depósito para Ambulancia Acuática de transporte asistencial básico   *Considerar lo indicado en el numeral 6.2.6.3 Sistema de cableado
+   Depósito para Ambulancia Acuática de transporte asistencial medicalizado   estructurado de la Norma.
+   Estar de Choferes (incl. SH)
+   1/2 SSHH incluido   -   -   -
+   UPS Casa de fuerza
+   -   -   -
+
+   -   -   -
+
+   -   -   -
+
+   -   -   -
+
+   -   -   -
+
+   -   -   -
+
+   -   -   -
+
+   15.00   -   -   -   * Opcional, de ser necesario, si cuenta con la unidad.
+   2.50   -   -   -   * Opcional, de ser necesario, si cuenta con la unidad.
+   15.00   Opc. (*)  Opc. (*)  Opc. (*)
+   15.00   Opc. (*)  Opc. (*)  Opc. (*)
+   15.00   -   -   -
+   2.50   -   -   -
+   Si   Si   Si
+   Si
+
+   90
+
+--- página 91 ---
+Unidades Productoras de Servicios de Salud   Primer Nivel   I-1   I-2   I-3   Precisiones a la aplicación de la Norma
+   Tablero General de Baja Tensión (cuarto técnico general)   15.00   Si (*)  Si (*)  Si (*)
+   4.00   - (*)   - (*)   * De contar con suministro en media tensión, corresponde su
+   Cuarto Técnico (complementario)   20.00   - (*)   implementación en conjunto con la subestación eléctrica.
+   -
+   Subestación eléctrica   18.00   Si (*)   - (*)   * Considerar lo establecido en el numeral 6.2.4.3 Cuarto Técnico,
+   Si (*)   - (*)   Tabla 5
+   Grupo Electrógeno para Sub-Estación Eléctrica
+   Si (**)  *Siempre y cuando la factibilidad de suministro eléctrico sea en
+   Tanque de Petróleo (1) (soterrado)   media tensión
+   Sistema de Tratamiento de Agua (2)   * En EE.SS. I-1 corresponde la implementación de un grupo
+   Sistema de Abastecimiento de Agua (2)   electrógeno (generador eléctrico) Portátil como sistema alternativo,
+   Sistema Contraincendios (2) (agua contraincendios)   que puede estar ubicado en el ambiente de cuarto técnico.
+   SSHH Personal
+   10.00   -   -   Si   * Si el suministro público no está disponible
+   Central de aire comprimido medicinal   Calc.   Si (*)  Si (*)  Si (*)   * Si el suministro público no está disponible
+   Central de vacío   Calc.   Si (*)  Si (*)  Si (*)
+   UPS Almacén   * Corresponde implementar lo señalado en la Tabla 4 del numeral
+   Almacén General   Calc.   -   -   -   6.2.3 Del diseño de las instalaciones sanitarias
+   Área de Recepción y Despacho
+   Jefatura de Unidad / Encargatura   2.50   -   -   -
+   Almacén de Medicamentos   6.00   -   -   -
+   Almacén de Materiales de Escritorio   8.00   -   -   -
+   Almacén de Materiales de Limpieza   -   SI   Si
+   Depósito para Equipos y/o Mobiliario de Baja   Si   -   12.00   20.00
+   Por categoría   -   -   -
+   UPS Talleres de mantenimiento   -   -   -
+   8.00   -   -   -
+   Categoría I-3   10.00   -   -   -
+   Taller de Mantenimiento   12.00   -   -   -
+   8.00   -   -   -
+   Categoría I-4   3.00
+   Encargatura de Mantenimiento   10.00   - (*)
+   Taller de Equipos Biomédicos y Electromecánicos
+   - (*)   - (*)   - (*)   * El mantenimiento se encuentra a cargo de la Unidad Ejecutora
+   que cuenta con sus propios ambientes
+
+   10.00   -   -   -
+
+   9.00   -   -   -
+   12.00
+   -   -   -
+
+   91
+
+--- página 92 ---
+Unidades Productoras de Servicios de Salud   Primer Nivel  I-1   I-2   I-3  Precisiones a la aplicación de la Norma
+   Taller de Mantenimiento y Pintura
+   Depósito de Materiales   12.00   -   -   -
+   Depósito de Jardinería
+   Servicios Higiénicos y Vestidores para Personal (1)   6.00   -   -   -
+   Servicios Higiénicos y Vestidores Hombres (opc)
+   Servicios Higiénicos y Vestidores Mujeres (opc)  3.00   -   -   -
+
+   UPS Salud ambiental   6.00   -   -   -
+
+   Categoría I-1 y I-2   4.50   -   -   -
+   Acopio de Residuos Sólidos
+   4.50   -   -   -
+   Categoría I-3
+   Clasificación   Conforme a la NTS N°114-MINSA-2018-DIGESA, Gestión Integral
+   Acopio de Residuos Sólidos
+   Si   Si   Si   Si   y Manejo de Residuos Sólidos en Establecimiento de salud,
+   Categoría I-4   servicios médicos de apoyo y Centros de investigación, aprobada
+   Oficina de Saneamiento Ambiental
+   Oficina de Salud Ocupacional   con R.M. N°1295-2018-MINSA, de fecha 11.12.2018
+   Manejo de residuos sólidos
+   Clasificación   4.00   Si   Si   -
+   Acopio de Residuos Sólidos
+   Lavado de Coches   4.00   -   -   Si
+   Área de Limpieza
+   Servicios Higiénicos de Personal (Inc. ducha)   6.00   -   -   Si
+
+   UPS Servicios Complementarios   12.00   -   -   -
+   UPS Sala de uso múltiple   12.00
+   Sala de uso múltiple (1.20 m2/pers.)   -   -   -
+   Depósito
+   8.00   -   -   -
+   UPS Residencia de personal   15.00
+   8.00   -   -   -
+   Sala de Estar   8.00
+   3.50   -   -   -
+   SSHH Visitante
+   -   -   -
+   Comedor / Cocina
+   -   -   -
+
+   Si   -   -   -
+   72.00
+   12.00   -   -   -
+
+   Si   -   -   -
+   12.50
+   2.50   Opc. (*) Opc. (*) Opc. (*) * Opcional para establecimientos en zona rural
+   15.00
+   -   -   Si
+
+   - (*)   - (*)   - (*) * No corresponde, ya que cada habitación cuenta con SS.HH.
+
+   Si (*)  Si (*)  Si   * En EE.SS. I-1 y I-2, Incluye un área de estar
+
+   92
+
+--- página 93 ---
+Unidades Productoras de Servicios de Salud   Primer Nivel   I-1   I-2   I-3  Precisiones a la aplicación de la Norma
+   Habitación Hombres – 2 camas (Incl. SH con ducha)   15.00   Si (*)  Si (*)
+   Habitación Mujeres – 2 camas (Incl. SH con ducha)   15.00   Si   * Para el I-1 y I-2, puede ser una habitación individual o
+   -   -   habitaciones diferenciadas según la necesidad
+
+   Si
+
+   93
+
+--- página 94 ---
+ANEXO N° 06- PROGRAMA DE EQUIPAMIENTO DEL PROYECTO
+
+Se presenta un modelo de PE la misma que debe estar en función al PMF aprobado y PA
+
+   PROGRAMA DE EQUIPAMIENTO DEL PROYECTO
+
+LISTADO DE EQUIPOS POR UNIDAD PRODUCTORA DE SERVICIOS DE SALUD Y AMBIENTES DEL EE.SS ………… (ESCRIBIR
+   NOMBRE DEL ESTABLECIMIENTO DE SALUD), PROYECTO …. (ESCRIBIR NOMBRE DEL PROYECTO)
+
+UPSS:   DENOMINACIÓN DEL EQUIPO   CANTIDAD   AREA m2:   BRECHA   TIPO   PROVEE (**)
+AMBIENTE:   NECESARIA -   (*)   EQ/OC
+   PROYECTO   CANTIDAD
+   CLAVE   EXISTENTE
+
+   SUBTOTALES  (**): EQ: EQUIPADOR
+   (*): B: EQUIPO BIOMEDICO   OC: OBRA CIVIL
+
+   C: EQUIPO COMPLEMENTARIO
+   I: INSTRUMENTAL QUIRÚRGICO
+   INF: EQUIPO INFORMATICO
+   E: EQUIPO ELECTROMECANICO
+   MC: MOBILIARIO CLINICO
+   MA: MOBILIARIO ADMINISTRATIVO
+   V: VEHÍCULOS
+
+El consolidado debe ser presentado:
+
+LISTADO CONSOLIDADO DE EQUIPAMIENTO POR GRUPO GENERICO DEL PROYECTO…(ESCRIBIR NOMBRE DEL
+   PROYECTO)
+
+CLAVE   DENOMINACION DEL EQUIPO   TIPO   CANTIDAD
+   (*)   (BRECHA)
+   EQUIPO BIOMEDICO
+   EQUIPO COMPLEMENTARIO
+   INSTRUMENTAL
+   EQUIPO INFORMATICO
+   EQUIPO ELECTROMECANICO
+   MOBILIARIO CLINICO
+   MOBILIARIO ADMINISTRATIVO
+   VEHÍCULOS
+
+   SUB TOTALES
+
+   94
+
+--- página 95 ---
+ ANEXO N° 07- SANEAMIENTO FÍSICO LEGAL O DOCUMENTO DE ARREGLO
+   INSTITUCIONAL Y LIBRE DISPONIBILIDAD DEL PREDIO
+
+El responsable de la Unidad Formuladora y Unidad Ejecutora de Inversiones antes de iniciar la
+formulación y/o ejecución deberá verificar lo establecido en el numeral 24.9 y 32.152 de la de la
+Directiva N° 001-2019-EF/63.01153 Directiva General del Sistema Nacional de Programación
+Multianual y Gestión de Inversiones Metodología General de Inversión Pública, y para el caso del
+sector salud deberá verificarse la libre disponibilidad del predio a intervenir con PI:
+
+▪ Libre disponibilidad
+   Se debe verificar que el predio tenga libre disponibilidad, este vacío para realizar la
+   intervención
+
+▪ Publicidad registral
+   Partida Registral del Predio o Inmueble que acredite el Saneamiento Físico Legal (SFL)
+   (actualizado no menor de 3 meses)
+
+   Evidencie la titularidad de dominio a favor de Entidad, que conforman el Sistema Nacional de
+   Bienes Estatales, (MINSA, GR, GL) o la Gestión de predios estatales: actos de adquisición,
+   administración, disposición y registro de los predios estatales, para ser destinado a ES
+   principal o área de contingencia.
+
+▪ Documento de arreglo institucional (AI). - Es un documento público o privado con
+   fecha cierta, objeto física y jurídicamente posible, identificable, se acredite la
+   capacidad legal de las partes involucradas.
+
+   En caso no se cuente con el SFL, es indispensable realizar los Arreglos Institucionales (AI)
+   correspondientes, donde se establezca específicamente que el terreno será destinado para
+   el establecimiento de salud objeto del PI, así como el área, plazo y condiciones de dicho
+   arreglo. Los AI se pueden acreditar con al menos uno de los siguientes documentos:
+
+   o Escritura Pública, minuta o contrato de transferencia de dominio o actos de
+   administración, con fecha cierta.
+
+   o Convenio donde se detalle la ubicación y características del predio (legalidad del acto
+   y legitimidad de las partes).
+
+   o Resolución Administrativa que disponga la transferencia a favor de la entidad (MINSA,
+   GR., GL) o Afectación en Uso/Cesión en Uso (con plazo indeterminado o determinado
+   (25 años) y a título gratuito) a favor de la Autoridad de Salud Regional.
+
+   o Acuerdo de Concejo Municipal o Regional que disponga la Afectación en Uso o Cesión
+   en Uso a la ASR o de transferencia de dominio a favor de la Entidad, según
+   corresponda.
+
+   o En el caso de que el terreno sea propiedad de una Comunidad Campesina o Nativa:
+   documento de la cesión en uso, especificando el área independizada, gratuidad del
+   mismo y el tiempo de la cesión de preferencia plazo indeterminado, sustentado por
+   acuerdo de Asamblea General, la minuta protocolizada en Notario Público para el
+   debido registro en Registro de Predios.
+
+   Excepcionalmente, se considera libre disponibilidad física del predio se acredite con uno de
+   los siguientes documentos
+
+   ▪ Constancias o certificados que acrediten la posesión del establecimiento de salud
+   preexistente, área física y sin ocupantes precarios en su totalidad, ni judicializado,
+
+   ▪ Constancia de posesión u otros documentos que acrediten la prexistencia de
+   funcionamiento de E.S (antes de deslinde y titulación de CC o CN (pacifica, pública,
+
+52 Verificar que se cuenta con el saneamiento físico legal, los arreglos institucionales o la disponibilidad física del predio o terreno,
+según corresponda.
+53 Y sus modificaciones
+
+   95
+
+--- página 96 ---
+   continua) o en predios estatales, a nombre o de la entidad. (Art. 244 D.S.008- 2021-
+   Vivienda: “244.1)
+   ▪ Resolución de creación del ES u otro documento fehaciente que determine la
+   preexistencia del servicio público de salud antes de la titulación o deslinde de las
+   superficies que se encuentran inscritas en el Registro de Predios a nombre de
+   comunidades campesinas (CC) y nativas (CN) (Art. 244 D.S.008-2021- Vivienda:
+   “244.1 La identificación y delimitación de predios o inmuebles estatales de dominio
+   público, preexistentes a la titulación o deslinde de las superficies que se encuentran
+   inscritas en el Registro de Predios a nombre de comunidades campesinas y nativas,
+   comprende los predios o inmuebles destinados al uso público y los que sirven de
+   soporte para la prestación de servicios públicos, bienes que por mandato de ley nunca
+   salieron del ámbito de la propiedad estatal”)
+   Nota:
+   La entidad titular o administrador del predio o inmueble, en coordinación con la DIRESA/
+   GERESA y UF o UEI, que presente el Arreglo Institucional, debe adjuntar el Informe Técnico
+   Legal (ITL) del predio que contenga la propuesta para alcanzar el SFL, estableciendo hitos y
+   plazos54; además el titular de la entidad o administrador del predio o inmueble deberá elaborar
+   y suscribir una declaración jurada teniendo como referencia los hitos y plazos establecidos
+   en el ITL.
+
+54 Considerando como Plazo máximo de 180 días calendarios
+   96
+
+--- página 97 ---
+   ANEXO N 08 -SECCION K
+
+El análisis se deberá elaborar en función al Informe Técnico Legal (ITL) de ubicación del Terreno, cumplimiento del numeral 6.1 de la NTS 113-
+MINSA/DGIEM y sus modificaciones aprobadas R.M. N°637-2024/MINSA, parte de la información del ITL deberá ser llenado en la Sección J, de
+acuerdo con el detalle siguiente:
+K1 Terreno donde se realizará la intervención: esta sección viene predeterminada de la sección A, lo único que tiene que registrar el formulador
+cuando es nuevo terreno son los Principales argumentos que impidan intervenir en el mismo terreno.
+
+Fuente: FTE CSMC
+
+K2 Tenencia legal del terreno donde se ejecutaría el PI
+El formulador debe senalar si existe libre disponibilidad de predio, que es un requisito indispensable, la informacion de la partida registral o arreglo
+institucional ya viene predeterminada de la seccion A, cuando hablamos de arreglo institucional debe considerarse cuales son los pasos a seguir ,
+cronograma nombre del responsable del lograr el saneamiento físico legal del predio.
+
+Fuente: FTE CSMC
+
+   97
+
+--- página 98 ---
+K3 Características Básicas del Terreno
+   El formulador debe colocar el dimensionamiento y su perímetro concordante al levantamiento topográfico.
+
+Fuente: FTE CSMC
+
+K4 Disponibilidad de Servicios Públicos Esenciales
+   El formulador debe verificar que se tenga los servicios públicos esenciales.
+
+Fuente: FTE CSMC
+
+   En caso de que no se cuente, deberá describir la alternativa técnica factible que garantice la prestación del servicio. o si una entidad está
+   desarrollando el proyecto debe adjuntar el cronograma y responsable, cabe precisar que dicha implementación debe darse antes del inicio de fase
+   de ejecución del proyecto.
+   Asimismo, el responsable de la Unidad Formuladora deberá adjuntar en notas de formulación las memorias descriptivas de las soluciones
+   planteadas en el Proyecto de Inversión.
+
+   98
+
+--- página 99 ---
+K5 Localización y accesibilidad: El formulador debe verificar la información solicitada
+
+   Fuente: FTE CSMC
+
+   99
+
+--- página 100 ---
+K6 Vulnerabilidad Terreno: El formulador debe verificar la información solicitada
+
+   * Intensidad, magnitud, frecuencia, periodo de recurrencia, área de impacto, entre otros. Los parámetros
+   para caracterizar los peligros se pueden consultar en CENEPRED 2019.
+
+   ** Considerar la influencia de las manifestaciones del cambio climático en las características de los peligros,
+
+   100
+
+--- página 101 ---
+   o de los procesos de uso y ocupación del territorio que pueden generar peligros socio naturales
+
+K7 Otras Variables del terreno: El formulador debe verificar la información solicitada
+
+Fuente: FTE CSMC
+   101
+
+--- página 102 ---
+K8. Mapa de peligros del territorio por el o los eventos potencialmente predominantes: El formulador colocar el mapa correspondiente
+
+   102
+
+--- página 103 ---
+   ANEXO N°9 -ESTRUCTURA INFORME EVAR
+
+   INFORME PRELIMINAR DE EVALUACIÓN DE RIESGOS ORIGINADOS POR
+
+  FENOMENOS NATURALES PARA TERRENOS DE ESTABLECIMIENTOS DE
+
+   SALUD
+
+I. INTRODUCCIÓN
+II. CAPITULO I: ASPECTOS GENERALES
+
+   1.1. FINALIDAD
+   1.2. OBJETIVOS
+
+   1.2.1. General
+   1.2.2. Específicos
+   1.3. MARCO NORMATIVO
+
+III. CAPITULO II: CARACTERITICAS GENERALES DEL AREA DE ESTUDIO
+
+   2.1. Ubicación geográfica
+   2.2. Antecedente de eventos
+   2.3. Características del área de Estudio
+
+   2.3.1. Sociales
+   Población
+   Vivienda
+   Abastecimiento de Agua
+   Servicios Higiénicos
+   Tipo de Alumbrado
+   Educación
+   Salud
+
+   2.3.2. Económicas
+   2.3.3. Físicas y Medio ambientales
+
+   Geología
+   Geomorfológicas
+   Pendientes
+   Topografía
+   Hidrología
+   Condiciones Climatológicas
+   2.4. Infraestructura
+   2.5. Servicios básicos
+   2.6. Accesibilidad
+
+IV. CAPITULO III: ESTIMACIÓN DEL PELIGRO
+
+   3.1. Identificación del peligro
+   3.2. Mapa del Peligro
+   3.3. Caracterización del Peligro identificado
+
+   Factores Condicionantes
+   Factores Desencadenantes
+   3.4. Estimación Preliminar del Nivel del Peligro
+V.- CAPITULO IV: ELEMENTOS EXPUESTOS
+   4.1. Delimitación de Elementos expuestos
+VI.- CAPITULO V: ESTIMACION PRELIMINAR DE VULNERABILIDAD
+   5.1 Metodología para el análisis de la vulnerabilidad
+   5.2 Niveles de vulnerabilidad
+   5.3 Estratificación de la vulnerabilidad
+   5.4 Vulnerabilidad de los elementos expuestos
+   5.5 Mapa de vulnerabilidad
+   5.2. Estimación Preliminar de Nivel de Vulnerabilidad
+V.- CAPITULO VI: NIVEL PRELIMINAR DEL RIESGO
+   6.1. Metodología para el Cálculo del Riesgo
+   6.2. Niveles del riesgo
+   6.3. Estratificación del nivel del riesgo
+   6.4. Mapa de riesgos
+   6.5. Matriz de riesgos
+   6. 6 Control del riesgo
+   6.7. Estimación Preliminar del Nivel de Riesgo
+
+   103
+
+--- página 104 ---
+VI.- CAPITULO VII: CONCLUSIONES
+   7.1. Conclusiones
+
+VII.- CAPITUTLO VIII: RECOMENDACIONES
+   8.1. Recomendaciones
+
+VIII.- BIBLIOGRAFIA Y ANEXOS
+   9.1. Bibliografía
+   9.2. Fotos
+
+   104
+

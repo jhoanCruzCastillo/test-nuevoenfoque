@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SALUD MENTAL COMUNITARIA (no es un documento oficial)
+
+Caso: CSMC Moyobamba (selva)
+Plantilla: fte-salud-mental. Lo genera generar_casos.py con los datos de caso_moyobamba.py.
+
+Qué prueba: selva, cronograma de 15 meses que la ficha debe juntar en 5 trimestres, un destino de referencia proyectada, terreno sin partida registral, foto con cuadros, expediente con pocos datos.
+Conflictos: meses de ejecución de la alternativa 1 (01: 7; 08: 8).
+Sin dato: fechas y cronograma de la alternativa 2, riesgos de la alternativa 2, riesgos para la sostenibilidad, supervisión de contingencia, sostenibilidad de la alternativa 2.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-salud-mental/caso-moyobamba

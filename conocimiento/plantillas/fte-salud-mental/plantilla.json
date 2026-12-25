@@ -1,0 +1,797 @@
+{
+  "id": "fte-salud-mental",
+  "nombre": "Ficha Técnica Estándar para la formulación de proyectos de inversión de Centros de Salud Mental Comunitaria",
+  "nombreCorto": "FTE Salud mental (CSMC)",
+  "sector": "Salud",
+  "emisor": "MINSA – OPMI",
+  "marco": "Informe N° D000011-2026-OGPPM-OPMI-MINSA y Oficio N° 0005-2026-EF/63.03",
+  "descripcion": "Ficha Técnica Estándar para proyectos de mejoramiento, ampliación y/o recuperación de Centros de Salud Mental Comunitaria (CSMC) del MINSA, de hasta 10 millones de soles.",
+  "hojaPrincipal": "FTE Sección B-F",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "Sección A",
+      "FTE Sección B-F",
+      "Alt 2",
+      "Sección G",
+      "Sección H",
+      "Sección J",
+      "Sección K"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "csmc-formato-fte",
+    "csmc-instructivo-fte",
+    "csmc-aprobacion-fte",
+    "csmc-sustento-fte",
+    "salud-reglamento-ris",
+    "guia-ex-ante",
+    "lineamientos-pred",
+    "anexo02-clasificador",
+    "anexo11-parametros",
+    "precios-sociales",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "la Ficha Técnica Estándar (FTE) del MINSA para proyectos de inversión en Centros de Salud Mental Comunitaria (CSMC), en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita la sección o numeral del instructivo de donde sale cada indicación (por ejemplo: \"Instructivo, E1.1.3.4\" o \"Anexo N° 01 – Sección G\").",
+      "La ficha tiene varias hojas: Sección A (análisis previo), FTE Sección B-F (la ficha y la alternativa 1), Alt 2 (alternativa 2), Sección G (red de salud, población, referencias, cartera y atenciones), Sección H (diagnóstico de infraestructura), Sección I (programa médico funcional), Sección J (recursos humanos) y Sección K (terreno). Di siempre en qué hoja está lo que explicas.",
+      "El nombre, la categoría y la ubicación de cada establecimiento salen solos de su código RENIPRESS (8 dígitos, con ceros) y del ubigeo; la demanda sale de la población de los establecimientos que refieren al CSMC (Sección G). El CSMC no tiene población asignada.",
+      "Esta ficha no sirve para CREAR un CSMC (corresponde un perfil) ni para inversiones de más de 10 millones de soles. El horizonte es de 13 años, contando la ejecución (1, 2 o 3 años).",
+      "El instructivo cita normas que pueden haber cambiado: el Reglamento del D. Leg. 1252 vigente es el D.S. N° 140-2026-EF (antes D.S. 284-2018-EF); la NTS 113-MINSA/DGIEM tiene modificaciones posteriores (R.M. 637-2024/MINSA). Avísalo cuando sea pertinente.",
+      "El Programa Médico Funcional debe estar aprobado por la DIRESA, GERESA o DIRIS antes de declarar la viabilidad."
+    ]
+  },
+  "llenado": {
+    "primero": [
+      "C71",
+      "G!C19",
+      "G!C24",
+      "G!C25",
+      "G!C26",
+      "G!C27",
+      "G!C28",
+      "G!F9",
+      "G!F10",
+      "G!F11",
+      "G!F12",
+      "G!F13",
+      "G!F14",
+      "G!F15"
+    ],
+    "bloques": [
+      "E1.1.1",
+      "E1.1.2",
+      "E1.1.3.1",
+      "E1.1.3.2",
+      "E1.1.3.3",
+      "E1.1.3.4",
+      "E1.1.4.2",
+      "E1.2",
+      "E1.3",
+      "E2.1",
+      "E2.4.1",
+      "E2.4.2",
+      "E2.4.3",
+      "E2.4.4.2",
+      "E2.4.4.3",
+      "E2.4.4.5",
+      "E3",
+      "G1.1",
+      "G1.2",
+      "G1.3",
+      "G2.1",
+      "G2.2",
+      "G2.3",
+      "G2.4",
+      "G2.5",
+      "G3.1",
+      "H1",
+      "H2",
+      "J2",
+      "J4",
+      "J5",
+      "K6",
+      "K7",
+      "Alt2 E2.4.3",
+      "Alt2 E2.4.4.2",
+      "Alt2 E2.4.4.3"
+    ],
+    "pistas": {
+      "A": "análisis previo: alcance de la intervención, duplicidad con otras inversiones, tenencia legal del terreno, criterios de localización y zonificación",
+      "B": "naturaleza de la intervención (mejoramiento, ampliación, recuperación) y nombre del proyecto",
+      "C2": "espacio geográfico de la unidad productora (local, distrital, provincial)",
+      "D1": "OPMI: sector, pliego, nombre y responsable",
+      "D2": "Unidad Formuladora: sector, pliego, nombre, responsable de la UF y de la formulación",
+      "D3": "Unidad Ejecutora de Inversiones (UEI): sector, pliego, nombre y responsable",
+      "E1.1.1": "localidad y coordenadas (latitud, longitud) del CSMC y de los establecimientos que le refieren; región natural y zona",
+      "E1.1.2": "tasa de crecimiento poblacional",
+      "E1.1.3.1": "código RENIPRESS y localidad del Centro de Salud Mental Comunitaria",
+      "E1.1.3.2": "producción del CSMC en los últimos cinco años: consulta externa, rehabilitación psicosocial, urgencias, toma de muestras, farmacia, esterilización, salud familiar",
+      "E1.1.3.3": "estado actual de cada UPSS: ambientes, equipos y personal, en buen, regular o mal estado",
+      "E1.1.3.4": "oferta sin proyecto por servicio: personal (H1, H5), ambientes (I1, I4), equipos (E1, E4), atenciones al año y factor limitante",
+      "E1.1.4.2": "matriz de involucrados: agentes, posición, problemas, intereses y contribución",
+      "E1.2": "problema central",
+      "E1.3": "objetivo central, indicador con línea base y meta; acciones y descripción de las alternativas de solución",
+      "E2.1": "meses de contratación, expediente técnico, obra, liquidación y años de funcionamiento, por alternativa",
+      "E2.4.1": "alternativa 1: ambientes con proyecto (programa médico funcional), terreno, sistema constructivo, tecnología e impactos ambientales",
+      "E2.4.2": "alternativa 1: riesgos de la ejecución y medidas de mitigación",
+      "E2.4.3": "alternativa 1: metas físicas, ambientes, áreas en m2 y cantidad de equipos y mobiliario",
+      "E2.4.4.2": "alternativa 1: costos de inversión por rubro a precios de mercado y sociales, con fechas del expediente técnico y de la ejecución",
+      "E2.4.4.3": "alternativa 1: cronograma de ejecución, fecha de inicio, tipo y número de periodos, avance físico y montos por periodo",
+      "E2.4.4.5": "costos actuales de operación y mantenimiento, sin proyecto",
+      "E3": "beneficios sociales, sostenibilidad, documento de compromiso, índice de cobertura, riesgos, modalidad de ejecución, fuente de financiamiento",
+      "F1": "conclusión: viable o no viable",
+      "F2": "argumentos que sustentan la conclusión",
+      "F3": "documentos que se adjuntan y fecha de culminación de la formulación",
+      "G1.1": "Red Integrada de Salud (RIS): situación, documento, zona sanitaria y sectores sanitarios con su distrito",
+      "G1.2": "código RENIPRESS del CSMC",
+      "G1.3": "establecimientos que refieren pacientes al CSMC y su población asignada por edades",
+      "G2.1": "referencias actuales: destinos, orígenes, tiempo, distancia, UPSS, vías de acceso, comunicación, traslado; principales causas de referencia",
+      "G2.2": "referencias proyectadas con el proyecto",
+      "G2.3": "cartera de servicios actual de cada establecimiento (marcas con X)",
+      "G2.4": "otros centros de salud mental comunitaria cercanos",
+      "G2.5": "principales causas de morbilidad y casos",
+      "G3.1": "atenciones de psiquiatría y de medicina familiar en los últimos cinco años",
+      "H1": "ambientes actuales del CSMC: exclusivo o funcional, cantidad y m2",
+      "H2": "grado de seguridad de la infraestructura por servicio y criterio (bajo, medio, alto)",
+      "J2": "personal actual del CSMC por profesión",
+      "J4": "personal con proyecto por año (cierre de brecha)",
+      "J5": "costo mensual por profesión",
+      "K": "terreno elegido: descripción, partida registral, saneamiento, área, linderos, servicios públicos, zonificación, accesibilidad",
+      "K6": "peligros del terreno: existencia, nivel, antecedentes, características y medidas",
+      "K7": "condiciones del terreno: ubicación, topografía, accesos, cercanía a focos de contaminación, tipo de suelo",
+      "ALT2": "alternativa 2: terreno, sistema constructivo, tecnología, impactos ambientales, riesgos y sostenibilidad",
+      "Alt2 E2.4.3": "alternativa 2: metas físicas",
+      "Alt2 E2.4.4.2": "alternativa 2: costos de inversión y fechas",
+      "Alt2 E2.4.4.3": "alternativa 2: cronograma de ejecución"
+    },
+    "notas": {
+      "I5": "La naturaleza de la intervención que da el nombre del proyecto. Si el nombre dice «mejoramiento y ampliación», va esa opción.",
+      "C71": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del Centro de Salud Mental Comunitaria del proyecto: la ficha llena sola el nombre, la categoría y la ubicación.",
+      "AE62": "La tasa anual de crecimiento poblacional, con su signo de porcentaje.",
+      "D119": "El factor que limita la oferta actual (recursos humanos, infraestructura o equipamiento), tal como lo concluye el documento.",
+      "D173": "La frase del problema central. Sus causas y efectos ya vienen escritos en el formato.",
+      "K186": "Solo el número de la línea base (sin la unidad ni el año).",
+      "M186": "Solo el número de la meta al final del proyecto (sin la unidad ni el año).",
+      "N228": "Años de la fase de funcionamiento de la alternativa 1, con la palabra «años». Ejecución y funcionamiento suman 13 años.",
+      "S228": "Años de la fase de funcionamiento de la alternativa 2, con la palabra «años».",
+      "I572": "Lo que gasta HOY el CSMC al año en remuneraciones, a precios de mercado. No es el costo con proyecto.",
+      "I573": "Lo que gasta HOY el CSMC al año en servicios (luz, agua, internet, limpieza, vigilancia), a precios de mercado.",
+      "I574": "Lo que gasta HOY el CSMC al año en insumos, a precios de mercado.",
+      "I575": "Otros gastos de operación de HOY al año, a precios de mercado.",
+      "S635": "El índice de cobertura que declara el documento, en porcentaje. No es el índice de costo efectividad.",
+      "T633": "El documento con que la entidad se compromete a pagar la operación y el mantenimiento: su nombre, número y fecha.",
+      "C676": "El texto completo de los argumentos que sustentan la viabilidad (o la no viabilidad), del apartado de conclusiones.",
+      "O707": "Fecha en que culmina la formulación, dd/mm/aaaa. Si está en palabras, conviértela.",
+      "G!C19": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del CSMC del proyecto.",
+      "G!D9": "Nombre del establecimiento de 24 horas con rol de zona sanitaria.",
+      "G!D10": "Los sectores sanitarios que atiende el CSMC (sus números o nombres), juntos.",
+      "G!F9": "Distrito donde está la zona sanitaria. Escribe los nombres, «distrito, provincia, departamento»: el programa pone el código del INEI.",
+      "G!E8": "Nombre, número y fecha del documento que sustenta la RIS (resolución, oficio, acta).",
+      "K!D5": "El terreno de la alternativa SELECCIONADA.",
+      "K!E14": "Solo el número de la partida registral.",
+      "K!F14": "La oficina registral y el titular de la partida.",
+      "K!E15": "El documento (convenio, acta, cesión) con su número y fecha, si el terreno está en arreglo institucional.",
+      "K!B17": "Los pasos que faltan para el saneamiento físico legal, con su plazo y responsable. No va aquí el número de la partida.",
+      "K!E23": "Solo el número del área en m2. El perímetro va aparte.",
+      "K210": "La frase que presenta la alternativa 1 en el apartado de alternativas de solución: qué se construye y qué se adquiere. No la armes con los datos del terreno, del sistema constructivo o de los costos: esos tienen sus propias celdas.",
+      "T210": "La frase que presenta la alternativa 2 en el apartado de alternativas de solución: qué se construye y qué se adquiere. No la armes con los datos del terreno, del sistema constructivo o de los costos: esos tienen sus propias celdas.",
+      "D421": "Descripción del terreno de la alternativa 1 (forma, suelo, pendiente), del apartado técnico. La ubicación y el motivo de haberlo elegido van en K1.",
+      "ALT2!D8": "Descripción del terreno de la alternativa 2 (forma, suelo, pendiente), del apartado técnico. No es la descripción de la alternativa.",
+      "A!I18": "La zonificación que da el apartado del análisis previo. No la deduzcas de las condiciones del terreno (K5).",
+      "D432": "Solo la tecnología de la alternativa 1: estructura, muros, techos, instalaciones. No es la descripción de la alternativa.",
+      "ALT2!D19": "Solo la tecnología de la alternativa 2: estructura, muros, techos, instalaciones. No es la descripción de la alternativa.",
+      "I524": "La unidad de las columnas del CRONOGRAMA de la alternativa 1 (meses o trimestres). Los meses de cada actividad del horizonte (E2.1) no son esto.",
+      "I525": "Cuántos periodos tiene el CRONOGRAMA de la alternativa 1. No es la duración de una actividad del horizonte (E2.1).",
+      "ALT2!I111": "La unidad de las columnas del CRONOGRAMA de la alternativa 2 (meses o trimestres). Los meses de cada actividad del horizonte (E2.1) no son esto.",
+      "ALT2!I112": "Cuántos periodos tiene el CRONOGRAMA de la alternativa 2. No es la duración de una actividad del horizonte (E2.1).",
+      "K!B8": "Dónde está el terreno elegido, cómo es y por qué se eligió, del apartado del terreno seleccionado. No es la descripción técnica de cada alternativa ni el texto de un acuerdo o partida.",
+      "K!E13": "X solo si el documento dice que el terreno SÍ tiene libre disponibilidad. Si dice «todavía no» o «no tiene», la casilla queda vacía.",
+      "G!C24": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del establecimiento n.° 1 que refiere pacientes al CSMC (no es el CSMC), en el orden del documento.",
+      "G!C25": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del establecimiento n.° 2 que refiere pacientes al CSMC (no es el CSMC), en el orden del documento.",
+      "G!C26": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del establecimiento n.° 3 que refiere pacientes al CSMC (no es el CSMC), en el orden del documento.",
+      "G!C27": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del establecimiento n.° 4 que refiere pacientes al CSMC (no es el CSMC), en el orden del documento.",
+      "G!C28": "Código RENIPRESS de 8 dígitos, con sus ceros a la izquierda. El del establecimiento n.° 5 que refiere pacientes al CSMC (no es el CSMC), en el orden del documento.",
+      "G!F10": "Distrito del sector sanitario o de los sectores que atiende el CSMC. Escribe los nombres, «distrito, provincia, departamento».",
+      "G!F11": "Otro distrito del ámbito, solo si hay más de uno (no repitas el anterior). Escribe los nombres, «distrito, provincia, departamento».",
+      "G!F12": "Otro distrito del ámbito, solo si hay más de uno (no repitas el anterior). Escribe los nombres, «distrito, provincia, departamento».",
+      "G!F13": "Otro distrito del ámbito, solo si hay más de uno (no repitas el anterior). Escribe los nombres, «distrito, provincia, departamento».",
+      "G!F14": "Otro distrito del ámbito, solo si hay más de uno (no repitas el anterior). Escribe los nombres, «distrito, provincia, departamento».",
+      "G!F15": "Otro distrito del ámbito, solo si hay más de uno (no repitas el anterior). Escribe los nombres, «distrito, provincia, departamento».",
+      "G!J48": "Vía de acceso hasta el destino 1 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en J41. No es una UPSS.",
+      "G!N48": "Solo si la vía hasta el destino 1 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en J41, es «otros»: cuál es (trocha y río, por ejemplo). Si la vía es otra opción, queda vacía.",
+      "G!J49": "Medio de comunicación con el destino 1 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en J41. No es una UPSS.",
+      "G!N49": "Modalidad de traslado del paciente hasta el destino 1 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en J41. No es una UPSS.",
+      "G!S48": "Vía de acceso hasta el destino 2 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en S41. No es una UPSS.",
+      "G!W48": "Solo si la vía hasta el destino 2 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en S41, es «otros»: cuál es (trocha y río, por ejemplo). Si la vía es otra opción, queda vacía.",
+      "G!S49": "Medio de comunicación con el destino 2 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en S41. No es una UPSS.",
+      "G!W49": "Modalidad de traslado del paciente hasta el destino 2 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en S41. No es una UPSS.",
+      "G!AC48": "Vía de acceso hasta el destino 3 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en AB41. No es una UPSS.",
+      "G!AH48": "Solo si la vía hasta el destino 3 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en AB41, es «otros»: cuál es (trocha y río, por ejemplo). Si la vía es otra opción, queda vacía.",
+      "G!AC49": "Medio de comunicación con el destino 3 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en AB41. No es una UPSS.",
+      "G!AH49": "Modalidad de traslado del paciente hasta el destino 3 de G2.1 (referencias ACTUALES), cuyo RENIPRESS está en AB41. No es una UPSS.",
+      "G!J61": "Vía de acceso hasta el destino 1 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en J54. No es una UPSS.",
+      "G!N61": "Solo si la vía hasta el destino 1 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en J54, es «otros»: cuál es (trocha y río, por ejemplo). Si la vía es otra opción, queda vacía.",
+      "G!J62": "Medio de comunicación con el destino 1 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en J54. No es una UPSS.",
+      "G!N62": "Modalidad de traslado del paciente hasta el destino 1 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en J54. No es una UPSS.",
+      "G!S61": "Vía de acceso hasta el destino 2 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en S54. No es una UPSS.",
+      "G!W61": "Solo si la vía hasta el destino 2 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en S54, es «otros»: cuál es (trocha y río, por ejemplo). Si la vía es otra opción, queda vacía.",
+      "G!S62": "Medio de comunicación con el destino 2 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en S54. No es una UPSS.",
+      "G!W62": "Modalidad de traslado del paciente hasta el destino 2 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en S54. No es una UPSS.",
+      "G!AC61": "Vía de acceso hasta el destino 3 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en AB54. No es una UPSS.",
+      "G!AH61": "Solo si la vía hasta el destino 3 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en AB54, es «otros»: cuál es (trocha y río, por ejemplo). Si la vía es otra opción, queda vacía.",
+      "G!AC62": "Medio de comunicación con el destino 3 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en AB54. No es una UPSS.",
+      "G!AH62": "Modalidad de traslado del paciente hasta el destino 3 de G2.2 (referencias PROYECTADAS), cuyo RENIPRESS está en AB54. No es una UPSS."
+    },
+    "notasNumeral": {
+      "D1": "La OPMI es la Oficina de Programación Multianual de Inversiones. Cada oficina (OPMI, UF, UEI) puede ser de una entidad distinta: usa solo los datos de la que se nombra.",
+      "D2": "La UF es la que formula y evalúa el proyecto. El responsable de la UF y el responsable de la formulación son personas y pueden ser distintas.",
+      "D3": "La UEI es la que ejecutará el proyecto. No es la unidad ejecutora presupuestal que paga la operación (esa va en E3.1.1).",
+      "E1.1.1": "La primera fila es el CSMC del proyecto; las cinco siguientes, los establecimientos que le refieren pacientes, en el orden en que los lista el documento. Localidad = el centro poblado o la urbanización, no la red de salud. Latitud y longitud en grados decimales, con su signo. El código, el nombre y el distrito salen solos.",
+      "E1.1.3.2": "Atenciones que produjo el CSMC en cada uno de los últimos cinco años: el año -5 es el más antiguo y el -1 el último. Si el documento usa años de calendario, ordénalos así. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "E1.1.3.3": "Estado de cada UPSS del CSMC, con tres filas por UPSS: infraestructura (ambientes), equipamiento (equipos y mobiliario) y recursos humanos (personas). Cantidad = cuántos hay en total; luego, cuántos están en buen, regular y mal estado. El personal no tiene estado: solo cantidad y descripción. Un «0» del documento sí se escribe. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "E1.1.3.4": "Parámetros de la oferta actual de cada servicio. H1 puede ser fraccionario (un profesional repartido entre servicios: 0.25). H5, I4 y E4 son atenciones POR HORA; las horas al año (H2, H3, H4, I2, I3, E2, E3) y la oferta (OH, OI, OE) las calcula el formato: no las copies. «Oferta sin proyecto» son las atenciones al año que el documento concluye para ese servicio. «Consultorio de psiquiatría», «Consultorio» (medicina familiar) y «Consultorio de psicología» son servicios distintos, cada uno con sus tres grupos (niñas, niños y adolescentes; adulto y adulto mayor; adicciones). En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "E1.1.4.2": "Una fila por agente involucrado: su posición, los problemas que percibe, sus intereses y su contribución.",
+      "E1.3.1": "El indicador del objetivo central con su línea base, su valor al final del proyecto y su fuente de verificación.",
+      "E1.3.2": "Solo las acciones que el documento presenta como acciones de cada alternativa: no las saques de las metas físicas, los costos ni el equipamiento. A1 a A5 son de infraestructura y B1 a B8 de equipamiento y mobiliario. Una acción por fila, en el orden del documento, sin saltar filas. La clasificación (mutuamente excluyente, complementaria, independiente) va en la columna que sigue a su acción. Las dos alternativas son independientes: si el documento dice que una acción es de ambas, va en las dos.",
+      "E2.1": "Meses de cada actividad, para cada alternativa. Las tres primeras son la contratación, la elaboración y la aprobación del EXPEDIENTE TÉCNICO; las siguientes, la contratación, la ejecución de la OBRA y la recepción y liquidación. Son dos contrataciones distintas. Salen del cuadro de duración de actividades (horizonte), nunca de contar columnas del cronograma ni de su número de periodos.",
+      "E2.4.1": "Las filas «Programa Médico Funcional con proyecto» son la cantidad de ambientes que tendrá el CSMC CON el proyecto, no la que tiene hoy. Impactos ambientales: si el documento dice que un impacto ocurre, marca X y llena su tipo, si tiene medidas y las precisiones; los seis primeros son de la ejecución y los dos últimos de la operación y el mantenimiento. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "E2.4.2": "Riesgos de la EJECUCIÓN de la alternativa 1, uno por fila. Los riesgos para la sostenibilidad van en E3.2 y los peligros del terreno en K6.",
+      "E2.4.3": "Metas físicas de la alternativa 1. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. En las construcciones van la cantidad de ambientes y, aparte, su área en m2. En las obras exteriores y el cerco, solo el área. En el equipamiento, la cantidad de equipos o muebles. Salen del cuadro de metas: no las cuentes sumando los ambientes del programa médico funcional.",
+      "E2.4.4.2": "Costos de inversión de la alternativa 1. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Cada costo va en la fila que lleva su mismo nombre y, solo si no hay ninguna, en la más afín; no sumes en otra fila lo que ya tiene la suya. El precio de mercado y el precio social son columnas distintas: el social solo va si el documento lo da. Los subtotales y el total los calcula el formato: no los copies en una fila, y tampoco el total de un componente del cronograma financiero («Infraestructura», «Equipamiento»). Un costo va en UNA sola fila: si el documento no da costos del plan de contingencia, sus filas quedan vacías. Si dos costos del documento caen en la misma fila, suma sus montos. Las fechas son dd/mm/aaaa: las del expediente técnico y las de la ejecución son pares distintos; la supervisión, la liquidación y los expedientes tienen sus propias fechas en su fila.",
+      "E2.4.4.3": "Cronogramas de la alternativa 1. La columna del periodo k es el k-ésimo mes o trimestre, según el tipo de periodo. Cronograma físico (filas 530 a 540): cuánto se avanza en ese periodo, en la unidad del ítem (m2, equipos, documentos), no en porcentaje ni en soles. Cronograma financiero (filas 545 a 555): los soles de ese periodo a precios de mercado. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Un periodo sin monto («-» o «0») queda vacío.",
+      "E2.4.4.5": "Operación y mantenimiento SIN proyecto (los costos de hoy), a precios de mercado. En operación solo se da el monto del año 1. En mantenimiento, un monto por año del 1 al 13: si el documento dice que es el mismo todos los años, va en los trece. Los costos CON proyecto los calcula el formato: no los pongas aquí.",
+      "E3.2b": "Riesgos que pueden afectar la SOSTENIBILIDAD, uno por fila, con el costo de su medida. No son los riesgos de la ejecución (E2.4.2).",
+      "E3.4": "La modalidad de ejecución de cada componente. «Por contrata» es la administración indirecta por contrata.",
+      "F3.1": "Marca X en cada documento que el proyecto adjunta. Si el documento dice que no aplica o que no se adjunta, va «-».",
+      "F3.2": "Marca X en cada documento que el proyecto adjunta. Si el documento dice que no aplica o que no se adjunta, va «-».",
+      "G1.3": "Población asignada de cada establecimiento que refiere al CSMC (no la del CSMC, que no tiene población asignada). Una fila por establecimiento, en el orden del documento: su RENIPRESS y su población por edades simples (0 a 19 años), por quinquenios (20-24 en adelante) y por grupos especiales. Los grupos especiales (menores de 28 días, 0 a 5 meses, 6 a 11 meses, nacimientos, mujeres, gestantes) no se suman a las edades. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "G2.1": "Referencias ACTUALES. Arriba, el RENIPRESS de los tres establecimientos de DESTINO (los de mayor capacidad que reciben a los pacientes): J41, S41 y AB41. Las filas 43 a 47 son los de ORIGEN: primero el CSMC y luego los establecimientos que le refieren. Por cada origen y destino: el tiempo («25 min») y la distancia («12 km») con su unidad, y una X en cada UPSS a la que refiere. Un destino nunca va en las filas de origen. Las filas 48 y 49 son la vía de acceso, el medio de comunicación y la modalidad de traslado hasta cada destino: el documento suele decirlas en una frase; llena solo el destino que nombra.",
+      "G2.2": "Referencias PROYECTADAS, las que habrá CON el proyecto, armadas igual que G2.1: destinos en J54, S54 y AB54; orígenes en las filas 56 a 60 (primero el CSMC y luego los establecimientos que le refieren; el destino 1 suele ser el mismo CSMC). Las filas 61 y 62 son la vía de acceso, el medio de comunicación y la modalidad de traslado hasta cada destino. No copies aquí los datos de las referencias actuales.",
+      "G2.1.2": "Principales causas de referencia, la primera en la primera fila, con su cantidad.",
+      "G2.3": "Cartera de servicios ACTUAL. Marca X donde el establecimiento brinda el servicio; si no lo brinda, queda vacío. El nombre de cada columna sale solo: E = el destino 1 de G2.1; F, G, H, I, J = los establecimientos de origen 1 a 5 de G2.2 (filas 56 a 60). El CSMC del proyecto solo tiene columna si es uno de esos orígenes; nunca es la E. Busca cada establecimiento del documento por su nombre o RENIPRESS y usa su columna; el que no está en ninguna no se marca. Los nombres de los servicios del documento pueden venir resumidos: usa la fila que dice lo mismo.",
+      "G2.4": "Otros centros de salud mental comunitaria a dos horas o menos del proyecto. No es el CSMC del proyecto.",
+      "G2.5": "Las 10 principales causas de morbilidad en orden (la 1ª en la primera fila), con su cantidad de casos. «Otras causas» tiene su propia fila. Las causas de REFERENCIA van en G2.1.2.",
+      "G3.1": "Atenciones de los consultorios médicos en los últimos cinco años: el año -5 es el más antiguo y el -1 el último. «Consulta externa» total del CSMC va en E1.1.3.2, no aquí.",
+      "H1": "Ambientes que tiene HOY el CSMC. Exclusivo = funciona solo para eso; Funcional = comparte ambiente, y entonces «funcional con» lleva el nombre del otro ambiente; NA = no existe. La cantidad y los m2 son los actuales, no los del proyecto. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "H2": "Grado de seguridad de cada criterio, por servicio. Hay ocho cuadros de once criterios; el nombre del servicio va al inicio de la fila. En cada criterio se llena UNA sola columna, la del nivel que da el documento, con su puntaje: Bajo = 0, Medio = 0.5, Alto = 1; las otras dos quedan vacías. Si el documento marca con X, escribe el puntaje de la columna marcada. Llena solo los servicios que el documento evalúa.",
+      "J2": "Personal que tiene HOY el CSMC, por profesión (cantidad de personas). En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "J4": "Personal que habrá CADA AÑO con el proyecto, del año 1 al 13, por profesión. Son cantidades acumuladas de personas, no las contrataciones de ese año. Si el documento dice que desde un año la cantidad se mantiene, va en todos los años siguientes. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "J5": "Costo unitario MENSUAL por persona, en soles. Si el documento solo da el anual, no lo pongas.",
+      "K4": "Si el terreno tiene o no cada servicio público (agua, comunicaciones, energía eléctrica, desagüe).",
+      "K5": "Una sola marca por pregunta: X en SÍ o X en NO, según el documento, y las precisiones que da junto a esa pregunta (no la respuesta del análisis previo).",
+      "K6": "Peligros del TERRENO, una fila por peligro. Marca «No» solo si el documento dice que ese peligro no existe. Las «características» son la intensidad, la frecuencia o el área de impacto; las «tendencias», cómo lo cambia el cambio climático; un «No» en antecedentes también se copia, aunque el peligro no exista; las «fuentes», de dónde sale el dato; las «medidas», qué propone el proyecto para reducir el riesgo. Los riesgos de la ejecución (E2.4.2) y de la sostenibilidad (E3.2) no son peligros del terreno. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "K7": "Condiciones que debe cumplir el terreno. Una sola marca por fila: X en SÍ o X en NO, según lo que diga el documento para esa condición, y sus precisiones. Si el documento no responde esa pregunta, la fila queda vacía: las medidas contra los peligros (K6) no la responden.",
+      "A": "Cada respuesta es una opción de la lista: la que dice lo mismo que el documento.",
+      "Alt2 b": "Alternativa 2, no la 1. Si el documento dice que las dos alternativas usan el mismo terreno, va aquí también.",
+      "Alt2 c": "Alternativa 2, no la 1.",
+      "Alt2 d": "Impactos ambientales de la alternativa 2. Si el documento dice que son los mismos que los de la alternativa 1, van aquí con los mismos valores.",
+      "Alt2 E2.4.2": "Riesgos de la ejecución de la alternativa 2, uno por fila.",
+      "Alt2 E2.4.3": "Metas físicas de la alternativa 2. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. En las construcciones van la cantidad de ambientes y, aparte, su área en m2. En las obras exteriores y el cerco, solo el área. En el equipamiento, la cantidad de equipos o muebles. Salen del cuadro de metas: no las cuentes sumando los ambientes del programa médico funcional. Si el documento dice que una parte es igual a la de la alternativa 1, va aquí con los mismos valores.",
+      "Alt2 E2.4.4.2": "Costos de inversión de la alternativa 2. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Cada costo va en la fila que lleva su mismo nombre y, solo si no hay ninguna, en la más afín; no sumes en otra fila lo que ya tiene la suya. El precio de mercado y el precio social son columnas distintas: el social solo va si el documento lo da. Los subtotales y el total los calcula el formato: no los copies en una fila, y tampoco el total de un componente del cronograma financiero («Infraestructura», «Equipamiento»). Un costo va en UNA sola fila: si el documento no da costos del plan de contingencia, sus filas quedan vacías. Si dos costos del documento caen en la misma fila, suma sus montos. Las fechas son dd/mm/aaaa: las del expediente técnico y las de la ejecución son pares distintos; la supervisión, la liquidación y los expedientes tienen sus propias fechas en su fila.",
+      "Alt2 E2.4.4.3": "Cronogramas de la alternativa 2. La columna del periodo k es el k-ésimo mes o trimestre, según el tipo de periodo. Cronograma físico (filas 117 a 127): cuánto se avanza en ese periodo, en la unidad del ítem (m2, equipos, documentos), no en porcentaje ni en soles. Cronograma financiero (filas 132 a 142): los soles de ese periodo a precios de mercado. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Un periodo sin monto («-» o «0») queda vacío.",
+      "Alt2 E3.2": "Riesgos para la sostenibilidad de la alternativa 2, uno por fila."
+    },
+    "controles": [
+      {
+        "id": "costo-total",
+        "hoja": "FTE Sección B-F",
+        "celda": "U517",
+        "bloque": "E2.4.4.2",
+        "nombre": "Costo total de inversión de la alternativa 1 (la seleccionada), a precios de mercado, sin control concurrente, en S/"
+      },
+      {
+        "id": "costo-total-social",
+        "hoja": "FTE Sección B-F",
+        "celda": "W517",
+        "bloque": "E2.4.4.2",
+        "nombre": "Costo total de inversión de la alternativa 1 (la seleccionada), a precios sociales, en S/"
+      },
+      {
+        "id": "costo-equipamiento",
+        "hoja": "FTE Sección B-F",
+        "celda": "U508",
+        "bloque": "E2.4.4.2",
+        "nombre": "Costo de todo el equipamiento y mobiliario de la alternativa 1, a precios de mercado, en S/"
+      },
+      {
+        "id": "alt2-costo-total",
+        "hoja": "Alt 2",
+        "celda": "U104",
+        "bloque": "Alt2 E2.4.4.2",
+        "nombre": "Costo total de inversión de la alternativa 2, a precios de mercado, sin control concurrente, en S/"
+      },
+      {
+        "id": "alt2-costo-total-social",
+        "hoja": "Alt 2",
+        "celda": "W104",
+        "bloque": "Alt2 E2.4.4.2",
+        "nombre": "Costo total de inversión de la alternativa 2, a precios sociales, en S/"
+      }
+    ],
+    "filasDe": [
+      {
+        "juegos": [
+          {
+            "nombres": "G!E24:E28",
+            "cuadros": [
+              "Q51:X55"
+            ]
+          }
+        ]
+      }
+    ],
+    "matrices": [
+      {
+        "hoja": "Sección G",
+        "filas": [
+          102,
+          144
+        ],
+        "columnas": {
+          "E": "G!J41",
+          "F": "G!C56",
+          "G": "G!C57",
+          "H": "G!C58",
+          "I": "G!C59",
+          "J": "G!C60"
+        }
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "I524",
+        "numero": "I525",
+        "max": 12,
+        "montos": [
+          "L530:W540",
+          "I545:AA555"
+        ],
+        "agrupar": {
+          "meses": {
+            "en": "trimestres",
+            "de": 3
+          }
+        }
+      },
+      {
+        "tipo": "ALT2!I111",
+        "numero": "ALT2!I112",
+        "max": 12,
+        "montos": [
+          "L117:W127",
+          "I132:AB142"
+        ],
+        "agrupar": {
+          "meses": {
+            "en": "trimestres",
+            "de": 3
+          }
+        }
+      }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "G2.4",
+      "E3.2b"
+    ],
+    "condicionales": {
+      "Alt2 b": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 c": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 d": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E2.4.2": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E2.4.3": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E2.4.4.2": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E2.4.4.3": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E3.1.1": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E3.1.2": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E3.1.3": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      },
+      "Alt2 E3.2": {
+        "celda": "T210",
+        "hoja": "FTE Sección B-F",
+        "lleno": true
+      }
+    },
+    "reglas": [
+      {
+        "id": "renipress-E1.1.3.1",
+        "tipo": "formato",
+        "hoja": "FTE Sección B-F",
+        "numeral": "E1.1.3.1",
+        "celdas": [
+          "C71"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "E1.1.3.1: el código del CSMC es el código RENIPRESS de 8 dígitos, con sus ceros a la izquierda («{valor}» no lo es)."
+      },
+      {
+        "id": "renipress-G1.2",
+        "tipo": "formato",
+        "hoja": "Sección G",
+        "numeral": "G1.2",
+        "celdas": [
+          "C19"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "G1.2: el código del CSMC es el código RENIPRESS de 8 dígitos, con sus ceros a la izquierda («{valor}» no lo es)."
+      },
+      {
+        "id": "renipress-G1.3",
+        "tipo": "formato",
+        "hoja": "Sección G",
+        "numeral": "G1.3",
+        "celdas": [
+          "C24:C28"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "G1.3: el código de cada establecimiento que refiere es el código RENIPRESS de 8 dígitos, con sus ceros a la izquierda («{valor}» no lo es)."
+      },
+      {
+        "id": "renipress-G2.1",
+        "tipo": "formato",
+        "hoja": "Sección G",
+        "numeral": "G2.1",
+        "celdas": [
+          "J41",
+          "S41",
+          "AB41",
+          "C43:C47"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "G2.1: el código de cada establecimiento es el código RENIPRESS de 8 dígitos, con sus ceros a la izquierda («{valor}» no lo es)."
+      },
+      {
+        "id": "renipress-G2.2",
+        "tipo": "formato",
+        "hoja": "Sección G",
+        "numeral": "G2.2",
+        "celdas": [
+          "J54",
+          "S54",
+          "AB54",
+          "C56:C60"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "G2.2: el código de cada establecimiento es el código RENIPRESS de 8 dígitos, con sus ceros a la izquierda («{valor}» no lo es)."
+      },
+      {
+        "id": "renipress-G2.4",
+        "tipo": "formato",
+        "hoja": "Sección G",
+        "numeral": "G2.4",
+        "celdas": [
+          "E150:E151"
+        ],
+        "patron": "^\\d{8}$",
+        "texto": "G2.4: el código de cada establecimiento es el código RENIPRESS de 8 dígitos, con sus ceros a la izquierda («{valor}» no lo es)."
+      },
+      {
+        "id": "periodos",
+        "tipo": "rango",
+        "numeral": "E2.4.4.3",
+        "celdas": [
+          "I525"
+        ],
+        "min": 1,
+        "max": 12,
+        "texto": "E2.4.4.3: el número de periodos es {valor}, pero el cronograma del formato tiene {max} columnas de periodos: no entra. Usa trimestres para que quepa y llena el tipo de periodo de acuerdo con eso."
+      },
+      {
+        "id": "periodos-alt2",
+        "tipo": "rango",
+        "hoja": "Alt 2",
+        "numeral": "Alt2 E2.4.4.3",
+        "celdas": [
+          "I112"
+        ],
+        "min": 1,
+        "max": 12,
+        "texto": "Alternativa 2, E2.4.4.3: el número de periodos es {valor}, pero el cronograma del formato tiene {max} columnas de periodos: no entra. Usa trimestres para que quepa."
+      },
+      {
+        "id": "tope-inversion",
+        "tipo": "rango",
+        "numeral": "E2.4.4.2",
+        "celdas": [
+          "U517"
+        ],
+        "max": 10000000,
+        "nivel": "aviso",
+        "texto": "E2.4.4.2: la inversión ({valor} soles) pasa de 10 millones de soles. Esta ficha estándar es para montos de hasta 10 millones: por encima corresponde un perfil."
+      },
+      {
+        "id": "cuadre-financiero",
+        "tipo": "rango",
+        "numeral": "E2.4.4.3",
+        "celdas": [
+          "AD545:AD555"
+        ],
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "E2.4.4.3: lo programado en el cronograma financiero no coincide con el costo de ese componente en E2.4.4.2 (diferencia: {valor} soles)."
+      },
+      {
+        "id": "cuadre-financiero-alt2",
+        "tipo": "rango",
+        "hoja": "Alt 2",
+        "numeral": "Alt2 E2.4.4.3",
+        "celdas": [
+          "AD132:AD142"
+        ],
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "Alternativa 2, E2.4.4.3: lo programado en el cronograma financiero no coincide con el costo de ese componente en E2.4.4.2 (diferencia: {valor} soles)."
+      },
+      {
+        "id": "tasa",
+        "tipo": "rango",
+        "numeral": "E1.1.2",
+        "celdas": [
+          "AE62"
+        ],
+        "min": -0.05,
+        "max": 0.1,
+        "nivel": "aviso",
+        "texto": "E1.1.2: la tasa de crecimiento parece fuera de lo normal: revisa que sea anual y esté en porcentaje («1.10 %»)."
+      },
+      {
+        "id": "resultado",
+        "tipo": "unaMarca",
+        "numeral": "F1",
+        "celdas": [
+          "H671",
+          "H673"
+        ],
+        "min": 1,
+        "max": 1,
+        "texto": "F1: marca con X una sola conclusión, viable o no viable."
+      },
+      {
+        "id": "terreno-40",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K5",
+        "celdas": [
+          "H40",
+          "I40"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K5: en la fila 40 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-41",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K5",
+        "celdas": [
+          "H41",
+          "I41"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K5: en la fila 41 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-42",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K5",
+        "celdas": [
+          "H42",
+          "I42"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K5: en la fila 42 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-77",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H77",
+          "I77"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 77 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-78",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H78",
+          "I78"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 78 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-79",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H79",
+          "I79"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 79 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-80",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H80",
+          "I80"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 80 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-81",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H81",
+          "I81"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 81 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-82",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H82",
+          "I82"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 82 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-83",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H83",
+          "I83"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 83 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-84",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H84",
+          "I84"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 84 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-85",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H85",
+          "I85"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 85 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-86",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H86",
+          "I86"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 86 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-88",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H88",
+          "I88"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 88 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      },
+      {
+        "id": "terreno-89",
+        "tipo": "unaMarca",
+        "hoja": "Sección K",
+        "numeral": "K7",
+        "celdas": [
+          "H89",
+          "I89"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "K7: en la fila 89 están marcados el SÍ y el NO a la vez. Deja uno solo."
+      }
+    ]
+  }
+}

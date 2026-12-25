@@ -933,8 +933,8 @@ cultivo; con `dentroDe`, por peligro y activo juntos; con `paso`, por bloques); 
 porcentaje cuando la nota solo comprueba que suman 100.
 **Llenado con Claude Haiku 5.5** (US$ 2,73 en total, todas las vueltas): shimbillo 610/615, vicus 1 161/1 199, zurite 1 029/1 035.
 Lección: una nota que dice «si el documento no dice…» hace que la IA lo repita en su nota y el dato se descarta por «no explícito».
-**Límite conocido**: en un PDF, un cuadro con celdas vacías cuyo rótulo ocupa dos líneas pierde las columnas vacías
-(`pdf-texto.mjs`: «30 % | 70 %»); la composición de costos de 12.02 queda vacía y no se adivina (32 celdas de vicus).
+**Límite resuelto el 2026-12-25**: en un PDF, un cuadro cuyo rótulo ocupa dos líneas perdía las columnas vacías (12.02 de vicus, 32
+celdas). `pdf-texto.mjs` ya las conserva; el texto sale bien, pero vicus no se ha vuelto a llenar con IA.
 En la plataforma: migración `2026-12-22-000117` (código `FTE-INFRA-RIEGO-D1`, nace archivada).
 
 ## Plantilla nueva: centros infantiles de atención integral (CIAI, cuidado diurno), `fte-ciai` (2026-12-23, afinada con Claude; con OpenAI falta probarla)
@@ -960,6 +960,32 @@ los totales difieren de los documentos justo en las erratas y en el equipo de co
 recotizado de yarinacocha. De una vuelta a otra Haiku varía: revisar siempre los faltantes.
 Lecciones: la IA ve las opciones cortadas a 60 caracteres (si dos se distinguen más adelante, la nota debe decirlo); una nota «copia
 todas las filas» en un cuadro repetido por fases las copia en todas.
-**Límite conocido**: el cronograma del formato es trimestral; uno mensual no se reagrupa. Si dos archivos traen las etapas del proyecto,
+**Límite conocido**: el cronograma del formato es trimestral; uno mensual no se reagrupa (su plantilla.json no declara `periodos.montos`; ver `agrupar.mjs`). Si dos archivos traen las etapas del proyecto,
 el calendario general puede colarse como filas de más en 12.01.
 En la plataforma: migración `2026-12-23-000118` (código `FTE-CUIDADO-DIURNO-D1`, nace archivada).
+
+## Plantilla nueva: centros de salud mental comunitaria (CSMC), `fte-salud-mental` (2026-12-25, afinada con Claude; con OpenAI falta probarla)
+Formato, instructivo, informe de aprobación (D000011-2026-OGPPM-OPMI-MINSA, 12/01/2026) y sustento en `conocimiento/fuentes/minsa/`.
+CSMC existentes o nuevos hasta S/ 10 000 000, horizonte de 13 años. 3 036 campos en 7 hojas. Normas: NTS 138, 110 y 113, RM 686-2024,
+637-2024 y 176-2014, Leyes 30947 y 30885. El Programa Médico Funcional aprobado es obligatorio.
+No se pudo comprobar que el formato sea idéntico al publicado hoy por el MEF (su web pide captcha); podría haber una NTS más nueva.
+**Formato** (motivo de cada arreglo en `preparar_base.py`): el oficial viene lleno con un CSMC real (nombres y mapas: vaciados).
+El cronograma físico muestra dos decimales (0.2 se veía «0»). Se dejan como están: la doble cuenta de PDE R37–R39, el «2024»
+fijo de PDE C10 y los `#REF!` de fábrica, que solo están en las hojas ocultas DEM y DE*.
+**Comprobaciones sin IA** (Collabora local; máximo 2 conversiones a la vez): `probar_formulas.py`, `generar_casos.py` y
+`verificar_casos.py` (sunampe, costa, 12 meses; huanta, sierra, 9 trimestres; moyobamba, selva, 15 meses → 5 trimestres).
+**Reglas generales nuevas** (los 29 análisis guardados de otras fichas proponen lo mismo que antes):
+- `pdf-texto.mjs`: tablas con bordes leídas por sus líneas dibujadas (celdas de varios renglones, casillas vacías). 116 PDF: ni una
+  letra perdida. `VERSION_TEXTO_PDF` = 3: un PDF ya subido se vuelve a leer al reanalizarlo. Sin bordes, como antes.
+- `llenado/agrupar.mjs`: si el cronograma del documento tiene más periodos que columnas la ficha, suma los montos (`periodos.montos`).
+- `llenado/matriz.mjs` + `llenado.matrices`: cuadros «servicio × establecimiento» cuya columna depende de un código escrito en otra
+  celda, quizá de otro archivo. La IA no puede saberlo; se resuelve por código, sin gasto. Solo si el encabezado trae los códigos.
+- `alternativas.mjs`: una línea vale para las dos alternativas si el cuadro tiene una columna por cada una o si la frase que sigue dice
+  que son los mismos. Un número con la nota «de la alternativa 2» no va en la 1.
+- `propuesta.mjs`: `copiasEntreGrupos` mira cuántos cuadros iguales trae el documento; `sumaDeOtrasFilas` quita la suma de montos que
+  ya tienen su fila; un lugar (`validacion.catalogo`) puede repetirse en dos filas; menos ceros y guiones descartados de más.
+**Llenado con Claude Haiku 5.5** (US$ 2,09 en total, tres vueltas; unos US$ 0,23 por ficha): la 3.ª, con las reglas finales aplicadas a
+ese mismo análisis: moyobamba 783/783, huanta 1 213/1 226, sunampe 1 296/1 305. Sunampe se escribió desde la web: 1 310 datos
+verificados, revisión sin errores. Lo que falta varía de una vuelta a otra (a Haiku se le salta un cuadro): revisar los faltantes.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas y del tamaño de las otras fichas); sin gasto.
+En la plataforma: migración `2026-12-25-000119` (código `FTE-CSMC-D1`, nace archivada).

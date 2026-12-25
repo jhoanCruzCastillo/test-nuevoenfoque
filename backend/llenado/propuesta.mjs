@@ -10,6 +10,7 @@
 // + piso + nombre del ambiente); la n-ésima fila con la misma clave de un archivo es la misma que la n-ésima
 // de otro. Una fila que ya está escrita en la hoja conserva su lugar; las nuevas ocupan las primeras filas
 // libres de la tabla, en el orden en que aparecen.
+import { marcasPorCodigo } from './matriz.mjs';
 import { Adjuntos, VERSION_TEXTO_HOJA } from '../adjuntos.mjs';
 import { MAESTRO, derivarCronograma } from './cronograma.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
@@ -29,6 +30,7 @@ const fuenteDe = (a, d, corrige = false) => ({
   cita: d.cita ?? '',
   nota: d.nota ?? null,
   ...(corrige ? { corrige: true } : {}),
+  ...(d.agrupado ? { agrupado: true } : {}),
 });
 const corrige = (o) => (o.fuentes.some((f) => f.corrige) ? 1 : 0);
 
@@ -132,7 +134,14 @@ const GENERICAS = new Set(['para', 'como', 'segun', 'cada', 'otro', 'otros', 'ot
  * un elemento copiada en otros: se queda la subtabla donde el archivo puso más datos (a igual cantidad,
  * la primera del formato). Devuelve los índices de los datos que no se proponen.
  */
-export function copiasEntreGrupos(esquema, datos) {
+export function copiasEntreGrupos(esquema, datos, texto = null) {
+  // Un documento con un cuadro por subtabla repite los rótulos en cada uno: si la línea está en el texto tantas
+  // veces como subtablas la usan, cada una tiene la suya y no es una copia.
+  const veces = new Map(); // rótulo → líneas del texto que empiezan con él
+  for (const l of texto ? String(texto).split(/\r?\n/) : []) {
+    const r = clave(l.split(/\t|\||;/).map((x) => x.trim()).find((x) => (x.match(/[a-záéíóúñ]/gi) ?? []).length >= 4) ?? '');
+    if (r) veces.set(r, (veces.get(r) ?? 0) + 1);
+  }
   // La línea se reconoce por su rótulo (la primera celda con texto): la IA cita la misma fila de formas
   // distintas en cada llamada («Confort | X | |», «Confort | Bajo | X»).
   // Una cita solo de números («1 | 0 | 0 | 0 | 0 | 0 | 1») no dice qué línea es: dos filas distintas pueden
@@ -160,8 +169,11 @@ export function copiasEntreGrupos(esquema, datos) {
     const lista = [...subtablas.values()].sort((a, b) => b.indices.length - a.indices.length || a.orden - b.orden);
     const principal = lista[0];
     const palabrasDe = (t) => new Set(clave(t).replace(/[^a-z0-9ñ]+/g, ' ').split(' ').filter((w) => w.length >= 4));
-    for (const g of lista.slice(1)) {
+    for (const [n, g] of lista.entries()) {
+      if (!n) continue;
+      const usos = (l) => lista.slice(0, n + 1).filter((x) => x.lineas.has(l)).length; // las que ponen más datos van primero
       if (!g.lineas.size) continue;
+      if ([...g.lineas].every((l) => usos(l) <= (veces.get(l.slice(l.indexOf('|') + 1)) ?? 0))) continue;
       const repetidas = [...g.lineas].filter((l) => principal.lineas.has(l)).length;
       // Una sola línea en común no es una copia (las dos subtablas tienen una fila «Laboratorios y/o
       // Talleres»), ni lo es una subtabla con una línea que nombra lo que la distingue de la principal («Aula
@@ -211,7 +223,8 @@ export function lineaEnDosFilas(esquema, datos, texto = null) {
   datos.forEach((d, i) => {
     const c = esquema.porId.get(d?.campo);
     const cita = deLinea(plano(entera(d?.cita ?? '')));
-    if (!c || !Number.isInteger(c.fila) || cita.length < 12) return;
+    // Un lugar (validacion.catalogo) puede ser el mismo en dos filas: la zona sanitaria y su sector, en un distrito.
+    if (!c || !Number.isInteger(c.fila) || cita.length < 12 || c.validacion?.catalogo) return;
     const k = `${c.hoja}|${c.seccion}|${c.grupo ?? ''}|${cita}`;
     if (!grupos.has(k)) grupos.set(k, new Map());
     const filas = grupos.get(k);
@@ -474,6 +487,39 @@ export function grupoSinTitulo(esquema, datos, texto) {
     const nombrados = g.filter((x) => nombra(x.grupo));
     if (!nombrados.length || nombrados.length === g.length) continue;
     for (const x of g) if (!nombra(x.grupo)) fuera.add(x.i);
+  }
+  return fuera;
+}
+
+/**
+ * La IA sumó varios renglones que ya puso cada uno en su fila («Suma de las cinco construcciones») y escribió la
+ * suma en otra fila del mismo cuadro: se contaría dos veces. Solo si ella misma anota que es una suma, da lo mismo
+ * que 3 o más filas seguidas de esa columna, es un monto (no una cuenta de 0.8) y la fila no es de un total. Devuelve los índices que no se proponen.
+ */
+export function sumaDeOtrasFilas(esquema, datos) {
+  const fuera = new Set();
+  const columnas = new Map(); // hoja|numeral|columna → datos con número
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    if (!c || !Number.isInteger(c.fila) || typeof d.valor !== 'number') return;
+    const k = `${c.hoja}|${c.seccion}|${c.col}`;
+    if (!columnas.has(k)) columnas.set(k, []);
+    columnas.get(k).push({ i, c, v: d.valor, suma: /\bsuma\b/.test(clave(d.nota ?? '')) });
+  });
+  for (const lista of columnas.values()) {
+    for (const x of lista) {
+      if (!x.suma || x.v < 1000 || /\b(?:sub)?total(?:es)?\b|\bcosto directo\b/.test(clave(`${x.c.etiqueta ?? ''} ${x.c.fila_texto ?? ''}`))) continue;
+      const otras = lista.filter((o) => o.c.fila !== x.c.fila).sort((a, b) => a.c.fila - b.c.fila);
+      const da = otras.some((_, a) => {
+        let s = 0;
+        for (let b = a; b < otras.length; b++) {
+          s += otras[b].v;
+          if (b - a >= 2 && Math.abs(s - x.v) < 0.05) return true;
+        }
+        return false;
+      });
+      if (da) fuera.add(x.i);
+    }
   }
   return fuera;
 }
@@ -868,7 +914,8 @@ export function niegaLoPedido(campo, dato) {
 export function ceroInventado(dato, texto) {
   if (!texto || aNumero(dato.valor) !== 0 || /[1-9]/.test(String(dato.valor))) return false;
   const junto = (t) => clave(t).replace(/[^a-z0-9ñ]+/g, '');
-  const cita = String(dato.cita ?? '');
+  // La IA a veces añade de qué cuadro o columna es: «Antigüedad X (tabla Salas, columna Bajo)».
+  const cita = String(dato.cita ?? '').replace(/\s*\([^()]*\b(?:columna|tabla|cuadro)\b[^()]*\)\s*$/i, '');
   if (junto(cita).length < 12 || /(?:^|[^\d.,])0(?:[.,]0+)?(?![\d.,]*\d)/.test(cita)) return false;
   const doc = junto(texto);
   return !cita.split(/…|\.\.\.|\||\t/).map(junto).filter((x) => x.length >= 6).some((x) => doc.includes(x));
@@ -910,7 +957,9 @@ export function guionSinNombrar(campo, dato) {
   const palabras = palabrasDeRotulo(campo);
   if (!palabras.length) return false;
   const cita = ` ${clave(dato.cita ?? '').replace(/[^a-z0-9ñ]+/g, ' ')} `;
-  if (palabras.filter((w) => cita.includes(` ${w}`)).length * 2 < palabras.length) return true;
+  // Un rótulo largo citado a medias («Factibilidad de servicios, emitido por las entidades … No») lo nombra igual.
+  const nombradas = palabras.filter((w) => cita.includes(` ${w}`)).length;
+  if (nombradas * 2 < palabras.length && nombradas < 4) return true;
   return !DESCARTA.test(clave(dato.cita ?? '')) && !CELDA_GUION.test(String(dato.cita ?? ''));
 }
 
@@ -1093,7 +1142,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
           (Adjuntos.tipo(a.ext)?.salida === 'html' && !!a.texto && (a.versionTexto ?? 1) < VERSION_TEXTO_HOJA)),
     });
     if (!r) continue;
-    const copias = copiasEntreGrupos(esquema, r.datos ?? []);
+    const copias = copiasEntreGrupos(esquema, r.datos ?? [], texto);
     const sinNombrar = marcasSinNombrar(esquema, r.datos ?? [], todosLosDatos);
     const dosFilas = lineaEnDosFilas(esquema, r.datos ?? [], texto);
     for (const i of lineaEnOtroCuadro(esquema, r.datos ?? [])) dosFilas.add(i);
@@ -1101,6 +1150,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     for (const i of marcaEnOtraColumna(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     for (const i of grupoSinTitulo(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     for (const i of totalDeVariasFilas(esquema, r.datos ?? [])) dosFilas.add(i);
+    for (const i of sumaDeOtrasFilas(esquema, r.datos ?? [])) dosFilas.add(i);
     for (const i of retoqueDeLaAlternativa1(esquema, r.datos ?? [])) dosFilas.add(i);
     for (const i of renglonRepetido(esquema, r.datos ?? [], texto)) dosFilas.add(i);
     const otraAlt = mismaLineaEnDosAlternativas(esquema, r.datos ?? [], texto);
@@ -1180,6 +1230,28 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     avisos.push(
       `Los archivos dicen que el proyecto tiene una sola alternativa (${unaSola.nombre}: «${unaSola.cita}»): no se ${deOtraAlternativa === 1 ? 'propone 1 dato' : `proponen ${deOtraAlternativa} datos`} de la alternativa 2.`,
     );
+  // Matrices con un establecimiento por columna: qué columna es de quién lo dicen otras celdas de la ficha.
+  if (esquema.matrices?.length) {
+    const codigoDe = (id) => {
+      const c = esquema.porId.get(id);
+      return porCampo.get(id)?.[0]?.valor ?? (c ? actuales.get(c.hoja ?? esquema.hoja)?.get(c.celda) : null);
+    };
+    for (const a of adjuntos) {
+      const { r = null, texto = null } = leidos.get(a.id) ?? {};
+      if (!r || !texto) continue;
+      const { datos, cubiertos } = marcasPorCodigo(esquema, texto, codigoDe);
+      for (const id of cubiertos) {
+        const quedan = (porCampo.get(id) ?? []).map((o) => ({ ...o, fuentes: o.fuentes.filter((f) => f.adjunto !== a.id) })).filter((o) => o.fuentes.length);
+        if (quedan.length) porCampo.set(id, quedan);
+        else porCampo.delete(id);
+      }
+      for (const d of datos) {
+        const opciones = porCampo.get(d.campo) ?? [];
+        agregarOpcion(opciones, d.valor, fuenteDe(a, d, r.corrige));
+        porCampo.set(d.campo, opciones);
+      }
+    }
+  }
   avisos.push(...periodoNombrado(esquema, porCampo, actuales));
   mismoDato(esquema, porCampo);
   marcasPorSustento(esquema, porCampo);
@@ -1628,7 +1700,7 @@ const enRango = (rango, fila, col) => {
  * Cronograma más largo que las columnas del formato (plantilla.json → llenado.periodos): el documento da 17
  * meses y el formato tiene 12 columnas de periodos. Se propone en la unidad mayor (trimestres: 6), que es lo
  * que pide el instructivo («tipo de periodo: mes o trimestre»), con la cuenta a la vista. No se agrupa si
- * también hay montos por periodo propuestos (habría que sumarlos de tres en tres): eso lo avisa la revisión.
+ * también hay montos por periodo propuestos sin sumar de tres en tres (`montosAgrupados`): eso lo avisa la revisión.
  * Si, ya convertido, la ficha dice lo mismo (se llenó con esta misma regla), el dato no se propone: no hay
  * nada distinto (`alIgualar` se llama por cada uno). Cambia `campos` y devuelve los avisos.
  */
@@ -1648,7 +1720,7 @@ export function agruparPeriodos(esquema, campos, actuales, alIgualar = () => {})
     const m = Math.ceil(n / regla.de);
     if (m > p.max) continue;
     const hoja = esquema.porId.get(p.numero)?.hoja ?? esquema.hoja;
-    const conMontos = campos.some((c) => !c.tabla && c.hoja === hoja && (p.montos ?? []).some((r) => enRango(r, c.fila, c.col)));
+    const conMontos = campos.some((c) => !c.tabla && c.hoja === hoja && (p.montos ?? []).some((r) => enRango(r, c.fila, c.col)) && !c.opciones[0]?.fuentes.some((f) => f.agrupado));
     if (conMontos) continue;
     const nota = `El documento da ${n} ${tipo}, pero el cronograma del formato tiene ${p.max} columnas de periodos: se expresa en ${regla.en}, ${m} (${n} ÷ ${regla.de}, redondeado hacia arriba).`;
     const conNota = (fuentes) => fuentes.map((f) => (f.nota?.startsWith(nota) ? f : { ...f, nota: f.nota ? `${nota} ${f.nota}` : nota }));

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Registro } from '../../backend/conocimiento/registro.mjs';
 import { Extractor, corregirSuma, lineasSinUsar, opcionesSinUsar, palabrasDistintivas, sumaDeclarada, valorDeColumna, valorDePeriodo } from '../../backend/llenado/extractor.mjs';
-import { adjuntoSinDecir, armarPropuesta, copiasEntreGrupos, agruparPeriodos, guionSinNombrar, marcasOpuestas, noAplicaEnCondicional, marcasSinNombrar, palabrasDeRotulo, partesDeOtraLinea, filasCorridas, periodoNombrado, lineaEnDosFilas, lineaEnOtroCuadro, gemelasDeOtraLinea, fueraDePeriodos, marcaEnOtraColumna, grupoSinTitulo, totalDeVariasFilas } from '../../backend/llenado/propuesta.mjs';
+import { sumaDeOtrasFilas, adjuntoSinDecir, armarPropuesta, copiasEntreGrupos, agruparPeriodos, guionSinNombrar, marcasOpuestas, noAplicaEnCondicional, marcasSinNombrar, palabrasDeRotulo, partesDeOtraLinea, filasCorridas, periodoNombrado, lineaEnDosFilas, lineaEnOtroCuadro, gemelasDeOtraLinea, fueraDePeriodos, marcaEnOtraColumna, grupoSinTitulo, totalDeVariasFilas } from '../../backend/llenado/propuesta.mjs';
 import { esquemaListo } from '../../backend/llenado/tipos.mjs';
 import { alternativaDe, alternativaDeLinea, dicenUnaSola, mismaLineaEnDosAlternativas, parDeLaAlternativa1, retoqueDeLaAlternativa1 } from '../../backend/llenado/alternativas.mjs';
 import { negativoPorAusencia, opcionesPorClave, sinDato } from '../../backend/llenado/valores.mjs';
@@ -17,6 +17,8 @@ import { separarGemelos, sinMarcasDeMas } from '../../backend/llenado/gemelos.mj
 import { alinearNumeradas, seguirNombres, tablasNumeradas } from '../../backend/llenado/numeradas.mjs';
 import { filasNombradas, filasPorNombre } from '../../backend/llenado/porNombre.mjs';
 import { leerHojas } from '../../backend/xlsx-celdas.mjs';
+import { montosAgrupados } from '../../backend/llenado/agrupar.mjs';
+import { marcasPorCodigo } from '../../backend/llenado/matriz.mjs';
 import { filaConEncabezado, hojasPorContexto, columnaDeRotulo, montoDePeriodoCitado, periodosCorridos, repetidosPorSuFila } from '../../backend/llenado/extractor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -1158,6 +1160,89 @@ log('\nnumeral con subnumerales en bloques aparte (clasificación)');
   igual('«18.3» es solo su bloque', e.resolverBloques('18.3', true), ['18.3']);
   igual('un bloque sin subnumerales aparte no cambia («19»)', e.resolverBloques('19', true), ['19']);
   igual('un numeral que no es bloque propio va a sus bloques («A2»)', e.resolverBloques('A2', true), ['A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5']);
+}
+
+log('\ncronograma del documento con más periodos que la ficha: montos sumados (montosAgrupados)');
+{
+  const e = await esquemaListo(registro.get('fte-salud-mental'));
+  const meses = Array.from({ length: 15 }, (_, k) => `Mes ${k + 1}`).join(' | ');
+  const fila = (nombre, m) => [nombre, ...Array.from({ length: 15 }, (_, k) => m[k + 1] ?? ''), 0].join(' | ');
+  const texto = [
+    'Alternativa 1: se programa en 15 meses.',
+    'Cronograma financiero',
+    `Componente | ${meses} | Total`,
+    fila('Infraestructura', { 8: '1 000.50', 9: 2000, 10: 3000, 13: 500 }),
+    fila('Plan de mantenimiento', { 14: 900 }),
+    fila('Liquidación', { 15: 700 }),
+    'Supervisión | 10 | 10 | 10 | 30',
+  ].join('\n');
+  const base = () => [
+    { campo: 'I524', valor: 'meses', cita: 'se programa en 15 meses' },
+    { campo: 'I525', valor: 15, cita: 'se programa en 15 meses' },
+    { campo: 'T545', valor: 1000.5, cita: texto.split('\n')[3] },
+    { campo: 'V545', valor: 2000, cita: texto.split('\n')[3] },
+    { campo: 'I553', valor: 10, cita: 'Supervisión | 10 | 10 | 10 | 30' },
+  ];
+  const agrupa = (t) => {
+    const datos = base();
+    const descartados = [];
+    montosAgrupados(e, datos, t, descartados);
+    return [datos.map((d) => `${d.campo}=${d.valor}`).sort(), descartados.length];
+  };
+  igual('15 meses son 5 trimestres: se suman, se completan las filas de los meses 13 a 15 y sale la que perdió sus columnas', agrupa(texto), [
+    ['I524=trimestres', 'I525=5', 'L545=3000.5', 'M545=3000', 'N545=500', 'N549=900', 'N555=700'], 1]);
+  igual('12 meses caben: no se toca nada', agrupa(texto.replace(' | Mes 13 | Mes 14 | Mes 15', ''))[0].length, 5);
+  const datos = base();
+  montosAgrupados(e, datos, texto);
+  const campos = datos.map((d) => ({ ...e.porId.get(d.campo), id: d.campo, hoja: e.porId.get(d.campo).hoja ?? e.hoja, opciones: [{ valor: d.campo === 'I524' ? 'meses' : d.campo === 'I525' ? 15 : d.valor, fuentes: [{ cita: d.cita, ...(d.agrupado ? { agrupado: true } : {}) }] }] }));
+  agruparPeriodos(e, campos, new Map());
+  igual('con los montos ya sumados, el tipo y el número de otro archivo también se agrupan', campos.filter((c) => /^I52[45]$/.test(c.id)).map((c) => c.opciones[0].valor), ['trimestres', 5]);
+}
+
+log('\nmatriz con un establecimiento por columna (marcasPorCodigo)');
+{
+  const e = await esquemaListo(registro.get('fte-salud-mental'));
+  const codigos = { 'G!J41': '00003414', 'G!C56': '00027199', 'G!C57': 7015 };
+  const marcas = (t) => { const r = marcasPorCodigo(e, t, (id) => codigos[id]); return [r.datos.map((d) => d.campo), r.cubiertos.has('G!E103')]; };
+  const cab = 'Servicio\tCruz Blanca (00007015)\tHospital San José (00003414)\tCSMC Nuevo Horizonte (00027199)\tOtro (00009999)';
+  igual('cada marca va a la columna de su código, no a la del documento', marcas(`${cab}\nMedicina familiar\t\t\tX\nPsiquiatria\t\tX\tX\tX`), [['G!F103', 'G!E104', 'G!F104'], true]);
+  igual('en un PDF que perdió las celdas vacías no se adivina', marcas(`${cab.replaceAll('\t', ' | ')}\nMedicina familiar | X`), [[], false]);
+  igual('un cuadro de referencias (origen y destino con código) no es una matriz', marcas('Cruz Blanca (00007015)\tHospital San José (00003414)\t12 min\nMedicina familiar\tX\t'), [[], false]);
+}
+
+log('\ncuadros iguales, uno por subtabla (copiasEntreGrupos)');
+{
+  const e = await esquemaListo(registro.get('fte-salud-mental'));
+  const filas = ['Materiales constructivos', 'Zonificación sísmica', 'Deterioro por antigüedad'];
+  const de = (celdas) => celdas.map((campo, i) => ({ campo, valor: 0, cita: `${filas[i]} | Bajo` }));
+  const datos = [...de(['H!G37', 'H!G38', 'H!G39']), ...de(['H!G54', 'H!G55', 'H!G56'])];
+  const cuadro = filas.map((f) => `${f} | Bajo`).join('\n');
+  igual('un solo cuadro en el documento: la segunda subtabla es copia', copiasEntreGrupos(e, datos, cuadro).size, 3);
+  const suelto = [{ campo: 'H!G71', valor: 0, cita: `${filas[0]} | Bajo` }];
+  igual('un dato suelto puesto en una tercera no hace copias a las que sí tienen su cuadro', [...copiasEntreGrupos(e, [...suelto, ...datos], `${cuadro}\n${cuadro}`)].filter((i) => i > 0).length, 0);
+  igual('dos cuadros en el documento: cada subtabla tiene el suyo', copiasEntreGrupos(e, datos, `${cuadro}\n${cuadro}`).size, 0);
+}
+
+log('\nuna línea que da el dato de las dos alternativas');
+{
+  const e = await esquemaListo(registro.get('fte-salud-mental'));
+  const texto = ['Descripción de la alternativa 2', 'Actividad | Alternativa 1 | Alternativa 2', 'Contratación del expediente técnico | 1 | 1', 'Metas de la alternativa 2', 'Son 11 años en la alternativa 1 y 11 años en la alternativa 2.', 'Ambientes de consulta externa | 7'].join('\n');
+  const par = (a, b, cita, valor) => [...mismaLineaEnDosAlternativas(e, [{ campo: a, valor, cita }, { campo: b, valor, cita }], texto).fuera];
+  igual('cuadro con una columna por alternativa: se quedan los dos', par('N219', 'S219', 'Contratación del expediente técnico | 1 | 1', 1), []);
+  igual('oración que nombra las dos, citada a medias', par('N228', 'S228', 'Son 11 años en la alternativa 1 y 11 años', '11 años'), []);
+  igual('una línea bajo «Metas de la alternativa 2» sigue siendo de la 2', par('T461', 'ALT2!T48', 'Ambientes de consulta externa | 7', 7), [0]);
+  const conNota = (campo, nota, valor = 7) => [...mismaLineaEnDosAlternativas(e, [{ campo, valor, cita: 'Ambientes de consulta externa | 7', nota }], texto).fuera];
+  igual('en la 1, con la nota «de la alternativa 2» y la línea de la 2: no se propone', conNota('T461', 'Metas de la alternativa 2.'), [0]);
+  igual('«igual que en la alternativa 2» sí vale para la 1', conNota('T461', 'Igual que en la alternativa 2.'), []);
+  const imp = ['Impactos de la alternativa 1', 'Impacto | Tipo', 'Deterioro del suelo | Negativo'];
+  const iguales = (frase) => [...mismaLineaEnDosAlternativas(e, ['O440', 'ALT2!O27'].map((campo) => ({ campo, valor: 'Negativo', cita: imp[2] })), [...imp, frase].join('\n')).fuera];
+  igual('la frase tras el cuadro dice que los de la 2 son los mismos: se quedan los dos', iguales('Los impactos de la alternativa 2 son los mismos que los de la alternativa 1.'), []);
+  igual('sin esa frase, el cuadro es solo de la 1', iguales('Ambas se evaluaron en campo.'), [1]);
+  const costos = [['ALT2!U76', 443520], ['ALT2!U77', 260480], ['ALT2!U78', 66330]].map(([campo, valor]) => ({ campo, valor }));
+  igual('la suma de filas que ya tienen la suya no va en otra', [...sumaDeOtrasFilas(e, [...costos, { campo: 'ALT2!U80', valor: 770330, nota: 'Suma de las tres construcciones.' }])], [3]);
+  igual('una suma de otras cosas se queda', [...sumaDeOtrasFilas(e, [...costos, { campo: 'ALT2!U80', valor: 90480, nota: 'Suma de dos renglones.' }])], []);
+  const lugar = (campo) => ({ campo, valor: '220101', cita: 'Moyobamba Moyobamba San Martín (distrito, provincia, departamento)' });
+  igual('el mismo distrito en dos filas (zona sanitaria y sector) no es una copia', [...lineaEnDosFilas(e, [lugar('G!F9'), lugar('G!F10')])], []);
 }
 
 log('\nfila de un cuadro por periodos corrida por sus celdas vacías (periodosCorridos)');

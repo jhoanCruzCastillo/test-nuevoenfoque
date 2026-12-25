@@ -102,6 +102,12 @@ export function dicenUnaSola(textos) {
 const plano = (s) => clave(String(s ?? '').replace(/[|;\t]/g, ' ')).replace(/\s+/g, ' ').trim();
 const TITULO = /^\s*(?:\d+(?:\.\d+)*[.)]?|[ivxlc]+[.)])\s+\S/i;
 
+/** ¿El texto nombra dos alternativas distintas («Actividad | Alternativa 1 | Alternativa 2»)? */
+const nombraDos = (t) => {
+  const nums = [...sinAlternativaNegada(clave(t ?? '')).matchAll(new RegExp(ALT.source, 'g'))].map(numero);
+  return new Set(nums).size > 1;
+};
+
 /**
  * Alternativa de la que habla la línea del documento que contiene la cita: la primera que nombra esa línea o,
  * si no nombra ninguna, el título más cercano encima («8. Alternativa 2»). 'comun' si ese título dice que es
@@ -139,6 +145,30 @@ export function alternativaDeLinea(texto, cita) {
 }
 
 /**
+ * ¿La línea citada da el mismo dato para las dos alternativas? Porque las nombra («… 11 años en la alternativa 1 y de
+ * 11 años en la alternativa 2») o porque su cuadro tiene una columna por alternativa («Actividad | Alternativa 1 |
+ * Alternativa 2»), o porque lo dice la frase que sigue a su cuadro («Los impactos de la alternativa 2 son los
+ * mismos que los de la alternativa 1»). Tienen que decirlo todas las líneas del documento que contienen la cita.
+ */
+function daLasDos(texto, cita) {
+  const c = plano(cita).replace(/…$/, '').trim();
+  if (c.length < 10) return false;
+  const lineas = String(texto).split(/\r?\n/);
+  const celdas = (l) => /[\t|]/.test(l);
+  const de = (i) => {
+    if (nombraDos(lineas[i])) return !dicenIgualParaLasDos(lineas[i]);
+    for (let j = i - 1; j >= Math.max(0, i - 40) && celdas(lineas[i]) && celdas(lineas[j]); j--) if (nombraDos(lineas[j])) return true;
+    if (!celdas(lineas[i])) return false;
+    let j = i + 1;
+    while (j < lineas.length && (celdas(lineas[j]) || !lineas[j].trim())) j++;
+    const tras = `${lineas[j] ?? ''} ${lineas[j + 1] ?? ''}`.split(/\.(?:\s|$)/)[0];
+    return j - i <= 40 && nombraDos(tras) && /\b(?:l[oa]s mism[oa]s|iguales|identic[oa]s)\b/.test(clave(tras)) && !/\b(?:excepto|salvo|menos|resto|demas)\b/.test(clave(tras));
+  };
+  const suyas = lineas.flatMap((l, i) => (plano(l).includes(c) ? [i] : []));
+  return suyas.length > 0 && suyas.every(de);
+}
+
+/**
  * Una misma línea del documento (misma cita y mismo valor) llenó un campo de la alternativa 1 y su par de la
  * alternativa 2: la IA no supo de cuál es. Se queda el de la alternativa que nombra la línea o su título
  * («Metas de infraestructura de la alternativa 2 (…): … Plan de contingencia: 420 m2» → solo la alternativa 2);
@@ -158,8 +188,18 @@ export function mismaLineaEnDosAlternativas(esquema, datos, texto) {
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push({ i, alt, c });
   });
+  // La IA lo puso en la alternativa 1 pero ella misma anota «trimestre 4 de la alternativa 2», y la línea es de la 2.
+  // Solo una fila de cuadro (montos y metas): un texto de la 1 sí puede valer para la 2 («mismos impactos que la 1»).
+  datos.forEach((d, i) => {
+    const c = esquema.porId.get(d?.campo);
+    const alt = c && alternativaDe(esquema, c);
+    if (alt !== 1 || typeof d.valor !== 'number' || !d.cita || !d.nota || nombraDos(d.nota)) return;
+    const dicha = /\b(?:igual|iguales|mism[oa]s?|tambien|comun|ambas)\b/.test(clave(d.nota)) ? null : alternativaDeTexto(d.nota);
+    if (dicha && dicha !== alt && alternativaDeLinea(texto, d.cita) === dicha) fuera.add(i);
+  });
   for (const g of grupos.values()) {
     if (new Set(g.map((x) => x.alt)).size < 2) continue;
+    if (daLasDos(texto, datos[g[0].i].cita)) continue;
     const n = alternativaDeLinea(texto, datos[g[0].i].cita);
     if (typeof n !== 'number' || !g.some((x) => x.alt === n)) continue;
     const salen = g.filter((x) => x.alt !== n);

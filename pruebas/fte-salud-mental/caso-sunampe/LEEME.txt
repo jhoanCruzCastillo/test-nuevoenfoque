@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE SALUD MENTAL COMUNITARIA (no es un documento oficial)
+
+Caso: CSMC Nuevo Horizonte – Sunampe (costa)
+Plantilla: fte-salud-mental. Lo genera generar_casos.py con los datos de caso_sunampe.py.
+
+Qué prueba: costa, ejecución de 12 meses (cronograma mensual completo), dos alternativas costeadas, población por edades en Excel, foto del taller y personal por año.
+Conflictos: índice de cobertura de la alternativa 1 (12: 72 %; 14: 75 %).
+Fe de erratas: equipos biomédicos de la alternativa 1 (312 840 -> 321 480) y enfermeras de hoy (2 -> 3).
+Sin dato: toma de muestras y esterilización en varios cuadros, tecnólogo de laboratorio, dos riesgos de sostenibilidad, documento de arreglo institucional.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-salud-mental/caso-sunampe

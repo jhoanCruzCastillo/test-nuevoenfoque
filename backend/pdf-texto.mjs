@@ -15,9 +15,10 @@ const abrir = async (ruta) =>
 
 /**
  * Sube cuando cambia cómo se arma el texto: los PDF leídos con una versión anterior se vuelven a leer
- * al analizarlos (ver adjuntos.mjs). 2: tablas con las celdas vacías en su columna.
+ * al analizarlos (ver adjuntos.mjs). 2: tablas con las celdas vacías en su columna. 3: tablas con bordes leídas
+ * por sus líneas dibujadas (celdas de varios renglones).
  */
-export const VERSION_TEXTO_PDF = 2;
+export const VERSION_TEXTO_PDF = 3;
 
 /** @returns {Promise<{ texto: string, paginas: number }>} */
 export async function textoPdf(ruta) {
@@ -27,7 +28,7 @@ export async function textoPdf(ruta) {
     for (let n = 1; n <= pdf.numPages; n++) {
       const pagina = await pdf.getPage(n);
       const { items } = await pagina.getTextContent();
-      partes.push(`--- Página ${n} ---\n${lineasDe(items).join('\n')}`);
+      partes.push(`--- Página ${n} ---\n${lineasConTablas(items, await tablasDibujadas(pagina)).join('\n')}`);
       pagina.cleanup();
     }
   } finally {
@@ -132,6 +133,176 @@ function alinearTabla(filas, texto) {
     }
     return cols.map((c) => c[0] ?? '').join(' | ');
   });
+}
+
+// --- Tablas con bordes ------------------------------------------------------------------------------
+
+const TOL = 2; // puntos: dos líneas más juntas que esto son el mismo borde
+const MAX_CELDA = 900; // letras: más que esto en una celda es un marco de página o un diseño, no una tabla
+
+/**
+ * Tablas dibujadas con bordes en la página: por cada una, sus límites de columnas (xs, de izquierda a derecha) y
+ * de filas (ys, de arriba abajo) y sus bordes, para saber qué celdas están combinadas. Con ellas, una celda de
+ * varios renglones es una sola celda y una vacía no corre a las demás.
+ */
+async function tablasDibujadas(pagina) {
+  const h = []; // horizontales: { p: y, a: x0, b: x1 }
+  const v = []; // verticales:   { p: x, a: y0, b: y1 }
+  const linea = (x0, y0, x1, y1) => {
+    if (Math.abs(y0 - y1) <= 1 && Math.abs(x0 - x1) > TOL) h.push({ p: (y0 + y1) / 2, a: Math.min(x0, x1), b: Math.max(x0, x1) });
+    else if (Math.abs(x0 - x1) <= 1 && Math.abs(y0 - y1) > TOL) v.push({ p: (x0 + x1) / 2, a: Math.min(y0, y1), b: Math.max(y0, y1) });
+  };
+  const ops = await pagina.getOperatorList();
+  const TRAZA = new Set([OPS.stroke, OPS.closeStroke, OPS.fillStroke, OPS.eoFillStroke, OPS.closeFillStroke, OPS.closeEOFillStroke]);
+  const RELLENA = new Set([OPS.fill, OPS.eoFill]);
+  let ctm = [1, 0, 0, 1, 0, 0];
+  const pila = [];
+  const punto = (x, y) => [ctm[0] * x + ctm[2] * y + ctm[4], ctm[1] * x + ctm[3] * y + ctm[5]];
+  for (let i = 0; i < ops.fnArray.length; i++) {
+    const f = ops.fnArray[i];
+    const a = ops.argsArray[i];
+    if (f === OPS.save) pila.push(ctm);
+    else if (f === OPS.restore) ctm = pila.pop() ?? ctm;
+    else if (f === OPS.transform) ctm = mul(ctm, a);
+    else if (f === OPS.constructPath) {
+      const pinta = ops.fnArray[i + 1];
+      const traza = TRAZA.has(pinta);
+      if (!traza && !RELLENA.has(pinta)) continue; // recortes
+      const [pasos, c] = a;
+      let k = 0;
+      let actual = null;
+      for (const op of pasos) {
+        if (op === OPS.moveTo) actual = punto(c[k++], c[k++]);
+        else if (op === OPS.lineTo) {
+          const sig = punto(c[k++], c[k++]);
+          if (traza && actual) linea(...actual, ...sig);
+          actual = sig;
+        } else if (op === OPS.rectangle) {
+          const [x, y, w, t] = [c[k++], c[k++], c[k++], c[k++]];
+          const [x0, y0] = punto(x, y);
+          const [x1, y1] = punto(x + w, y + t);
+          // Word dibuja los bordes como rectángulos muy delgados rellenos; un relleno ancho es un fondo.
+          if (Math.abs(y1 - y0) <= TOL) linea(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2);
+          else if (Math.abs(x1 - x0) <= TOL) linea((x0 + x1) / 2, y0, (x0 + x1) / 2, y1);
+          else if (traza) {
+            linea(x0, y0, x1, y0);
+            linea(x0, y1, x1, y1);
+            linea(x0, y0, x0, y1);
+            linea(x1, y0, x1, y1);
+          }
+          actual = [x0, y0];
+        } else if (op === OPS.curveTo) k += 6;
+        else if (op === OPS.curveTo2 || op === OPS.curveTo3) k += 4;
+      }
+    }
+  }
+  if (h.length + v.length > 6000) return []; // un plano, no una tabla
+
+  // Tablas: grupos de líneas que se tocan.
+  const grupo = Array.from({ length: h.length + v.length }, (_, i) => i);
+  const raiz = (i) => {
+    while (grupo[i] !== i) i = grupo[i] = grupo[grupo[i]];
+    return i;
+  };
+  h.forEach((x, i) => {
+    v.forEach((y, j) => {
+      if (y.p >= x.a - TOL && y.p <= x.b + TOL && x.p >= y.a - TOL && x.p <= y.b + TOL) grupo[raiz(i)] = raiz(h.length + j);
+    });
+  });
+  const grupos = new Map();
+  [...h, ...v].forEach((l, i) => {
+    const r = raiz(i);
+    if (!grupos.has(r)) grupos.set(r, { h: [], v: [] });
+    grupos.get(r)[i < h.length ? 'h' : 'v'].push(l);
+  });
+  const limites = (ls) => {
+    const out = [];
+    for (const p of ls.map((l) => l.p).sort((a, b) => a - b)) if (!out.length || p - out.at(-1) > TOL) out.push(p);
+    return out;
+  };
+  return [...grupos.values()]
+    .map((g) => ({ xs: limites(g.v), ys: limites(g.h).reverse(), h: g.h, v: g.v }))
+    .filter((t) => t.xs.length >= 3 && t.ys.length >= 3);
+}
+
+/** Filas de una tabla dibujada con el texto que cae en ella, o null si no parece una tabla de datos. */
+function filasDeTabla(tabla, items) {
+  const { xs, ys } = tabla;
+  const nc = xs.length - 1;
+  const nf = ys.length - 1;
+  const cubre = (ls, p, en) => ls.some((l) => Math.abs(l.p - p) <= TOL && l.a <= en && l.b >= en);
+  // Cada casilla de la cuadrícula apunta a la primera de su celda (combinada si no hay borde entre ellas).
+  const celda = Array.from({ length: nf }, (_, f) => Array.from({ length: nc }, (_, c) => [f, c]));
+  for (let f = 0; f < nf; f++)
+    for (let c = 0; c < nc; c++) {
+      const y = (ys[f] + ys[f + 1]) / 2;
+      const x = (xs[c] + xs[c + 1]) / 2;
+      if (c && !cubre(tabla.v, xs[c], y)) celda[f][c] = celda[f][c - 1];
+      else if (f && !cubre(tabla.h, ys[f], x)) celda[f][c] = celda[f - 1][c];
+    }
+  const textos = Array.from({ length: nf }, () => Array.from({ length: nc }, () => []));
+  for (const it of items) {
+    const x = it.transform[4] + (it.width ?? 0) / 2;
+    const y = it.transform[5] + (it.height ?? 0) * 0.3;
+    let c = 0;
+    while (c < nc - 1 && x > xs[c + 1]) c++;
+    let f = 0;
+    while (f < nf - 1 && y < ys[f + 1]) f++;
+    const [f0, c0] = celda[f][c];
+    textos[f0][c0].push(it);
+  }
+  const unir = (its) => {
+    let s = '';
+    let ant = null;
+    for (const it of its) {
+      const pegado = ant && Math.abs(ant.transform[5] - it.transform[5]) <= 2 && it.transform[4] - (ant.transform[4] + (ant.width ?? 0)) < 1;
+      s += (s && !pegado ? ' ' : '') + it.str;
+      ant = it;
+    }
+    return s.replace(/\s+/g, ' ').trim();
+  };
+  const filas = textos.map((f) => f.map(unir));
+  if (filas.some((f) => f.some((c) => c.length > MAX_CELDA))) return null;
+  // Con una sola columna escrita es un recuadro, no una tabla.
+  if (!filas.some((f) => f.filter(Boolean).length >= 2)) return null;
+  return filas.filter((f) => f.some(Boolean)).map((f) => f.join(' | '));
+}
+
+/** Líneas de la página: las tablas con bordes, por sus celdas; lo demás, por la posición de cada trozo. */
+function lineasConTablas(items, tablas) {
+  const dentro = (t, it) => {
+    const x = it.transform[4] + (it.width ?? 0) / 2;
+    const y = it.transform[5] + (it.height ?? 0) * 0.3;
+    return x >= t.xs[0] && x <= t.xs.at(-1) && y <= t.ys[0] && y >= t.ys.at(-1);
+  };
+  const de = new Map(); // trozo → tabla
+  const leidas = new Map(); // tabla → filas
+  // Las más chicas primero: una tabla dentro de un marco es suya, no del marco.
+  const area = (t) => (t.xs.at(-1) - t.xs[0]) * (t.ys[0] - t.ys.at(-1));
+  for (const t of [...tablas].sort((a, b) => area(a) - area(b))) {
+    const suyos = items.filter((it) => 'str' in it && it.str.trim() && !de.has(it) && dentro(t, it));
+    if (!suyos.length || suyos.some((it) => Math.abs(it.transform[1]) > 0.01)) continue; // texto girado
+    const filas = filasDeTabla(t, suyos);
+    if (!filas) continue;
+    leidas.set(t, filas);
+    for (const it of suyos) de.set(it, t);
+  }
+  const out = [];
+  const puestas = new Set();
+  let sueltos = [];
+  for (const it of items) {
+    const t = de.get(it);
+    if (!t) {
+      sueltos.push(it);
+      continue;
+    }
+    if (puestas.has(t)) continue;
+    puestas.add(t);
+    out.push(...lineasDe(sueltos), ...leidas.get(t));
+    sueltos = [];
+  }
+  out.push(...lineasDe(sueltos));
+  return out;
 }
 
 // --- Imágenes -------------------------------------------------------------------------------------

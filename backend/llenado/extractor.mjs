@@ -10,6 +10,7 @@
 // Cada valor se valida en código contra la regla del campo (lista o número); lo que no pasa se descarta
 // con su motivo. El resultado se guarda y no se vuelve a pedir a la IA para ese archivo.
 import { VERSION_ESQUEMA } from './esquema.mjs';
+import { montosAgrupados } from './agrupar.mjs';
 import { conReintentos } from './reintentos.mjs';
 import { filasCorridas, tablaOrdinal } from './propuesta.mjs';
 import { aNumero, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, lineaQueNombra, negativoPorAusencia, notaDudosa, opcionDelTexto, respuestaDeLaCita, respuestaDeLaNota, socialSinRespaldo, validar } from './valores.mjs';
@@ -1511,6 +1512,7 @@ export class Extractor {
       });
     }
     periodosCorridos(esquema, datos, texto);
+    montosAgrupados(esquema, datos, texto, descartados);
     const repetidas = sinFilasRepetidas(esquema, datos, descartados);
     // La IA repitió una fila de una tabla sin rótulos y corrió las de abajo una fila (el ES 4 en la fila 5 y el 5
     // fuera de la tabla). Quitada la repetida, las de abajo suben: así la última queda libre para lo que faltó.

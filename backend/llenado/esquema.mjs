@@ -99,6 +99,7 @@ export class Esquema {
     this.notasNumeral = op.notasNumeral ?? {};
     this.porLugar = op.porLugar ?? []; // cuadros que se repiten por centro poblado (lugares.mjs)
     this.filasDe = op.filasDe ?? []; // cuadros cuyas filas nombra otro cuadro (porNombre.mjs)
+    this.matrices = op.matrices ?? []; // cuadros cuyas columnas son códigos de otras celdas (matriz.mjs)
     this.pistas = op.pistas ?? {};
     /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */
     this.periodos = (op.periodos ?? []).filter((p) => p?.tipo && p.numero && p.max);
