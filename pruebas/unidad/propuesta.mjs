@@ -1333,6 +1333,23 @@ log('\nceldas sin el prefijo de su hoja (hojasPorContexto)');
   igual('los datos sin prefijo ya no se pierden', r.datos.map((d) => `${d.campo}=${d.valor}`), ['OYM!E30=personal', 'OYM!F30=1', 'OYM!G30=3400', 'PSOC!G76=0.847', 'PSOC!G77=0.79']);
 }
 
+log('\nuna celda sin prefijo que también está en la hoja principal (riego tecnificado)');
+{
+  const rt = await esquemaListo(registro.get('fts-riego-tecnificado'));
+  const ex = Object.create(Extractor.prototype);
+  const cita = '2.2 Componentes de Aducción Canal de concreto 48.5 l/s 820 m 128 104 960';
+  const de = (datos) => ex.revisar(rt, ['2', '19.1'], { datos }, `${cita}\nEN EL SECTOR 128`).datos.map((d) => `${d.campo}=${d.valor}`);
+  igual('si sale de la línea que llena su fila en el anexo, es del anexo', de([{ c: 'COS!D23', v: 'Canal de concreto', cita }, { c: 'COS!F23', v: 820, cita }, { c: 'G23', v: 128, cita }, { c: 'COS!J23', v: 48.5, cita }]).includes('COS!G23=128'), true);
+  igual('si sale de otra línea, es de la principal', de([{ c: 'COS!D23', v: 'Canal de concreto', cita }, { c: 'COS!F23', v: 820, cita }, { c: 'G23', v: 'EN EL SECTOR 128', cita: 'EN EL SECTOR 128' }]).includes('G23=EN EL SECTOR 128'), true);
+  const { completarPorRotulo } = await import('../../backend/llenado/renglones.mjs');
+  const oua = ['Organización\tNombre', 'Junta de usuarios\tJunta Bagua', 'Comisión de usuarios\tComisión La Peca', 'Comité de usuarios\tComité La Tranquilla'];
+  const dado = [['E92', 1], ['E93', 2], ['E94', 3]].map(([campo, i]) => ({ campo, valor: oua[i].split('\t')[1], cita: oua[i] }));
+  igual('el encabezado de un cuadro no es el dato de la fila que se le parece', completarPorRotulo(rt, dado, oua.join('\n')).map((d) => `${d.campo}=${d.valor}`), []);
+  igual('una fila que sí está se completa', completarPorRotulo(rt, dado.slice(0, 2), oua.join('\n')).map((d) => `${d.campo}=${d.valor}`), ['E94=Comité La Tranquilla']);
+  const lugar = [['E63', 'Junín'], ['E64', 'Tarma'], ['E65', 'Acobamba']].map(([campo, valor]) => ({ campo, valor, cita: 'x' }));
+  igual('el ubigeo de la hoja principal, con sus nombres uno debajo de otro', ubigeosPorNombre(rt, new Map([['a', lugar]])).get('a').at(-1).valor, '120702');
+}
+
 log('\nvalores que dicen que el dato no está');
 {
   igual('«Por designar» no es un dato', sinDato('Por designar'), true);

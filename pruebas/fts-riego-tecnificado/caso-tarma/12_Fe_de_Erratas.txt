@@ -1,0 +1,7 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE RIEGO TECNIFICADO (no es un documento oficial)
+
+En la memoria descriptiva, vías de acceso, tramo Acobamba – Muylo: la distancia dice 6.2 km y debe decir 5.7 km.
+
+En el diagnóstico social, indicador de eficiencia de aplicación del riego parcelario: la meta dice 75 % y debe decir 78 %.

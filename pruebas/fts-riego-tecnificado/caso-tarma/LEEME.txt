@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE RIEGO TECNIFICADO (no es un documento oficial)
+
+Caso: Riego tecnificado Muylo – Acobamba, Tarma (sierra)
+Plantilla: fts-riego-tecnificado. Lo genera generar_casos.py con los datos de caso_tarma.py.
+
+Qué prueba: dos métodos de riego, cédulas y Kc por mes en Excel, licencia en un PDF escaneado, presupuesto con metrado y unidad en una misma celda,
+una fe de erratas y un conflicto (96 usuarios en el padrón y 94 en el acta). El 340 l/s es el caudal del río y el 31 l/s el de diseño: ninguno es el autorizado.
+Sin dato: alternativa 2, bombeo, porcentaje público de las obras parcelarias, otras organizaciones de usuarios.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fts-riego-tecnificado/caso-tarma

@@ -1,0 +1,1525 @@
+{
+ "id": "fts-riego-tecnificado",
+ "nombre": "Ficha Técnica Específica Simplificada: Mejoramiento del Sistema de Riego Parcelario (Riego Tecnificado)",
+ "nombreCorto": "FTS Riego tecnificado",
+ "sector": "Agricultura y Riego",
+ "emisor": "MIDAGRI",
+ "marco": "R.M. N° 0044-2018-MINAGRI; Ley N° 32437 y su reglamento, D.S. N° 002-2026-MIDAGRI",
+ "descripcion": "Ficha Técnica Específica Simplificada para proyectos de riego tecnificado a nivel de parcela (aspersión, goteo, multicompuertas y otros), de hasta 750 UIT.",
+ "hojaPrincipal": "1. Identificación",
+ "base": "base.xlsx",
+ "reconocer": {
+  "hojas": [
+   "1. Identificación",
+   "2. Balance Hídrico",
+   "3. Costos",
+   "4. Beneficios",
+   "5. Sostenibilidad",
+   "Oferta",
+   "Kc",
+   "Demanda"
+  ]
+ },
+ "datos": {
+  "campos": "campos.json",
+  "secciones": "secciones.json",
+  "anexos": "anexos.json"
+ },
+ "documentos": [
+  "rtec-formato-fts",
+  "rtec-instructivo-fts",
+  "rtec-aprobacion-fts",
+  "rtec-reglamento-ley-32437",
+  "rtec-ley-32437",
+  "mef-directiva-001-2019",
+  "guia-ex-ante",
+  "lineamientos-pred",
+  "anexo02-clasificador",
+  "anexo11-parametros",
+  "reglamento-2026",
+  "reglamento-2026-presentacion"
+ ],
+ "asistente": {
+  "dominio": "la Ficha Técnica Específica Simplificada de Riego Tecnificado del MIDAGRI (mejoramiento del sistema de riego parcelario), en el marco de Invierte.pe (Perú)",
+  "reglas": [
+   "Cita de dónde sale cada indicación (por ejemplo: \"Ficha, 15.2\", \"Instructivo, 14\" o \"D.S. N° 002-2026-MIDAGRI, art. 45\").",
+   "La ficha tiene cinco hojas numeradas: 1. Identificación (1 a 11), 2. Balance Hídrico (12 a 17), 3. Costos (18 a 22), 4. Beneficios (23 y 24) y 5. Sostenibilidad (25 a 31); y cuatro de cálculo: Oferta, Kc, Demanda y Balance. Di siempre en qué hoja está lo que explicas.",
+   "Cuándo se usa: proyectos de riego tecnificado a nivel de parcela de hasta 750 UIT (S/ 4 125 000 con la UIT 2026 de S/ 5 500). Las obras de captación, conducción y distribución de un sistema de riego van en la Ficha Técnica Estándar de Infraestructura de Riego.",
+   "La ficha y su instructivo son de 2017-2018 y citan la Ley N° 28585 (Programa de Riego Tecnificado), derogada por la Ley N° 32437 (setiembre de 2025). El reglamento vigente es el D.S. N° 002-2026-MIDAGRI (marzo de 2026). Avísalo cuando hables de financiamiento, modalidades o requisitos.",
+   "Financiamiento vigente (art. 45): obras comunes, 100 % públicas; obras parcelarias, hasta 80 %; hasta 100 % para productores con 2 hectáreas o menos; tope de 20 UIT por productor en lo parcelario. En la ficha se cambia en 19.3 (hoja 3. Costos, J64); en blanco vale 80 %.",
+   "Los rótulos de 1.1 y 1.2 (servicio e indicador de brecha) vienen con los nombres antiguos y se pueden editar. Los indicadores vigentes del Sector son los de la R.M. N° 0262-2024-MIDAGRI: «Porcentaje de superficie agrícola sin riego tecnificado». Pide verificarlos con la OPMI.",
+   "Las IOARR no se aplican a la tecnificación del riego parcelario (D.S. N° 002-2026-MIDAGRI, art. 34).",
+   "El instructivo numera distinto el final: su 23 (sostenibilidad) es el 25 de la ficha, y así hasta su 29, que es el 31. Los numerales 23 y 24 de la ficha (beneficios y evaluación) no los explica.",
+   "Salen solos: el área a beneficiar toma la de 1.3; la oferta de 14.2 sale de la hoja Oferta; la demanda, de las cédulas de 15, el Kc y el clima (hojas Kc y Demanda); los costos de 19.2 y 20.2, del presupuesto de 19.1; los beneficios y el flujo de 24, de 19 a 23.",
+   "La ficha de la plataforma corrige cálculos del Excel oficial: la reposición entra en el año que dice 21, los costos de capacitación y asistencia usan su meta y todos los cultivos cuentan en los beneficios. Si el usuario compara con su Excel y no coincide, puede ser por eso.",
+   "Caben cuatro cultivos por cédula y dos métodos de riego. Si el proyecto tiene más, sugiere agrupar los que se parecen."
+  ]
+ },
+ "llenado": {
+  "omitir": [],
+  "primero": [
+   "G18",
+   "BAL!C61",
+   "BAL!D61",
+   "BAL!E61",
+   "BAL!F61",
+   "BAL!C62",
+   "BAL!D62",
+   "BAL!E62",
+   "BAL!F62",
+   "BAL!C90",
+   "BAL!D90",
+   "BAL!E90",
+   "BAL!F90",
+   "BAL!C91",
+   "BAL!D91",
+   "BAL!E91",
+   "BAL!F91"
+  ],
+  "bloques": [
+   "6.1",
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.5",
+   "6.6",
+   "12",
+   "14",
+   "15.1",
+   "15.2",
+   "17",
+   "18",
+   "19.1",
+   "19.2",
+   "19.3",
+   "19.5",
+   "20",
+   "21",
+   "22",
+   "23.1",
+   "23.2",
+   "25",
+   "26",
+   "27",
+   "30"
+  ],
+  "pistas": {
+   "1": "código único del proyecto en el Banco de Inversiones; hectáreas con las que el proyecto cierra la brecha (superficie que se tecnifica)",
+   "2": "nombre del proyecto: naturaleza de intervención, objeto y localización",
+   "4": "Unidad Formuladora: sector, pliego, nombre, persona que formula la ficha y persona responsable de la UF",
+   "5": "Unidad Ejecutora de Inversiones: sector, pliego, nombre, responsable y órgano técnico",
+   "6.1": "región, provincia, distrito y localidad",
+   "6.2": "coordenadas UTM del proyecto, altura, región natural y ubigeo",
+   "6.3": "vertiente, cuenca, subcuenca y microcuenca",
+   "6.4": "vías de acceso por tramos: distancia, tiempo, tipo de vía y estado",
+   "6.5": "AAA, ALA, junta, comisión y comité de usuarios; si la organización está formalizada",
+   "6.6": "fuentes de agua (río, quebrada, manantial, reservorio, pozo): nombre, coordenadas y altitud",
+   "7": "descripción de la situación actual y problema central",
+   "8": "población afectada y población objetivo: usuarios (familias), personas, organización",
+   "9": "objetivo central, indicadores (rendimiento y eficiencia de riego) con valor actual y meta",
+   "10": "matriz de involucrados: posición, intereses y contribución",
+   "11": "alternativas de solución",
+   "12": "horizonte de evaluación y su sustento",
+   "14": "licencia o acreditación de disponibilidad hídrica, caudal autorizado y fuente de la oferta",
+   "15.1": "demanda sin proyecto: método de riego actual, eficiencia y cédula de cultivo por mes (hectáreas)",
+   "15.2": "demanda con proyecto: áreas, métodos de riego tecnificado, eficiencias y cédula de cultivo por mes (hectáreas)",
+   "17": "análisis de tamaño, de localización y de tecnología",
+   "18": "descripción de la alternativa de solución",
+   "19.1": "presupuesto: expediente técnico, componentes de las obras comunes, obras parcelarias, capacitación y asistencia técnica, con metas y costos unitarios; potencia de bombeo",
+   "19.2": "fechas de inicio y término de cada componente",
+   "19.3": "porcentaje de las obras parcelarias que paga el Estado",
+   "19.5": "modalidad de ejecución",
+   "20": "cronograma de avance físico en porcentaje, por trimestre y año",
+   "21": "costo de reposición y año en que se aplica",
+   "22": "costos anuales de operación y mantenimiento sin y con proyecto; datos del bombeo (horas, días, tarifa, combustible)",
+   "23.1": "beneficios sin proyecto: área, rendimiento, precio en chacra y costo de producción de cada cultivo",
+   "23.2": "beneficios con proyecto: área, rendimiento, precio en chacra y costo de producción de cada cultivo; de los permanentes, por año",
+   "25": "responsable de la operación y mantenimiento; actas y documentos de compromiso",
+   "26": "desastres en la zona, peligros con su nivel, medidas de reducción del riesgo y su costo",
+   "27": "certificación ambiental, impactos negativos y medidas de mitigación",
+   "30": "fecha de formulación de la ficha",
+   "OFE": "caudal asignado, horas de riego por hectárea, área regada y frecuencia (turno) de riego de cada mes",
+   "KC": "coeficientes de cultivo Kc por mes",
+   "DEM": "evapotranspiración de referencia (Eto) y precipitación efectiva por mes, en mm/día"
+  },
+  "notas": {
+   "G10": "Código único de inversiones (CUI) o código de idea. Si el documento dice que todavía no tiene, no lo pongas.",
+   "G18": "Solo el número de hectáreas que el proyecto pasa a riego tecnificado (el área a beneficiar). De ella toma el área todo el cálculo hídrico.",
+   "B23": "Tal como está en el NOMBRE del proyecto, no en la descripción de las obras. Solo la naturaleza («MEJORAMIENTO», «AMPLIACIÓN», «CREACIÓN»), sin el objeto.",
+   "E23": "Solo el objeto («DEL SERVICIO DE PROVISIÓN DE AGUA PARA RIEGO TECNIFICADO»), sin la naturaleza ni el lugar.",
+   "G23": "Desde el lugar hasta el final del nombre («EN EL SECTOR …, DISTRITO DE …»).",
+   "G77": "La subcuenca, con su nombre.",
+   "E71": "Metros sobre el nivel del mar; solo el número.",
+   "B117": "El texto de la situación actual tal como lo trae el documento, completo y sin resumir. Sale del diagnóstico: una frase suelta sobre la eficiencia de riego en el cálculo de la demanda no es.",
+   "B122": "Solo la frase del problema central. Sus causas y efectos ya vienen escritos en el formato.",
+   "B157": "Solo la frase del objetivo central.",
+   "G162": "Rendimiento de hoy del cultivo predominante, en kg por hectárea (5 toneladas = 5000).",
+   "H162": "Rendimiento al que se quiere llegar, en kg por hectárea.",
+   "G163": "Eficiencia de aplicación de hoy, como número (35 si es 35 %).",
+   "H163": "Eficiencia de aplicación con proyecto, como número (75 si es 75 %).",
+   "D143": "De dónde sale el NÚMERO de afectados (un padrón, un censo). No es el documento que estás leyendo.",
+   "D150": "De dónde sale el NÚMERO de beneficiarios (un padrón, un censo). No es el documento que estás leyendo.",
+   "COS!C11": "La descripción técnica de lo que se construye e instala en la alternativa elegida, completa. No es el nombre de las alternativas (eso va en 11).",
+   "BAL!D51": "La fuente que el documento cita para la oferta («Aforos…», «Estudio hidrológico…»). No es el documento que estás leyendo ni la resolución de la licencia.",
+   "BAL!D77": "La fuente que el documento cita para la demanda sin proyecto.",
+   "BAL!D106": "La fuente que el documento cita para la demanda con proyecto.",
+   "D182": "El nombre corto, no la descripción de las obras. Los sistemas de riego de la alternativa 1, con las palabras del documento.",
+   "D183": "La alternativa 2. Si el documento dice que no hay, escribe lo que dice («No hay alternativa 2»).",
+   "BAL!G10": "10 o 15 años de generación de beneficios.",
+   "BAL!E30": "El nombre y número del documento de la Autoridad Nacional del Agua (resolución administrativa o directoral).",
+   "BAL!E34": "Caudal que autoriza la licencia o la acreditación, en l/s. No es el caudal de cada mes.",
+   "BAL!E58": "El método que usan HOY los agricultores, como lo llama el cuadro o la ficha de la demanda («Gravedad por surcos»). Una frase de la descripción de la zona que solo cuenta cómo llega el agua no va aquí.",
+   "F96": "X si el documento dice que la organización de usuarios está formalizada o reconocida por la Autoridad Nacional del Agua (por ejemplo, con una resolución). Si no lo está, la X va en H96.",
+   "H96": "X solo si el documento dice que la organización de usuarios NO está formalizada o que lo está tramitando.",
+   "BAL!E59": "Eficiencia de aplicación de hoy, con su signo de porcentaje.",
+   "BAL!E81": "Hectáreas que se riegan con el primer método. Las dos áreas suman el área a beneficiar.",
+   "BAL!E83": "Como número con el signo aparte: 75 si es 75 %.",
+   "BAL!E87": "Como número con el signo aparte: 90 si es 90 %.",
+   "COS!H20": "Costo total del expediente técnico (sin los demás componentes), en soles.",
+   "COS!G38": "Costo por hectárea de las obras dentro de las parcelas. El área sale sola.",
+   "COS!C45": "Potencia de la bomba en Hp. Si el riego es por presión natural (gravedad) no hay bombeo: no pongas nada.",
+   "COS!J64": "Solo si el documento dice qué parte de las OBRAS PARCELARIAS paga el Estado (80 %, 100 %). No es el porcentaje de toda la inversión.",
+   "COS!G107": "Costo de reponer los equipos que duran menos que el horizonte (cintas, mangueras), sin sumarlo a la inversión.",
+   "COS!G109": "El número del año (del 1 al 10), no el año de calendario.",
+   "SOS!B11": "Quién operará y mantendrá el sistema, con el texto del documento.",
+   "SOS!E86": "Fecha en que se formuló la ficha."
+  },
+  "notasNumeral": {
+   "2": "El nombre del proyecto va partido en tres celdas que, leídas seguidas, dan el nombre completo: no repitas palabras de una en otra.",
+   "4": "La persona que formula la ficha y la responsable de la Unidad Formuladora son distintas casi siempre. La profesión va en su columna, sin el nombre.",
+   "5": "La UEI es la que ejecutará el proyecto; no es la Unidad Formuladora aunque sean de la misma municipalidad. El órgano técnico es el área que ejecuta («Gerencia de Desarrollo Económico»), no una persona.",
+   "6.2": "Del ÁREA que se va a regar. Las coordenadas y la altitud de la captación, el río o el pozo van en 6.6, no aquí. Coordenadas UTM en metros: el este tiene 6 cifras y el norte 7. La zona va como «18 - L».",
+   "6.3": "Vertiente = del Pacífico, del Atlántico o del Titicaca.",
+   "6.4": "Un tramo por fila, en el orden del viaje. El tiempo va en horas: 45 minutos es 0.75. El estado es una sola letra: B, R o M.",
+   "6.5": "Las tres organizaciones van por nivel: junta, comisión y comité de usuarios. La marca X va solo en una de las dos casillas de la última fila.",
+   "6.6": "Una fila por tipo de fuente: el nombre de un río va en la fila «Río», el de una quebrada en la suya. Llena solo los tipos de fuente que usa el proyecto.",
+   "8.1": "Población AFECTADA: todos los usuarios de la junta, la comisión o el sector con riego sin tecnificar. No es la que recibe el proyecto: si el documento solo dice cuántas familias tiene el comité o el sector beneficiado, esa es la objetivo. «Nivel mayor de la OUA» es una organización por ENCIMA de la junta: no repitas ahí la junta.",
+   "8.2": "Población OBJETIVO: los beneficiarios directos, los que tendrán riego tecnificado. Usuarios = familias o productores del padrón; personas = usuarios por los integrantes de cada familia.",
+   "9.2": "El indicador 1 es el rendimiento del cultivo predominante y el 2 la eficiencia de riego.",
+   "10": "Solo de un cuadro o una lista de involucrados con sus intereses. Un acta donde se reúnen los productores no agrega involucrados. Un involucrado por fila, en el orden del documento. Ámbito y posición van en una palabra (local; beneficiario). La contribución es lo que aporta, no lo que le interesa.",
+   "14.1": "SI o NO en cada casilla. Si el documento es una licencia, licencia = SI; si es una acreditación de disponibilidad hídrica, acreditación = SI. Pon NO en la otra solo si el documento lo dice.",
+   "15.1": "Situación de HOY. La cédula sale del cuadro con las hectáreas de cada mes: un texto que solo menciona los cultivos no da sus nombres aquí. Cada columna es un cultivo (hasta cuatro): su método de riego, su nombre y sus hectáreas en cada mes. Pon hectáreas solo en los meses en que el cultivo está en campo: un mes sin área se deja vacío, no se escribe 0. En la cita copia la FILA COMPLETA del mes, y la columna sale del encabezado del cuadro.",
+   "15.2": "Situación CON proyecto. La cédula sale del cuadro con las hectáreas de cada mes: un texto que solo menciona los cultivos no da sus nombres aquí. Método 1 y método 2 son los dos sistemas de riego que se instalan, con su área y su eficiencia; si hay uno solo, llena solo el 1. En la cédula cada columna es un cultivo con el método con que se regará: tiene que ser uno de los dos de arriba. Un cultivo que se riega con dos métodos va en dos columnas. Un mes sin área se deja vacío, no se escribe 0.",
+   "17": "Tamaño, localización y tecnología son tres textos distintos: cada uno con su párrafo del documento, completo.",
+   "19.1": "Cada fila es un componente fijo de las obras comunes. «Tipo de ítem» es una lista: la opción que nombra el documento («No contempla» solo si el documento dice que ese componente no se necesita). «Meta» = cantidad en la unidad de la fila; «costo unitario» = lo que cuesta una unidad (no el total de la fila). «Capacidad de producción» = el caudal, el volumen o la capacidad del componente, en la unidad que dice la columna. Las tuberías que llevan el agua desde la captación hasta la cámara de carga son aducción; desde la cámara de carga o el reservorio, conducción; las que la reparten a las parcelas, distribución. Un pase aéreo, un puente o una alcantarilla son obras de arte; válvulas de aire, de purga y medidores, equipos de control y protección; hidrantes y arcos, arcos de riego. En la cita copia la FILA COMPLETA del presupuesto. Los totales salen solos.",
+   "19.2": "Fechas de inicio y término de cada componente, en el orden: estudio definitivo, instalación de equipos, capacitación y asistencia técnica.",
+   "20.1": "Porcentaje de avance físico de cada componente en cada periodo; cada fila suma 100 %. Las cuatro primeras columnas son los trimestres del año 1. Copia los porcentajes del cuadro de avance, no los montos en soles (esos salen solos).",
+   "22": "Costos de UN año. «Sin proyecto» es lo que se gasta hoy en la operación y el mantenimiento del riego; «con proyecto», lo que se gastará. No son los costos de producción de los cultivos. Los datos del bombeo solo se llenan si hay bomba; motor eléctrico o a combustión, no los dos.",
+   "25.2": "Un acuerdo por fila, todas las filas del cuadro de compromisos en su orden: el documento firmado (cualquier acta, un convenio, una carta de compromiso) y a qué se comprometen, aunque el compromiso sea sembrar la cédula o ceder el terreno. Lo que cada grupo ofrece en la matriz de involucrados no es un acuerdo.",
+   "26.1": "Una sola X.",
+   "26.2": "Cada fila es un peligro fijo. Llena solo los que afectan a la zona: el nivel en una palabra (BAJO, MEDIO, ALTO), la medida y su costo en soles.",
+   "27.1": "La X va en SÍ solo si el proyecto YA tiene la certificación ambiental aprobada por la DGAAA. Si está en trámite o se presentará, va en NO.",
+   "27.2": "Un impacto por fila, con su medida y su costo. Los de la ejecución de la obra van arriba y los de la operación abajo.",
+   "OFE.1": "Sale del cuadro de oferta o de aforos por mes. El caudal AUTORIZADO de una licencia no es el caudal de cada mes, y un turno mencionado de pasada en la descripción de la zona tampoco. Datos de la oferta de cada mes: caudal que entrega la organización de usuarios (l/s), horas de riego por hectárea en cada dotación, hectáreas que se riegan y cada cuántos días toca el turno. Si el documento da un solo valor para todos los meses, ponlo en los doce.",
+   "DEM.1": "En mm por día. Si el documento da la precipitación efectiva o la evapotranspiración en mm por MES, no la pongas.",
+   "23.1": "SIN proyecto. Los cultivos estacionales (los que se siembran y cosechan en el año) van en columnas, uno por columna: hectáreas, rendimiento en kg por hectárea, precio en chacra en soles por kg y costo de producción en soles por hectárea. Los permanentes (frutales, alfalfa, pastos) van aparte, con un dato por año. Si el documento da un solo valor para todos los años, ponlo solo en el año 1: los años en blanco repiten el anterior. Un rendimiento en toneladas pásalo a kilos. La meta de un indicador (línea de base y meta) no es el rendimiento del año 1. En la cita copia la FILA COMPLETA del cuadro.",
+   "23.2": "CON proyecto. Los cultivos estacionales (los que se siembran y cosechan en el año) van en columnas, uno por columna: hectáreas, rendimiento en kg por hectárea, precio en chacra en soles por kg y costo de producción en soles por hectárea. Los permanentes (frutales, alfalfa, pastos) van aparte, con un dato por año. Si el documento da un solo valor para todos los años, ponlo solo en el año 1: los años en blanco repiten el anterior. Un rendimiento en toneladas pásalo a kilos. La meta de un indicador (línea de base y meta) no es el rendimiento del año 1. En la cita copia la FILA COMPLETA del cuadro.",
+   "KC.1": "Kc de los cultivos sin proyecto, un número por mes. «Cultivo 1» es el de la primera columna de la cédula sin proyecto, «cultivo 2» el de la segunda, y así. Pon Kc solo en los meses en que el documento lo da. En la cita copia la FILA COMPLETA del cuadro, con el nombre del cultivo, de enero a diciembre: revisa que la última columna sea diciembre.",
+   "KC.2": "Kc de los cultivos con proyecto, un número por mes. «Cultivo 1» es el de la primera columna de la cédula con proyecto, «cultivo 2» el de la segunda, y así. Pon Kc solo en los meses en que el documento lo da. En la cita copia la FILA COMPLETA del cuadro, con el nombre del cultivo, de enero a diciembre: revisa que la última columna sea diciembre."
+  },
+  "controles": [
+   {
+    "id": "costo-total",
+    "hoja": "3. Costos",
+    "celda": "F57",
+    "bloque": "19.1",
+    "nombre": "Costo total de inversión del proyecto (los cuatro componentes), en S/"
+   },
+   {
+    "id": "obras-comunes",
+    "hoja": "3. Costos",
+    "celda": "G53",
+    "bloque": "19.1",
+    "nombre": "Costo de las obras comunes (sin las parcelarias, la capacitación ni el expediente), en S/"
+   },
+   {
+    "id": "obras-parcelarias",
+    "hoja": "3. Costos",
+    "celda": "H53",
+    "bloque": "19.1",
+    "nombre": "Costo total de las obras parcelarias (dentro de las parcelas), en S/"
+   },
+   {
+    "id": "om-sin",
+    "hoja": "3. Costos",
+    "celda": "C121",
+    "bloque": "22",
+    "nombre": "Costo total anual de operación y mantenimiento SIN proyecto, en S/"
+   },
+   {
+    "id": "om-con",
+    "hoja": "3. Costos",
+    "celda": "H121",
+    "bloque": "22",
+    "nombre": "Costo total anual de operación y mantenimiento CON proyecto, en S/"
+   },
+   {
+    "id": "area",
+    "hoja": "2. Balance Hídrico",
+    "celda": "E57",
+    "bloque": "15.2",
+    "nombre": "Área total a beneficiar (la que se tecnifica), en ha"
+   },
+   {
+    "id": "oferta-anual",
+    "hoja": "2. Balance Hídrico",
+    "celda": "F49",
+    "bloque": "14",
+    "nombre": "Volumen total disponible de agua al año (oferta), en m3"
+   },
+   {
+    "id": "demanda-con",
+    "hoja": "2. Balance Hídrico",
+    "celda": "H104",
+    "bloque": "15.2",
+    "nombre": "Demanda total de agua al año CON proyecto, en m3"
+   },
+   {
+    "id": "van",
+    "hoja": "4. Beneficios",
+    "celda": "C103",
+    "bloque": "23.2",
+    "nombre": "VAN del proyecto, en S/"
+   }
+  ],
+  "filasDe": [
+   {
+    "juegos": [
+     {
+      "nombres": "KC!C19:C22",
+      "cuadros": [
+       "KC!D19:O22"
+      ]
+     }
+    ]
+   },
+   {
+    "juegos": [
+     {
+      "nombres": "KC!C48:C51",
+      "cuadros": [
+       "KC!D48:O51"
+      ]
+     }
+    ]
+   }
+  ],
+  "conCifras": [
+   {
+    "filas": "BAL!C62:F62",
+    "cifras": "BAL!C63:F74"
+   },
+   {
+    "filas": "BAL!C91:F91",
+    "cifras": "BAL!C92:F103"
+   },
+   {
+    "filas": "BEN!C14:G14",
+    "cifras": "BEN!C15:G17"
+   },
+   {
+    "filas": "BEN!C49:G49",
+    "cifras": "BEN!C50:G52"
+   }
+  ],
+  "ubigeos": [
+   {
+    "ubigeo": "E73:E73",
+    "nombres": [
+     "E65",
+     "E64",
+     "E63"
+    ]
+   }
+  ],
+  "literales": [
+   "B117",
+   "B122",
+   "B157",
+   "BAL!B149",
+   "BAL!B152",
+   "BAL!B155",
+   "COS!C11",
+   "SOS!B11"
+  ]
+ },
+ "revision": {
+  "opcionales": [
+   "1",
+   "11",
+   "21",
+   "19.3",
+   "6.6"
+  ],
+  "condicionales": {
+   "26.2": {
+    "celda": "C24",
+    "hoja": "5. Sostenibilidad",
+    "es": "X"
+   },
+   "27.2": {
+    "celda": "C50",
+    "hoja": "5. Sostenibilidad",
+    "es": "X"
+   }
+  },
+  "reglas": [
+   {
+    "id": "tope-uit",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.3",
+    "celdas": [
+     "G63"
+    ],
+    "max": 4125000,
+    "nivel": "error",
+    "texto": "19.3: la inversión total (S/ {valor}) pasa de 750 UIT = S/ {max} (UIT 2026). Esta ficha simplificada es solo hasta ese monto: por encima corresponde la ficha estándar del Sector u otro documento técnico."
+   },
+   {
+    "id": "area-metodos",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.2",
+    "celdas": [
+     "XFD57"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "E81",
+    "nivel": "error",
+    "texto": "15.2: las áreas de los dos métodos de riego no suman el área a beneficiar (diferencia: {valor} ha). El área a beneficiar es la de 1.3."
+   },
+   {
+    "id": "cedula-sin",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.1",
+    "celdas": [
+     "XFD62"
+    ],
+    "max": 0.01,
+    "ver": "G63",
+    "nivel": "aviso",
+    "texto": "15.1: en algún mes la cédula sin proyecto ocupa más hectáreas que el área a beneficiar (sobran {valor} ha)."
+   },
+   {
+    "id": "cedula-con",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.2",
+    "celdas": [
+     "XFD91"
+    ],
+    "max": 0.01,
+    "ver": "G92",
+    "nivel": "aviso",
+    "texto": "15.2: en algún mes la cédula con proyecto ocupa más hectáreas que el área a beneficiar (sobran {valor} ha)."
+   },
+   {
+    "id": "metodo-cultivo",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.2",
+    "celdas": [
+     "XFD90"
+    ],
+    "max": 0,
+    "ver": "C90",
+    "nivel": "error",
+    "texto": "15.2: {valor} cultivo(s) de la cédula con proyecto tienen un método de riego que no es ninguno de los dos de arriba: su demanda de agua queda en cero."
+   },
+   {
+    "id": "metodos-iguales",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.2",
+    "celdas": [
+     "XFD82"
+    ],
+    "max": 0,
+    "ver": "E86",
+    "nivel": "aviso",
+    "texto": "15.2: el método 1 y el método 2 son el mismo: deja uno solo con toda el área."
+   },
+   {
+    "id": "ef-1",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.2",
+    "celdas": [
+     "XFD83"
+    ],
+    "min": 50,
+    "max": 95,
+    "ver": "E83",
+    "nivel": "aviso",
+    "texto": "15.2: la eficiencia del método 1 es {valor} %. Se escribe como número (75, no 0.75) y la de un riego tecnificado suele estar entre 50 y 95."
+   },
+   {
+    "id": "ef-2",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.2",
+    "celdas": [
+     "XFD87"
+    ],
+    "min": 50,
+    "max": 95,
+    "ver": "E87",
+    "nivel": "aviso",
+    "texto": "15.2: la eficiencia del método 2 es {valor} %. Se escribe como número (90, no 0.90) y la de un riego tecnificado suele estar entre 50 y 95."
+   },
+   {
+    "id": "ef-sin",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "15.1",
+    "celdas": [
+     "XFD59"
+    ],
+    "min": 0.2,
+    "max": 0.6,
+    "ver": "E59",
+    "nivel": "aviso",
+    "texto": "15.1: la eficiencia de aplicación sin proyecto es {valor}: el riego por gravedad convencional suele estar entre 20 % y 60 %."
+   },
+   {
+    "id": "caudal-autorizado",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "14.2",
+    "celdas": [
+     "XFD34"
+    ],
+    "max": 0.001,
+    "ver": "E34",
+    "nivel": "error",
+    "texto": "14.2: el caudal de algún mes pasa del autorizado en {valor} l/s. Revisa la hoja Oferta o el documento de la ANA."
+   },
+   {
+    "id": "balance-negativo",
+    "tipo": "rango",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "16.2",
+    "celdas": [
+     "XFD131"
+    ],
+    "min": 0,
+    "ver": "C131",
+    "nivel": "aviso",
+    "texto": "16.2: hay meses con déficit de agua con proyecto (el peor: {valor} m3). Ajusta la cédula, el área o el turno de riego: la oferta en estiaje limita el área que se puede atender."
+   },
+   {
+    "id": "horas-dia",
+    "tipo": "rango",
+    "hoja": "Oferta",
+    "numeral": "OFE.1",
+    "celdas": [
+     "XFD11"
+    ],
+    "max": 24,
+    "ver": "G11",
+    "nivel": "aviso",
+    "texto": "Oferta: el tiempo de riego de una dotación equivale a {valor} horas de riego por día, más de las {max} que tiene el día. Revisa las horas por hectárea, el área y la frecuencia."
+   },
+   {
+    "id": "agua-sin-documento",
+    "tipo": "siEntonces",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "14.1",
+    "si": {
+     "y": [
+      {
+       "celda": "F29",
+       "es": "NO"
+      },
+      {
+       "celda": "I29",
+       "es": "NO"
+      }
+     ]
+    },
+    "entonces": {
+     "celda": "F29",
+     "es": "SI"
+    },
+    "nivel": "error",
+    "texto": "14.1: el proyecto no tiene licencia ni acreditación de disponibilidad hídrica. Una de las dos es necesaria para formular (D.S. N° 002-2026-MIDAGRI, art. 38.3)."
+   },
+   {
+    "id": "agua-documento",
+    "tipo": "siEntonces",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "14.1",
+    "si": {
+     "o": [
+      {
+       "celda": "F29",
+       "es": "SI"
+      },
+      {
+       "celda": "I29",
+       "es": "SI"
+      }
+     ]
+    },
+    "entonces": {
+     "celda": "E30",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "14.1: falta el documento de la ANA que sustenta la licencia o la acreditación."
+   },
+   {
+    "id": "horizonte-15",
+    "tipo": "siEntonces",
+    "hoja": "2. Balance Hídrico",
+    "numeral": "12",
+    "si": {
+     "celda": "G10",
+     "es": [
+      "15",
+      15
+     ]
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "G17",
+       "lleno": true
+      },
+      {
+       "celda": "G18",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "12: un horizonte de 15 años necesita su sustento (cultivo de rendimiento tardío u otro). El flujo del formato calcula solo 10 años."
+   },
+   {
+    "id": "fechas-52",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.2",
+    "celdas": [
+     "XFD52"
+    ],
+    "min": 0,
+    "ver": "J52",
+    "nivel": "error",
+    "texto": "19.2: el estudio definitivo termina antes de empezar."
+   },
+   {
+    "id": "fechas-53",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.2",
+    "celdas": [
+     "XFD53"
+    ],
+    "min": 0,
+    "ver": "J53",
+    "nivel": "error",
+    "texto": "19.2: la instalación de equipos termina antes de empezar."
+   },
+   {
+    "id": "fechas-54",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.2",
+    "celdas": [
+     "XFD54"
+    ],
+    "min": 0,
+    "ver": "J54",
+    "nivel": "error",
+    "texto": "19.2: la capacitación termina antes de empezar."
+   },
+   {
+    "id": "fechas-55",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.2",
+    "celdas": [
+     "XFD55"
+    ],
+    "min": 0,
+    "ver": "J55",
+    "nivel": "error",
+    "texto": "19.2: la asistencia técnica termina antes de empezar."
+   },
+   {
+    "id": "avance-88",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "20.1",
+    "celdas": [
+     "XFD88"
+    ],
+    "min": 0.999,
+    "max": 1.001,
+    "ver": "J88",
+    "nivel": "error",
+    "texto": "20.1: el avance físico de «estudio definitivo» no suma 100 % (suma {valor}, donde 1 = 100 %)."
+   },
+   {
+    "id": "avance-89",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "20.1",
+    "celdas": [
+     "XFD89"
+    ],
+    "min": 0.999,
+    "max": 1.001,
+    "ver": "J89",
+    "nivel": "error",
+    "texto": "20.1: el avance físico de «riego tecnificado» no suma 100 % (suma {valor}, donde 1 = 100 %)."
+   },
+   {
+    "id": "avance-90",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "20.1",
+    "celdas": [
+     "XFD90"
+    ],
+    "min": 0.999,
+    "max": 1.001,
+    "ver": "J90",
+    "nivel": "error",
+    "texto": "20.1: el avance físico de «capacitación en O&M» no suma 100 % (suma {valor}, donde 1 = 100 %)."
+   },
+   {
+    "id": "avance-91",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "20.1",
+    "celdas": [
+     "XFD91"
+    ],
+    "min": 0.999,
+    "max": 1.001,
+    "ver": "J91",
+    "nivel": "error",
+    "texto": "20.1: el avance físico de «asistencia técnica» no suma 100 % (suma {valor}, donde 1 = 100 %)."
+   },
+   {
+    "id": "aporte-parcelario",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.3",
+    "celdas": [
+     "J64"
+    ],
+    "max": 0.8,
+    "nivel": "aviso",
+    "texto": "19.3: el Estado paga más del 80 % de las obras parcelarias. Solo se admite para productores con 2 hectáreas o menos (D.S. N° 002-2026-MIDAGRI, art. 45.c): deja constancia en el padrón."
+   },
+   {
+    "id": "tope-productor",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "19.3",
+    "celdas": [
+     "XFD64"
+    ],
+    "max": 110000,
+    "ver": "G64",
+    "nivel": "aviso",
+    "texto": "19.3: el aporte público a las obras parcelarias sale a S/ {valor} por usuario, más del tope de 20 UIT = S/ {max} por productor (D.S. N° 002-2026-MIDAGRI, art. 45.d; UIT 2026)."
+   },
+   {
+    "id": "modalidad-prt",
+    "tipo": "siEntonces",
+    "hoja": "3. Costos",
+    "numeral": "19.5",
+    "si": {
+     "celda": "D79",
+     "es": "ADMINISTRACIÓN INDIRECTA - LEY N° 28585 PRT"
+    },
+    "entonces": {
+     "celda": "D79",
+     "es": "ADMINISTRACIÓN DIRECTA"
+    },
+    "nivel": "aviso",
+    "texto": "19.5: la Ley N° 28585 (PRT) fue derogada por la Ley N° 32437. Elige una de las modalidades del art. 41 de su reglamento (D.S. N° 002-2026-MIDAGRI)."
+   },
+   {
+    "id": "reposicion-anio",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "21",
+    "celdas": [
+     "XFD107"
+    ],
+    "max": 0,
+    "ver": "G109",
+    "nivel": "error",
+    "texto": "21: hay costo de reposición pero falta el año en que se aplica: no entra al flujo de caja."
+   },
+   {
+    "id": "reposicion-rango",
+    "tipo": "rango",
+    "hoja": "3. Costos",
+    "numeral": "21",
+    "celdas": [
+     "G109"
+    ],
+    "min": 1,
+    "max": 10,
+    "nivel": "error",
+    "texto": "21: el año de la reposición es {valor}: debe ser un número del {min} al {max}."
+   },
+   {
+    "id": "bombeo-horas",
+    "tipo": "siEntonces",
+    "hoja": "3. Costos",
+    "numeral": "22",
+    "si": {
+     "celda": "C45",
+     "mayorQue": 0
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "I127",
+       "lleno": true
+      },
+      {
+       "celda": "I128",
+       "lleno": true
+      },
+      {
+       "o": [
+        {
+         "celda": "I131",
+         "lleno": true
+        },
+        {
+         "y": [
+          {
+           "celda": "I134",
+           "lleno": true
+          },
+          {
+           "celda": "I135",
+           "lleno": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "22: hay equipo de bombeo (19.1) pero faltan sus horas, días o el costo de la energía o del combustible: el gasto de impulsión queda en cero."
+   },
+   {
+    "id": "dos-motores",
+    "tipo": "siEntonces",
+    "hoja": "3. Costos",
+    "numeral": "22",
+    "si": {
+     "y": [
+      {
+       "celda": "I131",
+       "mayorQue": 0
+      },
+      {
+       "celda": "I134",
+       "mayorQue": 0
+      }
+     ]
+    },
+    "entonces": {
+     "celda": "I134",
+     "lleno": false
+    },
+    "nivel": "aviso",
+    "texto": "22: hay datos de motor eléctrico y de motor a combustión a la vez: el gasto de impulsión se cuenta dos veces."
+   },
+   {
+    "id": "area-14",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD14"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "C15",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-15",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD15"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "D15",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-16",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD16"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "E15",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-17",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD17"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "F15",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-18",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD18"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "G15",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-25",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD25"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "C26",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-35",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.1",
+    "celdas": [
+     "XFD35"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "C36",
+    "nivel": "aviso",
+    "texto": "23.1: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-49",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD49"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "C50",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-50",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD50"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "D50",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-51",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD51"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "E50",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-52",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD52"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "F50",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-53",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD53"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "G50",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-61",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD61"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "C62",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "area-71",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "23.2",
+    "celdas": [
+     "XFD71"
+    ],
+    "min": -0.01,
+    "max": 0.01,
+    "ver": "C72",
+    "nivel": "aviso",
+    "texto": "23.2: las hectáreas de este cultivo no son las de su cédula en 15 (diferencia: {valor} ha)."
+   },
+   {
+    "id": "van",
+    "tipo": "rango",
+    "hoja": "4. Beneficios",
+    "numeral": "24.2",
+    "celdas": [
+     "XFD103"
+    ],
+    "min": 0,
+    "ver": "C103",
+    "nivel": "aviso",
+    "texto": "24.2: el VAN es negativo (S/ {valor}): con estos datos el proyecto no es rentable."
+   },
+   {
+    "id": "oua",
+    "tipo": "unaMarca",
+    "hoja": "1. Identificación",
+    "numeral": "6.5",
+    "celdas": [
+     "F96",
+     "H96"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "6.5: marca una sola: la organización de usuarios está o no formalizada por la ANA.",
+    "textoVacio": "6.5: falta marcar si la organización de usuarios está formalizada por la ANA."
+   },
+   {
+    "id": "desastres",
+    "tipo": "unaMarca",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.1",
+    "celdas": [
+     "C23",
+     "C24"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "26.1: marca una sola opción, NO o SÍ.",
+    "textoVacio": "26.1: falta marcar NO o SÍ."
+   },
+   {
+    "id": "ambiental",
+    "tipo": "unaMarca",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "27.1",
+    "celdas": [
+     "C50",
+     "C51"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "27.1: marca una sola opción, NO o SÍ.",
+    "textoVacio": "27.1: falta marcar NO o SÍ."
+   },
+   {
+    "id": "objetivo-usuarios",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "8.2",
+    "celdas": [
+     "XFD148"
+    ],
+    "max": 0,
+    "ver": "D148",
+    "nivel": "error",
+    "texto": "8: la población objetivo tiene {valor} usuarios más que la afectada: debe ser una parte de ella."
+   },
+   {
+    "id": "objetivo-personas",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "8.2",
+    "celdas": [
+     "XFD149"
+    ],
+    "max": 0,
+    "ver": "D149",
+    "nivel": "error",
+    "texto": "8: la población objetivo tiene {valor} personas más que la afectada: debe ser una parte de ella."
+   },
+   {
+    "id": "meta-rendimiento",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "9.2",
+    "celdas": [
+     "XFD162"
+    ],
+    "min": 0.001,
+    "ver": "H162",
+    "nivel": "aviso",
+    "texto": "9.2: la meta del rendimiento es menor o igual que el valor actual."
+   },
+   {
+    "id": "meta-eficiencia",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "9.2",
+    "celdas": [
+     "XFD163"
+    ],
+    "min": 0.001,
+    "ver": "H163",
+    "nivel": "aviso",
+    "texto": "9.2: la meta de la eficiencia de riego es menor o igual que el valor actual."
+   },
+   {
+    "id": "utm-este",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "6.2",
+    "celdas": [
+     "F70",
+     "D102:D107"
+    ],
+    "min": 100000,
+    "max": 900000,
+    "nivel": "aviso",
+    "texto": "Coordenada este fuera del Perú en UTM: {valor}."
+   },
+   {
+    "id": "utm-norte",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "6.2",
+    "celdas": [
+     "H70",
+     "E102:E107"
+    ],
+    "min": 7960000,
+    "max": 10000000,
+    "nivel": "aviso",
+    "texto": "Coordenada norte fuera del Perú en UTM: {valor}."
+   },
+   {
+    "id": "zona",
+    "tipo": "formato",
+    "hoja": "1. Identificación",
+    "numeral": "6.2",
+    "celdas": [
+     "J70",
+     "F102:F107"
+    ],
+    "patron": "^1[789]\\s*-?\\s*[K-Mk-m]( *[Ss](ur)?)?$",
+    "nivel": "aviso",
+    "texto": "La zona UTM va como «18 - L» (17, 18 o 19 y su letra)"
+   },
+   {
+    "id": "altura",
+    "tipo": "rango",
+    "hoja": "1. Identificación",
+    "numeral": "6.2",
+    "celdas": [
+     "E71",
+     "G102:G107"
+    ],
+    "min": 0,
+    "max": 5200,
+    "nivel": "aviso",
+    "texto": "Altitud {valor} msnm: revisa el dato."
+   },
+   {
+    "id": "peligro-29",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D29",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E29",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 29: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-30",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D30",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E30",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 30: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-31",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D31",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E31",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 31: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-32",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D32",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E32",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 32: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-33",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D33",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E33",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 33: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-34",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D34",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E34",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 34: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-35",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D35",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E35",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 35: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-36",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D36",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E36",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 36: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-37",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D37",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E37",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 37: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-38",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D38",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E38",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 38: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-39",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D39",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E39",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 39: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-40",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D40",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E40",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 40: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-41",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D41",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E41",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 41: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligro-42",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "D42",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "E42",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "26.2, fila 42: el peligro tiene nivel pero no su medida de reducción del riesgo."
+   },
+   {
+    "id": "peligros",
+    "tipo": "siEntonces",
+    "hoja": "5. Sostenibilidad",
+    "numeral": "26.2",
+    "si": {
+     "celda": "C24",
+     "es": "X"
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "D29",
+       "lleno": true
+      },
+      {
+       "celda": "D30",
+       "lleno": true
+      },
+      {
+       "celda": "D31",
+       "lleno": true
+      },
+      {
+       "celda": "D32",
+       "lleno": true
+      },
+      {
+       "celda": "D33",
+       "lleno": true
+      },
+      {
+       "celda": "D34",
+       "lleno": true
+      },
+      {
+       "celda": "D35",
+       "lleno": true
+      },
+      {
+       "celda": "D36",
+       "lleno": true
+      },
+      {
+       "celda": "D37",
+       "lleno": true
+      },
+      {
+       "celda": "D38",
+       "lleno": true
+      },
+      {
+       "celda": "D39",
+       "lleno": true
+      },
+      {
+       "celda": "D40",
+       "lleno": true
+      },
+      {
+       "celda": "D41",
+       "lleno": true
+      },
+      {
+       "celda": "D42",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "26: marcaste que hubo desastres en el área, pero no hay ningún peligro con su nivel."
+   }
+  ]
+ },
+ "profundo": {
+  "identidad": [
+   {
+    "celda": "E37",
+    "nombre": "Pliego de la Unidad Formuladora"
+   },
+   {
+    "celda": "E39",
+    "nombre": "Unidad Formuladora"
+   },
+   {
+    "celda": "B23",
+    "nombre": "Naturaleza de la intervención"
+   },
+   {
+    "celda": "G23",
+    "nombre": "Localización"
+   }
+  ],
+  "alcance": [],
+  "consulta": "criterios de formulación de proyectos de riego tecnificado, disponibilidad hídrica, balance hídrico, eficiencia de riego parcelario, estructura de financiamiento de obras comunes y parcelarias, asistencia técnica, gestión del riesgo, rentabilidad"
+ }
+}

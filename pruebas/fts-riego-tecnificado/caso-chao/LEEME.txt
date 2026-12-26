@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE RIEGO TECNIFICADO (no es un documento oficial)
+
+Caso: Riego por goteo Buena Vista – Chao, Virú (costa)
+Plantilla: fts-riego-tecnificado. Lo genera generar_casos.py con los datos de caso_chao.py.
+
+Qué prueba: un solo método de riego, frutales permanentes con rendimiento y costo por año, bombeo petrolero hoy y eléctrico con proyecto, acreditación (sin licencia),
+cédulas con los cultivos en filas, Kc con los cultivos en otro orden, tiempos de viaje en minutos, cronograma en porcentajes y también en soles, certificación ambiental ya aprobada.
+Sin dato: código único, microcuenca, comité de usuarios, segundo método de riego, impactos ambientales.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fts-riego-tecnificado/caso-chao

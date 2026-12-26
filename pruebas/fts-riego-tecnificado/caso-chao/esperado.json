@@ -1,0 +1,849 @@
+{
+ "plantilla": "fts-riego-tecnificado",
+ "caso": "Riego por goteo Buena Vista – Chao, Virú (costa)",
+ "celdas": {
+  "B23": "Mejoramiento",
+  "E23": {
+   "~": "servicio de provisión de agua"
+  },
+  "G23": {
+   "~": "Chao"
+  },
+  "G18": 60,
+  "E35": "Gobierno Regional",
+  "E37": {
+   "~": "Gobierno Regional La Libertad"
+  },
+  "E39": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "E41": {
+   "~": "Maruja Alcántara Ruiz"
+  },
+  "I41": {
+   "~": "Ingeniera Agrónoma"
+  },
+  "E43": {
+   "~": "Dante Cruzado Vera"
+  },
+  "I43": {
+   "~": "Ingeniero Economista"
+  },
+  "E48": "Gobierno Regional",
+  "E50": {
+   "~": "Gobierno Regional La Libertad"
+  },
+  "E52": {
+   "~": "Proyecto Especial Chavimochic"
+  },
+  "E54": {
+   "~": "Hilda Paredes Llanos"
+  },
+  "I54": {
+   "~": "Ingeniera Civil"
+  },
+  "E56": {
+   "~": "Subgerencia de Obras del"
+  },
+  "E63": "La Libertad",
+  "E64": "Virú",
+  "E65": "Chao",
+  "E66": {
+   "~": "Buena Vista"
+  },
+  "E73": "131202",
+  "F70": 756240,
+  "H70": 9057480,
+  "J70": "17 - L",
+  "E71": 118,
+  "E72": "Costa",
+  "C77": {
+   "~": "Pacífico"
+  },
+  "E77": {
+   "~": "Huamansaña"
+  },
+  "G77": {
+   "~": "Chao"
+  },
+  "B82": {
+   "~": "Trujillo"
+  },
+  "C82": {
+   "~": "Chao"
+  },
+  "D82": 65,
+  "E82": 1.25,
+  "F82": {
+   "~": "Carretera asfaltada"
+  },
+  "G82": "B",
+  "B83": {
+   "~": "Chao"
+  },
+  "C83": {
+   "~": "Buena Vista"
+  },
+  "D83": 7.5,
+  "E83": 0.25,
+  "F83": {
+   "~": "Carretera afirmada"
+  },
+  "G83": "R",
+  "E90": {
+   "~": "Huarmey Chicama"
+  },
+  "E91": {
+   "~": "Moche Virú Chao"
+  },
+  "E92": {
+   "~": "Junta de Usuarios Chao"
+  },
+  "E93": {
+   "~": "Comisión de Usuarios Buena Vista"
+  },
+  "E95": {
+   "~": "Asociación de Productores Agrarios Buena Vista"
+  },
+  "F96": "X",
+  "C106": {
+   "~": "Pozo tubular BV-02"
+  },
+  "D106": 756410,
+  "E106": 9057905,
+  "F106": "17 - L",
+  "G106": 121,
+  "B117": {
+   "~": "se pierde en acequias arenosas"
+  },
+  "B122": {
+   "~": "Bajos niveles de productividad agrícola en"
+  },
+  "B157": {
+   "~": "Adecuados niveles de productividad agrícola en"
+  },
+  "D140": "Rural",
+  "D141": 210,
+  "D142": 861,
+  "D143": {
+   "~": "Padrón de la"
+  },
+  "F140": {
+   "~": "Junta de Usuarios Chao"
+  },
+  "H140": {
+   "~": "Comisión de Usuarios Buena Vista"
+  },
+  "D147": "Rural",
+  "D148": 38,
+  "D149": 156,
+  "D150": {
+   "~": "Libro de socios"
+  },
+  "J147": {
+   "~": "Asociación de Productores Agrarios Buena Vista"
+  },
+  "B162": {
+   "~": "Rendimiento agrícola del"
+  },
+  "G162": 7800,
+  "H162": 11500,
+  "I162": {
+   "~": "Registro de cosecha"
+  },
+  "B163": {
+   "~": "Eficiencia de aplicación"
+  },
+  "G163": 45,
+  "H163": 90,
+  "I163": {
+   "~": "Informe de pruebas"
+  },
+  "B174": {
+   "~": "Asociación de Productores Agrarios Buena Vista"
+  },
+  "D174": "Local",
+  "E174": {
+   "~": "Organización privada"
+  },
+  "F174": "Beneficiario",
+  "G174": {
+   "~": "Cambiar a cultivos"
+  },
+  "I174": {
+   "~": "Cofinancia el 20"
+  },
+  "B175": {
+   "~": "Junta de Usuarios Chao"
+  },
+  "D175": "Regional",
+  "E175": {
+   "~": "Organización de usuarios"
+  },
+  "F175": "Cooperante",
+  "G175": {
+   "~": "Cuidar el acuífero"
+  },
+  "I175": {
+   "~": "Controla los volúmenes"
+  },
+  "B176": {
+   "~": "Productores aguas abajo"
+  },
+  "D176": "Local",
+  "E176": {
+   "~": "Particulares"
+  },
+  "F176": "Oponente",
+  "G176": {
+   "~": "Temor a que"
+  },
+  "I176": {
+   "~": "Participan en el"
+  },
+  "B177": {
+   "~": "Gobierno Regional La Libertad"
+  },
+  "D177": "Regional",
+  "E177": {
+   "~": "Gobierno Regional"
+  },
+  "F177": "Cooperante",
+  "G177": {
+   "~": "Ampliar el área"
+  },
+  "I177": {
+   "~": "Financia y ejecuta"
+  },
+  "D182": {
+   "~": "Riego presurizado por"
+  },
+  "D183": {
+   "~": "Riego por microaspersión"
+  },
+  "BAL!G10": 10,
+  "BAL!B13": {
+   "~": "plena producción en el quinto año"
+  },
+  "BAL!E30": {
+   "~": "0412-2025"
+  },
+  "BAL!E34": 62,
+  "BAL!I29": "SI",
+  "BAL!F29": "NO",
+  "OFE!G7": 60,
+  "OFE!G9": 6,
+  "OFE!G10": 60,
+  "OFE!G13": 18,
+  "OFE!H7": 60,
+  "OFE!H9": 6,
+  "OFE!H10": 60,
+  "OFE!H13": 18,
+  "OFE!I7": 60,
+  "OFE!I9": 6,
+  "OFE!I10": 60,
+  "OFE!I13": 18,
+  "OFE!J7": 60,
+  "OFE!J9": 6,
+  "OFE!J10": 60,
+  "OFE!J13": 18,
+  "OFE!K7": 60,
+  "OFE!K9": 6,
+  "OFE!K10": 60,
+  "OFE!K13": 18,
+  "OFE!L7": 60,
+  "OFE!L9": 6,
+  "OFE!L10": 60,
+  "OFE!L13": 20,
+  "OFE!M7": 60,
+  "OFE!M9": 6,
+  "OFE!M10": 60,
+  "OFE!M13": 20,
+  "OFE!N7": 60,
+  "OFE!N9": 6,
+  "OFE!N10": 60,
+  "OFE!N13": 20,
+  "OFE!O7": 60,
+  "OFE!O9": 6,
+  "OFE!O10": 60,
+  "OFE!O13": 20,
+  "OFE!P7": 60,
+  "OFE!P9": 6,
+  "OFE!P10": 60,
+  "OFE!P13": 18,
+  "OFE!Q7": 60,
+  "OFE!Q9": 6,
+  "OFE!Q10": 60,
+  "OFE!Q13": 18,
+  "OFE!R7": 60,
+  "OFE!R9": 6,
+  "OFE!R10": 60,
+  "OFE!R13": 18,
+  "BAL!D51": {
+   "~": "Prueba de bombeo del"
+  },
+  "DEM!F10": 5.2,
+  "DEM!F13": 0.1,
+  "DEM!G10": 5.4,
+  "DEM!G13": 0.1,
+  "DEM!H10": 5.1,
+  "DEM!H13": 0.1,
+  "DEM!I10": 4.3,
+  "DEM!I13": 0,
+  "DEM!J10": 3.4,
+  "DEM!J13": 0,
+  "DEM!K10": 2.8,
+  "DEM!K13": 0,
+  "DEM!L10": 2.6,
+  "DEM!L13": 0,
+  "DEM!M10": 2.8,
+  "DEM!M13": 0,
+  "DEM!N10": 3.2,
+  "DEM!N13": 0,
+  "DEM!O10": 3.8,
+  "DEM!O13": 0,
+  "DEM!P10": 4.3,
+  "DEM!P13": 0,
+  "DEM!Q10": 4.8,
+  "DEM!Q13": 0.1,
+  "BAL!E58": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!E59": "45 %",
+  "BAL!D77": {
+   "~": "Declaraciones de intención de"
+  },
+  "BAL!C61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!C62": {
+   "~": "MAÍZ AMARILLO DURO"
+  },
+  "BAL!C63": 35,
+  "BAL!C64": 35,
+  "BAL!C65": 35,
+  "BAL!C66": 35,
+  "BAL!C69": 30,
+  "BAL!C70": 30,
+  "BAL!C71": 30,
+  "BAL!C72": 30,
+  "BAL!C73": 30,
+  "BAL!D61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!D62": {
+   "~": "CAMOTE"
+  },
+  "BAL!D65": 20,
+  "BAL!D66": 20,
+  "BAL!D67": 20,
+  "BAL!D68": 20,
+  "BAL!D69": 20,
+  "BAL!E81": 60,
+  "BAL!E82": "GOTEO",
+  "BAL!E83": 90,
+  "BAL!C90": "GOTEO",
+  "BAL!C91": {
+   "~": "PALTO"
+  },
+  "BAL!C92": 40,
+  "BAL!C93": 40,
+  "BAL!C94": 40,
+  "BAL!C95": 40,
+  "BAL!C96": 40,
+  "BAL!C97": 40,
+  "BAL!C98": 40,
+  "BAL!C99": 40,
+  "BAL!C100": 40,
+  "BAL!C101": 40,
+  "BAL!C102": 40,
+  "BAL!C103": 40,
+  "BAL!D90": "GOTEO",
+  "BAL!D91": {
+   "~": "ESPÁRRAGO"
+  },
+  "BAL!D92": 20,
+  "BAL!D93": 20,
+  "BAL!D94": 20,
+  "BAL!D95": 20,
+  "BAL!D96": 20,
+  "BAL!D97": 20,
+  "BAL!D98": 20,
+  "BAL!D99": 20,
+  "BAL!D100": 20,
+  "BAL!D101": 20,
+  "BAL!D102": 20,
+  "BAL!D103": 20,
+  "BAL!D106": {
+   "~": "Plan de reconversión de"
+  },
+  "KC!D19": 0.6,
+  "KC!E19": 1,
+  "KC!F19": 1.15,
+  "KC!G19": 0.8,
+  "KC!J19": 0.4,
+  "KC!K19": 0.7,
+  "KC!L19": 1.05,
+  "KC!M19": 1.15,
+  "KC!N19": 0.75,
+  "KC!F20": 0.5,
+  "KC!G20": 0.8,
+  "KC!H20": 1.15,
+  "KC!I20": 1.1,
+  "KC!J20": 0.7,
+  "KC!D48": 0.75,
+  "KC!E48": 0.75,
+  "KC!F48": 0.72,
+  "KC!G48": 0.7,
+  "KC!H48": 0.7,
+  "KC!I48": 0.65,
+  "KC!J48": 0.65,
+  "KC!K48": 0.68,
+  "KC!L48": 0.7,
+  "KC!M48": 0.72,
+  "KC!N48": 0.75,
+  "KC!O48": 0.75,
+  "KC!D49": 0.95,
+  "KC!E49": 0.95,
+  "KC!F49": 0.9,
+  "KC!G49": 0.6,
+  "KC!H49": 0.5,
+  "KC!I49": 0.8,
+  "KC!J49": 0.95,
+  "KC!K49": 0.95,
+  "KC!L49": 0.9,
+  "KC!M49": 0.5,
+  "KC!N49": 0.6,
+  "KC!O49": 0.9,
+  "BAL!B149": {
+   "~": "cabezal de 62 l/s atiende las"
+  },
+  "BAL!B152": {
+   "~": "se ubica junto al pozo BV-02,"
+  },
+  "BAL!B155": {
+   "~": "goteo porque el suelo es arenoso"
+  },
+  "COS!C11": {
+   "~": "sumergible de 75 Hp en el pozo"
+  },
+  "COS!D25": "Revestimiento con geomembrana",
+  "COS!F25": 1,
+  "COS!G25": 186400,
+  "COS!J25": 2400,
+  "COS!D26": "Bomba accionada con motor eléctrico",
+  "COS!F26": 1,
+  "COS!G26": 142800,
+  "COS!J26": 62,
+  "COS!D27": "Inyector hidráulico",
+  "COS!F27": 1,
+  "COS!G27": 48600,
+  "COS!J27": 1200,
+  "COS!D28": "Cabezal de filtrado",
+  "COS!F28": 1,
+  "COS!G28": 97500,
+  "COS!J28": 223,
+  "COS!D29": "Tubería de PVC",
+  "COS!F29": 1860,
+  "COS!G29": 118.4,
+  "COS!J29": 62,
+  "COS!D30": "Tubería de HDPE",
+  "COS!F30": 7400,
+  "COS!G30": 42.6,
+  "COS!J30": 15,
+  "COS!D31": "Material noble",
+  "COS!F31": 1,
+  "COS!G31": 39200,
+  "COS!D32": "Automático",
+  "COS!F32": 1,
+  "COS!G32": 84500,
+  "COS!D33": "Varios",
+  "COS!F33": 1,
+  "COS!G33": 63400,
+  "COS!H20": 88000,
+  "COS!D38": "Riego por goteo",
+  "COS!G38": 14300,
+  "COS!F39": 1,
+  "COS!G39": 32000,
+  "COS!F40": 1,
+  "COS!G40": 78500,
+  "COS!C43": {
+   "~": "Proformas de proveedores de"
+  },
+  "COS!C45": 75,
+  "COS!I52": "01/02/2027",
+  "COS!J52": "30/04/2027",
+  "COS!I53": "01/06/2027",
+  "COS!J53": "29/02/2028",
+  "COS!I54": "10/01/2028",
+  "COS!J54": "10/03/2028",
+  "COS!I55": "13/03/2028",
+  "COS!J55": "12/03/2029",
+  "COS!D88": "60 %",
+  "COS!E88": "40 %",
+  "COS!E89": "10 %",
+  "COS!F89": "40 %",
+  "COS!G89": "30 %",
+  "COS!H89": "20 %",
+  "COS!H90": "100 %",
+  "COS!H91": "80 %",
+  "COS!I91": "20 %",
+  "COS!J64": "80 %",
+  "COS!D79": "ADMINISTRACIÓN INDIRECTA – ley 29230 (OBRAS POR IMPUESTOS)",
+  "COS!C117": 21600,
+  "COS!C118": 6400,
+  "COS!C119": 1100,
+  "COS!H117": 28800,
+  "COS!H118": 14500,
+  "COS!H119": 2600,
+  "COS!D125": 60,
+  "COS!D127": 14,
+  "COS!D128": 260,
+  "COS!D134": 0.052,
+  "COS!D135": 17.4,
+  "COS!I127": 16,
+  "COS!I128": 300,
+  "COS!I131": 0.46,
+  "COS!G107": 216000,
+  "COS!G109": 6,
+  "BEN!C14": {
+   "~": "MAÍZ AMARILLO DURO"
+  },
+  "BEN!C15": 35,
+  "BEN!C16": 7800,
+  "BEN!C17": 1.15,
+  "BEN!C20": 5900,
+  "BEN!D14": {
+   "~": "CAMOTE"
+  },
+  "BEN!D15": 20,
+  "BEN!D16": 21000,
+  "BEN!D17": 0.6,
+  "BEN!D20": 7400,
+  "BEN!B61": {
+   "~": "PALTO"
+  },
+  "BEN!C62": 40,
+  "BEN!D62": 40,
+  "BEN!E62": 40,
+  "BEN!F62": 40,
+  "BEN!G62": 40,
+  "BEN!H62": 40,
+  "BEN!I62": 40,
+  "BEN!J62": 40,
+  "BEN!K62": 40,
+  "BEN!L62": 40,
+  "BEN!C63": 0,
+  "BEN!D63": 0,
+  "BEN!E63": 4200,
+  "BEN!F63": 8600,
+  "BEN!G63": 13500,
+  "BEN!H63": 14000,
+  "BEN!I63": 14000,
+  "BEN!J63": 14000,
+  "BEN!K63": 14000,
+  "BEN!L63": 14000,
+  "BEN!C64": 5.2,
+  "BEN!D64": 5.2,
+  "BEN!E64": 5.2,
+  "BEN!F64": 5.2,
+  "BEN!G64": 5.2,
+  "BEN!H64": 5.2,
+  "BEN!I64": 5.2,
+  "BEN!J64": 5.2,
+  "BEN!K64": 5.2,
+  "BEN!L64": 5.2,
+  "BEN!C67": 21000,
+  "BEN!D67": 9800,
+  "BEN!E67": 14200,
+  "BEN!F67": 18600,
+  "BEN!G67": 23400,
+  "BEN!H67": 23800,
+  "BEN!I67": 23800,
+  "BEN!J67": 23800,
+  "BEN!K67": 23800,
+  "BEN!L67": 23800,
+  "BEN!B71": {
+   "~": "ESPÁRRAGO"
+  },
+  "BEN!C72": 20,
+  "BEN!D72": 20,
+  "BEN!E72": 20,
+  "BEN!F72": 20,
+  "BEN!G72": 20,
+  "BEN!H72": 20,
+  "BEN!I72": 20,
+  "BEN!J72": 20,
+  "BEN!K72": 20,
+  "BEN!L72": 20,
+  "BEN!C73": 2100,
+  "BEN!D73": 7800,
+  "BEN!E73": 9600,
+  "BEN!F73": 10200,
+  "BEN!G73": 10200,
+  "BEN!H73": 10200,
+  "BEN!I73": 9800,
+  "BEN!J73": 9200,
+  "BEN!K73": 8600,
+  "BEN!L73": 8000,
+  "BEN!C74": 4.6,
+  "BEN!D74": 4.6,
+  "BEN!E74": 4.6,
+  "BEN!F74": 4.6,
+  "BEN!G74": 4.6,
+  "BEN!H74": 4.6,
+  "BEN!I74": 4.6,
+  "BEN!J74": 4.6,
+  "BEN!K74": 4.6,
+  "BEN!L74": 4.6,
+  "BEN!C77": 26500,
+  "BEN!D77": 24800,
+  "BEN!E77": 25600,
+  "BEN!F77": 26100,
+  "BEN!G77": 26100,
+  "BEN!H77": 26100,
+  "BEN!I77": 25800,
+  "BEN!J77": 25200,
+  "BEN!K77": 24600,
+  "BEN!L77": 24000,
+  "SOS!B11": {
+   "~": "Asociación de Productores Agrarios"
+  },
+  "SOS!E16": {
+   "~": "Convenio de operación"
+  },
+  "SOS!F16": {
+   "~": "Cubrir la tarifa eléctrica"
+  },
+  "SOS!C24": "X",
+  "SOS!D29": "ALTO",
+  "SOS!E29": {
+   "~": "Uniones flexibles en la"
+  },
+  "SOS!J29": 9800,
+  "SOS!D34": "MEDIO",
+  "SOS!E34": {
+   "~": "Reservorio de regulación y"
+  },
+  "SOS!D40": "BAJO",
+  "SOS!E40": {
+   "~": "Dren perimetral alrededor del"
+  },
+  "SOS!J40": 7600,
+  "SOS!C51": "X",
+  "SOS!E86": "05/08/2026"
+ },
+ "conflictos": {},
+ "vacias": [
+  "G10",
+  "I77",
+  "B84",
+  "C84",
+  "D84",
+  "E84",
+  "F84",
+  "G84",
+  "B85",
+  "C85",
+  "D85",
+  "E85",
+  "F85",
+  "G85",
+  "E94",
+  "H96",
+  "C102",
+  "D102",
+  "E102",
+  "F102",
+  "G102",
+  "C103",
+  "D103",
+  "E103",
+  "F103",
+  "G103",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "C107",
+  "D107",
+  "E107",
+  "F107",
+  "G107",
+  "J140",
+  "F147",
+  "H147",
+  "BAL!C67",
+  "BAL!C68",
+  "BAL!C74",
+  "BAL!D63",
+  "BAL!D64",
+  "BAL!D70",
+  "BAL!D71",
+  "BAL!D72",
+  "BAL!D73",
+  "BAL!D74",
+  "BAL!E61",
+  "BAL!E62",
+  "BAL!E63",
+  "BAL!E64",
+  "BAL!F61",
+  "BAL!F62",
+  "BAL!F63",
+  "BAL!F64",
+  "BAL!E85",
+  "BAL!E86",
+  "BAL!E87",
+  "BAL!E90",
+  "BAL!E91",
+  "BAL!E92",
+  "BAL!E93",
+  "BAL!F90",
+  "BAL!F91",
+  "BAL!F92",
+  "BAL!F93",
+  "KC!H19",
+  "KC!I19",
+  "KC!O19",
+  "KC!D20",
+  "KC!E20",
+  "KC!K20",
+  "KC!L20",
+  "KC!M20",
+  "KC!N20",
+  "KC!O20",
+  "COS!F22",
+  "COS!G22",
+  "COS!F23",
+  "COS!G23",
+  "COS!F24",
+  "COS!G24",
+  "COS!F34",
+  "COS!G34",
+  "COS!F35",
+  "COS!G35",
+  "COS!F36",
+  "COS!G36",
+  "COS!F88",
+  "COS!G88",
+  "COS!H88",
+  "COS!I88",
+  "COS!D89",
+  "COS!I89",
+  "COS!D90",
+  "COS!E90",
+  "COS!F90",
+  "COS!G90",
+  "COS!I90",
+  "COS!D91",
+  "COS!E91",
+  "COS!F91",
+  "COS!G91",
+  "COS!D131",
+  "COS!I134",
+  "COS!I135",
+  "BEN!E14",
+  "BEN!E15",
+  "BEN!E16",
+  "BEN!E17",
+  "BEN!E20",
+  "BEN!F14",
+  "BEN!F15",
+  "BEN!F16",
+  "BEN!F17",
+  "BEN!F20",
+  "BEN!B25",
+  "BEN!B35",
+  "BEN!C49",
+  "BEN!C50",
+  "BEN!C51",
+  "BEN!C52",
+  "BEN!C55",
+  "BEN!D49",
+  "BEN!D50",
+  "BEN!D51",
+  "BEN!D52",
+  "BEN!D55",
+  "SOS!E17",
+  "SOS!F17",
+  "SOS!C23",
+  "SOS!D30",
+  "SOS!E30",
+  "SOS!J30",
+  "SOS!D31",
+  "SOS!E31",
+  "SOS!J31",
+  "SOS!D32",
+  "SOS!E32",
+  "SOS!J32",
+  "SOS!D33",
+  "SOS!E33",
+  "SOS!J33",
+  "SOS!D35",
+  "SOS!E35",
+  "SOS!J35",
+  "SOS!D36",
+  "SOS!E36",
+  "SOS!J36",
+  "SOS!D37",
+  "SOS!E37",
+  "SOS!J37",
+  "SOS!D38",
+  "SOS!E38",
+  "SOS!J38",
+  "SOS!D39",
+  "SOS!E39",
+  "SOS!J39",
+  "SOS!D41",
+  "SOS!E41",
+  "SOS!J41",
+  "SOS!D42",
+  "SOS!E42",
+  "SOS!J42",
+  "SOS!C50",
+  "SOS!C57",
+  "SOS!F57",
+  "SOS!J57",
+  "SOS!C58",
+  "SOS!F58",
+  "SOS!J58",
+  "SOS!C61",
+  "SOS!F61",
+  "SOS!J61",
+  "SOS!C62",
+  "SOS!F62",
+  "SOS!J62"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "area": 60,
+  "oferta-anual": 1866240.0,
+  "demanda-con": 709534.22,
+  "costo-total": 2254364.0,
+  "obras-comunes": 1197864.0,
+  "obras-parcelarias": 858000,
+  "om-sin": 226708.32,
+  "om-con": 169387.92,
+  "van": 4774999.39
+ },
+ "final": {
+  "COS!F57": 2254364.0,
+  "BEN!C103": 4774999.391987
+ },
+ "hojas": {
+  "(principal)": "1. Identificación",
+  "BAL": "2. Balance Hídrico",
+  "COS": "3. Costos",
+  "BEN": "4. Beneficios",
+  "SOS": "5. Sostenibilidad",
+  "OFE": "Oferta",
+  "KC": "Kc",
+  "DEM": "Demanda"
+ }
+}

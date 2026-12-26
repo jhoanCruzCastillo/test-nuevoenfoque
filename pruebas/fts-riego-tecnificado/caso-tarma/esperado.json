@@ -1,0 +1,873 @@
+{
+ "plantilla": "fts-riego-tecnificado",
+ "caso": "Riego tecnificado Muylo – Acobamba, Tarma (sierra)",
+ "celdas": {
+  "G10": "2684417",
+  "B23": "MEJORAMIENTO",
+  "E23": {
+   "~": "SERVICIO DE PROVISIÓN DE AGUA"
+  },
+  "G23": {
+   "~": "Acobamba"
+  },
+  "E63": "Junín",
+  "E64": "Tarma",
+  "E65": "Acobamba",
+  "E66": {
+   "~": "Muylo"
+  },
+  "E73": "120702",
+  "F70": 427310,
+  "H70": 8744820,
+  "J70": "18 - L",
+  "E71": 2985,
+  "E72": "Sierra",
+  "C77": {
+   "~": "Atlántico"
+  },
+  "E77": {
+   "~": "Perené"
+  },
+  "G77": {
+   "~": "Tarma"
+  },
+  "I77": {
+   "~": "Palcamayo"
+  },
+  "B82": {
+   "~": "Tarma"
+  },
+  "C82": {
+   "~": "Acobamba"
+  },
+  "D82": 9.4,
+  "E82": 0.25,
+  "F82": {
+   "~": "Carretera asfaltada"
+  },
+  "G82": "B",
+  "B83": {
+   "~": "Acobamba"
+  },
+  "C83": {
+   "~": "Muylo"
+  },
+  "D83": 5.7,
+  "E83": 0.3,
+  "F83": {
+   "~": "Trocha carrozable"
+  },
+  "G83": "R",
+  "B84": {
+   "~": "Muylo"
+  },
+  "C84": {
+   "~": "Cámara de carga"
+  },
+  "D84": 1.8,
+  "E84": 0.4,
+  "F84": {
+   "~": "Camino de"
+  },
+  "G84": "M",
+  "B117": {
+   "~": "pierde agua por filtración"
+  },
+  "E35": "Gobierno Local",
+  "E37": {
+   "~": "Municipalidad Distrital de Acobamba"
+  },
+  "E39": {
+   "~": "Unidad Formuladora de la Municipalidad"
+  },
+  "E41": {
+   "~": "Rosaura Quinto Meza"
+  },
+  "I41": {
+   "~": "Ingeniera Agrícola"
+  },
+  "E43": {
+   "~": "Edmer Lázaro Yupanqui"
+  },
+  "I43": {
+   "~": "Economista"
+  },
+  "E48": "Gobierno Local",
+  "E50": {
+   "~": "Municipalidad Distrital de Acobamba"
+  },
+  "E52": {
+   "~": "Gerencia de Infraestructura y Desarrollo"
+  },
+  "E54": {
+   "~": "Nilton Capcha Ordaya"
+  },
+  "I54": {
+   "~": "Ingeniero Civil"
+  },
+  "E56": {
+   "~": "Subgerencia de Obras Públicas"
+  },
+  "G18": 42,
+  "D140": "Rural",
+  "D141": 412,
+  "D142": 1730,
+  "D143": {
+   "~": "Padrón de usuarios"
+  },
+  "F140": {
+   "~": "Junta de Usuarios del Sector Hidráulico Tarma"
+  },
+  "H140": {
+   "~": "Comisión de Usuarios Acobamba"
+  },
+  "D147": "Rural",
+  "D149": 403,
+  "D150": {
+   "~": "Padrón del comité"
+  },
+  "F147": {
+   "~": "Comité de Usuarios Muylo"
+  },
+  "B174": {
+   "~": "Municipalidad Distrital de Acobamba"
+  },
+  "D174": "Local",
+  "E174": {
+   "~": "Gobierno Local"
+  },
+  "F174": "Cooperante",
+  "G174": {
+   "~": "Mejorar el ingreso"
+  },
+  "I174": {
+   "~": "Formula, financia y"
+  },
+  "B175": {
+   "~": "Comité de Usuarios Muylo"
+  },
+  "D175": "Local",
+  "E175": {
+   "~": "Organización de usuarios"
+  },
+  "F175": "Beneficiario",
+  "G175": {
+   "~": "Regar más área"
+  },
+  "I175": {
+   "~": "Aporta el 20"
+  },
+  "B176": {
+   "~": "Agencia Agraria Tarma"
+  },
+  "D176": "Regional",
+  "E176": {
+   "~": "Gobierno Regional de"
+  },
+  "F176": "Cooperante",
+  "G176": {
+   "~": "Difundir el riego"
+  },
+  "I176": {
+   "~": "Brinda asistencia técnica"
+  },
+  "B122": {
+   "~": "Baja productividad de los cultivos agrícolas"
+  },
+  "B157": {
+   "~": "Incremento de la productividad de los"
+  },
+  "B162": {
+   "~": "Rendimiento agrícola de"
+  },
+  "G162": 12800,
+  "H162": 22000,
+  "I162": {
+   "~": "Encuesta agropecuaria y"
+  },
+  "B163": {
+   "~": "Eficiencia de aplicación"
+  },
+  "G163": 35,
+  "H163": 78,
+  "I163": {
+   "~": "Pruebas de riego"
+  },
+  "D182": {
+   "~": "Presurizado: aspersión semifijo"
+  },
+  "BAL!E30": {
+   "~": "0187-2019"
+  },
+  "BAL!E34": 58,
+  "BAL!F29": "SI",
+  "E90": {
+   "~": "Mantaro"
+  },
+  "E91": {
+   "~": "Tarma"
+  },
+  "E92": {
+   "~": "Junta de Usuarios del Sector Hidráulico Tarma"
+  },
+  "E93": {
+   "~": "Comisión de Usuarios Acobamba"
+  },
+  "E94": {
+   "~": "Comité de Usuarios Muylo"
+  },
+  "F96": "X",
+  "C102": {
+   "~": "Palcamayo"
+  },
+  "D102": 427905,
+  "E102": 8746110,
+  "F102": "18 - L",
+  "G102": 3120,
+  "OFE!G7": 58,
+  "OFE!G9": 5,
+  "OFE!G10": 42,
+  "OFE!G13": 14,
+  "OFE!H7": 58,
+  "OFE!H9": 5,
+  "OFE!H10": 42,
+  "OFE!H13": 14,
+  "OFE!I7": 58,
+  "OFE!I9": 5,
+  "OFE!I10": 42,
+  "OFE!I13": 14,
+  "OFE!J7": 55,
+  "OFE!J9": 5,
+  "OFE!J10": 42,
+  "OFE!J13": 14,
+  "OFE!K7": 50,
+  "OFE!K9": 5,
+  "OFE!K10": 42,
+  "OFE!K13": 10,
+  "OFE!L7": 46,
+  "OFE!L9": 5,
+  "OFE!L10": 42,
+  "OFE!L13": 10,
+  "OFE!M7": 44,
+  "OFE!M9": 5,
+  "OFE!M10": 42,
+  "OFE!M13": 10,
+  "OFE!N7": 42,
+  "OFE!N9": 5,
+  "OFE!N10": 42,
+  "OFE!N13": 10,
+  "OFE!O7": 44,
+  "OFE!O9": 5,
+  "OFE!O10": 42,
+  "OFE!O13": 10,
+  "OFE!P7": 48,
+  "OFE!P9": 5,
+  "OFE!P10": 42,
+  "OFE!P13": 10,
+  "OFE!Q7": 52,
+  "OFE!Q9": 5,
+  "OFE!Q10": 42,
+  "OFE!Q13": 14,
+  "OFE!R7": 56,
+  "OFE!R9": 5,
+  "OFE!R10": 42,
+  "OFE!R13": 14,
+  "BAL!D51": {
+   "~": "Aforos de la Comisión"
+  },
+  "DEM!F10": 3.9,
+  "DEM!F13": 2.6,
+  "DEM!G10": 3.8,
+  "DEM!G13": 2.9,
+  "DEM!H10": 3.7,
+  "DEM!H13": 2.5,
+  "DEM!I10": 3.6,
+  "DEM!I13": 1.1,
+  "DEM!J10": 3.4,
+  "DEM!J13": 0.3,
+  "DEM!K10": 3.2,
+  "DEM!K13": 0.1,
+  "DEM!L10": 3.3,
+  "DEM!L13": 0.1,
+  "DEM!M10": 3.6,
+  "DEM!M13": 0.2,
+  "DEM!N10": 3.9,
+  "DEM!N13": 0.7,
+  "DEM!O10": 4.2,
+  "DEM!O13": 1.2,
+  "DEM!P10": 4.3,
+  "DEM!P13": 1.4,
+  "DEM!Q10": 4.1,
+  "DEM!Q13": 2.1,
+  "BAL!E58": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!E59": "35 %",
+  "BAL!D77": {
+   "~": "Plan de cultivo y"
+  },
+  "BAL!C61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!C62": {
+   "~": "PAPA"
+  },
+  "BAL!C63": 18,
+  "BAL!C64": 18,
+  "BAL!C65": 18,
+  "BAL!C66": 18,
+  "BAL!C70": 14,
+  "BAL!C71": 14,
+  "BAL!C72": 14,
+  "BAL!C73": 14,
+  "BAL!C74": 14,
+  "BAL!D61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!D62": {
+   "~": "MAÍZ CHOCLO"
+  },
+  "BAL!D63": 12,
+  "BAL!D64": 12,
+  "BAL!D65": 12,
+  "BAL!D71": 12,
+  "BAL!D72": 12,
+  "BAL!D73": 12,
+  "BAL!D74": 12,
+  "BAL!E61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!E62": {
+   "~": "ALCACHOFA"
+  },
+  "BAL!E63": 8,
+  "BAL!E64": 8,
+  "BAL!E65": 8,
+  "BAL!E66": 8,
+  "BAL!E67": 8,
+  "BAL!E68": 8,
+  "BAL!E69": 8,
+  "BAL!E70": 8,
+  "BAL!E71": 8,
+  "BAL!E72": 8,
+  "BAL!E73": 8,
+  "BAL!E74": 8,
+  "BAL!E81": 30,
+  "BAL!E82": "ASPERSIÓN",
+  "BAL!E83": 75,
+  "BAL!E85": 12,
+  "BAL!E86": "GOTEO",
+  "BAL!E87": 90,
+  "BAL!C90": "ASPERSIÓN",
+  "BAL!C91": {
+   "~": "PAPA"
+  },
+  "BAL!C92": 20,
+  "BAL!C93": 20,
+  "BAL!C94": 20,
+  "BAL!C95": 20,
+  "BAL!C98": 16,
+  "BAL!C99": 16,
+  "BAL!C100": 16,
+  "BAL!C101": 16,
+  "BAL!C102": 16,
+  "BAL!C103": 16,
+  "BAL!D90": "ASPERSIÓN",
+  "BAL!D91": {
+   "~": "MAÍZ CHOCLO"
+  },
+  "BAL!D92": 10,
+  "BAL!D93": 10,
+  "BAL!D94": 10,
+  "BAL!D100": 10,
+  "BAL!D101": 10,
+  "BAL!D102": 10,
+  "BAL!D103": 10,
+  "BAL!E90": "GOTEO",
+  "BAL!E91": {
+   "~": "ALCACHOFA"
+  },
+  "BAL!E92": 12,
+  "BAL!E93": 12,
+  "BAL!E94": 12,
+  "BAL!E95": 12,
+  "BAL!E96": 12,
+  "BAL!E97": 12,
+  "BAL!E98": 12,
+  "BAL!E99": 12,
+  "BAL!E100": 12,
+  "BAL!E101": 12,
+  "BAL!E102": 12,
+  "BAL!E103": 12,
+  "BAL!D106": {
+   "~": "Propuesta de cédula acordada"
+  },
+  "KC!D19": 1.1,
+  "KC!E19": 1.1,
+  "KC!F19": 0.85,
+  "KC!G19": 0.7,
+  "KC!K19": 0.5,
+  "KC!L19": 0.75,
+  "KC!M19": 1.05,
+  "KC!N19": 1.1,
+  "KC!O19": 1.1,
+  "KC!D20": 1.15,
+  "KC!E20": 1.1,
+  "KC!F20": 0.8,
+  "KC!L20": 0.4,
+  "KC!M20": 0.7,
+  "KC!N20": 1,
+  "KC!O20": 1.15,
+  "KC!D21": 0.9,
+  "KC!E21": 0.9,
+  "KC!F21": 0.95,
+  "KC!G21": 0.95,
+  "KC!H21": 0.9,
+  "KC!I21": 0.8,
+  "KC!J21": 0.7,
+  "KC!K21": 0.7,
+  "KC!L21": 0.8,
+  "KC!M21": 0.9,
+  "KC!N21": 0.95,
+  "KC!O21": 0.95,
+  "KC!D48": 1.1,
+  "KC!E48": 1.1,
+  "KC!F48": 0.85,
+  "KC!G48": 0.7,
+  "KC!J48": 0.5,
+  "KC!K48": 0.75,
+  "KC!L48": 1.05,
+  "KC!M48": 1.15,
+  "KC!N48": 1.1,
+  "KC!O48": 0.8,
+  "KC!D49": 1.15,
+  "KC!E49": 1.1,
+  "KC!F49": 0.8,
+  "KC!L49": 0.4,
+  "KC!M49": 0.7,
+  "KC!N49": 1,
+  "KC!O49": 1.15,
+  "KC!D50": 0.9,
+  "KC!E50": 0.9,
+  "KC!F50": 0.95,
+  "KC!G50": 0.95,
+  "KC!H50": 0.9,
+  "KC!I50": 0.8,
+  "KC!J50": 0.7,
+  "KC!K50": 0.7,
+  "KC!L50": 0.8,
+  "KC!M50": 0.9,
+  "KC!N50": 0.95,
+  "KC!O50": 0.95,
+  "BAL!G10": 10,
+  "BAL!B13": {
+   "~": "campaña corta"
+  },
+  "BAL!B149": {
+   "~": "atenderá 42 ha con un caudal"
+  },
+  "BAL!B152": {
+   "~": "están en la margen derecha del"
+  },
+  "BAL!B155": {
+   "~": "la aspersión semifija para papa y"
+  },
+  "COS!C11": {
+   "~": "en el río Palcamayo, desarenador, tubería de"
+  },
+  "COS!D22": "Toma en quebrada o río",
+  "COS!F22": 1,
+  "COS!G22": 38600,
+  "COS!J22": 58,
+  "COS!D23": "Tubería de PVC",
+  "COS!F23": 1450,
+  "COS!G23": 96.5,
+  "COS!J23": 31,
+  "COS!D24": "Concreto",
+  "COS!F24": 1,
+  "COS!G24": 21800,
+  "COS!J24": 31,
+  "COS!D25": "Revestimiento con concreto",
+  "COS!F25": 2,
+  "COS!G25": 33750,
+  "COS!J25": 90,
+  "COS!D28": "Cabezal de filtrado",
+  "COS!F28": 1,
+  "COS!G28": 28400,
+  "COS!J28": 45,
+  "COS!D29": "Tubería de PVC",
+  "COS!F29": 2380,
+  "COS!G29": 71.2,
+  "COS!J29": 31,
+  "COS!D30": "Tubería de PVC",
+  "COS!F30": 5640,
+  "COS!G30": 34.8,
+  "COS!J30": 12,
+  "COS!D33": "Varios",
+  "COS!F33": 1,
+  "COS!G33": 47300,
+  "COS!D34": "Varios",
+  "COS!F34": 1,
+  "COS!G34": 29500,
+  "COS!D35": "Válvulas esféricas",
+  "COS!F35": 1,
+  "COS!G35": 36800,
+  "COS!H20": 62000,
+  "COS!D38": "Riego por aspersión semifijo",
+  "COS!G38": 9850,
+  "COS!F39": 1,
+  "COS!G39": 24500,
+  "COS!F40": 2,
+  "COS!G40": 31200,
+  "COS!C43": {
+   "~": "Cotizaciones de tres proveedores"
+  },
+  "COS!I52": "11/01/2027",
+  "COS!J52": "26/03/2027",
+  "COS!I53": "12/04/2027",
+  "COS!J53": "30/11/2027",
+  "COS!I54": "04/10/2027",
+  "COS!J54": "17/12/2027",
+  "COS!I55": "01/12/2027",
+  "COS!J55": "30/11/2028",
+  "COS!D88": "100 %",
+  "COS!E89": "30 %",
+  "COS!F89": "45 %",
+  "COS!G89": "25 %",
+  "COS!G90": "100 %",
+  "COS!G91": "10 %",
+  "COS!H91": "90 %",
+  "COS!D79": "ADMINISTRACIÓN INDIRECTA – POR CONTRATA",
+  "COS!C117": 8600,
+  "COS!C118": 1200,
+  "COS!C119": 900,
+  "COS!H117": 12400,
+  "COS!H118": 5300,
+  "COS!H119": 1500,
+  "COS!G107": 38400,
+  "COS!G109": 5,
+  "BEN!C14": {
+   "~": "PAPA"
+  },
+  "BEN!C15": 18,
+  "BEN!C16": 12800,
+  "BEN!C17": 0.9,
+  "BEN!C20": 6900,
+  "BEN!D14": {
+   "~": "MAÍZ CHOCLO"
+  },
+  "BEN!D15": 12,
+  "BEN!D16": 7600,
+  "BEN!D17": 1.1,
+  "BEN!D20": 4300,
+  "BEN!E14": {
+   "~": "ALCACHOFA"
+  },
+  "BEN!E15": 8,
+  "BEN!E16": 9500,
+  "BEN!E17": 1.4,
+  "BEN!E20": 8100,
+  "BEN!C49": {
+   "~": "PAPA"
+  },
+  "BEN!C50": 20,
+  "BEN!C51": 22000,
+  "BEN!C52": 0.9,
+  "BEN!C55": 9400,
+  "BEN!D49": {
+   "~": "MAÍZ CHOCLO"
+  },
+  "BEN!D50": 10,
+  "BEN!D51": 12400,
+  "BEN!D52": 1.1,
+  "BEN!D55": 5600,
+  "BEN!E49": {
+   "~": "ALCACHOFA"
+  },
+  "BEN!E50": 12,
+  "BEN!E51": 17800,
+  "BEN!E52": 1.4,
+  "BEN!E55": 11200,
+  "SOS!B11": {
+   "~": "Comité de Usuarios Muylo"
+  },
+  "SOS!E16": {
+   "~": "Acta de compromiso"
+  },
+  "SOS!F16": {
+   "~": "Pagar la tarifa anual"
+  },
+  "SOS!E17": {
+   "~": "Acta de instalación"
+  },
+  "SOS!F17": {
+   "~": "Sembrar la cédula propuesta"
+  },
+  "SOS!C24": "X",
+  "SOS!D31": "ALTO",
+  "SOS!E31": {
+   "~": "Riego nocturno por aspersión"
+  },
+  "SOS!J31": 6500,
+  "SOS!D39": "MEDIO",
+  "SOS!E39": {
+   "~": "Zanjas de coronación sobre"
+  },
+  "SOS!J39": 14200,
+  "SOS!C50": "X",
+  "SOS!C57": {
+   "~": "Generación de polvo"
+  },
+  "SOS!F57": {
+   "~": "Humedecer las zanjas y"
+  },
+  "SOS!J57": 3200,
+  "SOS!C58": {
+   "~": "Pérdida de cobertura"
+  },
+  "SOS!F58": {
+   "~": "Revegetar la franja de"
+  },
+  "SOS!J58": 4800,
+  "SOS!C61": {
+   "~": "Residuos de cintas"
+  },
+  "SOS!F61": {
+   "~": "Acopio y entrega a"
+  },
+  "SOS!J61": 1500,
+  "SOS!E86": "22/06/2026"
+ },
+ "conflictos": {
+  "D148": [
+   96,
+   94
+  ]
+ },
+ "vacias": [
+  "B85",
+  "C85",
+  "D85",
+  "E85",
+  "F85",
+  "G85",
+  "J140",
+  "H147",
+  "J147",
+  "B177",
+  "D177",
+  "E177",
+  "F177",
+  "G177",
+  "I177",
+  "E95",
+  "H96",
+  "C103",
+  "D103",
+  "E103",
+  "F103",
+  "G103",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "C106",
+  "D106",
+  "E106",
+  "F106",
+  "G106",
+  "C107",
+  "D107",
+  "E107",
+  "F107",
+  "G107",
+  "BAL!C67",
+  "BAL!C68",
+  "BAL!C69",
+  "BAL!D66",
+  "BAL!D67",
+  "BAL!D68",
+  "BAL!D69",
+  "BAL!D70",
+  "BAL!F61",
+  "BAL!F62",
+  "BAL!F63",
+  "BAL!F64",
+  "BAL!C96",
+  "BAL!C97",
+  "BAL!D95",
+  "BAL!D96",
+  "BAL!D97",
+  "BAL!D98",
+  "BAL!D99",
+  "BAL!F90",
+  "BAL!F91",
+  "BAL!F92",
+  "BAL!F93",
+  "KC!H19",
+  "KC!I19",
+  "KC!J19",
+  "KC!G20",
+  "KC!H20",
+  "KC!I20",
+  "KC!J20",
+  "KC!K20",
+  "KC!H48",
+  "KC!I48",
+  "KC!G49",
+  "KC!H49",
+  "KC!I49",
+  "KC!J49",
+  "KC!K49",
+  "COS!F26",
+  "COS!G26",
+  "COS!F27",
+  "COS!G27",
+  "COS!F31",
+  "COS!G31",
+  "COS!F32",
+  "COS!G32",
+  "COS!F36",
+  "COS!G36",
+  "COS!C45",
+  "COS!E88",
+  "COS!F88",
+  "COS!G88",
+  "COS!H88",
+  "COS!I88",
+  "COS!D89",
+  "COS!H89",
+  "COS!I89",
+  "COS!D90",
+  "COS!E90",
+  "COS!F90",
+  "COS!H90",
+  "COS!I90",
+  "COS!D91",
+  "COS!E91",
+  "COS!F91",
+  "COS!I91",
+  "COS!D127",
+  "COS!D128",
+  "COS!D131",
+  "COS!D134",
+  "COS!D135",
+  "COS!I127",
+  "COS!I128",
+  "COS!I131",
+  "COS!I134",
+  "COS!I135",
+  "BEN!F14",
+  "BEN!F15",
+  "BEN!F16",
+  "BEN!F17",
+  "BEN!F20",
+  "BEN!G14",
+  "BEN!G15",
+  "BEN!G16",
+  "BEN!G17",
+  "BEN!G20",
+  "BEN!B25",
+  "BEN!B35",
+  "BEN!F49",
+  "BEN!F50",
+  "BEN!F51",
+  "BEN!F52",
+  "BEN!F55",
+  "BEN!G49",
+  "BEN!G50",
+  "BEN!G51",
+  "BEN!G52",
+  "BEN!G55",
+  "BEN!B61",
+  "BEN!B71",
+  "SOS!C23",
+  "SOS!D29",
+  "SOS!E29",
+  "SOS!J29",
+  "SOS!D30",
+  "SOS!E30",
+  "SOS!J30",
+  "SOS!D32",
+  "SOS!E32",
+  "SOS!J32",
+  "SOS!D33",
+  "SOS!E33",
+  "SOS!J33",
+  "SOS!D34",
+  "SOS!E34",
+  "SOS!J34",
+  "SOS!D35",
+  "SOS!E35",
+  "SOS!J35",
+  "SOS!D36",
+  "SOS!E36",
+  "SOS!J36",
+  "SOS!D37",
+  "SOS!E37",
+  "SOS!J37",
+  "SOS!D38",
+  "SOS!E38",
+  "SOS!J38",
+  "SOS!D40",
+  "SOS!E40",
+  "SOS!J40",
+  "SOS!D41",
+  "SOS!E41",
+  "SOS!J41",
+  "SOS!D42",
+  "SOS!E42",
+  "SOS!J42",
+  "SOS!C51",
+  "SOS!C59",
+  "SOS!F59",
+  "SOS!J59",
+  "SOS!C62",
+  "SOS!F62",
+  "SOS!J62",
+  "SOS!C63",
+  "SOS!F63",
+  "SOS!J63"
+ ],
+ "prohibidos": {
+  "BAL!E34": [
+   340,
+   31
+  ],
+  "COS!J64": [
+   "20 %",
+   0.2
+  ]
+ },
+ "controles": {
+  "area": 42,
+  "oferta-anual": 1130976.0,
+  "demanda-con": 287019.47,
+  "costo-total": 1338153.0,
+  "obras-comunes": 775553.0,
+  "obras-parcelarias": 413700,
+  "om-sin": 10700,
+  "om-con": 19200,
+  "van": 454547.27
+ },
+ "final": {
+  "COS!F57": 1338153.0,
+  "BEN!C103": 454547.269231
+ },
+ "hojas": {
+  "(principal)": "1. Identificación",
+  "BAL": "2. Balance Hídrico",
+  "COS": "3. Costos",
+  "BEN": "4. Beneficios",
+  "SOS": "5. Sostenibilidad",
+  "OFE": "Oferta",
+  "KC": "Kc",
+  "DEM": "Demanda"
+ }
+}

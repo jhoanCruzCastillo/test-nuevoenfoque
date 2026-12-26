@@ -446,6 +446,18 @@ export function hojasPorContexto(datos, pedidos, estricto = false) {
 }
 
 /**
+ * ¿La línea que cita un dato sin prefijo («G23» = 128) es la que ya llenó dos o más celdas de su fila en el anexo
+ * («COST!D23», «COST!F23»), y esa celda del anexo no la da nadie más? Entonces es de esa fila y no de la hoja principal.
+ */
+export function deSuFila(datos, dato, campo) {
+  const cita = String(dato?.cita ?? '').trim();
+  if (!cita || !Array.isArray(datos)) return false;
+  const idDe = (d) => String(d?.c ?? '').trim().toUpperCase();
+  const fila = new RegExp(`^${campo.id.split('!')[0]}![A-Z]+${campo.fila}$`);
+  return !datos.some((d) => idDe(d) === campo.id) && datos.filter((d) => d !== dato && fila.test(idDe(d)) && String(d?.cita ?? '').trim() === cita).length >= 2;
+}
+
+/**
  * Respuesta de una parte con sus celdas sin prefijo («I11») ya con el de su hoja, cuando un solo campo de esa parte la
  * tiene. Hay que hacerlo antes de juntar las partes: entre los datos de otras, la hoja que tiene cerca es otra (la
  * población «INVO!I11» quedaba como un costo ambiental, «AMBI!I11»). Una celda que también está en la hoja principal no
@@ -1335,8 +1347,9 @@ export class Extractor {
       const delContexto = esquema.porId.get(hojaDe.get(dato));
       if (directo && pedidos.has(directo.id)) {
         // «I33» está también en la hoja principal: es la del anexo si los datos de antes y de después son de él y el
-        // valor no cabe en la principal.
-        return delContexto && !id.includes('!') && !validar(directo, dato?.v, dato?.cita).ok && validar(delContexto, dato?.v, dato?.cita).ok ? delContexto : directo;
+        // valor no cabe en la principal, o si sale de la misma línea que los de su fila en el anexo.
+        if (!delContexto || id.includes('!') || !validar(delContexto, dato?.v, dato?.cita).ok) return directo;
+        return !validar(directo, dato?.v, dato?.cita).ok || deSuFila(e.datos, dato, delContexto) ? delContexto : directo;
       }
       if (id.includes('!')) return directo;
       const conPrefijo = prefijos.map((p) => `${p}!${id}`).filter((x) => pedidos.has(x));

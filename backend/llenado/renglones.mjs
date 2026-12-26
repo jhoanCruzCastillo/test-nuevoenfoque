@@ -312,6 +312,8 @@ export function completarPorRotulo(esquema, datos, texto, descartados = []) {
       for (const [col, p] of x.fija) {
         const c = filas.get(f).get(col);
         if (!c || !celdas[p] || RAYA.test(celdas[p])) continue;
+        // El primer renglón del cuadro con una sola palabra es su encabezado («Organización | Nombre»), no un dato.
+        if (cuadroDe[i - 1] !== x.t && /^\p{L}+$/u.test(celdas[p].trim())) continue;
         const ok = validar(c, celdas[p], l);
         if (!ok.ok) continue;
         hay.add(c.id);

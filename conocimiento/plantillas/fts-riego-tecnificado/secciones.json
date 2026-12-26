@@ -1,0 +1,263 @@
+[
+ {
+  "id": "1",
+  "titulo": "ARTICULACIÓN CON EL PROGRAMA MULTIANUAL DE INVERSIONES (PMI)",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 1075,
+  "filaIni": 8,
+  "filaFin": 13
+ },
+ {
+  "id": "1.1",
+  "titulo": "Servicios Públicos con Brecha Identificada y Priorizada",
+  "padre": "1",
+  "archivo": "instructivo/1.md",
+  "caracteres": 1075,
+  "filaIni": 14,
+  "filaFin": 15
+ },
+ {
+  "id": "1.2",
+  "titulo": "Indicador de Producto Asociado a la Brecha de Servicios",
+  "padre": "1",
+  "archivo": "instructivo/1.md",
+  "caracteres": 1075,
+  "filaIni": 16,
+  "filaFin": 17
+ },
+ {
+  "id": "1.3",
+  "titulo": "Contribución al Cierre de Brechas",
+  "padre": "1",
+  "archivo": "instructivo/1.md",
+  "caracteres": 1075,
+  "filaIni": 18,
+  "filaFin": 19
+ },
+ {
+  "id": "2",
+  "titulo": "NOMBRE DEL PROYECTO DE INVERSIÓN",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 1568,
+  "filaIni": 20,
+  "filaFin": 24
+ },
+ {
+  "id": "3",
+  "titulo": "RESPONSABILIDAD FUNCIONAL",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 281,
+  "filaIni": 25,
+  "filaFin": 32
+ },
+ {
+  "id": "4",
+  "titulo": "UNIDAD FORMULADORA",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 605,
+  "filaIni": 33,
+  "filaFin": 45
+ },
+ {
+  "id": "5",
+  "titulo": "UNIDAD EJECUTORA DE INVERSIONES",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 607,
+  "filaIni": 46,
+  "filaFin": 58
+ },
+ {
+  "id": "6",
+  "titulo": "UBICACIÓN, ACCESOS Y ADMINISTRACIÓN DEL AGUA",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 59,
+  "filaFin": 60
+ },
+ {
+  "id": "6.1",
+  "titulo": "Ubicación Política",
+  "padre": "6",
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 61,
+  "filaFin": 67
+ },
+ {
+  "id": "6.2",
+  "titulo": "Ubicación Geográfica",
+  "padre": "6",
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 68,
+  "filaFin": 74
+ },
+ {
+  "id": "6.3",
+  "titulo": "Ubicación Hidrográfica",
+  "padre": "6",
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 75,
+  "filaFin": 78
+ },
+ {
+  "id": "6.4",
+  "titulo": "Vías de Acceso al Proyecto",
+  "padre": "6",
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 79,
+  "filaFin": 87
+ },
+ {
+  "id": "6.5",
+  "titulo": "Administración del Agua con Fines Agrícolas",
+  "padre": "6",
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 88,
+  "filaFin": 97
+ },
+ {
+  "id": "6.6",
+  "titulo": "Fuente Hídrica",
+  "padre": "6",
+  "archivo": "instructivo/6.md",
+  "caracteres": 2390,
+  "filaIni": 98,
+  "filaFin": 111
+ },
+ {
+  "id": "7",
+  "titulo": "PROBLEMA CENTRAL, CAUSAS Y EFECTOS",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 3557,
+  "filaIni": 112,
+  "filaFin": 113
+ },
+ {
+  "id": "7.1",
+  "titulo": "Descripción de la Situación Actual",
+  "padre": "7",
+  "archivo": "instructivo/7.md",
+  "caracteres": 3557,
+  "filaIni": 114,
+  "filaFin": 118
+ },
+ {
+  "id": "7.2",
+  "titulo": "Problema Central",
+  "padre": "7",
+  "archivo": "instructivo/7.md",
+  "caracteres": 3557,
+  "filaIni": 119,
+  "filaFin": 123
+ },
+ {
+  "id": "7.3",
+  "titulo": "Causas que Generan el Problema",
+  "padre": "7",
+  "archivo": "instructivo/7.md",
+  "caracteres": 3557,
+  "filaIni": 124,
+  "filaFin": 129
+ },
+ {
+  "id": "7.4",
+  "titulo": "Efectos Generados por el Problema",
+  "padre": "7",
+  "archivo": "instructivo/7.md",
+  "caracteres": 3557,
+  "filaIni": 130,
+  "filaFin": 135
+ },
+ {
+  "id": "8",
+  "titulo": "POBLACIÓN AFECTADA Y POBLACIÓN OBJETIVO",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 1636,
+  "filaIni": 136,
+  "filaFin": 137
+ },
+ {
+  "id": "8.1",
+  "titulo": "Población Afectada",
+  "padre": "8",
+  "archivo": "instructivo/8.md",
+  "caracteres": 1636,
+  "filaIni": 138,
+  "filaFin": 144
+ },
+ {
+  "id": "8.2",
+  "titulo": "Población Objetivo / Beneficiarios Directos",
+  "padre": "8",
+  "archivo": "instructivo/8.md",
+  "caracteres": 1636,
+  "filaIni": 145,
+  "filaFin": 151
+ },
+ {
+  "id": "9",
+  "titulo": "DEFINICIÓN DE LOS OBJETIVOS DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 1012,
+  "filaIni": 152,
+  "filaFin": 153
+ },
+ {
+  "id": "9.1",
+  "titulo": "Objetivo",
+  "padre": "9",
+  "archivo": "instructivo/9.md",
+  "caracteres": 1012,
+  "filaIni": 154,
+  "filaFin": 158
+ },
+ {
+  "id": "9.2",
+  "titulo": "Indicadores del Objetivo",
+  "padre": "9",
+  "archivo": "instructivo/9.md",
+  "caracteres": 1012,
+  "filaIni": 159,
+  "filaFin": 164
+ },
+ {
+  "id": "9.3",
+  "titulo": "Medios Fundamentales",
+  "padre": "9",
+  "archivo": "instructivo/9.md",
+  "caracteres": 1012,
+  "filaIni": 165,
+  "filaFin": 170
+ },
+ {
+  "id": "10",
+  "titulo": "ANÁLISIS DE INVOLUCRADOS",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 2651,
+  "filaIni": 171,
+  "filaFin": 178
+ },
+ {
+  "id": "11",
+  "titulo": "PLANTEAMIENTO DE LAS ALTERNATIVAS DE SOLUCIÓN AL PROBLEMA",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 705,
+  "filaIni": 179,
+  "filaFin": 183
+ }
+]

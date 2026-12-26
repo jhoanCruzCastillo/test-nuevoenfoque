@@ -11,7 +11,7 @@
 // - `cronogramas`: [{ "nombres": ["Expediente técnico", "Supervisión"], "totales": "COST!E59:E60", "cuadro":
 //   "COST!D153:O154" }]: lo mismo para un cronograma cuyas filas tienen el nombre fijo en la ficha.
 // - `ubigeos`: [{ "ubigeo": "AREA!S10:S19", "nombres": ["K", "G", "C"] }]: el código sale del distrito, la provincia y
-//   el departamento de la misma fila cuando ningún archivo lo da.
+//   el departamento de la misma fila (o de las celdas que se nombran enteras, «E65») cuando ningún archivo lo da.
 // - `fechas`: ["GEST!B6:H42"]: cuadros de actividades con fechas. Una fila citada de un cronograma de montos por periodo
 //   («Demolición | | | 27 200») no trae fechas: la IA las dedujo del mes de la columna y no se proponen.
 // - `soloSi`: [{ "campos": ["HORI!L7:L11"], "con": "PROB!B101", "nombre": "alternativa 3" }]: datos de un elemento que
@@ -216,7 +216,7 @@ export function ubigeosPorNombre(esquema, porArchivo, actuales = new Map()) {
       if (!c || !vacio(actuales.get(c.hoja)?.get(c.celda)) || [...porArchivo.values()].some((ds) => ds.some((d) => d.campo === id))) continue;
       for (const [archivo, original] of porArchivo) {
         const datos = cambian.get(archivo) ?? original;
-        const partes = nombres.map((n) => datos.find((d) => d.campo === `${r.cod}${n}${fila}`));
+        const partes = nombres.map((n) => datos.find((d) => d.campo === `${r.cod}${/\d$/.test(n) ? n : `${n}${fila}`}`));
         if (partes.some((d) => !d || vacio(d.valor))) continue;
         const v = validar(c, partes.map((d) => d.valor).join(', '));
         if (!v.ok) continue;

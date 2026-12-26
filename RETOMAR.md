@@ -1150,6 +1150,32 @@ negativo, que en esos casos es cierto.
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas; las de riego, 6B y 7C no cambian); sin gasto.
 En la plataforma: migración `2026-12-26-000125` (código `FTE-DEFENSA-RIBERENA-D1`, nace archivada).
 
+## Plantilla nueva: riego tecnificado (riego parcelario), `fts-riego-tecnificado` (2026-12-26, afinada con Claude; con OpenAI falta probarla)
+Ficha Técnica Específica Simplificada «Mejoramiento del Sistema de Riego Parcelario» (hasta 750 UIT). 848 campos, 71 reglas del asistente y nueve
+totales que se cotejan con los documentos. Fuentes en `conocimiento/fuentes/midagri/` (formato, instructivo, R.M., ley y reglamento nuevos).
+**Normas**: R.M. 0044-2018-MINAGRI. La Ley 28585 que citan el formato y el instructivo quedó derogada por la Ley 32437 (11/09/2025); su reglamento es
+el D.S. 002-2026-MIDAGRI: obras comunes hasta 100 %, parcelarias hasta 80 % (hasta 100 % con 2 ha o menos) y tope de 20 UIT por productor. El
+formato no se cambió: lo dicen la guía y las reglas del asistente.
+**Base**: `preparar_base.py` corrige el Excel oficial (lista FORMULAS, con el motivo): vínculos a otros libros y `#REF!`, la reposición siempre en el
+año 5, la meta de módulos que no contaba, cultivos que no sumaban y áreas que había que escribir dos veces. Las hojas del cálculo hídrico (Oferta, Kc,
+Demanda, Balance), que el formato oculta, quedan a la vista. El rojo de las celdas es del formato: «datos que deberá ingresar el profesional».
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA** (en `pruebas/fts-riego-tecnificado/`): `probar_formulas.py`, `generar_casos.py`, `verificar_casos.py`. Cuatro casos inventados:
+tarma (12 documentos, aspersión y goteo, fe de erratas), chao (goteo con bombeo eléctrico, dos alternativas), zurite (multicompuertas, un
+escaneado) y, de control, bagua (cacao, cultivo permanente, 3 documentos).
+**Motor** (149 fichas guardadas de las demás plantillas, 972 documentos: ninguna cambia):
+- `plantilla.mjs`: el catálogo de distritos también vale para un campo de la hoja principal (antes, solo en las anexas).
+- `ubigeosPorNombre`: los nombres del lugar pueden estar uno debajo de otro (celdas completas, no solo columnas).
+- `deSuFila` (`extractor.mjs`): una celda sin prefijo («G23» = 128) que sale de la línea que ya llenó su fila en el anexo es del anexo.
+- `completarPorRotulo`: el encabezado de un cuadro («Organización | Nombre») no es un dato.
+**Con Claude** (US$ 1,20 de un tope de 5; unos US$ 0,08 por caso). Última lectura desde cero de los cuatro casos: 1 747 de 1 748 celdas bien, ninguna mal ni inventada; la
+restante es un conflicto con la opción buena en segundo lugar (método de riego actual, chao). Bagua dio 417/418 en su primera lectura, con un dato
+falso; de ahí salieron la regla del encabezado y dos notas (25.2 y 23.2). De una lectura a otra varían uno a tres campos de texto. `conCifras` (nombres de
+los cultivos) se añadió después y se comprobó con lo ya leído.
+Tarma y chao se llenaron desde la web: 443 y 459 campos escritos y verificados; iguales a los documentos, totales incluidos, sin avisos en la revisión.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas; las de ribereñas, 6B, riego y salud mental no cambian); sin gasto.
+En la plataforma: migración `2026-12-26-000126` (código `FS-RIEGO-TEC-D1`, nace archivada).
+
 ## Arreglos en riego y agropecuaria (2026-12-26, sin IA)
 **Riego** (`fte-riego`): en una alternativa sin acciones excluyentes, ninguna acción pasaba de 5.03 a las metas (8.06) ni a los costos (11.01).
 Corregido en `preparar_base.py` (`M_ORD`: PROBLEMA-OBJETIVO U y AD, filas 104 a 133). `anexos.json` y `campos.json` no cambian.

@@ -37,11 +37,10 @@ export class Plantilla {
     // Listas muy largas (distritos, provincias): a la IA no se le muestran, pero lo que escriba se ajusta a su opción.
     // Un catálogo «código | nombre | …» (el ubigeo) convierte los nombres en su código.
     const catalogos = new Map(Object.entries(this.anexos.catalogos ?? {}).map(([n, valores]) => [n, / \| /.test(valores[0] ?? '') ? codigosPorNombre(valores) : opcionesPorClave(valores)]));
-    for (const h of this.anexos.hojas)
-      for (const c of h.campos) {
-        const opciones = catalogos.get(c.validacion?.catalogo);
-        if (opciones) Object.defineProperty(c.validacion, 'opciones', { value: opciones }); // no viaja al navegador
-      }
+    for (const c of [...this.campos, ...this.anexos.hojas.flatMap((h) => h.campos)]) {
+      const opciones = catalogos.get(c.validacion?.catalogo);
+      if (opciones) Object.defineProperty(c.validacion, 'opciones', { value: opciones }); // no viaja al navegador
+    }
     // Filas que el formato oficial oculta por error y el instructivo pide llenar (se muestran); lo que
     // siga oculto no se llena, no se revisa y no sale en la guía.
     this.mostrarFilas = m.mostrarFilas ?? [];

@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE RIEGO TECNIFICADO (no es un documento oficial)
+
+Caso: Microaspersión en cacao La Tranquilla – El Parco, Bagua (selva)
+Plantilla: fts-riego-tecnificado. Lo genera generar_casos.py con los datos de caso_bagua.py.
+
+Qué prueba: caso de CONTROL, no usado para afinar. Casi todo en un Word largo, cultivos permanentes con dato por año y con dato único, entidad del gobierno nacional, zona segura (sin peligros), sin reposición.
+Sin dato: alternativa 2, microcuenca, bombeo, reposición, peligros.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fts-riego-tecnificado/caso-bagua

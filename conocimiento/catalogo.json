@@ -853,6 +853,67 @@
       ]
     },
     {
+      "id": "rtec-formato-fts",
+      "titulo": "Ficha Técnica Específica Simplificada: Mejoramiento del Sistema de Riego Parcelario (Riego Tecnificado), libro Excel con macros",
+      "emisor": "MIDAGRI (antes MINAGRI)",
+      "norma": "R.M. N° 0044-2018-MINAGRI",
+      "url": "https://www.gob.pe/institucion/midagri/informes-publicaciones/2531670-ficha-tecnica-simplificada-para-la-formulacion-del-proyecto-de-inversion-mejoramiento-del-sistema-de-riego-parcelario-riego-tecnificado",
+      "archivo": "fuentes/midagri/1_FORMATO_FTS_RIEGO_TECNIFICADO_MINAGRI.xlsm",
+      "texto": null,
+      "uso": "El formato oficial tal como lo publica el MIDAGRI. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fts-riego-tecnificado/base.xlsx), sin macros y con sus cálculos corregidos.",
+      "secciones": []
+    },
+    {
+      "id": "rtec-instructivo-fts",
+      "titulo": "Instructivo práctico para la formulación de la Ficha Técnica Específica Simplificada de Riego Tecnificado",
+      "emisor": "MIDAGRI (antes MINAGRI)",
+      "norma": "R.M. N° 0044-2018-MINAGRI",
+      "url": "https://www.gob.pe/institucion/midagri/informes-publicaciones/2531670-ficha-tecnica-simplificada-para-la-formulacion-del-proyecto-de-inversion-mejoramiento-del-sistema-de-riego-parcelario-riego-tecnificado",
+      "archivo": "fuentes/midagri/2_INSTRUCTIVO_FTS_RIEGO_TECNIFICADO_MINAGRI.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTS_RIEGO_TECNIFICADO_MINAGRI.txt",
+      "uso": "Cómo se llena cada numeral, con un ejemplo. Numera 23 a 29 lo que en el Excel es 25 a 31 y no explica los numerales 23 y 24 del Excel (beneficios y evaluación). Cita la Ley 28585, ya derogada.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "rtec-aprobacion-fts",
+      "titulo": "Resolución Ministerial que aprueba las fichas técnicas simplificadas de riego y sus instructivos",
+      "emisor": "MIDAGRI (antes MINAGRI)",
+      "norma": "R.M. N° 0044-2018-MINAGRI",
+      "url": "https://www.gob.pe/institucion/midagri/informes-publicaciones/2531670-ficha-tecnica-simplificada-para-la-formulacion-del-proyecto-de-inversion-mejoramiento-del-sistema-de-riego-parcelario-riego-tecnificado",
+      "archivo": "fuentes/midagri/3_RM_0044-2018-MINAGRI.pdf",
+      "texto": null,
+      "uso": "Aprobación (31 de enero de 2018) y alcance: proyectos de hasta 750 UIT. El PDF es un escaneado sin texto.",
+      "secciones": []
+    },
+    {
+      "id": "rtec-reglamento-ley-32437",
+      "titulo": "Reglamento de la Ley N° 32437, Ley de Riego Tecnificado",
+      "emisor": "MIDAGRI",
+      "norma": "D.S. N° 002-2026-MIDAGRI",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2492752-3",
+      "archivo": "fuentes/midagri/DS_002-2026-MIDAGRI_reglamento_ley_riego_tecnificado.pdf",
+      "texto": "texto/DS_002-2026-MIDAGRI_reglamento_ley_riego_tecnificado.txt",
+      "uso": "Norma vigente desde marzo de 2026: naturaleza de la intervención (art. 31), sistemas elegibles (32), criterios de formulación (36), documentos del predio y del agua (38), modalidades (41), asistencia técnica (43) y financiamiento (45: obras comunes 100 % públicas, parcelarias hasta 80 %, hasta 100 % con 2 ha o menos, tope de 20 UIT por productor).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "rtec-ley-32437",
+      "titulo": "Nueva Ley N° 32437, Ley de Riego Tecnificado (resumen del MIDAGRI)",
+      "emisor": "MIDAGRI",
+      "norma": "Ley N° 32437",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/9433454/7727745-nueva-ley-n-32437-ley-de-riego-tecnificado.pdf",
+      "archivo": "fuentes/midagri/Ley_32437_riego_tecnificado_resumen_MIDAGRI.pdf",
+      "texto": "texto/Ley_32437_riego_tecnificado_resumen_MIDAGRI.txt",
+      "uso": "Resumen oficial de la ley que reemplazó a la Ley N° 28585 (Programa de Riego Tecnificado) desde setiembre de 2025.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
       "id": "ribera-formato-fte",
       "titulo": "Formato de la Ficha Técnica Estándar para proyectos de inversión de Creación o Recuperación del Servicio de Protección en Riberas de Río, v1.2 (libro Excel con macros)",
       "emisor": "MINAGRI (hoy MIDAGRI) – OPMI",

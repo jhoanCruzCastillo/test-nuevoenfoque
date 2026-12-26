@@ -1,0 +1,808 @@
+{
+ "plantilla": "fts-riego-tecnificado",
+ "caso": "Microaspersión en cacao La Tranquilla – El Parco, Bagua (selva)",
+ "celdas": {
+  "G10": "2715530",
+  "B23": "Mejoramiento",
+  "E23": {
+   "~": "servicio de provisión de agua"
+  },
+  "G23": {
+   "~": "El Parco"
+  },
+  "G18": 28,
+  "E35": "Gobierno Nacional",
+  "E37": {
+   "~": "Ministerio de Desarrollo Agrario y Riego"
+  },
+  "E39": {
+   "~": "Unidad Formuladora del Programa Subsectorial"
+  },
+  "E41": {
+   "~": "Lizbeth Tarrillo Coronel"
+  },
+  "I41": {
+   "~": "Ingeniera Agrícola"
+  },
+  "E43": {
+   "~": "Óscar Vílchez Bances"
+  },
+  "I43": {
+   "~": "Ingeniero Civil"
+  },
+  "E48": "Gobierno Nacional",
+  "E50": {
+   "~": "Ministerio de Desarrollo Agrario y Riego"
+  },
+  "E52": {
+   "~": "Programa Subsectorial de Irrigaciones"
+  },
+  "E54": {
+   "~": "Marlene Guevara Díaz"
+  },
+  "I54": {
+   "~": "Ingeniera Agrícola"
+  },
+  "E56": {
+   "~": "Dirección de Gestión de"
+  },
+  "E63": "Amazonas",
+  "E64": "Bagua",
+  "E65": "El Parco",
+  "E66": {
+   "~": "La Tranquilla"
+  },
+  "E73": "010204",
+  "F70": 772630,
+  "H70": 9376150,
+  "J70": "17 - M",
+  "E71": 584,
+  "E72": "Selva",
+  "C77": {
+   "~": "Atlántico"
+  },
+  "E77": {
+   "~": "Marañón"
+  },
+  "G77": {
+   "~": "Utcubamba"
+  },
+  "B82": {
+   "~": "Bagua"
+  },
+  "C82": {
+   "~": "El Parco"
+  },
+  "D82": 11,
+  "E82": 0.4,
+  "F82": {
+   "~": "Carretera asfaltada"
+  },
+  "G82": "R",
+  "B83": {
+   "~": "El Parco"
+  },
+  "C83": {
+   "~": "La Tranquilla"
+  },
+  "D83": 4.3,
+  "E83": 0.2,
+  "F83": {
+   "~": "Carretera afirmada"
+  },
+  "G83": "R",
+  "E90": {
+   "~": "Marañón"
+  },
+  "E91": {
+   "~": "Bagua Santiago"
+  },
+  "E92": {
+   "~": "Junta de Usuarios Bagua"
+  },
+  "E93": {
+   "~": "Comisión de Usuarios El Parco"
+  },
+  "E94": {
+   "~": "Comité de Usuarios La Tranquilla"
+  },
+  "F96": "X",
+  "C105": {
+   "~": "Amojao"
+  },
+  "D105": 773210,
+  "E105": 9377420,
+  "F105": "17 - M",
+  "G105": 655,
+  "B117": {
+   "~": "las flores del cacao se caen"
+  },
+  "B122": {
+   "~": "Bajo rendimiento de los cultivos en"
+  },
+  "B157": {
+   "~": "Mejora del rendimiento de los cultivos"
+  },
+  "D140": "Rural",
+  "D141": 148,
+  "D142": 592,
+  "D143": {
+   "~": "Registro de la"
+  },
+  "F140": {
+   "~": "Junta de Usuarios Bagua"
+  },
+  "H140": {
+   "~": "Comisión de Usuarios El Parco"
+  },
+  "D147": "Rural",
+  "D148": 31,
+  "D149": 127,
+  "D150": {
+   "~": "Encuesta a los"
+  },
+  "F147": {
+   "~": "Comité de Usuarios La Tranquilla"
+  },
+  "B162": {
+   "~": "Rendimiento agrícola del"
+  },
+  "G162": 620,
+  "H162": 1350,
+  "I162": {
+   "~": "Registro de acopio"
+  },
+  "B163": {
+   "~": "Eficiencia de aplicación"
+  },
+  "G163": 40,
+  "H163": 80,
+  "I163": {
+   "~": "Medición en campo"
+  },
+  "B174": {
+   "~": "Comité de Usuarios La Tranquilla"
+  },
+  "D174": "Local",
+  "E174": {
+   "~": "Organización de usuarios"
+  },
+  "F174": "Beneficiario",
+  "G174": {
+   "~": "Producir cacao de"
+  },
+  "I174": {
+   "~": "Paga su parte"
+  },
+  "B175": {
+   "~": "Programa Subsectorial de Irrigaciones"
+  },
+  "D175": "Nacional",
+  "E175": {
+   "~": "MIDAGRI"
+  },
+  "F175": "Cooperante",
+  "G175": {
+   "~": "Ampliar el riego"
+  },
+  "I175": {
+   "~": "Ejecuta la obra"
+  },
+  "B176": {
+   "~": "Cooperativa cacaotera"
+  },
+  "D176": "Regional",
+  "E176": {
+   "~": "Organización privada"
+  },
+  "F176": "Cooperante",
+  "G176": {
+   "~": "Tener más volumen"
+  },
+  "I176": {
+   "~": "Compra la cosecha"
+  },
+  "D182": {
+   "~": "Presurizado: microaspersión y"
+  },
+  "BAL!G10": 10,
+  "BAL!B13": {
+   "~": "vida útil de las redes"
+  },
+  "BAL!E30": {
+   "~": "0255-2020"
+  },
+  "BAL!E34": 36,
+  "BAL!F29": "SI",
+  "OFE!G7": 36,
+  "OFE!G9": 6,
+  "OFE!G10": 28,
+  "OFE!G13": 12,
+  "OFE!H7": 36,
+  "OFE!H9": 6,
+  "OFE!H10": 28,
+  "OFE!H13": 12,
+  "OFE!I7": 36,
+  "OFE!I9": 6,
+  "OFE!I10": 28,
+  "OFE!I13": 12,
+  "OFE!J7": 36,
+  "OFE!J9": 6,
+  "OFE!J10": 28,
+  "OFE!J13": 12,
+  "OFE!K7": 32,
+  "OFE!K9": 6,
+  "OFE!K10": 28,
+  "OFE!K13": 10,
+  "OFE!L7": 28,
+  "OFE!L9": 6,
+  "OFE!L10": 28,
+  "OFE!L13": 8,
+  "OFE!M7": 24,
+  "OFE!M9": 6,
+  "OFE!M10": 28,
+  "OFE!M13": 8,
+  "OFE!N7": 22,
+  "OFE!N9": 6,
+  "OFE!N10": 28,
+  "OFE!N13": 8,
+  "OFE!O7": 24,
+  "OFE!O9": 6,
+  "OFE!O10": 28,
+  "OFE!O13": 8,
+  "OFE!P7": 28,
+  "OFE!P9": 6,
+  "OFE!P10": 28,
+  "OFE!P13": 10,
+  "OFE!Q7": 32,
+  "OFE!Q9": 6,
+  "OFE!Q10": 28,
+  "OFE!Q13": 12,
+  "OFE!R7": 36,
+  "OFE!R9": 6,
+  "OFE!R10": 28,
+  "OFE!R13": 12,
+  "BAL!D51": {
+   "~": "Aforos mensuales de la"
+  },
+  "DEM!F10": 4,
+  "DEM!F13": 1.6,
+  "DEM!G10": 3.9,
+  "DEM!G13": 2.2,
+  "DEM!H10": 3.8,
+  "DEM!H13": 2.6,
+  "DEM!I10": 3.7,
+  "DEM!I13": 2.1,
+  "DEM!J10": 3.6,
+  "DEM!J13": 1.1,
+  "DEM!K10": 3.5,
+  "DEM!K13": 0.7,
+  "DEM!L10": 3.8,
+  "DEM!L13": 0.5,
+  "DEM!M10": 4.2,
+  "DEM!M13": 0.4,
+  "DEM!N10": 4.4,
+  "DEM!N13": 0.8,
+  "DEM!O10": 4.4,
+  "DEM!O13": 1.5,
+  "DEM!P10": 4.3,
+  "DEM!P13": 1.5,
+  "DEM!Q10": 4.1,
+  "DEM!Q13": 1.5,
+  "BAL!E58": {
+   "~": "GRAVEDAD POR INUNDACIÓN"
+  },
+  "BAL!E59": "40 %",
+  "BAL!D77": {
+   "~": "Encuesta parcelaria del programa"
+  },
+  "BAL!C61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!C62": {
+   "~": "CACAO"
+  },
+  "BAL!C63": 20,
+  "BAL!C64": 20,
+  "BAL!C65": 20,
+  "BAL!C66": 20,
+  "BAL!C67": 20,
+  "BAL!C68": 20,
+  "BAL!C69": 20,
+  "BAL!C70": 20,
+  "BAL!C71": 20,
+  "BAL!C72": 20,
+  "BAL!C73": 20,
+  "BAL!C74": 20,
+  "BAL!D61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!D62": {
+   "~": "PASTO ELEFANTE"
+  },
+  "BAL!D63": 8,
+  "BAL!D64": 8,
+  "BAL!D65": 8,
+  "BAL!D66": 8,
+  "BAL!D67": 8,
+  "BAL!D68": 8,
+  "BAL!D69": 8,
+  "BAL!D70": 8,
+  "BAL!D71": 8,
+  "BAL!D72": 8,
+  "BAL!D73": 8,
+  "BAL!D74": 8,
+  "BAL!E81": 20,
+  "BAL!E82": "MICROASPERSIÓN",
+  "BAL!E83": 85,
+  "BAL!E85": 8,
+  "BAL!E86": "ASPERSIÓN",
+  "BAL!E87": 75,
+  "BAL!C90": "MICROASPERSIÓN",
+  "BAL!C91": {
+   "~": "CACAO"
+  },
+  "BAL!C92": 20,
+  "BAL!C93": 20,
+  "BAL!C94": 20,
+  "BAL!C95": 20,
+  "BAL!C96": 20,
+  "BAL!C97": 20,
+  "BAL!C98": 20,
+  "BAL!C99": 20,
+  "BAL!C100": 20,
+  "BAL!C101": 20,
+  "BAL!C102": 20,
+  "BAL!C103": 20,
+  "BAL!D90": "ASPERSIÓN",
+  "BAL!D91": {
+   "~": "PASTO ELEFANTE"
+  },
+  "BAL!D92": 8,
+  "BAL!D93": 8,
+  "BAL!D94": 8,
+  "BAL!D95": 8,
+  "BAL!D96": 8,
+  "BAL!D97": 8,
+  "BAL!D98": 8,
+  "BAL!D99": 8,
+  "BAL!D100": 8,
+  "BAL!D101": 8,
+  "BAL!D102": 8,
+  "BAL!D103": 8,
+  "BAL!D106": {
+   "~": "Misma encuesta; los productores"
+  },
+  "KC!D19": 1,
+  "KC!E19": 1,
+  "KC!F19": 1,
+  "KC!G19": 1,
+  "KC!H19": 1.05,
+  "KC!I19": 1.05,
+  "KC!J19": 1.05,
+  "KC!K19": 1.05,
+  "KC!L19": 1.05,
+  "KC!M19": 1.05,
+  "KC!N19": 1,
+  "KC!O19": 1,
+  "KC!D20": 0.9,
+  "KC!E20": 0.9,
+  "KC!F20": 0.9,
+  "KC!G20": 0.9,
+  "KC!H20": 0.9,
+  "KC!I20": 0.9,
+  "KC!J20": 0.9,
+  "KC!K20": 0.9,
+  "KC!L20": 0.9,
+  "KC!M20": 0.9,
+  "KC!N20": 0.9,
+  "KC!O20": 0.9,
+  "KC!D48": 1,
+  "KC!E48": 1,
+  "KC!F48": 1,
+  "KC!G48": 1,
+  "KC!H48": 1.05,
+  "KC!I48": 1.05,
+  "KC!J48": 1.05,
+  "KC!K48": 1.05,
+  "KC!L48": 1.05,
+  "KC!M48": 1.05,
+  "KC!N48": 1,
+  "KC!O48": 1,
+  "KC!D49": 0.9,
+  "KC!E49": 0.9,
+  "KC!F49": 0.9,
+  "KC!G49": 0.9,
+  "KC!H49": 0.9,
+  "KC!I49": 0.9,
+  "KC!J49": 0.9,
+  "KC!K49": 0.9,
+  "KC!L49": 0.9,
+  "KC!M49": 0.9,
+  "KC!N49": 0.9,
+  "KC!O49": 0.9,
+  "BAL!B149": {
+   "~": "riega 28 ha en dos sectores,"
+  },
+  "BAL!B152": {
+   "~": "existente queda 48 metros sobre las"
+  },
+  "BAL!B155": {
+   "~": "la microaspersión porque moja la zona"
+  },
+  "COS!C11": {
+   "~": "en la quebrada Amojao, sedimentador, línea de"
+  },
+  "SOS!C50": "X",
+  "SOS!C57": {
+   "~": "Ruido de la"
+  },
+  "SOS!F57": {
+   "~": "Trabajo solo de día"
+  },
+  "SOS!C58": {
+   "~": "Remoción de suelo"
+  },
+  "SOS!F58": {
+   "~": "Reposición de la capa"
+  },
+  "SOS!J58": 5200,
+  "SOS!C61": {
+   "~": "Envases de fertilizantes"
+  },
+  "SOS!F61": {
+   "~": "Triple lavado y acopio"
+  },
+  "SOS!J61": 800,
+  "SOS!E86": "11/09/2026",
+  "COS!D22": "Toma en quebrada o río",
+  "COS!F22": 1,
+  "COS!G22": 19600,
+  "COS!J22": 36,
+  "COS!D23": "Tubería de HDPE",
+  "COS!F23": 970,
+  "COS!G23": 84.7,
+  "COS!J23": 22,
+  "COS!D24": "Concreto",
+  "COS!F24": 1,
+  "COS!G24": 12900,
+  "COS!J24": 22,
+  "COS!D28": "Cabezal de filtrado",
+  "COS!F28": 2,
+  "COS!G28": 15800,
+  "COS!J28": 40,
+  "COS!D29": "Tubería de PVC",
+  "COS!F29": 1315,
+  "COS!G29": 52.3,
+  "COS!J29": 22,
+  "COS!D30": "Tubería de PVC",
+  "COS!F30": 3890,
+  "COS!G30": 28.9,
+  "COS!J30": 8,
+  "COS!D33": "Varios",
+  "COS!F33": 1,
+  "COS!G33": 22600,
+  "COS!H20": 41700,
+  "COS!D38": "Riego por microaspersión",
+  "COS!G38": 10900,
+  "COS!F39": 1,
+  "COS!G39": 14900,
+  "COS!F40": 2,
+  "COS!G40": 18700,
+  "COS!C43": {
+   "~": "Costos de proyectos del"
+  },
+  "COS!I52": "01/03/2027",
+  "COS!J52": "14/05/2027",
+  "COS!I53": "14/06/2027",
+  "COS!J53": "12/11/2027",
+  "COS!I54": "15/11/2027",
+  "COS!J54": "10/12/2027",
+  "COS!I55": "10/01/2028",
+  "COS!J55": "15/12/2028",
+  "COS!D88": "100 %",
+  "COS!E89": "15 %",
+  "COS!F89": "50 %",
+  "COS!G89": "35 %",
+  "COS!G90": "100 %",
+  "COS!H91": "100 %",
+  "COS!C117": 4300,
+  "COS!C118": 350,
+  "COS!C119": 520,
+  "COS!H117": 5800,
+  "COS!H118": 2900,
+  "COS!H119": 640,
+  "BEN!B25": {
+   "~": "CACAO"
+  },
+  "BEN!C26": 20,
+  "BEN!C27": 620,
+  "BEN!C28": 21.5,
+  "BEN!C31": 5900,
+  "BEN!B35": {
+   "~": "PASTO ELEFANTE"
+  },
+  "BEN!C36": 8,
+  "BEN!C37": 90000,
+  "BEN!C38": 0.12,
+  "BEN!C41": 4200,
+  "BEN!B61": {
+   "~": "CACAO"
+  },
+  "BEN!C62": 20,
+  "BEN!D62": 20,
+  "BEN!E62": 20,
+  "BEN!F62": 20,
+  "BEN!G62": 20,
+  "BEN!H62": 20,
+  "BEN!I62": 20,
+  "BEN!J62": 20,
+  "BEN!K62": 20,
+  "BEN!L62": 20,
+  "BEN!C63": 700,
+  "BEN!D63": 950,
+  "BEN!E63": 1200,
+  "BEN!F63": 1350,
+  "BEN!G63": 1350,
+  "BEN!H63": 1350,
+  "BEN!I63": 1350,
+  "BEN!J63": 1350,
+  "BEN!K63": 1350,
+  "BEN!L63": 1350,
+  "BEN!C64": 21.5,
+  "BEN!D64": 21.5,
+  "BEN!E64": 21.5,
+  "BEN!F64": 21.5,
+  "BEN!G64": 21.5,
+  "BEN!H64": 21.5,
+  "BEN!I64": 21.5,
+  "BEN!J64": 21.5,
+  "BEN!K64": 21.5,
+  "BEN!L64": 21.5,
+  "BEN!C67": 7200,
+  "BEN!D67": 7800,
+  "BEN!E67": 8400,
+  "BEN!F67": 8900,
+  "BEN!G67": 8900,
+  "BEN!H67": 8900,
+  "BEN!I67": 8900,
+  "BEN!J67": 8900,
+  "BEN!K67": 8900,
+  "BEN!L67": 8900,
+  "BEN!B71": {
+   "~": "PASTO ELEFANTE"
+  },
+  "BEN!C72": 8,
+  "BEN!C73": 150000,
+  "BEN!C74": 0.12,
+  "BEN!C77": 5600,
+  "COS!J64": "80 %",
+  "COS!D79": "ADMINISTRACIÓN DIRECTA",
+  "SOS!B11": {
+   "~": "Comité de Usuarios La"
+  },
+  "SOS!E16": {
+   "~": "Convenio N° 044-2026"
+  },
+  "SOS!F16": {
+   "~": "Mantener el sistema durante"
+  },
+  "SOS!C23": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "I77",
+  "B84",
+  "C84",
+  "D84",
+  "E84",
+  "F84",
+  "G84",
+  "B85",
+  "C85",
+  "D85",
+  "E85",
+  "F85",
+  "G85",
+  "E95",
+  "H96",
+  "C102",
+  "D102",
+  "E102",
+  "F102",
+  "G102",
+  "C103",
+  "D103",
+  "E103",
+  "F103",
+  "G103",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "C106",
+  "D106",
+  "E106",
+  "F106",
+  "G106",
+  "C107",
+  "D107",
+  "E107",
+  "F107",
+  "G107",
+  "J140",
+  "H147",
+  "J147",
+  "B177",
+  "D177",
+  "E177",
+  "F177",
+  "G177",
+  "I177",
+  "BAL!E61",
+  "BAL!E62",
+  "BAL!E63",
+  "BAL!E64",
+  "BAL!F61",
+  "BAL!F62",
+  "BAL!F63",
+  "BAL!F64",
+  "BAL!E90",
+  "BAL!E91",
+  "BAL!E92",
+  "BAL!E93",
+  "BAL!F90",
+  "BAL!F91",
+  "BAL!F92",
+  "BAL!F93",
+  "SOS!C51",
+  "SOS!C59",
+  "SOS!F59",
+  "SOS!J59",
+  "SOS!C62",
+  "SOS!F62",
+  "SOS!J62",
+  "SOS!C63",
+  "SOS!F63",
+  "SOS!J63",
+  "COS!F25",
+  "COS!G25",
+  "COS!F26",
+  "COS!G26",
+  "COS!F27",
+  "COS!G27",
+  "COS!F31",
+  "COS!G31",
+  "COS!F32",
+  "COS!G32",
+  "COS!F34",
+  "COS!G34",
+  "COS!F35",
+  "COS!G35",
+  "COS!F36",
+  "COS!G36",
+  "COS!C45",
+  "COS!E88",
+  "COS!F88",
+  "COS!G88",
+  "COS!H88",
+  "COS!I88",
+  "COS!D89",
+  "COS!H89",
+  "COS!I89",
+  "COS!D90",
+  "COS!E90",
+  "COS!F90",
+  "COS!H90",
+  "COS!I90",
+  "COS!D91",
+  "COS!E91",
+  "COS!F91",
+  "COS!G91",
+  "COS!I91",
+  "COS!D127",
+  "COS!D128",
+  "COS!D131",
+  "COS!D134",
+  "COS!D135",
+  "COS!I127",
+  "COS!I128",
+  "COS!I131",
+  "COS!I134",
+  "COS!I135",
+  "COS!G107",
+  "COS!G109",
+  "BEN!C14",
+  "BEN!C15",
+  "BEN!C16",
+  "BEN!C17",
+  "BEN!C20",
+  "BEN!D14",
+  "BEN!D15",
+  "BEN!D16",
+  "BEN!D17",
+  "BEN!D20",
+  "BEN!C49",
+  "BEN!C50",
+  "BEN!C51",
+  "BEN!C52",
+  "BEN!C55",
+  "BEN!D49",
+  "BEN!D50",
+  "BEN!D51",
+  "BEN!D52",
+  "BEN!D55",
+  "SOS!E17",
+  "SOS!F17",
+  "SOS!C24",
+  "SOS!D29",
+  "SOS!E29",
+  "SOS!J29",
+  "SOS!D30",
+  "SOS!E30",
+  "SOS!J30",
+  "SOS!D31",
+  "SOS!E31",
+  "SOS!J31",
+  "SOS!D32",
+  "SOS!E32",
+  "SOS!J32",
+  "SOS!D33",
+  "SOS!E33",
+  "SOS!J33",
+  "SOS!D34",
+  "SOS!E34",
+  "SOS!J34",
+  "SOS!D35",
+  "SOS!E35",
+  "SOS!J35",
+  "SOS!D36",
+  "SOS!E36",
+  "SOS!J36",
+  "SOS!D37",
+  "SOS!E37",
+  "SOS!J37",
+  "SOS!D38",
+  "SOS!E38",
+  "SOS!J38",
+  "SOS!D39",
+  "SOS!E39",
+  "SOS!J39",
+  "SOS!D40",
+  "SOS!E40",
+  "SOS!J40",
+  "SOS!D41",
+  "SOS!E41",
+  "SOS!J41",
+  "SOS!D42",
+  "SOS!E42",
+  "SOS!J42"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "area": 28,
+  "oferta-anual": 708825.6,
+  "demanda-con": 318452.42,
+  "costo-total": 749254.5,
+  "obras-comunes": 350054.5,
+  "obras-parcelarias": 305200,
+  "om-sin": 5170,
+  "om-con": 9340,
+  "van": 838622.41
+ },
+ "final": {
+  "COS!F57": 749254.5,
+  "BEN!C103": 838622.409673
+ },
+ "hojas": {
+  "(principal)": "1. Identificación",
+  "BAL": "2. Balance Hídrico",
+  "COS": "3. Costos",
+  "BEN": "4. Beneficios",
+  "SOS": "5. Sostenibilidad",
+  "OFE": "Oferta",
+  "KC": "Kc",
+  "DEM": "Demanda"
+ }
+}

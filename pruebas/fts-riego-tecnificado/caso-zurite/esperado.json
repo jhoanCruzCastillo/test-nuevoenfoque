@@ -1,0 +1,877 @@
+{
+ "plantilla": "fts-riego-tecnificado",
+ "caso": "Multicompuertas y mangas Tambo Real – Zurite, Anta (sierra)",
+ "celdas": {
+  "G10": "2701956",
+  "B23": "MEJORAMIENTO Y AMPLIACIÓN",
+  "E23": {
+   "~": "SERVICIO DE AGUA PARA RIEGO"
+  },
+  "G23": {
+   "~": "Zurite"
+  },
+  "G18": 36.5,
+  "E35": "Gobierno Local",
+  "E37": {
+   "~": "Municipalidad Provincial de Anta"
+  },
+  "E39": {
+   "~": "Unidad Formuladora de la Municipalidad"
+  },
+  "E41": {
+   "~": "Wilbert Huamán Cusi"
+  },
+  "I41": {
+   "~": "Ingeniero Agrícola"
+  },
+  "E43": {
+   "~": "Yanet Quispe Sullca"
+  },
+  "I43": {
+   "~": "Economista"
+  },
+  "E48": "Gobierno Local",
+  "E50": {
+   "~": "Municipalidad Provincial de Anta"
+  },
+  "E52": {
+   "~": "Gerencia de Desarrollo Económico"
+  },
+  "E54": {
+   "~": "Percy Challco Tito"
+  },
+  "I54": {
+   "~": "Ingeniero Agrónomo"
+  },
+  "E56": {
+   "~": "Subgerencia de Riego y"
+  },
+  "E63": "Cusco",
+  "E64": "Anta",
+  "E65": "Zurite",
+  "E66": {
+   "~": "Tambo Real"
+  },
+  "E73": "080309",
+  "F70": 799860,
+  "H70": 8511240,
+  "J70": "18 - L",
+  "E71": 3365,
+  "E72": "Sierra",
+  "C77": {
+   "~": "Atlántico"
+  },
+  "E77": {
+   "~": "Urubamba"
+  },
+  "G77": {
+   "~": "Vilcanota"
+  },
+  "I77": {
+   "~": "Hatunmayo"
+  },
+  "B82": {
+   "~": "Cusco"
+  },
+  "C82": {
+   "~": "Izcuchaca"
+  },
+  "D82": 26,
+  "E82": 0.75,
+  "F82": {
+   "~": "Carretera asfaltada"
+  },
+  "G82": "B",
+  "B83": {
+   "~": "Izcuchaca"
+  },
+  "C83": {
+   "~": "Zurite"
+  },
+  "D83": 14,
+  "E83": 0.5,
+  "F83": {
+   "~": "Carretera asfaltada"
+  },
+  "G83": "R",
+  "B84": {
+   "~": "Zurite"
+  },
+  "C84": {
+   "~": "Tambo Real"
+  },
+  "D84": 3.2,
+  "E84": 0.15,
+  "F84": {
+   "~": "Trocha carrozable"
+  },
+  "G84": "M",
+  "B117": {
+   "~": "erosiona los surcos en las partes altas"
+  },
+  "B122": {
+   "~": "Baja producción y productividad agrícola en"
+  },
+  "B157": {
+   "~": "Incremento de la producción y productividad"
+  },
+  "E90": {
+   "~": "Urubamba Vilcanota"
+  },
+  "E91": {
+   "~": "Cusco"
+  },
+  "E92": {
+   "~": "Junta de Usuarios Cusco"
+  },
+  "E94": {
+   "~": "Comité de Usuarios Tambo Real"
+  },
+  "E95": {
+   "~": "Comunidad Campesina Tambo Real"
+  },
+  "H96": "X",
+  "D140": "Rural",
+  "D141": 185,
+  "D142": 740,
+  "D143": {
+   "~": "Censo comunal 2025"
+  },
+  "F140": {
+   "~": "Junta de Usuarios Cusco"
+  },
+  "D147": "Rural",
+  "D148": 52,
+  "D149": 214,
+  "D150": {
+   "~": "Padrón comunal actualizado"
+  },
+  "F147": {
+   "~": "Comité de Usuarios Tambo Real"
+  },
+  "B174": {
+   "~": "Comunidad Campesina Tambo Real"
+  },
+  "D174": "Local",
+  "E174": {
+   "~": "Organización comunal"
+  },
+  "F174": "Beneficiario",
+  "G174": {
+   "~": "Asegurar el riego"
+  },
+  "I174": {
+   "~": "Aporta los terrenos"
+  },
+  "B175": {
+   "~": "Municipalidad Provincial de Anta"
+  },
+  "D175": "Local",
+  "E175": {
+   "~": "Gobierno Local"
+  },
+  "F175": "Cooperante",
+  "G175": {
+   "~": "Elevar la producción"
+  },
+  "I175": {
+   "~": "Financia el proyecto"
+  },
+  "B162": {
+   "~": "Rendimiento agrícola del"
+  },
+  "G162": 3100,
+  "H162": 4900,
+  "I162": {
+   "~": "Encuesta de la"
+  },
+  "B163": {
+   "~": "Eficiencia de aplicación"
+  },
+  "G163": 30,
+  "H163": 60,
+  "I163": {
+   "~": "Evaluación de riego"
+  },
+  "D182": {
+   "~": "Riego por gravedad"
+  },
+  "C103": {
+   "~": "Canal Hatunmayo"
+  },
+  "D103": 799420,
+  "E103": 8512310,
+  "F103": "18 - L",
+  "G103": 3392,
+  "C104": {
+   "~": "Qoripujio"
+  },
+  "D104": 798850,
+  "E104": 8512640,
+  "F104": "18 - L",
+  "G104": 3418,
+  "BAL!E30": {
+   "~": "0093-2017"
+  },
+  "BAL!E34": 48.5,
+  "BAL!F29": "SI",
+  "OFE!G7": 48.5,
+  "OFE!G9": 7,
+  "OFE!G10": 36.5,
+  "OFE!G13": 15,
+  "OFE!H7": 48.5,
+  "OFE!H9": 7,
+  "OFE!H10": 36.5,
+  "OFE!H13": 15,
+  "OFE!I7": 48.5,
+  "OFE!I9": 7,
+  "OFE!I10": 36.5,
+  "OFE!I13": 15,
+  "OFE!J7": 45,
+  "OFE!J9": 7,
+  "OFE!J10": 36.5,
+  "OFE!J13": 15,
+  "OFE!K7": 40,
+  "OFE!K9": 7.5,
+  "OFE!K10": 36.5,
+  "OFE!K13": 12,
+  "OFE!L7": 36,
+  "OFE!L9": 7.5,
+  "OFE!L10": 36.5,
+  "OFE!L13": 12,
+  "OFE!M7": 34,
+  "OFE!M9": 7.5,
+  "OFE!M10": 36.5,
+  "OFE!M13": 12,
+  "OFE!N7": 34,
+  "OFE!N9": 7.5,
+  "OFE!N10": 36.5,
+  "OFE!N13": 12,
+  "OFE!O7": 36,
+  "OFE!O9": 7.5,
+  "OFE!O10": 36.5,
+  "OFE!O13": 12,
+  "OFE!P7": 40,
+  "OFE!P9": 7,
+  "OFE!P10": 36.5,
+  "OFE!P13": 15,
+  "OFE!Q7": 44,
+  "OFE!Q9": 7,
+  "OFE!Q10": 36.5,
+  "OFE!Q13": 15,
+  "OFE!R7": 48,
+  "OFE!R9": 7,
+  "OFE!R10": 36.5,
+  "OFE!R13": 15,
+  "BAL!D51": {
+   "~": "Aforos del canal Hatunmayo"
+  },
+  "DEM!F10": 3.6,
+  "DEM!F13": 3.4,
+  "DEM!G10": 3.5,
+  "DEM!G13": 3.3,
+  "DEM!H10": 3.4,
+  "DEM!H13": 2.7,
+  "DEM!I10": 3.3,
+  "DEM!I13": 1,
+  "DEM!J10": 3.1,
+  "DEM!J13": 0.2,
+  "DEM!K10": 2.9,
+  "DEM!K13": 0.1,
+  "DEM!L10": 3,
+  "DEM!L13": 0.1,
+  "DEM!M10": 3.4,
+  "DEM!M13": 0.2,
+  "DEM!N10": 3.8,
+  "DEM!N13": 0.6,
+  "DEM!O10": 4.1,
+  "DEM!O13": 1.3,
+  "DEM!P10": 4.2,
+  "DEM!P13": 1.9,
+  "DEM!Q10": 3.9,
+  "DEM!Q13": 2.9,
+  "BAL!G10": 10,
+  "BAL!B13": {
+   "~": "cultivos anuales"
+  },
+  "BAL!E58": {
+   "~": "GRAVEDAD POR SURCOS"
+  },
+  "BAL!E59": "30 %",
+  "BAL!D77": {
+   "~": "Agencia Agraria Anta, campaña"
+  },
+  "BAL!C61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!C62": {
+   "~": "MAÍZ BLANCO"
+  },
+  "BAL!C63": 16,
+  "BAL!C64": 16,
+  "BAL!C65": 16,
+  "BAL!C66": 16,
+  "BAL!C71": 16,
+  "BAL!C72": 16,
+  "BAL!C73": 16,
+  "BAL!C74": 16,
+  "BAL!D61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!D62": {
+   "~": "PAPA"
+  },
+  "BAL!D63": 9.5,
+  "BAL!D64": 9.5,
+  "BAL!D65": 9.5,
+  "BAL!D72": 9.5,
+  "BAL!D73": 9.5,
+  "BAL!D74": 9.5,
+  "BAL!E61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!E62": {
+   "~": "HABA"
+  },
+  "BAL!E63": 6,
+  "BAL!E64": 6,
+  "BAL!E65": 6,
+  "BAL!E70": 6,
+  "BAL!E71": 6,
+  "BAL!E72": 6,
+  "BAL!E73": 6,
+  "BAL!E74": 6,
+  "BAL!F61": {
+   "~": "GRAVEDAD"
+  },
+  "BAL!F62": {
+   "~": "CEBADA"
+  },
+  "BAL!F63": 5,
+  "BAL!F64": 5,
+  "BAL!F65": 5,
+  "BAL!F66": 5,
+  "BAL!F73": 5,
+  "BAL!F74": 5,
+  "BAL!E81": 22.5,
+  "BAL!E82": "MULTICOMPUERTAS",
+  "BAL!E83": 60,
+  "BAL!E85": 14,
+  "BAL!E86": "MANGAS",
+  "BAL!E87": 55,
+  "BAL!C90": "MULTICOMPUERTAS",
+  "BAL!C91": {
+   "~": "MAÍZ BLANCO"
+  },
+  "BAL!C92": 22.5,
+  "BAL!C93": 22.5,
+  "BAL!C94": 22.5,
+  "BAL!C95": 22.5,
+  "BAL!C100": 22.5,
+  "BAL!C101": 22.5,
+  "BAL!C102": 22.5,
+  "BAL!C103": 22.5,
+  "BAL!D90": "MANGAS",
+  "BAL!D91": {
+   "~": "PAPA"
+  },
+  "BAL!D92": 8,
+  "BAL!D93": 8,
+  "BAL!D94": 8,
+  "BAL!D98": 8,
+  "BAL!D99": 8,
+  "BAL!D100": 8,
+  "BAL!D101": 8,
+  "BAL!D102": 8,
+  "BAL!D103": 8,
+  "BAL!E90": "MANGAS",
+  "BAL!E91": {
+   "~": "HABA"
+  },
+  "BAL!E92": 6,
+  "BAL!E93": 6,
+  "BAL!E94": 6,
+  "BAL!E99": 6,
+  "BAL!E100": 6,
+  "BAL!E101": 6,
+  "BAL!E102": 6,
+  "BAL!E103": 6,
+  "BAL!D106": {
+   "~": "Acuerdo de asamblea comunal"
+  },
+  "KC!D19": 1.15,
+  "KC!E19": 1.1,
+  "KC!F19": 0.95,
+  "KC!G19": 0.7,
+  "KC!L19": 0.4,
+  "KC!M19": 0.6,
+  "KC!N19": 0.85,
+  "KC!O19": 1.05,
+  "KC!D20": 1.1,
+  "KC!E20": 0.95,
+  "KC!F20": 0.7,
+  "KC!M20": 0.45,
+  "KC!N20": 0.75,
+  "KC!O20": 1.05,
+  "KC!D21": 1.05,
+  "KC!E21": 0.8,
+  "KC!F21": 0.5,
+  "KC!K21": 0.45,
+  "KC!L21": 0.6,
+  "KC!M21": 0.8,
+  "KC!N21": 1,
+  "KC!O21": 1.1,
+  "KC!D22": 1.05,
+  "KC!E22": 1.1,
+  "KC!F22": 0.8,
+  "KC!G22": 0.4,
+  "KC!N22": 0.35,
+  "KC!O22": 0.75,
+  "KC!D48": 1.15,
+  "KC!E48": 1.1,
+  "KC!F48": 0.95,
+  "KC!G48": 0.7,
+  "KC!L48": 0.4,
+  "KC!M48": 0.6,
+  "KC!N48": 0.85,
+  "KC!O48": 1.05,
+  "KC!D49": 1.1,
+  "KC!E49": 0.95,
+  "KC!F49": 0.7,
+  "KC!J49": 0.45,
+  "KC!K49": 0.7,
+  "KC!L49": 1,
+  "KC!M49": 1.1,
+  "KC!N49": 0.9,
+  "KC!O49": 0.6,
+  "KC!D50": 1.05,
+  "KC!E50": 0.8,
+  "KC!F50": 0.5,
+  "KC!K50": 0.45,
+  "KC!L50": 0.6,
+  "KC!M50": 0.8,
+  "KC!N50": 1,
+  "KC!O50": 1.1,
+  "BAL!B149": {
+   "~": "las 36.5 ha que hoy tienen"
+  },
+  "BAL!B152": {
+   "~": "está en la pampa de Anta,"
+  },
+  "BAL!B155": {
+   "~": "y las mangas trabajan con baja"
+  },
+  "COS!C11": {
+   "~": "de la toma en el canal Hatunmayo,"
+  },
+  "COS!D22": "Toma en canal",
+  "COS!F22": 1,
+  "COS!G22": 14200,
+  "COS!J22": 48.5,
+  "COS!D23": "Canal de concreto",
+  "COS!F23": 820,
+  "COS!G23": 128,
+  "COS!J23": 48.5,
+  "COS!D25": "Revestimiento con concreto",
+  "COS!F25": 2,
+  "COS!G25": 18400,
+  "COS!J25": 45,
+  "COS!D29": "Tubería de PVC",
+  "COS!F29": 1240,
+  "COS!G29": 88.5,
+  "COS!J29": 24,
+  "COS!D30": "Tubería de PVC",
+  "COS!F30": 3150,
+  "COS!G30": 41.2,
+  "COS!J30": 12,
+  "COS!D34": "Varios",
+  "COS!F34": 1,
+  "COS!G34": 16800,
+  "COS!D35": "Válvulas tipo compuerta",
+  "COS!F35": 1,
+  "COS!G35": 27600,
+  "COS!H20": 34500,
+  "COS!D38": "Riego por multicompuertas",
+  "COS!G38": 4260,
+  "COS!F39": 1,
+  "COS!G39": 16800,
+  "COS!F40": 1,
+  "COS!G40": 29400,
+  "COS!C43": {
+   "~": "Precios de ferreterías de"
+  },
+  "COS!I52": "02/11/2026",
+  "COS!J52": "18/12/2026",
+  "COS!I53": "03/05/2027",
+  "COS!J53": "30/09/2027",
+  "COS!I54": "06/09/2027",
+  "COS!J54": "15/10/2027",
+  "COS!I55": "18/10/2027",
+  "COS!J55": "30/06/2028",
+  "COS!D88": "100 %",
+  "COS!F89": "55 %",
+  "COS!G89": "45 %",
+  "COS!G90": "100 %",
+  "COS!G91": "35 %",
+  "COS!H91": "65 %",
+  "COS!J64": "100 %",
+  "COS!D79": "ADMINISTRACIÓN INDIRECTA – NÚCLEO EJECUTOR",
+  "COS!C117": 5200,
+  "COS!C118": 640,
+  "COS!C119": 380,
+  "COS!H117": 6900,
+  "COS!H118": 2450,
+  "COS!H119": 720,
+  "COS!G107": 19600,
+  "COS!G109": 4,
+  "BEN!C14": {
+   "~": "MAÍZ BLANCO"
+  },
+  "BEN!C15": 16,
+  "BEN!C16": 3100,
+  "BEN!C17": 3.2,
+  "BEN!C20": 4100,
+  "BEN!D14": {
+   "~": "PAPA"
+  },
+  "BEN!D15": 9.5,
+  "BEN!D16": 10500,
+  "BEN!D17": 1.1,
+  "BEN!D20": 6200,
+  "BEN!E14": {
+   "~": "HABA"
+  },
+  "BEN!E15": 6,
+  "BEN!E16": 1400,
+  "BEN!E17": 3.8,
+  "BEN!E20": 2900,
+  "BEN!F14": {
+   "~": "CEBADA"
+  },
+  "BEN!F15": 5,
+  "BEN!F16": 1700,
+  "BEN!F17": 1.6,
+  "BEN!F20": 1500,
+  "BEN!C49": {
+   "~": "MAÍZ BLANCO"
+  },
+  "BEN!C50": 22.5,
+  "BEN!C51": 4900,
+  "BEN!C52": 3.2,
+  "BEN!C55": 5200,
+  "BEN!D49": {
+   "~": "PAPA"
+  },
+  "BEN!D50": 8,
+  "BEN!D51": 17200,
+  "BEN!D52": 1.1,
+  "BEN!D55": 8400,
+  "BEN!E49": {
+   "~": "HABA"
+  },
+  "BEN!E50": 6,
+  "BEN!E51": 2300,
+  "BEN!E52": 3.8,
+  "BEN!E55": 3600,
+  "SOS!B11": {
+   "~": "Comité de Usuarios Tambo"
+  },
+  "SOS!E16": {
+   "~": "Acta de asamblea"
+  },
+  "SOS!F16": {
+   "~": "Asumir la operación y"
+  },
+  "SOS!E17": {
+   "~": "Constancia de posesión"
+  },
+  "SOS!F17": {
+   "~": "No cambiar el uso"
+  },
+  "SOS!C24": "X",
+  "SOS!D31": "ALTO",
+  "SOS!E31": {
+   "~": "Adelantar la siembra y"
+  },
+  "SOS!D34": "MEDIO",
+  "SOS!E34": {
+   "~": "Turnos de riego según"
+  },
+  "SOS!D35": "MEDIO",
+  "SOS!E35": {
+   "~": "Seguro agrario catastrófico para"
+  },
+  "SOS!J35": 2400,
+  "SOS!D36": "BAJO",
+  "SOS!E36": {
+   "~": "Limpieza de drenes antes"
+  },
+  "SOS!J36": 3100,
+  "SOS!C50": "X",
+  "SOS!C57": {
+   "~": "Compactación del suelo"
+  },
+  "SOS!F57": {
+   "~": "Pase de arado al"
+  },
+  "SOS!J57": 2700,
+  "SOS!C61": {
+   "~": "Mangas rotas abandonadas"
+  },
+  "SOS!F61": {
+   "~": "Punto de acopio en"
+  },
+  "SOS!J61": 900,
+  "SOS!C62": {
+   "~": "Encharcamiento al final"
+  },
+  "SOS!F62": {
+   "~": "Drenes cortos y control"
+  },
+  "SOS!E86": "17/04/2026"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B85",
+  "C85",
+  "D85",
+  "E85",
+  "F85",
+  "G85",
+  "E93",
+  "F96",
+  "H140",
+  "J140",
+  "H147",
+  "J147",
+  "B176",
+  "D176",
+  "E176",
+  "F176",
+  "G176",
+  "I176",
+  "B177",
+  "D177",
+  "E177",
+  "F177",
+  "G177",
+  "I177",
+  "C102",
+  "D102",
+  "E102",
+  "F102",
+  "G102",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "C106",
+  "D106",
+  "E106",
+  "F106",
+  "G106",
+  "C107",
+  "D107",
+  "E107",
+  "F107",
+  "G107",
+  "BAL!C67",
+  "BAL!C68",
+  "BAL!C69",
+  "BAL!C70",
+  "BAL!D66",
+  "BAL!D67",
+  "BAL!D68",
+  "BAL!D69",
+  "BAL!D70",
+  "BAL!D71",
+  "BAL!E66",
+  "BAL!E67",
+  "BAL!E68",
+  "BAL!E69",
+  "BAL!F67",
+  "BAL!F68",
+  "BAL!F69",
+  "BAL!F70",
+  "BAL!F71",
+  "BAL!F72",
+  "BAL!C96",
+  "BAL!C97",
+  "BAL!C98",
+  "BAL!C99",
+  "BAL!D95",
+  "BAL!D96",
+  "BAL!D97",
+  "BAL!E95",
+  "BAL!E96",
+  "BAL!E97",
+  "BAL!E98",
+  "BAL!F90",
+  "BAL!F91",
+  "BAL!F92",
+  "BAL!F93",
+  "KC!H19",
+  "KC!I19",
+  "KC!J19",
+  "KC!K19",
+  "KC!G20",
+  "KC!H20",
+  "KC!I20",
+  "KC!J20",
+  "KC!K20",
+  "KC!L20",
+  "KC!G21",
+  "KC!H21",
+  "KC!I21",
+  "KC!J21",
+  "KC!H22",
+  "KC!I22",
+  "KC!J22",
+  "KC!K22",
+  "KC!L22",
+  "KC!M22",
+  "KC!H48",
+  "KC!I48",
+  "KC!J48",
+  "KC!K48",
+  "KC!G49",
+  "KC!H49",
+  "KC!I49",
+  "KC!G50",
+  "KC!H50",
+  "KC!I50",
+  "KC!J50",
+  "COS!F24",
+  "COS!G24",
+  "COS!F26",
+  "COS!G26",
+  "COS!F27",
+  "COS!G27",
+  "COS!F28",
+  "COS!G28",
+  "COS!F31",
+  "COS!G31",
+  "COS!F32",
+  "COS!G32",
+  "COS!F33",
+  "COS!G33",
+  "COS!F36",
+  "COS!G36",
+  "COS!C45",
+  "COS!E88",
+  "COS!F88",
+  "COS!G88",
+  "COS!H88",
+  "COS!I88",
+  "COS!D89",
+  "COS!E89",
+  "COS!H89",
+  "COS!I89",
+  "COS!D90",
+  "COS!E90",
+  "COS!F90",
+  "COS!H90",
+  "COS!I90",
+  "COS!D91",
+  "COS!E91",
+  "COS!F91",
+  "COS!I91",
+  "COS!D127",
+  "COS!D128",
+  "COS!D131",
+  "COS!D134",
+  "COS!D135",
+  "COS!I127",
+  "COS!I128",
+  "COS!I131",
+  "COS!I134",
+  "COS!I135",
+  "BEN!G14",
+  "BEN!G15",
+  "BEN!G16",
+  "BEN!G17",
+  "BEN!G20",
+  "BEN!B25",
+  "BEN!B35",
+  "BEN!F49",
+  "BEN!F50",
+  "BEN!F51",
+  "BEN!F52",
+  "BEN!F55",
+  "BEN!G49",
+  "BEN!G50",
+  "BEN!G51",
+  "BEN!G52",
+  "BEN!G55",
+  "BEN!B61",
+  "BEN!B71",
+  "SOS!C23",
+  "SOS!D29",
+  "SOS!E29",
+  "SOS!J29",
+  "SOS!D30",
+  "SOS!E30",
+  "SOS!J30",
+  "SOS!D32",
+  "SOS!E32",
+  "SOS!J32",
+  "SOS!D33",
+  "SOS!E33",
+  "SOS!J33",
+  "SOS!D37",
+  "SOS!E37",
+  "SOS!J37",
+  "SOS!D38",
+  "SOS!E38",
+  "SOS!J38",
+  "SOS!D39",
+  "SOS!E39",
+  "SOS!J39",
+  "SOS!D40",
+  "SOS!E40",
+  "SOS!J40",
+  "SOS!D41",
+  "SOS!E41",
+  "SOS!J41",
+  "SOS!D42",
+  "SOS!E42",
+  "SOS!J42",
+  "SOS!C51",
+  "SOS!C58",
+  "SOS!F58",
+  "SOS!J58",
+  "SOS!C59",
+  "SOS!F59",
+  "SOS!J59",
+  "SOS!C63",
+  "SOS!F63",
+  "SOS!J63"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "area": 36.5,
+  "oferta-anual": 1125441.0,
+  "demanda-con": 174103.35,
+  "costo-total": 676070.0,
+  "obras-comunes": 439880.0,
+  "obras-parcelarias": 155490.0,
+  "om-sin": 6220,
+  "om-con": 10070,
+  "van": 533341.61
+ },
+ "final": {
+  "COS!F57": 676070.0,
+  "BEN!C103": 533341.610831
+ },
+ "hojas": {
+  "(principal)": "1. Identificación",
+  "BAL": "2. Balance Hídrico",
+  "COS": "3. Costos",
+  "BEN": "4. Beneficios",
+  "SOS": "5. Sostenibilidad",
+  "OFE": "Oferta",
+  "KC": "Kc",
+  "DEM": "Demanda"
+ }
+}

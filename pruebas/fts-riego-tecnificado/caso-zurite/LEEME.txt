@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE RIEGO TECNIFICADO (no es un documento oficial)
+
+Caso: Multicompuertas y mangas Tambo Real – Zurite, Anta (sierra)
+Plantilla: fts-riego-tecnificado. Lo genera generar_casos.py con los datos de caso_zurite.py.
+
+Qué prueba: riego por gravedad tecnificada con dos métodos, cuatro cultivos hoy y tres con proyecto, 100 % público por ser productores de 2 ha o menos, dos fuentes de agua,
+organización sin formalizar, cédula propuesta en un PDF escaneado, Kc en un CSV, organización en una imagen, hectáreas con decimales.
+Sin dato: alternativa 2, comisión de usuarios, bombeo.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fts-riego-tecnificado/caso-zurite
