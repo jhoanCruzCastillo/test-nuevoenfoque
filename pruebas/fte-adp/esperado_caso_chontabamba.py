@@ -382,9 +382,9 @@ for n, (k, montos) in enumerate(g.CRONOGRAMA_OTROS.items()):
 pon(H, {"L578": g.TOTAL, "Q569": g.TOTAL - g.ALT["otros"], "L577": g.ALT["otros"]}, final)
 vacio(H, *rango("IJKLMN", range(524 + len(tang), 533)), *rango("IJKLMN", range(541 + len(intang), 562)),
       *rango("JKLMNO", range(818 + len(tang), 827)), *rango("JKLMNO", range(835 + len(intang), 856)))
-# Aporte de los beneficiarios (acta 07). El campo de la plantilla es H584 (la fórmula del formato lee F584).
-pon(H, {"H584": g.APORTE_BENEFICIARIOS})
-pon(H, {"H584": [g.TOTAL - g.APORTE_BENEFICIARIOS, g.TOTAL]}, prohibidos)
+# Aporte de los beneficiarios (acta 07).
+pon(H, {"F584": g.APORTE_BENEFICIARIOS})
+pon(H, {"F584": [g.TOTAL - g.APORTE_BENEFICIARIOS, g.TOTAL]}, prohibidos)
 # la alternativa 2 no tiene cronograma de inversión (74 filas más abajo) ni de metas (54 filas más abajo)
 vacio(H, *rango("IJKLMN", range(598, 605)), *rango("IJKLMN", range(615, 618)), *rango("DEFGHI", range(647, 651)),
       *rango("JKLMNO", range(872, 879)), *rango("JKLMNO", range(889, 892)))

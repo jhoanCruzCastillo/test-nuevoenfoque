@@ -49218,12 +49218,12 @@
      "hoja": "COSTO TOTAL"
     },
     {
-     "celda": "H584",
-     "rango": "H584",
+     "celda": "F584",
+     "rango": "F584:G584",
      "fila": 584,
-     "col": 8,
+     "col": 6,
      "filaFin": 584,
-     "colFin": 8,
+     "colFin": 7,
      "seccion": "11.03",
      "etiqueta": "Aporte de los beneficiarios (S/)",
      "columna": "Monto de inversión financiado con aporte de los beneficiarios · alternativa 1",
@@ -49233,7 +49233,7 @@
       "tipo": "numero",
       "detalle": "Número"
      },
-     "id": "S11!H584",
+     "id": "S11!F584",
      "hoja": "COSTO TOTAL"
     },
     {
@@ -55197,12 +55197,12 @@
      "hoja": "COSTO TOTAL"
     },
     {
-     "celda": "H658",
-     "rango": "H658",
+     "celda": "F658",
+     "rango": "F658:G658",
      "fila": 658,
-     "col": 8,
+     "col": 6,
      "filaFin": 658,
-     "colFin": 8,
+     "colFin": 7,
      "seccion": "11.03",
      "etiqueta": "Aporte de los beneficiarios (S/)",
      "columna": "Monto de inversión financiado con aporte de los beneficiarios · alternativa 2",
@@ -55212,7 +55212,7 @@
       "tipo": "numero",
       "detalle": "Número"
      },
-     "id": "S11!H658",
+     "id": "S11!F658",
      "hoja": "COSTO TOTAL"
     },
     {
@@ -84862,9 +84862,9 @@
      "filaFin": 45,
      "colFin": 10,
      "seccion": "13.01",
-     "etiqueta": "ADQUISICION DE MÓDULOS DEMOSTRATIVOS QUE ASCIENDE A S/. , A PARTIR DEL PRIMER AÑO DE INICIADO EL PROYECTO",
+     "etiqueta": "Acciones del proyecto (las de todas las filas)",
      "columna": "Medios de verificación",
-     "fila_texto": "ADQUISICION DE MÓDULOS DEMOSTRATIVOS QUE ASCIENDE A S/. , A PARTIR DEL PRIMER AÑO DE INICIADO EL PROYECTO",
+     "fila_texto": "Acciones del proyecto (las de todas las filas)",
      "ejemplo": "",
      "validacion": null,
      "id": "S13!H25",
@@ -84878,9 +84878,9 @@
      "filaFin": 45,
      "colFin": 13,
      "seccion": "13.01",
-     "etiqueta": "ADQUISICION DE MÓDULOS DEMOSTRATIVOS QUE ASCIENDE A S/. , A PARTIR DEL PRIMER AÑO DE INICIADO EL PROYECTO",
+     "etiqueta": "Acciones del proyecto (las de todas las filas)",
      "columna": "Supuestos",
-     "fila_texto": "ADQUISICION DE MÓDULOS DEMOSTRATIVOS QUE ASCIENDE A S/. , A PARTIR DEL PRIMER AÑO DE INICIADO EL PROYECTO",
+     "fila_texto": "Acciones del proyecto (las de todas las filas)",
      "ejemplo": "",
      "validacion": null,
      "id": "S13!K25",

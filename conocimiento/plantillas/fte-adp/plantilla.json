@@ -136,7 +136,7 @@
       "S11!F515": "Fecha en que empieza la ejecución (dd/mm/aaaa).",
       "S11!F516": "Unidad de los periodos del cronograma: Mes, Bimestre, Trimestre, Semestre o Año.",
       "S11!F517": "Cuántos periodos dura la ejecución (1 a 8: el cronograma tiene 8 columnas). Si la ejecución dura más de 8 meses, se expresa en una unidad mayor (bimestres, trimestres…).",
-      "S11!H584": "Monto en soles que aportan los beneficiarios (0 o vacío si no aportan); el resto se financia con fondos públicos.",
+      "S11!F584": "Monto en soles que aportan los beneficiarios (0 o vacío si no aportan); el resto se financia con fondos públicos.",
       "S9!D15": "Años completos que dura la fase de ejecución («-» si dura menos de un año).",
       "S9!E15": "Meses adicionales de la fase de ejecución."
     },

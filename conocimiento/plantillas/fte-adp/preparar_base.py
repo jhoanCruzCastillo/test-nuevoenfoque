@@ -157,7 +157,13 @@ FORMULAS_NUEVAS = {
     'EVALUACION SOCIAL': {f'{c}32': VNP.format(c=c) for c in 'CDEFGHIJKLM'},
     # Defecto de fábrica: en la columna auxiliar X (acciones de la alternativa 1) la fila 109 trae escrito un
     # texto del ejemplo («ntación de pasantías ») en lugar de la fórmula de sus vecinas.
-    'PROBLEMA-OBJETIVO': {'X109': 'IFERROR(VLOOKUP(W109,$U$99:$V$128,2,FALSE),"")'},
+    # Y la numeración de las acciones de 5.03 (columnas auxiliares U y AD): si la alternativa no tenía acciones
+    # excluyentes, contaba las filas vacías y la lista ordenada de acciones salía vacía.
+    'PROBLEMA-OBJETIVO': {
+        'X109': 'IFERROR(VLOOKUP(W109,$U$99:$V$128,2,FALSE),"")',
+        **{f'U{r}': f'COUNTIF($T$98:T{r},"c")' for r in range(99, 129)},
+        **{f'AD{r}': f'COUNTIF($AC$98:AC{r},"c")' for r in range(99, 129)},
+    },
     # Alternativa 2 de 8.06: factor de producción, unidad de medida y unidad de la dimensión con las mismas
     # fórmulas de la alternativa 1 (de fábrica el factor usaba nombres sin definir, la unidad era siempre
     # «Unidad» y la de la dimensión salía de una tabla de otra ficha).
@@ -204,6 +210,7 @@ DESBLOQUEAR = {
     'AREA DE ESTUDIO': ['G71'],  # fuente de información del croquis (2.03)
     'DATOS GENERALES': ['M57:T57'],  # tipo de proyecto (agrícola, pecuario, forestal): lista, bloqueada de fábrica
     'UNIDAD PRODUCTORA': ['B50:J50'],
+    'COSTO TOTAL': ['F584:G584', 'F658:G658'],  # aporte de los beneficiarios (11.03), que se resta en F586 y F660
     'GESTIÓN': ['H190:J194', 'H196:J200'],  # estado situacional de las condiciones previas (9.03)
     'Protocolo final': ['K8:M8', 'K10:M18', 'K20:M33', 'K35:M43'],  # comentarios de cada criterio
 }
@@ -445,9 +452,9 @@ def preparar(fuente, salida):
                     if re.search(r'\bt="e"', a):
                         cuenta['errores_cache'] += 1
                         return mc.group(0)
-                    if '<v>' in dentro or '<v/>' in dentro:
+                    if '<v' in dentro:  # también <v xml:space="preserve"> (textos con espacios al borde)
                         cuenta['cache'] += 1
-                        dentro = re.sub(r'<v>.*?</v>|<v/>', '', dentro, flags=re.S)
+                        dentro = re.sub(r'<v\b[^>]*/>|<v\b[^>]*>.*?</v>', '', dentro, flags=re.S)
                         return f'<c{sin_tipo(a)}>{dentro}</c>'
                     return f'<c{a}>{dentro}</c>' if dentro else mc.group(0)
                 if not tiene_v:
@@ -600,7 +607,7 @@ def recalcular(salida, url):
         valores = {}
         for mc in CELDA.finditer(conv[hojas_conv[nombre]].decode('utf-8')):
             a, dentro = mc.group(1), mc.group(3) or ''
-            v = re.search(r'<v>(.*?)</v>', dentro, re.S)
+            v = re.search(r'<v\b[^>]*>(.*?)</v>', dentro, re.S)
             if not v or v.group(1) == '':
                 continue
             t = (re.search(r'\bt="([^"]*)"', a) or [None, 'n'])[1]
@@ -612,7 +619,7 @@ def recalcular(salida, url):
             if '<f' not in dentro:
                 return mc.group(0)
             ref = re.search(r'\br="([A-Z]+\d+)"', a).group(1)
-            dentro = re.sub(r'<v>.*?</v>|<v/>', '', dentro, flags=re.S)
+            dentro = re.sub(r'<v\b[^>]*/>|<v\b[^>]*>.*?</v>', '', dentro, flags=re.S)
             a = sin_tipo(a)
             if ref not in valores:
                 return f'<c{a}>{dentro}</c>'

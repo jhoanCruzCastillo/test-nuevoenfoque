@@ -289,6 +289,10 @@ for i in range(16):
 
 # ---- Problema, objetivo y alternativas
 M_COD = 'La acción se busca por su código («a 1.2»), no por el texto exacto de la lista.'
+M_ORD = 'Si la alternativa no tenía acciones excluyentes, la numeración contaba las filas vacías y ninguna acción pasaba a metas ni a costos.'
+for r in range(104, 134):
+    f(PO, f'U{r}', f'COUNTIF($T$103:T{r},"c")', M_ORD)
+    f(PO, f'AD{r}', f'COUNTIF($AC$103:AC{r},"c")', M_ORD)
 
 
 def accion(c):

@@ -112,8 +112,8 @@ Controles (totales que calcula la ficha):
 
 Reglas propias del formato que el caso respeta o deja a la vista:
   - En 8.06 el activo «motos» va en minúscula (en 3.05 es «Motos») y su factor es «Vehiculos».
-  - El aporte de los beneficiarios se espera en la celda del campo de la plantilla (S11!H584); en el formato la
-    fórmula «Financiado con fondos públicos» (F586) lee F584, que es otra celda.
+  - El aporte de los beneficiarios va en S11!F584, la celda que resta la fórmula «Financiado con fondos públicos»
+    (F586). H584 es la celda enlazada a la casilla «¿El proyecto tiene aporte de los beneficiarios?».
   - Los beneficios directos de 12.01 no se escriben: la ficha los trae de la hoja Pecuaria.
   - El formato repite en los 10 años el O&M incremental del año 1 (por eso el caso usa montos anuales constantes).
 

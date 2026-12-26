@@ -150,7 +150,8 @@ EXCLUIR = {
     'SOSTENIBILIDAD': {'N23'},
     # filas de título del protocolo (Identificación, Formulación, Evaluación): no llevan comentario
     'Protocolo final': {f'{c}{f}' for c in 'KLM' for f in (9, 19, 34)},
-    'COSTO TOTAL': {'M30', 'M75', 'M120', 'M165'},
+    # H584 y H658: celdas enlazadas a la casilla «¿El proyecto tiene aporte de los beneficiarios?»; el monto va en F584 y F658.
+    'COSTO TOTAL': {'M30', 'M75', 'M120', 'M165', 'H584', 'H658'},
     # B18: «Procedencia de los beneficios», lista heredada de otra ficha (costos evitados por inundación);
     # O127 y O163: celdas sueltas sin rótulo.
     'EVALUACION SOCIAL': {'L14', 'B18', 'O127', 'O163'},
@@ -247,13 +248,16 @@ AJUSTES = {
         dict(filas=(541, 561), desplazos=(0, 74), fila=ACC_INTAN, serie=('I', 'P', 'Cronograma de inversión, monto en soles · Periodo {k}')),
         dict(filas=(563, 568), desplazos=(0, 74), fila=MRR_INTAN, serie=('I', 'P', 'Cronograma de inversión, monto en soles · Periodo {k}')),
         dict(filas=(573, 576), desplazos=(0, 74), serie=('D', 'K', 'Cronograma de otros costos, monto en soles · Periodo {k}')),
-        dict(filas=(584, 584), desplazos=(0, 74), fila='Aporte de los beneficiarios (S/)', cols={'H': 'Monto de inversión financiado con aporte de los beneficiarios'}),
+        dict(filas=(584, 584), desplazos=(0, 74), fila='Aporte de los beneficiarios (S/)', cols={'F': 'Monto de inversión financiado con aporte de los beneficiarios'}, valid={'F': 'numero'}),
         dict(filas=(818, 826), desplazos=(0, 54), fila=ACC_INFRA, serie=('J', 'Q', 'Cronograma de metas físicas, % de avance físico · Periodo {k}')),
         dict(filas=(828, 833), desplazos=(0, 54), fila=MRR_INFRA, serie=('J', 'Q', 'Cronograma de metas físicas, % de avance físico · Periodo {k}')),
         dict(filas=(835, 855), desplazos=(0, 54), fila=ACC_INTAN, serie=('J', 'Q', 'Cronograma de metas físicas, % de avance físico · Periodo {k}')),
         dict(filas=(857, 862), desplazos=(0, 54), fila=MRR_INTAN, serie=('J', 'Q', 'Cronograma de metas físicas, % de avance físico · Periodo {k}')),
     ],
     'MARCO LOGICO': [
+        # su texto lo ponen fórmulas que en la ficha en blanco salen vacías
+        dict(filas=(23, 23), fila='CONOCIMIENTO Y ACCESO A SERVICIOS DE INFORMACIÓN DE MERCADOS', cols={'E': 'Indicadores', 'H': 'Medios de verificación', 'K': 'Supuestos'}),
+        dict(filas=(25, 25), fila='Acciones del proyecto (las de todas las filas)', cols={'E': 'Indicadores', 'H': 'Medios de verificación', 'K': 'Supuestos'}),
         dict(filas=(15, 31), cols={'E': 'Indicadores', 'H': 'Medios de verificación', 'K': 'Supuestos'}),
         dict(filas=(32, 45), fila='Acción {k} del marco lógico (el formato trae su nombre de las acciones del proyecto)', cols={'E': 'Indicadores', 'H': 'Medios de verificación', 'K': 'Supuestos'}),
     ],
