@@ -29,6 +29,9 @@ controles y los formatos condicionales) y deja:
      auxiliar que el formato trae pisada por un texto del ejemplo (PROBLEMA-OBJETIVO!X109);
   j) con cinco indicadores auxiliares en COSTO TOTAL!XFD2:XFD6 (fuera de lo que se ve) para las reglas de la
      revisión: % de módulos demostrativos, estructura de costos y costo directo por productor;
+  k) sin espacios sobrantes en los nombres de las agencias agrarias y las municipalidades («AGENCIA AGRARIA
+     OXAPAMPA »), en la lista desplegable y en la tabla de códigos a la vez: 3.01 busca el texto exacto y el código
+     de la unidad productora daba #N/A al escribir el nombre como está en los documentos;
   f) sin los valores en caché de las fórmulas (eran los del ejemplo): Excel y Collabora las calculan al abrir.
 
   g) con los valores en caché de la ficha EN BLANCO (opción --collabora): el libro recién armado se manda a
@@ -215,6 +218,10 @@ DESBLOQUEAR = {
     'Protocolo final': ['K8:M8', 'K10:M18', 'K20:M33', 'K35:M43'],  # comentarios de cada criterio
 }
 
+# k) Nombres sin espacios de más («Base de datos»): lista desplegable (AS) y tablas de códigos (BM agencias, BJ
+# municipalidades). No se toca AQ («MIDAGRI »): las fórmulas comparan ese texto con su espacio.
+SIN_ESPACIOS = ['AS84:AS290', 'AS347:AS4214', 'BM6:BM237', 'BJ90:BJ2009']
+
 CELDA = re.compile(r'<c\b([^>]*?)(/>|>(.*?)</c>)', re.S)
 FILA = re.compile(r'<row\b([^>]*?)(/>|>(.*?)</row>)', re.S)
 
@@ -348,6 +355,37 @@ def validaciones(xml, cambios, cuenta):
     return xml
 
 
+def quitar_espacios(files, ruta, compartidos):
+    """k) Las celdas de SIN_ESPACIOS pasan a apuntar a su texto recortado (los textos originales no cambian: otras
+    celdas los usan). Devuelve cuántas celdas cambió."""
+    toca = en_rangos(SIN_ESPACIOS)
+    indice, nuevos, cambiadas = {}, [], 0
+    for i, t in enumerate(compartidos):
+        indice.setdefault(t, i)
+
+    def celda(m):
+        nonlocal cambiadas
+        a, dentro = m.group(1), m.group(3) or ''
+        ref = re.search(r'\br="([A-Z]+)(\d+)"', a)
+        if 't="s"' not in a or not ref or not toca(col_num(ref.group(1)), int(ref.group(2))):
+            return m.group(0)
+        n = int(re.search(r'<v>(\d+)</v>', dentro).group(1))
+        limpio = ' '.join(compartidos[n].split())
+        if limpio == compartidos[n] or not limpio:
+            return m.group(0)
+        if limpio not in indice:
+            indice[limpio] = len(compartidos) + len(nuevos)
+            nuevos.append(limpio)
+        cambiadas += 1
+        return m.group(0).replace(f'<v>{n}</v>', f'<v>{indice[limpio]}</v>')
+
+    files[ruta] = CELDA.sub(celda, files[ruta].decode('utf-8')).encode('utf-8')
+    xml = files['xl/sharedStrings.xml'].decode('utf-8')
+    xml = re.sub(r'(<sst\b[^>]*?\buniqueCount=")(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + len(nuevos)), xml, count=1)
+    files['xl/sharedStrings.xml'] = xml.replace('</sst>', ''.join(f'<si><t>{escapar(t)}</t></si>' for t in nuevos) + '</sst>').encode('utf-8')
+    return cambiadas
+
+
 def preparar(fuente, salida):
     # a) Vínculo externo, nombres rotos, calcChain.
     tmp = tempfile.NamedTemporaryFile(suffix='.xlsm', delete=False)
@@ -370,6 +408,7 @@ def preparar(fuente, salida):
 
     for nombre, ruta in hojas.items():
         if nombre == 'Base de datos':
+            print(f'k) nombres sin espacios de más {quitar_espacios(files, ruta, compartidos)}')
             continue
         xml = files[ruta].decode('utf-8')
         protegida = bool(re.search(r'<sheetProtection\b[^>]*\bsheet="(?:1|true)"', xml))
