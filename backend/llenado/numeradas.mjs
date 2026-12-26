@@ -191,16 +191,17 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
     }).filter((f) => f.valores.size);
     let orden = escritas;
     let colNombre = escritas.length ? columnaDeNombre(t, escritas) : null;
+    // El archivo que da la lista completa. Con la ficha ya llena manda lo escrito, pero lo que otro archivo nombra de
+    // paso se mide igual contra esa lista: si no, al volver a llenar se proponían los elementos que antes se descartaron.
+    const lista = [...listas]
+      .sort((a, b) => conCuadro(b) - conCuadro(a) || columnasDe(b) - columnasDe(a) || peso(b) - peso(a))
+      .find((l) => columnaDeNombre(t, l.filas) !== null);
+    const completa = lista && { id: lista.id, filas: lista.filas.length, columnas: columnasDe(lista), peso: peso(lista) };
     let guia = null;
     if (colNombre === null) {
-      for (const l of [...listas].sort((a, b) => conCuadro(b) - conCuadro(a) || columnasDe(b) - columnasDe(a) || peso(b) - peso(a))) {
-        colNombre = columnaDeNombre(t, l.filas);
-        if (colNombre !== null) {
-          guia = l;
-          break;
-        }
-      }
-      if (!guia) continue;
+      if (!lista) continue;
+      guia = lista;
+      colNombre = columnaDeNombre(t, guia.filas);
       orden = guia.filas.map((f) => ({ ...f }));
       const ks = orden.map((f) => f.k);
       const todasConNombre = orden.every((f) => conLetras(f.valores.get(colNombre)));
@@ -220,10 +221,10 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
         if (!conLetras(nombre)) {
           // Sin nombre no se sabe de qué elemento habla: se queda donde está. En una lista sin números que otro archivo
           // da completa, una fila de más sin nombre no es un elemento nuevo.
-          if (t.libre && guia && orden.length >= 3 && (l.filas.length < orden.length || columnasDe(l) < columnasDe(guia)) && !ocupadas.has(f.k)) {
+          if (t.libre && completa && l.id !== completa.id && completa.filas >= 3 && (l.filas.length < completa.filas || columnasDe(l) < completa.columnas) && !ocupadas.has(f.k)) {
             for (const { d } of f.datos) destino.set(d, null);
             const texto = [...f.valores.values()].find(conLetras);
-            if (texto) avisos.push({ archivo: l.id, seccion: t.seccion, nombre: String(texto).trim(), lista: guia.id });
+            if (texto) avisos.push({ archivo: l.id, seccion: t.seccion, nombre: String(texto).trim(), lista: completa.id });
           }
           continue;
         }
@@ -247,11 +248,11 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
           // Un nombre suelto («emisor roto»), sin más datos, no abre una fila en un cuadro que otro archivo da completo.
           // En una lista sin números, si el archivo que manda la da completa (tres filas o más) tampoco la abre uno que
           // nombra menos elementos: se avisa para que la persona lo agregue si corresponde.
-          const dePaso = t.libre && guia && orden.length >= 3 && (l.filas.length < orden.length || peso(l) * 2 <= peso(guia));
+          const dePaso = t.libre && completa && l.id !== completa.id && completa.filas >= 3 && (l.filas.length < completa.filas || peso(l) * 2 <= completa.peso);
           if (!dePaso && (f.valores.size > 1 || orden.every((o) => o.valores.size < 3))) sueltas.push(f);
           else {
             for (const { d } of f.datos) destino.set(d, null);
-            if (dePaso) avisos.push({ archivo: l.id, seccion: t.seccion, nombre: String(nombre).trim(), lista: guia.id });
+            if (dePaso) avisos.push({ archivo: l.id, seccion: t.seccion, nombre: String(nombre).trim(), lista: completa.id });
           }
           continue;
         }

@@ -1957,5 +1957,40 @@ log('\nfilas por nombre (ficha de riego)');
   igual('si la otra alternativa ya tiene su dato, no se toca', con(plan(fila, fila), [mitad[0], { campo: 'S11!J889', valor: 0.4, cita: fila }]), []);
 }
 
+log('\nvolver a llenar y alternativa única');
+{
+  // Lo que un archivo nombra de paso en una lista que otro da completa no se propone, ni antes ni después de llenar.
+  const adp = await esquemaListo(registro.get('fte-adp'));
+  const agente = (n, nombre, resto = {}) => Object.entries({ B: nombre, ...resto }).map(([col, valor]) => ({ campo: `S4!${col}${n}`, valor, cita: `${nombre} ${valor}` }));
+  const todo = { E: 'Cooperante', H: 'Baja natalidad del hato', N: 'Financia el proyecto' };
+  const completa = ['Gobierno Regional', 'Municipalidad Distrital', 'Asociación de ganaderos', 'Comerciantes intermediarios'].flatMap((x, i) => agente(31 + i, x, todo));
+  const dePaso = agente(31, 'Dirección Regional Agraria', { N: 'Padrón ganadero' });
+  const quedan = (fichas) => {
+    const m = alinearNumeradas(adp, new Map([['a', completa], ['b', dePaso]]), fichas);
+    return { b: (m.get('b') ?? dePaso).length, avisos: m.avisos?.map((x) => `${x.nombre}|${x.lista}`) };
+  };
+  const esperado = { b: 0, avisos: ['Dirección Regional Agraria|a'] };
+  igual('un agente nombrado de paso no se propone', quedan(new Map()), esperado);
+  const llena = new Map([[adp.porId.get('S4!B31').hoja, new Map(completa.map((d) => [d.campo.slice(3), d.valor]))]]);
+  igual('tampoco con la ficha ya llena', quedan(llena), esperado);
+  const nueva = [...completa, ...agente(35, 'Universidad Nacional', todo)];
+  const m = alinearNumeradas(adp, new Map([['a', nueva]]), llena);
+  igual('un agente nuevo del archivo que da la lista sí', (m.get('a') ?? nueva).some((d) => d.campo === 'S4!B35' && d.valor === 'Universidad Nacional'), true);
+
+  // El total de la inversión leído también como total de la alternativa 2, que no existe.
+  const controles = async (texto) => {
+    const p = await armarPropuesta({
+      esquema: adp,
+      adjuntos: [{ id: 'x', nombre: 'x.xlsx', texto: true, analisis: { estado: 'listo' } }],
+      datosDe: async () => ({ version: 99, datos: [], totales: ['cronograma-total', 'cronograma-total-alt2'].map((control) => ({ control, valor: 2700000, cita: 'Total 2 700 000' })) }),
+      textoDe: async () => texto,
+      actuales: new Map(),
+    });
+    return p.cuadres.map((k) => k.id);
+  };
+  igual('con alternativa única no hay control de la alternativa 2', await controles('Total 2 700 000\nNo hay alternativa 2.'), ['cronograma-total']);
+  igual('con dos alternativas sigue', await controles('Total 2 700 000'), ['cronograma-total', 'cronograma-total-alt2']);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

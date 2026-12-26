@@ -1161,4 +1161,12 @@ Corregido en `preparar_base.py` (`M_ORD`: PROBLEMA-OBJETIVO U y AD, filas 104 a 
 **Alcance**: solo las fichas que se creen desde ahora; cada ficha guarda su copia de la base. En una agropecuaria ya creada, F584 está bloqueada.
 **Comprobaciones** (Collabora, sin IA): `pruebas/fte-riego/probar_acciones.py` y `pruebas/fte-adp/probar_formulas.py` (seis combinaciones de acciones
 en dos alternativas). Vicus, Zurite, Luricocha y Chontabamba llenados con y sin excluyentes: 0 celdas distintas (en Vicus, antes, 1 063).
-Falta: leer de nuevo con IA un caso agropecuario (cambió la celda del aporte y el rótulo de MARCO LOGICO H25 y K25) y llenarlo desde la web.
+**Probado con IA y desde la web** (2026-12-26, Claude, US$ 0,55, caso Chontabamba): F584, H25 y K25 bien leídos; 742 campos escritos desde la web en 61 s;
+706 celdas bien de 712 y los 48 totales con fórmula (`final_sin_verificar`) iguales al documento. Salieron tres defectos anteriores, corregidos el mismo día sin IA:
+(1) **Código de la UP en #N/A** (`fte-adp`, 3.01, F16): 179 agencias agrarias de «Base de datos» llevaban un espacio al final (y 51 celdas de municipalidades, al borde); O14 y T14
+son listas que dependen de otra celda, así que la IA escribe el nombre del documento. `preparar_base.py` (k) recorta 388 celdas de la lista desplegable (AS) y de las tablas de
+códigos (BM, BJ) a la vez; «MIDAGRI » no se toca. Solo vale para fichas nuevas. Se prueba en `pruebas/fte-adp/probar_formulas.py`.
+(2) **Elementos repetidos al volver a llenar** (`numeradas.mjs`, todas las plantillas): con la ficha ya llena, lo que un archivo nombra de paso se mide contra la lista del archivo
+que la da completa, igual que la primera vez; antes se proponía al final de la lista (en Chontabamba, 3 agentes de 4.03).
+(3) **Falsa alarma con alternativa única** (`propuesta.mjs`, todas las plantillas): los controles de la alternativa 2 no se muestran si los documentos dicen que hay una sola.
+Sin corregir: los nombres largos de archivo se salen del recuadro de avisos de «Llenar la ficha».

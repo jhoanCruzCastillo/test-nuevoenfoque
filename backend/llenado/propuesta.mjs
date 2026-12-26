@@ -20,7 +20,7 @@ import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
 import { accionesEnSuGrupo, activosEnSuProceso, cronogramaPorNombre, hastaElNumero, sinDeducidos, enDosCeldas, filasConCifras, montosEnSuPeriodo, sinSuNombre, ubigeosPorNombre } from './porCuadro.mjs';
 import { fichaJunta, juntarRegistros, repartirPorMonto, totalDeSuRegistro } from './porMonto.mjs';
 import { accionesSinRepetir, completarCronogramas, filasPorNombre } from './porNombre.mjs';
-import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, filasEnLasDos, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
+import { alternativaDe, alternativaDeLinea, alternativaDeTexto, dicenIgualParaLasDos, dicenUnaSola, filasEnLasDos, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
 import { completarPorRotulo, completarRenglones, erratasConSuDato, erratasDeMas, erratasSinUbicar, listasDesdeArriba, numeroSiEs } from './renglones.mjs';
 import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, esRotulo, textoTrasRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
@@ -1618,7 +1618,8 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     .map((b) => ({ id: b, titulo: esquema.titulos.get(b) ?? '', ...lugarDeBloque(esquema, b) }));
 
   totalDeSuRegistro(esquema, porControl, campos, actuales);
-  const cuadres = cuadrar(esquema, porControl, actuales, campos);
+  // Con una sola alternativa, el total que un archivo dio para la 2 es el de la 1 leído dos veces: no hay qué cuadrar.
+  const cuadres = cuadrar(esquema, porControl, actuales, campos).filter((k) => !unaSola || (alternativaDeTexto(k.nombre) ?? 1) < 2);
 
   // Títulos de los grupos de los anexos (los de la hoja principal salen de la guía).
   const titulos = {};
