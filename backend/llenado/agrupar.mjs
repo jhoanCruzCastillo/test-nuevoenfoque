@@ -16,13 +16,27 @@ const nombreDeFila = (c) => rotulo(String(c.fila_texto || c.etiqueta || '').spli
 const VACIAS = new Set('de del la el los las y e o a en con para sobre que por'.split(' '));
 const palabras = (x) => String(x).split(' ').filter((w) => w && !VACIAS.has(w));
 
+const PEGADAS = /^(([^\W\d_]+)\s+\d{1,2})\s+(\2\s+\d{1,2})$/iu;
+/** Los dos montos de una celda pegada: «8 360 8 360» por la mitad; uno solo no se sabe de cuál de las dos es (la fila se descarta). */
+function separadas(x) {
+  const ps = x.split(' ').filter(Boolean);
+  if (!ps.length) return ['', ''];
+  if (/^\d{1,3}(?: \d{3})*(?:[.,]\d+)?$/.test(x)) return [x];
+  const cortes = ps.slice(1).map((_, i) => [ps.slice(0, i + 1), ps.slice(i + 1)]).filter((q) => q.every((y) => /^\d{1,3}(?: \d{3})*(?:[.,]\d+)?$|^\d+(?:[.,]\d+)?$/.test(y.join(' '))));
+  if (cortes.length === 1) return cortes[0].map((y) => y.join(' '));
+  const mitad = cortes.find(([a, b]) => a.join(' ') === b.join(' ')) ?? cortes.find(([a, b]) => a.length === b.length);
+  return mitad ? mitad.map((y) => y.join(' ')) : [x];
+}
+
 /** Cuadros del texto con un encabezado de periodos corridos («Mes 1 | Mes 2 | … | Mes 15») y sus filas. */
 export function cuadrosPorPeriodos(texto) {
   const lineas = String(texto ?? '').split('\n');
   const cuadros = [];
   lineas.forEach((l, i) => {
     if (!/[|\t]/.test(l)) return;
-    const enc = celdasDe(l);
+    const crudo = celdasDe(l);
+    const pegadas = crudo.map((x) => PEGADAS.exec(x)); // «Mes 6 Mes 7»: dos columnas angostas que el PDF juntó
+    const enc = crudo.flatMap((x, k) => (pegadas[k] ? [pegadas[k][1], pegadas[k][3]] : [x]));
     const ps = enc.map((x) => {
       const m = /^([a-zñ]+)\s+(\d{1,2})$/.exec(clave(x).trim());
       return m && unidad(m[1]) ? { u: unidad(m[1]), n: +m[2] } : null;
@@ -40,7 +54,7 @@ export function cuadrosPorPeriodos(texto) {
         continue;
       }
       sinCeldas = 0;
-      const f = celdasDe(lineas[j]);
+      const f = celdasDe(lineas[j]).flatMap((x, k) => (pegadas[k] ? separadas(x) : [x]));
       if (f.filter((x) => /\d/.test(x) && unidad(x.split(' ')[0])).length > 2) break; // otro encabezado
       if (f.length !== enc.length) {
         // Fila a la que el texto le perdió las celdas vacías: no se sabe de qué periodo es cada monto.

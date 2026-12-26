@@ -1,0 +1,1978 @@
+{
+  "id": "ioarr-7c",
+  "nombre": "Formato N° 07-C: Registro de IOARR",
+  "nombreCorto": "Formato 7C (IOARR)",
+  "sector": "Formatos Generales",
+  "emisor": "MEF – DGPMI",
+  "marco": "Directiva N° 001-2019-EF/63.01 (R.D. N° 001-2019-EF/63.01 y modificatorias)",
+  "descripcion": "Registro y aprobación de inversiones de optimización, de ampliación marginal, de reposición y de rehabilitación (IOARR) de cualquier sector: registro completo para activos de más de 75 UIT y simplificado para los demás.",
+  "hojaPrincipal": "Formato 07-C IOARR",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "Formato 07-C IOARR"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "mef-formato-7c",
+    "mef-lineamientos-ioarr",
+    "mef-directiva-001-2019",
+    "anexo02-clasificador",
+    "produce-lineamientos-ioarr-mercados",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "el Formato N° 07-C, Registro de IOARR del MEF, para registrar y aprobar inversiones de optimización, de ampliación marginal, de reposición y de rehabilitación en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita de dónde sale cada indicación (por ejemplo: \"Formato 07-C, F.1\", \"Directiva N° 001-2019-EF/63.01, art. 28\" o \"Lineamientos IOARR del MEF, 2.4\").",
+      "La ficha es una sola hoja con las secciones A (brecha), B (institucionalidad), C (datos generales), D y E (datos y sustento de los activos de más de 75 UIT), F (costos y cronogramas de esos activos) y G (registro simplificado de los activos de 75 UIT o menos).",
+      "El corte es por activo: más de 75 UIT (S/ 412 500 con la UIT 2026 de S/ 5 500) va en D, E y F; 75 UIT o menos, solo en G. Los dos pueden convivir en un mismo formato. La inversión masiva siempre usa D, E y F.",
+      "Qué parte de E corresponde: E.1 optimización; E.2.1 ampliación marginal del servicio; E.2.2 de la edificación u obra civil; E.2.3 adquisición anticipada de terrenos; E.2.4 liberación de interferencias; E.3 reposición; E.4 rehabilitación; E.5 inversión masiva.",
+      "Topes: 20 % de incremento de capacidad en optimización y en ampliación marginal del servicio (sobre la capacidad de diseño); menos de 40 % de la dimensión física en la rehabilitación de infraestructura; valor de mercado de más de 750 UIT (S/ 4 125 000) en la rehabilitación de equipo mayor. Fuera de ellos corresponde un proyecto de inversión.",
+      "Varias intervenciones en una misma unidad productora para usar mejor su capacidad se registran como una sola optimización. No son IOARR el mantenimiento, el gasto permanente ni el fraccionamiento de un proyecto.",
+      "La Directiva N° 001-2019-EF/63.01 sigue aplicándose hasta que la DGPMI apruebe la que la reemplace; el Reglamento del Decreto Legislativo 1252 vigente es el D.S. N° 140-2026-EF (antes, el D.S. N° 284-2018-EF). Los Lineamientos IOARR del MEF son de junio de 2020 y calculan con la UIT de ese año. Avísalo cuando sea pertinente.",
+      "La ficha de la plataforma trae los cuadros ya ampliados: 12 activos en el registro completo y 8 en el simplificado, 18 meses de cronograma (12 en el simplificado), 10 años de mantenimiento, 10 activos a reponer, 8 interferencias y 30 unidades productoras de una inversión masiva. Si hacen falta más, sugiere agrupar.",
+      "Salen solos: el cuadro C.2 (de F.1 y G.2), los nombres de los activos en F.2, F.3, F.4 y G.3, el nombre de G.1, los totales y los incrementos de capacidad.",
+      "Los adjuntos (coordenadas, estructura preliminar de costos, reportes e informes técnicos) se cargan en el Banco de Inversiones: la plataforma no los escribe."
+    ]
+  },
+  "llenado": {
+    "primero": [
+      "C502",
+      "D502",
+      "E502",
+      "F502",
+      "G502",
+      "H502",
+      "I502",
+      "C503",
+      "D503",
+      "E503",
+      "F503",
+      "G503",
+      "H503",
+      "I503",
+      "C504",
+      "D504",
+      "E504",
+      "F504",
+      "G504",
+      "H504",
+      "I504",
+      "C505",
+      "D505",
+      "E505",
+      "F505",
+      "G505",
+      "H505",
+      "I505",
+      "C506",
+      "D506",
+      "E506",
+      "F506",
+      "G506",
+      "H506",
+      "I506",
+      "C507",
+      "D507",
+      "E507",
+      "F507",
+      "G507",
+      "H507",
+      "I507",
+      "C508",
+      "D508",
+      "E508",
+      "F508",
+      "G508",
+      "H508",
+      "I508",
+      "C509",
+      "D509",
+      "E509",
+      "F509",
+      "G509",
+      "H509",
+      "I509",
+      "C510",
+      "D510",
+      "E510",
+      "F510",
+      "G510",
+      "H510",
+      "I510",
+      "C511",
+      "D511",
+      "E511",
+      "F511",
+      "G511",
+      "H511",
+      "I511",
+      "C512",
+      "D512",
+      "E512",
+      "F512",
+      "G512",
+      "H512",
+      "I512",
+      "C513",
+      "D513",
+      "E513",
+      "F513",
+      "G513",
+      "H513",
+      "I513",
+      "C621",
+      "D621",
+      "E621",
+      "F621",
+      "G621",
+      "H621",
+      "I621",
+      "C622",
+      "D622",
+      "E622",
+      "F622",
+      "G622",
+      "H622",
+      "I622",
+      "C623",
+      "D623",
+      "E623",
+      "F623",
+      "G623",
+      "H623",
+      "I623",
+      "C624",
+      "D624",
+      "E624",
+      "F624",
+      "G624",
+      "H624",
+      "I624",
+      "C625",
+      "D625",
+      "E625",
+      "F625",
+      "G625",
+      "H625",
+      "I625",
+      "C626",
+      "D626",
+      "E626",
+      "F626",
+      "G626",
+      "H626",
+      "I626",
+      "C627",
+      "D627",
+      "E627",
+      "F627",
+      "G627",
+      "H627",
+      "I627",
+      "C628",
+      "D628",
+      "E628",
+      "F628",
+      "G628",
+      "H628",
+      "I628"
+    ],
+    "bloques": [
+      "B.1",
+      "B.2",
+      "B.3",
+      "B.4",
+      "C.1",
+      "D.1",
+      "D.2",
+      "E.1",
+      "E.2.1",
+      "E.2.2",
+      "E.2.3",
+      "E.2.4",
+      "E.3",
+      "E.4.1",
+      "E.4.2",
+      "E.4.3",
+      "E.5",
+      "F.1",
+      "F.2",
+      "F.3",
+      "F.4",
+      "F.5",
+      "F.6",
+      "G.2",
+      "G.3",
+      "G.4",
+      "G.5"
+    ],
+    "pistas": {
+      "0": "nombre de la inversión, código único, decreto supremo",
+      "A": "función, división funcional, grupo funcional, sector, servicio con brecha, indicador de brecha, contribución al cierre",
+      "B.1": "oficina de programación multianual OPMI y su responsable",
+      "B.2": "unidad formuladora y su responsable",
+      "B.3": "unidad ejecutora de inversiones y su responsable",
+      "B.4": "unidad ejecutora presupuestal",
+      "C.1": "código, nombre y localización de la unidad productora, coordenadas UTM",
+      "D.1": "inscripción registral, partida, oficina registral, saneamiento físico legal, inventario patrimonial",
+      "D.2": "responsable del mantenimiento, financiamiento del mantenimiento",
+      "E.1": "optimización: oferta, restricciones, problema operativo, capacidad de diseño, actual y final",
+      "E.2.1": "ampliación marginal del servicio: usuarios, población, capacidad de diseño y con IOARR",
+      "E.2.2": "ampliación marginal de la edificación u obra civil: cerco, muro, reforzamiento, norma técnica",
+      "E.2.3": "adquisición anticipada de terrenos: área, ubicación, tamaño, idea de inversión",
+      "E.2.4": "liberación de interferencias: redes eléctricas, agua, gas, canales",
+      "E.3": "reposición de equipos, mobiliario o vehículos: vida útil, estado, descripción técnica, mantenimiento",
+      "E.4.1": "rehabilitación de infraestructura: daño, intervención, dimensión física",
+      "E.4.2": "rehabilitación de equipo mayor: valor de mercado, reporte del área técnica",
+      "E.4.3": "antigüedad, estado, vida útil y mantenimiento de lo que se rehabilita",
+      "E.5": "inversión masiva: lista de unidades productoras, activos homogéneos, ámbito geográfico",
+      "F.1": "metas físicas, costo y plazo por activo, expediente técnico, supervisión, liquidación, control concurrente",
+      "F.2": "cronograma de inversión por mes, inicio de ejecución",
+      "F.3": "cronograma de metas físicas por mes",
+      "F.4": "costo de mantenimiento por año, inicio de operación",
+      "F.5": "modalidad de ejecución",
+      "F.6": "fuente de financiamiento",
+      "G.2": "activos de 75 UIT o menos: costo y cronograma por mes",
+      "G.3": "mantenimiento de los activos de 75 UIT o menos",
+      "G.4": "modalidad de ejecución del registro simplificado",
+      "G.5": "fuente de financiamiento del registro simplificado"
+    },
+    "notas": {
+      "C8": "El nombre completo de la IOARR, tal como lo da el documento bajo «Nombre de la inversión»: acciones, activos, unidad productora y localización. El título de una intervención, de un informe o de la inversión principal a la que sirve un terreno NO es este nombre.",
+      "E10": "El código que da el Banco de Inversiones a esta inversión. No es el código de la idea, ni el de la unidad productora, ni el de la inversión principal para la que se compra un terreno o se liberan interferencias.",
+      "E15": "X solo si el documento dice que la inversión se hace en el marco de un decreto supremo (por ejemplo, una declaratoria de emergencia). Las leyes y normas del Invierte.pe no cuentan.",
+      "E14": "X solo si el documento dice que no se enmarca en un decreto supremo.",
+      "I15": "El número del decreto supremo de emergencia o similar que enmarca la inversión. No los del Invierte.pe (284-2018-EF, 140-2026-EF).",
+      "E25": "El Sector que tiene a cargo el servicio según el clasificador funcional (Educación, Salud…), aunque formule una municipalidad.",
+      "F37": "El espacio geográfico del indicador de brecha, con su nombre si lo da el documento («Distrital: …»).",
+      "H48": "El nombre de la persona responsable, no su cargo.",
+      "H54": "El nombre de la persona responsable, no su cargo.",
+      "H60": "El nombre de la persona responsable, no su cargo.",
+      "H63": "El nombre (con su código, si lo da) de la unidad ejecutora presupuestal.",
+      "F69": "El código que el Sector da a la unidad productora (código modular, RENIPRESS, código de ruta…). No es el código único de la inversión. En una inversión masiva queda vacío.",
+      "F73": "El nombre de la unidad productora, tal como lo da el documento. En una inversión masiva queda vacío: las unidades van en E.5.",
+      "C177": "El texto completo del diagnóstico de la oferta que motiva la optimización.",
+      "C182": "El texto completo de las restricciones que impiden prestar el servicio en la cantidad y nivel requeridos.",
+      "C185": "El problema operativo con sus causas principales y sus efectos.",
+      "C201": "El texto completo de la intervención de optimización: qué se hará con cada factor de producción.",
+      "H205": "Solo el número: la capacidad para la que se diseñó la unidad productora.",
+      "H207": "Solo el número: lo que produce hoy.",
+      "H209": "Solo el número: la capacidad con la optimización.",
+      "H239": "Solo el número: la capacidad para la que se diseñó la unidad productora.",
+      "H241": "Solo el número: lo que atiende o produce hoy.",
+      "H243": "Solo el número: la capacidad con la IOARR.",
+      "C220": "El texto completo sobre la oferta y la demanda que sustenta la ampliación marginal del servicio.",
+      "C253": "El texto completo que sustenta por qué se necesita la edificación u obra civil nueva, con la norma que la exige.",
+      "C260": "El texto completo con las especificaciones de la edificación u obra civil nueva.",
+      "K271": "El documento que planifica la ampliación de la oferta en el PMI: su nombre, número y fecha.",
+      "K273": "El código de la idea o el código único del PROYECTO para el que se compra el terreno. No es el de esta IOARR.",
+      "F306": "El nombre completo del proyecto de inversión en formulación y evaluación que necesita liberar las interferencias. No es el nombre de esta IOARR.",
+      "C328": "El texto completo que sustenta la reposición: causas del deterioro, funcionamiento actual y fin de la vida útil. No la descripción técnica de lo nuevo.",
+      "C349": "Las otras inversiones que necesita la reposición para funcionar: adecuaciones de infraestructura y capacitaciones. No son las acciones del nombre de la IOARR.",
+      "C373": "El texto completo sobre las causas y el nivel del daño de la INFRAESTRUCTURA.",
+      "C380": "El texto completo de la intervención en la INFRAESTRUCTURA, con sus especificaciones.",
+      "G390": "Solo el número: la dimensión física total de la infraestructura de la unidad productora.",
+      "G392": "Solo el número: la parte que se rehabilita, en la misma unidad.",
+      "H397": "El valor de mercado actual del equipo, en soles. No es el costo de repararlo ni el de uno nuevo.",
+      "C401": "El resumen del reporte del área técnica que sustenta la reparación mayor del EQUIPO.",
+      "C413": "El texto completo de en qué consiste la reparación mayor del EQUIPO.",
+      "E524": "El mes y el año en que empieza la ejecución («marzo de 2027»).",
+      "E528": "Cuántos meses tiene el cronograma de inversión del registro completo.",
+      "G573": "El mes y el año en que empieza la operación y mantenimiento («enero de 2028»).",
+      "G577": "Cuántos años tiene el cuadro de costo de mantenimiento.",
+      "G641": "Cuántos años tiene el cuadro de costo de mantenimiento del registro simplificado.",
+      "I519": "El monto del control concurrente (hasta 2 % del costo total, solo si pasa de 10 millones).",
+      "I634": "El monto del control concurrente (hasta 2 % del costo total, solo si pasa de 10 millones).",
+      "C435": "El texto completo que sustenta la inversión masiva: causas, criterios para elegir las unidades productoras y condiciones de su infraestructura.",
+      "E452": "El nombre genérico de las unidades productoras («instituciones educativas», «establecimientos de salud»). No la lista."
+    },
+    "notasNumeral": {
+      "A": "Función, división y grupo funcional van con su código y su nombre («22 Educación»). Un indicador por fila, en su tipo (calidad o cobertura). La contribución es solo el número.",
+      "B.1": "Los datos de la OPMI. No uses los de la Unidad Formuladora.",
+      "B.2": "La Unidad Formuladora (UF) es la que registra y aprueba la IOARR.",
+      "B.3": "La Unidad Ejecutora de Inversiones (UEI) es la que elabora el expediente técnico y ejecuta.",
+      "C.1": "Una fila por localización de la unidad productora, con su departamento, provincia, distrito, centro poblado y coordenadas UTM. La ubicación del terreno que se va a comprar va en E.2.3, y la de las interferencias en E.2.4: aquí no. En una inversión masiva este cuadro queda vacío: las unidades van en E.5.",
+      "D.1": "Un bloque por activo o tipo de inversión mayor a 75 UIT, en el orden de los costos. La inscripción registral es solo de la infraestructura (optimización, ampliación marginal o rehabilitación). Los activos de 75 UIT o menos no van aquí.",
+      "D.2": "Quién paga el mantenimiento de los activos después de la inversión.",
+      "E.1": "Solo de una inversión de OPTIMIZACIÓN. Marca con X los objetivos que dice el documento.",
+      "E.2.1": "Solo de una AMPLIACIÓN MARGINAL DEL SERVICIO (más usuarios, hasta 20 %).",
+      "E.2.2": "Solo de una AMPLIACIÓN MARGINAL DE LA EDIFICACIÓN U OBRA CIVIL (cercos, muros, reforzamiento) sin cambio de capacidad.",
+      "E.2.3": "Solo de la ADQUISICIÓN ANTICIPADA DE TERRENOS para un proyecto futuro.",
+      "E.2.4": "Solo de la LIBERACIÓN DE INTERFERENCIAS para un proyecto futuro. Una fila por interferencia de la relación que da sus coordenadas; la acción «reubicación de redes» del cuadro de costos no es una fila de aquí. Si una interferencia tiene varias coordenadas, juntas en su fila.",
+      "E.3": "Solo de una REPOSICIÓN Solo de los activos cuyo costo pasa de 75 UIT (registro completo). Una fila por activo que se adquiere, con su descripción técnica completa. La antigüedad, el estado y el mantenimiento actual son del activo VIEJO; la vida útil y el otro mantenimiento, del NUEVO.",
+      "E.4.1": "Solo de la rehabilitación de INFRAESTRUCTURA. Los datos del equipo mayor van en E.4.2.",
+      "E.4.2": "Solo de la rehabilitación de un EQUIPO MAYOR (valor de mercado de más de 750 UIT).",
+      "E.4.3": "De la infraestructura o el equipo mayor que se rehabilita. No los del activo que se repone.",
+      "E.5": "Solo de una INVERSIÓN MASIVA: activos iguales en varias unidades productoras. Una fila por unidad productora, en el orden del documento. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "F.1": "Una fila por activo del documento, TODOS y en su orden, sin importar cuánto cuestan: el programa pasa después a G.2 los que cuestan 75 UIT o menos. La naturaleza es la acción (adquisición, reparación, construcción…); el activo, sin la acción; donde el cuadro pone un guion en el activo (la liberación de interferencias), queda vacío. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "F.2": "Cronograma en SOLES por mes de TODOS los activos del documento. Cada fila es el activo que está en la misma posición de F.1. Los meses sin monto quedan vacíos. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "F.3": "Cronograma FÍSICO: la cantidad de cada activo en cada mes, en su unidad de medida, nunca soles. Cada fila es el activo que está en la misma posición de F.1. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "F.4": "Costo de MANTENIMIENTO por año, después de la inversión, de TODOS los activos del documento. Cada fila es el activo que está en la misma posición de F.1. Si el documento da un solo monto anual, va en todos los años. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "F.5": "Marca X en la modalidad de los activos del registro completo (mayores a 75 UIT).",
+      "F.6": "Marca X en cada fuente de los activos del registro completo. Canon, regalías, FONCOMUN e impuestos municipales son recursos determinados.",
+      "G.2": "Solo si el documento separa un «registro simplificado» o activos de 75 UIT o menos: sus activos y sus otros costos (expediente técnico, supervisión, liquidación). Si trae todos los activos en un mismo cuadro, van en F.1. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "G.3": "Solo si el documento separa el mantenimiento del «registro simplificado». Si trae todos los activos en un mismo cuadro, van en F.4. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. ",
+      "G.4": "Marca X en la modalidad de los activos del registro simplificado (75 UIT o menos).",
+      "G.5": "Marca X en la fuente de los activos del registro simplificado. Canon, regalías, FONCOMUN e impuestos municipales son recursos determinados."
+    },
+    "controles": [
+      {
+        "id": "costo-total",
+        "hoja": "Formato 07-C IOARR",
+        "celda": "I517",
+        "bloque": "F.1",
+        "nombre": "Costo total de inversión de los activos mayores a 75 UIT (registro completo), con expediente técnico, supervisión y liquidación, sin control concurrente, en S/"
+      },
+      {
+        "id": "costo-simplificado",
+        "hoja": "Formato 07-C IOARR",
+        "celda": "I632",
+        "bloque": "G.2",
+        "nombre": "Costo total de inversión del registro simplificado (activos de 75 UIT o menos), en S/"
+      }
+    ],
+    "filasDe": [
+      {
+        "juegos": [
+          {
+            "filas": "C502:K513",
+            "nombres": "E502:E513",
+            "cuadros": [
+              "E532:V543",
+              "F558:W569",
+              "E581:N592"
+            ]
+          }
+        ],
+        "totales": [
+          [
+            "I"
+          ],
+          [
+            "H"
+          ]
+        ]
+      }
+    ],
+    "cronogramas": [
+      {
+        "nombres": [
+          "Expediente técnico",
+          "Supervisión",
+          "Liquidación"
+        ],
+        "totales": "I514:I516",
+        "cuadro": "E546:V548"
+      }
+    ],
+    "porMonto": {
+      "tope": 412500,
+      "monto": "I",
+      "nombres": "E",
+      "o": "D",
+      "mayor": "C502:K513",
+      "menor": "C621:I628",
+      "pares": [
+        [
+          "E532:P543",
+          "J621:U628"
+        ],
+        [
+          "E581:N592",
+          "E645:N652"
+        ]
+      ],
+      "soloMayor": [
+        "F558:W569",
+        "Q532:V543"
+      ],
+      "todos": {
+        "celdas": "D460:D489",
+        "min": 2
+      },
+      "sueltos": [
+        [
+          "I514",
+          "I629"
+        ],
+        [
+          "I515",
+          "I630"
+        ],
+        [
+          "I516",
+          "I631"
+        ],
+        [
+          "I519",
+          "I634"
+        ],
+        [
+          "G577",
+          "G641"
+        ],
+        [
+          "F598",
+          "F658"
+        ],
+        [
+          "F599",
+          "F659"
+        ],
+        [
+          "F600",
+          "F660"
+        ],
+        [
+          "F601",
+          "F661"
+        ],
+        [
+          "F606",
+          "F666"
+        ],
+        [
+          "F607",
+          "F667"
+        ],
+        [
+          "F608",
+          "F668"
+        ],
+        [
+          "F609",
+          "F669"
+        ],
+        [
+          "F610",
+          "F670"
+        ]
+      ],
+      "comunes": [
+        [
+          [
+            "G577"
+          ],
+          [
+            "G641"
+          ]
+        ],
+        [
+          [
+            "F598",
+            "F599",
+            "F600",
+            "F601"
+          ],
+          [
+            "F658",
+            "F659",
+            "F660",
+            "F661"
+          ]
+        ],
+        [
+          [
+            "F606",
+            "F607",
+            "F608",
+            "F609",
+            "F610"
+          ],
+          [
+            "F666",
+            "F667",
+            "F668",
+            "F669",
+            "F670"
+          ]
+        ]
+      ],
+      "controles": [
+        "costo-total",
+        "costo-simplificado"
+      ],
+      "gemelos": [
+        [
+          "H203",
+          "H236"
+        ],
+        [
+          "H205",
+          "H239"
+        ],
+        [
+          "H207",
+          "H241"
+        ],
+        [
+          "H209",
+          "H243"
+        ]
+      ],
+      "nombran": [
+        [
+          [
+            "C336",
+            "C336:E336"
+          ],
+          [
+            "C337",
+            "C337:E337"
+          ],
+          [
+            "C338",
+            "C338:E338"
+          ],
+          [
+            "C339",
+            "C339:E339"
+          ],
+          [
+            "C340",
+            "C340:E340"
+          ],
+          [
+            "C341",
+            "C341:E341"
+          ],
+          [
+            "C342",
+            "C342:E342"
+          ],
+          [
+            "C343",
+            "C343:E343"
+          ],
+          [
+            "C344",
+            "C344:E344"
+          ],
+          [
+            "C345",
+            "C345:E345"
+          ]
+        ],
+        [
+          [
+            "F120",
+            "D120:L132"
+          ],
+          [
+            "F134",
+            "D134:L146"
+          ],
+          [
+            "F148",
+            "D148:L160"
+          ]
+        ]
+      ],
+      "porTipo": [
+        {
+          "campos": [
+            "D120:L168",
+            "E524:E528",
+            "E546:V548",
+            "G573:G573"
+          ]
+        },
+        {
+          "campos": [
+            "C176:L209"
+          ],
+          "tipos": [
+            "Optimización"
+          ],
+          "columna": "C"
+        },
+        {
+          "campos": [
+            "C217:L243"
+          ],
+          "tipos": [
+            "Ampliación marginal del servicio"
+          ],
+          "columna": "C"
+        },
+        {
+          "campos": [
+            "C251:L264"
+          ],
+          "tipos": [
+            "Ampliación marginal de la edificación u obra civil"
+          ],
+          "columna": "C",
+          "noMasiva": true
+        },
+        {
+          "campos": [
+            "C270:L299"
+          ],
+          "tipos": [
+            "Ampliación marginal - Adquisición de terrenos"
+          ],
+          "columna": "C"
+        },
+        {
+          "campos": [
+            "C327:L365"
+          ],
+          "tipos": [
+            "Reposición"
+          ],
+          "columna": "C",
+          "noMasiva": true
+        },
+        {
+          "campos": [
+            "C372:L392"
+          ],
+          "tipos": [
+            "Rehabilitación"
+          ],
+          "columna": "C",
+          "noMasiva": true,
+          "si": {
+            "F": [
+              "Infraestructura"
+            ]
+          }
+        },
+        {
+          "campos": [
+            "C396:L417"
+          ],
+          "tipos": [
+            "Rehabilitación"
+          ],
+          "columna": "C",
+          "noMasiva": true,
+          "si": {
+            "F": {
+              "no": [
+                "Infraestructura"
+              ]
+            }
+          }
+        },
+        {
+          "campos": [
+            "C421:L430"
+          ],
+          "tipos": [
+            "Rehabilitación"
+          ],
+          "columna": "C",
+          "noMasiva": true
+        },
+        {
+          "campos": [
+            "C306:L318"
+          ],
+          "tipos": [
+            "Ampliación marginal - Liberación de interferencias"
+          ],
+          "columna": "C"
+        }
+      ]
+    },
+    "conNombre": [
+      {
+        "nombres": "E502:E513",
+        "datos": "E581:N592",
+        "porCita": true
+      }
+    ],
+    "hastaNumero": [
+      {
+        "numero": "G577",
+        "montos": "E581:N592"
+      }
+    ],
+    "conCifras": [
+      {
+        "filas": "C502:H513",
+        "cifras": "I502:I513",
+        "manda": true
+      }
+    ],
+    "fechas": [
+      "J502:K513"
+    ],
+    "literales": [
+      "C177",
+      "C182",
+      "C185",
+      "C201",
+      "C220",
+      "C253",
+      "C260",
+      "C276",
+      "C291",
+      "C299",
+      "C328",
+      "C349",
+      "C373",
+      "C380",
+      "C401",
+      "C413",
+      "C435"
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "B.4"
+    ],
+    "condicionales": {
+      "D": {
+        "celda": "XFD14",
+        "es": 1
+      },
+      "F": {
+        "celda": "XFD14",
+        "es": 1
+      },
+      "G": {
+        "celda": "XFD15",
+        "es": 1
+      },
+      "E.1": {
+        "celda": "XFD3",
+        "es": 1
+      },
+      "E.2.1": {
+        "celda": "XFD4",
+        "es": 1
+      },
+      "E.2.2": {
+        "celda": "XFD5",
+        "es": 1
+      },
+      "E.2.3": {
+        "celda": "XFD6",
+        "es": 1
+      },
+      "E.2.4": {
+        "celda": "XFD7",
+        "es": 1
+      },
+      "E.3": {
+        "celda": "XFD8",
+        "es": 1
+      },
+      "E.4.1": {
+        "celda": "XFD9",
+        "es": 1
+      },
+      "E.4.2": {
+        "celda": "XFD11",
+        "es": 1
+      },
+      "E.4.3": {
+        "celda": "XFD12",
+        "es": 1
+      },
+      "E.5": {
+        "celda": "XFD10",
+        "es": 1
+      },
+      "C.1": {
+        "celda": "XFD10",
+        "es": 0
+      }
+    },
+    "reglas": [
+      {
+        "id": "decreto",
+        "tipo": "unaMarca",
+        "numeral": "0",
+        "celdas": [
+          "E14:E15"
+        ],
+        "min": 1,
+        "max": 1,
+        "nivel": "error",
+        "texto": "Marca con X solo una opción: la inversión es o no en el marco de un Decreto Supremo."
+      },
+      {
+        "id": "decreto-num",
+        "tipo": "siEntonces",
+        "numeral": "0",
+        "si": {
+          "celda": "E15",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "I15",
+          "lleno": true
+        },
+        "nivel": "error",
+        "texto": "La inversión es en el marco de un Decreto Supremo, pero falta su número."
+      },
+      {
+        "id": "cobertura",
+        "tipo": "rango",
+        "numeral": "A",
+        "celdas": [
+          "XFD34"
+        ],
+        "ver": "J34",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "A: solo la optimización y la ampliación marginal del servicio contribuyen a un indicador de cobertura (Lineamientos IOARR, tabla 3.2). Los tipos de esta inversión contribuyen a uno de calidad."
+      },
+      {
+        "id": "registral-1",
+        "tipo": "unaMarca",
+        "numeral": "D.1",
+        "celdas": [
+          "D124",
+          "D126"
+        ],
+        "min": 0,
+        "max": 1,
+        "nivel": "error",
+        "texto": "D.1: en la inversión 1 marca solo una opción de inscripción registral."
+      },
+      {
+        "id": "inventario-1",
+        "tipo": "unaMarca",
+        "numeral": "D.1",
+        "celdas": [
+          "D130",
+          "D132"
+        ],
+        "min": 1,
+        "max": 1,
+        "nivel": "aviso",
+        "si": {
+          "celda": "F120",
+          "lleno": true
+        },
+        "texto": "D.1: en la inversión 1 marca si el activo está o no en el inventario de la entidad."
+      },
+      {
+        "id": "partida-1",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D124",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H124",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: la inversión 1 tiene inscripción registral, pero falta el número de partida."
+      },
+      {
+        "id": "saneamiento-1",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D126",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H126",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: la inversión 1 no tiene inscripción registral: falta el documento que sustenta el inicio del saneamiento físico legal."
+      },
+      {
+        "id": "codigo-inv-1",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D130",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H130",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: el activo de la inversión 1 está en el inventario, pero falta su código."
+      },
+      {
+        "id": "registral-2",
+        "tipo": "unaMarca",
+        "numeral": "D.1",
+        "celdas": [
+          "D138",
+          "D140"
+        ],
+        "min": 0,
+        "max": 1,
+        "nivel": "error",
+        "texto": "D.1: en la inversión 2 marca solo una opción de inscripción registral."
+      },
+      {
+        "id": "inventario-2",
+        "tipo": "unaMarca",
+        "numeral": "D.1",
+        "celdas": [
+          "D144",
+          "D146"
+        ],
+        "min": 1,
+        "max": 1,
+        "nivel": "aviso",
+        "si": {
+          "celda": "F134",
+          "lleno": true
+        },
+        "texto": "D.1: en la inversión 2 marca si el activo está o no en el inventario de la entidad."
+      },
+      {
+        "id": "partida-2",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D138",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H138",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: la inversión 2 tiene inscripción registral, pero falta el número de partida."
+      },
+      {
+        "id": "saneamiento-2",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D140",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H140",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: la inversión 2 no tiene inscripción registral: falta el documento que sustenta el inicio del saneamiento físico legal."
+      },
+      {
+        "id": "codigo-inv-2",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D144",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H144",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: el activo de la inversión 2 está en el inventario, pero falta su código."
+      },
+      {
+        "id": "registral-3",
+        "tipo": "unaMarca",
+        "numeral": "D.1",
+        "celdas": [
+          "D152",
+          "D154"
+        ],
+        "min": 0,
+        "max": 1,
+        "nivel": "error",
+        "texto": "D.1: en la inversión 3 marca solo una opción de inscripción registral."
+      },
+      {
+        "id": "inventario-3",
+        "tipo": "unaMarca",
+        "numeral": "D.1",
+        "celdas": [
+          "D158",
+          "D160"
+        ],
+        "min": 1,
+        "max": 1,
+        "nivel": "aviso",
+        "si": {
+          "celda": "F148",
+          "lleno": true
+        },
+        "texto": "D.1: en la inversión 3 marca si el activo está o no en el inventario de la entidad."
+      },
+      {
+        "id": "partida-3",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D152",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H152",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: la inversión 3 tiene inscripción registral, pero falta el número de partida."
+      },
+      {
+        "id": "saneamiento-3",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D154",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H154",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: la inversión 3 no tiene inscripción registral: falta el documento que sustenta el inicio del saneamiento físico legal."
+      },
+      {
+        "id": "codigo-inv-3",
+        "tipo": "siEntonces",
+        "numeral": "D.1",
+        "si": {
+          "celda": "D158",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "H158",
+          "lleno": true
+        },
+        "nivel": "aviso",
+        "texto": "D.1: el activo de la inversión 3 está en el inventario, pero falta su código."
+      },
+      {
+        "id": "incremento-opt",
+        "tipo": "rango",
+        "numeral": "E.1",
+        "celdas": [
+          "H211"
+        ],
+        "max": 0.2,
+        "nivel": "error",
+        "texto": "E.1: el incremento de la capacidad es {valor} (0.2 es 20 %): pasa del 20 % que admite una optimización. Por encima corresponde un proyecto de inversión."
+      },
+      {
+        "id": "incremento-ams",
+        "tipo": "rango",
+        "numeral": "E.2.1",
+        "celdas": [
+          "H245"
+        ],
+        "max": 0.2,
+        "nivel": "error",
+        "texto": "E.2.1: el incremento de la capacidad es {valor} (0.2 es 20 %): pasa del 20 % que admite una ampliación marginal del servicio. Por encima corresponde un proyecto de inversión."
+      },
+      {
+        "id": "rehab-40",
+        "tipo": "rango",
+        "numeral": "E.4.1",
+        "celdas": [
+          "XFD392"
+        ],
+        "ver": "G392",
+        "max": 0.3999,
+        "nivel": "error",
+        "texto": "E.4.1: se rehabilita {valor} de la dimensión física de la UP (0.4 es 40 %): debe ser menor al 40 %. Por encima corresponde un proyecto de recuperación."
+      },
+      {
+        "id": "valor-equipo",
+        "tipo": "rango",
+        "numeral": "E.4.2",
+        "celdas": [
+          "H397"
+        ],
+        "min": 4125000.01,
+        "nivel": "error",
+        "texto": "E.4.2: el valor de mercado del equipo (S/ {valor}) no pasa de 750 UIT = S/ 4 125 000 (UIT 2026): no es un equipo mayor y no corresponde rehabilitarlo como IOARR."
+      },
+      {
+        "id": "fechas-1",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD502"
+        ],
+        "ver": "K502",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 1 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-2",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD503"
+        ],
+        "ver": "K503",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 2 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-3",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD504"
+        ],
+        "ver": "K504",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 3 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-4",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD505"
+        ],
+        "ver": "K505",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 4 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-5",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD506"
+        ],
+        "ver": "K506",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 5 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-6",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD507"
+        ],
+        "ver": "K507",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 6 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-7",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD508"
+        ],
+        "ver": "K508",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 7 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-8",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD509"
+        ],
+        "ver": "K509",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 8 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-9",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD510"
+        ],
+        "ver": "K510",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 9 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-10",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD511"
+        ],
+        "ver": "K511",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 10 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-11",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD512"
+        ],
+        "ver": "K512",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 11 es anterior a su inicio."
+      },
+      {
+        "id": "fechas-12",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD513"
+        ],
+        "ver": "K513",
+        "max": 0,
+        "nivel": "error",
+        "texto": "F.1: el término del activo 12 es anterior a su inicio."
+      },
+      {
+        "id": "tope-f",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD514"
+        ],
+        "ver": "I502",
+        "min": 412500.01,
+        "nivel": "aviso",
+        "texto": "F.1: los activos suman S/ {valor}, que no pasa de 75 UIT = S/ 412 500 (UIT 2026). Los activos con inversión de 75 UIT o menos van en el registro simplificado (G.2), salvo en una inversión masiva."
+      },
+      {
+        "id": "tope-g-1",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I621"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 1 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-1",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD621"
+        ],
+        "ver": "J621",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 1 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-2",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I622"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 2 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-2",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD622"
+        ],
+        "ver": "J622",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 2 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-3",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I623"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 3 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-3",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD623"
+        ],
+        "ver": "J623",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 3 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-4",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I624"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 4 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-4",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD624"
+        ],
+        "ver": "J624",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 4 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-5",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I625"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 5 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-5",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD625"
+        ],
+        "ver": "J625",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 5 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-6",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I626"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 6 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-6",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD626"
+        ],
+        "ver": "J626",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 6 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-7",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I627"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 7 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-7",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD627"
+        ],
+        "ver": "J627",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 7 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "tope-g-8",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "I628"
+        ],
+        "max": 412500,
+        "nivel": "error",
+        "texto": "G.2: el activo 8 cuesta S/ {valor}, más de 75 UIT = S/ {max} (UIT 2026): va en el registro completo (F.1) y necesita las secciones D y E."
+      },
+      {
+        "id": "crono-g-8",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD628"
+        ],
+        "ver": "J628",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "G.2: los meses del activo 8 no suman su costo de inversión (diferencia: S/ {valor})."
+      },
+      {
+        "id": "control-F.1",
+        "tipo": "rango",
+        "numeral": "F.1",
+        "celdas": [
+          "XFD519"
+        ],
+        "ver": "I519",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "F.1: el control concurrente es de hasta 2 % del costo total (A) y solo cuando A pasa de 10 millones de soles."
+      },
+      {
+        "id": "control-G.2",
+        "tipo": "rango",
+        "numeral": "G.2",
+        "celdas": [
+          "XFD634"
+        ],
+        "ver": "I634",
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "G.2: el control concurrente es de hasta 2 % del costo total (A) y solo cuando A pasa de 10 millones de soles."
+      },
+      {
+        "id": "crono-1",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD532"
+        ],
+        "ver": "E532",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 1 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-1",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD558"
+        ],
+        "ver": "F558",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 1 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-2",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD533"
+        ],
+        "ver": "E533",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 2 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-2",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD559"
+        ],
+        "ver": "F559",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 2 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-3",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD534"
+        ],
+        "ver": "E534",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 3 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-3",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD560"
+        ],
+        "ver": "F560",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 3 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-4",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD535"
+        ],
+        "ver": "E535",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 4 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-4",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD561"
+        ],
+        "ver": "F561",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 4 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-5",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD536"
+        ],
+        "ver": "E536",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 5 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-5",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD562"
+        ],
+        "ver": "F562",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 5 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-6",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD537"
+        ],
+        "ver": "E537",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 6 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-6",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD563"
+        ],
+        "ver": "F563",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 6 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-7",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD538"
+        ],
+        "ver": "E538",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 7 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-7",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD564"
+        ],
+        "ver": "F564",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 7 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-8",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD539"
+        ],
+        "ver": "E539",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 8 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-8",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD565"
+        ],
+        "ver": "F565",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 8 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-9",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD540"
+        ],
+        "ver": "E540",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 9 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-9",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD566"
+        ],
+        "ver": "F566",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 9 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-10",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD541"
+        ],
+        "ver": "E541",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 10 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-10",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD567"
+        ],
+        "ver": "F567",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 10 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-11",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD542"
+        ],
+        "ver": "E542",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 11 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-11",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD568"
+        ],
+        "ver": "F568",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 11 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-12",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD543"
+        ],
+        "ver": "E543",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del activo 12 no suman su costo de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "metas-12",
+        "tipo": "rango",
+        "numeral": "F.3",
+        "celdas": [
+          "XFD569"
+        ],
+        "ver": "F569",
+        "min": -0.05,
+        "max": 0.05,
+        "nivel": "aviso",
+        "texto": "F.3: los meses del activo 12 no suman su cantidad de F.1 (diferencia: {valor})."
+      },
+      {
+        "id": "crono-o1",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD546"
+        ],
+        "ver": "E546",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses del expediente técnico no suman su costo de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-o2",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD547"
+        ],
+        "ver": "E547",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses de la supervisión no suman su costo de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-o3",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD548"
+        ],
+        "ver": "E548",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: los meses de la liquidación no suman su costo de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "crono-total",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD517"
+        ],
+        "ver": "W551",
+        "min": -1,
+        "max": 1,
+        "nivel": "aviso",
+        "texto": "F.2: el total del cronograma no es el costo total de inversión de F.1 (diferencia: S/ {valor})."
+      },
+      {
+        "id": "meses",
+        "tipo": "rango",
+        "numeral": "F.2",
+        "celdas": [
+          "XFD528"
+        ],
+        "ver": "E528",
+        "min": 0,
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "F.2: el último mes con montos no coincide con el número de periodos (diferencia: {valor})."
+      },
+      {
+        "id": "anios",
+        "tipo": "rango",
+        "numeral": "F.4",
+        "celdas": [
+          "XFD577"
+        ],
+        "ver": "G577",
+        "min": 0,
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "F.4: el último año con montos no coincide con el número de periodos (diferencia: {valor})."
+      },
+      {
+        "id": "anios-g",
+        "tipo": "rango",
+        "numeral": "G.3",
+        "celdas": [
+          "XFD641"
+        ],
+        "ver": "G641",
+        "min": 0,
+        "max": 0,
+        "nivel": "aviso",
+        "texto": "G.3: el último año con montos no coincide con el número de periodos (diferencia: {valor})."
+      },
+      {
+        "id": "modalidad-F.5",
+        "tipo": "unaMarca",
+        "numeral": "F.5",
+        "celdas": [
+          "F598:F601"
+        ],
+        "min": 1,
+        "max": 1,
+        "nivel": "error",
+        "si": {
+          "celda": "XFD14",
+          "es": 1
+        },
+        "texto": "F.5: marca con X una sola modalidad de ejecución."
+      },
+      {
+        "id": "modalidad-G.4",
+        "tipo": "unaMarca",
+        "numeral": "G.4",
+        "celdas": [
+          "F658:F661"
+        ],
+        "min": 1,
+        "max": 1,
+        "nivel": "error",
+        "si": {
+          "celda": "XFD15",
+          "es": 1
+        },
+        "texto": "G.4: marca con X una sola modalidad de ejecución."
+      },
+      {
+        "id": "fuente-F.6",
+        "tipo": "unaMarca",
+        "numeral": "F.6",
+        "celdas": [
+          "F606:F610"
+        ],
+        "min": 1,
+        "max": 5,
+        "nivel": "error",
+        "si": {
+          "celda": "XFD14",
+          "es": 1
+        },
+        "texto": "F.6: marca con X al menos una fuente de financiamiento."
+      },
+      {
+        "id": "fuente-G.5",
+        "tipo": "unaMarca",
+        "numeral": "G.5",
+        "celdas": [
+          "F666:F670"
+        ],
+        "min": 1,
+        "max": 5,
+        "nivel": "error",
+        "si": {
+          "celda": "XFD15",
+          "es": 1
+        },
+        "texto": "G.5: marca con X al menos una fuente de financiamiento."
+      },
+      {
+        "id": "objetivo",
+        "tipo": "unaMarca",
+        "numeral": "E.1",
+        "celdas": [
+          "K191:K196"
+        ],
+        "min": 1,
+        "max": 6,
+        "nivel": "aviso",
+        "si": {
+          "celda": "XFD3",
+          "es": 1
+        },
+        "texto": "E.1: marca con X al menos un objetivo de la optimización."
+      }
+    ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "H52",
+        "nombre": "Entidad"
+      },
+      {
+        "celda": "H53",
+        "nombre": "Unidad Formuladora"
+      },
+      {
+        "celda": "C8",
+        "nombre": "Objeto de la intervención"
+      }
+    ],
+    "alcance": [],
+    "consulta": "IOARR optimización, ampliación marginal, reposición, rehabilitación, activos estratégicos, 75 UIT, incremento de capacidad 20 %, rehabilitación 40 %, equipo mayor 750 UIT, inversión masiva, vigencia de la aprobación, fraccionamiento"
+  }
+}

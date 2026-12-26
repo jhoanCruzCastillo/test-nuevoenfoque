@@ -1,0 +1,401 @@
+{
+ "plantilla": "ioarr-7c",
+ "caso": "Ilo: adquisición anticipada de terreno y liberación de interferencias para un terminal terrestre",
+ "celdas": {
+  "C8": {
+   "~": "Adquisición de terreno y reubicación"
+  },
+  "E10": 2718846,
+  "E19": {
+   "~": "Transporte"
+  },
+  "E21": {
+   "~": "Transporte terrestre"
+  },
+  "E23": {
+   "~": "Vías urbanas"
+  },
+  "E25": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "F29": {
+   "~": "Terminales terrestres"
+  },
+  "G27": {
+   "~": "Servicio de embarque y"
+  },
+  "F37": {
+   "~": "Provincial:"
+  },
+  "G32": {
+   "~": "Porcentaje de terminales terrestres que"
+  },
+  "I32": {
+   "~": "Terminal terrestre"
+  },
+  "J32": 1,
+  "H45": "Gobierno Local",
+  "H46": {
+   "~": "Municipalidad Provincial de Ilo"
+  },
+  "H47": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H48": {
+   "~": "Marco Ticona Chata"
+  },
+  "H51": "Gobierno Local",
+  "H52": {
+   "~": "Municipalidad Provincial de Ilo"
+  },
+  "H53": {
+   "~": "Subgerencia de Preinversión"
+  },
+  "H54": {
+   "~": "Fiorella Mamani Calizaya"
+  },
+  "H57": "Gobierno Local",
+  "H58": {
+   "~": "Municipalidad Provincial de Ilo"
+  },
+  "H59": {
+   "~": "Gerencia de Inversión Pública"
+  },
+  "H60": {
+   "~": "Renzo Cutipa Flores"
+  },
+  "H63": {
+   "~": "301297 Municipalidad Provincial de"
+  },
+  "F73": {
+   "~": "Terminal Terrestre de Ilo"
+  },
+  "C78": "Moquegua",
+  "D78": "Ilo",
+  "E78": "Ilo",
+  "F78": "Ilo",
+  "G78": [
+   {
+    "~": "251 480 E"
+   },
+   {
+    "~": "251480 E"
+   }
+  ],
+  "F120": {
+   "~": "Terreno"
+  },
+  "D124": "X",
+  "H124": {
+   "~": "11007319"
+  },
+  "L124": {
+   "~": "Ilo"
+  },
+  "D132": "X",
+  "K271": {
+   "~": "Programa Multianual de Inversiones 2027-2029"
+  },
+  "K273": 2690417,
+  "C276": {
+   "~": "Construcción de un terminal de"
+  },
+  "E281": 14800,
+  "C285": "Moquegua",
+  "D285": "Ilo",
+  "E285": "Ilo",
+  "F285": "Pampa Inalámbrica",
+  "G285": {
+   "~": "255 910 E"
+  },
+  "C291": {
+   "~": "El programa arquitectónico necesita 9"
+  },
+  "C299": {
+   "~": "Norma A.110 Transportes y"
+  },
+  "F306": {
+   "~": "Mejoramiento y ampliación del servicio"
+  },
+  "C311": {
+   "~": "Red eléctrica de media"
+  },
+  "D311": {
+   "~": "255 874 E"
+  },
+  "C312": {
+   "~": "Red de agua potable"
+  },
+  "D312": {
+   "~": "255 902 E"
+  },
+  "C313": {
+   "~": "Buzones de telecomunicaciones"
+  },
+  "D313": {
+   "~": "255 948 E"
+  },
+  "C314": {
+   "~": "Canal de riego lateral"
+  },
+  "D314": {
+   "~": "256 011 E"
+  },
+  "C502": "Ampliación marginal - Adquisición de terrenos",
+  "D502": {
+   "~": "Adquisición"
+  },
+  "E502": {
+   "~": "Terreno para el nuevo"
+  },
+  "F502": "Terreno",
+  "G502": "m2",
+  "H502": 14800,
+  "I502": 3256000,
+  "C503": "Ampliación marginal - Liberación de interferencias",
+  "D503": {
+   "~": "Reubicación de"
+  },
+  "F503": "Infraestructura",
+  "G503": "m",
+  "H503": 1260,
+  "I503": 819000,
+  "J502": "01/04/2027",
+  "K502": "30/09/2027",
+  "J503": "02/08/2027",
+  "K503": "30/11/2027",
+  "I514": 61200,
+  "I515": 38400,
+  "I516": 14600,
+  "E524": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E528": 11,
+  "G532": 542666.67,
+  "H532": 542666.67,
+  "I532": 542666.67,
+  "J532": 542666.67,
+  "K532": 542666.67,
+  "L532": 542666.65,
+  "K533": 204750,
+  "L533": 204750,
+  "M533": 204750,
+  "N533": 204750,
+  "E546": 20400,
+  "F546": 20400,
+  "G546": 20400,
+  "K547": 9600,
+  "L547": 9600,
+  "M547": 9600,
+  "N547": 9600,
+  "O548": 14600,
+  "H558": 2466.67,
+  "I558": 2466.67,
+  "J558": 2466.67,
+  "K558": 2466.67,
+  "L558": 2466.67,
+  "M558": 2466.65,
+  "L559": 315,
+  "M559": 315,
+  "N559": 315,
+  "O559": 315,
+  "F599": "X",
+  "F607": "X",
+  "F608": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "E15",
+  "I15",
+  "G33",
+  "I33",
+  "J33",
+  "G34",
+  "I34",
+  "J34",
+  "G35",
+  "I35",
+  "J35",
+  "F69",
+  "C79",
+  "D79",
+  "E79",
+  "F79",
+  "G79",
+  "C80",
+  "D80",
+  "E80",
+  "F80",
+  "G80",
+  "D126",
+  "H126",
+  "D130",
+  "H130",
+  "F134",
+  "D144",
+  "D138",
+  "C286",
+  "D286",
+  "E286",
+  "F286",
+  "G286",
+  "C287",
+  "D287",
+  "E287",
+  "F287",
+  "G287",
+  "C315",
+  "D315",
+  "C316",
+  "D316",
+  "C504",
+  "D504",
+  "E504",
+  "F504",
+  "G504",
+  "H504",
+  "I504",
+  "C505",
+  "D505",
+  "E505",
+  "F505",
+  "G505",
+  "H505",
+  "I505",
+  "E503",
+  "C621",
+  "D621",
+  "E621",
+  "F621",
+  "G621",
+  "H621",
+  "I621",
+  "C622",
+  "D622",
+  "E622",
+  "F622",
+  "G622",
+  "H622",
+  "I622",
+  "I629",
+  "I630",
+  "I631",
+  "I519",
+  "I634",
+  "E532",
+  "F532",
+  "M532",
+  "N532",
+  "O532",
+  "E533",
+  "F533",
+  "G533",
+  "H533",
+  "I533",
+  "J533",
+  "O533",
+  "H546",
+  "I546",
+  "J546",
+  "K546",
+  "L546",
+  "M546",
+  "N546",
+  "O546",
+  "E547",
+  "F547",
+  "G547",
+  "H547",
+  "I547",
+  "J547",
+  "O547",
+  "E548",
+  "F548",
+  "G548",
+  "H548",
+  "I548",
+  "J548",
+  "K548",
+  "L548",
+  "M548",
+  "N548",
+  "F558",
+  "G558",
+  "N558",
+  "O558",
+  "P558",
+  "F559",
+  "G559",
+  "H559",
+  "I559",
+  "J559",
+  "K559",
+  "P559",
+  "F598",
+  "F600",
+  "F601",
+  "F606",
+  "F609",
+  "F610",
+  "F658",
+  "F659",
+  "F660",
+  "F661",
+  "F666",
+  "F667",
+  "F668",
+  "F669",
+  "F670",
+  "C177",
+  "H205",
+  "C220",
+  "H239",
+  "C253",
+  "C260",
+  "C328",
+  "G357",
+  "C373",
+  "G390",
+  "H397",
+  "C401",
+  "H422",
+  "C435",
+  "E452",
+  "C336",
+  "C445",
+  "D460"
+ ],
+ "prohibidos": {
+  "K273": [
+   2718846
+  ],
+  "E10": [
+   2690417
+  ],
+  "F306": [
+   {
+    "~": "Adquisición de terreno"
+   }
+  ]
+ },
+ "controles": {
+  "costo-total": 4189200
+ },
+ "final": {
+  "I517": 4189200,
+  "C92": "Sí",
+  "C93": "Sí"
+ },
+ "hojas": {
+  "(principal)": "Formato 07-C IOARR"
+ }
+}

@@ -202,6 +202,45 @@
       ]
     },
     {
+      "id": "mef-formato-7c",
+      "titulo": "Formato N° 07-C: Registro de IOARR",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "archivo": "fuentes/mef/Formato7C_directiva001_2019EF6301.xlsx",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/formato7c_directiva001_2019EF6301.xlsx",
+      "uso": "El formato oficial. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/ioarr-7c/preparar_base.py), con sus cuadros ampliados.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mef-lineamientos-ioarr",
+      "titulo": "Lineamientos para la identificación y registro de las inversiones de optimización, de ampliación marginal, de rehabilitación y de reposición",
+      "emisor": "MEF – DGPMI",
+      "norma": "Tercera versión, junio de 2020",
+      "archivo": "fuentes/mef/Lineamientos_IOARR.pdf",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/1038668/Lineamientos_IOARR.pdf",
+      "texto": "texto/Lineamientos_IOARR.txt",
+      "uso": "Qué es cada tipo de IOARR, sus requisitos y sus topes (20 %, 40 %, 750 UIT), la inversión masiva, y cuándo corresponde el registro completo o el simplificado (75 UIT). Sus montos en soles usan la UIT de 2020.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "produce-lineamientos-ioarr-mercados",
+      "titulo": "Lineamientos para la identificación y registro de IOARR en Mercados de Abastos Minorista",
+      "emisor": "PRODUCE – OPMI",
+      "norma": "Segunda versión, mayo de 2026",
+      "archivo": "fuentes/produce/Lineamientos_IOARR_Mercados_PRODUCE.pdf",
+      "url": "https://transparencia.produce.gob.pe/images/stories/Repositorio/transparencia/Instrumentos%20metodologicos/IOARR/Lineamientos%20IOARR%20Mercados.pdf",
+      "texto": "texto/Lineamientos_IOARR_Mercados_PRODUCE.txt",
+      "uso": "El lineamiento sectorial más reciente: cómo se calcula el incremento de capacidad y qué documentos se adjuntan al Formato 07-C en cada tipo de IOARR. Sus criterios de activos valen solo para mercados de abastos.",
+      "secciones": [
+        "E",
+        "F"
+      ]
+    },
+    {
       "id": "mef-directiva-001-2019",
       "titulo": "Directiva General del Sistema Nacional de Programación Multianual y Gestión de Inversiones",
       "emisor": "MEF – DGPMI",

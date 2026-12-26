@@ -1,0 +1,322 @@
+{
+ "plantilla": "ioarr-7c",
+ "caso": "Ayabaca: reposición de equipos y reparación menor en un puesto de salud (solo registro simplificado)",
+ "celdas": {
+  "C8": {
+   "~": "Adquisición de congeladora de vacunas"
+  },
+  "E10": 2733960,
+  "E15": "X",
+  "I15": {
+   "~": "118-2027-PCM"
+  },
+  "E19": {
+   "~": "Salud"
+  },
+  "E21": {
+   "~": "Salud individual"
+  },
+  "E23": {
+   "~": "Atención médica básica"
+  },
+  "E25": {
+   "~": "Salud"
+  },
+  "F29": {
+   "~": "Establecimientos de salud del primer nivel de atención"
+  },
+  "G27": {
+   "~": "Atención de servicios de"
+  },
+  "F37": {
+   "~": "Distrital:"
+  },
+  "G32": {
+   "~": "Porcentaje de establecimientos de salud"
+  },
+  "I32": {
+   "~": "Establecimientos de salud"
+  },
+  "J32": 1,
+  "H45": "Gobierno Regional",
+  "H46": {
+   "~": "Gobierno Regional de Piura"
+  },
+  "H47": {
+   "~": "Subgerencia Regional de Programación e"
+  },
+  "H48": {
+   "~": "Hilda Calle Jaramillo"
+  },
+  "H51": "Gobierno Regional",
+  "H52": {
+   "~": "Gobierno Regional de Piura"
+  },
+  "H53": {
+   "~": "Unidad Formuladora de la Subregión"
+  },
+  "H54": {
+   "~": "Jaime Rentería Abad"
+  },
+  "H57": "Gobierno Regional",
+  "H58": {
+   "~": "Gobierno Regional de Piura"
+  },
+  "H59": {
+   "~": "Gerencia Subregional Morropón Huancabamba"
+  },
+  "H60": {
+   "~": "Tania Guerrero Elera"
+  },
+  "H63": {
+   "~": "1021 Gerencia Subregional Morropón"
+  },
+  "F73": {
+   "~": "Puesto de Salud Yanchalá"
+  },
+  "F69": "00002071",
+  "C78": "Piura",
+  "D78": "Ayabaca",
+  "E78": "Ayabaca",
+  "F78": "Yanchalá",
+  "G78": [
+   {
+    "~": "643 870 E"
+   },
+   {
+    "~": "643870 E"
+   }
+  ],
+  "C621": "Reposición",
+  "D621": {
+   "~": "Adquisición"
+  },
+  "E621": {
+   "~": "Congeladora de vacunas"
+  },
+  "F621": "Equipo",
+  "G621": "Unidad",
+  "H621": 1,
+  "I621": 28700,
+  "C622": "Reposición",
+  "D622": {
+   "~": "Adquisición"
+  },
+  "E622": {
+   "~": "Grupo electrógeno"
+  },
+  "F622": "Equipo",
+  "G622": "Unidad",
+  "H622": 1,
+  "I622": 46800,
+  "C623": "Reposición",
+  "D623": {
+   "~": "Adquisición"
+  },
+  "E623": {
+   "~": "Camillas de examen"
+  },
+  "F623": "Mobiliario",
+  "G623": "Unidad",
+  "H623": 4,
+  "I623": 11200,
+  "C624": "Ampliación marginal de la edificación u obra civil",
+  "D624": {
+   "~": "Construcción"
+  },
+  "E624": {
+   "~": "Cerco perimétrico"
+  },
+  "F624": "Infraestructura",
+  "G624": "m",
+  "H624": 126,
+  "I624": 157500,
+  "I629": 8400,
+  "I630": 9450,
+  "I631": 3150,
+  "L621": 28700,
+  "L622": 46800,
+  "L623": 11200,
+  "K624": 52500,
+  "L624": 52500,
+  "M624": 52500,
+  "G641": 5,
+  "E645": 1150,
+  "F645": 1150,
+  "G645": 1150,
+  "H645": 1150,
+  "I645": 1150,
+  "E646": 2300,
+  "F646": 2300,
+  "G646": 2300,
+  "H646": 2300,
+  "I646": 2300,
+  "E647": 300,
+  "F647": 300,
+  "G647": 300,
+  "H647": 300,
+  "I647": 300,
+  "E648": 900,
+  "F648": 900,
+  "G648": 900,
+  "H648": 900,
+  "I648": 900,
+  "F658": "X",
+  "F669": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "E14",
+  "G33",
+  "I33",
+  "J33",
+  "G34",
+  "I34",
+  "J34",
+  "G35",
+  "I35",
+  "J35",
+  "C79",
+  "D79",
+  "E79",
+  "F79",
+  "G79",
+  "C80",
+  "D80",
+  "E80",
+  "F80",
+  "G80",
+  "C502",
+  "D502",
+  "E502",
+  "F502",
+  "G502",
+  "H502",
+  "I502",
+  "C503",
+  "D503",
+  "E503",
+  "F503",
+  "G503",
+  "H503",
+  "I503",
+  "C625",
+  "D625",
+  "E625",
+  "F625",
+  "G625",
+  "H625",
+  "I625",
+  "C626",
+  "D626",
+  "E626",
+  "F626",
+  "G626",
+  "H626",
+  "I626",
+  "I514",
+  "I515",
+  "I516",
+  "I519",
+  "I634",
+  "J621",
+  "K621",
+  "M621",
+  "N621",
+  "J622",
+  "K622",
+  "M622",
+  "N622",
+  "J623",
+  "K623",
+  "M623",
+  "N623",
+  "J624",
+  "N624",
+  "J645",
+  "K645",
+  "L645",
+  "M645",
+  "N645",
+  "J646",
+  "K646",
+  "L646",
+  "M646",
+  "N646",
+  "J647",
+  "K647",
+  "L647",
+  "M647",
+  "N647",
+  "J648",
+  "K648",
+  "L648",
+  "M648",
+  "N648",
+  "F598",
+  "F599",
+  "F600",
+  "F601",
+  "F606",
+  "F607",
+  "F608",
+  "F609",
+  "F610",
+  "F659",
+  "F660",
+  "F661",
+  "F666",
+  "F667",
+  "F668",
+  "F670",
+  "C177",
+  "H205",
+  "C220",
+  "H239",
+  "C253",
+  "C260",
+  "K271",
+  "E281",
+  "C328",
+  "G357",
+  "C373",
+  "G390",
+  "H397",
+  "C401",
+  "H422",
+  "C435",
+  "E452",
+  "F306",
+  "C311",
+  "C336",
+  "C445",
+  "D460"
+ ],
+ "prohibidos": {
+  "E524": [
+   "abril de 2027"
+  ],
+  "C502": [
+   "Optimización",
+   "Ampliación marginal del servicio",
+   "Ampliación marginal de la edificación u obra civil",
+   "Ampliación marginal - Adquisición de terrenos",
+   "Ampliación marginal - Liberación de interferencias",
+   "Reposición",
+   "Rehabilitación"
+  ]
+ },
+ "controles": {
+  "costo-simplificado": 265200
+ },
+ "final": {
+  "I632": 265200,
+  "C92": "No",
+  "C93": "No",
+  "C94": "No",
+  "C95": "No"
+ },
+ "hojas": {
+  "(principal)": "Formato 07-C IOARR"
+ }
+}

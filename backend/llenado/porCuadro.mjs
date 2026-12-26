@@ -28,8 +28,11 @@
 //   "tipos": { "infraestructura": [[0, 1], [2]], "equip": [[5, 6]] } }]: activos por proceso y tipo de factor, con sus
 //   opciones. La fila de cada uno sale del cuadro del documento («Proceso | Tipo | Activo | …»).
 // - `conNombre`: [{ "nombres": "AMBI!B8:B12", "datos": "AMBI!F8:I12" }]: lo que un archivo da sin el nombre de la fila no se
-//   propone si otro archivo sí nombra esa fila.
+//   propone si otro archivo sí nombra esa fila. Con `porCita`, el nombre se busca en la cita: «Costo anual de mantenimiento |
+//   S/ 21 700» no dice de qué activo es, y el cuadro de otro archivo («Cobertura | 21 700») sí.
 // - `enDos`: [["BREC!I49", "BREC!I50"]]: dos celdas para dos acciones que el documento escribe en una.
+// - `hastaNumero`: [{ "numero": "G577", "montos": "E581:N592" }]: el número de años lo da un archivo («cinco años») y otro, que
+//   solo trae un monto anual («S/ 8 900 al año»), llenó todas las columnas: las que pasan de ese número no se proponen.
 // - `literales`: ["BREC!B9"]: textos largos. Si un archivo trae la frase y otro solo da pie a que la IA arme una, se
 //   propone la del documento.
 import { cuadrosPorPeriodos } from './agrupar.mjs';
@@ -299,6 +302,26 @@ export function filasConCifras(esquema, porArchivo) {
   return cambian;
 }
 
+/** Los montos de los periodos que pasan del número que da otro archivo. El archivo que da el número sabe lo que dice. */
+export function hastaElNumero(esquema, porArchivo, actuales = new Map()) {
+  const cambian = new Map();
+  for (const { numero, montos } of esquema.hastaNumero ?? []) {
+    const n = aNumero(lector(esquema, porArchivo, actuales)(numero));
+    if (typeof n !== 'number' || n < 1) continue;
+    const tope = rango(montos).c1 + n;
+    for (const [id, original] of porArchivo) {
+      const datos = cambian.get(id) ?? original;
+      if (datos.some((d) => d.campo === numero)) continue;
+      const quedan = datos.filter((d) => {
+        const c = esquema.porId.get(d.campo);
+        return !c || !enRango(d.campo, c, montos) || c.col < tope;
+      });
+      if (quedan.length < datos.length) cambian.set(id, quedan);
+    }
+  }
+  return cambian;
+}
+
 /**
  * Montos puestos en el año de al lado: en «Equipos de sonido | Conjunto | 1 | | | | | | | 206400 | | |» la IA cuenta mal las
  * celdas vacías. La fila del documento con ese nombre, bajo un encabezado de años, dice en cuál va cada monto.
@@ -359,9 +382,24 @@ export function enDosCeldas(esquema, porArchivo) {
 }
 
 /** Lo que un archivo da de una fila sin decir su nombre, cuando otro archivo sí la nombra (`conNombre`). */
-export function sinSuNombre(esquema, porArchivo) {
+export function sinSuNombre(esquema, porArchivo, actuales = new Map()) {
   const cambian = new Map();
-  for (const { nombres, datos: rangoDatos } of esquema.conNombre ?? []) {
+  for (const { nombres, datos: rangoDatos, porCita } of esquema.conNombre ?? []) {
+    if (porCita) {
+      const leer = lector(esquema, porArchivo, actuales);
+      const suyos = filasDeJuegos([{ nombres }]).map((f) => leer(f.id)).filter((v) => !vacio(v)).map(String);
+      const en = (d) => esquema.porId.has(d.campo) && enRango(d.campo, esquema.porId.get(d.campo), rangoDatos);
+      const nombra = (d) => !!filasNombradas(d.cita ?? '', suyos)?.length;
+      const conNombre = new Set([...porArchivo].filter(([, datos]) => datos.some((d) => en(d) && nombra(d))).map(([id]) => id));
+      if (!conNombre.size) continue;
+      for (const [id, original] of porArchivo) {
+        const datos = cambian.get(id) ?? original;
+        if (conNombre.has(id)) continue;
+        const quedan = datos.filter((d) => !en(d) || nombra(d));
+        if (quedan.length < datos.length) cambian.set(id, quedan);
+      }
+      continue;
+    }
     const filasDe = (datos) => new Set(datos.filter((d) => esquema.porId.has(d.campo) && enRango(d.campo, esquema.porId.get(d.campo), nombres) && !vacio(d.valor)).map((d) => esquema.porId.get(d.campo).fila));
     const suyas = new Map([...porArchivo].map(([id, datos]) => [id, filasDe(datos)]));
     for (const [id, original] of porArchivo) {

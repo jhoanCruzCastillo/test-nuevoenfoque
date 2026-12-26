@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Salaverry: rehabilitación de una draga (equipo mayor)
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_salaverry.py.
+
+Qué prueba: rehabilitación de equipo mayor (E.4.2 y no E.4.1), control concurrente porque la inversión pasa de 10 millones, cronograma de 16 meses, montos de millones, valor de mercado frente al precio de una draga nueva.
+Sin dato: código de la unidad productora, decreto supremo, registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-salaverry

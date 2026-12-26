@@ -1,0 +1,353 @@
+[
+ {
+  "id": "0",
+  "titulo": "Datos iniciales",
+  "padre": null,
+  "archivo": "instructivo/0.md",
+  "caracteres": 1249,
+  "filaIni": 2,
+  "filaFin": 16
+ },
+ {
+  "id": "A",
+  "titulo": "Alineamiento a una brecha prioritaria",
+  "padre": null,
+  "archivo": "instructivo/A.md",
+  "caracteres": 759,
+  "filaIni": 17,
+  "filaFin": 41
+ },
+ {
+  "id": "B",
+  "titulo": "Institucionalidad",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 148,
+  "filaIni": 42,
+  "filaFin": 64
+ },
+ {
+  "id": "B.1",
+  "titulo": "Oficina de Programación Multianual de Inversiones (OPMI)",
+  "padre": "B",
+  "archivo": "instructivo/B.1.md",
+  "caracteres": 142,
+  "filaIni": 44,
+  "filaFin": 49
+ },
+ {
+  "id": "B.2",
+  "titulo": "Unidad Formuladora (UF)",
+  "padre": "B",
+  "archivo": "instructivo/B.2.md",
+  "caracteres": 110,
+  "filaIni": 50,
+  "filaFin": 55
+ },
+ {
+  "id": "B.3",
+  "titulo": "Unidad Ejecutora de Inversiones (UEI)",
+  "padre": "B",
+  "archivo": "instructivo/B.3.md",
+  "caracteres": 160,
+  "filaIni": 56,
+  "filaFin": 61
+ },
+ {
+  "id": "B.4",
+  "titulo": "Unidad Ejecutora Presupuestal (UEP)",
+  "padre": "B",
+  "archivo": "instructivo/B.4.md",
+  "caracteres": 91,
+  "filaIni": 62,
+  "filaFin": 64
+ },
+ {
+  "id": "C",
+  "titulo": "Datos generales",
+  "padre": null,
+  "archivo": "instructivo/C.md",
+  "caracteres": 57,
+  "filaIni": 65,
+  "filaFin": 115
+ },
+ {
+  "id": "C.1",
+  "titulo": "Datos de la inversión",
+  "padre": "C",
+  "archivo": "instructivo/C.1.md",
+  "caracteres": 459,
+  "filaIni": 67,
+  "filaFin": 88
+ },
+ {
+  "id": "C.2",
+  "titulo": "Tipo de inversión",
+  "padre": "C",
+  "archivo": "instructivo/C.2.md",
+  "caracteres": 1155,
+  "filaIni": 89,
+  "filaFin": 115
+ },
+ {
+  "id": "D",
+  "titulo": "Datos para activos con inversión mayor a 75 UIT",
+  "padre": null,
+  "archivo": "instructivo/D.md",
+  "caracteres": 290,
+  "filaIni": 116,
+  "filaFin": 169
+ },
+ {
+  "id": "D.1",
+  "titulo": "Estado situacional del activo sujeto a intervención",
+  "padre": "D",
+  "archivo": "instructivo/D.1.md",
+  "caracteres": 491,
+  "filaIni": 118,
+  "filaFin": 163
+ },
+ {
+  "id": "D.2",
+  "titulo": "Responsable del mantenimiento de los activos",
+  "padre": "D",
+  "archivo": "instructivo/D.2.md",
+  "caracteres": 123,
+  "filaIni": 164,
+  "filaFin": 169
+ },
+ {
+  "id": "E",
+  "titulo": "Descripción específica según el tipo de inversión",
+  "padre": null,
+  "archivo": "instructivo/E.md",
+  "caracteres": 88,
+  "filaIni": 170,
+  "filaFin": 493
+ },
+ {
+  "id": "E.1",
+  "titulo": "Inversiones de optimización",
+  "padre": "E",
+  "archivo": "instructivo/E.1.md",
+  "caracteres": 1097,
+  "filaIni": 174,
+  "filaFin": 213
+ },
+ {
+  "id": "E.2",
+  "titulo": "Inversiones de ampliación marginal",
+  "padre": "E",
+  "archivo": "instructivo/E.2.md",
+  "caracteres": 46,
+  "filaIni": 214,
+  "filaFin": 324
+ },
+ {
+  "id": "E.2.1",
+  "titulo": "Ampliación marginal del servicio",
+  "padre": "E.2",
+  "archivo": "instructivo/E.2.1.md",
+  "caracteres": 669,
+  "filaIni": 216,
+  "filaFin": 248
+ },
+ {
+  "id": "E.2.2",
+  "titulo": "Ampliación marginal de la edificación u obra civil",
+  "padre": "E.2",
+  "archivo": "instructivo/E.2.2.md",
+  "caracteres": 471,
+  "filaIni": 249,
+  "filaFin": 268
+ },
+ {
+  "id": "E.2.3",
+  "titulo": "Ampliación marginal: adquisición anticipada de terrenos",
+  "padre": "E.2",
+  "archivo": "instructivo/E.2.3.md",
+  "caracteres": 511,
+  "filaIni": 269,
+  "filaFin": 303
+ },
+ {
+  "id": "E.2.4",
+  "titulo": "Ampliación marginal: liberación de interferencias",
+  "padre": "E.2",
+  "archivo": "instructivo/E.2.4.md",
+  "caracteres": 294,
+  "filaIni": 304,
+  "filaFin": 324
+ },
+ {
+  "id": "E.3",
+  "titulo": "Inversiones de reposición",
+  "padre": "E",
+  "archivo": "instructivo/E.3.md",
+  "caracteres": 716,
+  "filaIni": 325,
+  "filaFin": 367
+ },
+ {
+  "id": "E.4",
+  "titulo": "Inversiones de rehabilitación",
+  "padre": "E",
+  "archivo": "instructivo/E.4.md",
+  "caracteres": 79,
+  "filaIni": 368,
+  "filaFin": 431
+ },
+ {
+  "id": "E.4.1",
+  "titulo": "Rehabilitación de infraestructura",
+  "padre": "E.4",
+  "archivo": "instructivo/E.4.1.md",
+  "caracteres": 346,
+  "filaIni": 370,
+  "filaFin": 394
+ },
+ {
+  "id": "E.4.2",
+  "titulo": "Rehabilitación de equipo mayor",
+  "padre": "E.4",
+  "archivo": "instructivo/E.4.2.md",
+  "caracteres": 375,
+  "filaIni": 395,
+  "filaFin": 419
+ },
+ {
+  "id": "E.4.3",
+  "titulo": "Datos de la infraestructura o equipo mayor a rehabilitar",
+  "padre": "E.4",
+  "archivo": "instructivo/E.4.3.md",
+  "caracteres": 145,
+  "filaIni": 420,
+  "filaFin": 431
+ },
+ {
+  "id": "E.5",
+  "titulo": "Inversión masiva",
+  "padre": "E",
+  "archivo": "instructivo/E.5.md",
+  "caracteres": 788,
+  "filaIni": 432,
+  "filaFin": 493
+ },
+ {
+  "id": "F",
+  "titulo": "Costos y cronogramas para activos con inversión mayor a 75 UIT",
+  "padre": null,
+  "archivo": "instructivo/F.md",
+  "caracteres": 78,
+  "filaIni": 494,
+  "filaFin": 611
+ },
+ {
+  "id": "F.1",
+  "titulo": "Metas físicas, costo y plazo",
+  "padre": "F",
+  "archivo": "instructivo/F.1.md",
+  "caracteres": 586,
+  "filaIni": 497,
+  "filaFin": 521
+ },
+ {
+  "id": "F.2",
+  "titulo": "Cronograma de inversión",
+  "padre": "F",
+  "archivo": "instructivo/F.2.md",
+  "caracteres": 201,
+  "filaIni": 522,
+  "filaFin": 553
+ },
+ {
+  "id": "F.3",
+  "titulo": "Cronograma de metas físicas esperadas",
+  "padre": "F",
+  "archivo": "instructivo/F.3.md",
+  "caracteres": 122,
+  "filaIni": 554,
+  "filaFin": 570
+ },
+ {
+  "id": "F.4",
+  "titulo": "Costo de mantenimiento",
+  "padre": "F",
+  "archivo": "instructivo/F.4.md",
+  "caracteres": 132,
+  "filaIni": 571,
+  "filaFin": 594
+ },
+ {
+  "id": "F.5",
+  "titulo": "Modalidad de ejecución prevista",
+  "padre": "F",
+  "archivo": "instructivo/F.5.md",
+  "caracteres": 105,
+  "filaIni": 595,
+  "filaFin": 602
+ },
+ {
+  "id": "F.6",
+  "titulo": "Fuente de financiamiento",
+  "padre": "F",
+  "archivo": "instructivo/F.6.md",
+  "caracteres": 167,
+  "filaIni": 603,
+  "filaFin": 611
+ },
+ {
+  "id": "G",
+  "titulo": "Registro simplificado (inversión menor o igual a 75 UIT)",
+  "padre": null,
+  "archivo": "instructivo/G.md",
+  "caracteres": 286,
+  "filaIni": 612,
+  "filaFin": 672
+ },
+ {
+  "id": "G.1",
+  "titulo": "Nombre de la inversión",
+  "padre": "G",
+  "archivo": "instructivo/G.1.md",
+  "caracteres": 55,
+  "filaIni": 615,
+  "filaFin": 616
+ },
+ {
+  "id": "G.2",
+  "titulo": "Registro simplificado",
+  "padre": "G",
+  "archivo": "instructivo/G.2.md",
+  "caracteres": 202,
+  "filaIni": 617,
+  "filaFin": 636
+ },
+ {
+  "id": "G.3",
+  "titulo": "Costo de mantenimiento",
+  "padre": "G",
+  "archivo": "instructivo/G.3.md",
+  "caracteres": 67,
+  "filaIni": 637,
+  "filaFin": 654
+ },
+ {
+  "id": "G.4",
+  "titulo": "Modalidad de ejecución prevista",
+  "padre": "G",
+  "archivo": "instructivo/G.4.md",
+  "caracteres": 69,
+  "filaIni": 655,
+  "filaFin": 662
+ },
+ {
+  "id": "G.5",
+  "titulo": "Fuente de financiamiento",
+  "padre": "G",
+  "archivo": "instructivo/G.5.md",
+  "caracteres": 66,
+  "filaIni": 663,
+  "filaFin": 672
+ }
+]

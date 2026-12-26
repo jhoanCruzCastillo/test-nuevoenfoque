@@ -1039,3 +1039,29 @@ Huaraz se llenó también desde la web: 1355 campos escritos y verificados en 98
 errores ni avisos. Entre vueltas Haiku varía un poco: revisar los conflictos y los faltantes.
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
 En la plataforma: migración `2026-12-25-000121` (código `6B-D1`, nace archivada).
+
+## Plantilla nueva: Formato N° 07-C, registro de IOARR, `ioarr-7c` (2026-12-25, afinada con Claude; con OpenAI falta probarla)
+Inversiones de optimización, ampliación marginal, reposición y rehabilitación, de cualquier sector. Un activo de más de 75 UIT
+(S/ 412 500 con la UIT 2026) va en el registro completo (D, E y F); los de 75 UIT o menos, en el simplificado (G); la inversión masiva,
+siempre en el completo. Formato y Lineamientos en `conocimiento/fuentes/mef/`; guía de mercados en `fuentes/produce/`.
+1 332 campos, 39 numerales, 89 reglas de revisión.
+**Por comprobar**: la web del MEF bloquea la descarga automática (no se comprobó que el Excel sea idéntico al publicado hoy) y los
+Lineamientos usados son los de junio de 2020: el sitio anuncia cambios de junio de 2025. Cada año cambia la UIT: actualizar los montos
+de 75 y 750 UIT en `plantilla.json` (`porMonto.tope`, reglas y notas) y en las indicaciones.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA**: `probar_formulas.py` (cada error a propósito hace saltar su regla), `generar_casos.py`, `verificar_casos.py`. Nueve casos:
+tarma, abancay, loreto (masiva, 16 escuelas), ayabaca (solo simplificado), ilo (terreno e interferencias), chota, salaverry (equipo mayor),
+chincha y juliaca (control: se llenó cuando el resto ya estaba afinado).
+**Motor** (solo si la plantilla lo pide; las 50 fichas guardadas de otras plantillas proponen lo mismo):
+- `porMonto.mjs` (nuevo, `llenado.porMonto`): los documentos traen todos los activos juntos y cada archivo no conoce los costos de los otros.
+  Se juntan en el registro completo, se ordenan por su nombre y al final cada uno pasa al suyo según su costo, con sus cronogramas y su
+  mantenimiento. También quita las partes de un tipo de IOARR que no hay. Con la ficha ya escrita se ordena sobre los dos registros juntos.
+- `porCuadro.mjs`: `hastaNumero` (años de más) y `conNombre[].porCita` (un monto anual sin decir de qué activo es).
+- Generales: columnas que el PDF juntó («Mes 6 Mes 7»), errata que nombra el mes, segunda hoja de una lista escaneada, frase cortada en
+  la cita y la misma frase escrita para dos activos.
+**Con Claude** (US$ 0,80 de un tope de 5). Con el motor final, los nueve casos al 100 % (1 295 celdas) y sin valores falsos; juliaca salió
+163/163 a la primera. Chincha dio 89 % en su primera lectura y sirvió para corregir tres fallas. Tarma y chincha se llenaron también desde
+la web: 152 y 202 campos escritos y verificados en 12 y 15 s, fórmulas iguales a las de los documentos. La revisión solo pide marcar si hay
+decreto supremo, que esos documentos no dicen. Entre vueltas Haiku varía un poco: revisar los conflictos y los faltantes.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
+En la plataforma: migración `2026-12-25-000122` (código `7C-D1`, nace archivada).

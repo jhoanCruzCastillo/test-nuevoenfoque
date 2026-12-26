@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Loreto: reposición masiva de cocinas y purificadores en instituciones educativas
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_loreto.py.
+
+Qué prueba: inversión masiva (los activos van en el registro completo aunque cuesten menos de 75 UIT), lista de 16 escuelas en dos hojas escaneadas (la segunda sigue la numeración de la primera), C.1 vacío porque las unidades productoras van en E.5, E.3 vacío.
+Sin dato: decreto supremo, control concurrente, registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-loreto

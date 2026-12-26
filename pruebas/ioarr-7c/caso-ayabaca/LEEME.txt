@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Ayabaca: reposición de equipos y reparación menor en un puesto de salud (solo registro simplificado)
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_ayabaca.py.
+
+Qué prueba: solo el registro simplificado (D, E y F vacíos aunque el informe comente el estado de los activos), marco de un decreto supremo de emergencia, dos tipos de IOARR, costos pequeños.
+Sin dato: todo el registro completo, control concurrente.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-ayabaca

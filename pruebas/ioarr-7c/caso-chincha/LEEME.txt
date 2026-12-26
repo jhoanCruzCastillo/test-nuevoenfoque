@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Chincha: techo, muro perimétrico y cámaras frigoríficas de un mercado de abastos
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_chincha.py.
+
+Qué prueba: tres tipos de IOARR y cinco activos desordenados en los dos registros, con 14 meses de cronograma, ocho años de mantenimiento y una organización privada que lo paga.
+Sin dato: código de la unidad productora, decreto supremo, control concurrente, liquidación del registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-chincha

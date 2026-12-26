@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Ilo: adquisición anticipada de terreno y liberación de interferencias para un terminal terrestre
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_ilo.py.
+
+Qué prueba: adquisición anticipada de terrenos y liberación de interferencias para un proyecto futuro (dos códigos y dos nombres que se pueden confundir), un activo sin nombre porque la liberación de interferencias no lo lleva, sin mantenimiento.
+Sin dato: código de la unidad productora, responsable del mantenimiento, costo de mantenimiento, registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-ilo

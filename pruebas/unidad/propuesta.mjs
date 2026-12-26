@@ -1785,5 +1785,73 @@ log('\nfilas por nombre (ficha de riego)');
   igual('sin la negación no es la misma opción', v('BREC!B39', 'El CIAI existe, sin embargo, dadas las condiciones de la infraestructura se puede optimizar la oferta actual').ok, false);
 }
 
+{
+  log('dos registros según el monto (Formato N° 07-C)');
+  const { juntarRegistros, repartirPorMonto, totalDeSuRegistro } = await import('../../backend/llenado/porMonto.mjs');
+  const { hastaElNumero } = await import('../../backend/llenado/porCuadro.mjs');
+  const { cuadrosPorPeriodos } = await import('../../backend/llenado/agrupar.mjs');
+  const { erratasSinUbicar } = await import('../../backend/llenado/renglones.mjs');
+  const io = await esquemaListo(registro.get('ioarr-7c'));
+  const ebr = await esquemaListo(registro.get('fte-ebr'));
+  const d = (o) => Object.entries(o).map(([campo, valor]) => ({ campo, valor, cita: String(valor) }));
+  const en = (m, id) => Object.fromEntries((m.get(id) ?? []).map((x) => [x.campo, x.valor]));
+  const costos = d({ C502: 'Rehabilitación', E502: 'Aulas', I502: 900000, C503: 'Reposición', E503: 'Proyectores', I503: 60000, C504: 'Reposición', E504: 'Carpetas', I504: 500000, I514: 20000, G577: 5 });
+  const meses = d({ E532: 900000, F533: 60000, G534: 500000, F559: 12 });
+  const porArchivo = new Map([['c', costos], ['m', meses]]);
+  const r = repartirPorMonto(io, porArchivo);
+  igual('el activo de 75 UIT o menos pasa al registro simplificado', [en(r, 'c').E621, en(r, 'c').I621], ['Proyectores', 60000]);
+  igual('los que quedan suben una fila', [en(r, 'c').E502, en(r, 'c').E503, en(r, 'c').E504], ['Aulas', 'Carpetas', undefined]);
+  igual('el cronograma va con su activo', en(r, 'm'), { E532: 900000, K621: 60000, G533: 500000 });
+  igual('con los dos registros, los otros costos se quedan', en(r, 'c').I514, 20000);
+  igual('el número de años vale para los dos', [en(r, 'c').G577, en(r, 'c').G641], [5, 5]);
+  const solo = repartirPorMonto(io, new Map([['c', d({ E502: 'Camillas', I502: 11200, I514: 8400, E524: 'abril de 2027' })]]));
+  igual('sin activos mayores, los otros costos pasan al simplificado y sobran las fechas del completo', en(solo, 'c'), { E621: 'Camillas', I621: 11200, I629: 8400 });
+  const masiva = d({ E502: 'Cocina', I502: 30000, D460: 'I.E. 1', D461: 'I.E. 2' });
+  igual('en una inversión masiva todos van en el registro completo', repartirPorMonto(io, new Map([['c', masiva]])).size, 0);
+  const juntos = juntarRegistros(io, new Map([['c', d({ E502: 'Aulas', E621: 'Proyectores', J621: 100, E622: 'aulas' })]]));
+  const reponer = d({ C336: 'Proyectores', E336: 'De 4 000 lúmenes', C337: 'Carpetas', E337: 'Talla 5' });
+  igual('en la lista de reposición sale el activo del simplificado y el otro sube', en(repartirPorMonto(io, new Map([['c', costos], ['r', reponer]])), 'r'), { C336: 'Carpetas', E336: 'Talla 5' });
+  const anual = [{ campo: 'E581', valor: 21700, cita: 'Costo anual de mantenimiento, después de rehabilitar | S/ 21 700' }];
+  const cuadro = [{ campo: 'E581', valor: 3200, cita: 'Balanzas electrónicas | 3 200' }, { campo: 'E582', valor: 21700, cita: 'Cobertura de la nave | 21 700' }];
+  igual('un monto anual sin decir de qué activo no compite con el cuadro', sinSuNombre(io, new Map([['a', [...d({ E502: 'Balanzas electrónicas', E503: 'Cobertura de la nave' }), ...cuadro]], ['b', anual]])).get('b'), []);
+  const partida = 'La infraestructura está inscrita en la partida registral N° 40027715 de la Oficina Registral de Chincha';
+  const deDos = ['H124', 'H152'].map((campo) => ({ campo, valor: '40027715', cita: partida }));
+  igual('la misma frase escrita para dos activos: los dos', lineaEnDosFilas(io, deDos, `Cobertura. ${partida}.\nMuro. ${partida}.`).size, 0);
+  igual('también si la lista lo nombra a medias', en(repartirPorMonto(io, new Map([['c', d({ E502: 'Aulas', I502: 900000, E503: 'Balanzas electrónicas', I503: 60000 })], ['r', d({ C336: 'Balanzas' })]])), 'r'), {});
+  const { fichaJunta } = await import('../../backend/llenado/porMonto.mjs');
+  const vista = fichaJunta(io, new Map([[io.hoja, new Map(Object.entries({ E502: 'Aulas', E621: 'Proyectores', J621: 100, E645: 7 }))]])).get(io.hoja);
+  igual('lo escrito en los dos registros se ordena junto', [vista.get('E503'), vista.get('E533'), vista.get('E582'), vista.get('E621')], ['Proyectores', 100, 7, undefined]);
+  igual('todos juntos antes de ordenar; el repetido, una vez', en(juntos, 'c'), { E502: 'Aulas', E503: 'Proyectores', E533: 100 });
+  igual('ya escritos en la ficha: cada uno en su fila', en(repartirPorMonto(io, new Map([['c', d({ E502: 'Proyectores', I502: 60000 })]]), new Map([[io.hoja, new Map([['E621', 'Laptops'], ['E622', 'Proyectores']])]])), 'c'), { E622: 'Proyectores', I622: 60000 });
+  {
+    const llena = new Map([[io.hoja, new Map(Object.entries({ ...en(r, 'c'), ...en(r, 'm'), C336: 'Carpetas' }))]]);
+    const c2 = d({ C502: 'Rehabilitación', E502: 'Aulas', I502: 900000, C503: 'Reposición', E503: 'Carpetas', I503: 500000, C504: 'Reposición', E504: 'Proyectores', I504: 60000 });
+    const otra = repartirPorMonto(io, new Map([['c', c2], ['r', d({ C336: 'Carpetas', C337: 'Proyectores', E337: 'De 4 000 lúmenes' })]]), llena);
+    igual('con la ficha ya llena, cada activo sigue en su registro', [en(otra, 'c').E621, en(otra, 'c').I621, en(otra, 'c').E503, en(otra, 'c').E504], ['Proyectores', 60000, 'Carpetas', undefined]);
+    igual('…y el del simplificado no vuelve a la lista de reposición', en(otra, 'r'), { C336: 'Carpetas' });
+  }
+  igual('la capacidad de la parte de otro tipo pasa a la suya', en(repartirPorMonto(io, new Map([['c', d({ C502: 'Ampliación marginal del servicio', E502: 'Pozo', I502: 900000 })], ['f', d({ H207: 58.9 })]])), 'f'), { H241: 58.9 });
+  const totales = new Map([['costo-total', [{ valor: 265200 }]]]);
+  totalDeSuRegistro(io, totales, [{ id: 'E621' }]);
+  igual('el total del documento es el del registro que tiene activos', [...totales.keys()], ['costo-simplificado']);
+  const deLosDos = new Map([['costo-total', [{ valor: 1 }]]]);
+  totalDeSuRegistro(io, deLosDos, [{ id: 'E621' }, { id: 'E502' }]);
+  igual('con activos en los dos registros no se cambia', [...deLosDos.keys()], ['costo-total']);
+  igual('sin la opción no hace nada', [juntarRegistros(ebr, porArchivo).size, repartirPorMonto(ebr, porArchivo).size], [0, 0]);
+  const anios = hastaElNumero(io, new Map([['a', d({ G577: 3 })], ['b', d({ E581: 9, F581: 9, G581: 9, H581: 9, I581: 9 })]]));
+  igual('los años que pasan del número que da otro archivo', Object.keys(en(anios, 'b')), ['E581', 'F581', 'G581']);
+  igual('el archivo que da el número no se toca', hastaElNumero(io, new Map([['a', d({ G577: 1, E581: 9, F581: 9 })]])).size, 0);
+  const pegado = cuadrosPorPeriodos(['Concepto | Mes 1 | Mes 2 Mes 3 | Mes 4', 'Supervisión | 100 | 8 360 8 360 | 50', 'Liquidación | | | 900'].join('\n'));
+  igual('dos columnas que el PDF juntó', pegado[0].filas.map((f) => f.montos), [[100, 8360, 8360, 50], [null, null, null, 900]]);
+  const otros = [{ campo: 'J532', valor: 230400, cita: 'Rehabilitación de aulas | 230 400 | 230 400' }, { campo: 'I532', valor: 230400, cita: 'Rehabilitación de aulas | 230 400 | 230 400' }];
+  igual('errata con el mes: la columna de ese mes', erratasSinUbicar(io, 'En la programación financiera, el mes 6 de la rehabilitación de aulas es 243 400 y no 230 400.', [], otros).map((x) => [x.campo, x.valor]), [['J532', 243400]]);
+  const escuela = (f, n, act) => d({ [`C${f}`]: `06012${n}`, [`D${f}`]: `I.E. ${['San Isidro', 'Victoria', 'Sapuena', 'Bagazán'][n]}`, [`F${f}`]: `61${n}400 E`, [`K${f}`]: act });
+  const lista = alinearNumeradas(io, new Map([['h1', [...escuela(460, 0, 'Cocina'), ...escuela(461, 1, 'Cocina y purificador'), ...d({ I460: 'San Isidro' })]], ['h2', [...escuela(460, 2, 'Cocina'), ...escuela(461, 3, 'Cocina')]]]));
+  igual('la segunda hoja de una lista sigue a la primera aunque repitan el activo', [en(lista, 'h2').D462, en(lista, 'h2').D463], ['I.E. Sapuena', 'I.E. Bagazán']);
+  const objetivo = 'El objetivo de la optimización es aumentar el número de usuarios atendidos y reducir';
+  const marcas = ['K193', 'K194', 'K195'].map((campo) => ({ campo, valor: 'X', cita: objetivo }));
+  igual('la cita cortada se completa: la frase nombra las tres marcas', lineaEnDosFilas(io, marcas, `${objetivo} los tiempos de producción y reducir los tiempos del usuario en colas y desplazamientos.`).size, 0);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

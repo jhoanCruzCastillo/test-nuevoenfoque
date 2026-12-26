@@ -17,7 +17,8 @@ import { VERSION_ESQUEMA } from './esquema.mjs';
 import { separarGemelos, sinMarcasDeMas } from './gemelos.mjs';
 import { cadaUnoEnSuLugar } from './lugares.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
-import { accionesEnSuGrupo, activosEnSuProceso, cronogramaPorNombre, sinDeducidos, enDosCeldas, filasConCifras, montosEnSuPeriodo, sinSuNombre, ubigeosPorNombre } from './porCuadro.mjs';
+import { accionesEnSuGrupo, activosEnSuProceso, cronogramaPorNombre, hastaElNumero, sinDeducidos, enDosCeldas, filasConCifras, montosEnSuPeriodo, sinSuNombre, ubigeosPorNombre } from './porCuadro.mjs';
+import { fichaJunta, juntarRegistros, repartirPorMonto, totalDeSuRegistro } from './porMonto.mjs';
 import { filasPorNombre } from './porNombre.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
 import { completarPorRotulo, completarRenglones, erratasDeMas, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
@@ -213,7 +214,9 @@ export function lineaEnDosFilas(esquema, datos, texto = null) {
   const enteras = new Map();
   const entera = (cita) => {
     const [ini, fin = ''] = String(cita).split(/\s*(?:…|\.\.\.)\s*/);
-    if (!texto || ini === String(cita) || ini.trim().length < 12) return cita;
+    // Una frase cortada sin puntos suspensivos («El objetivo es aumentar los usuarios atendidos y reducir») también.
+    const frase = ini === String(cita) && ini.trim().length >= 40 && !/[|\t]|[.:;]\s*$/.test(ini);
+    if (!texto || (ini === String(cita) && !frase) || ini.trim().length < 12) return cita;
     if (!enteras.has(cita)) {
       const en = String(texto).split(/\r?\n/).filter((l) => clave(l).startsWith(clave(ini)) && clave(l).includes(clave(fin).replace(/^[\s:.,]+/, '')));
       enteras.set(cita, en.length === 1 ? en[0] : cita);
@@ -233,9 +236,16 @@ export function lineaEnDosFilas(esquema, datos, texto = null) {
     filas.get(c.fila).indices.push(i);
   });
   const fuera = new Set();
+  let textoPlano = null;
   for (const [k, filas] of grupos) {
     if (filas.size < 2) continue;
     const cita = ` ${k.split('|').slice(3).join('|')} `;
+    // La misma frase escrita una vez por fila («…inscrita en la partida registral N° 40027715…» en dos activos): cada una es suya.
+    if (texto && [...filas.values()].every(({ indices }) => indices.every((i) => !/[|\t]/.test(datos[i].cita)))) {
+      const frase = plano(datos[[...filas.values()][0].indices[0]].cita);
+      textoPlano ??= plano(texto);
+      if (frase.length >= 30 && textoPlano.split(frase).length - 1 >= filas.size) continue;
+    }
     const rotulos = [...filas.values()].map((f) => ({ ...f, p: palabras(`${f.campo.fila_texto ?? ''} ${f.campo.etiqueta ?? ''}`) }));
     const distintas = (conjunto) =>
       rotulos.map((r) => {
@@ -1108,10 +1118,12 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres, y los cuadros cuyos nombres están
   // en otra parte de la ficha (los rendimientos de cada cultivo), las de esos nombres. Las acciones de un archivo que no
   // nombra los componentes van a su componente y los cronogramas se leen por el nombre de la acción (porCuadro.mjs).
+  // En un formato con dos registros según el monto, los activos se ordenan juntos y al final va cada uno al suyo (porMonto.mjs).
   const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
   const conTexto = (f) => (e, datos, escrito) => f(e, datos, new Map([...leidos].map(([k, x]) => [k, x.texto])), escrito);
-  for (const ordenar of [conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), ubigeosPorNombre]) {
-    const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales);
+  const escrita = fichaJunta(esquema, actuales);
+  for (const ordenar of [juntarRegistros, conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), hastaElNumero, ubigeosPorNombre, repartirPorMonto]) {
+    const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), ordenar === repartirPorMonto ? actuales : escrita);
     for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
     for (const x of cambios.avisos ?? [])
       avisos.push(`${nombreDe(x.archivo)} nombra «${x.nombre}» para el numeral ${x.seccion}, que no está en la lista de ${nombreDe(x.lista)}: no se propone; agrégalo si corresponde.`);
@@ -1599,6 +1611,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     .filter((b) => esquema.tieneBloque(b) && !conDatos.has(b))
     .map((b) => ({ id: b, titulo: esquema.titulos.get(b) ?? '', ...lugarDeBloque(esquema, b) }));
 
+  totalDeSuRegistro(esquema, porControl, campos, actuales);
   const cuadres = cuadrar(esquema, porControl, actuales, campos);
 
   // Títulos de los grupos de los anexos (los de la hoja principal salen de la guía).

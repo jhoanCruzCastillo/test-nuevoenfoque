@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Abancay: optimización del servicio de emergencia de un hospital
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_abancay.py.
+
+Qué prueba: optimización con incremento de capacidad de 15 %, brecha de calidad y de cobertura, sin inscripción registral, un activo que en el nombre va junto con otro, un conflicto de costo con una foto, mantenimiento por diez años.
+Sin dato: código único, decreto supremo, control concurrente; todo el registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-abancay

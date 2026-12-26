@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Juliaca: ampliación marginal del tratamiento de aguas residuales y reposición de equipos de bombeo
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_juliaca.py.
+
+Qué prueba: CASO DE CONTROL. Ampliación marginal del servicio (con población, no conexiones) y reposición, con los dos registros, brecha de calidad y de cobertura, saneamiento físico legal en trámite y siete años de mantenimiento.
+Sin dato: decreto supremo, control concurrente, organización privada, supervisión del registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-juliaca

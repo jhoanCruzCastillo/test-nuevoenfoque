@@ -225,7 +225,13 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
         if (!mismas.length) {
           // La lista con nombres distintos en esa columna («Equipamiento del pozo P-3» en la tecnología) pero el mismo
           // activo en la misma fila: es la misma fila.
-          const ahi = t.libre ? null : orden.find((o) => o.k === f.k && !usadas.has(o));
+          // No si las demás columnas la contradicen: dos escuelas con el mismo «Cocina» no son la misma.
+          const otra = (o) => {
+            const comunes = [...f.valores].filter(([col, v]) => col !== colNombre && !vacia(v) && !vacia(o.valores.get(col)));
+            const iguala = comunes.filter(([col, v]) => iguales(v, o.valores.get(col))).length;
+            return comunes.length - iguala >= 2 && comunes.length - iguala > iguala;
+          };
+          const ahi = t.libre ? null : orden.find((o) => o.k === f.k && !usadas.has(o) && !otra(o));
           if (ahi && [...f.valores].some(([col, v]) => conLetras(v) && ahi.valores.has(col) && clave(v) === clave(ahi.valores.get(col)))) {
             usadas.add(ahi);
             continue;

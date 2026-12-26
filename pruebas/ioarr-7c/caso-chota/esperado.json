@@ -1,0 +1,431 @@
+{
+ "plantilla": "ioarr-7c",
+ "caso": "Chota: ampliación marginal del servicio de agua potable y muro de contención de la planta",
+ "celdas": {
+  "C8": {
+   "~": "Instalación de conexiones domiciliarias de"
+  },
+  "E19": {
+   "~": "Saneamiento"
+  },
+  "E21": {
+   "~": "Saneamiento"
+  },
+  "E23": {
+   "~": "Saneamiento urbano"
+  },
+  "E25": {
+   "~": "Vivienda, Construcción y Saneamiento"
+  },
+  "F29": {
+   "~": "Sistema de saneamiento urbano"
+  },
+  "G27": {
+   "~": "Servicio de agua potable"
+  },
+  "F37": {
+   "~": "Distrital:"
+  },
+  "G32": {
+   "~": "Porcentaje de sistemas de agua"
+  },
+  "I32": {
+   "~": "Sistema de agua"
+  },
+  "J32": 1,
+  "G34": {
+   "~": "Porcentaje de la población urbana"
+  },
+  "I34": {
+   "~": "Personas"
+  },
+  "J34": 1960,
+  "H45": "Gobierno Local",
+  "H46": {
+   "~": "Municipalidad Provincial de Chota"
+  },
+  "H47": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H48": {
+   "~": "Yovana Cieza Tarrillo"
+  },
+  "H51": "Gobierno Local",
+  "H52": {
+   "~": "Municipalidad Provincial de Chota"
+  },
+  "H53": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "H54": {
+   "~": "Wilder Benavides Saldaña"
+  },
+  "H57": "Gobierno Local",
+  "H58": {
+   "~": "Municipalidad Provincial de Chota"
+  },
+  "H59": {
+   "~": "Subgerencia de Obras Públicas"
+  },
+  "H60": {
+   "~": "Karina Vásquez Llatas"
+  },
+  "H63": {
+   "~": "300610 Municipalidad Provincial de"
+  },
+  "F73": {
+   "~": "Sistema de agua potable"
+  },
+  "C78": "Cajamarca",
+  "D78": "Chota",
+  "E78": "Chota",
+  "F78": "Chota",
+  "G78": [
+   {
+    "~": "759 210 E"
+   },
+   {
+    "~": "759210 E"
+   }
+  ],
+  "C79": "Cajamarca",
+  "D79": "Chota",
+  "E79": "Chota",
+  "F79": "Cuyumalca",
+  "G79": [
+   {
+    "~": "757 645 E"
+   },
+   {
+    "~": "757645 E"
+   }
+  ],
+  "F120": {
+   "~": "agua potable"
+  },
+  "D124": "X",
+  "H124": {
+   "~": "02241876"
+  },
+  "L124": {
+   "~": "Chota"
+  },
+  "D130": "X",
+  "H130": {
+   "~": "MPCH-SAP-01"
+  },
+  "F134": {
+   "~": "Muro"
+  },
+  "D140": "X",
+  "H140": {
+   "~": "Acta de Donación"
+  },
+  "D146": "X",
+  "C220": {
+   "~": "El sistema opera las 24"
+  },
+  "H226": 6120,
+  "H227": 490,
+  "H228": {
+   "~": "15.8 m3 por mes"
+  },
+  "H236": {
+   "~": "Litros por segundo"
+  },
+  "H239": 62,
+  "H243": 68.2,
+  "C253": {
+   "~": "El talud detrás de los"
+  },
+  "C260": {
+   "~": "Muro de concreto armado de"
+  },
+  "H168": {
+   "~": "Empresa Prestadora Marañón S.A."
+  },
+  "C502": "Ampliación marginal del servicio",
+  "D502": {
+   "~": "Instalación"
+  },
+  "E502": {
+   "~": "Conexiones domiciliarias de agua"
+  },
+  "F502": "Infraestructura",
+  "G502": "Conexión",
+  "H502": 490,
+  "I502": 735000,
+  "C503": "Ampliación marginal de la edificación u obra civil",
+  "D503": {
+   "~": "Construcción"
+  },
+  "E503": {
+   "~": "Muro de contención de"
+  },
+  "F503": "Infraestructura",
+  "G503": "m",
+  "H503": 84,
+  "I503": 546000,
+  "J502": "01/06/2027",
+  "K502": "29/10/2027",
+  "J503": "01/07/2027",
+  "K503": "30/11/2027",
+  "I514": 57600,
+  "I515": 64050,
+  "I516": 19200,
+  "E524": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E528": 12,
+  "I532": 147000,
+  "J532": 147000,
+  "K532": 147000,
+  "L532": 147000,
+  "M532": 147000,
+  "J533": 109200,
+  "K533": 109200,
+  "L533": 109200,
+  "M533": 109200,
+  "N533": 109200,
+  "F546": 19200,
+  "G546": 19200,
+  "H546": 19200,
+  "I547": 10675,
+  "J547": 10675,
+  "K547": 10675,
+  "L547": 10675,
+  "M547": 10675,
+  "N547": 10675,
+  "O548": 9600,
+  "P548": 9600,
+  "J558": 98,
+  "K558": 98,
+  "L558": 98,
+  "M558": 98,
+  "N558": 98,
+  "K559": 16.8,
+  "L559": 16.8,
+  "M559": 16.8,
+  "N559": 16.8,
+  "O559": 16.8,
+  "G573": [
+   "febrero de 2028",
+   {
+    "~": "febrero de 2028"
+   },
+   {
+    "~": "02/2028"
+   },
+   {
+    "~": "febrero 2028"
+   }
+  ],
+  "G577": 10,
+  "E581": 18200,
+  "F581": 18600,
+  "G581": 19000,
+  "H581": 19400,
+  "I581": 19800,
+  "J581": 20200,
+  "K581": 20600,
+  "L581": 21000,
+  "M581": 21400,
+  "N581": 21800,
+  "G582": 4200,
+  "J582": 4200,
+  "M582": 4200,
+  "F601": "X",
+  "F610": "X"
+ },
+ "conflictos": {
+  "H241": [
+   60.5,
+   58.9
+  ]
+ },
+ "vacias": [
+  "E10",
+  "E15",
+  "I15",
+  "G33",
+  "I33",
+  "J33",
+  "G35",
+  "I35",
+  "J35",
+  "F69",
+  "C80",
+  "D80",
+  "E80",
+  "F80",
+  "G80",
+  "C81",
+  "D81",
+  "E81",
+  "F81",
+  "G81",
+  "D126",
+  "H126",
+  "D132",
+  "D138",
+  "H138",
+  "L138",
+  "D144",
+  "H144",
+  "F148",
+  "D158",
+  "D152",
+  "H231",
+  "H232",
+  "H166",
+  "C504",
+  "D504",
+  "E504",
+  "F504",
+  "G504",
+  "H504",
+  "I504",
+  "C505",
+  "D505",
+  "E505",
+  "F505",
+  "G505",
+  "H505",
+  "I505",
+  "C621",
+  "D621",
+  "E621",
+  "F621",
+  "G621",
+  "H621",
+  "I621",
+  "C622",
+  "D622",
+  "E622",
+  "F622",
+  "G622",
+  "H622",
+  "I622",
+  "I629",
+  "I630",
+  "I631",
+  "I519",
+  "I634",
+  "E532",
+  "F532",
+  "G532",
+  "H532",
+  "N532",
+  "O532",
+  "P532",
+  "E533",
+  "F533",
+  "G533",
+  "H533",
+  "I533",
+  "O533",
+  "P533",
+  "E546",
+  "I546",
+  "J546",
+  "K546",
+  "L546",
+  "M546",
+  "N546",
+  "O546",
+  "P546",
+  "E547",
+  "F547",
+  "G547",
+  "H547",
+  "O547",
+  "P547",
+  "E548",
+  "F548",
+  "G548",
+  "H548",
+  "I548",
+  "J548",
+  "K548",
+  "L548",
+  "M548",
+  "N548",
+  "F558",
+  "G558",
+  "H558",
+  "I558",
+  "O558",
+  "P558",
+  "Q558",
+  "F559",
+  "G559",
+  "H559",
+  "I559",
+  "J559",
+  "P559",
+  "Q559",
+  "E582",
+  "F582",
+  "H582",
+  "I582",
+  "K582",
+  "L582",
+  "N582",
+  "F598",
+  "F599",
+  "F600",
+  "F606",
+  "F607",
+  "F608",
+  "F609",
+  "F658",
+  "F659",
+  "F660",
+  "F661",
+  "F666",
+  "F667",
+  "F668",
+  "F669",
+  "F670",
+  "C177",
+  "H205",
+  "K271",
+  "E281",
+  "C328",
+  "G357",
+  "C373",
+  "G390",
+  "H397",
+  "C401",
+  "H422",
+  "C435",
+  "E452",
+  "F306",
+  "C311",
+  "C336",
+  "C445",
+  "D460"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 1421850
+ },
+ "final": {
+  "H245": 0.1,
+  "I517": 1421850,
+  "C92": "Sí",
+  "C93": "Sí"
+ },
+ "hojas": {
+  "(principal)": "Formato 07-C IOARR"
+ }
+}

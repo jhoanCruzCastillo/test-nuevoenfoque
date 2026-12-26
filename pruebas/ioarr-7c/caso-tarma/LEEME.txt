@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+Caso: Tarma: rehabilitación de aulas y reposición de mobiliario y equipos en una institución educativa
+Plantilla: ioarr-7c. Lo genera generar_casos.py con los datos de caso_tarma.py.
+
+Qué prueba: dos tipos de IOARR y los dos registros en un mismo formato (el cuadro de costos trae los cuatro activos juntos y desordenados), un conflicto (vida útil), fe de erratas, modalidades distintas por registro, código modular distinto del código único.
+Sin dato: decreto supremo, control concurrente, organización privada, supervisión del registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7c/caso-tarma

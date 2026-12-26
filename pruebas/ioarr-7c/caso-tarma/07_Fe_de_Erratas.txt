@@ -1,0 +1,7 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-C (no es un documento oficial)
+
+En la estructura preliminar de costos, el costo de inversión de la reparación de las aulas del pabellón B no es S/ 921 600 sino S/ 934 600.
+
+En la programación financiera, el mes 6 de las aulas del pabellón B no es S/ 230 400 sino S/ 243 400. Los demás datos no cambian.

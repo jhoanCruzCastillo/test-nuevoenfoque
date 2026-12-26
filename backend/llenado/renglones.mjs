@@ -375,6 +375,9 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     const otras = alReves ? cifras(junto[1]).filter((x) => x >= 100) : [];
     if (campos.size > 1 && otras.length)
       for (const [id, x] of [...campos]) if (!otras.every((n) => x.cita.replace(/\D/g, '').includes(String(n).replace(/\D/g, '')))) campos.delete(id);
+    // …o el del periodo que nombra («en la programación financiera, el mes 6 de las aulas no es…»).
+    const per = junto && /\b(a[ñn]o|mes|bimestre|trimestre|cuatrimestre|semestre|periodo)\s+(\d{1,2})\b/i.exec(junto[1]);
+    if (campos.size > 1 && per) for (const [id, x] of [...campos]) if (clave(x.c.columna ?? '') !== clave(`${per[1]} ${per[2]}`)) campos.delete(id);
     if (campos.size !== 1) return;
     const [{ c }] = campos.values();
     if (ya.has(c.id)) return;

@@ -47,6 +47,10 @@ for (const plantilla of registro.plantillas.values()) {
   // Dos numerales distintos del mismo bloque de la hoja principal (el caso real: se busca 4.3 y la IA lee 4.1).
   const principales = [...esquema.porId.values()].filter((c) => c.celda && !c.virtual && (c.hoja ?? esquema.hoja) === esquema.hoja);
   const bloque = [...esquema.bloques.keys()].find((b) => new Set(principales.filter((c) => esquema.bloqueDe(c.id) === b).map((c) => c.seccion)).size >= 2);
+  if (bloque === undefined) {
+    log('  --  cada numeral se pide en su propio bloque: no hay otro con quien confundirlo');
+    continue;
+  }
   const delBloque = principales.filter((c) => esquema.bloqueDe(c.id) === bloque);
   const a = delBloque[0];
   const b = delBloque.find((c) => c.seccion !== a.seccion && !c.seccion.startsWith(`${a.seccion}.`) && !a.seccion.startsWith(`${c.seccion}.`));
