@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE DEFENSAS RIBEREÑAS (no es un documento oficial)
+
+Caso: Defensa ribereña de Huayllafara – Lamay (creación rural, dos alternativas)
+Plantilla: fte-defensa-riberena. Lo genera generar_casos.py con los datos de caso_lamay.py.
+
+Qué prueba: creación rural con solo tres documentos, dos alternativas, rendimientos en toneladas (la ficha pide kg), administración directa sin utilidad ni IGV, aporte de beneficiarios y financiamiento por donación.
+Sin dato: defensa previa (sección 3), otros involucrados, oferta sin proyecto, mantenimiento sin proyecto y otros costos evitados.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-defensa-riberena/caso-lamay

@@ -2,7 +2,7 @@
 // documento y si los documentos dicen que hay una sola. Sirve para cualquier ficha: se lee de los títulos de
 // los numerales y de los rótulos («… · alternativa 2», «METAS FISICAS (Alternativa 2)»), no de celdas fijas.
 
-import { clave } from './valores.mjs';
+import { aNumero, clave } from './valores.mjs';
 
 // «alternativa 2», «alternativa N° 2», «alt. 2», «segunda alternativa» (no «alternativas», ni «Básica
 // Alternativa 275»: el número es de una sola cifra).
@@ -114,27 +114,7 @@ const nombraDos = (t) => {
  * de todas («7. Impactos ambientales (iguales para las dos alternativas)»); null si no se sabe.
  */
 export function alternativaDeLinea(texto, cita) {
-  const c = plano(cita).replace(/…$/, '').trim();
-  if (!texto || c.length < 10) return null;
-  const lineas = String(texto).split(/\r?\n/);
-  const de = (i) => {
-    const propia = alternativaDeTexto(lineas[i]);
-    if (propia) return propia;
-    if (COMUN.test(clave(lineas[i]))) return 'comun';
-    for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
-      const l = lineas[j].trim();
-      // Título numerado («8. Alternativa 2») o un subtítulo sin número que nombra una alternativa («Metas físicas de
-      // la alternativa 2»): corto, sin celdas y sin punto final (no es una oración del texto).
-      const subtitulo = l.length <= 80 && !/[\t|]/.test(l) && !/[.;:,]$/.test(l) && alternativaDeTexto(l);
-      // Una fila de cuadro («4<tab>Adquisición<tab>…») no es un título aunque empiece por un número.
-      // Un título numerado puede ser largo («4. Costos de inversión … – Alternativa 1: módulos con riego …»).
-      if (!l || l.length > 200 || l.includes('\t') || !(TITULO.test(l) || subtitulo)) continue;
-      if (COMUN.test(clave(l))) return 'comun';
-      return alternativaDeTexto(l);
-    }
-    return null;
-  };
-  const todas = lineas.flatMap((l, i) => (plano(l).includes(c) ? [de(i)] : []));
+  const todas = alternativasDeLineas(texto, cita).map((x) => x.alt);
   if (!todas.length) return null;
   if (todas.includes('comun')) return 'comun';
   // La misma línea está en las dos alternativas («Plan de mantenimiento … 46 000» en los costos de la 1 y en los
@@ -142,6 +122,99 @@ export function alternativaDeLinea(texto, cita) {
   const nums = [...new Set(todas.filter((x) => typeof x === 'number'))];
   if (nums.length > 1) return null;
   return todas[0] ?? nums[0] ?? null;
+}
+
+/** Cada línea del documento que contiene la cita, con su alternativa: [{ linea, alt }] (alt: 1, 2…, 'comun' o null). */
+export function alternativasDeLineas(texto, cita) {
+  const c = plano(cita).replace(/…$/, '').trim();
+  if (!texto || c.length < 10) return [];
+  const lineas = String(texto).split(/\r?\n/);
+  const celdas = (l) => /[\t|]/.test(l ?? '');
+  const de = (i) => {
+    const propia = alternativaDeTexto(lineas[i]);
+    if (propia) return propia;
+    if (COMUN.test(clave(lineas[i]))) return 'comun';
+    for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
+      const l = lineas[j].trim();
+      // Otra hoja del libro: lo que dicen las de antes no vale para esta.
+      if (/^##\s/.test(l)) return COMUN.test(clave(l)) ? 'comun' : alternativaDeTexto(l);
+      // Título numerado («8. Alternativa 2») o un subtítulo sin número que nombra una alternativa («Metas físicas de
+      // la alternativa 2»): corto, sin celdas y sin punto final (no es una oración del texto).
+      const subtitulo = l.length <= 80 && !/[\t|]/.test(l) && !/[.;:,]$/.test(l) && (alternativaDeTexto(l) || COMUN.test(clave(l)));
+      // Una fila de cuadro («4<tab>Adquisición<tab>…») no es un título aunque empiece por un número.
+      // Un título numerado puede ser largo («4. Costos de inversión … – Alternativa 1: módulos con riego …»).
+      if (!l || l.length > 200 || l.includes('\t') || !(TITULO.test(l) || subtitulo)) continue;
+      // El rótulo de un cuadro («Actividades de la alternativa 2») no es el título de una oración que viene después de él.
+      if (!TITULO.test(l) && !celdas(lineas[i]) && celdas(lineas.slice(j + 1, i).find((x) => x.trim()))) continue;
+      if (COMUN.test(clave(l))) return 'comun';
+      return alternativaDeTexto(l);
+    }
+    return null;
+  };
+  return lineas.flatMap((l, i) => (plano(l).includes(c) ? [{ linea: l, alt: de(i) }] : []));
+}
+
+/**
+ * Filas idénticas en los cuadros de las dos alternativas («Plan de contingencia | | 100 %» en el cronograma de la 1 y en
+ * el de la 2): la IA a veces da la fila una sola vez y la otra alternativa queda sin ella. Se copia a su par vacío. La
+ * plantilla dice en `llenado.gemelas` qué cuadros son: [{ "de": "S11!J818:Q862", "a": "S11!J872:Q916" }] (el de la
+ * alternativa 1 y el de la 2, del mismo tamaño). El valor tiene que estar en una fila que el documento trae igual, celda
+ * por celda, bajo las dos.
+ * @param {Map<string, object[]>} porArchivo archivo → datos
+ * @param {Map<string, string|null>} textos archivo → texto
+ * @returns {Map<string, object[]>} solo los archivos que cambian
+ */
+export function filasEnLasDos(esquema, porArchivo, textos) {
+  const cambian = new Map();
+  if (!esquema.gemelas?.length) return cambian;
+  const columna = (l) => [...l].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+  const letras = (n) => (n > 0 ? letras(Math.floor((n - 1) / 26)) + String.fromCharCode(65 + ((n - 1) % 26)) : '');
+  const rango = (t) => {
+    const m = /^(?:([^!]+!))?([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(t);
+    return { cod: m[1] ?? '', c1: columna(m[2]), f1: +m[3], c2: columna(m[4]), f2: +m[5] };
+  };
+  const pares = new Map(); // campo → su par en la otra alternativa
+  const columnaDe = new Map(); // campo → cuadro, alternativa y columna
+  for (const [n, { de, a }] of esquema.gemelas.entries()) {
+    const [x, y] = [rango(de), rango(a)];
+    for (let f = x.f1; f <= x.f2; f++)
+      for (let c = x.c1; c <= x.c2; c++) {
+        const [p, q] = [`${x.cod}${letras(c)}${f}`, `${y.cod}${letras(c - x.c1 + y.c1)}${f - x.f1 + y.f1}`];
+        if (esquema.porId.has(p) && esquema.porId.has(q)) {
+          pares.set(p, q).set(q, p);
+          columnaDe.set(p, `${n}|1|${c - x.c1}`).set(q, `${n}|2|${c - x.c1}`);
+        }
+      }
+  }
+  const estaEn = (linea, valor) => {
+    if (typeof valor === 'number') {
+      const ns = (linea.match(/\d[\d.,\s]*\d|\d/g) ?? []).flatMap((t) => [aNumero(t.trim()), ...t.split(/\s+/).map(aNumero)]);
+      return ns.some((n) => n !== null && (Math.abs(n - valor) < 1e-6 || Math.abs(n - valor * 100) < 1e-6));
+    }
+    return String(valor ?? '').trim().length >= 3 && plano(linea).includes(plano(valor));
+  };
+  for (const [id, datos] of porArchivo) {
+    const texto = textos.get(id);
+    if (!texto) continue;
+    const llenos = new Set(datos.map((d) => d.campo));
+    const mas = [];
+    const lineas = new Map(datos.filter((d) => pares.has(d.campo) && d.cita).map((d) => [d, alternativasDeLineas(texto, d.cita).filter((x) => /[\t|]/.test(x.linea))]));
+    // La misma línea ya está en esa columna de la otra alternativa, en otra fila: ahí la acción tiene otro número.
+    const puestas = new Set([...lineas].flatMap(([d, ls]) => ls.map((x) => `${columnaDe.get(d.campo)}|${plano(x.linea)}`)));
+    for (const [d, ls] of lineas) {
+      const par = pares.get(d.campo);
+      if (llenos.has(par)) continue;
+      const suyas = ls.filter((x) => estaEn(x.linea, d.valor));
+      if (suyas.some((x) => puestas.has(`${columnaDe.get(par)}|${plano(x.linea)}`))) continue;
+      const de = (n) => new Set(suyas.filter((x) => x.alt === n).map((x) => plano(x.linea)));
+      const [una, dos] = [de(1), de(2)];
+      if (![...una].some((l) => dos.has(l))) continue;
+      llenos.add(par);
+      mas.push({ ...d, campo: par, nota: 'La misma fila está en el cuadro de cada alternativa.' });
+    }
+    if (mas.length) cambian.set(id, [...datos, ...mas]);
+  }
+  return cambian;
 }
 
 /**

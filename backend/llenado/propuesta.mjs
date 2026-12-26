@@ -19,8 +19,8 @@ import { cadaUnoEnSuLugar } from './lugares.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
 import { accionesEnSuGrupo, activosEnSuProceso, cronogramaPorNombre, hastaElNumero, sinDeducidos, enDosCeldas, filasConCifras, montosEnSuPeriodo, sinSuNombre, ubigeosPorNombre } from './porCuadro.mjs';
 import { fichaJunta, juntarRegistros, repartirPorMonto, totalDeSuRegistro } from './porMonto.mjs';
-import { filasPorNombre } from './porNombre.mjs';
-import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
+import { accionesSinRepetir, completarCronogramas, filasPorNombre } from './porNombre.mjs';
+import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, filasEnLasDos, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
 import { completarPorRotulo, completarRenglones, erratasConSuDato, erratasDeMas, erratasSinUbicar, listasDesdeArriba, numeroSiEs } from './renglones.mjs';
 import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, esRotulo, textoTrasRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
@@ -340,6 +340,8 @@ export function renglonRepetido(esquema, datos, texto) {
     if (!c || c.validacion?.tipo === 'lista' || !Number.isInteger(c.fila) || !Number.isInteger(c.col) || typeof d.valor !== 'string') return;
     const v = pl(d.valor);
     if (v.replace(/[^a-zñ]/g, '').length < 12) return;
+    // «Mismo trazo de la alternativa 1» es un dato de la 2, no el renglón de la 1 copiado.
+    if ((alternativaDe(esquema, c) ?? 1) > 1 && /\bmism[oa]s?\b[^.;|]*\balternativa (?:n[°º.]? ?)?1\b/i.test(d.cita ?? '')) return;
     const k = `${c.hoja}|${c.seccion}|${c.col}|${v}`;
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push({ i, fila: c.fila, v });
@@ -1126,7 +1128,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
   const conTexto = (f) => (e, datos, escrito) => f(e, datos, new Map([...leidos].map(([k, x]) => [k, x.texto])), escrito);
   const escrita = fichaJunta(esquema, actuales);
-  for (const ordenar of [juntarRegistros, conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), hastaElNumero, ubigeosPorNombre, (e, datos) => erratasConSuDato(datos, corregidos), repartirPorMonto]) {
+  for (const ordenar of [juntarRegistros, conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, accionesSinRepetir, conTexto(filasEnLasDos), filasPorNombre, conTexto(completarCronogramas), conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), hastaElNumero, ubigeosPorNombre, (e, datos) => erratasConSuDato(datos, corregidos), repartirPorMonto]) {
     const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), ordenar === repartirPorMonto ? actuales : escrita);
     for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
     for (const x of cambios.avisos ?? [])

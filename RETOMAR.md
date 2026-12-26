@@ -1110,10 +1110,55 @@ ejecutor), moquegua (hospital, 13 activos), camana (riego, tres localizaciones),
   6A, 6B, 7C y 7D siguen descartándola sin aviso; se puede activar igual en sus `plantilla.json`, probando antes.
 - Erratas: dos correcciones en una línea («… no es A sino B; por eso su monto en el mes 5 no es C sino D»); antes se perdía la primera.
 **Base**: el Excel oficial trae letra blanca en el código y las localizaciones de la unidad productora (lo escrito no se veía); `preparar_base.py`
-la quita. Se buscó lo mismo en las demás plantillas: solo en la agropecuaria (`fte-adp`), H584 y H658 de «COSTO TOTAL», sin corregir.
+la quita. Se buscó lo mismo en las demás plantillas: solo en la agropecuaria (`fte-adp`), H584 y H658 de «COSTO TOTAL»: son las celdas enlazadas a una
+casilla, no un dato (corregido el 2026-12-26, ver «Arreglos en riego y agropecuaria»).
 **Con Claude** (US$ 0,85 de un tope de 5). Con la versión final, los ocho casos al 100 % (849 celdas) y sin valores falsos. En su primera
 lectura los de control dieron 99 % (lambayeque: la errata de arriba) y 100 % (tarata). Lambayeque y moquegua se llenaron también desde la web:
 113 y 163 campos escritos y verificados, totales iguales a los de los documentos y revisión sin errores ni avisos. En lambayeque el análisis
 señala que el total del documento (4 742 100) no es el de la ficha (4 755 100): es correcto, la errata cambia un costo y no el total.
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas; las de otras seis plantillas no cambian); sin gasto.
 En la plataforma: migración `2026-12-26-000124` (código `7E-D1`, nace archivada).
+
+## Plantilla nueva: defensas ribereñas, `fte-defensa-riberena` (2026-12-26, afinada con Claude; con OpenAI falta probarla)
+FTE «Protección en riberas de río» v1.2 (Minagri): creación o recuperación del servicio, dos alternativas, hasta 20 unidades productoras en riesgo y
+costos evitados. 3696 campos, 82 numerales, 18 reglas del asistente. Fuentes en `conocimiento/fuentes/midagri/` (formato, instructivo y R.M.).
+**Normas**: R.M. 0115-2020-MINAGRI (reemplaza a la R.M. 436-2018), para los tres niveles de gobierno. El Clasificador vigente (Anexo 02,
+R.D. 0003-2022) pone la tipología 257 «Defensas ribereñas» y el indicador 384 en el sector **PCM**; el Excel trae de fábrica el sector Agricultura
+y el nombre antiguo del indicador. No se cambió el Excel: lo avisa el asistente.
+**Base**: `preparar_base.py` corrige errores del Excel oficial (todos en su lista FORMULAS, con el motivo); los principales: la numeración de las acciones excluyentes (PROBLEMA-OBJETIVO U y AD, filas 104
+a 133: en una alternativa sin acciones excluyentes, ninguna acción pasaba a metas ni a costos), INGRESOS CT F584 y F658, y EVALUACION SOCIAL H32. El de las excluyentes
+estaba también en `fte-riego` y `fte-adp`: corregido (sección siguiente). Los `#DIV/0!` de GESTIÓN vienen de fábrica, en filas ocultas.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA**: `probar_formulas.py`, `probar_lugares.py`, `generar_casos.py`, `verificar_casos.py` (en `pruebas/fte-defensa-riberena/`).
+Cuatro casos inventados: morropon (12 documentos, dos alternativas, agrícola), ambo (urbano, una alternativa, foto y escaneado), lamay (3 documentos,
+dos alternativas) y, de control, juanjui (recuperación). En una foto las frases largas se cortan por la derecha: van en tabla.
+**Motor** (en 135 fichas guardadas de las demás plantillas solo cambian el orden de un conflicto en una de riego y citas en cuatro del 6A):
+- `gemelas`: la fila idéntica en los cuadros de las dos alternativas se copia a su pareja vacía.
+- `sinRepetir`: una obra que ya es acción de la alternativa no va además como medida de reducción del riesgo.
+- `cronogramasDe`: la fila del cronograma que la IA se saltó se lee del cuadro del documento, por el nombre de la acción, solo si las demás filas
+  del cuadro coinciden con lo que ella dio.
+- `filasPorNombre`: junta la fila partida en dos; `notaDudosa`: ya no descarta por notas que solo hablan del orden de las filas.
+- `validar`: una columna de códigos de acción solo acepta códigos. «Ninguna» en las excluyentes contaba como acción y corría una fila las
+  metas, los costos y los cronogramas (vale también para riego y agropecuaria).
+**Con Claude** (US$ 4,01 de un tope de 5). Juanjui (control) dio 96 % en su primera lectura, antes de los ajustes. Con lo guardado de las últimas
+lecturas y la versión final: juanjui 474/474, lamay 472/472, ambo 412/412 y morropon 907/910, sin valores falsos. Las dos últimas lecturas desde cero
+destaparon tres fallos ya corregidos (el «Ninguna» de arriba, un costo de sostenibilidad tomado como costo evitado y una cantera repetida); tras
+corregirlos solo se releyeron los documentos afectados. Lo que falta en morropon: los porcentajes de una acción de la alternativa 2 en 12.02 (la IA
+a veces se salta una fila). Conflicto conocido en ambo: una cota dicha en una frase suelta no se lee.
+Lamay y morropon se llenaron desde la web: 565 y 931 campos escritos y verificados, sin errores en la revisión; el único aviso es el VAN social
+negativo, que en esos casos es cierto.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas; las de riego, 6B y 7C no cambian); sin gasto.
+En la plataforma: migración `2026-12-26-000125` (código `FTE-DEFENSA-RIBERENA-D1`, nace archivada).
+
+## Arreglos en riego y agropecuaria (2026-12-26, sin IA)
+**Riego** (`fte-riego`): en una alternativa sin acciones excluyentes, ninguna acción pasaba de 5.03 a las metas (8.06) ni a los costos (11.01).
+Corregido en `preparar_base.py` (`M_ORD`: PROBLEMA-OBJETIVO U y AD, filas 104 a 133). `anexos.json` y `campos.json` no cambian.
+**Agropecuaria** (`fte-adp`): la misma numeración (filas 99 a 128), pero ahí no afectaba a los costos: las metas de 8.06 se llenan a mano. Además:
+- El aporte de los beneficiarios (11.03) pasa de H584/H658 a **F584/F658**. H es la celda oculta de la casilla «¿El proyecto tiene aporte de los
+  beneficiarios?» (por eso su letra es blanca) y «Financiado con fondos públicos» resta F: el monto no se veía ni se restaba.
+- 354 celdas de la base guardaban textos del ejemplo oficial («Vivero comunal forestal»…), 339 de ellas con el valor repetido: el generador no
+  quitaba los `<v xml:space="preserve">`.
+**Alcance**: solo las fichas que se creen desde ahora; cada ficha guarda su copia de la base. En una agropecuaria ya creada, F584 está bloqueada.
+**Comprobaciones** (Collabora, sin IA): `pruebas/fte-riego/probar_acciones.py` y `pruebas/fte-adp/probar_formulas.py` (seis combinaciones de acciones
+en dos alternativas). Vicus, Zurite, Luricocha y Chontabamba llenados con y sin excluyentes: 0 celdas distintas (en Vicus, antes, 1 063).
+Falta: leer de nuevo con IA un caso agropecuario (cambió la celda del aporte y el rótulo de MARCO LOGICO H25 y K25) y llenarlo desde la web.

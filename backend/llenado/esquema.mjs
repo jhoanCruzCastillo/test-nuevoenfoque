@@ -10,6 +10,9 @@
 //
 // Opciones de la plantilla (plantilla.json → "llenado"):
 //   porLugar: cuadros que la ficha repite por centro poblado y las celdas con sus nombres (ver lugares.mjs)
+//   gemelas: el cuadro de la alternativa 1 y el de la 2, para las filas iguales en las dos (ver alternativas.mjs)
+//   cronogramasDe: cronogramas cuyas filas vacías se completan leyendo el cuadro del documento (ver porNombre.mjs)
+//   sinRepetir: cuadros donde no se repiten las acciones de otro (ver porNombre.mjs)
 //   filasDe: cuadros cuyas filas son los elementos de otro cuadro y las celdas con sus nombres (ver porNombre.mjs y porCuadro.mjs)
 //   cronogramas: cronogramas de filas con nombre fijo que se leen por ese nombre (ver porCuadro.mjs)
 //   porMonto: activos que van en un registro o en otro según su monto (ver porMonto.mjs)
@@ -108,6 +111,9 @@ export class Esquema {
     // Lo que la IA deduce y no se propone (porCuadro.mjs, sinDeducidos).
     this.fechas = op.fechas ?? [];
     this.soloSi = op.soloSi ?? [];
+    this.gemelas = op.gemelas ?? []; // los cuadros de la alternativa 1 y los de la 2 (alternativas.mjs)
+    this.cronogramasDe = op.cronogramasDe ?? []; // cronogramas cuyas filas se completan por el nombre de la acción (porNombre.mjs)
+    this.sinRepetir = op.sinRepetir ?? []; // cuadros donde no van las acciones de la alternativa (porNombre.mjs)
     this.deOtroCuadro = op.deOtroCuadro ?? [];
     this.conCifras = op.conCifras ?? [];
     this.enSuPeriodo = op.enSuPeriodo ?? [];

@@ -1,0 +1,840 @@
+{
+ "plantilla": "fte-defensa-riberena",
+ "caso": "Defensa ribereña urbana del río Huertas – Ambo (creación, una alternativa)",
+ "celdas": {
+  "R17": "GOBIERNO LOCAL",
+  "R19": {
+   "~": "Municipalidad Provincial de Ambo"
+  },
+  "R21": {
+   "~": "Unidad Formuladora de la Gerencia de Infraestructura"
+  },
+  "B44": "Creación",
+  "M58": 1,
+  "S2!C19": "Huánuco",
+  "S2!G19": "Ambo",
+  "S2!K19": "Ambo",
+  "S2!O19": "Ambo",
+  "S2!C27": "Huánuco",
+  "S2!G27": "Ambo",
+  "S2!K27": "Ambo",
+  "S2!O27": "Barrio Huertas",
+  "S2!C28": "Huánuco",
+  "S2!G28": "Ambo",
+  "S2!K28": "Ambo",
+  "S2!O28": "Asociación 16 de Noviembre",
+  "S2!G37": {
+   "~": "Mapa de"
+  },
+  "S2!B45": {
+   "~": "Aluvial gravoso"
+  },
+  "S2!E45": 184000,
+  "S2!H45": {
+   "~": "Terraza del río"
+  },
+  "S2!S45": {
+   "~": "Calicatas de"
+  },
+  "S2!B46": {
+   "~": "Relleno urbano"
+  },
+  "S2!E46": 52000,
+  "S2!H46": {
+   "~": "Desmonte compactado bajo"
+  },
+  "S2!S46": {
+   "~": "Calicatas de"
+  },
+  "S2!B51": 2064,
+  "S2!E51": 18.7,
+  "S2!I51": 62,
+  "S2!L51": 486,
+  "S2!P51": {
+   "~": "Senamhi, estación"
+  },
+  "S2!B54": {
+   "~": "Ambo está a 24"
+  },
+  "S2!B60": {
+   "~": "Agua potable"
+  },
+  "S2!H60": {
+   "~": "Red pública de"
+  },
+  "S2!B61": {
+   "~": "Limpieza pública"
+  },
+  "S2!H61": {
+   "~": "Recojo diario a"
+  },
+  "S2!P60": {
+   "~": "Agregados"
+  },
+  "S2!V60": {
+   "~": "Cantera Andabamba a"
+  },
+  "S2!P61": {
+   "~": "Concreto premezclado"
+  },
+  "S2!V61": {
+   "~": "Planta en Huánuco"
+  },
+  "S2!G82": "SI",
+  "S2!I82": {
+   "~": "Desborde de febrero"
+  },
+  "S2!Q82": "SI",
+  "S2!S82": {
+   "~": "Plan de prevención"
+  },
+  "S2!G83": "SI",
+  "S2!I83": {
+   "~": "Huaico de la"
+  },
+  "S2!Q83": "SI",
+  "S2!S83": {
+   "~": "Ingemmet identifica seis"
+  },
+  "S2!G84": "SI",
+  "S2!I84": {
+   "~": "Lluvia de 47"
+  },
+  "S2!Q84": "SI",
+  "S2!S84": {
+   "~": "Aviso anual del"
+  },
+  "S2!G85": "NO",
+  "S2!Q85": "NO",
+  "S2!G88": "SI",
+  "S2!I88": {
+   "~": "Sismo leve en"
+  },
+  "S2!Q88": "NO",
+  "S2!G93": "SI",
+  "S2!I93": {
+   "~": "Retroceso de 6"
+  },
+  "S2!Q93": "SI",
+  "S2!S93": {
+   "~": "Estudio de fluviomorfología"
+  },
+  "S2!G103": "SI",
+  "S2!J103": "Medio",
+  "S2!M103": "Muy Alto",
+  "S2!S103": {
+   "~": "Cenepred"
+  },
+  "S2!G104": "SI",
+  "S2!J104": "Medio",
+  "S2!M104": "Alto",
+  "S2!S104": {
+   "~": "Ingemmet"
+  },
+  "S2!G105": "SI",
+  "S2!J105": "Alto",
+  "S2!M105": "Alto",
+  "S2!S105": {
+   "~": "Senamhi"
+  },
+  "S2!G106": "NO",
+  "S2!G109": "SI",
+  "S2!J109": "Bajo",
+  "S2!M109": "Bajo",
+  "S2!S109": {
+   "~": "IGP"
+  },
+  "S2!G114": "SI",
+  "S2!J114": "Alto",
+  "S2!M114": "Medio",
+  "S2!S114": {
+   "~": "Municipalidad"
+  },
+  "S2!Q135": 3,
+  "IUP!D11": {
+   "~": "Mercado Municipal de Ambo"
+  },
+  "IUP!D13": 367215,
+  "IUP!D14": 8880342,
+  "IUP!D15": 2062.5,
+  "IUP!F13": 1994,
+  "IUP!F15": {
+   "~": "Municipalidad Provincial"
+  },
+  "IUP!I13": {
+   "~": "Mercado de dos"
+  },
+  "IUP!F16": {
+   "~": "S-0+180"
+  },
+  "IUP!J16": 2063.8,
+  "IUP!C19": {
+   "~": "Colinda con el"
+  },
+  "IUP!F19": {
+   "~": "Sótano y tableros"
+  },
+  "IUP!I19": {
+   "~": "Comité de comerciantes"
+  },
+  "IUP!L19": {
+   "~": "Inundación del primer"
+  },
+  "IUP!D29": "Alto",
+  "IUP!G29": "Alto",
+  "IUP!J29": "Medio",
+  "IUP!E30": "Existe Vulnerabilidad Alta",
+  "IUP!K30": "Existe Riesgo Alto",
+  "IUP!D51": {
+   "~": "Terminal terrestre"
+  },
+  "IUP!D53": 367301,
+  "IUP!D54": 8880455,
+  "IUP!F53": 2008,
+  "IUP!F55": {
+   "~": "Municipalidad Provincial"
+  },
+  "IUP!I53": {
+   "~": "Edificio de una"
+  },
+  "IUP!F56": {
+   "~": "S-0+320"
+  },
+  "IUP!J56": 2063.9,
+  "IUP!C59": {
+   "~": "Se ubica a"
+  },
+  "IUP!F59": {
+   "~": "Estructura metálica bien"
+  },
+  "IUP!I59": {
+   "~": "Cuenta con plan"
+  },
+  "IUP!L59": {
+   "~": "Paralización del servicio"
+  },
+  "IUP!D69": "Alto",
+  "IUP!G69": "Medio",
+  "IUP!J69": "Bajo",
+  "IUP!E70": "Existe Vulnerabilidad Media",
+  "IUP!K70": "Existe Riesgo Alto",
+  "IUP!D91": {
+   "~": "Colector de desagüe de la avenida Malecón"
+  },
+  "IUP!D93": 367190,
+  "IUP!D94": 8880298,
+  "IUP!D95": 2060.7,
+  "IUP!F93": 1987,
+  "IUP!F95": {
+   "~": "Seda Huánuco"
+  },
+  "IUP!I93": {
+   "~": "Tubería de concreto"
+  },
+  "IUP!F96": {
+   "~": "S-0+260"
+  },
+  "IUP!J96": 2063.6,
+  "IUP!C99": {
+   "~": "Enterrado al borde"
+  },
+  "IUP!F99": {
+   "~": "Tubería de casi"
+  },
+  "IUP!I99": {
+   "~": "La empresa repara"
+  },
+  "IUP!L99": {
+   "~": "Rotura y vertimiento"
+  },
+  "IUP!D109": "Alto",
+  "IUP!G109": "Alto",
+  "IUP!J109": "Medio",
+  "IUP!E110": "Existe Vulnerabilidad Alta",
+  "IUP!K110": "Existe Riesgo Alto",
+  "S4!B16": 3875,
+  "S4!E16": "Urbano",
+  "S4!K16": {
+   "~": "INEI, censo"
+  },
+  "S4!B30": "Municipaliad Provincial",
+  "S4!E30": "Cooperante",
+  "S4!H30": {
+   "~": "Gasta cada año"
+  },
+  "S4!K30": {
+   "~": "Construir un malecón"
+  },
+  "S4!N30": {
+   "~": "Financia y ejecuta"
+  },
+  "S4!B31": "Población Afectada",
+  "S4!E31": "Beneficiario",
+  "S4!H31": {
+   "~": "Temen perder sus"
+  },
+  "S4!K31": {
+   "~": "Vivir sin miedo"
+  },
+  "S4!N31": {
+   "~": "Forman el comité"
+  },
+  "S4!B32": [
+   "Sociedad Civil",
+   "Población Afectada"
+  ],
+  "S4!E32": "Oponente",
+  "S4!H32": {
+   "~": "Tendrán que salir"
+  },
+  "S4!K32": {
+   "~": "Reubicación en el"
+  },
+  "S4!N32": {
+   "~": "Aceptan mudarse por"
+  },
+  "S4!B33": "Autoridad Nacional del Agua - ANA",
+  "S4!E33": "Cooperante",
+  "S4!H33": {
+   "~": "La faja marginal"
+  },
+  "S4!K33": {
+   "~": "Recuperar la faja"
+  },
+  "S4!N33": {
+   "~": "Otorga la autorización"
+  },
+  "S5!B16": "Unidades Productoras en riesgo frente a inundaciones",
+  "S5!B22": "Desbordes del agua del río.",
+  "S5!F22": {
+   "~": "El cauce perdió"
+  },
+  "S5!J22": "Insuficiente estabilidad de taludes de las riberas de los cauces por procesos de erosión y socavación.",
+  "S5!B25": "Ineficiente gestión del servicio",
+  "S5!F25": {
+   "~": "No hay presupuesto"
+  },
+  "S5!J25": "Inadecuadas capacidades para la gestión del servicio",
+  "S5!J26": "En la gestión de los servicios públicos no se considera la ocurrencia de emergencias e interrupción de los servicios.",
+  "S5!B37": "Daños o destrucción de la infraestructura de las Unidades Productoras",
+  "S5!F37": {
+   "~": "El mercado cerró"
+  },
+  "S5!J37": "Interrupción del servicio de las Unidades Productoras",
+  "S5!N37": {
+   "~": "El terminal dejó"
+  },
+  "S5!B40": "Daños a otros bienes y servicios privados",
+  "S5!F40": {
+   "~": "84 viviendas inundadas"
+  },
+  "S5!J40": "Costos de rehabilitación de viviendas y otros bienes y servicios privados",
+  "S5!N40": {
+   "~": "S/ 12 400"
+  },
+  "S5!J41": "Costos en atenciones de salud por daños personales y/o presencia de Epidemias.",
+  "S5!N41": {
+   "~": "163 casos de"
+  },
+  "S5!G56": "Construcción",
+  "S5!I56": "Muro de protección",
+  "S5!G59": "Implementación",
+  "S5!I59": "Instrumentos de gestión del servicio de protección (capacidad organizacional)",
+  "S5!G60": "Implementación",
+  "S5!I60": "Plan de matenimiento preventivo y correctivo",
+  "S5!G62": "Implementación",
+  "S5!I62": "Instrumentos de gestión para la respuesta ante interrupción del servicio (capacidad organizacional)",
+  "S5!B104": {
+   "~": "Muro de concreto"
+  },
+  "S5!J104": [
+   "a 1.1",
+   "1.1"
+  ],
+  "S5!J105": [
+   "a 2.1",
+   "2.1"
+  ],
+  "S5!N104": [
+   "a 2.2",
+   "2.2"
+  ],
+  "S5!N105": [
+   "a 3.1",
+   "3.1"
+  ],
+  "S12!B18": "Costo evitado por recuperación (reconstrucción) de la Unidad Productora",
+  "S12!B19": "Costo evitado por atención de la emergencia por inundación y erosión",
+  "S12!B20": "Costo evitado por daños a la propiedad privada",
+  "S12!B21": "Costo evitado por atenciones de salud de la población",
+  "CEV!F98": "SI",
+  "CEV!G98": 3450000,
+  "CEV!F123": "NO",
+  "CEV!F148": "SI",
+  "CEV!G148": 118000,
+  "CEV!F99": "NO",
+  "CEV!F124": "SI",
+  "CEV!G124": 420000,
+  "CEV!F149": "SI",
+  "CEV!G149": 26000,
+  "CEV!F100": "SI",
+  "CEV!G100": 715000,
+  "CEV!F125": "NO",
+  "CEV!F150": "SI",
+  "CEV!G150": 39500,
+  "CEV!C173": "Daños a viviendas (zona urbana)",
+  "CEV!G173": 1041600,
+  "CEV!C174": "Daños a Propiedad Privada (zona urbana)",
+  "CEV!G174": 388000,
+  "CEV!C175": "Atención de enfermedades",
+  "CEV!G175": 57200,
+  "S8!E34": "Muro de protección",
+  "S8!G34": "Concreto armado",
+  "S8!L34": {
+   "~": "El espacio entre"
+  },
+  "S8!I34": "Disponibilidad de recursos",
+  "S8!J34": "Seguridad industrial y riesgos ambientales asociados",
+  "S8!K34": "Especificaciones técnicas",
+  "S8!B49": {
+   "~": "Zapata con dentellón"
+  },
+  "S8!D59": {
+   "~": "Caudal de 236"
+  },
+  "S8!F59": {
+   "~": "Margen derecha, desde"
+  },
+  "S8!J59": {
+   "~": "Muro de 865"
+  },
+  "S8!L59": {
+   "~": "Pantalla de 4.20"
+  },
+  "S8!N59": {
+   "~": "Hidráulica, mecánica de"
+  },
+  "S8!H59": "Concreto armado",
+  "S6!H17": 1,
+  "S6!H24": 50,
+  "S6!H26": 30,
+  "S7!F37": 3,
+  "S8!I89": 1,
+  "S8!K89": 865,
+  "S8!I90": 1,
+  "S8!I91": 1,
+  "S8!I92": 2,
+  "S11!M41": 751512.0,
+  "S11!M42": 438382.0,
+  "S11!M43": 1341448.92,
+  "S11!M86": 11880.0,
+  "S11!M87": 6930.0,
+  "S11!M88": 21205.8,
+  "S11!M96": 94000,
+  "S11!M97": 288000,
+  "S11!M98": 352000,
+  "S11!M99": 0,
+  "S11!M21": 7240,
+  "S11!M54": 38500,
+  "S11!M55": 26000,
+  "S11!M56": 17250,
+  "S11!F515": "05/04/2027",
+  "S11!F516": "Mes",
+  "S11!F517": 8,
+  "S11!K524": 879394.29,
+  "S11!L524": 1758788.58,
+  "S11!M524": 2198485.73,
+  "S11!N524": 2198485.73,
+  "S11!O524": 1319091.44,
+  "S11!P524": 439697.15,
+  "S11!L818": 0.1,
+  "S11!M818": 0.2,
+  "S11!N818": 0.25,
+  "S11!O818": 0.25,
+  "S11!P818": 0.15,
+  "S11!Q818": 0.05,
+  "S11!L541": 27030.85,
+  "S11!N541": 27030.85,
+  "S11!M835": 0.5,
+  "S11!O835": 0.5,
+  "S11!O542": 36509.2,
+  "S11!P836": 1,
+  "S11!N543": 24222.45,
+  "S11!P543": 24222.45,
+  "S11!O837": 0.5,
+  "S11!Q837": 0.5,
+  "S11!D573": 11750.0,
+  "S11!E573": 11750.0,
+  "S11!F573": 11750.0,
+  "S11!G573": 11750.0,
+  "S11!H573": 11750.0,
+  "S11!I573": 11750.0,
+  "S11!J573": 11750.0,
+  "S11!K573": 11750.0,
+  "S11!D574": 172800.0,
+  "S11!E574": 115200.0,
+  "S11!F575": 35200.0,
+  "S11!G575": 70400.0,
+  "S11!H575": 88000.0,
+  "S11!I575": 88000.0,
+  "S11!J575": 52800.0,
+  "S11!K575": 17600.0,
+  "S11!G410": {
+   "~": "2028"
+  },
+  "S11!F424": 12600,
+  "S11!G424": 12600,
+  "S11!H424": 12600,
+  "S11!I424": 12600,
+  "S11!J424": 12600,
+  "S11!K424": 12600,
+  "S11!L424": 12600,
+  "S11!M424": 12600,
+  "S11!N424": 12600,
+  "S11!O424": 12600,
+  "S11!F425": 8400,
+  "S11!G425": 8400,
+  "S11!H425": 8400,
+  "S11!I425": 8400,
+  "S11!J425": 8400,
+  "S11!K425": 8400,
+  "S11!L425": 8400,
+  "S11!M425": 8400,
+  "S11!N425": 8400,
+  "S11!O425": 8400,
+  "S11!F426": 15800,
+  "S11!G426": 15800,
+  "S11!H426": 15800,
+  "S11!I426": 15800,
+  "S11!J426": 15800,
+  "S11!K426": 15800,
+  "S11!L426": 15800,
+  "S11!M426": 15800,
+  "S11!N426": 15800,
+  "S11!O426": 15800,
+  "S12!C47": 0.28,
+  "S12!C48": 0.34,
+  "S12!C49": 0.08,
+  "S12!E49": 0.79,
+  "S12!C50": 0.12,
+  "S12!E50": 0.6,
+  "S12!C51": 0.13,
+  "S12!E51": 0.42,
+  "S12!C52": 0.05,
+  "S12!E52": 0.676,
+  "S12!C54": 0.2,
+  "S12!C56": 0.8,
+  "S12!E56": 0.79,
+  "S12!C61": 0.2,
+  "S12!C63": 0.8,
+  "S12!E63": 0.79,
+  "S12!C68": 0.4,
+  "S12!C70": 0.6,
+  "S12!E70": 0.79,
+  "S12!C495": 0.2,
+  "S12!E495": 0.79,
+  "S12!C496": 0.3,
+  "S12!E496": 0.6,
+  "S12!C497": 0.5,
+  "S12!E497": 0.42,
+  "S12!C499": 0.75,
+  "S12!C500": 0.25,
+  "S12!C506": 0.55,
+  "S12!C508": 0.15,
+  "S12!E508": 0.79,
+  "S12!C509": 0.3,
+  "S12!E509": 0.6,
+  "S9!D15": [
+   "-",
+   0
+  ],
+  "S9!E15": 8,
+  "S9!F26": "05/04/2027",
+  "S9!G26": "31/05/2027",
+  "S9!H26": {
+   "~": "Gerencia de"
+  },
+  "S9!F33": "07/06/2027",
+  "S9!G33": "30/11/2027",
+  "S9!H33": {
+   "~": "Inspector municipal"
+  },
+  "S9!F40": "07/06/2027",
+  "S9!G40": "26/11/2027",
+  "S9!H40": {
+   "~": "Gerencia de"
+  },
+  "S9!F41": "05/07/2027",
+  "S9!G41": "26/11/2027",
+  "S9!H41": {
+   "~": "Oficina de"
+  },
+  "S9!F43": "22/11/2027",
+  "S9!G43": "26/11/2027",
+  "S9!H43": {
+   "~": "Gerencia de"
+  },
+  "S9!F44": "29/11/2027",
+  "S9!G44": "03/12/2027",
+  "S9!H44": {
+   "~": "Gerencia de"
+  },
+  "S9!F45": "03/12/2027",
+  "S9!G45": "03/12/2027",
+  "S9!H45": {
+   "~": "Gerencia de"
+  },
+  "S9!H190": {
+   "~": "Doce viviendas ocupan"
+  },
+  "S9!XFC190": "VERDADERO",
+  "S9!H194": {
+   "~": "Convenio con Seda"
+  },
+  "S9!XFC194": "VERDADERO",
+  "S9!H199": {
+   "~": "Autorización de la"
+  },
+  "S9!XFC199": "VERDADERO",
+  "S10!G16": {
+   "~": "Defensa Civil contará"
+  },
+  "S10!K16": {
+   "~": "Acuerdo"
+  },
+  "S10!G17": {
+   "~": "El mantenimiento se"
+  },
+  "S10!K17": {
+   "~": "Informe"
+  },
+  "S10!G18": {
+   "~": "Seda Huánuco revisará"
+  },
+  "S10!K18": {
+   "~": "Convenio"
+  },
+  "S10!G19": {
+   "~": "Defensa Civil mantiene"
+  },
+  "S10!K19": {
+   "~": "Inventario"
+  },
+  "S10!B27": "Social",
+  "S10!E27": {
+   "~": "Protesta de vendedores"
+  },
+  "S10!H27": "Alta",
+  "S10!J27": "Medio",
+  "S10!L27": {
+   "~": "Reubicarlos antes de"
+  },
+  "S10!B28": "Administrativos",
+  "S10!E28": {
+   "~": "Demora en la"
+  },
+  "S10!H28": "Media",
+  "S10!J28": "Alto",
+  "S10!L28": {
+   "~": "Presentar el expediente"
+  },
+  "S14!B12": "*",
+  "S14!B13": "*",
+  "S14!B14": "*",
+  "S14!B15": "*",
+  "S14!B19": "*",
+  "S14!B20": "*",
+  "S14!B21": "*",
+  "S9!XFD151": "VERDADERO",
+  "S9!XFD211": "VERDADERO",
+  "S9!B204": {
+   "~": "Subgerencia de Defensa"
+  }
+ },
+ "conflictos": {
+  "IUP!D55": [
+   2062.9,
+   2061.2
+  ]
+ },
+ "vacias": [
+  "R23",
+  "S2!C20",
+  "S2!G20",
+  "S2!K20",
+  "S2!O20",
+  "S2!C21",
+  "S2!G21",
+  "S2!K21",
+  "S2!O21",
+  "S2!C29",
+  "S2!G29",
+  "S2!K29",
+  "S2!O29",
+  "S2!B47",
+  "S2!E47",
+  "S2!H47",
+  "S2!S47",
+  "S2!B48",
+  "S2!E48",
+  "S2!H48",
+  "S2!S48",
+  "S2!B62",
+  "S2!H62",
+  "S2!B63",
+  "S2!H63",
+  "S2!P62",
+  "S2!V62",
+  "S2!P63",
+  "S2!V63",
+  "S3!F14",
+  "S3!C19",
+  "S3!O19",
+  "S3!M29",
+  "S3!G36",
+  "S3!J36",
+  "S3!O36",
+  "S3!J39",
+  "S3!G53",
+  "S3!K53",
+  "S3!J62",
+  "S3!N101",
+  "S3!E103",
+  "S3!XFC69",
+  "S3!XFD69",
+  "S3!XFC90",
+  "S3!XFD90",
+  "IUP!D131",
+  "IUP!D149",
+  "IUP!D171",
+  "IUP!D189",
+  "S4!B22",
+  "S4!E22",
+  "S4!K22",
+  "S4!B34",
+  "S4!E34",
+  "S4!H34",
+  "S4!K34",
+  "S4!N34",
+  "S4!B35",
+  "S4!E35",
+  "S4!H35",
+  "S4!K35",
+  "S4!N35",
+  "S5!J23",
+  "S5!J24",
+  "S5!J27",
+  "S5!G57",
+  "S5!I57",
+  "S5!G58",
+  "S5!I58",
+  "S5!G61",
+  "S5!I61",
+  "S5!G63",
+  "S5!I63",
+  "S5!G64",
+  "S5!I64",
+  "S5!G65",
+  "S5!I65",
+  "S5!G66",
+  "S5!I66",
+  "S5!G67",
+  "S5!I67",
+  "S5!G68",
+  "S5!I68",
+  "S5!G69",
+  "S5!I69",
+  "S5!G70",
+  "S5!I70",
+  "S5!G71",
+  "S5!I71",
+  "S5!G72",
+  "S5!I72",
+  "S5!G73",
+  "S5!I73",
+  "S5!B114",
+  "S5!F114",
+  "S5!N114",
+  "S8!K126",
+  "S8!I126",
+  "S8!D64",
+  "S11!M111",
+  "S11!M144",
+  "S11!M187",
+  "S11!I598",
+  "S12!H47",
+  "S6!J17",
+  "S12!B22",
+  "S12!B23",
+  "CEV!C176",
+  "CEV!G176",
+  "CEV!C177",
+  "CEV!G177",
+  "S8!E35",
+  "S8!G35",
+  "S8!E36",
+  "S8!G36",
+  "S8!I93",
+  "S8!K93",
+  "S8!I94",
+  "S8!K94",
+  "S11!B31",
+  "S11!E31",
+  "S11!M31",
+  "S11!B76",
+  "S11!E76",
+  "S11!M76",
+  "S11!F422",
+  "S11!G422",
+  "S11!F429",
+  "S11!G429",
+  "S10!B29",
+  "S10!E29",
+  "S10!H29",
+  "S10!J29",
+  "S10!L29",
+  "S10!B30",
+  "S10!E30",
+  "S10!H30",
+  "S10!J30",
+  "S10!L30",
+  "S9!XFD152",
+  "S9!XFD153",
+  "S9!XFD154",
+  "S9!XFD155",
+  "S9!XFD212",
+  "S9!XFD213",
+  "S9!XFD214",
+  "S9!XFD215"
+ ],
+ "prohibidos": {
+  "S9!G40": [
+   "19/11/2027"
+  ]
+ },
+ "controles": {
+  "inversion-infraestructura": 8793942.92,
+  "inversion-intangibles": 139015.8,
+  "inversion-otros": 734000,
+  "inversion-total": 9666958.72,
+  "cronograma-total": 9666958.72
+ },
+ "final": {},
+ "hojas": {
+  "S2": "AREA DE ESTUDIO",
+  "IUP": "Identificación UP",
+  "S3": "UNIDAD PRODUCTORA",
+  "S4": "INVOLUCRADOS",
+  "S5": "PROBLEMA-OBJETIVO",
+  "S6": "HORIZONTE DE EVALUACIÓN",
+  "S7": "BRECHA DE SERVICIO",
+  "S8": "ANALISIS TÉCNICO",
+  "S9": "GESTIÓN",
+  "S10": "SOSTENIBILIDAD",
+  "S11": "COSTO TOTAL",
+  "S12": "EVALUACION SOCIAL",
+  "S14": "CONCLUSIONES",
+  "CEV": "Costos Evitados",
+  "PRO": "Protocolo final"
+ }
+}

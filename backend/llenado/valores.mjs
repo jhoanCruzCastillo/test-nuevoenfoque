@@ -85,7 +85,11 @@ export function notaDudosa(nota, campo = null) {
   // «Se asume el mismo orden que en 2.1.5» habla de la fila en que va, no del valor.
   return DUDA.test(texto.replace(/\bse asum(?:e|ió) (?:que es |que sigue )?(?:el|en el) mismo orden\b[^.;]*/gi, '')
       // «Se asume 2025 como año -1» dice a qué columna va el año del cuadro, no de dónde sale el valor.
-      .replace(/\bse asum(?:e|ió) (?:que )?(?:el (?:año )?)?20\d\d (?:como|es|corresponde a) (?:el )?(?:últim[oa] año[^.;()-]{0,20}\(?\s*)?(?:año\s*)?[-–−]\s?\d\b[^.;]*/gi, ''));
+      .replace(/\bse asum(?:e|ió) (?:que )?(?:el (?:año )?)?20\d\d (?:como|es|corresponde a) (?:el )?(?:últim[oa] año[^.;()-]{0,20}\(?\s*)?(?:año\s*)?[-–−]\s?\d\b[^.;]*/gi, '')
+      // «Se asume que es la 1.ª meta de infraestructura», «se asume el orden del cuadro»: la fila en que va, no el valor.
+      .replace(/\bse asum(?:e|ió) (?:(?:que (?:es|corresponde a|va en) |como )(?:la |el )?(?:(?:\d+\s?[.º°ª]*|primer[ao]?|segund[ao]|tercer[ao]?|cuart[ao]|quint[ao]|últim[ao]) )?(?:fila|meta|acción|obra|medida)\b|(?:que )?el orden (?:de|del|en)\b)[^.;]*/gi, '')
+      // «Se asume que los bimestres 1 a 4 son los periodos 1 a 4» dice a qué columna del cronograma va cada uno.
+      .replace(/\b(?:se asum(?:e|ió)|supon\w+)(?: que)? (?:cada|el|los)\s+(?:mes(?:es)?|bimestres?|trimestres?|semestres?|años?|periodos?)\b[^.;]*\bperiodos?\b[^.;]*/gi, ''));
 }
 
 /**
@@ -479,6 +483,8 @@ export function validar(campo, valor, cita = '') {
   const enUnidad = cantidadEnUnidad(campo, valor);
   if (enUnidad !== null) return { ok: true, valor: enUnidad };
   const texto = String(valor).trim();
+  // Columna de códigos de acción («código, ej. «a 1.1»»): «Ninguna» escrita ahí cuenta como una acción más y corre las siguientes.
+  if (/código, ej\. «a \d/.test(campo.columna ?? '') && !/^a\s*\d+\.\d/i.test(texto)) return { ok: false, motivo: 'no es el código de una acción («a 1.1»)' };
   return { ok: true, valor: typeof valor === 'number' ? valor : texto.slice(0, 2000) };
 }
 

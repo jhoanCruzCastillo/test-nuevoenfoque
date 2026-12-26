@@ -9,6 +9,7 @@
 //
 // Cada valor se valida en código contra la regla del campo (lista o número); lo que no pasa se descarta
 // con su motivo. El resultado se guarda y no se vuelve a pedir a la IA para ese archivo.
+import { alternativaDe } from './alternativas.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { montosAgrupados } from './agrupar.mjs';
 import { conReintentos } from './reintentos.mjs';
@@ -818,7 +819,8 @@ function sinFilasRepetidas(esquema, datos, descartados) {
     // sin sus números, porque «Activo 1» y «Activo 2» son filas en blanco de una misma lista.
     const rotulo = c.fila_texto || (c.columna ? String(c.etiqueta ?? '').replace(/\d+/g, '') : '');
     const k = `${c.hoja ?? ''}|${c.seccion ?? ''}|${c.fila}|${rotulo}`;
-    if (!filas.has(k)) filas.set(k, { grupo: `${c.hoja ?? ''}|${c.seccion ?? ''}|${rotulo}`, fila: c.fila, celdas: [] });
+    // El plan de la alternativa 2 puede tener las mismas fechas que el de la 1: no es una fila repetida.
+    if (!filas.has(k)) filas.set(k, { grupo: `${c.hoja ?? ''}|${c.seccion ?? ''}|${rotulo}|${alternativaDe(esquema, c) ?? ''}`, fila: c.fila, celdas: [] });
     filas.get(k).celdas.push({ d, col: c.col, id: typeof d.valor === 'string' && c.validacion?.tipo !== 'lista' && d.valor.trim().length >= 3 });
   }
   const vistas = new Set();

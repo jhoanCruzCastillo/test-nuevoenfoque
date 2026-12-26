@@ -1,6 +1,6 @@
 {
   "descripcion": "Documentos de referencia para llenar la Ficha Técnica Estándar (FTE) de Educación Básica Regular (EBR) del MINEDU. 'archivo' es la copia local (fuentes/), 'texto' su texto extraído (texto/). 'secciones' son los numerales de la ficha donde más se usa.",
-  "actualizado": "2026-12-23",
+  "actualizado": "2026-12-26",
   "documentos": [
     {
       "id": "formato-fte",
@@ -850,6 +850,45 @@
         "3.06",
         "5.02",
         "8.06"
+      ]
+    },
+    {
+      "id": "ribera-formato-fte",
+      "titulo": "Formato de la Ficha Técnica Estándar para proyectos de inversión de Creación o Recuperación del Servicio de Protección en Riberas de Río, v1.2 (libro Excel con macros)",
+      "emisor": "MINAGRI (hoy MIDAGRI) – OPMI",
+      "norma": "R.M. N° 0115-2020-MINAGRI",
+      "url": "https://www.mef.gob.pe/es/metodologias/metodologias-especificas/fichas-tecnicas-sectoriales?id=8440",
+      "archivo": "fuentes/midagri/1_FORMATO_FTE_DEFENSA_RIBERENA_MINAGRI.xlsm",
+      "texto": null,
+      "uso": "El formato oficial tal como se publica. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-defensa-riberena/base.xlsx), sin macros y con sus cálculos en fórmulas.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "ribera-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica Estándar de Protección en Riberas de Río (defensas ribereñas), Anexo 2",
+      "emisor": "MINAGRI (hoy MIDAGRI) – OPMI",
+      "norma": "R.M. N° 0115-2020-MINAGRI",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/ficha_tecnica/agricultura/2_Instructivo_ANEXO_2.PDF",
+      "archivo": "fuentes/midagri/2_INSTRUCTIVO_FTE_DEFENSA_RIBERENA_MINAGRI.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_DEFENSA_RIBERENA_MINAGRI.txt",
+      "uso": "Cómo se llena cada numeral, criterios de aplicación (mediana escala, creación y recuperación), punto crítico, periodo de retorno, costos evitados.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "ribera-aprobacion-fte",
+      "titulo": "Resolución Ministerial que dispone la difusión de la Ficha Técnica Específica Estándar de Protección en Riberas de Río v1.2 y su instructivo",
+      "emisor": "MINAGRI",
+      "norma": "R.M. N° 0115-2020-MINAGRI",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/1866300-1",
+      "archivo": "fuentes/midagri/3_RM_0115-2020-MINAGRI.pdf",
+      "texto": "texto/3_RM_0115-2020-MINAGRI.txt",
+      "uso": "Aprobación y ámbito de aplicación (tres niveles de gobierno); deja sin efecto la versión anterior (R.M. N° 436-2018-MINAGRI).",
+      "secciones": [
+        "*"
       ]
     },
     {

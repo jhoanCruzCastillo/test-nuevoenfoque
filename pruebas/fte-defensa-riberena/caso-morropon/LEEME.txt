@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE DEFENSAS RIBEREÑAS (no es un documento oficial)
+
+Caso: Defensa ribereña del río La Gallega – Morropón (recuperación, dos alternativas)
+Plantilla: fte-defensa-riberena. Lo genera generar_casos.py con los datos de caso_morropon.py.
+
+Qué prueba: recuperación con diagnóstico de la defensa existente, seis unidades productoras, dos alternativas con cobertura vegetal, tierras de cultivo y mantenimiento que cambia por año.
+Conflicto: población afectada (06: 2 340; 05: 2 510).
+Fe de erratas: rendimiento del arroz (8 900 -> 9 800) y supervisión de la alternativa 1 (510 000 -> 540 000).
+Sin dato: sección y pelo de agua del badén, plan de mantenimiento, otros costos de mantenimiento sin proyecto.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-defensa-riberena/caso-morropon

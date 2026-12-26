@@ -1,0 +1,1149 @@
+{
+  "id": "fte-defensa-riberena",
+  "nombre": "Ficha Técnica Estándar para la formulación y evaluación de proyectos de inversión de Creación o Recuperación del Servicio de Protección en Riberas de Río vulnerables ante el peligro de inundación/socavación",
+  "nombreCorto": "FTE Defensa ribereña",
+  "sector": "Gestión del riesgo de desastres (PCM)",
+  "emisor": "MINAGRI (hoy MIDAGRI) – OPMI",
+  "marco": "R.M. N° 0115-2020-MINAGRI",
+  "descripcion": "Ficha Técnica Estándar v1.2 para proyectos de creación o recuperación de defensas ribereñas (muros, diques, espigones, encauzamiento, cobertura vegetal) que protegen unidades productoras de bienes y servicios públicos.",
+  "hojaPrincipal": "DATOS GENERALES",
+  "base": "base.xlsx",
+  "reconocer": {
+    "hojas": [
+      "DATOS GENERALES",
+      "AREA DE ESTUDIO",
+      "UNIDAD PRODUCTORA",
+      "PROBLEMA-OBJETIVO",
+      "ANALISIS TÉCNICO",
+      "Identificación UP",
+      "Costos Evitados",
+      "COSTO TOTAL",
+      "EVALUACION SOCIAL",
+      "Protocolo final"
+    ]
+  },
+  "datos": {
+    "campos": "campos.json",
+    "secciones": "secciones.json",
+    "anexos": "anexos.json"
+  },
+  "documentos": [
+    "ribera-instructivo-fte",
+    "ribera-aprobacion-fte",
+    "guia-ex-ante",
+    "anexo02-clasificador",
+    "anexo11-parametros",
+    "precios-sociales",
+    "reglamento-2026",
+    "reglamento-2026-presentacion"
+  ],
+  "asistente": {
+    "dominio": "la Ficha Técnica Estándar (FTE) para proyectos de inversión de creación o recuperación del servicio de protección en riberas de río (defensas ribereñas) ante el peligro de inundación o socavación, en el marco de Invierte.pe (Perú)",
+    "reglas": [
+      "Cita el numeral del formato de donde sale cada indicación (por ejemplo: \"5.03\" o \"11.03\").",
+      "La ficha es un libro de varias hojas: DATOS GENERALES (1), AREA DE ESTUDIO (2), Identificación UP (una ficha por cada unidad productora en riesgo de 2.06), UNIDAD PRODUCTORA (3), INVOLUCRADOS (4), PROBLEMA-OBJETIVO (5), HORIZONTE DE EVALUACIÓN (6), BRECHA DE SERVICIO (7), ANALISIS TÉCNICO (8), GESTIÓN (9), SOSTENIBILIDAD (10), COSTO TOTAL (11), Costos Evitados (los beneficios), EVALUACION SOCIAL (12), MARCO LOGICO (13), CONCLUSIONES (14) y Protocolo final (lo llena quien evalúa). Di siempre en qué hoja está lo que explicas.",
+      "Cuándo se usa: naturalezas Creación y Recuperación, tipología Defensas ribereñas, inversión mayor de 750 UIT y hasta 15 000 UIT (S/ 4 125 000 a S/ 82 500 000 con la UIT 2026 de S/ 5 500), en un tramo que la ANA identificó como punto crítico. No es para quebradas: el Clasificador vigente les da otro servicio y otra tipología.",
+      "«Unidad productora» tiene aquí dos sentidos: las unidades productoras EN RIESGO (carreteras, colegios, puestos de salud, sistemas de agua y riego del área inundable), que van en 2.06 e Identificación UP; y la unidad productora DEL PROYECTO, la defensa ribereña existente, que va en la sección 3. En un proyecto de Creación la sección 3 queda vacía.",
+      "Las acciones se definen una sola vez en 5.02 y en 5.03 se escriben por su código («a 1.1»: medio 1, acción 1). De ahí salen solas las metas (8.06), los costos (11.01), los cronogramas (11.03 y 11.04), los costos sociales (12.02) y el marco lógico (13).",
+      "Los beneficios sociales (12.01) salen de la hoja Costos Evitados: producción y terrenos agrícolas que no se pierden, y costos de recuperación, rehabilitación y emergencia de cada unidad productora que se evitan. No se cuenta dos veces el mismo beneficio.",
+      "En esta tipología solo se estiman costos de mantenimiento (11.02); no se incluyen imprevistos ni reajustes de precios en la inversión.",
+      "Caudal de diseño: periodo de retorno de 50 años junto a terrenos agrícolas y de 100 años junto a asentamientos poblacionales (Reglamento de fajas marginales, R.J. N° 153-2016-ANA). Las obras en la faja marginal necesitan autorización de la ANA.",
+      "Esta versión de la ficha muestra las alternativas 1 y 2 y no usa macros: el análisis de sensibilidad (12.05), que el Excel original calculaba con un botón, ahora son fórmulas.",
+      "El instructivo es de 2020 y cita normas que han cambiado: el Reglamento del D. Leg. 1252 vigente es el D.S. N° 140-2026-EF. El Clasificador vigente (Anexo 02) da la responsabilidad funcional de este servicio a la Presidencia del Consejo de Ministros y llama al indicador «Porcentaje de puntos críticos en ribera de río no protegidos ante peligros»; el formato trae de fábrica el sector 013 Agricultura y el nombre antiguo. Avísalo cuando sea pertinente."
+    ]
+  },
+  "llenado": {
+    "omitir": [
+      "PRO"
+    ],
+    "primero": [
+      "B44",
+      "S2!Q135"
+    ],
+    "bloques": [
+      "2.01",
+      "2.02",
+      "2.04",
+      "2.05",
+      "IUP.1",
+      "IUP.2",
+      "IUP.3",
+      "IUP.4",
+      "3.04",
+      "3.05",
+      "3.07",
+      "3.08",
+      "4.03",
+      "5.01",
+      "5.02",
+      "5.03",
+      "8.03",
+      "8.06",
+      "9.01",
+      "9.02",
+      "9.03",
+      "9.05",
+      "11.01",
+      "11.02",
+      "11.03",
+      "11.04",
+      "CEV.1",
+      "CEV.2",
+      "CEV.3",
+      "CEV.4",
+      "CEV.5",
+      "CEV.6",
+      "12.02"
+    ],
+    "pistas": {
+      "1": "unidad formuladora (nivel de gobierno, entidad, UF y su responsable), naturaleza del proyecto (creación o recuperación) y puntos críticos que protege",
+      "2.01": "ubicación del área de estudio: departamento, provincia, distrito y localidad",
+      "2.02": "ubicación del área de influencia o área inundable: departamento, provincia, distrito y localidades",
+      "2.04": "características del área: tipos de suelo y áreas, altitud, temperatura, humedad, precipitación, accesibilidad, servicios públicos, recursos e insumos para la obra (canteras, roca, agua)",
+      "2.05": "peligros del área de estudio: antecedentes de ocurrencia, estudios que los pronostican, frecuencia, intensidad y fuente; preguntas sobre los efectos de un desastre (víctimas, heridos, rehabilitación, interrupción)",
+      "S2": "fuente del croquis del área inundable y número de unidades productoras en riesgo",
+      "IUP": "unidades productoras en riesgo (carreteras, colegios, establecimientos de salud, agua potable, canales de riego…)",
+      "IUP.1": "unidades productoras en riesgo 1 a 5: nombre, coordenadas, cota, año de construcción, ejecutor, sección del río y cota del agua, exposición, fragilidad, resiliencia, daño probable, vulnerabilidad y riesgo",
+      "IUP.2": "unidades productoras en riesgo 6 a 10: nombre, coordenadas, cota, año de construcción, ejecutor, sección del río y cota del agua, exposición, fragilidad, resiliencia, daño probable, vulnerabilidad y riesgo",
+      "IUP.3": "unidades productoras en riesgo 11 a 15: nombre, coordenadas, cota, año de construcción, ejecutor, sección del río y cota del agua, exposición, fragilidad, resiliencia, daño probable, vulnerabilidad y riesgo",
+      "IUP.4": "unidades productoras en riesgo 16 a 20: nombre, coordenadas, cota, año de construcción, ejecutor, sección del río y cota del agua, exposición, fragilidad, resiliencia, daño probable, vulnerabilidad y riesgo",
+      "S3": "defensa ribereña que YA existe: nombre, ubicación y coordenadas, situación actual, unidades productoras protegidas en los últimos cinco años, mapa de peligros",
+      "3.04": "estado de la defensa ribereña existente y de la organización que la opera: norma técnica, si cumple, estado situacional, acciones correctivas",
+      "3.05": "mantenimiento de la defensa existente: plan operativo, tipo, fecha y costo del último mantenimiento, fondos, restricciones, responsable",
+      "3.07": "nivel de exposición de la defensa existente a cada peligro",
+      "3.08": "vulnerabilidad de la defensa existente por factores de fragilidad y resiliencia",
+      "S4": "involucrados: población afectada, otros involucrados, matriz de agentes con su posición, problemas, intereses y contribución",
+      "5.01": "problema central, causas directas e indirectas y efectos, con su sustento",
+      "5.02": "acciones de cada medio fundamental: naturaleza y activo",
+      "5.03": "alternativas de solución y las acciones que las componen (excluyentes, independientes, complementarias)",
+      "S6": "años de ejecución, vida útil de la infraestructura y tiempo que durará la demanda",
+      "S7": "unidades productoras que demandan protección y oferta optimizada sin proyecto",
+      "S8": "medidas de reducción del riesgo y resumen de las alternativas técnicas: tamaño, localización, tecnología, resultado, diseño",
+      "8.03": "tecnología de cada estructura (enrocado, gaviones, concreto, geobolsas, plantación…) con los factores que la condicionan y su sustento",
+      "8.06": "metas físicas de cada alternativa: número de estructuras y dimensión (metros lineales o metros cuadrados)",
+      "9.01": "plan de implementación: duración de la ejecución y fechas de inicio y fin de cada actividad (expediente técnico, supervisión, ejecución, liquidación), órgano responsable",
+      "9.02": "modalidad de ejecución (administración directa, por contrata, Obras por Impuestos…)",
+      "9.03": "condiciones previas (saneamiento, permisos y autorizaciones, factibilidad de servicios) y su estado",
+      "9.05": "fuente de financiamiento",
+      "S9": "entidad a cargo de la operación y mantenimiento",
+      "S10": "sostenibilidad: órgano responsable, disponibilidad de recursos, arreglos institucionales, capacidad de gestión, riesgos y medidas de mitigación",
+      "11.01": "presupuesto de inversión: costo unitario de cada acción, medidas de reducción del riesgo y ambientales, gastos generales, utilidad, IGV, gestión, expediente técnico, supervisión, liquidación; también sus correcciones o fe de erratas",
+      "11.02": "costos de mantenimiento sin y con proyecto, por rubro y por año; también sus correcciones",
+      "11.03": "cronograma de inversión: fecha de inicio, tipo y número de periodos, monto por periodo de cada acción; aporte de los beneficiarios",
+      "11.04": "cronograma de metas físicas: avance de cada acción en cada periodo",
+      "CEV": "costos evitados (beneficios) de la protección",
+      "CEV.1": "pérdida de producción agrícola: áreas perdidas por sector, áreas afectadas por cultivo, rendimiento, precio, costo de producción, factor de daños",
+      "CEV.2": "pérdida de terrenos agrícolas por erosión: porcentaje de superficie que se pierde y valor neto de la producción por hectárea",
+      "CEV.3": "costo de recuperación o reconstrucción de cada unidad productora que se evita",
+      "CEV.4": "costo de rehabilitación de cada unidad productora que se evita",
+      "CEV.5": "costo de atención de la emergencia de cada unidad productora que se evita",
+      "CEV.6": "otros costos evitados: atención de enfermedades, daños a viviendas, interrupción del tránsito",
+      "S12": "beneficios sociales del proyecto (procedencia)",
+      "12.02": "composición del costo de cada acción por tipo de insumo (transables, no transables, mano de obra, combustibles) y factores de corrección",
+      "S14": "conclusiones (atributos del proyecto, juicio técnico) y recomendaciones"
+    },
+    "notas": {
+      "B44": "«Creación» si hoy no hay una defensa ribereña que dé el servicio; «Recuperación» si hay una dañada que el proyecto recupera. La dice el nombre o el objetivo del proyecto.",
+      "M58": "Solo el número: cuántos PUNTOS CRÍTICOS de la ANA protege el proyecto (normalmente 1). No son metros, unidades productoras ni un porcentaje.",
+      "S2!Q135": "Número de unidades productoras de bienes y servicios públicos en riesgo que el estudio analiza una por una (1 a 20): las mismas de la hoja «Identificación UP». No son hectáreas ni viviendas.",
+      "S3!F14": "Nombre de la defensa ribereña que YA existe. En un proyecto de creación, sin defensa previa, queda vacío: no va aquí la defensa que se propone ni las unidades productoras en riesgo.",
+      "S4!B16": "Número de PERSONAS afectadas (habitantes). Si el documento da familias o viviendas y también habitantes, va el de habitantes.",
+      "S6!H17": "Años de la fase de ejecución, con los estudios definitivos (los meses se redondean al año SIGUIENTE: 1 año y 3 meses son 2). Si el documento trae el cuadro de horizonte de evaluación, el número de ese cuadro.",
+      "S7!F37": "Unidades productoras que demandan protección en el año 1 (igual o menor que las analizadas en 2.06).",
+      "S7!G43": "Unidades productoras que la defensa existente protege HOY (0 si no hay defensa).",
+      "S7!L43": "Unidades productoras que protegería la oferta optimizada sin proyecto. Si el documento dice que la oferta no se puede optimizar, es igual a la actual.",
+      "S9!D15": "Años completos que dura la fase de ejecución («-» si dura menos de un año).",
+      "S9!E15": "Meses adicionales de la fase de ejecución.",
+      "S11!F515": "Fecha en que empieza la ejecución (dd/mm/aaaa).",
+      "S11!F516": "Unidad de los periodos del cronograma: Mes, Bimestre, Trimestre, Semestre o Año.",
+      "S11!F517": "Cuántos periodos dura el cronograma (1 a 8: tiene 8 columnas).",
+      "S11!F584": "Monto en soles que aportan los beneficiarios (vacío si no aportan); el resto se financia con fondos públicos.",
+      "CEV!E45": "Factor de daños: parte de la producción que se pierde, de 0 a 1 (70 % = 0.7).",
+      "CEV!I45": "Factor de corrección del precio social de la divisa del Anexo 11 (1.08), si el documento lo da."
+    },
+    "notasNumeral": {
+      "2.01": "Una fila por localidad del área de estudio (hasta 3). Departamento, provincia, distrito y localidad, cada uno en su celda; no se escribe el ubigeo.",
+      "2.02": "Una fila por localidad del área de influencia (hasta 3). La primera fila da el nombre del proyecto: ahí va la localidad principal.",
+      "2.04": "Tipos de suelo: una fila por tipo, con su ÁREA EN m2 (1 ha = 10 000 m2). Los servicios públicos (izquierda) y los recursos o insumos de la zona para la obra (derecha: roca, piedra, agregados, agua…) son dos listas independientes, cada una desde su fila 1. Los servicios públicos son los que tiene la POBLACIÓN (agua, desagüe, energía, telefonía, transporte, salud, educación), del cuadro o párrafo de servicios: las unidades productoras en riesgo no van aquí, van en «Identificación UP». Recursos: solo los que el documento presenta como recursos o insumos de la zona; una frase que justifica el diseño o la tecnología («la roca resiste la velocidad del agua») no agrega una fila.",
+      "2.05": "Una fila por peligro, con dos cuadros. Primer cuadro: ¿hay antecedentes de que ocurrió? (SI/NO y sus características) y ¿hay estudios que lo pronostican? (SI/NO y sus características). Segundo cuadro: ¿existe el peligro en el área de estudio? (SI/NO), su frecuencia y su intensidad (Bajo, Medio, Alto o Muy Alto) y la FUENTE. SI o NO solo cuando el documento evalúa ese peligro; las características y los niveles, solo en los SI. El desborde del río es «Inundaciones»; la erosión o socavación de la ribera, «Erosión»; los huaicos, deslizamientos o derrumbes, «Movimientos en masa». Abajo, las preguntas sobre los efectos de un desastre: SI/NO y su comentario. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Todo sale del cuadro o del estudio de PELIGROS: las crecidas que se cuentan al hablar de la defensa existente, del árbol de problemas, de las unidades productoras o de los costos evitados no llenan este numeral.",
+      "IUP.1": "Una ficha por unidad productora de bienes y servicios públicos en riesgo, en el ORDEN en que el documento las lista: la 1.ª del cuadro es la UP 1. Aquí van las UP 1 a 5; las demás tienen su propio bloque. De cada una: nombre, coordenadas UTM Este y Norte, cota del terreno, año de construcción, entidad que la ejecutó, descripción, sección del río analizada (progresiva) y cota del pelo de agua. Luego exposición, fragilidad y resiliencia (el texto que las explica y su grado), daño probable, vulnerabilidad y riesgo. Grados con el texto exacto de la lista: Alto, Medio o Bajo; vulnerabilidad «Existe Vulnerabilidad Alta/Media/Baja»; riesgo «Existe Riesgo Alto/Medio/Bajo». No va aquí la defensa ribereña, ni los terrenos agrícolas o viviendas que el documento no liste como unidad productora. Una frase suelta de otro documento que da un dato de una unidad productora por su nombre («la cota del mercado es 2 061 msnm») también va, en la fila de esa unidad.",
+      "IUP.2": "Una ficha por unidad productora de bienes y servicios públicos en riesgo, en el ORDEN en que el documento las lista: la 1.ª del cuadro es la UP 1. Aquí van las UP 6 a 10; las demás tienen su propio bloque: cuenta las filas del cuadro y no repitas aquí las 5 primeras; si el documento lista 5 o menos, este bloque queda vacío. De cada una: nombre, coordenadas UTM Este y Norte, cota del terreno, año de construcción, entidad que la ejecutó, descripción, sección del río analizada (progresiva) y cota del pelo de agua. Luego exposición, fragilidad y resiliencia (el texto que las explica y su grado), daño probable, vulnerabilidad y riesgo. Grados con el texto exacto de la lista: Alto, Medio o Bajo; vulnerabilidad «Existe Vulnerabilidad Alta/Media/Baja»; riesgo «Existe Riesgo Alto/Medio/Bajo». No va aquí la defensa ribereña, ni los terrenos agrícolas o viviendas que el documento no liste como unidad productora.",
+      "IUP.3": "Una ficha por unidad productora de bienes y servicios públicos en riesgo, en el ORDEN en que el documento las lista: la 1.ª del cuadro es la UP 1. Aquí van las UP 11 a 15; las demás tienen su propio bloque: cuenta las filas del cuadro y no repitas aquí las 10 primeras; si el documento lista 10 o menos, este bloque queda vacío. De cada una: nombre, coordenadas UTM Este y Norte, cota del terreno, año de construcción, entidad que la ejecutó, descripción, sección del río analizada (progresiva) y cota del pelo de agua. Luego exposición, fragilidad y resiliencia (el texto que las explica y su grado), daño probable, vulnerabilidad y riesgo. Grados con el texto exacto de la lista: Alto, Medio o Bajo; vulnerabilidad «Existe Vulnerabilidad Alta/Media/Baja»; riesgo «Existe Riesgo Alto/Medio/Bajo». No va aquí la defensa ribereña, ni los terrenos agrícolas o viviendas que el documento no liste como unidad productora.",
+      "IUP.4": "Una ficha por unidad productora de bienes y servicios públicos en riesgo, en el ORDEN en que el documento las lista: la 1.ª del cuadro es la UP 1. Aquí van las UP 16 a 20; las demás tienen su propio bloque: cuenta las filas del cuadro y no repitas aquí las 15 primeras; si el documento lista 15 o menos, este bloque queda vacío. De cada una: nombre, coordenadas UTM Este y Norte, cota del terreno, año de construcción, entidad que la ejecutó, descripción, sección del río analizada (progresiva) y cota del pelo de agua. Luego exposición, fragilidad y resiliencia (el texto que las explica y su grado), daño probable, vulnerabilidad y riesgo. Grados con el texto exacto de la lista: Alto, Medio o Bajo; vulnerabilidad «Existe Vulnerabilidad Alta/Media/Baja»; riesgo «Existe Riesgo Alto/Medio/Bajo». No va aquí la defensa ribereña, ni los terrenos agrícolas o viviendas que el documento no liste como unidad productora.",
+      "3.02": "Ubicación de la defensa ribereña que YA existe (no la de la obra propuesta), con sus coordenadas UTM Este y Norte: una fila por punto (inicio, fin) o por margen. Sin defensa existente, queda vacío.",
+      "3.03": "Situación actual del servicio de protección que da la defensa EXISTENTE. En un proyecto de creación, sin defensa previa, queda vacío.",
+      "3.04": "Estado de la defensa que YA existe: una fila por estructura (hasta 3) y la última para la organización responsable de la operación y mantenimiento. La norma técnica se elige de la lista. El estado situacional es el diagnóstico actual; las acciones correctivas, lo que habría que hacer. No va aquí la obra que se propone. Sin defensa existente, las filas de estructuras quedan vacías.",
+      "3.05": "Mantenimiento de la defensa que YA existe, en el mismo orden de 3.04. «¿Se dispone de un plan operativo aprobado?» y el tipo de mantenimiento (rutinario, periódico, correctivo) son botones de opción: un solo VERDADERO por fila. El costo es el del último mantenimiento realizado. Sin defensa existente, queda vacío. El mantenimiento que se hará con el proyecto va en 11.02.",
+      "3.06": "Unidades productoras de bienes y servicios que la defensa existente protegió cada año. «Año -5» es el más antiguo y «Año -1», el último año completo.",
+      "3.07": "Nivel de exposición de la defensa EXISTENTE a cada peligro: un solo VERDADERO por fila (Bajo, Medio, Alto o Muy Alto). El grado de exposición de cada unidad productora en riesgo va en «Identificación UP», no aquí.",
+      "3.08": "Vulnerabilidad de la defensa EXISTENTE por cada factor: un solo VERDADERO por fila (Bajo, Medio, Alto o Muy alto).",
+      "4.03": "Una fila por agente. El agente y la posición (Cooperante, Beneficiario, Oponente o Perjudicado) se eligen de sus listas, que no admiten otro texto: la junta o comisión de usuarios o de regantes es «Organización de Usuarios de Agua para Riego»; la comunidad campesina o nativa, «Comunidades  Nativas y Campesinas»; el ALA, «Administración Local del Agua - ALA»; la AAA, «Autoridad Administrativa del Agua - AAA»; los pobladores, propietarios o vecinos, «Población Afectada»; una asociación, empresa u otra organización privada, «Sociedad Civil». Una fila por CADA agente de la matriz, en su orden: ninguno se omite; una institución que no está en la lista (hospital, colegio, empresa de agua) es «Sociedad Civil», sin comentarlo en la nota. Solo los de la matriz de involucrados: los permisos, condiciones previas y riesgos no son agentes.",
+      "5.01": "El problema central, las causas directas, las indirectas y los efectos se eligen de las listas del formato (texto exacto). Las causas indirectas van debajo de su causa directa y en el orden del documento: ese orden numera los medios fundamentales de 5.02. «Desbordes del agua del río» tiene una causa indirecta (los taludes); «Ineficiente gestión del servicio», las capacidades y la respuesta ante la interrupción; «Baja resiliencia en las Unidades Productoras», la gestión sin considerar emergencias, el conocimiento inoportuno del peligro, los usuarios no organizados y la plataforma. El sustento es texto libre con las evidencias que el árbol pone junto a esa causa o ese efecto; otra frase del diagnóstico que parezca relacionada no va aquí.",
+      "5.02": "Lo que se llena son las ACCIONES de cada medio fundamental: naturaleza (Construcción, Reparación, Remodelación, Reforzamiento Estructural o Adecuación para las estructuras; Implementación para instrumentos, planes, capacidades, manuales, regulaciones, grupo de trabajo y plataforma) y activo (texto exacto de la lista). El medio fundamental k es el de la k-ésima causa indirecta de 5.01, contando primero las de la causa directa 1. Cada acción va en el medio que el documento le asigna (hasta 3 por medio). El enrocado, los gaviones o la geobolsa son la TECNOLOGÍA (8.03), no el activo: un dique enrocado es «Dique de protección». Una tabla de metas o de costos no dice de qué medio es cada acción: no la uses para este numeral.",
+      "5.03": "La descripción de la alternativa es la frase que dice QUÉ SE CONSTRUYE, del cuadro o párrafo que presenta las alternativas; no su caudal de diseño, su trazo ni su costo (eso va en 8.05), ni la lista de partidas del presupuesto o de metas. Cada acción se escribe con su CÓDIGO: la letra «a», un espacio y «medio.acción» («a 1.2» es la 2.ª acción del medio fundamental 1 de 5.02). Van en la columna de su clase, cada columna desde su fila 1: excluyentes (Ae), las estructuras (muro, dique, espigón, cobertura vegetal); complementarias (Ac) e independientes (Ai), las de «Implementación», según diga el documento. Filas 104 a 113: alternativa 1; filas 114 a 123: alternativa 2, solo si el documento la desarrolla. En la celda va solo el código, nunca el nombre de la acción. Todo sale del cuadro o párrafo que PRESENTA las alternativas: un presupuesto, un cronograma, un cuadro de metas o la composición de los costos nombran acciones, pero no dicen cómo se forma la alternativa; si el documento solo trae eso, este numeral queda vacío.",
+      "7.04": "Oferta SIN proyecto, en número de unidades productoras: la capacidad actual es cuántas protege hoy la defensa existente (0 si no hay). Las acciones de optimización son medidas de gestión sin inversión importante; no son las obras del proyecto.",
+      "8.03": "Una fila por cada estructura y tecnología analizada. Primero el activo de la lista (Muro de protección, Dique de protección, Muro de encauzamiento, Espigón, Cobertura vegetal de protección) y luego el tipo de tecnología y los factores, de sus listas. El sustento es la razón por la que se escoge esa tecnología; el mal estado actual va en 3.04.",
+      "8.05": "Resumen por alternativa: tamaño, localización, hasta 5 tecnologías (de la lista, una por fila), resultado final, características del diseño y documentos que lo respaldan. Solo lo que el documento dice de esa ALTERNATIVA. La localización es el lugar o trazo de las obras, no la región natural. Las características son las del diseño (altura, ancho de corona, taludes, profundidad de uña, diámetro de roca, periodo de retorno, caudal); no la lista de acciones con sus cantidades ni las medidas de reducción del riesgo. El resultado final es la obra terminada, no su costo. Sale del cuadro o párrafo que resume las alternativas técnicas: si el documento solo trae el presupuesto, las metas o los costos, este numeral queda vacío.",
+      "8.06": "Metas físicas. La naturaleza y el activo de cada fila los pone el formato con las acciones de 5.03: primero las excluyentes, luego las independientes y al final las complementarias. De cada acción se escribe la cantidad de la UNIDAD FÍSICA (I: número de estructuras, documentos o talleres) y la de la DIMENSIÓN FÍSICA (K: metros lineales en muros, diques y espigones; METROS CUADRADOS en la cobertura vegetal: 1 ha = 10 000 m2). El costo de la infraestructura se calcula con la dimensión: un dique de 1 850 m lleva 1 en I y 1850 en K. Las de «Implementación» solo llevan I. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Un cuadro de costos que trae una sola cantidad de una estructura da la DIMENSIÓN (K): las unidades (I) se dejan vacías, sin comentarlo en la nota. Alternativa 2: filas 126 a 143, solo si el documento habla de la alternativa 2.",
+      "9.01": "Cronograma de la fase de ejecución. Arriba, la duración total en años y meses. Luego, por cada etapa, la fecha de inicio y de término (dd/mm/aaaa) y el órgano responsable. El diagrama de barras de la derecha lo dibuja el formato. La fecha de «Suscripción del Contrato» solo si el documento la da con ese nombre: el inicio de la ejecución no lo es. Son dos cuadros, uno por alternativa (filas 15 a 45 y 48 a 78): si el documento trae un cuadro para cada una, se llenan los dos aunque las fechas sean iguales. El órgano responsable es el de la fila de esa actividad, no lo que un agente ofrece en la matriz de involucrados.",
+      "9.02": "Modalidad de ejecución: son casillas. Se escribe VERDADERO solo en la modalidad que corresponde a cada alternativa. Marca UNA sola modalidad por alternativa: la que el documento declara. Que la obra la ejecute una empresa o que un cuadro de actividades diga «ejecución contractual» no declara la modalidad: en ese caso deja vacías todas las casillas, tampoco pongas FALSO.",
+      "9.03": "Condiciones previas: la casilla de cada condición vale VERDADERO si aplica al proyecto, y al lado va su estado situacional (texto corto). Hay dos grupos: fase de Formulación y Evaluación, y fase de Ejecución. El CIRA, la certificación ambiental y la autorización de la ANA o el ALA son «Cumplimiento de permisos y autorizaciones»; el acta de donación o la libre disponibilidad del terreno, «Saneamiento técnico legal».",
+      "9.05": "Fuente de financiamiento: son casillas. Se escribe VERDADERO en la fuente (o fuentes) de cada alternativa. La suele fijar la resolución o el acuerdo que aprueba la inversión («se financie con RECURSOS DETERMINADOS, rubro 07 FONCOMUN»): si no distingue alternativas, vale para la alternativa 1 (la elegida).",
+      "10.01": "Cada aspecto con su descripción y su fuente, del cuadro o párrafo del documento que trata de la sostenibilidad. Una frase del resumen, del diagnóstico o de las conclusiones que solo toca el tema no va aquí. Tampoco la matriz de involucrados. La fuente es el documento de sustento que nombra esa fila («Acta 012-2026», «Convenio»), nunca el nombre del archivo que lees; el estado y el mantenimiento de la defensa existente (3.05) tampoco van aquí.",
+      "10.02": "Una fila por riesgo. El tipo se elige de la lista (Construcción, Ambiental, Mercado, Operacionales, Social, Administrativos, Otros); la probabilidad es Baja, Media o Alta y el impacto, Bajo, Medio o Alto. Salen del cuadro de riesgos para la sostenibilidad; lo que podría causar un desastre (2.05) no es una fila de aquí.",
+      "11.01": "Las filas de acciones las pone el formato con las metas de 8.06 de la misma alternativa. Hay DOS tablas y cada una se numera por separado desde su fila 1: la tabla «Infraestructura» lleva las estructuras de 8.06 (muro, dique, muro de encauzamiento, espigón, cobertura vegetal) y la tabla «Intangibles» solo las de «Implementación» (instrumentos, planes, capacidades, manuales, regulaciones, grupo de trabajo, plataforma). Una acción va en una sola tabla y las filas que sobran quedan vacías. De cada acción solo se escribe el COSTO UNITARIO sin IGV (por metro lineal, por m2 o por unidad): el formato lo multiplica por la cantidad de 8.06. No va el costo total de la acción ni el costo con gastos generales. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Las medidas de reducción del riesgo y de mitigación ambiental (solo las que el documento presenta con ese título; el muro, el dique y las demás acciones de la alternativa NO se repiten ahí: su costo se contaría dos veces) van en sus propias filas, con su naturaleza, activo y costo unitario; la cantidad de una OBRA (metros) va en la DIMENSIÓN FÍSICA (L) y la de una capacitación o un plan, en la UNIDAD FÍSICA (J); la otra se deja vacía. Gastos generales, utilidad e IGV de cada tabla y los otros costos (gestión, expediente técnico, supervisión, liquidación) se escriben como MONTOS en soles, no como porcentajes. Si el documento dice que un rubro es cero o no corresponde, se escribe 0: con un rubro vacío el formato no calcula el total.",
+      "11.02": "Costos de MANTENIMIENTO de cada año (años 1 a 10), sin proyecto y con proyecto, por alternativa: filas Personal, Bienes, Servicios y Otros. En esta tipología no se estiman costos de operación: la fila de operación se llena solo si el documento la trae. Si el documento da un monto ANUAL constante («S/ 48 000 por año»), ese mismo monto va en las 10 celdas de la fila (años 1 a 10), no solo en el año 1. Si solo da un total anual sin separarlo en rubros, va en «Otros». Si un documento corrige un monto (fe de erratas), el monto corregido va en todos los años de esa fila y de esa alternativa. El incremental lo calcula el formato. «No tiene costos de operación» deja la fila de operación vacía, sin ceros. El total anual del mantenimiento que menciona un texto («cada año se programan S/ 129 200 para el mantenimiento») no es el rubro «Otros»: sin el cuadro por rubros no se escribe.",
+      "11.03": "Cronograma de inversión: fecha de inicio, tipo y número de periodos (máximo 8), y luego el MONTO en soles de cada acción en cada periodo. Las filas son las mismas de 11.01. Hay DOS tablas y cada una se numera por separado desde su fila 1: la tabla «Infraestructura» lleva las estructuras de 8.06 (muro, dique, muro de encauzamiento, espigón, cobertura vegetal) y la tabla «Intangibles» solo las de «Implementación» (instrumentos, planes, capacidades, manuales, regulaciones, grupo de trabajo, plataforma). En un periodo sin gasto la celda queda VACÍA: no escribas 0 ni guiones. La suma de los periodos de cada acción debe dar su costo de 11.01 con sus gastos generales, utilidad e IGV. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. Abajo, los otros costos por periodo y el aporte de los beneficiarios.",
+      "11.04": "Cronograma de metas físicas: el PORCENTAJE de avance físico de cada acción en cada periodo (mismos periodos, mismas tablas y mismas filas que 11.03). Los porcentajes de una acción suman 100 %. Filas de la alternativa 1: estructuras 818 a 826; obras de reducción del riesgo o ambientales 828 a 833; Intangibles (Implementación) 835 a 847; capacitación para reducir el riesgo 857 a 862. Alternativa 2: las mismas más 54. Da las cuatro tablas de cada alternativa. Si el documento da metros o unidades por periodo, se convierten a porcentaje de la meta de 8.06. En un periodo sin avance la celda queda vacía. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila. El primer periodo del cuadro del documento (mes 1, bimestre 1…) es el Periodo 1, el segundo es el 2, y así.",
+      "CEV.1": "Dos listas independientes, cada una desde su fila 1. Izquierda: ÁREA PERDIDA (terreno que el río se lleva o deja inservible) por sector de riego o predio. Derecha: ÁREA AFECTADA (la cosecha se pierde, el terreno queda) por cultivo. Luego, por cada cultivo de la lista derecha y en su mismo orden: rendimiento en kg por ha (12 t/ha = 12000), precio en chacra en soles por kg y costo de producción por ha a precios privados; abajo, el costo de producción por ha a precios sociales. El factor de daños va de 0 a 1. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+      "CEV.2": "Una fila por sector, en el orden de «Área perdida» de CEV.1. «Superficie que se pierde» es la parte del área de ese sector, de 0 a 1 (35 % = 0.35). El valor neto de la producción es en soles por hectárea al año; el cuadro de arriba es a precios PRIVADOS y el de abajo, a precios SOCIALES. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+      "CEV.3": "Costos de RECUPERACIÓN (reconstruir la infraestructura) que se evitan. Una fila por unidad productora, en el orden de las fichas de «Identificación UP» (el formato trae el nombre). «SI» en las que el documento dice que lo requieren, con su costo en soles; «NO» solo si el documento lo dice. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+      "CEV.4": "Costos de REHABILITACIÓN (reponer el servicio de forma provisional o parcial) que se evitan. Una fila por unidad productora, en el orden de las fichas de «Identificación UP» (el formato trae el nombre). «SI» en las que el documento dice que lo requieren, con su costo en soles; «NO» solo si el documento lo dice. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+      "CEV.5": "Costos de atención de la EMERGENCIA que se evitan. Una fila por unidad productora, en el orden de las fichas de «Identificación UP» (el formato trae el nombre). «SI» en las que el documento dice que lo requieren, con su costo en soles; «NO» solo si el documento lo dice. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+      "CEV.6": "Costos evitados que no son de una unidad productora: la descripción se elige de la lista (atención de la emergencia, atención de enfermedades, daños a viviendas, daños a propiedad privada, interrupción prolongada del tránsito vehicular, otros) y al lado su costo total en soles. No repitas lo que ya está en los cuadros por unidad productora. Solo lo que el documento presenta como costo evitado o beneficio del proyecto. Lo que costaría recuperar la PROPIA defensa (el muro, el dique) si un desastre la daña no es un costo evitado: esa respuesta es de sostenibilidad.",
+      "12.01": "Solo se elige la procedencia de cada beneficio, de la lista (texto exacto), en el orden del documento; el tipo, la descripción, el cálculo y la fuente los pone el formato. Los montos van en la hoja «Costos Evitados». Una fila por CADA beneficio que el documento enumera, en su orden, también los que no tienen monto.",
+      "12.02": "Por cada acción con costo se escribe qué porcentaje de su costo es cada tipo de insumo: los porcentajes de una acción suman 100 %. Las acciones van en el orden de 11.01: primero las de la tabla Infraestructura y luego las de la tabla Intangibles (alternativa 1 en las columnas C y E; alternativa 2 en H y J). Cada bloque de acción tiene SEIS filas fijas, en este orden: insumo no transable, insumo transable, mano de obra calificada, mano de obra semicalificada, mano de obra no calificada, combustibles. Cada porcentaje va en la fila del insumo que dice el ENCABEZADO DE SU COLUMNA en el cuadro del documento: en un cuadro con celdas vacías no los acomodes por orden (dos tabulaciones seguidas son una columna vacía); comprueba que cada acción sume 100 %. En la cita copia la FILA COMPLETA del cuadro (el nombre de la acción, su costo y sus porcentajes, tal como está), no solo el porcentaje: así se ubica la columna de cada uno. Los insumos sin porcentaje quedan vacíos. FACTOR DE CORRECCIÓN: en las filas de mano de obra y de combustibles que tengan porcentaje se escribe además el factor de corrección, eligiéndolo de la lista de su celda; es el del Anexo 11 para la región del proyecto y, si el documento trae un cuadro de factores por tipo de insumo, ese factor vale para TODAS las acciones y para la operación y mantenimiento (repítelo en cada fila con porcentaje). Los factores de los insumos transables y no transables los trae el formato. OPERACIÓN Y MANTENIMIENTO (filas 495 a 526): la misma composición, para cada concepto de costo incremental de O&M (mantenimiento: personal, bienes, servicios y otros; operación: actividades en general). Si el documento trae un cuadro de composición de los costos de O&M (aunque no dé montos), cada fila de ese cuadro va en el bloque de su concepto y cada porcentaje en la fila del insumo de su columna, en las dos alternativas si el documento no las distingue.",
+      "14.01": "Cada celda trae un encabezado de fábrica: el texto se escribe debajo, conservando ese encabezado en la primera línea.",
+      "14.02": "Cada celda trae un encabezado de fábrica: el texto se escribe debajo, conservando ese encabezado en la primera línea. Las recomendaciones 1 y 2 no traen encabezado: solo el texto, y son las dos primeras del documento, en su orden, digan lo que digan.",
+      "1.01": "R21 es el nombre COMPLETO de la unidad formuladora tal como lo escribe el documento («Unidad Formuladora de la Gerencia de Infraestructura»), no solo la gerencia o subgerencia.",
+      "3.09": "Mapa de peligros de la defensa ribereña EXISTENTE: la fuente del mapa y los puntos (activo de la defensa expuesto, con sus coordenadas Este y Norte). No van aquí las unidades productoras en riesgo, que tienen sus coordenadas en «Identificación UP», ni el croquis de 2.03. Sin defensa existente, queda vacío."
+    },
+    "controles": [
+      {
+        "id": "inversion-infraestructura",
+        "hoja": "COSTO TOTAL",
+        "celda": "M47",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión en infraestructura de la alternativa 1, con gastos generales, utilidad e IGV (S/)"
+      },
+      {
+        "id": "inversion-intangibles",
+        "hoja": "COSTO TOTAL",
+        "celda": "M92",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión en intangibles de la alternativa 1, con costos indirectos e impuestos (S/)"
+      },
+      {
+        "id": "inversion-otros",
+        "hoja": "COSTO TOTAL",
+        "celda": "M101",
+        "bloque": "11.01",
+        "nombre": "Subtotal de otros costos de inversión de la alternativa 1: gestión, expediente técnico, supervisión y liquidación (S/)"
+      },
+      {
+        "id": "inversion-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "M103",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión de la alternativa 1 a precios de mercado (S/)"
+      },
+      {
+        "id": "inversion-total-alt2",
+        "hoja": "COSTO TOTAL",
+        "celda": "M193",
+        "bloque": "11.01",
+        "nombre": "Costo total de inversión de la alternativa 2 a precios de mercado (S/)"
+      },
+      {
+        "id": "cronograma-total",
+        "hoja": "COSTO TOTAL",
+        "celda": "L578",
+        "bloque": "11.03",
+        "nombre": "Costo total de la inversión según el cronograma de la alternativa 1 (S/): debe coincidir con el costo total de inversión"
+      },
+      {
+        "id": "cronograma-total-alt2",
+        "hoja": "COSTO TOTAL",
+        "celda": "L652",
+        "bloque": "11.03",
+        "nombre": "Costo total de la inversión según el cronograma de la alternativa 2 (S/)"
+      },
+      {
+        "id": "van-social",
+        "hoja": "EVALUACION SOCIAL",
+        "celda": "F648",
+        "bloque": "12.01",
+        "nombre": "Valor actual neto social (VAN) de la alternativa 1 (S/)"
+      }
+    ],
+    "periodos": [
+      {
+        "tipo": "S11!F516",
+        "numero": "S11!F517",
+        "max": 8,
+        "montos": [
+          "I524:P568",
+          "D573:K576",
+          "J818:Q862"
+        ],
+        "agrupar": {
+          "mes": {
+            "en": "Trimestre",
+            "de": 3
+          },
+          "bimestre": {
+            "en": "Semestre",
+            "de": 3
+          },
+          "trimestre": {
+            "en": "Año",
+            "de": 4
+          },
+          "semestre": {
+            "en": "Año",
+            "de": 2
+          }
+        }
+      },
+      {
+        "tipo": "S11!F590",
+        "numero": "S11!F591",
+        "max": 8,
+        "montos": [
+          "I598:P642",
+          "D647:K650",
+          "J872:Q916"
+        ],
+        "agrupar": {
+          "mes": {
+            "en": "Trimestre",
+            "de": 3
+          },
+          "bimestre": {
+            "en": "Semestre",
+            "de": 3
+          },
+          "trimestre": {
+            "en": "Año",
+            "de": 4
+          },
+          "semestre": {
+            "en": "Año",
+            "de": 2
+          }
+        }
+      }
+    ],
+    "filasDe": [
+      {
+        "juegos": [
+          {
+            "nombres": "S5!X104:X121",
+            "cuadros": [
+              "S8!I89:K106"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S5!AG104:AG121",
+            "cuadros": [
+              "S8!I126:K143"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!V21:V29",
+            "cuadros": [
+              "S11!M21:M29",
+              "S11!I524:P532",
+              "S11!J818:Q826"
+            ]
+          },
+          {
+            "nombres": "S11!V36:V48",
+            "cuadros": [
+              "S11!M54:M66",
+              "S11!I541:P553",
+              "S11!J835:Q847"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!V111:V119",
+            "cuadros": [
+              "S11!M111:M119",
+              "S11!I598:P606",
+              "S11!J872:Q880"
+            ]
+          },
+          {
+            "nombres": "S11!V126:V138",
+            "cuadros": [
+              "S11!M144:M156",
+              "S11!I615:P627",
+              "S11!J889:Q901"
+            ]
+          }
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!Y21:Y40",
+            "cuadros": [
+              "S12!C46:E185"
+            ]
+          }
+        ],
+        "cada": 7,
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "S11!Y111:Y130",
+            "cuadros": [
+              "S12!H46:J185"
+            ]
+          }
+        ],
+        "cada": 7,
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "CEV!H13:H17",
+            "cuadros": [
+              "CEV!E28:H32",
+              "CEV!H37:H41"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "CEV!B13:B22",
+            "cuadros": [
+              "CEV!F68:H77",
+              "CEV!H83:H92"
+            ]
+          }
+        ]
+      },
+      {
+        "juegos": [
+          {
+            "nombres": "CEV!C98:C117",
+            "cuadros": [
+              "CEV!F98:G117",
+              "CEV!F123:G142",
+              "CEV!F148:G167"
+            ]
+          }
+        ]
+      }
+    ],
+    "soloSi": [
+      {
+        "campos": [
+          "S6!J17:J26",
+          "S8!D64:N68",
+          "S8!I126:K143",
+          "S9!D48:H78",
+          "S9!XFD160:XFD164",
+          "S9!XFD221:XFD225",
+          "S11!B111:M189",
+          "S11!F443:O455",
+          "S11!F589:P650",
+          "S11!J872:Q916",
+          "S12!H46:J526"
+        ],
+        "con": "S5!B114",
+        "nombre": "alternativa 2"
+      }
+    ],
+    "cronogramasDe": [
+      {
+        "alternativa": 1,
+        "nombres": [
+          "S11!V21:V29",
+          "S11!V36:V48"
+        ],
+        "montos": [
+          "S11!I524:P532",
+          "S11!I541:P553"
+        ],
+        "avance": [
+          "S11!J818:Q826",
+          "S11!J835:Q847"
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "alternativa": 2,
+        "nombres": [
+          "S11!V111:V119",
+          "S11!V126:V138"
+        ],
+        "montos": [
+          "S11!I598:P606",
+          "S11!I615:P627"
+        ],
+        "avance": [
+          "S11!J872:Q880",
+          "S11!J889:Q901"
+        ],
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      }
+    ],
+    "gemelas": [
+      {
+        "de": "S8!I89:K118",
+        "a": "S8!I126:K155"
+      },
+      {
+        "de": "S9!D15:H45",
+        "a": "S9!D48:H78"
+      },
+      {
+        "de": "S11!J21:M103",
+        "a": "S11!J111:M193"
+      },
+      {
+        "de": "S11!F410:O429",
+        "a": "S11!F436:O455"
+      },
+      {
+        "de": "S11!I524:P576",
+        "a": "S11!I598:P650"
+      },
+      {
+        "de": "S11!J818:Q862",
+        "a": "S11!J872:Q916"
+      },
+      {
+        "de": "S12!C46:E526",
+        "a": "S12!H46:J526"
+      }
+    ],
+    "sinRepetir": [
+      {
+        "cuadros": [
+          "S11!B31:M36",
+          "S11!B76:M81",
+          "S11!I534:P539",
+          "S11!I563:P568",
+          "S11!J828:Q833",
+          "S11!J857:Q862"
+        ],
+        "nombres": [
+          "S5!X104:X121"
+        ],
+        "salvo": "reduccion del? riesgo|mitigaci",
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      },
+      {
+        "cuadros": [
+          "S11!B121:M126",
+          "S11!B166:M171",
+          "S11!I608:P613",
+          "S11!I637:P642",
+          "S11!J882:Q887",
+          "S11!J911:Q916"
+        ],
+        "nombres": [
+          "S5!AG104:AG121"
+        ],
+        "salvo": "reduccion del? riesgo|mitigaci",
+        "secundarias": [
+          "Construcción",
+          "Reparación",
+          "Remodelación",
+          "Reforzamiento Estructural",
+          "Adecuación",
+          "Implementación"
+        ]
+      }
+    ],
+    "conNombre": [
+      {
+        "nombres": "S8!F59:F59",
+        "datos": "S8!D59:N59"
+      },
+      {
+        "nombres": "S8!F64:F64",
+        "datos": "S8!D64:N64"
+      },
+      {
+        "nombres": "S2!P60:P69",
+        "datos": "S2!P60:V69"
+      },
+      {
+        "nombres": "S2!B60:B69",
+        "datos": "S2!B60:H69"
+      },
+      {
+        "nombres": "S2!G82:G97",
+        "datos": "S2!G82:S97"
+      },
+      {
+        "nombres": "S2!J103:J118",
+        "datos": "S2!G103:S118"
+      }
+    ],
+    "conCifras": [
+      {
+        "filas": "S4!B30:N39",
+        "cifras": "S4!E30:E39",
+        "manda": true
+      },
+      {
+        "filas": "S8!D59:N63",
+        "cifras": "S8!D59:D59",
+        "manda": true
+      },
+      {
+        "filas": "S8!D64:N68",
+        "cifras": "S8!D64:D64",
+        "manda": true
+      },
+      {
+        "filas": "S2!Q125:S130",
+        "cifras": "S2!Q125:Q130",
+        "min": 5,
+        "manda": true
+      },
+      {
+        "filas": "S11!F417:O429",
+        "cifras": "S11!F417:O429",
+        "min": 11,
+        "manda": true
+      },
+      {
+        "filas": "S11!F443:O455",
+        "cifras": "S11!F443:O455",
+        "min": 11,
+        "manda": true
+      },
+      {
+        "filas": "S10!G16:K19",
+        "cifras": "S10!G16:K19",
+        "min": 6,
+        "manda": true
+      }
+    ]
+  },
+  "revision": {
+    "opcionales": [
+      "2.03",
+      "2.04",
+      "3",
+      "3.01",
+      "3.02",
+      "3.03",
+      "3.04",
+      "3.05",
+      "3.06",
+      "3.07",
+      "3.08",
+      "3.09",
+      "4.02",
+      "7.04",
+      "9.03",
+      "PRO",
+      "IUP.2",
+      "IUP.3",
+      "IUP.4",
+      "CEV.1",
+      "CEV.2",
+      "CEV.3",
+      "CEV.4",
+      "CEV.5",
+      "CEV.6"
+    ],
+    "condicionales": {},
+    "reglas": [
+      {
+        "id": "tope-inversion",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M103"
+        ],
+        "max": 82500000,
+        "texto": "11.01: el costo total de inversión (S/ {valor}) supera el tope de la ficha técnica estándar: 15 000 UIT = S/ {max} (UIT 2026). Con ese monto corresponde un perfil."
+      },
+      {
+        "id": "tope-inversion-alt2",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M193"
+        ],
+        "max": 82500000,
+        "nivel": "aviso",
+        "texto": "11.01: el costo total de inversión de la alternativa 2 (S/ {valor}) supera el tope de la ficha técnica estándar: 15 000 UIT = S/ {max} (UIT 2026)."
+      },
+      {
+        "id": "minimo-inversion",
+        "tipo": "rango",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.01",
+        "celdas": [
+          "M103"
+        ],
+        "min": 4125000,
+        "nivel": "aviso",
+        "texto": "11.01: el costo total de inversión (S/ {valor}) no llega a 750 UIT = S/ {min} (UIT 2026). El instructivo aplica esta ficha a la mediana escala; por debajo corresponde la ficha técnica simplificada."
+      },
+      {
+        "id": "metas-sin-dimension",
+        "tipo": "rango",
+        "hoja": "ANALISIS TÉCNICO",
+        "numeral": "8.06",
+        "celdas": [
+          "XFD89"
+        ],
+        "max": 0,
+        "ver": "K89",
+        "texto": "8.06: {valor} estructura(s) de la alternativa 1 no tienen dimensión física (columna K): el formato las costea por esa dimensión y su costo queda en 0."
+      },
+      {
+        "id": "metas-sin-dimension-alt2",
+        "tipo": "rango",
+        "hoja": "ANALISIS TÉCNICO",
+        "numeral": "8.06",
+        "celdas": [
+          "XFD126"
+        ],
+        "max": 0,
+        "ver": "K126",
+        "texto": "8.06: {valor} estructura(s) de la alternativa 2 no tienen dimensión física (columna K): el formato las costea por esa dimensión y su costo queda en 0."
+      },
+      {
+        "id": "composicion-100",
+        "tipo": "rango",
+        "hoja": "EVALUACION SOCIAL",
+        "numeral": "12.02",
+        "celdas": [
+          "XFD2"
+        ],
+        "max": 0,
+        "ver": "C47",
+        "nivel": "aviso",
+        "texto": "12.02: en {valor} acción(es) con costo la composición no suma 100 %. El costo social queda mal calculado."
+      },
+      {
+        "id": "factor-danos",
+        "tipo": "rango",
+        "hoja": "Costos Evitados",
+        "numeral": "CEV.1",
+        "celdas": [
+          "E45"
+        ],
+        "min": 0,
+        "max": 1,
+        "texto": "Costos Evitados: el factor de daños ({valor}) debe estar entre 0 y 1 (70 % = 0.7)."
+      },
+      {
+        "id": "modalidad",
+        "tipo": "siEntonces",
+        "hoja": "GESTIÓN",
+        "numeral": "9.02",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "XFD151",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD152",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD153",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD154",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD155",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            }
+          ]
+        },
+        "texto": "9.02: marca la modalidad de ejecución de la alternativa 1."
+      },
+      {
+        "id": "financiamiento",
+        "tipo": "siEntonces",
+        "hoja": "GESTIÓN",
+        "numeral": "9.05",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "XFD211",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD212",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD213",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD214",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            },
+            {
+              "celda": "XFD215",
+              "hoja": "GESTIÓN",
+              "es": "VERDADERO"
+            }
+          ]
+        },
+        "texto": "9.05: marca la fuente de financiamiento de la alternativa 1."
+      },
+      {
+        "id": "cronograma-vacio",
+        "tipo": "siEntonces",
+        "hoja": "COSTO TOTAL",
+        "numeral": "11.03",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "L578",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "texto": "11.03: falta el cronograma de inversión de la alternativa 1 (el total del cronograma está en cero)."
+      },
+      {
+        "id": "van-positivo",
+        "tipo": "siEntonces",
+        "hoja": "EVALUACION SOCIAL",
+        "numeral": "12.04",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "celda": "F648",
+          "hoja": "EVALUACION SOCIAL",
+          "mayorQue": 0
+        },
+        "texto": "12.04: el VAN social no es positivo: el proyecto no muestra rentabilidad social. Revisa la hoja «Costos Evitados» y los costos."
+      },
+      {
+        "id": "sin-costos-evitados",
+        "tipo": "siEntonces",
+        "hoja": "EVALUACION SOCIAL",
+        "numeral": "12.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "M103",
+          "hoja": "COSTO TOTAL",
+          "mayorQue": 0
+        },
+        "entonces": {
+          "o": [
+            {
+              "celda": "I63",
+              "hoja": "Costos Evitados",
+              "mayorQue": 0
+            },
+            {
+              "celda": "N93",
+              "hoja": "Costos Evitados",
+              "mayorQue": 0
+            },
+            {
+              "celda": "G118",
+              "hoja": "Costos Evitados",
+              "mayorQue": 0
+            },
+            {
+              "celda": "G143",
+              "hoja": "Costos Evitados",
+              "mayorQue": 0
+            },
+            {
+              "celda": "G168",
+              "hoja": "Costos Evitados",
+              "mayorQue": 0
+            },
+            {
+              "celda": "G178",
+              "hoja": "Costos Evitados",
+              "mayorQue": 0
+            }
+          ]
+        },
+        "texto": "12.01: la hoja «Costos Evitados» no tiene ningún monto: sin ella la ficha no tiene beneficios sociales."
+      },
+      {
+        "id": "recuperacion-sin-up",
+        "tipo": "siEntonces",
+        "hoja": "UNIDAD PRODUCTORA",
+        "numeral": "3.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "B44",
+          "hoja": "DATOS GENERALES",
+          "es": "Recuperación"
+        },
+        "entonces": {
+          "celda": "F14",
+          "hoja": "UNIDAD PRODUCTORA",
+          "lleno": true
+        },
+        "texto": "3.01: el proyecto es de Recuperación: falta el diagnóstico de la defensa ribereña existente (sección 3)."
+      },
+      {
+        "id": "creacion-con-up",
+        "tipo": "siEntonces",
+        "hoja": "UNIDAD PRODUCTORA",
+        "numeral": "3.01",
+        "nivel": "aviso",
+        "si": {
+          "celda": "F14",
+          "hoja": "UNIDAD PRODUCTORA",
+          "lleno": true
+        },
+        "entonces": {
+          "celda": "B44",
+          "hoja": "DATOS GENERALES",
+          "es": "Recuperación"
+        },
+        "texto": "3.01: hay datos de una defensa ribereña existente y la naturaleza (1.03) no es Recuperación. En un proyecto de Creación la sección 3 queda vacía."
+      },
+      {
+        "id": "falta-R17",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R17",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nivel de gobierno (R17). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R19",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R19",
+          "lleno": true
+        },
+        "texto": "1.01: falta la entidad (R19). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R21",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R23",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R21",
+          "lleno": true
+        },
+        "texto": "1.01: falta el nombre de la Unidad Formuladora (R21). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      },
+      {
+        "id": "falta-R23",
+        "tipo": "siEntonces",
+        "numeral": "1.01",
+        "si": {
+          "o": [
+            {
+              "celda": "R17",
+              "lleno": true
+            },
+            {
+              "celda": "R19",
+              "lleno": true
+            },
+            {
+              "celda": "R21",
+              "lleno": true
+            }
+          ]
+        },
+        "entonces": {
+          "celda": "R23",
+          "lleno": true
+        },
+        "texto": "1.01: falta el responsable de la Unidad Formuladora (R23). El resto de la institucionalidad ya tiene datos y este también se exige (instructivo, 1.01)."
+      }
+    ],
+    "prosa": [
+      "CONCLUSIONES!B6:B23",
+      "MARCO LOGICO!B12:N45"
+    ]
+  },
+  "profundo": {
+    "identidad": [
+      {
+        "celda": "R19",
+        "nombre": "Entidad"
+      },
+      {
+        "celda": "R21",
+        "nombre": "Unidad formuladora"
+      },
+      {
+        "celda": "U44",
+        "nombre": "Localización (la arma la ficha con el área de influencia)"
+      }
+    ],
+    "alcance": [],
+    "consulta": "criterios de aplicación de la ficha técnica estándar de defensas ribereñas, punto crítico, periodo de retorno, faja marginal, contenido mínimo, consistencia de la información, costos evitados, criterios de viabilidad del proyecto de inversión"
+  }
+}

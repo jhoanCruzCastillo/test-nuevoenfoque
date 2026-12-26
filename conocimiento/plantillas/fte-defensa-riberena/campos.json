@@ -1,0 +1,111 @@
+[
+ {
+  "celda": "R17",
+  "rango": "R17:AA17",
+  "fila": 17,
+  "col": 18,
+  "filaFin": 17,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Nivel de gobierno",
+  "columna": "",
+  "fila_texto": "Nivel de gobierno",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "GOBIERNO NACIONAL",
+    "GOBIERNO REGIONAL",
+    "GOBIERNO LOCAL"
+   ]
+  },
+  "id": "R17"
+ },
+ {
+  "celda": "R19",
+  "rango": "R19:AA19",
+  "fila": 19,
+  "col": 18,
+  "filaFin": 19,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Entidad",
+  "columna": "",
+  "fila_texto": "Entidad",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "R19"
+ },
+ {
+  "celda": "R21",
+  "rango": "R21:AA21",
+  "fila": 21,
+  "col": 18,
+  "filaFin": 21,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Nombre de la UF: (Nombre de la Unidad Orgánica a la que pertenece la UF)",
+  "columna": "",
+  "fila_texto": "Nombre de la UF: (Nombre de la Unidad Orgánica a la que pertenece la UF)",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "R21"
+ },
+ {
+  "celda": "R23",
+  "rango": "R23:AA23",
+  "fila": 23,
+  "col": 18,
+  "filaFin": 23,
+  "colFin": 27,
+  "seccion": "1.01",
+  "etiqueta": "Responsable de la UF",
+  "columna": "",
+  "fila_texto": "Responsable de la UF",
+  "ejemplo": "",
+  "validacion": null,
+  "id": "R23"
+ },
+ {
+  "celda": "B44",
+  "rango": "B44:H44",
+  "fila": 44,
+  "col": 2,
+  "filaFin": 44,
+  "colFin": 8,
+  "seccion": "1.03",
+  "etiqueta": "Nombre del proyecto",
+  "columna": "Naturaleza de la intervención",
+  "fila_texto": "Nombre del proyecto",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "lista",
+   "valores": [
+    "Creación",
+    "Ampliación",
+    "Mejoramiento",
+    "Recuperación",
+    "Mejoramiento y Ampliación"
+   ]
+  },
+  "id": "B44"
+ },
+ {
+  "celda": "M58",
+  "rango": "M58:AA58",
+  "fila": 58,
+  "col": 13,
+  "filaFin": 58,
+  "colFin": 27,
+  "seccion": "1.04",
+  "etiqueta": "Contribución al cierre de brecha",
+  "columna": "Valor (número de puntos críticos que el proyecto protege)",
+  "fila_texto": "Contribución al cierre de brecha",
+  "ejemplo": "",
+  "validacion": {
+   "tipo": "numero",
+   "detalle": "Número"
+  },
+  "id": "M58"
+ }
+]

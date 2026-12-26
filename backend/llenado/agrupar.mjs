@@ -45,6 +45,7 @@ export function cuadrosPorPeriodos(texto) {
     if (con.length < 3 || ps[con[0]].n !== 1 || con.some((k, j) => ps[k].u !== ps[con[0]].u || ps[k].n !== j + 1)) return;
     const filas = [];
     const sueltas = [];
+    const cortas = [];
     let sinCeldas = 0;
     for (let j = i + 1; j < lineas.length && j < i + 60; j++) {
       if (!lineas[j].trim()) break;
@@ -59,6 +60,8 @@ export function cuadrosPorPeriodos(texto) {
       if (f.length !== enc.length) {
         // Fila a la que el texto le perdió las celdas vacías: no se sabe de qué periodo es cada monto.
         sueltas.push(plana(lineas[j]));
+        // En una hoja de cálculo solo se pierden las vacías del final: la usa quien sabe que el texto es de una.
+        if (f.length < enc.length && lineas[j].includes('\t')) cortas.push({ linea: lineas[j], plana: plana(lineas[j]), nombre: rotulo(f[0]), montos: con.map((k) => aNumero(f[k])) });
         continue;
       }
       filas.push({ linea: lineas[j], plana: plana(lineas[j]), nombre: rotulo(f[0]), montos: con.map((k) => aNumero(f[k])) });
@@ -68,7 +71,8 @@ export function cuadrosPorPeriodos(texto) {
     if (antes?.enc === plana(l) && !filas.some((f) => antes.filas.some((g) => g.nombre === f.nombre))) {
       antes.filas.push(...filas);
       antes.sueltas.push(...sueltas);
-    } else cuadros.push({ enc: plana(l), unidad: ps[con[0]].u, ultimo: con.length, filas, sueltas });
+      antes.cortas.push(...cortas);
+    } else cuadros.push({ enc: plana(l), unidad: ps[con[0]].u, ultimo: con.length, filas, sueltas, cortas });
   });
   return cuadros;
 }

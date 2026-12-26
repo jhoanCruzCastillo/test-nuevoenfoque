@@ -103,6 +103,9 @@ igual('un número en una columna de cantidad sí', esRotulo({ etiqueta: 'Consult
 igual('un texto en una columna de texto sí', esRotulo({ etiqueta: 'Funcional', columna: 'Funcional con:' }, 'Salud mental'), false);
 igual('un nombre con números sí (aunque la columna sea de cantidad)', esRotulo({ etiqueta: 'Partida', columna: 'N° de partida' }, 'P11028745'), false);
 igual('validar lo rechaza', validar({ etiqueta: 'Ambiente', columna: 'Cantidad' }, 'Ambiente').ok, false);
+const deCodigo = { etiqueta: 'Acciones de la alternativa, fila 1', columna: 'Acción excluyente (Ae) · código, ej. «a 1.1» · alternativa 1', validacion: { tipo: 'texto' } };
+igual('«Ninguna» no es el código de una acción', validar(deCodigo, 'Ninguna').ok, false);
+igual('«a 2.1» sí', validar(deCodigo, 'a 2.1'), { ok: true, valor: 'a 2.1' });
 igual('una lista decide sola (su opción puede llamarse como la fila)', validar({ etiqueta: 'Sí', validacion: { tipo: 'lista', valores: ['Sí', 'No'] } }, 'Sí').ok, true);
 
 log('\ncasillas X / -');
@@ -190,6 +193,12 @@ for (const [nota, esperado] of [
   ['Monto del presupuesto de obra; suma: 1200 + 300', false],
   ['Peligro 2 = Deslizamientos. Se asume el mismo orden que en 2.1.5.', false],
   ['Se asume el mismo orden que en 2.1.5; se infiere el grado medio.', true],
+  ['Se asume que es la 1.ª meta de infraestructura de 8.06.', false],
+  ['Se asume el orden del cuadro porque las filas no traen número.', false],
+  ['Se asume que el orden de las unidades productoras coincide con el orden de las filas del documento.', false],
+  ['Se asume que los bimestres 1 a 4 son los periodos 1 a 4.', false],
+  ['Se asume que es un monto anual.', true],
+  ['Se asume que es la 1.ª meta; se infiere el costo.', true],
   ['', false],
 ]) igual(`${esperado ? 'dudosa' : 'no dudosa'}: «${nota.slice(0, 60)}»`, notaDudosa(nota), esperado);
 
@@ -1893,6 +1902,59 @@ log('\nfilas por nombre (ficha de riego)');
   const muro = ['I104', 'K134', 'J134'].map((campo) => ({ campo, valor: campo === 'I104' ? 299000 : 149500, cita: 'Muros parapeto | 149 500 | 149 500 | 299 000' }));
   const dos = 'El costo de inversión de los muros parapeto no es S/ 299 000 sino S/ 312 000; por eso su monto en el mes 7 del cronograma financiero no es S/ 149 500 sino S/ 162 500. Lo demás no cambia.';
   igual('dos correcciones en una frase: el costo y su mes', erratasSinUbicar(e, dos, [], muro).map((x) => [x.campo, x.valor]), [['I104', 312000], ['K134', 162500]]);
+}
+
+// ---------------------------------------------------------------- Ficha de defensa ribereña: las dos alternativas
+{
+  const { accionesSinRepetir } = await import('../../backend/llenado/porNombre.mjs');
+  const { filasEnLasDos } = await import('../../backend/llenado/alternativas.mjs');
+  const e = await esquemaListo(registro.get('fte-defensa-riberena'));
+  const ids = (l) => (l ?? []).map((x) => x.campo);
+  const obra = 'Construcción – Muro de protección\t865\t7 240\t6 262 600';
+  const medida = 'Medidas de reducción del riesgo: Construcción – Muro de protección\t40\t7 240';
+  const actuales = await leerHojas(path.join(ROOT, 'conocimiento/plantillas/fte-defensa-riberena/base.xlsx'), e.hojas);
+  const accion = Object.entries({ 'S5!G56': 'Construcción', 'S5!I56': 'Muro de protección', 'S5!F104': 'a 1.1' }).map(([campo, valor]) => ({ campo, valor, cita: 'x' }));
+  const sin = (cita, ...antes) => ids(accionesSinRepetir(e, new Map([['a', [...antes, m21, m31(cita)]]]), actuales).get('a'));
+  const m31 = (cita) => ({ campo: 'S11!E31', valor: 'Muro de protección', cita });
+  const m21 = { campo: 'S11!M21', valor: 7240, cita: obra };
+  igual('el muro de la alternativa no es además una medida de reducción del riesgo', sin(obra, ...accion), ['S5!G56', 'S5!I56', 'S5!F104', 'S11!M21']);
+  igual('si la línea dice que es una medida, se queda', sin(medida, ...accion), []);
+  igual('sin las acciones de la alternativa no se decide', sin(obra), []);
+
+  const plan = (uno, dos) => ['Cronograma físico de la alternativa 1', 'Acción\tBim 1\tBim 2', uno, '', 'Cronograma físico de la alternativa 2', 'Acción\tBim 1\tBim 2', dos].join('\n');
+  const fila = 'Implementación – Plan de contingencia\t40 %\t60 %';
+  const mitad = [{ campo: 'S11!J835', valor: 0.4, cita: fila }, { campo: 'S11!K835', valor: 0.6, cita: fila }];
+  const con = (texto, datos = mitad) => ids(filasEnLasDos(e, new Map([['a', datos]]), new Map([['a', texto]])).get('a'));
+  igual('la misma fila en las dos alternativas llena las dos', con(plan(fila, fila)), ['S11!J835', 'S11!K835', 'S11!J889', 'S11!K889']);
+  igual('y de la 2 a la 1', con(plan(fila, fila), [{ campo: 'S11!J889', valor: 0.4, cita: fila }]), ['S11!J889', 'S11!J835']);
+  igual('si la de la 2 es distinta, no se copia', con(plan(fila, fila.replace('40 %\t60', '50 %\t50'))), []);
+  igual('si el valor no está en la línea, no se copia', con(plan(fila, fila), [{ ...mitad[0], valor: 0.7 }]), []);
+  igual('si la línea ya está en otra fila de la otra alternativa, no se copia', con(plan(fila, fila), [mitad[0], { campo: 'S11!J890', valor: 0.4, cita: fila }]), []);
+  const { renglonRepetido } = await import('../../backend/llenado/propuesta.mjs');
+  const trazo = 'Ambas márgenes entre 0+000 y 1+450';
+  const lugar = (cita) => [...renglonRepetido(e, [{ campo: 'S8!F59', valor: trazo, cita: trazo }, { campo: 'S8!F64', valor: trazo, cita }], `1\t${trazo}\n2\tMismo trazo de la alternativa 1`)];
+  igual('«mismo trazo de la alternativa 1» no es un renglón repetido', lugar('2 | Mismo trazo de la alternativa 1'), []);
+  igual('el renglón de la 1 copiado en la 2, sí', lugar(trazo), [1]);
+  const dique = 'Construcción – Dique de protección\t20 %\t36 %';
+  const doble = [
+    ...Object.entries({ 'S5!G56': 'Construcción', 'S5!I56': 'Muro de protección', 'S5!G57': 'Construcción', 'S5!I57': 'Dique de protección', 'S5!G58': 'Construcción', 'S5!I58': 'Espigón', 'S5!F104': 'a 1.1', 'S5!F114': 'a 1.2', 'S5!F115': 'a 1.3' }).map(([campo, valor]) => ({ campo, valor, cita: 'x' })),
+    { campo: 'S12!J49', valor: '0.80', cita: dique }, { campo: 'S12!H54', valor: 0.2, cita: dique }, { campo: 'S12!J56', valor: '0.80', cita: dique },
+  ];
+  igual('los porcentajes van con los factores de su acción', ids(filasPorNombre(e, new Map([['a', doble]]), actuales).get('a')).slice(9), ['S12!J49', 'S12!H47']);
+  const { completarCronogramas } = await import('../../backend/llenado/porNombre.mjs');
+  const acciones2 = doble.slice(0, 9);
+  const avance = (n, ...filas) => [`Cronograma físico de la alternativa ${n}`, 'Acción\tTrimestre 1\tTrimestre 2\tTrimestre 3', ...filas].join('\n');
+  const deDique = 'Construcción – Dique de protección\t\t40 %\t60 %';
+  const deEspigon = 'Construcción – Espigón\t30 %\t70 %\t';
+  const hoja = `${avance(1, 'Construcción – Muro de protección\t\t\t100 %')}\n\n${avance(2, deDique, deEspigon)}`;
+  const completa = (...datos) => (completarCronogramas(e, new Map([['a', [...acciones2, ...datos]]]), new Map([['a', hoja]]), actuales).get('a') ?? []).slice(9 + datos.length).map((x) => [x.campo, x.valor]);
+  igual('la fila del cronograma que falta se lee del cuadro', completa({ campo: 'S11!J873', valor: 0.3, cita: deEspigon }, { campo: 'S11!K873', valor: 0.7, cita: deEspigon }), [['S11!K872', 0.4], ['S11!L872', 0.6]]);
+  const enHoja = (titulo) => completarCronogramas(e, new Map([['a', [...acciones2, { campo: 'S11!K872', valor: 0.4, cita: deDique }]]]), new Map([['a', `${titulo}\n${avance(2, deDique, 'Construcción – Espigón\t\t100 %')}`]]), actuales).get('a')?.slice(10).map((x) => x.campo);
+  igual('en una hoja de cálculo, una fila sin sus vacías del final se lee', enHoja('## Sheet 3: Cronograma'), ['S11!K873']);
+  igual('en otro texto no se sabe de qué periodo es', enHoja('Cronograma'), undefined);
+  igual('si lo dado no coincide con el cuadro, no se completa', completa({ campo: 'S11!J873', valor: 0.5, cita: deEspigon }), []);
+  igual('si no hay ninguna fila dada, tampoco', completa(), []);
+  igual('si la otra alternativa ya tiene su dato, no se toca', con(plan(fila, fila), [mitad[0], { campo: 'S11!J889', valor: 0.4, cita: fila }]), []);
 }
 
 log(`\n${ok}/${ok + mal}`);

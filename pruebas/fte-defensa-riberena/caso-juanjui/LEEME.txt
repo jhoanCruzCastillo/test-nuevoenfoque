@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE DEFENSAS RIBEREÑAS (no es un documento oficial)
+
+Caso: Defensa ribereña del río Huallaga – Juanjuí (recuperación, una alternativa)
+Plantilla: fte-defensa-riberena. Lo genera generar_casos.py con los datos de caso_juanjui.py.
+
+Qué prueba (control, no se usó para afinar): selva, gobierno nacional, recuperación de un enrocado con plan de mantenimiento, una alternativa, zona urbana sin cultivos y cinco trimestres.
+Conflicto: longitud del muro (04: 1 640 m; 09: 1 460 m).
+Fe de erratas: vida útil (30 -> 35 años) y recuperación de Puerto Amberes (6 200 000 -> 6 500 000).
+Sin dato: agricultura, otros involucrados, responsables de la alternativa 2.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-defensa-riberena/caso-juanjui

@@ -1,0 +1,11 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FTE DE DEFENSAS RIBEREÑAS (no es un documento oficial)
+
+Caso: Defensa ribereña urbana del río Huertas – Ambo (creación, una alternativa)
+Plantilla: fte-defensa-riberena. Lo genera generar_casos.py con los datos de caso_ambo.py.
+
+Qué prueba: creación urbana sin defensa previa (la sección 3 queda vacía), una sola alternativa (la 2 queda vacía), sin tierras de cultivo, cronograma de ocho meses y liquidación sin costo.
+Conflicto: cota del terminal terrestre (02: 2 062.9; 05: 2 061.2).
+Fe de erratas: fin de la ejecución contractual (19/11/2027 -> 26/11/2027).
+Sin dato: responsable de la unidad formuladora, otros involucrados, oferta sin proyecto, mantenimiento sin proyecto, preguntas sobre los efectos de un desastre.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-defensa-riberena/caso-ambo
