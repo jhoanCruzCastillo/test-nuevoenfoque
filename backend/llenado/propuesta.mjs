@@ -21,7 +21,7 @@ import { accionesEnSuGrupo, activosEnSuProceso, cronogramaPorNombre, hastaElNume
 import { fichaJunta, juntarRegistros, repartirPorMonto, totalDeSuRegistro } from './porMonto.mjs';
 import { filasPorNombre } from './porNombre.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
-import { completarPorRotulo, completarRenglones, erratasDeMas, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
+import { completarPorRotulo, completarRenglones, erratasConSuDato, erratasDeMas, erratasSinUbicar, listasDesdeArriba, numeroSiEs } from './renglones.mjs';
 import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, esRotulo, textoTrasRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
 // `corrige`: el archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda).
@@ -212,21 +212,23 @@ export function lineaEnDosFilas(esquema, datos, texto = null) {
   // «Factor de corrección del expediente técnico (estudio definitivo) ...: 0.79»: la IA recortó la línea, que nombra más
   // filas («…, la supervisión, la gestión del proyecto y la liquidación»). Se mira la línea entera.
   const enteras = new Map();
-  const entera = (cita) => {
+  const entera = (cita, marca) => {
     const [ini, fin = ''] = String(cita).split(/\s*(?:…|\.\.\.)\s*/);
     // Una frase cortada sin puntos suspensivos («El objetivo es aumentar los usuarios atendidos y reducir») también.
     const frase = ini === String(cita) && ini.trim().length >= 40 && !/[|\t]|[.:;]\s*$/.test(ini);
     if (!texto || (ini === String(cita) && !frase) || ini.trim().length < 12) return cita;
     if (!enteras.has(cita)) {
       const en = String(texto).split(/\r?\n/).filter((l) => clave(l).startsWith(clave(ini)) && clave(l).includes(clave(fin).replace(/^[\s:.,]+/, '')));
-      enteras.set(cita, en.length === 1 ? en[0] : cita);
+      // Dos marcas de una frase que sigue en el renglón de abajo del PDF («Se financia con recursos ordinarios y recursos / determinados.»).
+      const seguido = marca && frase && !en.length ? clave(texto).split(clave(ini)) : [];
+      enteras.set(cita, en.length === 1 ? en[0] : seguido.length === 2 ? `${ini}${/^.{0,200}?(?=\.(?:\s|$)|$)/.exec(seguido[1])?.[0] ?? ''}` : cita);
     }
     return enteras.get(cita);
   };
   const grupos = new Map(); // hoja|sección|grupo|línea → fila → { campo, indices }
   datos.forEach((d, i) => {
     const c = esquema.porId.get(d?.campo);
-    const cita = deLinea(plano(entera(d?.cita ?? '')));
+    const cita = deLinea(plano(entera(d?.cita ?? '', /^x$/i.test(String(d?.valor ?? '')))));
     // Un lugar (validacion.catalogo) puede ser el mismo en dos filas: la zona sanitaria y su sector, en un distrito.
     if (!c || !Number.isInteger(c.fila) || cita.length < 12 || c.validacion?.catalogo) return;
     const k = `${c.hoja}|${c.seccion}|${c.grupo ?? ''}|${cita}`;
@@ -1107,10 +1109,12 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     const porRotulo = completarPorRotulo(esquema, [...datos, ...mas], texto, r.descartados);
     if (va.size || mas.length || porRotulo.length) con(id, [...datos, ...mas, ...porRotulo]);
   }
+  const corregidos = []; // qué dato de otro archivo corrige cada errata: si ese dato cambia de fila, la errata va con él
   for (const [id, { r, texto }] of leidos) {
     if (!r?.corrige) continue;
     const ajenos = [...leidos].filter(([otro, x]) => otro !== id && !x.r?.corrige).flatMap(([, x]) => x.r?.datos ?? []);
     const mas = erratasSinUbicar(esquema, texto, r.datos, ajenos);
+    for (const x of mas) for (const d of ajenos) if (d.campo === x.campo && numeroSiEs(d.valor) === x.corrige) corregidos.push({ archivo: id, campo: x.campo, valor: d.valor, cita: d.cita });
     const sobran = erratasDeMas(r.datos, ajenos);
     if (mas.length || sobran.size) con(id, [...(r.datos ?? []).filter((d) => !sobran.has(d)), ...mas]);
   }
@@ -1122,7 +1126,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
   const conTexto = (f) => (e, datos, escrito) => f(e, datos, new Map([...leidos].map(([k, x]) => [k, x.texto])), escrito);
   const escrita = fichaJunta(esquema, actuales);
-  for (const ordenar of [juntarRegistros, conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), hastaElNumero, ubigeosPorNombre, repartirPorMonto]) {
+  for (const ordenar of [juntarRegistros, conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), hastaElNumero, ubigeosPorNombre, (e, datos) => erratasConSuDato(datos, corregidos), repartirPorMonto]) {
     const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), ordenar === repartirPorMonto ? actuales : escrita);
     for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
     for (const x of cambios.avisos ?? [])

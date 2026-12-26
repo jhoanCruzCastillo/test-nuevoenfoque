@@ -245,11 +245,23 @@ export function sinDeducidos(esquema, porArchivo, textos, actuales = new Map()) 
       const lineas = cuadrosPorPeriodos(textos.get(id)).flatMap((q) => q.filas.map((f) => f.plana));
       if (!lineas.length) continue;
       const deMontos = (cita) => {
-        const c = plana(cita).replace(/(?:\s*(?:\.\.\.|…))+$/, '');
-        return c.length >= 10 && lineas.some((l) => l.startsWith(c) || c.startsWith(l));
+        // «Reservorio de 40 m3 ... 121 575 (Mes 3)»: el nombre de la fila y uno de sus montos.
+        const [c, ...resto] = plana(cita).split(/\s*(?:\.\.\.|…)\s*/).map((x) => x.replace(/\s*\(?\bmes \d+\)?$/, '')).filter(Boolean);
+        return c?.length >= 10 && lineas.some((l) => (l.startsWith(c) || c.startsWith(l)) && resto.every((x) => l.includes(x)));
       };
       quitar(id, (d, c) => c && esquema.fechas.some((t) => enRango(d.campo, c, t)) && deMontos(d.cita));
     }
+  if (esquema.fechas?.length) {
+    // «La ejecución se inicia en febrero de 2027», puesta en cada fila como 01/02/2027: no compite con la fecha de la fila que da otro archivo.
+    const conDia = (d) => /\b\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}\b|\b\d{1,2}\s+de\s+[a-z]{4,}/.test(plana(d.cita));
+    const suya = (d) => { const c = esquema.porId.get(d.campo); return c && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(String(d.valor ?? '')) && esquema.fechas.some((t) => enRango(d.campo, c, t)); };
+    const dadas = new Set([...porArchivo.values()].flat().filter((d) => suya(d) && conDia(d)).map((d) => d.campo));
+    for (const [id, datos] of porArchivo) {
+      const filas = new Map();
+      for (const d of datos) if (suya(d) && !conDia(d)) filas.set(plana(d.cita), (filas.get(plana(d.cita)) ?? new Set()).add(esquema.porId.get(d.campo).fila));
+      quitar(id, (d) => suya(d) && dadas.has(d.campo) && filas.get(plana(d.cita))?.size > 1);
+    }
+  }
   for (const { campos, con, nombre } of esquema.soloSi ?? []) {
     if (!vacio(lector(esquema, porArchivo, actuales)(con))) continue;
     for (const id of porArchivo.keys()) quitar(id, (d, c) => c && campos.some((t) => enRango(d.campo, c, t)) && !plana(d.cita).includes(clave(nombre)));

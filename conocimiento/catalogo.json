@@ -214,6 +214,31 @@
       ]
     },
     {
+      "id": "mef-formato-7d",
+      "titulo": "Formato N° 07-D: Registro de IOARR - Estado de Emergencia",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01; incorporado por la R.D. N° 005-2020-EF/63.01",
+      "archivo": "fuentes/mef/Formato7D.xlsx",
+      "url": "https://www.gob.pe/institucion/mef/normas-legales/462421-005-2020-ef-63-01",
+      "uso": "El formato oficial. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/ioarr-7d/preparar_base.py), con sus cuadros ampliados.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mef-rd-0002-2023",
+      "titulo": "Disposiciones para la identificación, registro, aprobación y ejecución de IOARR ante la declaratoria de estado de emergencia",
+      "emisor": "MEF – DGPMI",
+      "norma": "R.D. N° 0002-2023-EF/63.01, que modifica la R.D. N° 005-2020-EF/63.01",
+      "archivo": "fuentes/mef/RD_0002-2023-EF-63.01.pdf",
+      "url": "https://spij.minjus.gob.pe/Normas/covid19/ECONOMIA_Y_FINANZAS/RESOLUCION_DIRECTORAL_0002-2023-EF-63.01.pdf",
+      "texto": "texto/RD_0002-2023-EF-63.01.txt",
+      "uso": "Cuándo corresponde el Formato 07-D (artículo 137) o el 07-E (peligro inminente y desastres), qué tipos de IOARR admite cada uno, el plazo para aprobar (30 días posteriores) y el de ejecución (un año, prorrogable otro).",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
       "id": "mef-lineamientos-ioarr",
       "titulo": "Lineamientos para la identificación y registro de las inversiones de optimización, de ampliación marginal, de rehabilitación y de reposición",
       "emisor": "MEF – DGPMI",

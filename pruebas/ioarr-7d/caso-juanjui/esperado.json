@@ -1,0 +1,449 @@
+{
+ "plantilla": "ioarr-7d",
+ "caso": "San Martín: adquisición masiva de equipos de oxígeno y ventilación en establecimientos de salud",
+ "celdas": {
+  "C7": {
+   "~": "Adquisición masiva de concentradores de"
+  },
+  "E9": 2744310,
+  "E11": {
+   "~": "326-2026-PCM"
+  },
+  "E17": {
+   "~": "Salud"
+  },
+  "E19": {
+   "~": "Salud individual"
+  },
+  "E21": {
+   "~": "Atención médica básica"
+  },
+  "E23": {
+   "~": "Salud"
+  },
+  "E25": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "E27": {
+   "~": "Establecimientos de salud"
+  },
+  "H32": "Gobierno Regional",
+  "H33": {
+   "~": "Gobierno Regional de San Martín"
+  },
+  "H34": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H35": {
+   "~": "Deysi Saavedra Tuesta"
+  },
+  "H38": "Gobierno Regional",
+  "H39": {
+   "~": "Gobierno Regional de San Martín"
+  },
+  "H40": {
+   "~": "Unidad Formuladora de la Dirección"
+  },
+  "H41": {
+   "~": "Wilder Pinchi Shupingahua"
+  },
+  "H44": "Gobierno Regional",
+  "H45": {
+   "~": "Gobierno Regional de San Martín"
+  },
+  "H46": {
+   "~": "Oficina de Gestión de Inversiones"
+  },
+  "H47": {
+   "~": "Milagros Rengifo Isuiza"
+  },
+  "H50": {
+   "~": "400 Salud San Martín"
+  },
+  "H105": {
+   "~": "400 Salud San Martín"
+  },
+  "C299": {
+   "~": "El brote respiratorio llevó la"
+  },
+  "C316": {
+   "~": "Concentradores de oxígeno"
+  },
+  "E316": {
+   "~": "Concentrador estacionario de flujo doble"
+  },
+  "C317": {
+   "~": "Ventiladores de transporte"
+  },
+  "E317": {
+   "~": "Ventilador portátil de turbina para"
+  },
+  "C318": {
+   "~": "Monitores de cinco"
+  },
+  "E318": {
+   "~": "Monitor de 12 pulgadas con"
+  },
+  "C328": "00006331",
+  "D328": {
+   "~": "304150 E"
+  },
+  "F328": {
+   "~": "Hospital Juanjuí"
+  },
+  "I328": {
+   "~": "Juanjuí"
+  },
+  "C329": "00006372",
+  "D329": {
+   "~": "307025 E"
+  },
+  "F329": {
+   "~": "Hospital Saposoa"
+  },
+  "I329": {
+   "~": "Saposoa"
+  },
+  "C330": "00006413",
+  "D330": {
+   "~": "309900 E"
+  },
+  "F330": {
+   "~": "Hospital Bellavista"
+  },
+  "I330": {
+   "~": "Bellavista"
+  },
+  "C331": "00006454",
+  "D331": {
+   "~": "312775 E"
+  },
+  "F331": {
+   "~": "Hospital Picota"
+  },
+  "I331": {
+   "~": "Picota"
+  },
+  "C332": "00006495",
+  "D332": {
+   "~": "315650 E"
+  },
+  "F332": {
+   "~": "Hospital Tocache"
+  },
+  "I332": {
+   "~": "Tocache"
+  },
+  "C333": "00006536",
+  "D333": {
+   "~": "318525 E"
+  },
+  "F333": {
+   "~": "Centro de Salud Uchiza"
+  },
+  "I333": {
+   "~": "Uchiza"
+  },
+  "C334": "00006577",
+  "D334": {
+   "~": "321400 E"
+  },
+  "F334": {
+   "~": "Centro de Salud Lamas"
+  },
+  "I334": {
+   "~": "Lamas"
+  },
+  "C335": "00006618",
+  "D335": {
+   "~": "324275 E"
+  },
+  "F335": {
+   "~": "Centro de Salud San José"
+  },
+  "I335": {
+   "~": "San José de Sisa"
+  },
+  "C336": "00006659",
+  "D336": {
+   "~": "327150 E"
+  },
+  "F336": {
+   "~": "Centro de Salud Soritor"
+  },
+  "I336": {
+   "~": "Soritor"
+  },
+  "C337": "00006700",
+  "D337": {
+   "~": "330025 E"
+  },
+  "F337": {
+   "~": "Centro de Salud Nueva Cajamarca"
+  },
+  "I337": {
+   "~": "Nueva Cajamarca"
+  },
+  "C338": "00006741",
+  "D338": {
+   "~": "332900 E"
+  },
+  "F338": {
+   "~": "Centro de Salud Campanilla"
+  },
+  "I338": {
+   "~": "Campanilla"
+  },
+  "C339": "00006782",
+  "D339": {
+   "~": "335775 E"
+  },
+  "F339": {
+   "~": "Centro de Salud Pajarillo"
+  },
+  "I339": {
+   "~": "Pajarillo"
+  },
+  "C340": "00006823",
+  "D340": {
+   "~": "338650 E"
+  },
+  "F340": {
+   "~": "Centro de Salud Papaplaya"
+  },
+  "I340": {
+   "~": "Papaplaya"
+  },
+  "C341": "00006864",
+  "D341": {
+   "~": "341525 E"
+  },
+  "F341": {
+   "~": "Centro de Salud Chazuta"
+  },
+  "I341": {
+   "~": "Chazuta"
+  },
+  "C369": "Optimización",
+  "D369": {
+   "~": "Adquisición"
+  },
+  "E369": {
+   "~": "Concentradores de oxígeno de"
+  },
+  "F369": "Equipo",
+  "G369": "Unidad",
+  "H369": 84,
+  "I369": 378000,
+  "C370": "Optimización",
+  "D370": {
+   "~": "Adquisición"
+  },
+  "E370": {
+   "~": "Ventiladores de transporte"
+  },
+  "F370": "Equipo",
+  "G370": "Unidad",
+  "H370": 28,
+  "I370": 1512000,
+  "C371": "Optimización",
+  "D371": {
+   "~": "Adquisición"
+  },
+  "E371": {
+   "~": "Monitores de cinco parámetros"
+  },
+  "F371": "Equipo",
+  "G371": "Unidad",
+  "H371": 42,
+  "I371": 588000,
+  "J369": "01/03/2027",
+  "K369": "30/04/2027",
+  "J370": "15/03/2027",
+  "K370": "31/05/2027",
+  "J371": "01/04/2027",
+  "K371": "31/05/2027",
+  "I381": 21500,
+  "I382": 34800,
+  "I383": 9200,
+  "E392": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E396": 5,
+  "F400": 189000,
+  "G400": 189000,
+  "F401": 504000,
+  "G401": 504000,
+  "H401": 504000,
+  "G402": 294000,
+  "H402": 294000,
+  "E414": 21500,
+  "F415": 11600,
+  "G415": 11600,
+  "H415": 11600,
+  "I416": 9200,
+  "G426": 42,
+  "H426": 42,
+  "G427": 9,
+  "H427": 9,
+  "I427": 10,
+  "H428": 21,
+  "I428": 21,
+  "F442": "X",
+  "F449": "X",
+  "F452": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "F13",
+  "D108",
+  "H111",
+  "C319",
+  "E319",
+  "C320",
+  "E320",
+  "C342",
+  "D342",
+  "F342",
+  "I342",
+  "C343",
+  "D343",
+  "F343",
+  "I343",
+  "C372",
+  "D372",
+  "E372",
+  "F372",
+  "G372",
+  "H372",
+  "I372",
+  "C373",
+  "D373",
+  "E373",
+  "F373",
+  "G373",
+  "H373",
+  "I373",
+  "C462",
+  "D462",
+  "E462",
+  "F462",
+  "G462",
+  "H462",
+  "I462",
+  "C463",
+  "D463",
+  "E463",
+  "F463",
+  "G463",
+  "H463",
+  "I463",
+  "I470",
+  "I471",
+  "I472",
+  "I386",
+  "E400",
+  "H400",
+  "I400",
+  "E401",
+  "I401",
+  "E402",
+  "F402",
+  "I402",
+  "F414",
+  "G414",
+  "H414",
+  "I414",
+  "E415",
+  "I415",
+  "E416",
+  "F416",
+  "G416",
+  "H416",
+  "F426",
+  "I426",
+  "J426",
+  "F427",
+  "J427",
+  "F428",
+  "G428",
+  "J428",
+  "F443",
+  "F444",
+  "F450",
+  "F451",
+  "F453",
+  "F479",
+  "F480",
+  "F481",
+  "F487",
+  "F488",
+  "F489",
+  "F490",
+  "F491",
+  "C120",
+  "C125",
+  "C128",
+  "C140",
+  "C158",
+  "C189",
+  "C196",
+  "C204",
+  "C224",
+  "C247",
+  "C255",
+  "C267",
+  "C279",
+  "H144",
+  "H146",
+  "H148",
+  "H166",
+  "H171",
+  "H176",
+  "H178",
+  "H180",
+  "H263",
+  "H286",
+  "H288",
+  "G232",
+  "G234",
+  "G238",
+  "C212",
+  "F60",
+  "C65"
+ ],
+ "prohibidos": {
+  "F60": [
+   {
+    "~": "Juanjuí"
+   },
+   {
+    "~": "Hospital"
+   },
+   {
+    "~": "establecimientos"
+   }
+  ]
+ },
+ "controles": {
+  "costo-total": 2543500
+ },
+ "final": {
+  "I384": 2543500,
+  "C78": "Sí",
+  "C79": "Sí",
+  "C80": "Sí"
+ },
+ "hojas": {
+  "(principal)": "Formato 07 -D"
+ }
+}

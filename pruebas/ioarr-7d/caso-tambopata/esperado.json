@@ -1,0 +1,398 @@
+{
+ "plantilla": "ioarr-7d",
+ "caso": "Tambopata: ampliación marginal, optimización y equipos de un establecimiento penitenciario",
+ "celdas": {
+  "C7": {
+   "~": "Ampliación marginal del servicio de"
+  },
+  "E9": 2743518,
+  "E11": {
+   "~": "309-2026-PCM"
+  },
+  "F13": {
+   "~": "La prórroga terminó el 9"
+  },
+  "H32": "Gobierno Nacional",
+  "H33": {
+   "~": "Ministerio de Justicia y Derechos"
+  },
+  "H34": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H35": {
+   "~": "Nelly Cáceda Prado"
+  },
+  "H38": "Gobierno Nacional",
+  "H39": {
+   "~": "Instituto Nacional Penitenciario"
+  },
+  "H40": {
+   "~": "Unidad de Estudios y Proyectos"
+  },
+  "H41": {
+   "~": "Iván Mercado Tito"
+  },
+  "H44": "Gobierno Nacional",
+  "H45": {
+   "~": "Instituto Nacional Penitenciario"
+  },
+  "H46": {
+   "~": "Oficina de Infraestructura Penitenciaria"
+  },
+  "H47": {
+   "~": "Lourdes Zea Barriga"
+  },
+  "H50": {
+   "~": "002 Oficina de Infraestructura"
+  },
+  "F60": {
+   "~": "Establecimiento Penitenciario Puerto Maldonado"
+  },
+  "F56": "EP-1704",
+  "C65": "Madre de Dios",
+  "D65": "Tambopata",
+  "E65": "Tambopata",
+  "F65": "Puerto Maldonado",
+  "G65": [
+   {
+    "~": "479 655 E"
+   },
+   {
+    "~": "479655 E"
+   }
+  ],
+  "E17": {
+   "~": "Justicia"
+  },
+  "E19": {
+   "~": "Readaptación social"
+  },
+  "E21": {
+   "~": "Centros de reclusión"
+  },
+  "E23": {
+   "~": "Justicia y Derechos Humanos"
+  },
+  "E25": {
+   "~": "Servicio de reinserción social intramuros"
+  },
+  "E27": {
+   "~": "Establecimientos penitenciarios"
+  },
+  "C158": {
+   "~": "El penal opera todo el"
+  },
+  "H171": 590,
+  "H172": 1004,
+  "H176": {
+   "~": "Internos albergados"
+  },
+  "H180": 726,
+  "H105": {
+   "~": "INPE - Oficina Regional"
+  },
+  "C120": {
+   "~": "El control de ingreso se"
+  },
+  "C125": {
+   "~": "La red eléctrica cae tres"
+  },
+  "C128": {
+   "~": "Solo se revisa a cuatro"
+  },
+  "K132": "X",
+  "K134": "X",
+  "C140": {
+   "~": "Se instalan 14 bloqueadores en"
+  },
+  "H144": {
+   "~": "Visitantes controlados por"
+  },
+  "H146": 260,
+  "H148": 310,
+  "C369": "Ampliación marginal del servicio",
+  "D369": {
+   "~": "Construcción"
+  },
+  "E369": {
+   "~": "Módulo de alojamiento prefabricado"
+  },
+  "F369": "Infraestructura",
+  "G369": "m2",
+  "H369": 624,
+  "I369": 2184000,
+  "C370": "Optimización",
+  "D370": {
+   "~": "Adquisición"
+  },
+  "E370": {
+   "~": "Bloqueadores de señal celular"
+  },
+  "F370": "Equipo",
+  "G370": "Unidad",
+  "H370": 14,
+  "I370": 1750000,
+  "C462": "Optimización",
+  "D462": {
+   "~": "Adquisición"
+  },
+  "E462": {
+   "~": "Arcos detectores de metales"
+  },
+  "F462": "Equipo",
+  "G462": "Unidad",
+  "H462": 6,
+  "I462": 163800,
+  "C463": "Optimización",
+  "D463": {
+   "~": "Adquisición"
+  },
+  "E463": {
+   "~": "Generador eléctrico de respaldo"
+  },
+  "F463": "Equipo",
+  "G463": "Unidad",
+  "H463": 1,
+  "I463": 246100,
+  "J369": "03/05/2027",
+  "K369": "30/11/2027",
+  "J370": "01/06/2027",
+  "K370": "31/08/2027",
+  "I381": 97200,
+  "I382": 139500,
+  "I383": 31400,
+  "I470": 9400,
+  "I472": 4100,
+  "E392": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E396": 11,
+  "H400": 312000,
+  "I400": 312000,
+  "J400": 312000,
+  "K400": 312000,
+  "L400": 312000,
+  "M400": 312000,
+  "N400": 312000,
+  "N462": 163800,
+  "I401": 583333.33,
+  "J401": 583333.33,
+  "K401": 583333.34,
+  "O463": 246100,
+  "E414": 32400,
+  "F414": 32400,
+  "G414": 32400,
+  "H415": 19928.57,
+  "I415": 19928.57,
+  "J415": 19928.57,
+  "K415": 19928.57,
+  "L415": 19928.57,
+  "M415": 19928.57,
+  "N415": 19928.58,
+  "O416": 31400,
+  "I426": 89.14,
+  "J426": 89.14,
+  "K426": 89.14,
+  "L426": 89.14,
+  "M426": 89.14,
+  "N426": 89.14,
+  "O426": 89.16,
+  "J427": 5,
+  "K427": 5,
+  "L427": 4,
+  "F443": "X",
+  "F449": "X",
+  "F451": "X",
+  "F480": "X",
+  "F487": "X"
+ },
+ "conflictos": {
+  "H178": [
+   640,
+   655
+  ]
+ },
+ "vacias": [
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "H166",
+  "H167",
+  "H168",
+  "D108",
+  "H111",
+  "K133",
+  "K135",
+  "C371",
+  "D371",
+  "E371",
+  "F371",
+  "G371",
+  "H371",
+  "I371",
+  "C372",
+  "D372",
+  "E372",
+  "F372",
+  "G372",
+  "H372",
+  "I372",
+  "C464",
+  "D464",
+  "E464",
+  "F464",
+  "G464",
+  "H464",
+  "I464",
+  "C465",
+  "D465",
+  "E465",
+  "F465",
+  "G465",
+  "H465",
+  "I465",
+  "I471",
+  "I386",
+  "E400",
+  "F400",
+  "G400",
+  "O400",
+  "J462",
+  "K462",
+  "L462",
+  "M462",
+  "O462",
+  "P462",
+  "Q462",
+  "R462",
+  "S462",
+  "T462",
+  "E401",
+  "F401",
+  "G401",
+  "H401",
+  "L401",
+  "M401",
+  "N401",
+  "O401",
+  "J463",
+  "K463",
+  "L463",
+  "M463",
+  "N463",
+  "P463",
+  "Q463",
+  "R463",
+  "S463",
+  "T463",
+  "H414",
+  "I414",
+  "J414",
+  "K414",
+  "L414",
+  "M414",
+  "N414",
+  "O414",
+  "E415",
+  "F415",
+  "G415",
+  "O415",
+  "E416",
+  "F416",
+  "G416",
+  "H416",
+  "I416",
+  "J416",
+  "K416",
+  "L416",
+  "M416",
+  "N416",
+  "F426",
+  "G426",
+  "H426",
+  "P426",
+  "F427",
+  "G427",
+  "H427",
+  "I427",
+  "M427",
+  "N427",
+  "O427",
+  "P427",
+  "F442",
+  "F444",
+  "F450",
+  "F452",
+  "F453",
+  "F479",
+  "F481",
+  "F488",
+  "F489",
+  "F490",
+  "F491",
+  "C189",
+  "C196",
+  "C204",
+  "C224",
+  "C247",
+  "C255",
+  "C267",
+  "C279",
+  "C299",
+  "H263",
+  "H286",
+  "H288",
+  "G232",
+  "G234",
+  "G238",
+  "C212",
+  "C316",
+  "F328"
+ ],
+ "prohibidos": {
+  "H178": [
+   590
+  ],
+  "F56": [
+   2743518
+  ],
+  "D108": [
+   {
+    "~": "Patronato"
+   }
+  ]
+ },
+ "controles": {
+  "costo-total": 4202100,
+  "costo-simplificado": 415900
+ },
+ "final": {
+  "H182": 0.134375,
+  "H150": 0.192308,
+  "I384": 4202100,
+  "I473": 423400,
+  "C78": "Sí",
+  "C79": "Sí",
+  "C80": "No",
+  "C81": "No"
+ },
+ "hojas": {
+  "(principal)": "Formato 07 -D"
+ }
+}

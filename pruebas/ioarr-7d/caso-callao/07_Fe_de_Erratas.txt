@@ -1,0 +1,7 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+En la estructura de costos, el costo de inversión de las camionetas policiales no es S/ 1 384 000 sino S/ 1 416 000.
+
+En la programación financiera, el mes 5 de las camionetas policiales no es S/ 461 333.34 sino S/ 493 333.34. Los demás datos no cambian.

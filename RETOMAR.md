@@ -1065,3 +1065,27 @@ la web: 152 y 202 campos escritos y verificados en 12 y 15 s, fórmulas iguales 
 decreto supremo, que esos documentos no dicen. Entre vueltas Haiku varía un poco: revisar los conflictos y los faltantes.
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
 En la plataforma: migración `2026-12-25-000122` (código `7C-D1`, nace archivada).
+
+## Plantilla nueva: Formato N° 07-D, registro de IOARR en estado de emergencia, `ioarr-7d` (2026-12-26, afinada con Claude; con OpenAI falta probarla)
+Las mismas inversiones del 07-C, para una emergencia del artículo 137 de la Constitución (orden interno, catástrofe, graves circunstancias).
+Por peligro inminente o desastres va el 07-E, que aún no está. Pide el decreto que declara la emergencia y, si se registra hasta 30 días
+después de vencida, el sustento. Se ejecuta en un año, prorrogable otro. No pide brecha ni mantenimiento por año.
+1 009 campos, 33 numerales, 69 reglas de revisión. Formato y R.D. 0002-2023-EF/63.01 en `conocimiento/fuentes/mef/`.
+**Por comprobar**: la web del MEF bloquea la descarga automática (no se comprobó que el Excel sea idéntico al publicado hoy). El
+D.S. 199-2026-EF (22/09/2026) anuncia nuevas disposiciones de la DGPMI para inversiones en emergencia; no se encontraron publicadas.
+Cada año cambia la UIT: actualizar 75 y 750 UIT en `plantilla.json` (`porMonto.tope`, reglas y notas) y en las indicaciones.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` (usa el del 7C, con sus propias filas) y `generar.py`.
+**Comprobaciones sin IA**: `probar_formulas.py` (cada error a propósito hace saltar su regla), `generar_casos.py`, `verificar_casos.py`.
+El motor de casos carga el del 7C. Ocho casos: callao, trujillo, juanjui (masiva, 14 establecimientos), ilave (JASS, registro fuera de plazo),
+kimbiri (solo simplificado), estrecho (equipo mayor), y de control tambopata y pataz (masiva).
+**Motor** (las 50 fichas guardadas de otras plantillas y las 19 del 7C proponen lo mismo):
+- Erratas: «no es X sino Y, y ese es también su monto en el mes 6» corrige el costo y el mes; la errata sigue al dato que corrige cuando
+  las filas se ordenan por su nombre (con la ficha ya llena caía en otro activo).
+- Fechas de `fechas`: no compiten las deducidas de un cronograma citado con «…» ni el inicio general de la obra puesto en cada fila.
+- Dos marcas de una frase que el PDF partió en dos renglones.
+**Con Claude** (US$ 0,64 de un tope de 5). Con el motor final, los ocho casos al 100 % (867 celdas) y sin valores falsos; en su primera
+lectura los de control dieron 98 % (tambopata) y 100 % (pataz). Callao y tambopata se llenaron también desde la web: 113 y 123 campos
+escritos y verificados, fórmulas iguales a las de los documentos y revisión sin errores ni avisos. Queda una cosa menor: en tambopata, una
+capacidad distinta que solo aparece en una frase suelta de un escaneado no se avisa como conflicto (se propone la del cuadro).
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
+En la plataforma: migración `2026-12-25-000123` (código `7D-D1`, nace archivada).

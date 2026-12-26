@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+Caso: El Estrecho: rehabilitación de un grupo generador y muro de protección de la central térmica
+Plantilla: ioarr-7d. Lo genera generar_casos.py con los datos de caso_estrecho.py.
+
+Qué prueba: rehabilitación de equipo mayor (E.4.2) y obra complementaria (E.2.2) en un mismo registro completo, un conflicto (antigüedad), decreto con prórroga.
+Sin dato: código de la unidad productora, rehabilitación de infraestructura, registro fuera de plazo, control concurrente, registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7d/caso-estrecho

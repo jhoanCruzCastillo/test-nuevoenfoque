@@ -15,7 +15,7 @@ const celdasDe = (l) => {
 
 /** Posiciones del renglón cuya celda dice el valor. */
 const posiciones = (celdas, valor) => celdas.flatMap((x, i) => (x && !RAYA.test(x) && iguales(numeroSiEs(x), numeroSiEs(valor)) ? [i] : []));
-const numeroSiEs = (x) => (typeof x === 'number' ? x : /^-?[\d.,\s]+$/.test(String(x).trim()) ? aNumero(x) ?? x : x);
+export const numeroSiEs = (x) => (typeof x === 'number' ? x : /^-?[\d.,\s]+$/.test(String(x).trim()) ? aNumero(x) ?? x : x);
 
 /**
  * Celdas que faltan de un renglón de un cuadro. Si al menos dos filas seguidas de la ficha salen de renglones seguidos
@@ -331,6 +331,9 @@ const VERBO = '(?:es|son|cuestan?|miden?|tienen?|asciende|suman?|atendi[oó]|ati
 const ES_Y_NO = new RegExp(`^(.*?)\\b${VERBO}\\s+([^,;]*\\d[^,;]*?)[,;]?\\s+(?:y\\s+)?no\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
 // «la temperatura de marzo no es 18.6 °C sino 18.9 °C».
 const NO_SINO = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
+// Lo mismo, y la frase sigue: «… no es S/ 238 600 sino S/ 246 100, y ese es también su monto en el mes 6».
+const NO_SINO_COLA = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)[,;]\\s+(\\D.*)$`, 'i');
+const PERIODO = /\b(a[ñn]o|mes|bimestre|trimestre|cuatrimestre|semestre|periodo)\s+(\d{1,2})\b/i;
 // «… es Alta, no Media»: una opción por otra, sin cifras.
 const OPCION_Y_NO = /^(.*?)\b(?:es|son)\s+«?([A-Za-zÁÉÍÓÚÑáéíóúñ][^,;.\d«»]{1,40}?)»?,?\s+(?:y\s+)?no\s+«?([^,;.\d«»]{2,40}?)»?\.?$/i;
 const cifras = (t) => (String(t).match(/\d{1,3}(?:[  ]\d{3})+(?:[.,]\d+)?|\d[\d.,]*\d|\d/g) ?? []).map((x) => aNumero(x)).filter((x) => x !== null);
@@ -354,7 +357,7 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     const dice = DICE.exec(l);
     const j = dice ? [i + 1, i + 2, i + 3].find((n) => DEBE.test(lineas[n] ?? '')) : undefined;
     const alReves = j === undefined ? ES_Y_NO.exec(l) : null;
-    const junto = j === undefined ? (DICE_DEBE.exec(l) ?? NO_SINO.exec(l) ?? (alReves && [l, alReves[1], alReves[3], alReves[2]])) : null;
+    const junto = j === undefined ? (DICE_DEBE.exec(l) ?? NO_SINO.exec(l) ?? (alReves && [l, alReves[1], alReves[3], alReves[2]]) ?? NO_SINO_COLA.exec(l)) : null;
     if (j === undefined && !junto) return;
     // En una línea, lo que sigue a la corrección («, que corresponde a…») no es parte del valor.
     const [errado, debe] = junto ? [junto[2].split(/[,;]\s/)[0], junto[3].split(/[,;]\s|\.\s|\.$/)[0]] : [dice[1], DEBE.exec(lineas[j])[1]];
@@ -376,13 +379,25 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     if (campos.size > 1 && otras.length)
       for (const [id, x] of [...campos]) if (!otras.every((n) => x.cita.replace(/\D/g, '').includes(String(n).replace(/\D/g, '')))) campos.delete(id);
     // …o el del periodo que nombra («en la programación financiera, el mes 6 de las aulas no es…»).
-    const per = junto && /\b(a[ñn]o|mes|bimestre|trimestre|cuatrimestre|semestre|periodo)\s+(\d{1,2})\b/i.exec(junto[1]);
+    const per = junto && PERIODO.exec(junto[1]);
     if (campos.size > 1 && per) for (const [id, x] of [...campos]) if (clave(x.c.columna ?? '') !== clave(`${per[1]} ${per[2]}`)) campos.delete(id);
+    // «El costo de… no es 238 600 sino 246 100, y ese es también su monto en el mes 6»: el del costo y el de ese periodo.
+    const columna = (x) => clave(x.c.columna ?? '');
+    const cola = junto?.[4] && /\b(?:tambi[eé]n|mism[oa]|igual)\b/i.test(junto[4]) ? PERIODO.exec(junto[4]) : null;
+    if (campos.size > 1 && !per && /\bcostos?\b/i.test(junto?.[1] ?? '')) {
+      const deCosto = [...campos.values()].filter((x) => /\bcosto/.test(columna(x)));
+      const otro = cola ? [...campos.values()].filter((x) => columna(x) === clave(`${cola[1]} ${cola[2]}`)) : [];
+      if (deCosto.length === 1 && otro.length <= 1) for (const [id, x] of [...campos]) if (x !== deCosto[0] && x !== otro[0]) campos.delete(id);
+      if (deCosto.length === 1 && otro.length === 1) return void [deCosto[0], otro[0]].forEach((x) => corregir(x.c));
+    }
     if (campos.size !== 1) return;
     const [{ c }] = campos.values();
-    if (ya.has(c.id)) return;
-    const ok = validar(c, bien, debe);
-    if (ok.ok) nuevos.push({ campo: c.id, valor: ok.valor ?? bien, pagina: null, cita: `DEBE DECIR: ${debe.trim()}`.slice(0, 300), nota: `Corrige el valor ${mal} de otro archivo.` });
+    corregir(c);
+    function corregir(c) {
+      if (ya.has(c.id)) return;
+      const ok = validar(c, bien, debe);
+      if (ok.ok) nuevos.push({ campo: c.id, valor: ok.valor ?? bien, pagina: null, cita: `DEBE DECIR: ${debe.trim()}`.slice(0, 300), nota: `Corrige el valor ${mal} de otro archivo.`, corrige: mal });
+    }
   });
   // «La probabilidad de la baja asistencia es Alta, no Media»: una opción de una lista por otra.
   for (const frase of lineas.flatMap((l) => l.split(/(?<=\.)\s+/))) {
@@ -404,6 +419,26 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     if (ok.ok) nuevos.push({ campo: mejores[0].c.id, valor: ok.valor ?? bien, pagina: null, cita: frase.trim().slice(0, 300), nota: `Corrige el valor «${mal}» de otro archivo.` });
   }
   return nuevos;
+}
+
+/**
+ * La errata sin ubicar va en el campo del dato que corrige. Si al ordenar las filas por su nombre ese dato pasó a otra, la
+ * errata lo sigue (su archivo no nombra ninguna fila y nadie la movió).
+ * @param {Map<string, object[]>} porArchivo
+ * @param {{ archivo: string, campo: string, valor: any, cita: string }[]} corregidos
+ */
+export function erratasConSuDato(porArchivo, corregidos) {
+  const cambian = new Map();
+  const col = (id) => id.replace(/\d+$/, '');
+  const van = new Map(); // archivo → campo → campo nuevo
+  for (const { archivo, campo, valor, cita } of corregidos) {
+    const ahora = [...porArchivo].filter(([id]) => id !== archivo).flatMap(([, ds]) => ds.filter((d) => d.valor === valor && d.cita === cita && col(d.campo) === col(campo)));
+    if (!ahora.length || ahora.some((d) => d.campo === campo) || new Set(ahora.map((d) => d.campo)).size > 1) continue;
+    if (!van.has(archivo)) van.set(archivo, new Map());
+    van.get(archivo).set(campo, ahora[0].campo);
+  }
+  for (const [archivo, m] of van) cambian.set(archivo, porArchivo.get(archivo).map((d) => (d.corrige !== undefined && m.has(d.campo) ? { ...d, campo: m.get(d.campo) } : d)));
+  return cambian;
 }
 
 /**

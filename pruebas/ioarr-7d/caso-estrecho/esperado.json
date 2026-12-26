@@ -1,0 +1,310 @@
+{
+ "plantilla": "ioarr-7d",
+ "caso": "El Estrecho: rehabilitación de un grupo generador y muro de protección de la central térmica",
+ "celdas": {
+  "C7": {
+   "~": "Reparación mayor de grupo generador"
+  },
+  "E9": 2739772,
+  "E11": {
+   "~": "312-2026-PCM"
+  },
+  "H32": "Gobierno Regional",
+  "H33": {
+   "~": "Gobierno Regional de Loreto"
+  },
+  "H34": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H35": {
+   "~": "Richard Panduro Macedo"
+  },
+  "H38": "Gobierno Regional",
+  "H39": {
+   "~": "Gobierno Regional de Loreto"
+  },
+  "H40": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "H41": {
+   "~": "Tania Shuña Arirama"
+  },
+  "H44": "Gobierno Regional",
+  "H45": {
+   "~": "Gobierno Regional de Loreto"
+  },
+  "H46": {
+   "~": "Gerencia Regional de Infraestructura"
+  },
+  "H47": {
+   "~": "César Noriega Upiachihua"
+  },
+  "H50": {
+   "~": "001 Sede Central Loreto"
+  },
+  "F60": {
+   "~": "Central Térmica San Antonio"
+  },
+  "C65": "Loreto",
+  "D65": "Putumayo",
+  "E65": "Putumayo",
+  "F65": "San Antonio del Estrecho",
+  "G65": [
+   {
+    "~": "758 420 E"
+   },
+   {
+    "~": "758420 E"
+   }
+  ],
+  "E17": {
+   "~": "Energía"
+  },
+  "E19": {
+   "~": "Energía eléctrica"
+  },
+  "E21": {
+   "~": "Generación de energía eléctrica"
+  },
+  "E23": {
+   "~": "Energía y Minas"
+  },
+  "E25": {
+   "~": "Servicio de suministro eléctrico en sistemas aislados"
+  },
+  "E27": {
+   "~": "Generación eléctrica"
+  },
+  "H263": 6850000,
+  "C267": {
+   "~": "El reporte N° 017-2026-GRL/DREM del"
+  },
+  "C279": {
+   "~": "Cambio de camisas, pistones, bielas"
+  },
+  "H288": "Regular",
+  "H290": 386000,
+  "H292": 12,
+  "H294": 241000,
+  "C189": {
+   "~": "La central está rodeada por"
+  },
+  "C196": {
+   "~": "Muro de concreto armado de"
+  },
+  "H105": {
+   "~": "001 Sede Central Loreto"
+  },
+  "C369": "Rehabilitación",
+  "D369": {
+   "~": "Reparación"
+  },
+  "E369": {
+   "~": "Grupo generador diésel de"
+  },
+  "F369": "Equipo",
+  "G369": "Unidad",
+  "H369": 1,
+  "I369": 2347800,
+  "C370": "Ampliación marginal de la edificación u obra civil",
+  "D370": {
+   "~": "Construcción"
+  },
+  "E370": {
+   "~": "Muro perimétrico de seguridad"
+  },
+  "F370": "Infraestructura",
+  "G370": "m",
+  "H370": 410,
+  "I370": 984000,
+  "J369": "01/04/2027",
+  "K369": "30/09/2027",
+  "J370": "03/05/2027",
+  "K370": "31/08/2027",
+  "I381": 74500,
+  "I382": 118300,
+  "I383": 26900,
+  "E392": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E396": 9,
+  "G400": 391300,
+  "H400": 391300,
+  "I400": 391300,
+  "J400": 391300,
+  "K400": 391300,
+  "L400": 391300,
+  "H401": 246000,
+  "I401": 246000,
+  "J401": 246000,
+  "K401": 246000,
+  "E414": 37250,
+  "F414": 37250,
+  "G415": 19716.67,
+  "H415": 19716.67,
+  "I415": 19716.67,
+  "J415": 19716.67,
+  "K415": 19716.67,
+  "L415": 19716.65,
+  "M416": 26900,
+  "H426": 0.17,
+  "I426": 0.17,
+  "J426": 0.17,
+  "K426": 0.17,
+  "L426": 0.17,
+  "M426": 0.15,
+  "I427": 102.5,
+  "J427": 102.5,
+  "K427": 102.5,
+  "L427": 102.5,
+  "F443": "X",
+  "F453": "X"
+ },
+ "conflictos": {
+  "H286": [
+   17,
+   19
+  ]
+ },
+ "vacias": [
+  "F13",
+  "F56",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "D108",
+  "H111",
+  "C371",
+  "D371",
+  "E371",
+  "F371",
+  "G371",
+  "H371",
+  "I371",
+  "C372",
+  "D372",
+  "E372",
+  "F372",
+  "G372",
+  "H372",
+  "I372",
+  "C462",
+  "D462",
+  "E462",
+  "F462",
+  "G462",
+  "H462",
+  "I462",
+  "C463",
+  "D463",
+  "E463",
+  "F463",
+  "G463",
+  "H463",
+  "I463",
+  "I470",
+  "I471",
+  "I472",
+  "I386",
+  "E400",
+  "F400",
+  "M400",
+  "E401",
+  "F401",
+  "G401",
+  "L401",
+  "M401",
+  "G414",
+  "H414",
+  "I414",
+  "J414",
+  "K414",
+  "L414",
+  "M414",
+  "E415",
+  "F415",
+  "M415",
+  "E416",
+  "F416",
+  "G416",
+  "H416",
+  "I416",
+  "J416",
+  "K416",
+  "L416",
+  "F426",
+  "G426",
+  "N426",
+  "F427",
+  "G427",
+  "H427",
+  "M427",
+  "N427",
+  "F442",
+  "F444",
+  "F449",
+  "F450",
+  "F451",
+  "F452",
+  "F479",
+  "F480",
+  "F481",
+  "F487",
+  "F488",
+  "F489",
+  "F490",
+  "F491",
+  "C120",
+  "C125",
+  "C128",
+  "C140",
+  "C158",
+  "C204",
+  "C224",
+  "C247",
+  "C255",
+  "C299",
+  "H144",
+  "H146",
+  "H148",
+  "H166",
+  "H171",
+  "H176",
+  "H178",
+  "H180",
+  "G232",
+  "G234",
+  "G238",
+  "C212",
+  "C316",
+  "F328"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 3551500
+ },
+ "final": {
+  "I384": 3551500,
+  "C78": "Sí",
+  "C79": "Sí"
+ },
+ "hojas": {
+  "(principal)": "Formato 07 -D"
+ }
+}

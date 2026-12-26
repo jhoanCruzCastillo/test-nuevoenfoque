@@ -1,0 +1,267 @@
+{
+ "plantilla": "ioarr-7d",
+ "caso": "Kimbiri: reposición de equipos de un puesto de salud del VRAEM (solo registro simplificado)",
+ "celdas": {
+  "C7": {
+   "~": "Adquisición de grupo electrógeno, refrigeradora"
+  },
+  "E11": {
+   "~": "305-2026-PCM"
+  },
+  "E17": {
+   "~": "Salud"
+  },
+  "E19": {
+   "~": "Salud individual"
+  },
+  "E21": {
+   "~": "Atención médica básica"
+  },
+  "E23": {
+   "~": "Salud"
+  },
+  "E25": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "E27": {
+   "~": "Establecimientos de salud del primer nivel"
+  },
+  "H32": "Gobierno Local",
+  "H33": {
+   "~": "Municipalidad Distrital de Kimbiri"
+  },
+  "H34": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H35": {
+   "~": "Nilo Quispe Huamán"
+  },
+  "H38": "Gobierno Local",
+  "H39": {
+   "~": "Municipalidad Distrital de Kimbiri"
+  },
+  "H40": {
+   "~": "Unidad Formuladora"
+  },
+  "H41": {
+   "~": "Gloria Curo Pariona"
+  },
+  "H44": "Gobierno Local",
+  "H45": {
+   "~": "Municipalidad Distrital de Kimbiri"
+  },
+  "H46": {
+   "~": "Subgerencia de Desarrollo Social"
+  },
+  "H47": {
+   "~": "Efraín Ayala Rimachi"
+  },
+  "H50": {
+   "~": "301742 Municipalidad Distrital de"
+  },
+  "F60": {
+   "~": "Puesto de Salud Lobo"
+  },
+  "F56": "00006917",
+  "C65": "Cusco",
+  "D65": "La Convención",
+  "E65": "Kimbiri",
+  "F65": "Lobo Tahuantinsuyo",
+  "G65": [
+   {
+    "~": "628 311 E"
+   },
+   {
+    "~": "628311 E"
+   }
+  ],
+  "H105": {
+   "~": "404 Salud La Convención"
+  },
+  "C462": "Reposición",
+  "D462": {
+   "~": "Adquisición"
+  },
+  "E462": {
+   "~": "Grupo electrógeno de 15"
+  },
+  "F462": "Equipo",
+  "G462": "Unidad",
+  "H462": 1,
+  "I462": 48600,
+  "C463": "Reposición",
+  "D463": {
+   "~": "Adquisición"
+  },
+  "E463": {
+   "~": "Refrigeradora de vacunas"
+  },
+  "F463": "Equipo",
+  "G463": "Unidad",
+  "H463": 2,
+  "I463": 37800,
+  "C464": "Reposición",
+  "D464": {
+   "~": "Adquisición"
+  },
+  "E464": {
+   "~": "Radio de comunicación VHF"
+  },
+  "F464": "Equipo",
+  "G464": "Unidad",
+  "H464": 1,
+  "I464": 9450,
+  "C465": "Reposición",
+  "D465": {
+   "~": "Adquisición"
+  },
+  "E465": {
+   "~": "Motocicleta todo terreno"
+  },
+  "F465": "Vehículo",
+  "G465": "Unidad",
+  "H465": 2,
+  "I465": 31200,
+  "I470": 3200,
+  "I472": 1800,
+  "K462": 48600,
+  "K463": 18900,
+  "L463": 18900,
+  "L464": 9450,
+  "L465": 31200,
+  "F479": "X",
+  "F487": "X",
+  "F491": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "E9",
+  "F13",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "D108",
+  "H111",
+  "C369",
+  "D369",
+  "E369",
+  "F369",
+  "G369",
+  "H369",
+  "I369",
+  "C370",
+  "D370",
+  "E370",
+  "F370",
+  "G370",
+  "H370",
+  "I370",
+  "C466",
+  "D466",
+  "E466",
+  "F466",
+  "G466",
+  "H466",
+  "I466",
+  "C467",
+  "D467",
+  "E467",
+  "F467",
+  "G467",
+  "H467",
+  "I467",
+  "I381",
+  "I382",
+  "I383",
+  "I471",
+  "I386",
+  "J462",
+  "L462",
+  "J463",
+  "J464",
+  "K464",
+  "J465",
+  "K465",
+  "F442",
+  "F443",
+  "F444",
+  "F449",
+  "F450",
+  "F451",
+  "F452",
+  "F453",
+  "F480",
+  "F481",
+  "F488",
+  "F489",
+  "F490",
+  "C120",
+  "C125",
+  "C128",
+  "C140",
+  "C158",
+  "C189",
+  "C196",
+  "C204",
+  "C224",
+  "C247",
+  "C255",
+  "C267",
+  "C279",
+  "C299",
+  "H144",
+  "H146",
+  "H148",
+  "H166",
+  "H171",
+  "H176",
+  "H178",
+  "H180",
+  "H263",
+  "H286",
+  "H288",
+  "G232",
+  "G234",
+  "G238",
+  "C212",
+  "C316",
+  "F328"
+ ],
+ "prohibidos": {
+  "D108": [
+   {
+    "~": "Comité"
+   }
+  ],
+  "H111": [
+   {
+    "~": "Comité"
+   }
+  ],
+  "E9": [
+   {
+    "~": "6917"
+   }
+  ]
+ },
+ "controles": {
+  "costo-simplificado": 132050
+ },
+ "final": {
+  "I473": 132050,
+  "C78": "No",
+  "C79": "No",
+  "C80": "No",
+  "C81": "No"
+ },
+ "hojas": {
+  "(principal)": "Formato 07 -D"
+ }
+}

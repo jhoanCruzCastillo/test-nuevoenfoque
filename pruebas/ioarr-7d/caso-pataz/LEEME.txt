@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+Caso: Pataz: rehabilitación masiva de aulas y cercos de instituciones educativas
+Plantilla: ioarr-7d. Lo genera generar_casos.py con los datos de caso_pataz.py.
+
+Qué prueba: CASO DE CONTROL. Rehabilitación masiva (E.4 queda vacío porque el sustento va en E.5), un activo de menos de 75 UIT que igual va en el registro completo, obras por impuestos, cronogramas escaneados.
+Sin dato: unidad ejecutora presupuestal, registro fuera de plazo, control concurrente, registro simplificado, C.1.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7d/caso-pataz

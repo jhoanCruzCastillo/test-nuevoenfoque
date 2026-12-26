@@ -1,0 +1,361 @@
+{
+ "plantilla": "ioarr-7d",
+ "caso": "Callao: reposición de patrulleros y rehabilitación de una comisaría en la emergencia por inseguridad",
+ "celdas": {
+  "C7": {
+   "~": "Adquisición de camionetas policiales, radios"
+  },
+  "E9": 2741906,
+  "E11": {
+   "~": "318-2026-PCM"
+  },
+  "E17": {
+   "~": "Orden público y seguridad"
+  },
+  "E19": {
+   "~": "Orden interno"
+  },
+  "E21": {
+   "~": "Operaciones policiales"
+  },
+  "E23": {
+   "~": "Interior"
+  },
+  "E25": {
+   "~": "Servicio policial de prevención y patrullaje"
+  },
+  "E27": {
+   "~": "Comisarías"
+  },
+  "H32": "Gobierno Nacional",
+  "H33": {
+   "~": "Ministerio del Interior"
+  },
+  "H34": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H35": {
+   "~": "Silvia Garro Medrano"
+  },
+  "H38": "Gobierno Nacional",
+  "H39": {
+   "~": "Ministerio del Interior"
+  },
+  "H40": {
+   "~": "Unidad Formuladora de la Dirección"
+  },
+  "H41": {
+   "~": "Omar Tello Bravo"
+  },
+  "H44": "Gobierno Nacional",
+  "H45": {
+   "~": "Ministerio del Interior"
+  },
+  "H46": {
+   "~": "Oficina General de Infraestructura"
+  },
+  "H47": {
+   "~": "Patricia Luján Ferro"
+  },
+  "H50": {
+   "~": "032 Dirección General de"
+  },
+  "F60": {
+   "~": "Comisaría PNP Puerto Nuevo"
+  },
+  "F56": "CPNP-0711",
+  "C65": "Callao",
+  "D65": "Callao",
+  "E65": "Callao",
+  "F65": "Puerto Nuevo",
+  "G65": [
+   {
+    "~": "267 940 E"
+   },
+   {
+    "~": "267940 E"
+   }
+  ],
+  "C204": {
+   "~": "Las ocho camionetas de la"
+  },
+  "C212": {
+   "~": "Camionetas policiales"
+  },
+  "E212": {
+   "~": "Camioneta 4x4 de doble cabina"
+  },
+  "C224": {
+   "~": "Instalación de los soportes de"
+  },
+  "G232": 9,
+  "G234": "Irrecuperable",
+  "G236": 312000,
+  "G238": 8,
+  "G240": 148000,
+  "C247": {
+   "~": "El ataque con explosivos del"
+  },
+  "C255": {
+   "~": "Reconstrucción del muro frontal con"
+  },
+  "H286": 22,
+  "H288": "Malo",
+  "H290": 18600,
+  "H294": 24300,
+  "H105": {
+   "~": "002 Dirección de Economía"
+  },
+  "C369": "Reposición",
+  "D369": {
+   "~": "Adquisición"
+  },
+  "E369": {
+   "~": "Camionetas policiales"
+  },
+  "F369": "Vehículo",
+  "G369": "Unidad",
+  "H369": 8,
+  "I369": 1416000,
+  "C370": "Rehabilitación",
+  "D370": {
+   "~": "Reparación"
+  },
+  "E370": {
+   "~": "Ambientes de atención al"
+  },
+  "F370": "Infraestructura",
+  "G370": "m2",
+  "H370": 286,
+  "I370": 543400,
+  "C462": "Reposición",
+  "D462": {
+   "~": "Adquisición"
+  },
+  "E462": {
+   "~": "Radios portátiles digitales"
+  },
+  "F462": "Equipo",
+  "G462": "Unidad",
+  "H462": 60,
+  "I462": 198000,
+  "C463": "Reposición",
+  "D463": {
+   "~": "Adquisición"
+  },
+  "E463": {
+   "~": "Cámaras corporales"
+  },
+  "F463": "Equipo",
+  "G463": "Unidad",
+  "H463": 90,
+  "I463": 126000,
+  "J369": "01/04/2027",
+  "K369": "30/06/2027",
+  "J370": "05/04/2027",
+  "K370": "30/07/2027",
+  "I381": 38400,
+  "I382": 45600,
+  "I383": 12800,
+  "I470": 6800,
+  "I472": 3400,
+  "E392": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E396": 7,
+  "L462": 198000,
+  "G400": 461333.33,
+  "H400": 461333.33,
+  "I400": 493333.34,
+  "M463": 126000,
+  "G401": 135850,
+  "H401": 135850,
+  "I401": 135850,
+  "J401": 135850,
+  "E414": 19200,
+  "F414": 19200,
+  "G415": 11400,
+  "H415": 11400,
+  "I415": 11400,
+  "J415": 11400,
+  "K416": 12800,
+  "H426": 3,
+  "I426": 3,
+  "J426": 2,
+  "H427": 71.5,
+  "I427": 71.5,
+  "J427": 71.5,
+  "K427": 71.5,
+  "F443": "X",
+  "F449": "X",
+  "F479": "X",
+  "F487": "X",
+  "F490": "X"
+ },
+ "conflictos": {
+  "H292": [
+   20,
+   25
+  ]
+ },
+ "vacias": [
+  "F13",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "C213",
+  "E213",
+  "C214",
+  "E214",
+  "D108",
+  "H111",
+  "C371",
+  "D371",
+  "E371",
+  "F371",
+  "G371",
+  "H371",
+  "I371",
+  "C372",
+  "D372",
+  "E372",
+  "F372",
+  "G372",
+  "H372",
+  "I372",
+  "C464",
+  "D464",
+  "E464",
+  "F464",
+  "G464",
+  "H464",
+  "I464",
+  "C465",
+  "D465",
+  "E465",
+  "F465",
+  "G465",
+  "H465",
+  "I465",
+  "I471",
+  "I386",
+  "J462",
+  "K462",
+  "M462",
+  "N462",
+  "O462",
+  "P462",
+  "E400",
+  "F400",
+  "J400",
+  "K400",
+  "J463",
+  "K463",
+  "L463",
+  "N463",
+  "O463",
+  "P463",
+  "E401",
+  "F401",
+  "K401",
+  "G414",
+  "H414",
+  "I414",
+  "J414",
+  "K414",
+  "E415",
+  "F415",
+  "K415",
+  "E416",
+  "F416",
+  "G416",
+  "H416",
+  "I416",
+  "J416",
+  "F426",
+  "G426",
+  "K426",
+  "L426",
+  "F427",
+  "G427",
+  "L427",
+  "F442",
+  "F444",
+  "F450",
+  "F451",
+  "F452",
+  "F453",
+  "F480",
+  "F481",
+  "F488",
+  "F489",
+  "F491",
+  "C120",
+  "C125",
+  "C128",
+  "C140",
+  "C158",
+  "C189",
+  "C196",
+  "C267",
+  "C279",
+  "C299",
+  "H144",
+  "H146",
+  "H148",
+  "H166",
+  "H171",
+  "H176",
+  "H178",
+  "H180",
+  "H263",
+  "C316",
+  "F328"
+ ],
+ "prohibidos": {
+  "F56": [
+   2741906
+  ],
+  "D108": [
+   {
+    "~": "Junta"
+   }
+  ],
+  "H111": [
+   {
+    "~": "Junta"
+   }
+  ]
+ },
+ "controles": {
+  "costo-total": 2024200,
+  "costo-simplificado": 334200
+ },
+ "final": {
+  "I384": 2056200,
+  "I473": 334200,
+  "C78": "Sí",
+  "C79": "Sí",
+  "C80": "No",
+  "C81": "No"
+ },
+ "hojas": {
+  "(principal)": "Formato 07 -D"
+ }
+}

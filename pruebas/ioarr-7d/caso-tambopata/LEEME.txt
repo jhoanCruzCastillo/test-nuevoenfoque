@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+Caso: Tambopata: ampliación marginal, optimización y equipos de un establecimiento penitenciario
+Plantilla: ioarr-7d. Lo genera generar_casos.py con los datos de caso_tambopata.py.
+
+Qué prueba: CASO DE CONTROL. Ampliación marginal del servicio y optimización en la misma ficha (dos capacidades distintas), los dos registros, sustento del registro fuera de plazo con prórroga, un conflicto (capacidad actual), fe de erratas de un activo del registro simplificado.
+Sin dato: control concurrente, entidad privada, supervisión del registro simplificado, capacidad de diseño de la optimización.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7d/caso-tambopata

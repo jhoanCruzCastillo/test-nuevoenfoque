@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+Caso: Trujillo: optimización de la central de videovigilancia y emergencias
+Plantilla: ioarr-7d. Lo genera generar_casos.py con los datos de caso_trujillo.py.
+
+Qué prueba: optimización con cuatro activos, todos de más de 75 UIT, capacidad de diseño que el formato no pide (no debe ir como actual), control concurrente porque el costo pasa de 10 millones, metas con decimales, dos fuentes.
+Sin dato: código de la unidad productora, prórroga del decreto, registro fuera de plazo, registro simplificado, entidad privada.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7d/caso-trujillo

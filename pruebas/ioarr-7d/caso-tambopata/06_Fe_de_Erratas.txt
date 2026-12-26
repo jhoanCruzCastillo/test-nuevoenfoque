@@ -1,0 +1,5 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+El costo de inversión del generador eléctrico de respaldo no es S/ 238 600 sino S/ 246 100, y ese es también su monto en el mes 6 del cronograma de inversión. Lo demás no cambia.

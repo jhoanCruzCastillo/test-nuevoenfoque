@@ -1,0 +1,299 @@
+[
+ {
+  "id": "0",
+  "titulo": "Datos iniciales",
+  "padre": null,
+  "archivo": "instructivo/0.md",
+  "caracteres": 1298,
+  "filaIni": 2,
+  "filaFin": 14
+ },
+ {
+  "id": "A",
+  "titulo": "Responsabilidad funcional de la inversión",
+  "padre": null,
+  "archivo": "instructivo/A.md",
+  "caracteres": 315,
+  "filaIni": 15,
+  "filaFin": 28
+ },
+ {
+  "id": "B",
+  "titulo": "Institucionalidad",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 148,
+  "filaIni": 29,
+  "filaFin": 51
+ },
+ {
+  "id": "B.1",
+  "titulo": "Oficina de Programación Multianual de Inversiones (OPMI)",
+  "padre": "B",
+  "archivo": "instructivo/B.1.md",
+  "caracteres": 94,
+  "filaIni": 31,
+  "filaFin": 36
+ },
+ {
+  "id": "B.2",
+  "titulo": "Unidad Formuladora (UF)",
+  "padre": "B",
+  "archivo": "instructivo/B.2.md",
+  "caracteres": 124,
+  "filaIni": 37,
+  "filaFin": 42
+ },
+ {
+  "id": "B.3",
+  "titulo": "Unidad Ejecutora de Inversiones (UEI)",
+  "padre": "B",
+  "archivo": "instructivo/B.3.md",
+  "caracteres": 282,
+  "filaIni": 43,
+  "filaFin": 48
+ },
+ {
+  "id": "B.4",
+  "titulo": "Unidad Ejecutora (UE)",
+  "padre": "B",
+  "archivo": "instructivo/B.4.md",
+  "caracteres": 91,
+  "filaIni": 49,
+  "filaFin": 51
+ },
+ {
+  "id": "C",
+  "titulo": "Datos generales",
+  "padre": null,
+  "archivo": "instructivo/C.md",
+  "caracteres": 57,
+  "filaIni": 52,
+  "filaFin": 100
+ },
+ {
+  "id": "C.1",
+  "titulo": "Datos de la inversión",
+  "padre": "C",
+  "archivo": "instructivo/C.1.md",
+  "caracteres": 380,
+  "filaIni": 54,
+  "filaFin": 74
+ },
+ {
+  "id": "C.2",
+  "titulo": "Tipo de inversión",
+  "padre": "C",
+  "archivo": "instructivo/C.2.md",
+  "caracteres": 791,
+  "filaIni": 75,
+  "filaFin": 100
+ },
+ {
+  "id": "D",
+  "titulo": "Datos para el registro de activos IOARR de emergencia",
+  "padre": null,
+  "archivo": "instructivo/D.md",
+  "caracteres": 56,
+  "filaIni": 101,
+  "filaFin": 112
+ },
+ {
+  "id": "D.1",
+  "titulo": "Responsable de la operación y mantenimiento de los activos",
+  "padre": "D",
+  "archivo": "instructivo/D.1.md",
+  "caracteres": 282,
+  "filaIni": 103,
+  "filaFin": 112
+ },
+ {
+  "id": "E",
+  "titulo": "Descripción de los activos con inversión mayor a 75 UIT",
+  "padre": null,
+  "archivo": "instructivo/E.md",
+  "caracteres": 277,
+  "filaIni": 113,
+  "filaFin": 361
+ },
+ {
+  "id": "E.1",
+  "titulo": "Inversiones de optimización",
+  "padre": "E",
+  "archivo": "instructivo/E.1.md",
+  "caracteres": 1127,
+  "filaIni": 117,
+  "filaFin": 152
+ },
+ {
+  "id": "E.2",
+  "titulo": "Inversiones de ampliación marginal",
+  "padre": "E",
+  "archivo": "instructivo/E.2.md",
+  "caracteres": 102,
+  "filaIni": 153,
+  "filaFin": 200
+ },
+ {
+  "id": "E.2.1",
+  "titulo": "Ampliación marginal del servicio",
+  "padre": "E.2",
+  "archivo": "instructivo/E.2.1.md",
+  "caracteres": 575,
+  "filaIni": 155,
+  "filaFin": 185
+ },
+ {
+  "id": "E.2.2",
+  "titulo": "Ampliación marginal de la edificación u obra civil",
+  "padre": "E.2",
+  "archivo": "instructivo/E.2.2.md",
+  "caracteres": 286,
+  "filaIni": 186,
+  "filaFin": 200
+ },
+ {
+  "id": "E.3",
+  "titulo": "Inversiones de reposición",
+  "padre": "E",
+  "archivo": "instructivo/E.3.md",
+  "caracteres": 580,
+  "filaIni": 201,
+  "filaFin": 241
+ },
+ {
+  "id": "E.4",
+  "titulo": "Inversiones de rehabilitación",
+  "padre": "E",
+  "archivo": "instructivo/E.4.md",
+  "caracteres": 79,
+  "filaIni": 242,
+  "filaFin": 295
+ },
+ {
+  "id": "E.4.1",
+  "titulo": "Rehabilitación en infraestructura",
+  "padre": "E.4",
+  "archivo": "instructivo/E.4.1.md",
+  "caracteres": 324,
+  "filaIni": 244,
+  "filaFin": 260
+ },
+ {
+  "id": "E.4.2",
+  "titulo": "Rehabilitación de equipo mayor",
+  "padre": "E.4",
+  "archivo": "instructivo/E.4.2.md",
+  "caracteres": 428,
+  "filaIni": 261,
+  "filaFin": 283
+ },
+ {
+  "id": "E.4.3",
+  "titulo": "Datos de la infraestructura o equipo mayor a rehabilitar",
+  "padre": "E.4",
+  "archivo": "instructivo/E.4.3.md",
+  "caracteres": 145,
+  "filaIni": 284,
+  "filaFin": 295
+ },
+ {
+  "id": "E.5",
+  "titulo": "Inversión masiva",
+  "padre": "E",
+  "archivo": "instructivo/E.5.md",
+  "caracteres": 896,
+  "filaIni": 296,
+  "filaFin": 361
+ },
+ {
+  "id": "F",
+  "titulo": "Costos y cronogramas para activos con inversión mayor a 75 UIT",
+  "padre": null,
+  "archivo": "instructivo/F.md",
+  "caracteres": 88,
+  "filaIni": 362,
+  "filaFin": 454
+ },
+ {
+  "id": "F.1",
+  "titulo": "Metas físicas, costo y plazo",
+  "padre": "F",
+  "archivo": "instructivo/F.1.md",
+  "caracteres": 805,
+  "filaIni": 364,
+  "filaFin": 389
+ },
+ {
+  "id": "F.2",
+  "titulo": "Cronograma de inversión",
+  "padre": "F",
+  "archivo": "instructivo/F.2.md",
+  "caracteres": 201,
+  "filaIni": 390,
+  "filaFin": 421
+ },
+ {
+  "id": "F.3",
+  "titulo": "Cronograma de metas físicas esperadas de la inversión",
+  "padre": "F",
+  "archivo": "instructivo/F.3.md",
+  "caracteres": 122,
+  "filaIni": 422,
+  "filaFin": 438
+ },
+ {
+  "id": "F.4",
+  "titulo": "Modalidad de ejecución prevista",
+  "padre": "F",
+  "archivo": "instructivo/F.4.md",
+  "caracteres": 88,
+  "filaIni": 439,
+  "filaFin": 445
+ },
+ {
+  "id": "F.5",
+  "titulo": "Fuente de financiamiento",
+  "padre": "F",
+  "archivo": "instructivo/F.5.md",
+  "caracteres": 167,
+  "filaIni": 446,
+  "filaFin": 454
+ },
+ {
+  "id": "G",
+  "titulo": "Costos de los activos con inversión menor o igual a 75 UIT",
+  "padre": null,
+  "archivo": "instructivo/G.md",
+  "caracteres": 268,
+  "filaIni": 455,
+  "filaFin": 492
+ },
+ {
+  "id": "G.1",
+  "titulo": "Registro simplificado",
+  "padre": "G",
+  "archivo": "instructivo/G.1.md",
+  "caracteres": 202,
+  "filaIni": 457,
+  "filaFin": 475
+ },
+ {
+  "id": "G.2",
+  "titulo": "Modalidad de ejecución prevista",
+  "padre": "G",
+  "archivo": "instructivo/G.2.md",
+  "caracteres": 69,
+  "filaIni": 476,
+  "filaFin": 483
+ },
+ {
+  "id": "G.3",
+  "titulo": "Fuente de financiamiento",
+  "padre": "G",
+  "archivo": "instructivo/G.3.md",
+  "caracteres": 66,
+  "filaIni": 484,
+  "filaFin": 492
+ }
+]

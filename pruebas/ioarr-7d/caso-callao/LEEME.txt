@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-D (no es un documento oficial)
+
+Caso: Callao: reposición de patrulleros y rehabilitación de una comisaría en la emergencia por inseguridad
+Plantilla: ioarr-7d. Lo genera generar_casos.py con los datos de caso_callao.py.
+
+Qué prueba: dos tipos de IOARR y los dos registros en un mismo formato, decreto de emergencia con prórroga, un conflicto (vida útil), fe de erratas, modalidades distintas por registro, una junta vecinal que no paga ni opera.
+Sin dato: registro fuera de plazo, control concurrente, entidad privada, supervisión del registro simplificado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7d/caso-callao

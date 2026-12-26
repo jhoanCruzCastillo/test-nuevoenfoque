@@ -1,0 +1,312 @@
+{
+ "plantilla": "ioarr-7d",
+ "caso": "Ilave: ampliación marginal del servicio de agua potable, registrada dentro de los 30 días posteriores",
+ "celdas": {
+  "C7": {
+   "~": "Construcción de reservorio apoyado e"
+  },
+  "E9": 2736655,
+  "E11": {
+   "~": "281-2026-PCM"
+  },
+  "F13": {
+   "~": "El plazo de la declaratoria"
+  },
+  "E17": {
+   "~": "Saneamiento"
+  },
+  "E19": {
+   "~": "Saneamiento"
+  },
+  "E21": {
+   "~": "Saneamiento rural"
+  },
+  "E23": {
+   "~": "Vivienda, Construcción y Saneamiento"
+  },
+  "E25": {
+   "~": "Servicio de agua potable rural"
+  },
+  "E27": {
+   "~": "Sistema de saneamiento rural"
+  },
+  "H32": "Gobierno Local",
+  "H33": {
+   "~": "Municipalidad Provincial de El Collao"
+  },
+  "H34": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H35": {
+   "~": "Yaneth Ccallo Chura"
+  },
+  "H38": "Gobierno Local",
+  "H39": {
+   "~": "Municipalidad Provincial de El Collao"
+  },
+  "H40": {
+   "~": "Unidad Formuladora"
+  },
+  "H41": {
+   "~": "Edgar Maquera Lupaca"
+  },
+  "H44": "Gobierno Local",
+  "H45": {
+   "~": "Municipalidad Provincial de El Collao"
+  },
+  "H46": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "H47": {
+   "~": "Ruth Choquecota Arocutipa"
+  },
+  "F60": {
+   "~": "Sistema de agua potable"
+  },
+  "F56": "2105010046",
+  "C65": "Puno",
+  "D65": "El Collao",
+  "E65": "Ilave",
+  "F65": "Chijichaya",
+  "G65": [
+   {
+    "~": "431 806 E"
+   },
+   {
+    "~": "431806 E"
+   }
+  ],
+  "C66": "Puno",
+  "D66": "El Collao",
+  "E66": "Ilave",
+  "F66": "Rosacani",
+  "G66": [
+   {
+    "~": "433 120 E"
+   },
+   {
+    "~": "433120 E"
+   }
+  ],
+  "C158": {
+   "~": "El sistema Chijichaya funciona todo"
+  },
+  "H166": 262,
+  "H167": 46,
+  "H168": {
+   "~": "72 litros por habitante al día"
+  },
+  "H176": {
+   "~": "Litros por segundo"
+  },
+  "H178": 1.8,
+  "H180": 2.1,
+  "D108": {
+   "~": "Junta Administradora de Servicios"
+  },
+  "H111": {
+   "~": "Junta Administradora de Servicios"
+  },
+  "C369": "Ampliación marginal del servicio",
+  "D369": {
+   "~": "Construcción"
+  },
+  "E369": {
+   "~": "Reservorio apoyado de 40"
+  },
+  "F369": "Infraestructura",
+  "G369": "Unidad",
+  "H369": 1,
+  "I369": 486300,
+  "C370": "Ampliación marginal del servicio",
+  "D370": {
+   "~": "Instalación"
+  },
+  "E370": {
+   "~": "Línea de conducción de"
+  },
+  "F370": "Infraestructura",
+  "G370": "m",
+  "H370": 3850,
+  "I370": 577500,
+  "J369": "01/04/2027",
+  "K369": "30/07/2027",
+  "J370": "15/04/2027",
+  "K370": "31/08/2027",
+  "I381": 42600,
+  "I382": 51300,
+  "I383": 16700,
+  "E392": [
+   "febrero de 2027",
+   {
+    "~": "febrero de 2027"
+   },
+   {
+    "~": "02/2027"
+   },
+   {
+    "~": "febrero 2027"
+   }
+  ],
+  "E396": 8,
+  "G400": 121575,
+  "H400": 121575,
+  "I400": 121575,
+  "J400": 121575,
+  "G401": 115500,
+  "H401": 115500,
+  "I401": 115500,
+  "J401": 115500,
+  "K401": 115500,
+  "E414": 21300,
+  "F414": 21300,
+  "G415": 10260,
+  "H415": 10260,
+  "I415": 10260,
+  "J415": 10260,
+  "K415": 10260,
+  "L416": 16700,
+  "H426": 0.25,
+  "I426": 0.25,
+  "J426": 0.25,
+  "K426": 0.25,
+  "H427": 770,
+  "I427": 770,
+  "J427": 770,
+  "K427": 770,
+  "L427": 770,
+  "F442": "X",
+  "F453": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "H50",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "C68",
+  "D68",
+  "E68",
+  "F68",
+  "G68",
+  "H171",
+  "H172",
+  "H105",
+  "C371",
+  "D371",
+  "E371",
+  "F371",
+  "G371",
+  "H371",
+  "I371",
+  "C372",
+  "D372",
+  "E372",
+  "F372",
+  "G372",
+  "H372",
+  "I372",
+  "C462",
+  "D462",
+  "E462",
+  "F462",
+  "G462",
+  "H462",
+  "I462",
+  "C463",
+  "D463",
+  "E463",
+  "F463",
+  "G463",
+  "H463",
+  "I463",
+  "I470",
+  "I471",
+  "I472",
+  "I386",
+  "E400",
+  "F400",
+  "K400",
+  "L400",
+  "E401",
+  "F401",
+  "L401",
+  "G414",
+  "H414",
+  "I414",
+  "J414",
+  "K414",
+  "L414",
+  "E415",
+  "F415",
+  "L415",
+  "E416",
+  "F416",
+  "G416",
+  "H416",
+  "I416",
+  "J416",
+  "K416",
+  "F426",
+  "G426",
+  "L426",
+  "M426",
+  "F427",
+  "G427",
+  "M427",
+  "F443",
+  "F444",
+  "F449",
+  "F450",
+  "F451",
+  "F452",
+  "F479",
+  "F480",
+  "F481",
+  "F487",
+  "F488",
+  "F489",
+  "F490",
+  "F491",
+  "C120",
+  "C125",
+  "C128",
+  "C140",
+  "C189",
+  "C196",
+  "C204",
+  "C224",
+  "C247",
+  "C255",
+  "C267",
+  "C279",
+  "C299",
+  "H144",
+  "H146",
+  "H148",
+  "H263",
+  "H286",
+  "H288",
+  "G232",
+  "G234",
+  "G238",
+  "C212",
+  "C316",
+  "F328"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 1174400
+ },
+ "final": {
+  "H182": 0.166667,
+  "I384": 1174400,
+  "C78": "Sí",
+  "C79": "Sí"
+ },
+ "hojas": {
+  "(principal)": "Formato 07 -D"
+ }
+}

@@ -192,9 +192,14 @@ COMBINAR = ['C8:J8', 'G27:K27', *(f'F{r}:J{r}' for r in (29, F(35), F(71), PI_IN
             f'K{F(218)}:L{F(218)}', f'K{F(220)}:L{F(220)}', f'C{F(218)}:J{F(218)}', *(f'E{r}:L{r}' for r in (*R(REP, REP + REPUESTOS - 1), *R(MAS, MAS + ACTIVOS_MASIVA - 1))), f'E{F(488)}:J{F(488)}']
 ANCHO_NUEVO = 15  # columnas que se agregan (un costo de más de un millón salía «###»)
 ULTIMA = F(558)
+# Lo que quita la preparación: filas «…» y «n» de cada cuadro y la 251 (su dato pasa a un recuadro ancho), celdas combinadas,
+# textos sueltos, y los rótulos que conservan su propio ajuste de texto.
+ESPERADAS = {88, 251, 257, *R(276, 278), *R(390, 395), *R(409, 413), 433, 434, 450, 451, 464, 465, *R(495, 499), 517, 518}
+SEPARAR, VACIAR, SIN_AJUSTE = [], {f'I{F(73)}'}, {f'C{b["que"]}' for b in D1}
 
 
 def preparar(fuente, salida):
+    """Todo lo propio del formato está en las constantes de arriba: el Formato N° 07-D las cambia por las suyas."""
     tmp = tempfile.NamedTemporaryFile(suffix='.xlsx', delete=False)
     tmp.close()
     try:
@@ -214,10 +219,9 @@ def preparar(fuente, salida):
     for f1, f2, col, n in COLUMNAS:
         q.columnas(f1, f2, col, n)
     antes = len(q.h.filas)
+    q.comb = [m for m in q.comb if m not in [(*H.partir(a), *H.partir(b)) for a, b in (x.split(':') for x in SEPARAR)]]
     perdidas = q.repetir(PLAN)
-    # quedan fuera las filas «…» y «n» de cada cuadro, y la 251 (su dato pasa a un recuadro ancho)
-    esperadas = {88, 251, *R(257, 257), *R(276, 278), *R(390, 395), *R(409, 413), 433, 434, 450, 451, 464, 465, *R(495, 499), 517, 518}
-    assert set(perdidas) <= esperadas, set(perdidas) - esperadas
+    assert set(perdidas) <= ESPERADAS, set(perdidas) - ESPERADAS
     cuenta['filas'] = len(q.h.filas) - antes
     q.comb += [m for m in ((*H.partir(a), *H.partir(b)) for a, b in (x.split(':') for x in COMBINAR)) if m not in q.comb]
     h = q.h
@@ -247,7 +251,7 @@ def preparar(fuente, salida):
             elif ref in VALORES:
                 v = VALORES[ref]
                 a, dentro = (H.sin_tipo(a), f'<v>{v}</v>') if isinstance(v, int) else (H.sin_tipo(a) + ' t="inlineStr"', f'<is><t>{escapar(v)}</t></is>')
-            elif ref in ingresos or ref == f'I{F(73)}':
+            elif ref in ingresos or ref in VACIAR:
                 cuenta['vaciadas'] += dentro is not None
                 a, dentro = H.sin_tipo(a), None
             elif dentro is not None and '<f' in dentro and col < 16383:
@@ -259,7 +263,7 @@ def preparar(fuente, salida):
                 cuenta['desbloqueadas' if libre else 'bloqueadas'] += 1
             if ref in formatos:
                 nuevo = estilos.con_formato(nuevo, formatos[ref])
-            if (ref in libres or ref in FORMULAS or ref in VALORES) and ref not in {f'C{b["que"]}' for b in D1}:
+            if (ref in libres or ref in FORMULAS or ref in VALORES) and ref not in SIN_AJUSTE:
                 nuevo = estilos.con_texto(nuevo)
             if ref in libres or ref in FORMULAS:
                 nuevo = estilos.con_centro(nuevo, ref in centradas)
@@ -270,7 +274,7 @@ def preparar(fuente, salida):
         if fm and 'customFormat="1"' in fattrs and not estilos.bloqueado(int(fm.group(1))):
             h.filas[n][0] = fattrs.replace(fm.group(0), f's="{estilos.con_bloqueo(int(fm.group(1)), True)}"')
     for r, alto in ALTOS.items():
-        at = re.sub(r'\s(?:ht|customHeight|spans)="[^"]*"', '', h.filas[r][0])
+        at = re.sub(r'\s(?:ht|customHeight|spans|hidden)="[^"]*"', '', h.filas[r][0])
         h.filas[r][0] = f'{at} ht="{alto}" customHeight="1"'
 
     x = q.xml()
