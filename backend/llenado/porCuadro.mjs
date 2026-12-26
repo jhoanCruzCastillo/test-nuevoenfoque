@@ -20,7 +20,16 @@
 //   riesgos o de impactos no es además una acción del cuadro de costos (se sumaría dos veces). Se reconoce por la cita
 //   y porque solo trae el nombre y el monto.
 // - `conCifras`: [{ "filas": "BREC!B29:E34", "cifras": "BREC!F29:O34" }]: un archivo que no da ninguna cifra de ese cuadro
-//   (solo menciona el servicio) no agrega filas que nadie más tiene.
+//   (solo menciona el servicio) no agrega filas que nadie más tiene. `min`: cuántas cifras hacen falta para que valga como
+//   el cuadro; `manda`: además, lo que da el archivo con el cuadro va antes que lo que otro menciona.
+// - `enSuPeriodo`: [{ "nombres": "COST!B73:B78", "montos": "COST!F73:O78" }]: cuadros con pocos montos y muchos años vacíos;
+//   el año de cada monto se lee del encabezado del documento.
+// - `porProceso`: [{ "nombres": "TECN!E46:E61", "clave": "TECN!G46:G61", "datos": "TECN!G46:L61", "inicios": [46],
+//   "tipos": { "infraestructura": [[0, 1], [2]], "equip": [[5, 6]] } }]: activos por proceso y tipo de factor, con sus
+//   opciones. La fila de cada uno sale del cuadro del documento («Proceso | Tipo | Activo | …»).
+// - `conNombre`: [{ "nombres": "AMBI!B8:B12", "datos": "AMBI!F8:I12" }]: lo que un archivo da sin el nombre de la fila no se
+//   propone si otro archivo sí nombra esa fila.
+// - `enDos`: [["BREC!I49", "BREC!I50"]]: dos celdas para dos acciones que el documento escribe en una.
 // - `literales`: ["BREC!B9"]: textos largos. Si un archivo trae la frase y otro solo da pie a que la IA arme una, se
 //   propone la del documento.
 import { cuadrosPorPeriodos } from './agrupar.mjs';
@@ -253,10 +262,12 @@ export function sinDeducidos(esquema, porArchivo, textos, actuales = new Map()) 
       quitar(id, (d, c) => en(d, campos) && !conDetalle.has(c.fila) && suyas.includes(plana(d.cita)));
     }
   for (const campo of esquema.literales ?? []) {
-    const literal = (d) => plana(d.cita).length >= 20 && plana(d.valor).startsWith(plana(d.cita).slice(0, 20));
+    // Una lista armada con varias citas («M.1 Drenaje; M.2 Muro») empieza igual que la primera, pero no está en el texto.
+    const esta = (id, v) => !textos?.get(id) || plana(textos.get(id)).replace(/ /g, '').includes(plana(v).replace(/ /g, '').slice(0, 50));
+    const literal = (d, id) => plana(d.cita).length >= 20 && plana(d.valor).startsWith(plana(d.cita).slice(0, 20)) && esta(id, d.valor);
     const suyos = [...porArchivo].flatMap(([id, datos]) => datos.filter((d) => d.campo === campo).map((d) => ({ id, d })));
-    if (suyos.length < 2 || !suyos.some((x) => literal(x.d))) continue;
-    for (const { id, d } of suyos) if (!literal(d)) quitar(id, (x) => x === d);
+    if (suyos.length < 2 || !suyos.some((x) => literal(x.d, x.id))) continue;
+    for (const { id, d } of suyos) if (!literal(d, id)) quitar(id, (x) => x === d);
   }
   return cambian;
 }
@@ -265,15 +276,176 @@ export function sinDeducidos(esquema, porArchivo, textos, actuales = new Map()) 
 export function filasConCifras(esquema, porArchivo) {
   const cambian = new Map();
   const en = (d, t) => esquema.porId.has(d.campo) && enRango(d.campo, esquema.porId.get(d.campo), t);
-  for (const { filas, cifras } of esquema.conCifras ?? []) {
-    const conCifra = (datos) => datos.filter((d) => en(d, cifras) && !vacio(d.valor)).map((d) => esquema.porId.get(d.campo).fila);
-    const llenas = new Set([...porArchivo.values()].flatMap(conCifra));
-    if (!llenas.size) continue; // nadie da cifras: lo que se mencione es lo único que hay
+  for (const { filas, cifras, min = 1, manda = false } of esquema.conCifras ?? []) {
+    const conCifra = (datos) => {
+      const xs = datos.filter((d) => en(d, cifras) && !vacio(d.valor)).map((d) => esquema.porId.get(d.campo).fila);
+      return xs.length >= min ? xs : [];
+    };
+    const suyos = [...porArchivo.values()].filter((datos) => conCifra(datos).length);
+    if (!suyos.length) continue; // nadie da cifras: lo que se mencione es lo único que hay
+    const llenas = new Set(suyos.flatMap(conCifra));
+    const dados = new Set(suyos.flat().filter((d) => !vacio(d.valor)).map((d) => d.campo));
     for (const [id, original] of porArchivo) {
       if (conCifra(original).length) continue;
       const datos = cambian.get(id) ?? original;
-      const quedan = datos.filter((d) => !en(d, filas) || llenas.has(esquema.porId.get(d.campo).fila));
+      const sobra = (d) => {
+        if (!en(d, filas) && !(manda && en(d, cifras))) return false;
+        return !llenas.has(esquema.porId.get(d.campo).fila) || (manda && (dados.has(d.campo) || en(d, cifras)));
+      };
+      const quedan = datos.filter((d) => !sobra(d));
       if (quedan.length < datos.length) cambian.set(id, quedan);
+    }
+  }
+  return cambian;
+}
+
+/**
+ * Montos puestos en el año de al lado: en «Equipos de sonido | Conjunto | 1 | | | | | | | 206400 | | |» la IA cuenta mal las
+ * celdas vacías. La fila del documento con ese nombre, bajo un encabezado de años, dice en cuál va cada monto.
+ */
+export function montosEnSuPeriodo(esquema, porArchivo, textos) {
+  const cambian = new Map();
+  const NUM = /^(?:a[ñn]o|periodo|mes|bimestre|trimestre|cuatrimestre|semestre)?\s*(\d{1,2})$/i;
+  const celdas = (l) => l.split(/\t|\|/).map((x) => x.trim());
+  for (const { nombres, montos } of esquema.enSuPeriodo ?? []) {
+    const m = rango(montos);
+    for (const [id, original] of porArchivo) {
+      const lineas = String(textos.get(id) ?? '').split(/\r?\n/);
+      let datos = cambian.get(id) ?? original;
+      const campo = (d) => esquema.porId.get(d.campo);
+      for (const nombre of datos.filter((d) => campo(d) && enRango(d.campo, campo(d), nombres) && !vacio(d.valor))) {
+        const f = campo(nombre).fila;
+        const suyos = datos.filter((d) => campo(d)?.fila === f && enRango(d.campo, campo(d), montos) && aNumero(d.valor) !== null);
+        if (!suyos.length) continue;
+        const verdades = [];
+        lineas.forEach((l, i) => {
+          const fila = celdas(l);
+          if (fila.length < 4 || clave(fila[0]) !== clave(nombre.valor)) return;
+          for (let j = i - 1; j >= Math.max(0, i - 40); j--) {
+            const enc = celdas(lineas[j]).map((x) => NUM.exec(x)?.[1]);
+            if (enc.filter(Boolean).length < 3) continue;
+            if (fila.length > enc.length || (l.includes('|') && fila.length !== enc.length)) return;
+            verdades.push(enc.flatMap((k, p) => (k && !vacio(fila[p]) && aNumero(fila[p]) !== null ? [[+k, aNumero(fila[p])]] : [])));
+            return;
+          }
+        });
+        if (verdades.length !== 1) continue;
+        const [verdad] = verdades;
+        const mal = suyos.some((d) => !verdad.some(([k, v]) => m.c1 + k - 1 === campo(d).col && v === aNumero(d.valor)));
+        if (!mal || !suyos.every((d) => verdad.some(([, v]) => v === aNumero(d.valor)))) continue;
+        const nuevos = verdad.map(([k, valor]) => ({ ...suyos[0], campo: `${m.cod}${letras(m.c1 + k - 1)}${f}`, valor, nota: `Va en el año ${k} según el encabezado del cuadro.` }));
+        if (!nuevos.every((d) => esquema.porId.has(d.campo))) continue;
+        datos = [...datos.filter((d) => !suyos.includes(d)), ...nuevos];
+        cambian.set(id, datos);
+      }
+    }
+  }
+  return cambian;
+}
+
+/** Dos acciones escritas en una celda del documento («Cambio de cadena / Segundo operario») cuando la ficha tiene dos. */
+export function enDosCeldas(esquema, porArchivo) {
+  const cambian = new Map();
+  for (const [primera, segunda] of esquema.enDos ?? [])
+    for (const [id, original] of porArchivo) {
+      const datos = cambian.get(id) ?? original;
+      const d = datos.find((x) => x.campo === primera);
+      const partes = String(d?.valor ?? '').split(/\s+\/\s+|\s*;\s*|\s*\n\s*/).map((x) => x.trim()).filter(Boolean);
+      const otra = datos.find((x) => x.campo === segunda);
+      if (partes.length !== 2 || (otra && clave(otra.valor) !== clave(partes[1]))) continue;
+      cambian.set(id, [...datos.filter((x) => x !== d && x !== otra), { ...d, valor: partes[0] }, { ...d, campo: segunda, valor: partes[1] }]);
+    }
+  return cambian;
+}
+
+/** Lo que un archivo da de una fila sin decir su nombre, cuando otro archivo sí la nombra (`conNombre`). */
+export function sinSuNombre(esquema, porArchivo) {
+  const cambian = new Map();
+  for (const { nombres, datos: rangoDatos } of esquema.conNombre ?? []) {
+    const filasDe = (datos) => new Set(datos.filter((d) => esquema.porId.has(d.campo) && enRango(d.campo, esquema.porId.get(d.campo), nombres) && !vacio(d.valor)).map((d) => esquema.porId.get(d.campo).fila));
+    const suyas = new Map([...porArchivo].map(([id, datos]) => [id, filasDe(datos)]));
+    for (const [id, original] of porArchivo) {
+      const datos = cambian.get(id) ?? original;
+      const sobra = (d) => {
+        const c = esquema.porId.get(d.campo);
+        return c && enRango(d.campo, c, rangoDatos) && !suyas.get(id).has(c.fila) && [...suyas].some(([otro, f]) => otro !== id && f.has(c.fila));
+      };
+      const quedan = datos.filter((d) => !sobra(d));
+      if (quedan.length < datos.length) cambian.set(id, quedan);
+    }
+  }
+  return cambian;
+}
+
+const junta = (x) => plana(x).replace(/ /g, ''); // en un PDF las palabras salen cortadas («Opció n 1»)
+
+/** Los activos de un cuadro por procesos, en la fila de su proceso, su tipo de factor y su opción (`porProceso`). */
+export function activosEnSuProceso(esquema, porArchivo, textos) {
+  const cambian = new Map();
+  for (const { nombres, clave: rangoClave, datos: rangoDatos, inicios, tipos } of esquema.porProceso ?? []) {
+    const [nom, cla] = [rango(nombres), rango(rangoClave)];
+    const tipoDe = (t) => Object.keys(tipos).find((k) => junta(t).startsWith(k));
+    for (const [id, original] of porArchivo) {
+      const datos = cambian.get(id) ?? original;
+      const en = (d, t) => esquema.porId.has(d.campo) && enRango(d.campo, esquema.porId.get(d.campo), t);
+      const claves = datos.filter((d) => en(d, rangoClave) && !vacio(d.valor));
+      if (!claves.length) continue;
+      // Los cuadros «Proceso | Tipo de factor | Activo | …» del documento; el de la ficha es el que trae estos valores.
+      const cuadros = [];
+      let ultima = -9;
+      String(textos.get(id) ?? '').split(/\r?\n/).forEach((l, i) => {
+        const x = l.split(/\t|\|/).map((y) => y.trim());
+        if (x.length < 4 || !x[0] || !x[2] || !tipoDe(x[1])) return;
+        if (i - ultima > 4) cuadros.push([]);
+        cuadros.at(-1).push({ proceso: junta(x[0]), tipo: tipoDe(x[1]), activo: x[2], plano: junta(l) });
+        ultima = i;
+      });
+      const lineaDe = (q, d) => q.filter((l) => l.plano.includes(junta(d.valor)));
+      const lineas = cuadros.find((q) => claves.every((d) => lineaDe(q, d).length === 1));
+      if (!lineas) continue;
+      const procesos = [...new Set(lineas.map((l) => l.proceso))];
+      const vistos = new Map(); // proceso|tipo → activo → opciones ya vistas
+      let cabe = true;
+      for (const l of lineas) {
+        const k = `${l.proceso}|${l.tipo}`;
+        if (!vistos.has(k)) vistos.set(k, new Map());
+        const activos = vistos.get(k);
+        const a = junta(l.activo);
+        if (!activos.has(a)) activos.set(a, 0);
+        const filas = tipos[l.tipo][[...activos.keys()].indexOf(a)];
+        const n = activos.get(a);
+        activos.set(a, n + 1);
+        const inicio = inicios[procesos.indexOf(l.proceso)];
+        if (inicio === undefined || filas?.[n] === undefined) { cabe = false; break; }
+        l.fila = inicio + filas[n];
+        l.primera = inicio + filas[0];
+      }
+      if (!cabe) continue;
+      const destino = new Map(claves.map((d) => [esquema.porId.get(d.campo).fila, lineaDe(lineas, d)[0]]));
+      const suelto = (d) => (en(d, rangoDatos) && !destino.has(esquema.porId.get(d.campo).fila)) ||
+        (en(d, nombres) && !/^activo/.test(junta(d.valor)) && !lineas.some((l) => junta(l.activo) === junta(d.valor)));
+      if (datos.some(suelto)) continue; // hay algo que no se sabe a qué línea corresponde
+      const cod = nom.cod;
+      const col = letras(nom.c1);
+      const conNombre = new Map(datos.filter((d) => en(d, nombres)).map((d) => [junta(d.valor), d]));
+      const nuevos = datos.filter((d) => !en(d, rangoDatos) && !en(d, nombres));
+      for (const d of datos.filter((x) => en(x, rangoDatos))) {
+        const c = esquema.porId.get(d.campo);
+        const campo = `${cla.cod}${letras(c.col)}${destino.get(c.fila).fila}`;
+        if (esquema.porId.has(campo)) nuevos.push(campo === d.campo ? d : { ...d, campo });
+      }
+      const puestos = new Set();
+      for (const l of destino.values()) {
+        const campo = `${cod}${col}${l.primera}`;
+        if (puestos.has(campo) || !esquema.porId.has(campo)) continue;
+        puestos.add(campo);
+        const deClave = claves.find((d) => destino.get(esquema.porId.get(d.campo).fila) === l);
+        const entero = datos.flatMap((d) => String(d.cita ?? '').split('|')).find((x) => junta(x) === junta(l.activo) && plana(x).length < plana(l.activo).length);
+        const suyo = conNombre.get(junta(l.activo)) ?? { ...deClave, valor: entero?.trim() ?? l.activo };
+        nuevos.push({ ...suyo, campo });
+      }
+      const firma = (xs) => xs.map((d) => `${d.campo}=${d.valor}`).sort().join('\n');
+      if (firma(nuevos) !== firma(datos)) cambian.set(id, nuevos);
     }
   }
   return cambian;

@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-B (no es un documento oficial)
+
+Caso: Centro cultural de Tarapoto (selva)
+Plantilla: ftg-6b. Lo genera generar_casos.py con los datos de caso_tarapoto.py.
+
+Qué prueba: proyecto solo de creación (la sección 3 y 7.04 deben quedar vacías), costo – eficiencia sin beneficios en soles, cinco poblaciones, cuatro componentes, cronograma con las acciones en otro orden, fe de erratas (número de hogares y probabilidad de un riesgo).
+Sin dato: unidad productora, tarifas, evaluación privada, costos sin proyecto, vida útil de otros activos, procesos de selección del expediente y de la ejecución.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ftg-6b/caso-tarapoto

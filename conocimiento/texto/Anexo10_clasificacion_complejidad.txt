@@ -1,0 +1,212 @@
+ANEXO N° 10
+
+CRITERIOS PARA DETERMINAR LA CLASIFICACIÓN DEL NIVEL DE COMPLEJIDAD
+   DE LOS PROYECTOS DE INVERSIÓN
+
+   I.   Nivel de documentos técnicos de la fase de Formulación y Evaluación
+
+   Tabla N° 01: Nivel de documentos técnicos
+
+   Característica del Proyecto de Inversión   Nivel de documento técnico
+   Proyectos con un monto de inversión menor a los  Ficha Técnica Simplificada
+   setecientos cincuenta (750) UIT.
+   Proyectos   estandarizados   por   el   Sector  Ficha   Técnica   Estándar
+   funcionalmente competente.   aprobada por el Sector
+   Proyectos cuya modalidad de ejecución será una  Estudio de preinversión a nivel
+   Asociación Público Privada cofinanciada.   de Perfil
+   Proyectos  cuyo  financiamiento demande  fondos  Estudio de preinversión a nivel
+   públicos   provenientes   de   operaciones   de  de Perfil
+   endeudamiento externo.
+   Proyectos con un monto de inversión mayor o igual a  Estudio de preinversión a nivel
+   cuatrocientos siete mil (407 000) UIT.   de Perfil
+
+   Para los proyectos de inversión que no estén considerados en la Tabla N° 01 y que sean
+   clasificados de alta complejidad, se elabora un estudio de preinversión a nivel de Perfil
+   (Anexo N° 07).
+
+   Para los proyectos de inversión que no estén considerados en la Tabla N° 01 y que sean
+   clasificados de baja y mediana complejidad, se elabora una ficha técnica para proyectos de
+   baja y mediana complejidad (Formato N° 06-B), para lo cual previamente deben aplicar los
+   criterios señalados en la Sección II del presente Anexo.
+
+   II.   Clasificación del nivel complejidad de los proyectos de inversión
+
+   El nivel de complejidad de un proyecto de inversión se define en función a: 1) el nivel de
+   riesgo o incertidumbre de los resultados del proyecto; y 2) el valor o magnitud del monto
+   estimado de la inversión del proyecto.
+
+   El primer criterio (nivel de riesgo o incertidumbre de los resultados del proyecto) se clasifica
+   en tres categorías: i) Riesgo bajo, ii) Riesgo medio y iii) Riesgo alto. Para determinar el nivel
+   de riesgo o incertidumbre del proyecto bajo análisis se aplica el test o prueba de riesgo
+   descrita en el Apéndice del presente Anexo.
+
+   El segundo criterio (valor o magnitud del monto de inversión de un proyecto) se clasifica en
+   tres categorías: i) Valor bajo, ii) Valor medio y iii) Valor alto. En la siguiente tabla se definen
+   dichas categorías:
+
+   1
+ Tabla N°02: Clasificación del valor o magnitud del monto de inversión estimado del
+   proyecto de inversión
+
+   Rango de montos de inversión   Clasificación del nivel de
+   estimado del proyecto   riesgo
+
+   Menor o igual a 15 mil UIT   Valor bajo
+
+   Mayor a 15 mil UIT y menor a 407 mil
+   Valor medio
+   UIT
+
+   Mayor o igual a 407 mil UIT   Valor alto
+
+   Fuente: Elaboración Propia
+
+Entonces, a partir de la combinación de los tres niveles de riesgo del proyecto y de las tres
+categorías del valor del monto de inversión estimado del proyecto, se definen los niveles de
+complejidad de acuerdo a lo siguiente:
+
+Gráfico N° 01: Clasificación del nivel de complejidad de un proyecto de inversión*
+
+   Fuente: Elaboración Propia
+   *El eje “magnitud del monto de inversión” comienza a partir de los setecientos cincuenta (750) UIT.
+
+   2
+  Apéndice: Test o prueba de riesgo o incertidumbre de un proyecto de inversión
+
+El presente test o prueba se aplica para definir la clasificación del nivel de riesgo o
+incertidumbre de un proyecto de inversión. Consta de dos etapas:
+
+   1) En la primera etapa, se examina la iniciativa de proyecto de inversión a partir de un
+   conjunto de trece (13) preguntas (ver Tabla N° 03) que sintetizan el esfuerzo técnico
+   de recopilación y análisis de información que se necesitará para reducir el riesgo o
+   incertidumbre de la decisión de inversión. Cada pregunta conduce a diferentes
+   opciones de respuesta, los cuales a su vez están asociados a diferentes puntajes.
+   El valor de cada puntaje asignado es directamente proporcional al nivel de riesgo o
+   incertidumbre de la característica examinada.
+
+   Tabla N° 03: Relación de preguntas y puntajes para definir el nivel de riesgo o
+   incertidumbre de un proyecto de inversión
+
+   N°   Preguntas   Opciones   Puntaje
+
+   Mayoritariamente fuentes de información
+   1
+   ¿Qué tipos de fuentes de información   primaria.
+   1   requiere el proyecto para la estimación
+   de la demanda efectiva?   Mayoritariamente fuentes de información
+   0
+   secundaria.
+
+   No.   1
+   ¿Se dispone de normas técnicas para
+   2
+   el diseño técnico del proyecto?
+   Sí.   0
+
+   Creación.   1
+
+   Recuperación.   0.5   ¿Cuál es la naturaleza de intervención
+   3
+   del proyecto?
+   Ampliación.   0.5
+
+   Mejoramiento.   0
+
+   UP lineal (Requiere de más de una
+   localización específica para los   1
+   ¿Cuál es el tipo de Unidad Productora   elementos que la integran).
+   4
+   a intervenir?
+   UP no lineal (Requieren una localización
+   0
+   específica).
+
+   ¿Cuál es el número de estudios   Se requieren más de 3.   1
+   técnicos preliminares que se necesitan
+   para definir la localización óptima del   5
+   proyecto?   Solo se requiere hasta 3.   0
+
+   3
+ N°   Preguntas   Opciones   Puntaje
+
+   Será afectado por los tres (03) casos.   1
+
+   ¿El proyecto será afectado por   Solo será afectado por alguno de los
+6   interferencias, expropiación y paso de   0.5   casos.
+   servidumbre?
+   No será afectado por ninguno de los
+   0
+   casos.
+
+   Sí.   1
+   ¿El proyecto se localizará dentro de
+   zonas protegidas o zonas de
+7
+   amortiguamiento de alta exposición a
+   efectos ambientales y/o arqueológicos?  No.   0
+
+   ¿El proyecto cuenta con alta   Sí.   1
+   exposición y vulnerabilidad frente a
+8
+   peligros naturales y/o socionaturales
+   y/o antrópicos?   No.   0
+
+   Más del 50% del costo de inversión.   1
+   ¿El proyecto presenta una significativa
+9   proporción de TIC y/o intangibles   Entre 30% y 50% del costo de inversión.   0.5
+   dentro de la inversión?
+   Menos del 30% del costo de inversión.   0
+
+   No se dispone de un modelo de gestión
+   1
+   del servicio.
+   ¿Se dispone de un modelo de gestión
+10
+   del servicio asociado al proyecto?
+   Modelo de gestión del servicio
+   0
+   implementado.
+
+   ¿El proyecto necesita insumos con   Sí.   1
+   costos muy variables o poco
+11   conocidos, que requieren de estudios
+   de mercado específicos para ser
+   No.   0   sustentados?
+
+   Sí.   1   ¿El proyecto requiere de la validación y
+   aceptación por parte de los usuarios o
+12   beneficiarios?
+
+   No   0
+
+   4
+  N°   Preguntas   Opciones   Puntaje
+
+   Sí.   1
+   ¿El horizonte de evaluación del
+ 13
+   proyecto supera los 10 años?
+   No   0
+
+ Resultado del puntaje acumulado:
+
+Fuente: Elaboración propia
+
+ 2) En la segunda etapa, con el valor del puntaje acumulado como resultado del test
+   aplicado, se clasifica el nivel de riesgo del proyecto de inversión según lo siguiente:
+
+   Tabla N° 04: Clasificación del proyecto según nivel de riesgo.
+
+   Puntaje total acumulado
+   Nivel de riesgo
+   en el test
+
+   [0 – 4.5]   Bajo Riesgo
+
+   [5.0 – 8.5]   Medio Riesgo
+
+   [9.0 – 13.0]   Alto Riesgo
+
+   Fuente: Elaboración propia
+
+   5

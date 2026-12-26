@@ -1,0 +1,2312 @@
+{
+ "plantilla": "ftg-6b",
+ "caso": "Centro cultural de Tarapoto (selva)",
+ "celdas": {
+  "R8": "Gobierno Regional",
+  "R10": {
+   "~": "Gobierno Regional de San Martín"
+  },
+  "R12": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "R14": {
+   "~": "Arq. Milagros Pinedo Tuanama"
+  },
+  "G20": {
+   "~": "Cultura y Deporte"
+  },
+  "G22": {
+   "~": "Cultura"
+  },
+  "G24": {
+   "~": "Promoción y desarrollo cultural"
+  },
+  "G26": {
+   "~": "Cultura"
+  },
+  "G28": {
+   "~": "Infraestructura cultural"
+  },
+  "B35": "Creación",
+  "J35": {
+   "~": "servicios culturales para la participación"
+  },
+  "Q35": {
+   "~": "distrito de Tarapoto"
+  },
+  "M42": {
+   "~": "Servicios culturales para la"
+  },
+  "M51": 48200,
+  "B46": {
+   "~": "Porcentaje de provincias sin infraestructura"
+  },
+  "M46": "Porcentaje",
+  "Q46": {
+   "~": "Departamento de"
+  },
+  "U46": 2025,
+  "Y46": 80,
+  "B47": {
+   "~": "Porcentaje de población que no"
+  },
+  "M47": "Porcentaje",
+  "Q47": {
+   "~": "Provincia de"
+  },
+  "U47": 2025,
+  "Y47": 71.6,
+  "AREA!C10": "San Martín",
+  "AREA!G10": "San Martín",
+  "AREA!K10": "Tarapoto",
+  "AREA!O10": "Tarapoto",
+  "AREA!S10": "220901",
+  "AREA!C11": "San Martín",
+  "AREA!G11": "San Martín",
+  "AREA!K11": "Morales",
+  "AREA!O11": "Morales",
+  "AREA!S11": "220910",
+  "AREA!C12": "San Martín",
+  "AREA!G12": "San Martín",
+  "AREA!K12": "La Banda de Shilcayo",
+  "AREA!O12": "La Banda de Shilcayo",
+  "AREA!S12": "220909",
+  "AREA!C25": "San Martín",
+  "AREA!G25": "San Martín",
+  "AREA!K25": "Tarapoto",
+  "AREA!O25": "Tarapoto",
+  "AREA!S25": "220901",
+  "AREA!C26": "San Martín",
+  "AREA!G26": "San Martín",
+  "AREA!K26": "Morales",
+  "AREA!O26": "Morales",
+  "AREA!S26": "220910",
+  "AREA!C27": "San Martín",
+  "AREA!G27": "San Martín",
+  "AREA!K27": "La Banda de Shilcayo",
+  "AREA!O27": "La Banda de Shilcayo",
+  "AREA!S27": "220909",
+  "AREA!T41": {
+   "~": "terreno del centro cultural"
+  },
+  "AREA!G42": {
+   "~": "Imagen satelital de 2025"
+  },
+  "AREA!B50": {
+   "~": "Urbano residencial"
+  },
+  "AREA!E50": {
+   "~": "3 480 m2"
+  },
+  "AREA!H50": {
+   "~": "Terreno plano de arcilla"
+  },
+  "AREA!K50": {
+   "~": "Plan de desarrollo"
+  },
+  "AREA!B56": {
+   "~": "283 m s. n. m."
+  },
+  "AREA!E56": {
+   "~": "21 a 33 °C"
+  },
+  "AREA!I56": {
+   "~": "78 %"
+  },
+  "AREA!L56": {
+   "~": "1 157 mm al año"
+  },
+  "AREA!B59": {
+   "~": "terreno está en el jirón"
+  },
+  "AREA!B65": {
+   "~": "Agua potable"
+  },
+  "AREA!H65": {
+   "~": "Red de EMAPA San"
+  },
+  "AREA!B66": {
+   "~": "Alcantarillado"
+  },
+  "AREA!H66": {
+   "~": "Colector de 8 pulgadas"
+  },
+  "AREA!B67": {
+   "~": "Energía eléctrica"
+  },
+  "AREA!H67": {
+   "~": "Red de media tensión"
+  },
+  "AREA!B68": {
+   "~": "Telecomunicaciones"
+  },
+  "AREA!H68": {
+   "~": "Fibra óptica de tres"
+  },
+  "AREA!P65": {
+   "~": "Madera certificada"
+  },
+  "AREA!V65": {
+   "~": "Aserraderos de Moyobamba con"
+  },
+  "AREA!P66": {
+   "~": "Agregados"
+  },
+  "AREA!V66": {
+   "~": "Cantera del río Cumbaza"
+  },
+  "AREA!P67": {
+   "~": "Mano de"
+  },
+  "AREA!V67": {
+   "~": "Operarios locales y maestros"
+  },
+  "AREA!G78": "Sí",
+  "AREA!I78": {
+   "~": "Desborde del río Shilcayo"
+  },
+  "AREA!Q78": "Sí",
+  "AREA!S78": {
+   "~": "faja marginal se"
+  },
+  "AREA!G80": "Sí",
+  "AREA!I80": {
+   "~": "Tormentas de 95 mm"
+  },
+  "AREA!Q80": "Sí",
+  "AREA!S80": {
+   "~": "Más tormentas con descargas"
+  },
+  "AREA!G84": "Sí",
+  "AREA!I84": {
+   "~": "Sismo de 7.5 en"
+  },
+  "AREA!Q84": "No",
+  "INVO!B7": 96420,
+  "INVO!E7": {
+   "~": "habitantes"
+  },
+  "INVO!H7": {
+   "~": "Personas"
+  },
+  "INVO!K7": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G19": 48110,
+  "INVO!I19": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G20": 48310,
+  "INVO!I20": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G21": 3857,
+  "INVO!I21": {
+   "~": "Encuesta nacional de"
+  },
+  "INVO!G24": 28140,
+  "INVO!I24": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G27": 97.2,
+  "INVO!I27": {
+   "~": "ENAPRES 2024"
+  },
+  "INVO!G30": {
+   "~": "habla quechua lamista"
+  },
+  "INVO!I30": {
+   "~": "Base de datos"
+  },
+  "INVO!E37": "Beneficiario",
+  "INVO!H37": {
+   "~": "No tiene dónde aprender"
+  },
+  "INVO!K37": {
+   "~": "Talleres gratuitos y espectáculos"
+  },
+  "INVO!N37": {
+   "~": "Participación en los talleres"
+  },
+  "INVO!B38": {
+   "~": "Gobierno Regional de"
+  },
+  "INVO!E38": "Cooperante",
+  "INVO!H38": {
+   "~": "Actividades culturales dispersas en"
+  },
+  "INVO!K38": {
+   "~": "Contar con un local"
+  },
+  "INVO!N38": {
+   "~": "Terreno, inversión y operación"
+  },
+  "INVO!B39": {
+   "~": "Dirección Desconcentrada de"
+  },
+  "INVO!E39": "Cooperante",
+  "INVO!H39": {
+   "~": "Falta de espacios para"
+  },
+  "INVO!K39": {
+   "~": "Programar actividades todo el"
+  },
+  "INVO!N39": {
+   "~": "Asistencia técnica y programación"
+  },
+  "INVO!B40": {
+   "~": "Comerciantes ambulantes del"
+  },
+  "INVO!E40": "Perjudicado",
+  "INVO!H40": {
+   "~": "Serán retirados de la"
+  },
+  "INVO!K40": {
+   "~": "Mantener su lugar de"
+  },
+  "INVO!N40": {
+   "~": "Aceptan reubicarse en el"
+  },
+  "PROB!B7": {
+   "~": "población de Tarapoto tiene"
+  },
+  "PROB!F7": {
+   "~": "Porcentaje de población que no"
+  },
+  "PROB!J7": {
+   "~": "Personas de seis años"
+  },
+  "PROB!M7": "Porcentaje",
+  "PROB!N7": 71.6,
+  "PROB!B11": {
+   "~": "Inexistencia de infraestructura para los"
+  },
+  "PROB!F11": {
+   "~": "inventario regional de 2025"
+  },
+  "PROB!J11": {
+   "~": "Carencia de ambientes para talleres"
+  },
+  "PROB!J12": {
+   "~": "Carencia de una sala de"
+  },
+  "PROB!B14": {
+   "~": "Inexistencia de equipamiento para las"
+  },
+  "PROB!F14": {
+   "~": "Dirección Regional alquila sonido"
+  },
+  "PROB!J14": {
+   "~": "Falta de equipos de sonido"
+  },
+  "PROB!J15": {
+   "~": "Falta de instrumentos musicales y"
+  },
+  "PROB!B17": {
+   "~": "Escasa gestión cultural"
+  },
+  "PROB!F17": {
+   "~": "No hay programa anual ni"
+  },
+  "PROB!J17": {
+   "~": "Personal sin formación en gestión"
+  },
+  "PROB!B20": {
+   "~": "Débil articulación con las organizaciones"
+  },
+  "PROB!F20": {
+   "~": "De 23 colectivos, solo cuatro"
+  },
+  "PROB!J20": {
+   "~": "Ausencia de una red de"
+  },
+  "PROB!B29": {
+   "~": "Escaso desarrollo de las capacidades"
+  },
+  "PROB!F29": {
+   "~": "Solo 3 de cada 100"
+  },
+  "PROB!J29": {
+   "~": "Pérdida de expresiones tradicionales"
+  },
+  "PROB!N29": {
+   "~": "Quedan 11 maestros de música"
+  },
+  "PROB!B32": {
+   "~": "Uso inadecuado del tiempo libre"
+  },
+  "PROB!F32": {
+   "~": "46 % de los"
+  },
+  "PROB!J32": {
+   "~": "Mayor exposición a conductas de"
+  },
+  "PROB!N32": {
+   "~": "Centro Juvenil atendió 212"
+  },
+  "PROB!B45": {
+   "~": "población de Tarapoto tiene"
+  },
+  "PROB!C52": {
+   "~": "Existencia de infraestructura para los"
+  },
+  "PROB!G52": {
+   "~": "Construcción del bloque de talleres"
+  },
+  "PROB!G53": {
+   "~": "Construcción de la sala de"
+  },
+  "PROB!G54": {
+   "~": "Construcción de la plaza cultural"
+  },
+  "PROB!C62": {
+   "~": "Existencia de equipamiento para las"
+  },
+  "PROB!G62": {
+   "~": "Adquisición de equipos de sonido"
+  },
+  "PROB!G63": {
+   "~": "Adquisición de instrumentos musicales"
+  },
+  "PROB!C68": {
+   "~": "Suficiente gestión cultural"
+  },
+  "PROB!G68": {
+   "~": "Capacitación en gestión cultural"
+  },
+  "PROB!C72": {
+   "~": "Fuerte articulación con las organizaciones"
+  },
+  "PROB!G72": {
+   "~": "Conformación de la red de"
+  },
+  "PROB!B84": {
+   "~": "Mayor desarrollo de las capacidades"
+  },
+  "PROB!F84": {
+   "~": "Recuperación de expresiones tradicionales"
+  },
+  "PROB!B87": {
+   "~": "Uso adecuado del tiempo libre"
+  },
+  "PROB!F87": {
+   "~": "Menor exposición a conductas de"
+  },
+  "PROB!B98": {
+   "~": "Construcción de un centro cultural"
+  },
+  "PROB!F98": {
+   "~": "Edificio de madera laminada"
+  },
+  "PROB!J98": {
+   "~": "Adquisición de equipos de"
+  },
+  "PROB!J99": {
+   "~": "Adquisición de instrumentos musicales"
+  },
+  "PROB!N98": {
+   "~": "Capacitación en gestión cultural"
+  },
+  "PROB!N99": {
+   "~": "Conformación de la red"
+  },
+  "PROB!B103": {
+   "~": "Construcción de un centro cultural"
+  },
+  "PROB!F103": {
+   "~": "Edificio de concreto armado"
+  },
+  "PROB!J103": {
+   "~": "Adquisición de equipos de"
+  },
+  "PROB!J104": {
+   "~": "Adquisición de instrumentos musicales"
+  },
+  "PROB!N103": {
+   "~": "Capacitación en gestión cultural"
+  },
+  "PROB!N104": {
+   "~": "Conformación de la red"
+  },
+  "HORI!H8": [
+   1.33,
+   1.3333
+  ],
+  "HORI!H15": 25,
+  "HORI!H16": 10,
+  "HORI!H19": 10,
+  "HORI!J8": [
+   1.67,
+   1.6667
+  ],
+  "HORI!J15": 30,
+  "HORI!J16": 10,
+  "HORI!J19": 10,
+  "BREC!B9": {
+   "~": "servicios que permiten"
+  },
+  "BREC!D15": 151300,
+  "BREC!E15": 153570,
+  "BREC!F15": 155874,
+  "BREC!G15": 158212,
+  "BREC!H15": 160585,
+  "BREC!I15": 162994,
+  "BREC!J15": 165439,
+  "BREC!K15": 167920,
+  "BREC!L15": 170439,
+  "BREC!M15": 172996,
+  "BREC!D16": 96420,
+  "BREC!E16": 97866,
+  "BREC!F16": 99334,
+  "BREC!G16": 100824,
+  "BREC!H16": 102336,
+  "BREC!I16": 103871,
+  "BREC!J16": 105429,
+  "BREC!K16": 107010,
+  "BREC!L16": 108615,
+  "BREC!M16": 110244,
+  "BREC!D17": 69037,
+  "BREC!E17": 70072,
+  "BREC!F17": 71123,
+  "BREC!G17": 72190,
+  "BREC!H17": 73273,
+  "BREC!I17": 74372,
+  "BREC!J17": 75487,
+  "BREC!K17": 76619,
+  "BREC!L17": 77768,
+  "BREC!M17": 78935,
+  "BREC!D18": 31200,
+  "BREC!E18": 31668,
+  "BREC!F18": 32143,
+  "BREC!G18": 32625,
+  "BREC!H18": 33114,
+  "BREC!I18": 33611,
+  "BREC!J18": 34115,
+  "BREC!K18": 34627,
+  "BREC!L18": 35146,
+  "BREC!M18": 35673,
+  "BREC!D19": 24100,
+  "BREC!E19": 24462,
+  "BREC!F19": 24829,
+  "BREC!G19": 25201,
+  "BREC!H19": 25579,
+  "BREC!I19": 25963,
+  "BREC!J19": 26352,
+  "BREC!K19": 26747,
+  "BREC!L19": 27148,
+  "BREC!M19": 27555,
+  "BREC!B24": {
+   "~": "Talleres de formación artística"
+  },
+  "BREC!E24": "1.5 %",
+  "BREC!H24": {
+   "~": "0.6 atenciones por"
+  },
+  "BREC!B25": {
+   "~": "Presentaciones de artes escénicas"
+  },
+  "BREC!E25": "1.5 %",
+  "BREC!H25": {
+   "~": "1.2 atenciones por"
+  },
+  "BREC!B26": {
+   "~": "Exposiciones y proyecciones"
+  },
+  "BREC!E26": "1.5 %",
+  "BREC!H26": {
+   "~": "0.2 atenciones por"
+  },
+  "BREC!B38": {
+   "~": "Talleres de formación artística"
+  },
+  "BREC!C38": {
+   "~": "Cursos de música"
+  },
+  "BREC!E38": "Atenciones",
+  "BREC!F38": 14460,
+  "BREC!G38": 14677,
+  "BREC!H38": 14897,
+  "BREC!I38": 15121,
+  "BREC!J38": 15347,
+  "BREC!K38": 15578,
+  "BREC!L38": 15811,
+  "BREC!M38": 16048,
+  "BREC!N38": 16289,
+  "BREC!O38": 16533,
+  "BREC!B39": {
+   "~": "Presentaciones de artes escénicas"
+  },
+  "BREC!C39": {
+   "~": "Teatro, danza y"
+  },
+  "BREC!E39": "Atenciones",
+  "BREC!F39": 28920,
+  "BREC!G39": 29354,
+  "BREC!H39": 29795,
+  "BREC!I39": 30241,
+  "BREC!J39": 30695,
+  "BREC!K39": 31156,
+  "BREC!L39": 31622,
+  "BREC!M39": 32096,
+  "BREC!N39": 32578,
+  "BREC!O39": 33066,
+  "BREC!B40": {
+   "~": "Exposiciones y proyecciones"
+  },
+  "BREC!C40": {
+   "~": "Muestras visuales y"
+  },
+  "BREC!E40": "Atenciones",
+  "BREC!F40": 4820,
+  "BREC!G40": 4892,
+  "BREC!H40": 4966,
+  "BREC!I40": 5040,
+  "BREC!J40": 5116,
+  "BREC!K40": 5193,
+  "BREC!L40": 5270,
+  "BREC!M40": 5349,
+  "BREC!N40": 5430,
+  "BREC!O40": 5511,
+  "BREC!B32": {
+   "~": "población objetivo es la"
+  },
+  "BREC!B91": {
+   "~": "Talleres de formación artística"
+  },
+  "BREC!C91": {
+   "~": "Cursos de música"
+  },
+  "BREC!E91": "Atenciones",
+  "BREC!F91": 0,
+  "BREC!G91": 0,
+  "BREC!H91": 0,
+  "BREC!I91": 0,
+  "BREC!J91": 0,
+  "BREC!K91": 0,
+  "BREC!L91": 0,
+  "BREC!M91": 0,
+  "BREC!N91": 0,
+  "BREC!O91": 0,
+  "BREC!B92": {
+   "~": "Presentaciones de artes escénicas"
+  },
+  "BREC!C92": {
+   "~": "Teatro, danza y"
+  },
+  "BREC!E92": "Atenciones",
+  "BREC!F92": 0,
+  "BREC!G92": 0,
+  "BREC!H92": 0,
+  "BREC!I92": 0,
+  "BREC!J92": 0,
+  "BREC!K92": 0,
+  "BREC!L92": 0,
+  "BREC!M92": 0,
+  "BREC!N92": 0,
+  "BREC!O92": 0,
+  "BREC!B93": {
+   "~": "Exposiciones y proyecciones"
+  },
+  "BREC!C93": {
+   "~": "Muestras visuales y"
+  },
+  "BREC!E93": "Atenciones",
+  "BREC!F93": 0,
+  "BREC!G93": 0,
+  "BREC!H93": 0,
+  "BREC!I93": 0,
+  "BREC!J93": 0,
+  "BREC!K93": 0,
+  "BREC!L93": 0,
+  "BREC!M93": 0,
+  "BREC!N93": 0,
+  "BREC!O93": 0,
+  "BREC!B85": [
+   {
+    "~": "La oferta sin proyecto es"
+   },
+   {
+    "~": "no existe ninguna infraestructura cultural pública"
+   }
+  ],
+  "BREC!B102": {
+   "~": "Talleres de formación artística"
+  },
+  "BREC!C102": {
+   "~": "Cursos de música"
+  },
+  "BREC!E102": "Atenciones",
+  "BREC!F102": 14460,
+  "BREC!G102": 14677,
+  "BREC!H102": 14897,
+  "BREC!I102": 15121,
+  "BREC!J102": 15347,
+  "BREC!K102": 15578,
+  "BREC!L102": 15811,
+  "BREC!M102": 16048,
+  "BREC!N102": 16289,
+  "BREC!O102": 16533,
+  "BREC!B103": {
+   "~": "Presentaciones de artes escénicas"
+  },
+  "BREC!C103": {
+   "~": "Teatro, danza y"
+  },
+  "BREC!E103": "Atenciones",
+  "BREC!F103": 28920,
+  "BREC!G103": 29354,
+  "BREC!H103": 29795,
+  "BREC!I103": 30241,
+  "BREC!J103": 30695,
+  "BREC!K103": 31156,
+  "BREC!L103": 31622,
+  "BREC!M103": 32096,
+  "BREC!N103": 32578,
+  "BREC!O103": 33066,
+  "BREC!B104": {
+   "~": "Exposiciones y proyecciones"
+  },
+  "BREC!C104": {
+   "~": "Muestras visuales y"
+  },
+  "BREC!E104": "Atenciones",
+  "BREC!F104": 4820,
+  "BREC!G104": 4892,
+  "BREC!H104": 4966,
+  "BREC!I104": 5040,
+  "BREC!J104": 5116,
+  "BREC!K104": 5193,
+  "BREC!L104": 5270,
+  "BREC!M104": 5349,
+  "BREC!N104": 5430,
+  "BREC!O104": 5511,
+  "TECN!B10": {
+   "~": "tamaño se definió por"
+  },
+  "TECN!C15": {
+   "~": "Sala de 320 butacas"
+  },
+  "TECN!F15": "Atenciones al año",
+  "TECN!G15": 56000,
+  "TECN!H15": {
+   "~": "Cubre la demanda del"
+  },
+  "TECN!C16": {
+   "~": "Sala de 500 butacas"
+  },
+  "TECN!F16": "Atenciones al año",
+  "TECN!G16": 84000,
+  "TECN!H16": {
+   "~": "Supera el área libre"
+  },
+  "TECN!B26": {
+   "~": "Se eligió el terreno del"
+  },
+  "TECN!C31": {
+   "~": "Jirón Alfonso Ugarte cuadra"
+  },
+  "TECN!F31": {
+   "~": "-6.4938"
+  },
+  "TECN!H31": {
+   "~": "Propiedad regional y fuera"
+  },
+  "TECN!C32": {
+   "~": "Malecón del río Shilcayo"
+  },
+  "TECN!F32": {
+   "~": "-6.4881"
+  },
+  "TECN!H32": {
+   "~": "Está dentro de la"
+  },
+  "TECN!E46": {
+   "~": "Bloque de talleres"
+  },
+  "TECN!G46": {
+   "~": "Madera laminada con"
+  },
+  "TECN!I46": "Condiciones climáticas y físicas",
+  "TECN!J46": "Disponibilidad de recursos",
+  "TECN!L46": {
+   "~": "Aísla del calor y"
+  },
+  "TECN!G47": {
+   "~": "Concreto armado y"
+  },
+  "TECN!I47": "Especificaciones técnicas",
+  "TECN!L47": {
+   "~": "Exige aire acondicionado permanente"
+  },
+  "TECN!E51": {
+   "~": "Instrumentos musicales"
+  },
+  "TECN!G51": {
+   "~": "Instrumentos de estudio"
+  },
+  "TECN!I51": "Especificaciones técnicas",
+  "TECN!J51": "Garantía del servicio de mantenimiento a los equipos",
+  "TECN!L51": {
+   "~": "Repuestos y afinadores disponibles"
+  },
+  "TECN!E62": {
+   "~": "Sala de espectáculos"
+  },
+  "TECN!G62": {
+   "~": "Caja escénica de"
+  },
+  "TECN!I62": "Especificaciones técnicas",
+  "TECN!J62": "Condiciones climáticas y físicas",
+  "TECN!L62": {
+   "~": "Logra un tiempo de"
+  },
+  "TECN!E67": {
+   "~": "Sistema de luces"
+  },
+  "TECN!G67": {
+   "~": "Luminarias LED de"
+  },
+  "TECN!I67": "Especificaciones técnicas",
+  "TECN!J67": "Obsolescencia tecnológica",
+  "TECN!L67": {
+   "~": "Consume 70 % menos"
+  },
+  "TECN!G68": {
+   "~": "Luces halógenas de"
+  },
+  "TECN!I68": "Obsolescencia tecnológica",
+  "TECN!L68": {
+   "~": "Más baratas pero descontinuadas"
+  },
+  "TECN!E72": {
+   "~": "Capacidades de los"
+  },
+  "TECN!G72": {
+   "~": "Diplomado semipresencial en"
+  },
+  "TECN!I72": "Entrenamiento que brindará el proveedor",
+  "TECN!L72": {
+   "~": "Permite formar a doce"
+  },
+  "TECN!B115": {
+   "~": "nivel de piso terminado"
+  },
+  "TECN!B125": [
+   {
+    "~": "Construcción de un centro cultural"
+   },
+   {
+    "~": "Alternativa 1"
+   },
+   {
+    "~": "Alternativa de solución 1"
+   }
+  ],
+  "TECN!D125": {
+   "~": "56 000 atenciones"
+  },
+  "TECN!F125": {
+   "~": "Jirón Alfonso Ugarte"
+  },
+  "TECN!H125": {
+   "~": "Madera laminada con"
+  },
+  "TECN!J125": {
+   "~": "Técnicamente factible"
+  },
+  "TECN!L125": {
+   "~": "Dos bloques de"
+  },
+  "TECN!N125": {
+   "~": "Anteproyecto AQ-01 y"
+  },
+  "TECN!B128": [
+   {
+    "~": "Construcción de un centro cultural"
+   },
+   {
+    "~": "Alternativa 2"
+   },
+   {
+    "~": "Alternativa de solución 2"
+   }
+  ],
+  "TECN!D128": {
+   "~": "56 000 atenciones"
+  },
+  "TECN!F128": {
+   "~": "Jirón Alfonso Ugarte"
+  },
+  "TECN!H128": {
+   "~": "Concreto armado con"
+  },
+  "TECN!J128": {
+   "~": "Técnicamente factible, con"
+  },
+  "TECN!L128": {
+   "~": "Un bloque de"
+  },
+  "TECN!N128": {
+   "~": "Anteproyecto AQ-02"
+  },
+  "AMBI!B8": {
+   "~": "Ruido en horas"
+  },
+  "AMBI!F8": {
+   "~": "Trabajos ruidosos después de"
+  },
+  "AMBI!I8": 3800,
+  "AMBI!B9": {
+   "~": "Residuos de madera"
+  },
+  "AMBI!F9": {
+   "~": "Donación de retazos a"
+  },
+  "AMBI!B14": {
+   "~": "Consumo de energía"
+  },
+  "AMBI!F14": {
+   "~": "Luces LED y ventilación"
+  },
+  "AMBI!I14": 2600,
+  "COST!B10": {
+   "~": "Infraestructura para los servicios culturales"
+  },
+  "COST!B21": {
+   "~": "Equipamiento para las artes"
+  },
+  "COST!B28": {
+   "~": "Gestión cultural"
+  },
+  "COST!B33": {
+   "~": "Articulación con las organizaciones culturales"
+  },
+  "COST!B11": {
+   "~": "Construcción del bloque de talleres"
+  },
+  "COST!E11": {
+   "~": "Talleres"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Ambiente",
+  "COST!J11": 8,
+  "COST!K11": "m2",
+  "COST!L11": 920,
+  "COST!N11": 1821600,
+  "COST!M11": 1980,
+  "COST!B12": {
+   "~": "Construcción de la sala de"
+  },
+  "COST!E12": {
+   "~": "Sala de"
+  },
+  "COST!G12": "Infraestructura",
+  "COST!I12": "Ambiente",
+  "COST!J12": 1,
+  "COST!K12": "m2",
+  "COST!L12": 1480,
+  "COST!N12": 3315200,
+  "COST!M12": 2240,
+  "COST!B13": {
+   "~": "Construcción de la plaza cultural"
+  },
+  "COST!E13": {
+   "~": "Plaza cultural"
+  },
+  "COST!G13": "Infraestructura",
+  "COST!I13": "Plaza",
+  "COST!J13": 1,
+  "COST!K13": "m2",
+  "COST!L13": 640,
+  "COST!N13": 252800,
+  "COST!M13": 395,
+  "COST!B22": {
+   "~": "Adquisición de equipos de sonido"
+  },
+  "COST!E22": {
+   "~": "Equipos de"
+  },
+  "COST!G22": "Equipamiento",
+  "COST!I22": "Conjunto",
+  "COST!J22": 1,
+  "COST!N22": 412800,
+  "COST!M22": 412800,
+  "COST!B23": {
+   "~": "Adquisición de instrumentos musicales"
+  },
+  "COST!E23": {
+   "~": "Instrumentos musicales"
+  },
+  "COST!G23": "Equipamiento",
+  "COST!I23": "Instrumento",
+  "COST!J23": 146,
+  "COST!N23": 188340,
+  "COST!M23": 1290,
+  "COST!B24": {
+   "~": "Adquisición de butacas y mobiliario"
+  },
+  "COST!E24": {
+   "~": "Mobiliario"
+  },
+  "COST!G24": "Mobiliario",
+  "COST!I24": "Butaca",
+  "COST!J24": 320,
+  "COST!N24": 204800,
+  "COST!M24": 640,
+  "COST!B29": {
+   "~": "Capacitación en gestión cultural"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Curso",
+  "COST!J29": 3,
+  "COST!N29": 49500,
+  "COST!M29": 16500,
+  "COST!B30": {
+   "~": "Elaboración del programa cultural trianual"
+  },
+  "COST!E30": {
+   "~": "Instrumentos de"
+  },
+  "COST!G30": "Intangible",
+  "COST!I30": "Documento",
+  "COST!J30": 1,
+  "COST!N30": 32000,
+  "COST!M30": 32000,
+  "COST!B34": {
+   "~": "Conformación de la red de"
+  },
+  "COST!E34": {
+   "~": "Red de"
+  },
+  "COST!G34": "Intangible",
+  "COST!I34": "Encuentro",
+  "COST!J34": 6,
+  "COST!N34": 32400,
+  "COST!M34": 5400,
+  "COST!B44": {
+   "~": "Construcción de cunetas pluviales"
+  },
+  "COST!E44": {
+   "~": "Drenaje"
+  },
+  "COST!G44": "Infraestructura",
+  "COST!I44": "Cuneta",
+  "COST!J44": 2,
+  "COST!K44": "m",
+  "COST!L44": 186,
+  "COST!N44": 49290,
+  "COST!M44": 265,
+  "COST!B45": {
+   "~": "Instalación de pararrayos"
+  },
+  "COST!E45": {
+   "~": "Pararrayos"
+  },
+  "COST!G45": "Equipamiento",
+  "COST!I45": "Equipo",
+  "COST!J45": 1,
+  "COST!N45": 17900,
+  "COST!M45": 17900,
+  "COST!B46": {
+   "~": "Siembra de árboles nativos"
+  },
+  "COST!E46": {
+   "~": "Áreas verdes"
+  },
+  "COST!G46": "Infraestructura natural",
+  "COST!I46": "Árbol",
+  "COST!J46": 90,
+  "COST!N46": 6660,
+  "COST!M46": 74,
+  "COST!E58": 145000,
+  "COST!E59": 236000,
+  "COST!E60": 248000,
+  "COST!E61": 61000,
+  "COST!E62": 38000,
+  "COST!B73": {
+   "~": "Equipos de sonido"
+  },
+  "COST!D73": "Conjunto",
+  "COST!E73": 1,
+  "COST!L73": 206400,
+  "COST!G81": [
+   "noviembre de 2028",
+   {
+    "~": "noviembre de 2028"
+   },
+   {
+    "~": "11/2028"
+   },
+   {
+    "~": "noviembre 2028"
+   }
+  ],
+  "COST!G82": 10,
+  "COST!F96": 386400,
+  "COST!G96": 386400,
+  "COST!H96": 386400,
+  "COST!I96": 386400,
+  "COST!J96": 386400,
+  "COST!K96": 386400,
+  "COST!L96": 386400,
+  "COST!M96": 386400,
+  "COST!N96": 386400,
+  "COST!O96": 386400,
+  "COST!F97": 41200,
+  "COST!G97": 41200,
+  "COST!H97": 41200,
+  "COST!I97": 41200,
+  "COST!J97": 41200,
+  "COST!K97": 41200,
+  "COST!L97": 41200,
+  "COST!M97": 41200,
+  "COST!N97": 41200,
+  "COST!O97": 41200,
+  "COST!F98": 58900,
+  "COST!G98": 58900,
+  "COST!H98": 58900,
+  "COST!I98": 58900,
+  "COST!J98": 58900,
+  "COST!K98": 58900,
+  "COST!L98": 58900,
+  "COST!M98": 58900,
+  "COST!N98": 58900,
+  "COST!O98": 58900,
+  "COST!F101": 67500,
+  "COST!G101": 67500,
+  "COST!H101": 67500,
+  "COST!I101": 67500,
+  "COST!J101": 67500,
+  "COST!K101": 67500,
+  "COST!L101": 67500,
+  "COST!M101": 67500,
+  "COST!N101": 67500,
+  "COST!O101": 67500,
+  "COST!F109": [
+   "julio de 2027",
+   {
+    "~": "julio de 2027"
+   },
+   {
+    "~": "07/2027"
+   },
+   {
+    "~": "julio 2027"
+   }
+  ],
+  "COST!F110": "Bimestres",
+  "COST!F111": 8,
+  "COST!K119": 663040,
+  "COST!L119": 994560,
+  "COST!M119": 994560,
+  "COST!N119": 663040,
+  "COST!K118": 546480,
+  "COST!L118": 728640,
+  "COST!M118": 546480,
+  "COST!N120": 252800,
+  "COST!K151": 49290,
+  "COST!N152": 17900,
+  "COST!O153": 6660,
+  "COST!O129": 412800,
+  "COST!O130": 188340,
+  "COST!N131": 51200,
+  "COST!O131": 153600,
+  "COST!M136": 16500,
+  "COST!N136": 16500,
+  "COST!O136": 16500,
+  "COST!N137": 32000,
+  "COST!J141": 10800,
+  "COST!L141": 10800,
+  "COST!N141": 10800,
+  "COST!D159": 18125,
+  "COST!E159": 18125,
+  "COST!F159": 18125,
+  "COST!G159": 18125,
+  "COST!H159": 18125,
+  "COST!I159": 18125,
+  "COST!J159": 18125,
+  "COST!K159": 18125,
+  "COST!D160": 118000,
+  "COST!E160": 118000,
+  "COST!F161": 49600,
+  "COST!G161": 49600,
+  "COST!H161": 49600,
+  "COST!I161": 49600,
+  "COST!J161": 49600,
+  "COST!K162": 61000,
+  "COST!D163": 38000,
+  "COST!L186": 296,
+  "COST!M186": 444,
+  "COST!N186": 444,
+  "COST!O186": 296,
+  "COST!L185": 276,
+  "COST!M185": 368,
+  "COST!N185": 276,
+  "COST!O187": 640,
+  "COST!L213": 186,
+  "COST!O214": 1,
+  "COST!P215": 90,
+  "COST!P195": 1,
+  "COST!P196": 146,
+  "COST!O197": 80,
+  "COST!P197": 240,
+  "COST!N201": 1,
+  "COST!O201": 1,
+  "COST!P201": 1,
+  "COST!O202": 1,
+  "COST!K205": 2,
+  "COST!M205": 2,
+  "COST!O205": 2,
+  "COST!C176": "X",
+  "EVAL!B9": {
+   "~": "Formación artística"
+  },
+  "EVAL!C9": "Directo",
+  "EVAL!E9": {
+   "~": "Personas que desarrollan capacidades"
+  },
+  "EVAL!H9": {
+   "~": "No se valora en"
+  },
+  "EVAL!K9": {
+   "~": "Encuesta de demanda"
+  },
+  "EVAL!B10": {
+   "~": "Convivencia"
+  },
+  "EVAL!C10": "Intangible",
+  "EVAL!E10": {
+   "~": "Mayor cohesión entre vecinos"
+  },
+  "EVAL!H10": {
+   "~": "Descripción cualitativa"
+  },
+  "EVAL!K10": {
+   "~": "Ministerio de Cultura"
+  },
+  "EVAL!C34": "38 %",
+  "EVAL!C35": "14 %",
+  "EVAL!E35": 0.915,
+  "EVAL!C36": "14 %",
+  "EVAL!E36": 0.82,
+  "EVAL!C37": "12 %",
+  "EVAL!E37": 0.61,
+  "EVAL!C38": "18 %",
+  "EVAL!E38": 0.5,
+  "EVAL!C39": "4 %",
+  "EVAL!E39": 0.735,
+  "EVAL!C41": "30 %",
+  "EVAL!C42": "64 %",
+  "EVAL!E42": 0.915,
+  "EVAL!C43": "6 %",
+  "EVAL!E43": 0.82,
+  "EVAL!C48": "20 %",
+  "EVAL!C50": "80 %",
+  "EVAL!E50": 0.82,
+  "EVAL!C55": "60 %",
+  "EVAL!C57": "40 %",
+  "EVAL!E57": 0.82,
+  "EVAL!C69": "48 %",
+  "EVAL!C70": "12 %",
+  "EVAL!E70": 0.915,
+  "EVAL!C71": "8 %",
+  "EVAL!E71": 0.82,
+  "EVAL!C72": "10 %",
+  "EVAL!E72": 0.61,
+  "EVAL!C73": "20 %",
+  "EVAL!E73": 0.5,
+  "EVAL!C74": "2 %",
+  "EVAL!E74": 0.735,
+  "EVAL!C92": "62 %",
+  "EVAL!E92": 0.82,
+  "EVAL!C93": "23 %",
+  "EVAL!E93": 0.61,
+  "EVAL!C94": "15 %",
+  "EVAL!E94": 0.5,
+  "EVAL!C96": "82 %",
+  "EVAL!C97": "18 %",
+  "EVAL!E97": 0.915,
+  "EVAL!C103": "100 %",
+  "EVAL!C118": "50 %",
+  "EVAL!C119": "20 %",
+  "EVAL!E119": 0.915,
+  "EVAL!C120": "8 %",
+  "EVAL!E120": 0.82,
+  "EVAL!C121": "10 %",
+  "EVAL!E121": 0.61,
+  "EVAL!C122": "12 %",
+  "EVAL!E122": 0.5,
+  "EVAL!C136": 6044596,
+  "EVAL!D136": 0,
+  "EVAL!E136": 0,
+  "EVAL!F136": 0,
+  "EVAL!G136": 0,
+  "EVAL!H136": 0,
+  "EVAL!I136": 0,
+  "EVAL!J136": 0,
+  "EVAL!K136": 0,
+  "EVAL!L136": 0,
+  "EVAL!M136": 0,
+  "EVAL!C137": 0,
+  "EVAL!D137": 0,
+  "EVAL!E137": 0,
+  "EVAL!F137": 0,
+  "EVAL!G137": 0,
+  "EVAL!H137": 0,
+  "EVAL!I137": 0,
+  "EVAL!J137": 175440,
+  "EVAL!K137": 0,
+  "EVAL!L137": 0,
+  "EVAL!M137": 0,
+  "EVAL!C138": 0,
+  "EVAL!D138": 413525,
+  "EVAL!E138": 413525,
+  "EVAL!F138": 413525,
+  "EVAL!G138": 413525,
+  "EVAL!H138": 413525,
+  "EVAL!I138": 413525,
+  "EVAL!J138": 413525,
+  "EVAL!K138": 413525,
+  "EVAL!L138": 413525,
+  "EVAL!M138": 413525,
+  "EVAL!C139": 0,
+  "EVAL!D139": 57375,
+  "EVAL!E139": 57375,
+  "EVAL!F139": 57375,
+  "EVAL!G139": 57375,
+  "EVAL!H139": 57375,
+  "EVAL!I139": 57375,
+  "EVAL!J139": 57375,
+  "EVAL!K139": 57375,
+  "EVAL!L139": 57375,
+  "EVAL!M139": 57375,
+  "EVAL!C155": 7193070,
+  "EVAL!D155": 0,
+  "EVAL!E155": 0,
+  "EVAL!F155": 0,
+  "EVAL!G155": 0,
+  "EVAL!H155": 0,
+  "EVAL!I155": 0,
+  "EVAL!J155": 0,
+  "EVAL!K155": 0,
+  "EVAL!L155": 0,
+  "EVAL!M155": 0,
+  "EVAL!C156": 0,
+  "EVAL!D156": 0,
+  "EVAL!E156": 0,
+  "EVAL!F156": 0,
+  "EVAL!G156": 0,
+  "EVAL!H156": 0,
+  "EVAL!I156": 0,
+  "EVAL!J156": 175440,
+  "EVAL!K156": 0,
+  "EVAL!L156": 0,
+  "EVAL!M156": 0,
+  "EVAL!C157": 0,
+  "EVAL!D157": 492095,
+  "EVAL!E157": 492095,
+  "EVAL!F157": 492095,
+  "EVAL!G157": 492095,
+  "EVAL!H157": 492095,
+  "EVAL!I157": 492095,
+  "EVAL!J157": 492095,
+  "EVAL!K157": 492095,
+  "EVAL!L157": 492095,
+  "EVAL!M157": 492095,
+  "EVAL!C158": 0,
+  "EVAL!D158": 68276,
+  "EVAL!E158": 68276,
+  "EVAL!F158": 68276,
+  "EVAL!G158": 68276,
+  "EVAL!H158": 68276,
+  "EVAL!I158": 68276,
+  "EVAL!J158": 68276,
+  "EVAL!K158": 68276,
+  "EVAL!L158": 68276,
+  "EVAL!M158": 68276,
+  "EVAL!F190": 9306740.89,
+  "EVAL!F191": 1386978.84,
+  "EVAL!F192": 166.19,
+  "EVAL!F193": 386.17,
+  "EVAL!G190": 11055572.58,
+  "EVAL!G191": 1647606.33,
+  "EVAL!G192": 197.42,
+  "EVAL!G193": 458.74,
+  "EVAL!B199": {
+   "~": "alternativa elegida depende sobre"
+  },
+  "EVAL!D206": 386.17,
+  "EVAL!E206": 331.0,
+  "EVAL!F206": 264.8,
+  "EVAL!G206": 220.67,
+  "EVAL!H206": 176.54,
+  "EVAL!I206": 110.33,
+  "EVAL!J206": 55.17,
+  "EVAL!D207": 450.53,
+  "EVAL!E207": 386.17,
+  "EVAL!F207": 308.94,
+  "EVAL!G207": 257.45,
+  "EVAL!H207": 205.96,
+  "EVAL!I207": 128.72,
+  "EVAL!J207": 64.36,
+  "EVAL!D208": 563.17,
+  "EVAL!E208": 482.71,
+  "EVAL!F208": 386.17,
+  "EVAL!G208": 321.81,
+  "EVAL!H208": 257.45,
+  "EVAL!I208": 160.9,
+  "EVAL!J208": 80.45,
+  "EVAL!D209": 675.8,
+  "EVAL!E209": 579.26,
+  "EVAL!F209": 463.41,
+  "EVAL!G209": 386.17,
+  "EVAL!H209": 308.94,
+  "EVAL!I209": 193.09,
+  "EVAL!J209": 96.54,
+  "EVAL!D210": 844.75,
+  "EVAL!E210": 724.07,
+  "EVAL!F210": 579.26,
+  "EVAL!G210": 482.71,
+  "EVAL!H210": 386.17,
+  "EVAL!I210": 241.36,
+  "EVAL!J210": 120.68,
+  "EVAL!D211": 1351.6,
+  "EVAL!E211": 1158.52,
+  "EVAL!F211": 926.81,
+  "EVAL!G211": 772.34,
+  "EVAL!H211": 617.87,
+  "EVAL!I211": 386.17,
+  "EVAL!J211": 193.09,
+  "EVAL!D212": 2703.2,
+  "EVAL!E212": 2317.03,
+  "EVAL!F212": 1853.62,
+  "EVAL!G212": 1544.69,
+  "EVAL!H212": 1235.75,
+  "EVAL!I212": 772.34,
+  "EVAL!J212": 386.17,
+  "SOST!K3": "No",
+  "SOST!K29": "No",
+  "SOST!G67": {
+   "~": "Dirección Regional de Cultura y"
+  },
+  "SOST!K67": {
+   "~": "ROF regional, artículo"
+  },
+  "SOST!G68": {
+   "~": "Gobierno Regional incorporará S/"
+  },
+  "SOST!K68": {
+   "~": "Informe 214-2026-GRPPAT"
+  },
+  "SOST!G69": {
+   "~": "Convenio con la Dirección Desconcentrada"
+  },
+  "SOST!K69": {
+   "~": "Convenio 031-2026-GRSM"
+  },
+  "SOST!G70": {
+   "~": "equipo organizó 46 actividades"
+  },
+  "SOST!K70": {
+   "~": "Memoria anual 2025"
+  },
+  "SOST!B78": {
+   "~": "Operacional"
+  },
+  "SOST!E78": {
+   "~": "Fallas del sistema de"
+  },
+  "SOST!H78": "Media",
+  "SOST!J78": "Moderado",
+  "SOST!L78": {
+   "~": "Cuarto de equipos con"
+  },
+  "SOST!B79": {
+   "~": "Contexto de"
+  },
+  "SOST!E79": {
+   "~": "Tormentas eléctricas más frecuentes"
+  },
+  "SOST!H79": "Alta",
+  "SOST!J79": "Moderado",
+  "SOST!L79": {
+   "~": "Pararrayos y tableros con"
+  },
+  "SOST!B80": {
+   "~": "Mercado"
+  },
+  "SOST!E80": {
+   "~": "Baja asistencia en los"
+  },
+  "SOST!H80": "Alta",
+  "SOST!J80": "Bajo",
+  "SOST!L80": {
+   "~": "Talleres itinerantes en Morales"
+  },
+  "GEST!F4": 1,
+  "GEST!G4": 4,
+  "GEST!F15": "01/07/2027",
+  "GEST!G15": "22/10/2027",
+  "GEST!H15": {
+   "~": "Equipo técnico de"
+  },
+  "GEST!F18": "06/09/2027",
+  "GEST!G18": "10/09/2027",
+  "GEST!H18": {
+   "~": "Oficina de Logística"
+  },
+  "GEST!F19": "17/09/2027",
+  "GEST!G19": "17/09/2027",
+  "GEST!H19": {
+   "~": "Oficina de Logística"
+  },
+  "GEST!F20": "28/09/2027",
+  "GEST!G20": "28/09/2027",
+  "GEST!H20": {
+   "~": "Comité de selección"
+  },
+  "GEST!F21": "11/10/2027",
+  "GEST!G21": "11/10/2027",
+  "GEST!H21": {
+   "~": "Gerencia Regional de"
+  },
+  "GEST!F22": "02/11/2027",
+  "GEST!G22": "18/08/2028",
+  "GEST!H22": {
+   "~": "Consultor supervisor"
+  },
+  "GEST!B30": {
+   "~": "Bloque de talleres y"
+  },
+  "GEST!F30": "02/11/2027",
+  "GEST!G30": "23/06/2028",
+  "GEST!H30": {
+   "~": "Gerencia Regional de"
+  },
+  "GEST!B31": {
+   "~": "Plaza, cunetas y áreas"
+  },
+  "GEST!F31": "02/05/2028",
+  "GEST!G31": "14/07/2028",
+  "GEST!H31": {
+   "~": "Gerencia Regional de"
+  },
+  "GEST!B32": {
+   "~": "Equipamiento para las artes"
+  },
+  "GEST!F32": "05/06/2028",
+  "GEST!G32": "18/08/2028",
+  "GEST!H32": {
+   "~": "Oficina de Logística"
+  },
+  "GEST!B33": {
+   "~": "Capacitación y red de"
+  },
+  "GEST!F33": "01/09/2027",
+  "GEST!G33": "25/08/2028",
+  "GEST!H33": {
+   "~": "Dirección Regional de"
+  },
+  "GEST!F40": "28/08/2028",
+  "GEST!G40": "08/09/2028",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "11/09/2028",
+  "GEST!G41": "13/10/2028",
+  "GEST!H41": {
+   "~": "Oficina de Supervisión"
+  },
+  "GEST!F42": "16/10/2028",
+  "GEST!G42": "31/10/2028",
+  "GEST!H42": {
+   "~": "Gerencia General Regional"
+  },
+  "GEST!G48": "X",
+  "GEST!G80": "X",
+  "GEST!B74": {
+   "~": "Dirección Regional"
+  },
+  "GEST!G60": "X",
+  "GEST!H60": {
+   "~": "Terreno inscrito en la"
+  },
+  "GEST!G61": "X",
+  "GEST!H61": {
+   "~": "Factibilidad otorgada por EMAPA"
+  },
+  "GEST!G62": "X",
+  "GEST!H62": {
+   "~": "Certificado 087-2026, permite uso"
+  },
+  "GEST!G69": "X",
+  "GEST!H69": {
+   "~": "Certificado de inspección técnica"
+  },
+  "GEST!G70": "X",
+  "GEST!H70": {
+   "~": "Contratación del personal de"
+  },
+  "MARC!E7": {
+   "~": "Escolares que practican un"
+  },
+  "MARC!H7": {
+   "~": "Encuesta regional de juventudes"
+  },
+  "MARC!K7": {
+   "~": "colegios promueven los"
+  },
+  "MARC!E8": {
+   "~": "Población sin acceso baja"
+  },
+  "MARC!H8": {
+   "~": "Registro de asistencia del"
+  },
+  "MARC!K8": {
+   "~": "Se mantiene el interés"
+  },
+  "MARC!E9": {
+   "~": "2 400 m2 techados"
+  },
+  "MARC!H9": {
+   "~": "Acta de recepción"
+  },
+  "MARC!K9": {
+   "~": "Provisión oportuna de madera"
+  },
+  "MARC!E10": {
+   "~": "146 instrumentos y 320"
+  },
+  "MARC!H10": {
+   "~": "Pecosas y actas de"
+  },
+  "MARC!K10": {
+   "~": "equipos llegan completos"
+  },
+  "MARC!E11": {
+   "~": "Doce gestores certificados"
+  },
+  "MARC!H11": {
+   "~": "Constancias del diplomado"
+  },
+  "MARC!K11": {
+   "~": "personal capacitado permanece"
+  },
+  "MARC!E12": {
+   "~": "Veinte colectivos inscritos en"
+  },
+  "MARC!H12": {
+   "~": "Padrón de la red"
+  },
+  "MARC!K12": {
+   "~": "colectivos aceptan coordinar"
+  },
+  "MARC!E14": {
+   "~": "S/ 3 315 200"
+  },
+  "MARC!H14": {
+   "~": "Informes mensuales de obra"
+  },
+  "MARC!K14": {
+   "~": "tránsito de materiales"
+  },
+  "CONC!B6": {
+   "~": "menor costo por beneficiario"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "B48",
+  "M48",
+  "Q48",
+  "U48",
+  "Y48",
+  "AREA!C13",
+  "AREA!G13",
+  "AREA!K13",
+  "AREA!O13",
+  "AREA!S13",
+  "AREA!C14",
+  "AREA!G14",
+  "AREA!K14",
+  "AREA!O14",
+  "AREA!S14",
+  "AREA!C28",
+  "AREA!G28",
+  "AREA!K28",
+  "AREA!O28",
+  "AREA!S28",
+  "AREA!C29",
+  "AREA!G29",
+  "AREA!K29",
+  "AREA!O29",
+  "AREA!S29",
+  "AREA!B51",
+  "AREA!E51",
+  "AREA!H51",
+  "AREA!K51",
+  "AREA!B52",
+  "AREA!E52",
+  "AREA!H52",
+  "AREA!K52",
+  "AREA!B69",
+  "AREA!H69",
+  "AREA!B70",
+  "AREA!H70",
+  "AREA!P68",
+  "AREA!V68",
+  "AREA!P69",
+  "AREA!V69",
+  "AREA!I79",
+  "AREA!S79",
+  "AREA!I81",
+  "AREA!S81",
+  "AREA!I82",
+  "AREA!S82",
+  "AREA!I83",
+  "AREA!S83",
+  "UP!F5",
+  "UP!J7",
+  "UP!C14",
+  "UP!C27",
+  "UP!E37",
+  "UP!I84",
+  "UP!J84",
+  "UP!B90",
+  "UP!B104",
+  "UP!G116",
+  "UP!H116",
+  "UP!J139",
+  "INVO!G15",
+  "INVO!I15",
+  "INVO!G16",
+  "INVO!I16",
+  "INVO!G17",
+  "INVO!I17",
+  "INVO!B41",
+  "INVO!E41",
+  "INVO!B42",
+  "INVO!E42",
+  "PROB!J13",
+  "PROB!J16",
+  "PROB!J18",
+  "PROB!J19",
+  "PROB!J21",
+  "PROB!J22",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J30",
+  "PROB!N30",
+  "PROB!J31",
+  "PROB!N31",
+  "PROB!J33",
+  "PROB!N33",
+  "PROB!J34",
+  "PROB!N34",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!N35",
+  "PROB!G55",
+  "PROB!G56",
+  "PROB!G64",
+  "PROB!G65",
+  "PROB!G69",
+  "PROB!G70",
+  "PROB!G73",
+  "PROB!G74",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B90",
+  "PROB!F90",
+  "PROB!F99",
+  "PROB!F100",
+  "PROB!J100",
+  "PROB!J101",
+  "PROB!N100",
+  "PROB!N101",
+  "PROB!F104",
+  "PROB!F105",
+  "PROB!J105",
+  "PROB!J106",
+  "PROB!N105",
+  "PROB!N106",
+  "PROB!B108",
+  "PROB!F108",
+  "HORI!H17",
+  "HORI!J17",
+  "HORI!L8",
+  "HORI!L15",
+  "HORI!L16",
+  "HORI!L17",
+  "HORI!L19",
+  "BREC!B27",
+  "BREC!E27",
+  "BREC!H27",
+  "BREC!B28",
+  "BREC!E28",
+  "BREC!H28",
+  "BREC!B41",
+  "BREC!C41",
+  "BREC!E41",
+  "BREC!F41",
+  "BREC!G41",
+  "BREC!H41",
+  "BREC!I41",
+  "BREC!J41",
+  "BREC!K41",
+  "BREC!L41",
+  "BREC!M41",
+  "BREC!N41",
+  "BREC!O41",
+  "BREC!B42",
+  "BREC!C42",
+  "BREC!E42",
+  "BREC!F42",
+  "BREC!G42",
+  "BREC!H42",
+  "BREC!I42",
+  "BREC!J42",
+  "BREC!K42",
+  "BREC!L42",
+  "BREC!M42",
+  "BREC!N42",
+  "BREC!O42",
+  "BREC!B94",
+  "BREC!C94",
+  "BREC!E94",
+  "BREC!F94",
+  "BREC!G94",
+  "BREC!H94",
+  "BREC!I94",
+  "BREC!J94",
+  "BREC!K94",
+  "BREC!L94",
+  "BREC!M94",
+  "BREC!N94",
+  "BREC!O94",
+  "BREC!B95",
+  "BREC!C95",
+  "BREC!E95",
+  "BREC!F95",
+  "BREC!G95",
+  "BREC!H95",
+  "BREC!I95",
+  "BREC!J95",
+  "BREC!K95",
+  "BREC!L95",
+  "BREC!M95",
+  "BREC!N95",
+  "BREC!O95",
+  "BREC!B105",
+  "BREC!C105",
+  "BREC!E105",
+  "BREC!F105",
+  "BREC!G105",
+  "BREC!H105",
+  "BREC!I105",
+  "BREC!J105",
+  "BREC!K105",
+  "BREC!L105",
+  "BREC!M105",
+  "BREC!N105",
+  "BREC!O105",
+  "BREC!B106",
+  "BREC!C106",
+  "BREC!E106",
+  "BREC!F106",
+  "BREC!G106",
+  "BREC!H106",
+  "BREC!I106",
+  "BREC!J106",
+  "BREC!K106",
+  "BREC!L106",
+  "BREC!M106",
+  "BREC!N106",
+  "BREC!O106",
+  "TECN!C17",
+  "TECN!F17",
+  "TECN!G17",
+  "TECN!H17",
+  "TECN!C33",
+  "TECN!F33",
+  "TECN!H33",
+  "TECN!K46",
+  "TECN!J47",
+  "TECN!K47",
+  "TECN!K51",
+  "TECN!G52",
+  "TECN!L52",
+  "TECN!K62",
+  "TECN!G63",
+  "TECN!L63",
+  "TECN!K67",
+  "TECN!J68",
+  "TECN!K68",
+  "TECN!J72",
+  "TECN!K72",
+  "TECN!G73",
+  "TECN!L73",
+  "TECN!E48",
+  "TECN!G48",
+  "TECN!E53",
+  "TECN!G53",
+  "TECN!E64",
+  "TECN!G64",
+  "TECN!E69",
+  "TECN!G69",
+  "TECN!E74",
+  "TECN!G74",
+  "TECN!D126",
+  "TECN!F126",
+  "TECN!H126",
+  "TECN!J126",
+  "TECN!L126",
+  "TECN!N126",
+  "TECN!D129",
+  "TECN!F129",
+  "TECN!H129",
+  "TECN!J129",
+  "TECN!L129",
+  "TECN!N129",
+  "TECN!B131",
+  "TECN!D131",
+  "AMBI!B10",
+  "AMBI!F10",
+  "AMBI!I10",
+  "AMBI!B11",
+  "AMBI!F11",
+  "AMBI!I11",
+  "AMBI!I9",
+  "AMBI!B15",
+  "AMBI!F15",
+  "AMBI!I15",
+  "AMBI!B16",
+  "AMBI!F16",
+  "AMBI!I16",
+  "COST!K22",
+  "COST!L22",
+  "COST!K23",
+  "COST!L23",
+  "COST!K24",
+  "COST!L24",
+  "COST!K29",
+  "COST!L29",
+  "COST!K30",
+  "COST!L30",
+  "COST!K34",
+  "COST!L34",
+  "COST!K45",
+  "COST!L45",
+  "COST!K46",
+  "COST!L46",
+  "COST!B14",
+  "COST!N14",
+  "COST!B15",
+  "COST!N15",
+  "COST!B25",
+  "COST!N25",
+  "COST!B26",
+  "COST!N26",
+  "COST!B31",
+  "COST!N31",
+  "COST!B32",
+  "COST!N32",
+  "COST!B35",
+  "COST!N35",
+  "COST!B36",
+  "COST!N36",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B47",
+  "COST!N47",
+  "COST!F73",
+  "COST!G73",
+  "COST!H73",
+  "COST!I73",
+  "COST!J73",
+  "COST!K73",
+  "COST!M73",
+  "COST!N73",
+  "COST!O73",
+  "COST!B74",
+  "COST!D74",
+  "COST!B75",
+  "COST!D75",
+  "COST!F89",
+  "COST!G89",
+  "COST!F90",
+  "COST!G90",
+  "COST!F91",
+  "COST!G91",
+  "COST!F92",
+  "COST!G92",
+  "COST!F94",
+  "COST!G94",
+  "COST!F99",
+  "COST!G99",
+  "COST!I119",
+  "COST!J119",
+  "COST!O119",
+  "COST!P119",
+  "COST!I118",
+  "COST!J118",
+  "COST!N118",
+  "COST!O118",
+  "COST!P118",
+  "COST!I120",
+  "COST!J120",
+  "COST!K120",
+  "COST!L120",
+  "COST!M120",
+  "COST!O120",
+  "COST!P120",
+  "COST!I151",
+  "COST!J151",
+  "COST!L151",
+  "COST!M151",
+  "COST!N151",
+  "COST!O151",
+  "COST!P151",
+  "COST!I152",
+  "COST!J152",
+  "COST!K152",
+  "COST!L152",
+  "COST!M152",
+  "COST!O152",
+  "COST!P152",
+  "COST!I153",
+  "COST!J153",
+  "COST!K153",
+  "COST!L153",
+  "COST!M153",
+  "COST!N153",
+  "COST!P153",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!L129",
+  "COST!M129",
+  "COST!N129",
+  "COST!P129",
+  "COST!I130",
+  "COST!J130",
+  "COST!K130",
+  "COST!L130",
+  "COST!M130",
+  "COST!N130",
+  "COST!P130",
+  "COST!I131",
+  "COST!J131",
+  "COST!K131",
+  "COST!L131",
+  "COST!M131",
+  "COST!P131",
+  "COST!I136",
+  "COST!J136",
+  "COST!K136",
+  "COST!L136",
+  "COST!P136",
+  "COST!I137",
+  "COST!J137",
+  "COST!K137",
+  "COST!L137",
+  "COST!M137",
+  "COST!O137",
+  "COST!P137",
+  "COST!I141",
+  "COST!K141",
+  "COST!M141",
+  "COST!O141",
+  "COST!P141",
+  "COST!F160",
+  "COST!G160",
+  "COST!H160",
+  "COST!I160",
+  "COST!J160",
+  "COST!K160",
+  "COST!D161",
+  "COST!E161",
+  "COST!K161",
+  "COST!D162",
+  "COST!E162",
+  "COST!F162",
+  "COST!G162",
+  "COST!H162",
+  "COST!I162",
+  "COST!J162",
+  "COST!E163",
+  "COST!F163",
+  "COST!G163",
+  "COST!H163",
+  "COST!I163",
+  "COST!J163",
+  "COST!K163",
+  "COST!J186",
+  "COST!K186",
+  "COST!P186",
+  "COST!Q186",
+  "COST!J185",
+  "COST!K185",
+  "COST!O185",
+  "COST!P185",
+  "COST!Q185",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!M187",
+  "COST!N187",
+  "COST!P187",
+  "COST!Q187",
+  "COST!J213",
+  "COST!K213",
+  "COST!M213",
+  "COST!N213",
+  "COST!O213",
+  "COST!P213",
+  "COST!Q213",
+  "COST!J214",
+  "COST!K214",
+  "COST!L214",
+  "COST!M214",
+  "COST!N214",
+  "COST!P214",
+  "COST!Q214",
+  "COST!J215",
+  "COST!K215",
+  "COST!L215",
+  "COST!M215",
+  "COST!N215",
+  "COST!O215",
+  "COST!Q215",
+  "COST!J195",
+  "COST!K195",
+  "COST!L195",
+  "COST!M195",
+  "COST!N195",
+  "COST!O195",
+  "COST!Q195",
+  "COST!J196",
+  "COST!K196",
+  "COST!L196",
+  "COST!M196",
+  "COST!N196",
+  "COST!O196",
+  "COST!Q196",
+  "COST!J197",
+  "COST!K197",
+  "COST!L197",
+  "COST!M197",
+  "COST!N197",
+  "COST!Q197",
+  "COST!J201",
+  "COST!K201",
+  "COST!L201",
+  "COST!M201",
+  "COST!Q201",
+  "COST!J202",
+  "COST!K202",
+  "COST!L202",
+  "COST!M202",
+  "COST!N202",
+  "COST!P202",
+  "COST!Q202",
+  "COST!J205",
+  "COST!L205",
+  "COST!N205",
+  "COST!P205",
+  "COST!Q205",
+  "COST!P167",
+  "COST!C174",
+  "COST!H174",
+  "EVAL!B11",
+  "EVAL!C11",
+  "EVAL!E11",
+  "EVAL!H11",
+  "EVAL!K11",
+  "EVAL!B12",
+  "EVAL!C12",
+  "EVAL!E12",
+  "EVAL!H12",
+  "EVAL!K12",
+  "EVAL!C19",
+  "EVAL!D19",
+  "EVAL!E19",
+  "EVAL!C20",
+  "EVAL!D20",
+  "EVAL!E20",
+  "EVAL!C21",
+  "EVAL!D21",
+  "EVAL!E21",
+  "EVAL!C22",
+  "EVAL!D22",
+  "EVAL!E22",
+  "EVAL!C63",
+  "EVAL!E63",
+  "EVAL!C110",
+  "EVAL!C111",
+  "EVAL!C130",
+  "EVAL!D130",
+  "EVAL!E130",
+  "EVAL!C131",
+  "EVAL!D131",
+  "EVAL!E131",
+  "EVAL!C132",
+  "EVAL!D132",
+  "EVAL!E132",
+  "EVAL!C140",
+  "EVAL!D140",
+  "EVAL!E140",
+  "EVAL!C149",
+  "EVAL!D149",
+  "EVAL!E149",
+  "EVAL!C150",
+  "EVAL!D150",
+  "EVAL!E150",
+  "EVAL!C151",
+  "EVAL!D151",
+  "EVAL!E151",
+  "EVAL!C159",
+  "EVAL!D159",
+  "EVAL!E159",
+  "EVAL!C168",
+  "EVAL!D168",
+  "EVAL!C174",
+  "EVAL!D174",
+  "EVAL!F187",
+  "EVAL!F188",
+  "EVAL!F189",
+  "EVAL!G187",
+  "EVAL!G188",
+  "EVAL!G189",
+  "EVAL!H187",
+  "EVAL!H190",
+  "SOST!B11",
+  "SOST!E11",
+  "SOST!E20",
+  "SOST!F20",
+  "SOST!E36",
+  "SOST!F36",
+  "SOST!B81",
+  "SOST!E81",
+  "SOST!H81",
+  "SOST!J81",
+  "SOST!L81",
+  "SOST!B82",
+  "SOST!E82",
+  "SOST!H82",
+  "SOST!J82",
+  "SOST!L82",
+  "GEST!F11",
+  "GEST!G11",
+  "GEST!H11",
+  "GEST!F12",
+  "GEST!G12",
+  "GEST!H12",
+  "GEST!F13",
+  "GEST!G13",
+  "GEST!H13",
+  "GEST!F14",
+  "GEST!G14",
+  "GEST!H14",
+  "GEST!F25",
+  "GEST!G25",
+  "GEST!H25",
+  "GEST!F26",
+  "GEST!G26",
+  "GEST!H26",
+  "GEST!F27",
+  "GEST!G27",
+  "GEST!H27",
+  "GEST!F28",
+  "GEST!G28",
+  "GEST!H28",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "GEST!B35",
+  "GEST!F35",
+  "GEST!G35",
+  "GEST!H35",
+  "GEST!G49",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G52",
+  "GEST!G81",
+  "GEST!G82",
+  "GEST!G83",
+  "GEST!G84",
+  "GEST!G63",
+  "GEST!H63",
+  "GEST!G64",
+  "GEST!H64",
+  "GEST!G66",
+  "GEST!H66",
+  "GEST!G67",
+  "GEST!H67",
+  "GEST!G68",
+  "GEST!H68",
+  "MARC!E13",
+  "MARC!H13",
+  "MARC!K13",
+  "MARC!E15",
+  "MARC!H15",
+  "MARC!K15"
+ ],
+ "prohibidos": {
+  "INVO!G24": [
+   27550
+  ]
+ },
+ "controles": {
+  "costo-directo": 6383290,
+  "otros-costos": 728000,
+  "costo-total": 7111290
+ },
+ "final": {
+  "HORI!H11": 10,
+  "HORI!H22": 11.33,
+  "HORI!J11": 10,
+  "HORI!J22": 11.67,
+  "COST!M49": 6383290,
+  "COST!E66": 7111290,
+  "COST!F102": 486500,
+  "COST!F103": 67500,
+  "COST!P165": 7111290,
+  "COST!H176": 7111290,
+  "EVAL!C141": 6044596,
+  "EVAL!D141": 470900,
+  "EVAL!D142": -470900,
+  "EVAL!C160": 7193070,
+  "EVAL!D160": 560371,
+  "EVAL!D161": -560371
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "INVO": "INVOLUCRADOS",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "MARC": "MARCO LOGICO",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS",
+  "ANEX": "ANEXOS",
+  "PROT": "Protocolo final"
+ }
+}

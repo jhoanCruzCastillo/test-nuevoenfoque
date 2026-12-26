@@ -1,0 +1,1118 @@
+[
+ {
+  "id": "1",
+  "titulo": "Datos generales",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 1257,
+  "filaIni": 1,
+  "filaFin": 55
+ },
+ {
+  "id": "1.01",
+  "titulo": "Institucionalidad",
+  "padre": "1",
+  "archivo": "instructivo/1.01.md",
+  "caracteres": 444,
+  "filaIni": 3,
+  "filaFin": 15
+ },
+ {
+  "id": "1.02",
+  "titulo": "Responsabilidad funcional y tipología del proyecto de inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.02.md",
+  "caracteres": 355,
+  "filaIni": 17,
+  "filaFin": 29
+ },
+ {
+  "id": "1.03",
+  "titulo": "Nombre del proyecto de inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.03.md",
+  "caracteres": 295,
+  "filaIni": 30,
+  "filaFin": 36
+ },
+ {
+  "id": "1.04",
+  "titulo": "Alineamiento y contribución al cierre de una brecha prioritaria",
+  "padre": "1",
+  "archivo": "instructivo/1.04.md",
+  "caracteres": 590,
+  "filaIni": 38,
+  "filaFin": 55
+ },
+ {
+  "id": "2",
+  "titulo": "Diagnóstico del área de estudio",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 283,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.01",
+  "titulo": "Localización del área de estudio del proyecto",
+  "padre": "2",
+  "archivo": "instructivo/2.01.md",
+  "caracteres": 170,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.02",
+  "titulo": "Localización del área de influencia del proyecto",
+  "padre": "2",
+  "archivo": "instructivo/2.02.md",
+  "caracteres": 190,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.03",
+  "titulo": "Croquis de ubicación de los beneficiarios y de la unidad productora",
+  "padre": "2",
+  "archivo": "instructivo/2.03.md",
+  "caracteres": 298,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.04",
+  "titulo": "Características físicas, accesibilidad, servicios e insumos",
+  "padre": "2",
+  "archivo": "instructivo/2.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.04.A",
+  "titulo": "Uso del suelo",
+  "padre": "2.04",
+  "archivo": "instructivo/2.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.04.B",
+  "titulo": "Clima",
+  "padre": "2.04",
+  "archivo": "instructivo/2.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.04.C",
+  "titulo": "Accesibilidad y dinámica económica",
+  "padre": "2.04",
+  "archivo": "instructivo/2.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.04.D",
+  "titulo": "Acceso a servicios públicos",
+  "padre": "2.04",
+  "archivo": "instructivo/2.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.04.E",
+  "titulo": "Recursos e insumos para el proyecto",
+  "padre": "2.04",
+  "archivo": "instructivo/2.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "2.05",
+  "titulo": "Peligros que pueden ocurrir en el área de estudio",
+  "padre": "2",
+  "archivo": "instructivo/2.05.md",
+  "caracteres": 353,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3",
+  "titulo": "Diagnóstico de la unidad productora",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 320,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.01",
+  "titulo": "Nombre de la unidad productora",
+  "padre": "3",
+  "archivo": "instructivo/3.01.md",
+  "caracteres": 113,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.02",
+  "titulo": "Código de la unidad productora",
+  "padre": "3",
+  "archivo": "instructivo/3.02.md",
+  "caracteres": 267,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.03",
+  "titulo": "Localización geográfica de la unidad productora",
+  "padre": "3",
+  "archivo": "instructivo/3.03.md",
+  "caracteres": 174,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.04",
+  "titulo": "Diagnóstico de los procesos de la unidad productora",
+  "padre": "3",
+  "archivo": "instructivo/3.04.md",
+  "caracteres": 246,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.05",
+  "titulo": "Diagnóstico de los activos de la unidad productora",
+  "padre": "3",
+  "archivo": "instructivo/3.05.md",
+  "caracteres": 553,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.06",
+  "titulo": "Prácticas de mantenimiento de la unidad productora",
+  "padre": "3",
+  "archivo": "instructivo/3.06.md",
+  "caracteres": 425,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.06.A",
+  "titulo": "Plan operativo aprobado",
+  "padre": "3.06",
+  "archivo": "instructivo/3.06.md",
+  "caracteres": 425,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.06.B",
+  "titulo": "Mantenimiento de los activos esenciales",
+  "padre": "3.06",
+  "archivo": "instructivo/3.06.md",
+  "caracteres": 425,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.07",
+  "titulo": "Evolución de la producción del servicio",
+  "padre": "3",
+  "archivo": "instructivo/3.07.md",
+  "caracteres": 169,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.08",
+  "titulo": "Exposición de la unidad productora frente a los peligros",
+  "padre": "3",
+  "archivo": "instructivo/3.08.md",
+  "caracteres": 197,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.09",
+  "titulo": "Vulnerabilidad por factores de fragilidad y resiliencia",
+  "padre": "3",
+  "archivo": "instructivo/3.09.md",
+  "caracteres": 358,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "3.10",
+  "titulo": "Mapa de peligros de la unidad productora y su área de influencia",
+  "padre": "3",
+  "archivo": "instructivo/3.10.md",
+  "caracteres": 191,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4",
+  "titulo": "Diagnóstico de los involucrados",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 149,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.01",
+  "titulo": "Descripción de la población afectada",
+  "padre": "4",
+  "archivo": "instructivo/4.01.md",
+  "caracteres": 185,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.02",
+  "titulo": "Caracterización de la población afectada",
+  "padre": "4",
+  "archivo": "instructivo/4.02.md",
+  "caracteres": 334,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "4.03",
+  "titulo": "Matriz de involucrados",
+  "padre": "4",
+  "archivo": "instructivo/4.03.md",
+  "caracteres": 349,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5",
+  "titulo": "Problema y objetivo",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 149,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.01",
+  "titulo": "Definición del problema, sus causas y efectos",
+  "padre": "5",
+  "archivo": "instructivo/5.01.md",
+  "caracteres": 513,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.01.A",
+  "titulo": "Problema central y su indicador",
+  "padre": "5.01",
+  "archivo": "instructivo/5.01.md",
+  "caracteres": 513,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.01.B",
+  "titulo": "Causas del problema y su sustento",
+  "padre": "5.01",
+  "archivo": "instructivo/5.01.md",
+  "caracteres": 513,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.01.C",
+  "titulo": "Efectos del problema y su sustento",
+  "padre": "5.01",
+  "archivo": "instructivo/5.01.md",
+  "caracteres": 513,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.02",
+  "titulo": "Definición de los objetivos del proyecto",
+  "padre": "5",
+  "archivo": "instructivo/5.02.md",
+  "caracteres": 423,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.02.A",
+  "titulo": "Objetivo central",
+  "padre": "5.02",
+  "archivo": "instructivo/5.02.md",
+  "caracteres": 423,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.02.B",
+  "titulo": "Medios fundamentales y acciones",
+  "padre": "5.02",
+  "archivo": "instructivo/5.02.md",
+  "caracteres": 423,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.02.C",
+  "titulo": "Fines directos e indirectos",
+  "padre": "5.02",
+  "archivo": "instructivo/5.02.md",
+  "caracteres": 423,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "5.03",
+  "titulo": "Descripción de las alternativas de solución al problema",
+  "padre": "5",
+  "archivo": "instructivo/5.03.md",
+  "caracteres": 525,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "6",
+  "titulo": "Horizonte de evaluación",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 105,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "6.01",
+  "titulo": "Horizonte de evaluación",
+  "padre": "6",
+  "archivo": "instructivo/6.01.md",
+  "caracteres": 583,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7",
+  "titulo": "Brecha de servicio",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 166,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.01",
+  "titulo": "Definición y caracterización del servicio o de la cartera de servicios",
+  "padre": "7",
+  "archivo": "instructivo/7.01.md",
+  "caracteres": 164,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.02",
+  "titulo": "Análisis de la demanda del servicio",
+  "padre": "7",
+  "archivo": "instructivo/7.02.md",
+  "caracteres": 403,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.02.A",
+  "titulo": "Población por año",
+  "padre": "7.02",
+  "archivo": "instructivo/7.02.md",
+  "caracteres": 403,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.02.B",
+  "titulo": "Variables, parámetros y supuestos de la demanda",
+  "padre": "7.02",
+  "archivo": "instructivo/7.02.md",
+  "caracteres": 403,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.03",
+  "titulo": "Proyección de la demanda del servicio",
+  "padre": "7",
+  "archivo": "instructivo/7.03.md",
+  "caracteres": 114,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.04",
+  "titulo": "Estimación de la oferta optimizada sin proyecto",
+  "padre": "7",
+  "archivo": "instructivo/7.04.md",
+  "caracteres": 546,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.05",
+  "titulo": "Proyección de la oferta del servicio sin proyecto",
+  "padre": "7",
+  "archivo": "instructivo/7.05.md",
+  "caracteres": 140,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "7.06",
+  "titulo": "Brecha del servicio",
+  "padre": "7",
+  "archivo": "instructivo/7.06.md",
+  "caracteres": 78,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8",
+  "titulo": "Análisis técnico",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 130,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8.01",
+  "titulo": "Análisis de tamaño",
+  "padre": "8",
+  "archivo": "instructivo/8.01.md",
+  "caracteres": 345,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8.02",
+  "titulo": "Análisis de localización",
+  "padre": "8",
+  "archivo": "instructivo/8.02.md",
+  "caracteres": 383,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8.03",
+  "titulo": "Análisis de tecnología",
+  "padre": "8",
+  "archivo": "instructivo/8.03.md",
+  "caracteres": 746,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8.04",
+  "titulo": "Medidas de reducción del riesgo de desastres",
+  "padre": "8",
+  "archivo": "instructivo/8.04.md",
+  "caracteres": 189,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8.05",
+  "titulo": "Resumen de las alternativas técnicas",
+  "padre": "8",
+  "archivo": "instructivo/8.05.md",
+  "caracteres": 266,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "8.06",
+  "titulo": "Metas físicas de los activos",
+  "padre": "8",
+  "archivo": "instructivo/8.06.md",
+  "caracteres": 168,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9",
+  "titulo": "Costos del proyecto",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 280,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.01",
+  "titulo": "Costo de ejecución física de las acciones",
+  "padre": "9",
+  "archivo": "instructivo/9.01.md",
+  "caracteres": 880,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.01.A",
+  "titulo": "Costo de las acciones por componente",
+  "padre": "9.01",
+  "archivo": "instructivo/9.01.md",
+  "caracteres": 880,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.01.B",
+  "titulo": "Otros costos de inversión",
+  "padre": "9.01",
+  "archivo": "instructivo/9.01.md",
+  "caracteres": 880,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.02",
+  "titulo": "Costos de reinversión",
+  "padre": "9",
+  "archivo": "instructivo/9.02.md",
+  "caracteres": 225,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.03",
+  "titulo": "Costos de operación y mantenimiento con y sin proyecto",
+  "padre": "9",
+  "archivo": "instructivo/9.03.md",
+  "caracteres": 299,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.04",
+  "titulo": "Cronograma de inversión de metas financieras",
+  "padre": "9",
+  "archivo": "instructivo/9.04.md",
+  "caracteres": 679,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.04.A",
+  "titulo": "Cronograma de inversión de las acciones (soles por periodo)",
+  "padre": "9.04",
+  "archivo": "instructivo/9.04.md",
+  "caracteres": 679,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.04.B",
+  "titulo": "Cronograma de los otros costos de inversión (soles por periodo)",
+  "padre": "9.04",
+  "archivo": "instructivo/9.04.md",
+  "caracteres": 679,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.04.C",
+  "titulo": "Control concurrente y aporte de los beneficiarios",
+  "padre": "9.04",
+  "archivo": "instructivo/9.04.md",
+  "caracteres": 679,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "9.05",
+  "titulo": "Cronograma de metas físicas",
+  "padre": "9",
+  "archivo": "instructivo/9.05.md",
+  "caracteres": 191,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10",
+  "titulo": "Evaluación social",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 156,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.01",
+  "titulo": "Beneficios sociales",
+  "padre": "10",
+  "archivo": "instructivo/10.01.md",
+  "caracteres": 325,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.01.A",
+  "titulo": "Descripción de los beneficios sociales",
+  "padre": "10.01",
+  "archivo": "instructivo/10.01.md",
+  "caracteres": 325,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.01.B",
+  "titulo": "Beneficios sociales por año",
+  "padre": "10.01",
+  "archivo": "instructivo/10.01.md",
+  "caracteres": 325,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.02",
+  "titulo": "Costos sociales",
+  "padre": "10",
+  "archivo": "instructivo/10.02.md",
+  "caracteres": 904,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.02.A",
+  "titulo": "Costos de inversión a precios sociales",
+  "padre": "10.02",
+  "archivo": "instructivo/10.02.md",
+  "caracteres": 904,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.02.B",
+  "titulo": "Costos de operación y mantenimiento a precios sociales",
+  "padre": "10.02",
+  "archivo": "instructivo/10.02.md",
+  "caracteres": 904,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.03",
+  "titulo": "Flujo de beneficios y costos a precios sociales",
+  "padre": "10",
+  "archivo": "instructivo/10.03.md",
+  "caracteres": 415,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.03.A",
+  "titulo": "Flujo de la alternativa 1",
+  "padre": "10.03",
+  "archivo": "instructivo/10.03.md",
+  "caracteres": 415,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.03.B",
+  "titulo": "Flujo de la alternativa 2",
+  "padre": "10.03",
+  "archivo": "instructivo/10.03.md",
+  "caracteres": 415,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.03.C",
+  "titulo": "Flujo de la alternativa 3",
+  "padre": "10.03",
+  "archivo": "instructivo/10.03.md",
+  "caracteres": 415,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.04",
+  "titulo": "Indicadores de rentabilidad social",
+  "padre": "10",
+  "archivo": "instructivo/10.04.md",
+  "caracteres": 536,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "10.05",
+  "titulo": "Análisis de sensibilidad",
+  "padre": "10",
+  "archivo": "instructivo/10.05.md",
+  "caracteres": 431,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "11",
+  "titulo": "Sostenibilidad",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 251,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "11.01",
+  "titulo": "Sostenibilidad financiera con tarifa o tasa predeterminada",
+  "padre": "11",
+  "archivo": "instructivo/11.01.md",
+  "caracteres": 373,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "11.02",
+  "titulo": "Sostenibilidad financiera con tarifa o tasa no predeterminada",
+  "padre": "11",
+  "archivo": "instructivo/11.02.md",
+  "caracteres": 370,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "11.03",
+  "titulo": "Evaluación privada",
+  "padre": "11",
+  "archivo": "instructivo/11.03.md",
+  "caracteres": 180,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "11.04",
+  "titulo": "Capacidad institucional en la sostenibilidad del proyecto",
+  "padre": "11",
+  "archivo": "instructivo/11.04.md",
+  "caracteres": 443,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "11.05",
+  "titulo": "Gestión integral de los riesgos",
+  "padre": "11",
+  "archivo": "instructivo/11.05.md",
+  "caracteres": 326,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "12",
+  "titulo": "Gestión del proyecto",
+  "padre": null,
+  "archivo": "instructivo/12.md",
+  "caracteres": 102,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "12.01",
+  "titulo": "Plan de implementación",
+  "padre": "12",
+  "archivo": "instructivo/12.01.md",
+  "caracteres": 477,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "12.02",
+  "titulo": "Modalidad de ejecución del proyecto",
+  "padre": "12",
+  "archivo": "instructivo/12.02.md",
+  "caracteres": 167,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "12.03",
+  "titulo": "Requerimientos institucionales y normativos",
+  "padre": "12",
+  "archivo": "instructivo/12.03.md",
+  "caracteres": 398,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "12.04",
+  "titulo": "Entidad u órgano a cargo de la operación y mantenimiento",
+  "padre": "12",
+  "archivo": "instructivo/12.04.md",
+  "caracteres": 60,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "12.05",
+  "titulo": "Fuente de financiamiento",
+  "padre": "12",
+  "archivo": "instructivo/12.05.md",
+  "caracteres": 368,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "13",
+  "titulo": "Impacto ambiental",
+  "padre": null,
+  "archivo": "instructivo/13.md",
+  "caracteres": 90,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "13.01",
+  "titulo": "Matriz de impacto ambiental",
+  "padre": "13",
+  "archivo": "instructivo/13.01.md",
+  "caracteres": 305,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "14",
+  "titulo": "Marco lógico",
+  "padre": null,
+  "archivo": "instructivo/14.md",
+  "caracteres": 99,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "14.01",
+  "titulo": "Resumen del proyecto: matriz del marco lógico",
+  "padre": "14",
+  "archivo": "instructivo/14.01.md",
+  "caracteres": 443,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "15",
+  "titulo": "Conclusiones y recomendaciones",
+  "padre": null,
+  "archivo": "instructivo/15.md",
+  "caracteres": 50,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "15.01",
+  "titulo": "Conclusiones y recomendaciones",
+  "padre": "15",
+  "archivo": "instructivo/15.01.md",
+  "caracteres": 738,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "16",
+  "titulo": "Firmas",
+  "padre": null,
+  "archivo": "instructivo/16.md",
+  "caracteres": 183,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "17",
+  "titulo": "Anexos",
+  "padre": null,
+  "archivo": "instructivo/17.md",
+  "caracteres": 121,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "18",
+  "titulo": "Protocolo de evaluación",
+  "padre": null,
+  "archivo": "instructivo/18.md",
+  "caracteres": 79,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "18.01",
+  "titulo": "Protocolo de evaluación",
+  "padre": "18",
+  "archivo": "instructivo/18.01.md",
+  "caracteres": 277,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "AREA",
+  "titulo": "Sección 2: diagnóstico del área de estudio",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 283,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "UP",
+  "titulo": "Sección 3: diagnóstico de la unidad productora",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 320,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "INVO",
+  "titulo": "Sección 4: diagnóstico de los involucrados",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 149,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "PROB",
+  "titulo": "Sección 5: problema y objetivo",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 149,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "HORI",
+  "titulo": "Sección 6: horizonte de evaluación",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 105,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "BREC",
+  "titulo": "Sección 7: brecha de servicio",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 166,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "TECN",
+  "titulo": "Sección 8: análisis técnico",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 130,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "COST",
+  "titulo": "Sección 9: costos del proyecto",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 280,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "EVAL",
+  "titulo": "Sección 10: evaluación social",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 156,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "SOST",
+  "titulo": "Sección 11: sostenibilidad",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 251,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "GEST",
+  "titulo": "Sección 12: gestión del proyecto",
+  "padre": null,
+  "archivo": "instructivo/12.md",
+  "caracteres": 102,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "AMBI",
+  "titulo": "Sección 13: impacto ambiental",
+  "padre": null,
+  "archivo": "instructivo/13.md",
+  "caracteres": 90,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "MARC",
+  "titulo": "Sección 14: marco lógico",
+  "padre": null,
+  "archivo": "instructivo/14.md",
+  "caracteres": 99,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "CONC",
+  "titulo": "Sección 15: conclusiones y recomendaciones",
+  "padre": null,
+  "archivo": "instructivo/15.md",
+  "caracteres": 50,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "FIRM",
+  "titulo": "Sección 16: firmas (no se llenan con la IA)",
+  "padre": null,
+  "archivo": "instructivo/16.md",
+  "caracteres": 183,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "ANEX",
+  "titulo": "Sección 17: anexos (no se llena)",
+  "padre": null,
+  "archivo": "instructivo/17.md",
+  "caracteres": 121,
+  "filaIni": 0,
+  "filaFin": 0
+ },
+ {
+  "id": "PROT",
+  "titulo": "Sección 18: protocolo de evaluación",
+  "padre": null,
+  "archivo": "instructivo/18.md",
+  "caracteres": 79,
+  "filaIni": 0,
+  "filaFin": 0
+ }
+]

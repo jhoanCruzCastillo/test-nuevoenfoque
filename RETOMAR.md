@@ -1016,3 +1016,26 @@ Nasca se llenó también desde la web: 519 escritos y verificados, totales igual
 (en una pasada dejó pucallpa en 315/318): revisar los conflictos y los faltantes.
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
 En la plataforma: migración `2026-12-25-000120` (código `6A-D1`, nace archivada).
+
+## Plantilla nueva: Formato N° 06-B, ficha técnica general de baja y mediana complejidad, `ftg-6b` (2026-12-25, afinada con Claude; con OpenAI falta probarla)
+Para cualquier sector sin ficha propia, cuando el proyecto pasa de 750 UIT (S/ 4 125 000 con la UIT 2026) y el Anexo 10 lo clasifica
+como de baja o mediana complejidad; desde 407 000 UIT corresponde perfil. Formato, instructivo oficial y Anexo 10 en
+`conocimiento/fuentes/mef/`. 4 012 campos, 124 numerales, 195 reglas de revisión: es la ficha más grande hasta ahora.
+La web del MEF bloquea la descarga automática del Excel: no se comprobó que sea idéntico al publicado hoy.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA**: `probar_formulas.py` (cada error a propósito hace saltar su regla), `generar_casos.py`, `verificar_casos.py`:
+ayaviri (camal), tarapoto (centro cultural nuevo: sección 3 vacía, fe de erratas), ica (seguridad ciudadana), huaraz (terminal terrestre).
+**Motor** (`llenado/porCuadro.mjs`, solo si la plantilla lo pide; las 42 fichas guardadas de otras plantillas proponen lo mismo):
+- `porProceso`: los activos de 8.03 van en la fila de su proceso, su tipo de factor y su opción, leídos del cuadro del documento.
+- `conCifras[].min/manda`: el archivo que trae el cuadro completo va antes que el que solo menciona una cifra suelta.
+- `enSuPeriodo`: el año de cada reposición sale del encabezado (la IA cuenta mal las celdas vacías).
+- `conNombre`: una medida o un monto sin el nombre de su fila no compite con el archivo que sí la nombra.
+- `enDos`: «acción / acción» se reparte en las dos celdas de la ficha.
+- `renglones.mjs`: una línea ya ubicada en una fila no se copia a la de al lado; «es Alta, no Media» se entiende como fe de erratas.
+**Con Claude** (US$ 2,18 de un tope de 5, cuatro casos y dos vueltas limpias). La primera dio 96–99 %; la segunda, reevaluada con un último ajuste (8.03) y sin
+valores falsos: ayaviri 1195/1196, tarapoto 961/961, ica 1151/1151 y huaraz 1314/1314. Quedan dos cosas menores: un «No» que se deja en
+blanco (11.02, ayaviri) y una contradicción que solo aparece en una frase suelta del pptx y no se avisa (impacto de un riesgo, ica).
+Huaraz se llenó también desde la web: 1355 campos escritos y verificados en 98 s, fórmulas iguales a las del documento y revisión sin
+errores ni avisos. Entre vueltas Haiku varía un poco: revisar los conflictos y los faltantes.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
+En la plataforma: migración `2026-12-25-000121` (código `6B-D1`, nace archivada).

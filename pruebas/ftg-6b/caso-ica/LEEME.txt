@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-B (no es un documento oficial)
+
+Caso: Seguridad ciudadana en la provincia de Ica (costa)
+Plantilla: ftg-6b. Lo genera generar_casos.py con los datos de caso_ica.py.
+
+Qué prueba: unidad productora sin código ni plan operativo, documento escaneado, cronograma de 20 meses que pasa a siete trimestres, tres alternativas, reinversiones en varios años, oferta optimizada con tres activos, costo unitario ausente (camionetas).
+Conflictos: población afectada (04: 318 760; 10: 312 450) e impacto del riesgo tecnológico (09: Moderado; 10: Mayor).
+Sin dato: código de la unidad productora, documento del plan operativo, población de referencia, potencial y objetivo, procesos de selección de la supervisión.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ftg-6b/caso-ica

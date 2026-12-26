@@ -1,0 +1,2710 @@
+{
+ "plantilla": "ftg-6b",
+ "caso": "Seguridad ciudadana en la provincia de Ica (costa)",
+ "celdas": {
+  "R8": "Gobierno Local",
+  "R10": {
+   "~": "Municipalidad Provincial de Ica"
+  },
+  "R12": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "R14": {
+   "~": "Ing. Renzo Uchuya Parvina"
+  },
+  "G20": {
+   "~": "Orden Público y Seguridad"
+  },
+  "G22": {
+   "~": "Orden interno"
+  },
+  "G24": {
+   "~": "Seguridad vecinal y comunal"
+  },
+  "G26": {
+   "~": "Interior"
+  },
+  "G28": {
+   "~": "Seguridad ciudadana"
+  },
+  "B35": "Mejoramiento y ampliación",
+  "J35": {
+   "~": "servicio de seguridad ciudadana local"
+  },
+  "Q35": {
+   "~": "provincia de Ica"
+  },
+  "M42": {
+   "~": "Servicio de seguridad ciudadana"
+  },
+  "M51": 29,
+  "B46": {
+   "~": "Porcentaje de sectores a nivel"
+  },
+  "M46": "Porcentaje",
+  "Q46": {
+   "~": "Provincia de"
+  },
+  "U46": 2025,
+  "Y46": 67.4,
+  "AREA!C10": "Ica",
+  "AREA!G10": "Ica",
+  "AREA!K10": "Ica",
+  "AREA!O10": "Ica",
+  "AREA!S10": "110101",
+  "AREA!C11": "Ica",
+  "AREA!G11": "Ica",
+  "AREA!K11": "Parcona",
+  "AREA!O11": "Parcona",
+  "AREA!S11": "110106",
+  "AREA!C12": "Ica",
+  "AREA!G12": "Ica",
+  "AREA!K12": "La Tinguiña",
+  "AREA!O12": "La Tinguiña",
+  "AREA!S12": "110102",
+  "AREA!C13": "Ica",
+  "AREA!G13": "Ica",
+  "AREA!K13": "Subtanjalla",
+  "AREA!O13": "Subtanjalla",
+  "AREA!S13": "110112",
+  "AREA!C14": "Ica",
+  "AREA!G14": "Ica",
+  "AREA!K14": "San Juan Bautista",
+  "AREA!O14": "San Juan Bautista",
+  "AREA!S14": "110110",
+  "AREA!C25": "Ica",
+  "AREA!G25": "Ica",
+  "AREA!K25": "Ica",
+  "AREA!O25": "Ica",
+  "AREA!S25": "110101",
+  "AREA!C26": "Ica",
+  "AREA!G26": "Ica",
+  "AREA!K26": "Parcona",
+  "AREA!O26": "Parcona",
+  "AREA!S26": "110106",
+  "AREA!C27": "Ica",
+  "AREA!G27": "Ica",
+  "AREA!K27": "La Tinguiña",
+  "AREA!O27": "La Tinguiña",
+  "AREA!S27": "110102",
+  "AREA!C28": "Ica",
+  "AREA!G28": "Ica",
+  "AREA!K28": "Subtanjalla",
+  "AREA!O28": "Subtanjalla",
+  "AREA!S28": "110112",
+  "AREA!C29": "Ica",
+  "AREA!G29": "Ica",
+  "AREA!K29": "San Juan Bautista",
+  "AREA!O29": "San Juan Bautista",
+  "AREA!S29": "110110",
+  "AREA!T41": {
+   "~": "puntos críticos del delito"
+  },
+  "AREA!G42": {
+   "~": "Mapa del delito de"
+  },
+  "AREA!B50": {
+   "~": "Urbano"
+  },
+  "AREA!E50": {
+   "~": "6 214 ha"
+  },
+  "AREA!H50": {
+   "~": "Arenas limosas con sales"
+  },
+  "AREA!K50": {
+   "~": "Estudio de microzonificación"
+  },
+  "AREA!B51": {
+   "~": "Agrícola"
+  },
+  "AREA!E51": {
+   "~": "9 870 ha"
+  },
+  "AREA!H51": {
+   "~": "Suelos aluviales con riego"
+  },
+  "AREA!K51": {
+   "~": "MIDAGRI, mapa nacional"
+  },
+  "AREA!B56": {
+   "~": "406 m s. n. m."
+  },
+  "AREA!E56": {
+   "~": "10 a 33 °C"
+  },
+  "AREA!I56": {
+   "~": "65 %"
+  },
+  "AREA!L56": {
+   "~": "9 mm al año"
+  },
+  "AREA!B59": {
+   "~": "cinco distritos están conectados por"
+  },
+  "AREA!B65": {
+   "~": "Energía eléctrica"
+  },
+  "AREA!H65": {
+   "~": "Alumbrado público de Electro"
+  },
+  "AREA!B66": {
+   "~": "Telecomunicaciones"
+  },
+  "AREA!H66": {
+   "~": "Fibra óptica en los"
+  },
+  "AREA!B67": {
+   "~": "Agua potable"
+  },
+  "AREA!H67": {
+   "~": "Red de EMAPICA con"
+  },
+  "AREA!P65": {
+   "~": "Postes metálicos"
+  },
+  "AREA!V65": {
+   "~": "Talleres de metalmecánica de"
+  },
+  "AREA!P66": {
+   "~": "Vehículos"
+  },
+  "AREA!V66": {
+   "~": "Concesionarios de Ica con"
+  },
+  "AREA!G78": "Sí",
+  "AREA!I78": {
+   "~": "Desborde del río Ica"
+  },
+  "AREA!Q78": "Sí",
+  "AREA!S78": {
+   "~": "Niño más frecuente"
+  },
+  "AREA!G84": "Sí",
+  "AREA!I84": {
+   "~": "Sismo de 7.9 en"
+  },
+  "AREA!Q84": "Sí",
+  "AREA!S84": {
+   "~": "Silencio sísmico frente a"
+  },
+  "AREA!G90": "Sí",
+  "AREA!I90": {
+   "~": "Paracas de hasta 60"
+  },
+  "AREA!Q90": "No",
+  "UP!F5": {
+   "~": "Central de monitoreo y"
+  },
+  "UP!C14": "Ica",
+  "UP!F14": "Ica",
+  "UP!I14": "Ica",
+  "UP!L14": "Ica",
+  "UP!O14": {
+   "~": "-14.0681"
+  },
+  "UP!C15": "Ica",
+  "UP!F15": "Ica",
+  "UP!I15": "Parcona",
+  "UP!L15": "Parcona",
+  "UP!O15": {
+   "~": "-14.0467"
+  },
+  "UP!C27": {
+   "~": "Vigilancia y monitoreo"
+  },
+  "UP!G27": {
+   "~": "Observación de cámaras y"
+  },
+  "UP!K27": {
+   "~": "Funcionan 18 de 42"
+  },
+  "UP!C28": {
+   "~": "Patrullaje e intervención"
+  },
+  "UP!G28": {
+   "~": "Recorrido de sectores y"
+  },
+  "UP!K28": {
+   "~": "Se patrulla con 6"
+  },
+  "UP!E37": {
+   "~": "Central de monitoreo"
+  },
+  "UP!G37": {
+   "~": "Norma A.090"
+  },
+  "UP!J37": {
+   "~": "Ambiente alquilado de 48"
+  },
+  "UP!O37": {
+   "~": "Construir una central propia"
+  },
+  "UP!E40": {
+   "~": "Cámaras de videovigilancia"
+  },
+  "UP!G40": {
+   "~": "D.S. 007-2020-IN"
+  },
+  "UP!J40": {
+   "~": "24 cámaras analógicas sin"
+  },
+  "UP!O40": {
+   "~": "Reemplazar por cámaras digitales"
+  },
+  "UP!E41": {
+   "~": "Servidor de grabación"
+  },
+  "UP!G41": {
+   "~": "D.S. 007-2020-IN"
+  },
+  "UP!J41": {
+   "~": "Guarda solo siete días"
+  },
+  "UP!O41": {
+   "~": "Adquirir almacenamiento para 45"
+  },
+  "UP!E53": {
+   "~": "Camionetas de patrullaje"
+  },
+  "UP!G53": {
+   "~": "R.M. 007-2019-IN"
+  },
+  "UP!J53": {
+   "~": "Seis camionetas de 2013"
+  },
+  "UP!O53": {
+   "~": "Reemplazar la flota"
+  },
+  "UP!E54": {
+   "~": "Motocicletas"
+  },
+  "UP!G54": {
+   "~": "R.M. 007-2019-IN"
+  },
+  "UP!J54": {
+   "~": "Ocho motocicletas de 2023"
+  },
+  "UP!O54": {
+   "~": "Mantenimiento periódico"
+  },
+  "UP!I54": "X",
+  "UP!E56": {
+   "~": "Radios portátiles"
+  },
+  "UP!G56": {
+   "~": "Norma técnica del"
+  },
+  "UP!J56": {
+   "~": "Sin cobertura en Subtanjalla"
+  },
+  "UP!O56": {
+   "~": "Adquirir radios digitales"
+  },
+  "UP!B104": {
+   "~": "Patrullaje de sectores"
+  },
+  "UP!D104": "Sectores",
+  "UP!F104": 14,
+  "UP!G104": 13,
+  "UP!H104": 11,
+  "UP!I104": 10,
+  "UP!J104": 9,
+  "UP!B105": {
+   "~": "Intervenciones atendidas"
+  },
+  "UP!D105": "Intervenciones",
+  "UP!F105": 10210,
+  "UP!G105": 9870,
+  "UP!H105": 9340,
+  "UP!I105": 8800,
+  "UP!J105": 8425,
+  "UP!H116": "X",
+  "UP!I122": "X",
+  "UP!G128": "X",
+  "UP!L139": "X",
+  "UP!L140": "X",
+  "UP!K141": "X",
+  "UP!L142": "X",
+  "UP!M143": "X",
+  "UP!M144": "X",
+  "UP!N148": {
+   "~": "zona de amplificación sísmica"
+  },
+  "UP!E155": {
+   "~": "INDECI, mapa de"
+  },
+  "UP!N150": {
+   "~": "Central de monitoreo"
+  },
+  "UP!Q150": {
+   "~": "-14.0681"
+  },
+  "INVO!E7": {
+   "~": "habitantes"
+  },
+  "INVO!H7": {
+   "~": "Personas"
+  },
+  "INVO!K7": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G15": 81284,
+  "INVO!I15": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G16": 26457,
+  "INVO!I16": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G17": 172130,
+  "INVO!I17": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G18": 38889,
+  "INVO!I18": {
+   "~": "INEI, censo de"
+  },
+  "INVO!G25": 81.7,
+  "INVO!I25": {
+   "~": "ENAHO 2024"
+  },
+  "INVO!G27": 98.4,
+  "INVO!I27": {
+   "~": "ENAPRES 2024"
+  },
+  "INVO!G28": 94.1,
+  "INVO!I28": {
+   "~": "ESCALE 2025"
+  },
+  "INVO!G29": 61.3,
+  "INVO!I29": {
+   "~": "ENAHO 2024"
+  },
+  "INVO!E37": "Beneficiario",
+  "INVO!H37": {
+   "~": "Robos en paraderos y"
+  },
+  "INVO!K37": {
+   "~": "Respuesta en menos de"
+  },
+  "INVO!N37": {
+   "~": "Juntas vecinales y denuncias"
+  },
+  "INVO!B38": {
+   "~": "Municipalidad Provincial de"
+  },
+  "INVO!E38": "Cooperante",
+  "INVO!H38": {
+   "~": "Equipos obsoletos y sin"
+  },
+  "INVO!K38": {
+   "~": "Reducir los delitos"
+  },
+  "INVO!N38": {
+   "~": "Financiamiento, terreno y serenos"
+  },
+  "INVO!B39": {
+   "~": "Policía Nacional del"
+  },
+  "INVO!E39": "Cooperante",
+  "INVO!H39": {
+   "~": "Pocas patrullas integradas"
+  },
+  "INVO!K39": {
+   "~": "Compartir las imágenes en"
+  },
+  "INVO!N39": {
+   "~": "Efectivos para el patrullaje"
+  },
+  "INVO!B40": {
+   "~": "Comerciantes del mercado"
+  },
+  "INVO!E40": "Beneficiario",
+  "INVO!H40": {
+   "~": "Extorsiones y pérdida de"
+  },
+  "INVO!K40": {
+   "~": "Cámaras en los accesos"
+  },
+  "INVO!N40": {
+   "~": "Cesión de puntos de"
+  },
+  "INVO!B41": {
+   "~": "Empresa que alquila"
+  },
+  "INVO!E41": "Oponente",
+  "INVO!H41": {
+   "~": "Dejará de recibir el"
+  },
+  "INVO!K41": {
+   "~": "Mantener el contrato"
+  },
+  "INVO!N41": {
+   "~": "Ninguna"
+  },
+  "PROB!B7": {
+   "~": "población de cinco distritos"
+  },
+  "PROB!F7": {
+   "~": "Tasa de victimización"
+  },
+  "PROB!J7": {
+   "~": "Personas de 15 años"
+  },
+  "PROB!M7": "Porcentaje",
+  "PROB!N7": 31.8,
+  "PROB!B11": {
+   "~": "Insuficiente capacidad de vigilancia y"
+  },
+  "PROB!F11": {
+   "~": "Solo 18 de 42 cámaras"
+  },
+  "PROB!J11": {
+   "~": "Cámaras y servidores obsoletos"
+  },
+  "PROB!J12": {
+   "~": "Ambiente inadecuado para el monitoreo"
+  },
+  "PROB!B14": {
+   "~": "Limitada capacidad de patrullaje e"
+  },
+  "PROB!F14": {
+   "~": "Cuatro de seis camionetas están"
+  },
+  "PROB!J14": {
+   "~": "Vehículos en mal estado"
+  },
+  "PROB!J15": {
+   "~": "Comunicaciones sin cobertura"
+  },
+  "PROB!J16": {
+   "~": "Serenos sin equipos de protección"
+  },
+  "PROB!B17": {
+   "~": "Débil organización de la población"
+  },
+  "PROB!F17": {
+   "~": "Existen 12 juntas vecinales de"
+  },
+  "PROB!J17": {
+   "~": "Escasa capacitación de las juntas"
+  },
+  "PROB!J18": {
+   "~": "Limitada difusión de los canales"
+  },
+  "PROB!B29": {
+   "~": "Aumento de los delitos contra"
+  },
+  "PROB!F29": {
+   "~": "denuncias por robo subieron"
+  },
+  "PROB!J29": {
+   "~": "Pérdidas económicas de los hogares"
+  },
+  "PROB!J30": {
+   "~": "Mayor gasto en seguridad privada"
+  },
+  "PROB!N29": {
+   "~": "Cada robo cuesta S/ 640"
+  },
+  "PROB!N30": {
+   "~": "38 % de los"
+  },
+  "PROB!B32": {
+   "~": "Percepción de inseguridad de la"
+  },
+  "PROB!F32": {
+   "~": "87 % cree que"
+  },
+  "PROB!J32": {
+   "~": "Restricción del uso de los"
+  },
+  "PROB!N32": {
+   "~": "parques se cierran a"
+  },
+  "PROB!B45": {
+   "~": "población de cinco distritos"
+  },
+  "PROB!C52": {
+   "~": "Suficiente capacidad de vigilancia y"
+  },
+  "PROB!G52": {
+   "~": "Construcción de la central de"
+  },
+  "PROB!G53": {
+   "~": "Adquisición de cámaras de videovigilancia"
+  },
+  "PROB!G54": {
+   "~": "Adquisición de servidores y pantallas"
+  },
+  "PROB!C62": {
+   "~": "Suficiente capacidad de patrullaje e"
+  },
+  "PROB!G62": {
+   "~": "Adquisición de camionetas"
+  },
+  "PROB!G63": {
+   "~": "Adquisición de motocicletas"
+  },
+  "PROB!G64": {
+   "~": "Adquisición de radios digitales"
+  },
+  "PROB!C68": {
+   "~": "Fuerte organización de la población"
+  },
+  "PROB!G68": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "PROB!G69": {
+   "~": "Campaña de difusión"
+  },
+  "PROB!B84": {
+   "~": "Disminución de los delitos contra"
+  },
+  "PROB!F84": {
+   "~": "Menores pérdidas económicas de los"
+  },
+  "PROB!F85": {
+   "~": "Menor gasto en seguridad privada"
+  },
+  "PROB!B87": {
+   "~": "Percepción de seguridad de la"
+  },
+  "PROB!F87": {
+   "~": "Uso libre de los espacios"
+  },
+  "PROB!B98": {
+   "~": "Central propia con red de"
+  },
+  "PROB!F98": {
+   "~": "Transmisión por fibra óptica"
+  },
+  "PROB!J98": {
+   "~": "Adquisición de camionetas"
+  },
+  "PROB!J99": {
+   "~": "Adquisición de motocicletas"
+  },
+  "PROB!J100": {
+   "~": "Adquisición de radios digitales"
+  },
+  "PROB!N98": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "PROB!N99": {
+   "~": "Campaña de difusión"
+  },
+  "PROB!B103": {
+   "~": "Central propia con enlaces inalámbricos"
+  },
+  "PROB!F103": {
+   "~": "Transmisión por enlaces inalámbricos"
+  },
+  "PROB!J103": {
+   "~": "Adquisición de camionetas"
+  },
+  "PROB!J104": {
+   "~": "Adquisición de motocicletas"
+  },
+  "PROB!J105": {
+   "~": "Adquisición de radios digitales"
+  },
+  "PROB!N103": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "PROB!N104": {
+   "~": "Campaña de difusión"
+  },
+  "PROB!B108": {
+   "~": "Central propia con servicio de"
+  },
+  "PROB!F108": {
+   "~": "Transmisión alquilada a un"
+  },
+  "PROB!J108": {
+   "~": "Adquisición de camionetas"
+  },
+  "PROB!J109": {
+   "~": "Adquisición de motocicletas"
+  },
+  "PROB!J110": {
+   "~": "Adquisición de radios digitales"
+  },
+  "PROB!N108": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "PROB!N109": {
+   "~": "Campaña de difusión"
+  },
+  "HORI!H8": [
+   1.67,
+   1.6667
+  ],
+  "HORI!H15": 20,
+  "HORI!H16": 8,
+  "HORI!H17": 7,
+  "HORI!H19": 10,
+  "HORI!J8": [
+   1.67,
+   1.6667
+  ],
+  "HORI!J15": 20,
+  "HORI!J16": 6,
+  "HORI!J17": 7,
+  "HORI!J19": 10,
+  "HORI!L8": [
+   1.5,
+   1.5
+  ],
+  "HORI!L15": 20,
+  "HORI!L16": 5,
+  "HORI!L17": 7,
+  "HORI!L19": 10,
+  "BREC!B9": {
+   "~": "servicio municipal de"
+  },
+  "BREC!D15": 318760,
+  "BREC!E15": 323223,
+  "BREC!F15": 327748,
+  "BREC!G15": 332336,
+  "BREC!H15": 336989,
+  "BREC!I15": 341707,
+  "BREC!J15": 346491,
+  "BREC!K15": 351342,
+  "BREC!L15": 356261,
+  "BREC!M15": 361249,
+  "BREC!D18": 237476,
+  "BREC!E18": 240801,
+  "BREC!F18": 244172,
+  "BREC!G18": 247590,
+  "BREC!H18": 251057,
+  "BREC!I18": 254572,
+  "BREC!J18": 258136,
+  "BREC!K18": 261750,
+  "BREC!L18": 265414,
+  "BREC!M18": 269131,
+  "BREC!B24": {
+   "~": "Patrullaje de sectores"
+  },
+  "BREC!E24": "0 %",
+  "BREC!H24": {
+   "~": "3 rondas por"
+  },
+  "BREC!B25": {
+   "~": "Intervenciones"
+  },
+  "BREC!E25": "1.4 %",
+  "BREC!H25": {
+   "~": "0.09 intervenciones por"
+  },
+  "BREC!B38": {
+   "~": "Patrullaje de sectores"
+  },
+  "BREC!C38": {
+   "~": "Rondas en los"
+  },
+  "BREC!E38": "Sectores",
+  "BREC!F38": 29,
+  "BREC!G38": 29,
+  "BREC!H38": 29,
+  "BREC!I38": 29,
+  "BREC!J38": 29,
+  "BREC!K38": 29,
+  "BREC!L38": 29,
+  "BREC!M38": 29,
+  "BREC!N38": 29,
+  "BREC!O38": 29,
+  "BREC!B39": {
+   "~": "Intervenciones atendidas"
+  },
+  "BREC!C39": {
+   "~": "Atención de emergencias"
+  },
+  "BREC!E39": "Intervenciones",
+  "BREC!F39": 28688,
+  "BREC!G39": 29090,
+  "BREC!H39": 29497,
+  "BREC!I39": 29910,
+  "BREC!J39": 30329,
+  "BREC!K39": 30754,
+  "BREC!L39": 31184,
+  "BREC!M39": 31621,
+  "BREC!N39": 32063,
+  "BREC!O39": 32512,
+  "BREC!B32": {
+   "~": "sectores son los del"
+  },
+  "BREC!B49": {
+   "~": "Patrullaje de sectores"
+  },
+  "BREC!G56": 9,
+  "BREC!L56": 10,
+  "BREC!D49": "Sectores",
+  "BREC!E49": {
+   "~": "Camionetas de patrullaje"
+  },
+  "BREC!G49": 9,
+  "BREC!I49": {
+   "~": "Reprogramar turnos"
+  },
+  "BREC!L49": 10,
+  "BREC!D51": "Sectores",
+  "BREC!E51": {
+   "~": "Motocicletas"
+  },
+  "BREC!G51": 11,
+  "BREC!I51": {
+   "~": "Asignar dos serenos por"
+  },
+  "BREC!L51": 12,
+  "BREC!D53": "Sectores",
+  "BREC!E53": {
+   "~": "Radios portátiles"
+  },
+  "BREC!G53": 12,
+  "BREC!L53": 12,
+  "BREC!B57": {
+   "~": "Intervenciones atendidas"
+  },
+  "BREC!G64": 8425,
+  "BREC!L64": 9100,
+  "BREC!D57": "Intervenciones",
+  "BREC!E57": {
+   "~": "Central de monitoreo"
+  },
+  "BREC!G57": 8425,
+  "BREC!I57": {
+   "~": "Unificar los dos números"
+  },
+  "BREC!I58": {
+   "~": "Protocolos de atención"
+  },
+  "BREC!L57": 9100,
+  "BREC!B91": {
+   "~": "Patrullaje de sectores"
+  },
+  "BREC!C91": {
+   "~": "Rondas en los"
+  },
+  "BREC!E91": "Sectores",
+  "BREC!F91": 10,
+  "BREC!G91": 10,
+  "BREC!H91": 10,
+  "BREC!I91": 10,
+  "BREC!J91": 10,
+  "BREC!K91": 10,
+  "BREC!L91": 10,
+  "BREC!M91": 10,
+  "BREC!N91": 10,
+  "BREC!O91": 10,
+  "BREC!B92": {
+   "~": "Intervenciones atendidas"
+  },
+  "BREC!C92": {
+   "~": "Atención de emergencias"
+  },
+  "BREC!E92": "Intervenciones",
+  "BREC!F92": 9100,
+  "BREC!G92": 9100,
+  "BREC!H92": 9100,
+  "BREC!I92": 9100,
+  "BREC!J92": 9100,
+  "BREC!K92": 9100,
+  "BREC!L92": 9100,
+  "BREC!M92": 9100,
+  "BREC!N92": 9100,
+  "BREC!O92": 9100,
+  "BREC!B85": [
+   {
+    "~": "La oferta optimizada supone reprogramar"
+   }
+  ],
+  "BREC!B102": {
+   "~": "Patrullaje de sectores"
+  },
+  "BREC!C102": {
+   "~": "Rondas en los"
+  },
+  "BREC!E102": "Sectores",
+  "BREC!F102": 19,
+  "BREC!G102": 19,
+  "BREC!H102": 19,
+  "BREC!I102": 19,
+  "BREC!J102": 19,
+  "BREC!K102": 19,
+  "BREC!L102": 19,
+  "BREC!M102": 19,
+  "BREC!N102": 19,
+  "BREC!O102": 19,
+  "BREC!B103": {
+   "~": "Intervenciones atendidas"
+  },
+  "BREC!C103": {
+   "~": "Atención de emergencias"
+  },
+  "BREC!E103": "Intervenciones",
+  "BREC!F103": 19588,
+  "BREC!G103": 19990,
+  "BREC!H103": 20397,
+  "BREC!I103": 20810,
+  "BREC!J103": 21229,
+  "BREC!K103": 21654,
+  "BREC!L103": 22084,
+  "BREC!M103": 22521,
+  "BREC!N103": 22963,
+  "BREC!O103": 23412,
+  "TECN!B10": {
+   "~": "tamaño se fijó en"
+  },
+  "TECN!C15": {
+   "~": "130 cámaras y 14"
+  },
+  "TECN!F15": "Sectores",
+  "TECN!G15": 29,
+  "TECN!H15": {
+   "~": "Cubre todos los sectores"
+  },
+  "TECN!C16": {
+   "~": "90 cámaras y 10"
+  },
+  "TECN!F16": "Sectores",
+  "TECN!G16": 20,
+  "TECN!H16": {
+   "~": "Deja sin atender nueve"
+  },
+  "TECN!C17": {
+   "~": "200 cámaras y 20"
+  },
+  "TECN!F17": "Sectores",
+  "TECN!G17": 29,
+  "TECN!H17": {
+   "~": "Excede el ratio de"
+  },
+  "TECN!B26": {
+   "~": "central se ubicará en"
+  },
+  "TECN!C31": {
+   "~": "Avenida Conde de Nieva"
+  },
+  "TECN!F31": {
+   "~": "-14.0702"
+  },
+  "TECN!H31": {
+   "~": "Terreno propio y fuera"
+  },
+  "TECN!C32": {
+   "~": "Local comunal de Parcona"
+  },
+  "TECN!F32": {
+   "~": "-14.0467"
+  },
+  "TECN!H32": {
+   "~": "Está en zona inundable"
+  },
+  "TECN!E46": {
+   "~": "Central de monitoreo"
+  },
+  "TECN!G46": {
+   "~": "Edificio de concreto"
+  },
+  "TECN!I46": "Especificaciones técnicas",
+  "TECN!J46": "Seguridad industrial y riesgos ambientales asociados",
+  "TECN!L46": {
+   "~": "Sigue operando después de"
+  },
+  "TECN!E51": {
+   "~": "Cámaras de videovigilancia"
+  },
+  "TECN!G51": {
+   "~": "Cámara domo de"
+  },
+  "TECN!I51": "Especificaciones técnicas",
+  "TECN!J51": "Obsolescencia tecnológica",
+  "TECN!L51": {
+   "~": "Lee placas y funciona"
+  },
+  "TECN!G52": {
+   "~": "Cámara fija de"
+  },
+  "TECN!I52": "Obsolescencia tecnológica",
+  "TECN!L52": {
+   "~": "No permite seguir objetivos"
+  },
+  "TECN!E53": {
+   "~": "Red de transmisión"
+  },
+  "TECN!G53": {
+   "~": "Fibra óptica monomodo"
+  },
+  "TECN!I53": "Especificaciones técnicas",
+  "TECN!J53": "Grado de dependencia del proveedor",
+  "TECN!K53": "Condiciones climáticas y físicas",
+  "TECN!L53": {
+   "~": "Sin interferencia y sin"
+  },
+  "TECN!E67": {
+   "~": "Camionetas"
+  },
+  "TECN!G67": {
+   "~": "Camioneta 4x2 diésel"
+  },
+  "TECN!I67": "Garantía del servicio de mantenimiento a los equipos",
+  "TECN!J67": "Disponibilidad de recursos",
+  "TECN!L67": {
+   "~": "Hay tres talleres autorizados"
+  },
+  "TECN!E72": {
+   "~": "Organización vecinal"
+  },
+  "TECN!G72": {
+   "~": "Capacitación en campo"
+  },
+  "TECN!I72": "Entrenamiento que brindará el proveedor",
+  "TECN!L72": {
+   "~": "juntas aprenden a"
+  },
+  "TECN!B115": {
+   "~": "central tendrá aisladores sísmicos"
+  },
+  "TECN!B125": [
+   {
+    "~": "Central propia con red de"
+   },
+   {
+    "~": "Alternativa 1"
+   },
+   {
+    "~": "Alternativa de solución 1"
+   }
+  ],
+  "TECN!D125": {
+   "~": "130 cámaras y"
+  },
+  "TECN!F125": {
+   "~": "Avenida Conde de"
+  },
+  "TECN!H125": {
+   "~": "Fibra óptica municipal"
+  },
+  "TECN!J125": {
+   "~": "Técnicamente factible"
+  },
+  "TECN!L125": {
+   "~": "Central de 380"
+  },
+  "TECN!N125": {
+   "~": "Estudio de telecomunicaciones"
+  },
+  "TECN!B128": [
+   {
+    "~": "Central propia con enlaces inalámbricos"
+   },
+   {
+    "~": "Alternativa 2"
+   },
+   {
+    "~": "Alternativa de solución 2"
+   }
+  ],
+  "TECN!D128": {
+   "~": "130 cámaras y"
+  },
+  "TECN!F128": {
+   "~": "Avenida Conde de"
+  },
+  "TECN!H128": {
+   "~": "Enlaces inalámbricos punto"
+  },
+  "TECN!J128": {
+   "~": "Factible con interferencia"
+  },
+  "TECN!L128": {
+   "~": "Central de 380"
+  },
+  "TECN!N128": {
+   "~": "Prueba de cobertura"
+  },
+  "TECN!B131": [
+   {
+    "~": "Central propia con servicio de"
+   },
+   {
+    "~": "Alternativa 3"
+   },
+   {
+    "~": "Alternativa de solución 3"
+   }
+  ],
+  "TECN!D131": {
+   "~": "130 cámaras y"
+  },
+  "TECN!F131": {
+   "~": "Avenida Conde de"
+  },
+  "TECN!H131": {
+   "~": "Transmisión alquilada"
+  },
+  "TECN!J131": {
+   "~": "Factible, sujeta a"
+  },
+  "TECN!L131": {
+   "~": "Central de 380"
+  },
+  "TECN!N131": {
+   "~": "Cotización del operador"
+  },
+  "COST!B10": {
+   "~": "Vigilancia y monitoreo"
+  },
+  "COST!B21": {
+   "~": "Patrullaje e intervención"
+  },
+  "COST!B28": {
+   "~": "Organización de la población"
+  },
+  "COST!B11": {
+   "~": "Construcción de la central de"
+  },
+  "COST!E11": {
+   "~": "Central de"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Edificio",
+  "COST!J11": 1,
+  "COST!K11": "m2",
+  "COST!L11": 380,
+  "COST!N11": 1197000,
+  "COST!M11": 3150,
+  "COST!B12": {
+   "~": "Tendido de fibra óptica"
+  },
+  "COST!E12": {
+   "~": "Red de"
+  },
+  "COST!G12": "Infraestructura",
+  "COST!I12": "Red",
+  "COST!J12": 1,
+  "COST!K12": "m",
+  "COST!L12": 62000,
+  "COST!N12": 1525200.0,
+  "COST!M12": 24.6,
+  "COST!B13": {
+   "~": "Adquisición de cámaras de videovigilancia"
+  },
+  "COST!E13": {
+   "~": "Cámaras"
+  },
+  "COST!G13": "Equipamiento",
+  "COST!I13": "Cámara",
+  "COST!J13": 130,
+  "COST!N13": 1098500,
+  "COST!M13": 8450,
+  "COST!B14": {
+   "~": "Adquisición de servidores y pantallas"
+  },
+  "COST!E14": {
+   "~": "Servidores y"
+  },
+  "COST!G14": "Equipamiento",
+  "COST!I14": "Sistema",
+  "COST!J14": 1,
+  "COST!N14": 684000,
+  "COST!M14": 684000,
+  "COST!B22": {
+   "~": "Adquisición de camionetas"
+  },
+  "COST!E22": {
+   "~": "Camionetas"
+  },
+  "COST!G22": "Vehículos",
+  "COST!I22": "Vehículo",
+  "COST!J22": 14,
+  "COST!N22": 1995000,
+  "COST!B23": {
+   "~": "Adquisición de motocicletas"
+  },
+  "COST!E23": {
+   "~": "Motocicletas"
+  },
+  "COST!G23": "Vehículos",
+  "COST!I23": "Vehículo",
+  "COST!J23": 20,
+  "COST!N23": 438000,
+  "COST!M23": 21900,
+  "COST!B24": {
+   "~": "Adquisición de radios digitales"
+  },
+  "COST!E24": {
+   "~": "Radios"
+  },
+  "COST!G24": "Equipamiento",
+  "COST!I24": "Radio",
+  "COST!J24": 95,
+  "COST!N24": 226100,
+  "COST!M24": 2380,
+  "COST!B29": {
+   "~": "Capacitación de juntas vecinales"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Taller",
+  "COST!J29": 60,
+  "COST!N29": 81000,
+  "COST!M29": 1350,
+  "COST!B30": {
+   "~": "Campaña de difusión"
+  },
+  "COST!E30": {
+   "~": "Difusión"
+  },
+  "COST!G30": "Intangible",
+  "COST!I30": "Campaña",
+  "COST!J30": 4,
+  "COST!N30": 56800,
+  "COST!M30": 14200,
+  "COST!B44": {
+   "~": "Instalación de aisladores sísmicos"
+  },
+  "COST!E44": {
+   "~": "Aisladores"
+  },
+  "COST!G44": "Infraestructura",
+  "COST!I44": "Aislador",
+  "COST!J44": 16,
+  "COST!N44": 157600,
+  "COST!M44": 9850,
+  "COST!E58": 286000,
+  "COST!E59": 312000,
+  "COST!E60": 338000,
+  "COST!E61": 74000,
+  "COST!E62": 45000,
+  "COST!B73": {
+   "~": "Camionetas"
+  },
+  "COST!D73": "Vehículo",
+  "COST!E73": 14,
+  "COST!L73": 1995000,
+  "COST!B74": {
+   "~": "Motocicletas"
+  },
+  "COST!D74": "Vehículo",
+  "COST!E74": 20,
+  "COST!L74": 438000,
+  "COST!B75": {
+   "~": "Servidores"
+  },
+  "COST!D75": "Sistema",
+  "COST!E75": 1,
+  "COST!J75": 215000,
+  "COST!O75": 215000,
+  "COST!G81": [
+   "marzo de 2029",
+   {
+    "~": "marzo de 2029"
+   },
+   {
+    "~": "03/2029"
+   },
+   {
+    "~": "marzo 2029"
+   }
+  ],
+  "COST!G82": 10,
+  "COST!F89": 1284000,
+  "COST!G89": 1284000,
+  "COST!H89": 1284000,
+  "COST!I89": 1284000,
+  "COST!J89": 1284000,
+  "COST!K89": 1284000,
+  "COST!L89": 1284000,
+  "COST!M89": 1284000,
+  "COST!N89": 1284000,
+  "COST!O89": 1284000,
+  "COST!F90": 96500,
+  "COST!G90": 96500,
+  "COST!H90": 96500,
+  "COST!I90": 96500,
+  "COST!J90": 96500,
+  "COST!K90": 96500,
+  "COST!L90": 96500,
+  "COST!M90": 96500,
+  "COST!N90": 96500,
+  "COST!O90": 96500,
+  "COST!F91": 142000,
+  "COST!G91": 142000,
+  "COST!H91": 142000,
+  "COST!I91": 142000,
+  "COST!J91": 142000,
+  "COST!K91": 142000,
+  "COST!L91": 142000,
+  "COST!M91": 142000,
+  "COST!N91": 142000,
+  "COST!O91": 142000,
+  "COST!F94": 38400,
+  "COST!G94": 38400,
+  "COST!H94": 38400,
+  "COST!I94": 38400,
+  "COST!J94": 38400,
+  "COST!K94": 38400,
+  "COST!L94": 38400,
+  "COST!M94": 38400,
+  "COST!N94": 38400,
+  "COST!O94": 38400,
+  "COST!F96": 2976000,
+  "COST!G96": 2976000,
+  "COST!H96": 2976000,
+  "COST!I96": 2976000,
+  "COST!J96": 2976000,
+  "COST!K96": 2976000,
+  "COST!L96": 2976000,
+  "COST!M96": 2976000,
+  "COST!N96": 2976000,
+  "COST!O96": 2976000,
+  "COST!F97": 284300,
+  "COST!G97": 284300,
+  "COST!H97": 284300,
+  "COST!I97": 284300,
+  "COST!J97": 284300,
+  "COST!K97": 284300,
+  "COST!L97": 284300,
+  "COST!M97": 284300,
+  "COST!N97": 284300,
+  "COST!O97": 284300,
+  "COST!F98": 316500,
+  "COST!G98": 316500,
+  "COST!H98": 316500,
+  "COST!I98": 316500,
+  "COST!J98": 316500,
+  "COST!K98": 316500,
+  "COST!L98": 316500,
+  "COST!M98": 316500,
+  "COST!N98": 316500,
+  "COST!O98": 316500,
+  "COST!F99": 45000,
+  "COST!G99": 45000,
+  "COST!H99": 45000,
+  "COST!I99": 45000,
+  "COST!J99": 45000,
+  "COST!K99": 45000,
+  "COST!L99": 45000,
+  "COST!M99": 45000,
+  "COST!N99": 45000,
+  "COST!O99": 45000,
+  "COST!F101": 372800,
+  "COST!G101": 372800,
+  "COST!H101": 372800,
+  "COST!I101": 372800,
+  "COST!J101": 372800,
+  "COST!K101": 372800,
+  "COST!L101": 372800,
+  "COST!M101": 372800,
+  "COST!N101": 372800,
+  "COST!O101": 372800,
+  "COST!F109": [
+   "julio de 2027",
+   {
+    "~": "julio de 2027"
+   },
+   {
+    "~": "07/2027"
+   },
+   {
+    "~": "julio 2027"
+   }
+  ],
+  "COST!F110": "Trimestres",
+  "COST!F111": 7,
+  "COST!K118": 448875,
+  "COST!L118": 448875,
+  "COST!M118": 299250,
+  "COST!K119": 381300,
+  "COST!L119": 571950,
+  "COST!M119": 571950,
+  "COST!M120": 549250,
+  "COST!N120": 549250,
+  "COST!N121": 684000,
+  "COST!M129": 997500,
+  "COST!N129": 997500,
+  "COST!M130": 438000,
+  "COST!N131": 226100,
+  "COST!L136": 27000,
+  "COST!M136": 27000,
+  "COST!N136": 27000,
+  "COST!K137": 14200,
+  "COST!L137": 14200,
+  "COST!M137": 14200,
+  "COST!N137": 14200,
+  "COST!K151": 157600,
+  "COST!D159": 42900,
+  "COST!E159": 42900,
+  "COST!F159": 42900,
+  "COST!G159": 42900,
+  "COST!H159": 42900,
+  "COST!I159": 42900,
+  "COST!J159": 28600,
+  "COST!D160": 124800,
+  "COST!E160": 187200,
+  "COST!F161": 84500.01,
+  "COST!G161": 84500.01,
+  "COST!H161": 84500.01,
+  "COST!I161": 84499.97,
+  "COST!J162": 74000,
+  "COST!D163": 45000,
+  "COST!L185": 142.5,
+  "COST!M185": 142.5,
+  "COST!N185": 95.0,
+  "COST!L186": 15500,
+  "COST!M186": 23250,
+  "COST!N186": 23250,
+  "COST!N187": 65,
+  "COST!O187": 65,
+  "COST!O188": 1,
+  "COST!N195": 7,
+  "COST!O195": 7,
+  "COST!N196": 20,
+  "COST!O197": 95,
+  "COST!M201": 20,
+  "COST!N201": 20,
+  "COST!O201": 20,
+  "COST!L202": 1,
+  "COST!M202": 1,
+  "COST!N202": 1,
+  "COST!O202": 1,
+  "COST!L213": 16,
+  "EVAL!B9": {
+   "~": "Seguridad de las"
+  },
+  "EVAL!C9": "Directo",
+  "EVAL!E9": {
+   "~": "Menos personas víctimas de"
+  },
+  "EVAL!H9": {
+   "~": "Población objetivo atendida, sin"
+  },
+  "EVAL!K9": {
+   "~": "Observatorio del delito"
+  },
+  "EVAL!B10": {
+   "~": "Comercio"
+  },
+  "EVAL!C10": "Indirecto",
+  "EVAL!E10": {
+   "~": "Menor gasto de los"
+  },
+  "EVAL!H10": {
+   "~": "Descripción cualitativa"
+  },
+  "EVAL!K10": {
+   "~": "Cámara de Comercio"
+  },
+  "EVAL!C34": "24 %",
+  "EVAL!C35": "48 %",
+  "EVAL!E35": 0.915,
+  "EVAL!C36": "10 %",
+  "EVAL!E36": 0.8,
+  "EVAL!C37": "7 %",
+  "EVAL!E37": 0.65,
+  "EVAL!C38": "9 %",
+  "EVAL!E38": 0.62,
+  "EVAL!C39": "2 %",
+  "EVAL!E39": 0.735,
+  "EVAL!C41": "6 %",
+  "EVAL!C42": "94 %",
+  "EVAL!E42": 0.915,
+  "EVAL!C48": "55 %",
+  "EVAL!C50": "45 %",
+  "EVAL!E50": 0.8,
+  "EVAL!C69": "20 %",
+  "EVAL!C70": "62 %",
+  "EVAL!E70": 0.915,
+  "EVAL!C71": "8 %",
+  "EVAL!E71": 0.8,
+  "EVAL!C72": "4 %",
+  "EVAL!E72": 0.65,
+  "EVAL!C73": "6 %",
+  "EVAL!E73": 0.62,
+  "EVAL!C92": "12 %",
+  "EVAL!E92": 0.8,
+  "EVAL!C93": "58 %",
+  "EVAL!E93": 0.65,
+  "EVAL!C94": "30 %",
+  "EVAL!E94": 0.62,
+  "EVAL!C96": "30 %",
+  "EVAL!C97": "70 %",
+  "EVAL!E97": 0.915,
+  "EVAL!C103": "85 %",
+  "EVAL!C105": "5 %",
+  "EVAL!E105": 0.8,
+  "EVAL!C108": "10 %",
+  "EVAL!E108": 0.735,
+  "EVAL!C110": "100 %",
+  "EVAL!C118": "20 %",
+  "EVAL!C119": "55 %",
+  "EVAL!E119": 0.915,
+  "EVAL!C120": "10 %",
+  "EVAL!E120": 0.8,
+  "EVAL!C121": "10 %",
+  "EVAL!E121": 0.65,
+  "EVAL!C122": "5 %",
+  "EVAL!E122": 0.62,
+  "EVAL!C136": 7237070,
+  "EVAL!D136": 0,
+  "EVAL!E136": 0,
+  "EVAL!F136": 0,
+  "EVAL!G136": 0,
+  "EVAL!H136": 0,
+  "EVAL!I136": 0,
+  "EVAL!J136": 0,
+  "EVAL!K136": 0,
+  "EVAL!L136": 0,
+  "EVAL!M136": 0,
+  "EVAL!C137": 0,
+  "EVAL!D137": 0,
+  "EVAL!E137": 0,
+  "EVAL!F137": 0,
+  "EVAL!G137": 0,
+  "EVAL!H137": 182750,
+  "EVAL!I137": 0,
+  "EVAL!J137": 2068050,
+  "EVAL!K137": 0,
+  "EVAL!L137": 0,
+  "EVAL!M137": 182750,
+  "EVAL!C138": 0,
+  "EVAL!D138": 1784405,
+  "EVAL!E138": 1784405,
+  "EVAL!F138": 1784405,
+  "EVAL!G138": 1784405,
+  "EVAL!H138": 1784405,
+  "EVAL!I138": 1784405,
+  "EVAL!J138": 1784405,
+  "EVAL!K138": 1784405,
+  "EVAL!L138": 1784405,
+  "EVAL!M138": 1784405,
+  "EVAL!C139": 0,
+  "EVAL!D139": 284240,
+  "EVAL!E139": 284240,
+  "EVAL!F139": 284240,
+  "EVAL!G139": 284240,
+  "EVAL!H139": 284240,
+  "EVAL!I139": 284240,
+  "EVAL!J139": 284240,
+  "EVAL!K139": 284240,
+  "EVAL!L139": 284240,
+  "EVAL!M139": 284240,
+  "EVAL!C155": 7816036,
+  "EVAL!D155": 0,
+  "EVAL!E155": 0,
+  "EVAL!F155": 0,
+  "EVAL!G155": 0,
+  "EVAL!H155": 0,
+  "EVAL!I155": 0,
+  "EVAL!J155": 0,
+  "EVAL!K155": 0,
+  "EVAL!L155": 0,
+  "EVAL!M155": 0,
+  "EVAL!C156": 0,
+  "EVAL!D156": 0,
+  "EVAL!E156": 0,
+  "EVAL!F156": 0,
+  "EVAL!G156": 0,
+  "EVAL!H156": 182750,
+  "EVAL!I156": 0,
+  "EVAL!J156": 2068050,
+  "EVAL!K156": 0,
+  "EVAL!L156": 0,
+  "EVAL!M156": 182750,
+  "EVAL!C157": 0,
+  "EVAL!D157": 1927157,
+  "EVAL!E157": 1927157,
+  "EVAL!F157": 1927157,
+  "EVAL!G157": 1927157,
+  "EVAL!H157": 1927157,
+  "EVAL!I157": 1927157,
+  "EVAL!J157": 1927157,
+  "EVAL!K157": 1927157,
+  "EVAL!L157": 1927157,
+  "EVAL!M157": 1927157,
+  "EVAL!C158": 0,
+  "EVAL!D158": 306979,
+  "EVAL!E158": 306979,
+  "EVAL!F158": 306979,
+  "EVAL!G158": 306979,
+  "EVAL!H158": 306979,
+  "EVAL!I158": 306979,
+  "EVAL!J158": 306979,
+  "EVAL!K158": 306979,
+  "EVAL!L158": 306979,
+  "EVAL!M158": 306979,
+  "EVAL!C174": 8756855,
+  "EVAL!D174": 0,
+  "EVAL!E174": 0,
+  "EVAL!F174": 0,
+  "EVAL!G174": 0,
+  "EVAL!H174": 0,
+  "EVAL!I174": 0,
+  "EVAL!J174": 0,
+  "EVAL!K174": 0,
+  "EVAL!L174": 0,
+  "EVAL!M174": 0,
+  "EVAL!C175": 0,
+  "EVAL!D175": 0,
+  "EVAL!E175": 0,
+  "EVAL!F175": 0,
+  "EVAL!G175": 0,
+  "EVAL!H175": 182750,
+  "EVAL!I175": 0,
+  "EVAL!J175": 2068050,
+  "EVAL!K175": 0,
+  "EVAL!L175": 0,
+  "EVAL!M175": 182750,
+  "EVAL!C176": 0,
+  "EVAL!D176": 2159130,
+  "EVAL!E176": 2159130,
+  "EVAL!F176": 2159130,
+  "EVAL!G176": 2159130,
+  "EVAL!H176": 2159130,
+  "EVAL!I176": 2159130,
+  "EVAL!J176": 2159130,
+  "EVAL!K176": 2159130,
+  "EVAL!L176": 2159130,
+  "EVAL!M176": 2159130,
+  "EVAL!C177": 0,
+  "EVAL!D177": 343930,
+  "EVAL!E177": 343930,
+  "EVAL!F177": 343930,
+  "EVAL!G177": 343930,
+  "EVAL!H177": 343930,
+  "EVAL!I177": 343930,
+  "EVAL!J177": 343930,
+  "EVAL!K177": 343930,
+  "EVAL!L177": 343930,
+  "EVAL!M177": 343930,
+  "EVAL!F190": 22533558.84,
+  "EVAL!F191": 3358164.75,
+  "EVAL!F192": 777019.27,
+  "EVAL!F193": 70.69,
+  "EVAL!G190": 24222982.92,
+  "EVAL!G191": 3609938.76,
+  "EVAL!G192": 835275.27,
+  "EVAL!G193": 75.99,
+  "EVAL!H190": 26968303.85,
+  "EVAL!H191": 4019072.53,
+  "EVAL!H192": 929941.51,
+  "EVAL!H193": 84.6,
+  "EVAL!B199": {
+   "~": "resultado es sensible al"
+  },
+  "EVAL!D206": 70.69,
+  "EVAL!E206": 60.59,
+  "EVAL!F206": 48.47,
+  "EVAL!G206": 40.4,
+  "EVAL!H206": 32.32,
+  "EVAL!I206": 20.2,
+  "EVAL!J206": 10.1,
+  "EVAL!D207": 82.47,
+  "EVAL!E207": 70.69,
+  "EVAL!F207": 56.55,
+  "EVAL!G207": 47.13,
+  "EVAL!H207": 37.7,
+  "EVAL!I207": 23.56,
+  "EVAL!J207": 11.78,
+  "EVAL!D208": 103.09,
+  "EVAL!E208": 88.36,
+  "EVAL!F208": 70.69,
+  "EVAL!G208": 58.91,
+  "EVAL!H208": 47.13,
+  "EVAL!I208": 29.45,
+  "EVAL!J208": 14.73,
+  "EVAL!D209": 123.71,
+  "EVAL!E209": 106.04,
+  "EVAL!F209": 84.83,
+  "EVAL!G209": 70.69,
+  "EVAL!H209": 56.55,
+  "EVAL!I209": 35.35,
+  "EVAL!J209": 17.67,
+  "EVAL!D210": 154.64,
+  "EVAL!E210": 132.55,
+  "EVAL!F210": 106.04,
+  "EVAL!G210": 88.36,
+  "EVAL!H210": 70.69,
+  "EVAL!I210": 44.18,
+  "EVAL!J210": 22.09,
+  "EVAL!D211": 247.42,
+  "EVAL!E211": 212.07,
+  "EVAL!F211": 169.66,
+  "EVAL!G211": 141.38,
+  "EVAL!H211": 113.11,
+  "EVAL!I211": 70.69,
+  "EVAL!J211": 35.35,
+  "EVAL!D212": 494.84,
+  "EVAL!E212": 424.15,
+  "EVAL!F212": 339.32,
+  "EVAL!G212": 282.77,
+  "EVAL!H212": 226.21,
+  "EVAL!I212": 141.38,
+  "EVAL!J212": 70.69,
+  "COST!C176": "X",
+  "SOST!K3": "No",
+  "SOST!K29": "No",
+  "SOST!G67": {
+   "~": "Gerencia de Seguridad Ciudadana, con"
+  },
+  "SOST!K67": {
+   "~": "ROF municipal, artículo"
+  },
+  "SOST!G68": {
+   "~": "arbitrios de serenazgo cubren"
+  },
+  "SOST!K68": {
+   "~": "Informe 168-2026-GPP"
+  },
+  "SOST!G69": {
+   "~": "Convenio de patrullaje integrado con"
+  },
+  "SOST!K69": {
+   "~": "Convenio 009-2026-MPI-PNP"
+  },
+  "SOST!G70": {
+   "~": "gerencia opera la central"
+  },
+  "SOST!K70": {
+   "~": "Memoria institucional 2025"
+  },
+  "SOST!B78": {
+   "~": "Operacional"
+  },
+  "SOST!E78": {
+   "~": "Vandalismo contra las cámaras"
+  },
+  "SOST!H78": "Alta",
+  "SOST!J78": "Moderado",
+  "SOST!L78": {
+   "~": "Carcasas antivandálicas y seguro"
+  },
+  "SOST!B79": {
+   "~": "Financiero"
+  },
+  "SOST!E79": {
+   "~": "Morosidad de los arbitrios"
+  },
+  "SOST!H79": "Media",
+  "SOST!J79": "Mayor",
+  "SOST!L79": {
+   "~": "Incentivos por pronto pago"
+  },
+  "SOST!B80": {
+   "~": "Tecnológico"
+  },
+  "SOST!E80": {
+   "~": "Obsolescencia del software de"
+  },
+  "SOST!H80": "Media",
+  "SOST!L80": {
+   "~": "Licencia con actualizaciones por"
+  },
+  "SOST!B81": {
+   "~": "Legal"
+  },
+  "SOST!E81": {
+   "~": "Uso indebido de las"
+  },
+  "SOST!H81": "Baja",
+  "SOST!J81": "Mayor",
+  "SOST!L81": {
+   "~": "Protocolo de datos personales"
+  },
+  "GEST!F4": 1,
+  "GEST!G4": 8,
+  "GEST!F11": "01/07/2027",
+  "GEST!G11": "07/07/2027",
+  "GEST!H11": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F12": "12/07/2027",
+  "GEST!G12": "12/07/2027",
+  "GEST!H12": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F13": "21/07/2027",
+  "GEST!G13": "21/07/2027",
+  "GEST!H13": {
+   "~": "Comité de selección"
+  },
+  "GEST!F14": "30/07/2027",
+  "GEST!G14": "30/07/2027",
+  "GEST!H14": {
+   "~": "Gerencia de Desarrollo"
+  },
+  "GEST!F15": "02/08/2027",
+  "GEST!G15": "26/11/2027",
+  "GEST!H15": {
+   "~": "Consultor contratado"
+  },
+  "GEST!F22": "03/01/2028",
+  "GEST!G22": "22/12/2028",
+  "GEST!H22": {
+   "~": "Supervisor externo"
+  },
+  "GEST!F25": "29/11/2027",
+  "GEST!G25": "06/12/2027",
+  "GEST!H25": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F26": "10/12/2027",
+  "GEST!G26": "10/12/2027",
+  "GEST!H26": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F27": "17/12/2027",
+  "GEST!G27": "17/12/2027",
+  "GEST!H27": {
+   "~": "Comité de selección"
+  },
+  "GEST!F28": "28/12/2027",
+  "GEST!G28": "28/12/2027",
+  "GEST!H28": {
+   "~": "Gerencia de Desarrollo"
+  },
+  "GEST!B30": {
+   "~": "Central de monitoreo y"
+  },
+  "GEST!F30": "03/01/2028",
+  "GEST!G30": "31/08/2028",
+  "GEST!H30": {
+   "~": "Contratista de la"
+  },
+  "GEST!B31": {
+   "~": "Fibra óptica, cámaras y"
+  },
+  "GEST!F31": "01/02/2028",
+  "GEST!G31": "31/10/2028",
+  "GEST!H31": {
+   "~": "Contratista de telecomunicaciones"
+  },
+  "GEST!B32": {
+   "~": "Vehículos y radios"
+  },
+  "GEST!F32": "04/09/2028",
+  "GEST!G32": "30/11/2028",
+  "GEST!H32": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!B33": {
+   "~": "Juntas vecinales y difusión"
+  },
+  "GEST!F33": "01/03/2028",
+  "GEST!G33": "15/12/2028",
+  "GEST!H33": {
+   "~": "Gerencia de Seguridad"
+  },
+  "GEST!F40": "04/01/2029",
+  "GEST!G40": "19/01/2029",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "22/01/2029",
+  "GEST!G41": "16/02/2029",
+  "GEST!H41": {
+   "~": "Subgerencia de Liquidaciones"
+  },
+  "GEST!F42": "19/02/2029",
+  "GEST!G42": "28/02/2029",
+  "GEST!H42": {
+   "~": "Gerencia Municipal"
+  },
+  "GEST!G49": "X",
+  "GEST!G84": "X",
+  "GEST!B74": {
+   "~": "Gerencia de"
+  },
+  "GEST!G60": "X",
+  "GEST!H60": {
+   "~": "Terreno inscrito en la"
+  },
+  "GEST!G61": "X",
+  "GEST!H61": {
+   "~": "Factibilidad eléctrica 118-2026 de"
+  },
+  "GEST!G63": "X",
+  "GEST!H63": {
+   "~": "Autorización de uso de"
+  },
+  "GEST!G67": "X",
+  "GEST!H67": {
+   "~": "Contrato de suministro eléctrico"
+  },
+  "GEST!G69": "X",
+  "GEST!H69": {
+   "~": "Registro del banco de"
+  },
+  "AMBI!B8": {
+   "~": "Polvo por la"
+  },
+  "AMBI!F8": {
+   "~": "Riego y zanjas cerradas"
+  },
+  "AMBI!I8": 16800,
+  "AMBI!B9": {
+   "~": "Interrupción del tránsito"
+  },
+  "AMBI!F9": {
+   "~": "Trabajo nocturno en avenidas"
+  },
+  "AMBI!I9": 12400,
+  "AMBI!B14": {
+   "~": "Baterías usadas de"
+  },
+  "AMBI!F14": {
+   "~": "Entrega a gestor autorizado"
+  },
+  "AMBI!I14": 3100,
+  "UP!J84": "X",
+  "UP!B90": {
+   "~": "Camionetas de patrullaje"
+  },
+  "UP!F90": "X",
+  "UP!G90": {
+   "~": "mayo de 2025"
+  },
+  "UP!I90": {
+   "~": "Reparación de motor de"
+  },
+  "UP!K90": 21400,
+  "UP!M90": {
+   "~": "No"
+  },
+  "UP!O90": {
+   "~": "No, se contrata un taller"
+  },
+  "UP!Q90": {
+   "~": "Presupuesto agotado en el"
+  },
+  "UP!T90": {
+   "~": "Subgerencia de Maestranza"
+  },
+  "UP!B91": {
+   "~": "Motocicletas"
+  },
+  "UP!E91": "X",
+  "UP!G91": {
+   "~": "setiembre de 2025"
+  },
+  "UP!I91": {
+   "~": "Cambio de aceite y"
+  },
+  "UP!K91": 5200,
+  "UP!M91": {
+   "~": "Sí"
+  },
+  "UP!O91": {
+   "~": "Sí"
+  },
+  "UP!Q91": {
+   "~": "Demora en la compra"
+  },
+  "UP!T91": {
+   "~": "Subgerencia de Maestranza"
+  },
+  "MARC!E7": {
+   "~": "Denuncias por robo bajan"
+  },
+  "MARC!H7": {
+   "~": "Sistema de denuncias de"
+  },
+  "MARC!K7": {
+   "~": "Fiscalía procesa los"
+  },
+  "MARC!E8": {
+   "~": "Victimización baja de 31.8"
+  },
+  "MARC!H8": {
+   "~": "ENAPRES del INEI"
+  },
+  "MARC!K8": {
+   "~": "Policía mantiene el"
+  },
+  "MARC!E9": {
+   "~": "130 cámaras transmiten a"
+  },
+  "MARC!H9": {
+   "~": "Bitácora de la central"
+  },
+  "MARC!K9": {
+   "~": "Electro Dunas cede los"
+  },
+  "MARC!E10": {
+   "~": "Respuesta en menos de"
+  },
+  "MARC!H10": {
+   "~": "Registro de intervenciones"
+  },
+  "MARC!K10": {
+   "~": "Hay combustible todo el"
+  },
+  "MARC!E11": {
+   "~": "60 juntas vecinales activas"
+  },
+  "MARC!H11": {
+   "~": "Padrón de juntas"
+  },
+  "MARC!K11": {
+   "~": "vecinos asisten a"
+  },
+  "MARC!E14": {
+   "~": "S/ 1 197 000"
+  },
+  "MARC!H14": {
+   "~": "Valorizaciones mensuales"
+  },
+  "MARC!K14": {
+   "~": "No hay huelgas de"
+  },
+  "MARC!E15": {
+   "~": "14 camionetas por S/"
+  },
+  "MARC!H15": {
+   "~": "Actas de entrega"
+  },
+  "MARC!K15": {
+   "~": "proveedor tiene inventario"
+  },
+  "CONC!B6": {
+   "~": "menor costo por sector vigilado"
+  }
+ },
+ "conflictos": {
+  "INVO!B7": [
+   318760,
+   312450
+  ],
+  "SOST!J80": [
+   "Moderado",
+   "Mayor"
+  ]
+ },
+ "vacias": [
+  "B47",
+  "M47",
+  "Q47",
+  "U47",
+  "Y47",
+  "B48",
+  "M48",
+  "Q48",
+  "U48",
+  "Y48",
+  "AREA!C15",
+  "AREA!G15",
+  "AREA!K15",
+  "AREA!O15",
+  "AREA!S15",
+  "AREA!C16",
+  "AREA!G16",
+  "AREA!K16",
+  "AREA!O16",
+  "AREA!S16",
+  "AREA!C30",
+  "AREA!G30",
+  "AREA!K30",
+  "AREA!O30",
+  "AREA!S30",
+  "AREA!C31",
+  "AREA!G31",
+  "AREA!K31",
+  "AREA!O31",
+  "AREA!S31",
+  "AREA!B52",
+  "AREA!E52",
+  "AREA!H52",
+  "AREA!K52",
+  "AREA!B53",
+  "AREA!E53",
+  "AREA!H53",
+  "AREA!K53",
+  "AREA!B68",
+  "AREA!H68",
+  "AREA!B69",
+  "AREA!H69",
+  "AREA!P67",
+  "AREA!V67",
+  "AREA!P68",
+  "AREA!V68",
+  "AREA!I79",
+  "AREA!S79",
+  "AREA!I80",
+  "AREA!S80",
+  "AREA!I81",
+  "AREA!S81",
+  "AREA!I82",
+  "AREA!S82",
+  "UP!J7",
+  "UP!C16",
+  "UP!F16",
+  "UP!I16",
+  "UP!L16",
+  "UP!O16",
+  "UP!C17",
+  "UP!F17",
+  "UP!I17",
+  "UP!L17",
+  "UP!O17",
+  "UP!C29",
+  "UP!G29",
+  "UP!K29",
+  "UP!C30",
+  "UP!G30",
+  "UP!K30",
+  "UP!I37",
+  "UP!I40",
+  "UP!I41",
+  "UP!I53",
+  "UP!I56",
+  "UP!E38",
+  "UP!E42",
+  "UP!E55",
+  "UP!B106",
+  "UP!D106",
+  "UP!F106",
+  "UP!G106",
+  "UP!H106",
+  "UP!I106",
+  "UP!J106",
+  "UP!B107",
+  "UP!D107",
+  "UP!F107",
+  "UP!G107",
+  "UP!H107",
+  "UP!I107",
+  "UP!J107",
+  "UP!G116",
+  "UP!I116",
+  "UP!G122",
+  "UP!H122",
+  "UP!H128",
+  "UP!I128",
+  "UP!J139",
+  "UP!K139",
+  "UP!M139",
+  "UP!J140",
+  "UP!K140",
+  "UP!M140",
+  "UP!J141",
+  "UP!L141",
+  "UP!M141",
+  "UP!J142",
+  "UP!K142",
+  "UP!M142",
+  "UP!J143",
+  "UP!K143",
+  "UP!L143",
+  "UP!J144",
+  "UP!K144",
+  "UP!L144",
+  "UP!N151",
+  "UP!Q151",
+  "UP!N152",
+  "UP!Q152",
+  "INVO!G19",
+  "INVO!I19",
+  "INVO!G20",
+  "INVO!I20",
+  "INVO!G21",
+  "INVO!I21",
+  "INVO!B42",
+  "INVO!E42",
+  "INVO!B43",
+  "INVO!E43",
+  "PROB!J13",
+  "PROB!J19",
+  "PROB!B20",
+  "PROB!F20",
+  "PROB!J20",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J31",
+  "PROB!N31",
+  "PROB!J33",
+  "PROB!N33",
+  "PROB!J34",
+  "PROB!N34",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!N35",
+  "PROB!G55",
+  "PROB!G56",
+  "PROB!G65",
+  "PROB!G66",
+  "PROB!G70",
+  "PROB!G71",
+  "PROB!C72",
+  "PROB!G72",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B90",
+  "PROB!F90",
+  "PROB!F99",
+  "PROB!F100",
+  "PROB!J101",
+  "PROB!J102",
+  "PROB!N100",
+  "PROB!N101",
+  "PROB!F104",
+  "PROB!F105",
+  "PROB!J106",
+  "PROB!J107",
+  "PROB!N105",
+  "PROB!N106",
+  "PROB!F109",
+  "PROB!F110",
+  "PROB!J111",
+  "PROB!J112",
+  "PROB!N110",
+  "PROB!N111",
+  "BREC!D16",
+  "BREC!E16",
+  "BREC!D17",
+  "BREC!E17",
+  "BREC!D19",
+  "BREC!E19",
+  "BREC!B26",
+  "BREC!E26",
+  "BREC!H26",
+  "BREC!B27",
+  "BREC!E27",
+  "BREC!H27",
+  "BREC!B40",
+  "BREC!C40",
+  "BREC!E40",
+  "BREC!F40",
+  "BREC!G40",
+  "BREC!H40",
+  "BREC!I40",
+  "BREC!J40",
+  "BREC!K40",
+  "BREC!L40",
+  "BREC!M40",
+  "BREC!N40",
+  "BREC!O40",
+  "BREC!B41",
+  "BREC!C41",
+  "BREC!E41",
+  "BREC!F41",
+  "BREC!G41",
+  "BREC!H41",
+  "BREC!I41",
+  "BREC!J41",
+  "BREC!K41",
+  "BREC!L41",
+  "BREC!M41",
+  "BREC!N41",
+  "BREC!O41",
+  "BREC!E59",
+  "BREC!G59",
+  "BREC!L59",
+  "BREC!B65",
+  "BREC!E65",
+  "BREC!B73",
+  "BREC!E73",
+  "BREC!B93",
+  "BREC!C93",
+  "BREC!E93",
+  "BREC!F93",
+  "BREC!G93",
+  "BREC!H93",
+  "BREC!I93",
+  "BREC!J93",
+  "BREC!K93",
+  "BREC!L93",
+  "BREC!M93",
+  "BREC!N93",
+  "BREC!O93",
+  "BREC!B94",
+  "BREC!C94",
+  "BREC!E94",
+  "BREC!F94",
+  "BREC!G94",
+  "BREC!H94",
+  "BREC!I94",
+  "BREC!J94",
+  "BREC!K94",
+  "BREC!L94",
+  "BREC!M94",
+  "BREC!N94",
+  "BREC!O94",
+  "BREC!B104",
+  "BREC!C104",
+  "BREC!E104",
+  "BREC!F104",
+  "BREC!G104",
+  "BREC!H104",
+  "BREC!I104",
+  "BREC!J104",
+  "BREC!K104",
+  "BREC!L104",
+  "BREC!M104",
+  "BREC!N104",
+  "BREC!O104",
+  "BREC!B105",
+  "BREC!C105",
+  "BREC!E105",
+  "BREC!F105",
+  "BREC!G105",
+  "BREC!H105",
+  "BREC!I105",
+  "BREC!J105",
+  "BREC!K105",
+  "BREC!L105",
+  "BREC!M105",
+  "BREC!N105",
+  "BREC!O105",
+  "TECN!C33",
+  "TECN!F33",
+  "TECN!H33",
+  "TECN!K46",
+  "TECN!G47",
+  "TECN!L47",
+  "TECN!K51",
+  "TECN!J52",
+  "TECN!K52",
+  "TECN!K67",
+  "TECN!G68",
+  "TECN!L68",
+  "TECN!J72",
+  "TECN!K72",
+  "TECN!G73",
+  "TECN!L73",
+  "TECN!E48",
+  "TECN!G48",
+  "TECN!E54",
+  "TECN!G54",
+  "TECN!E69",
+  "TECN!G69",
+  "TECN!E74",
+  "TECN!G74",
+  "TECN!D126",
+  "TECN!F126",
+  "TECN!H126",
+  "TECN!J126",
+  "TECN!L126",
+  "TECN!N126",
+  "TECN!D129",
+  "TECN!F129",
+  "TECN!H129",
+  "TECN!J129",
+  "TECN!L129",
+  "TECN!N129",
+  "TECN!D132",
+  "TECN!F132",
+  "TECN!H132",
+  "TECN!J132",
+  "TECN!L132",
+  "TECN!N132",
+  "COST!K13",
+  "COST!L13",
+  "COST!K14",
+  "COST!L14",
+  "COST!M22",
+  "COST!K22",
+  "COST!L22",
+  "COST!K23",
+  "COST!L23",
+  "COST!K24",
+  "COST!L24",
+  "COST!K29",
+  "COST!L29",
+  "COST!K30",
+  "COST!L30",
+  "COST!K44",
+  "COST!L44",
+  "COST!B15",
+  "COST!N15",
+  "COST!B16",
+  "COST!N16",
+  "COST!B25",
+  "COST!N25",
+  "COST!B26",
+  "COST!N26",
+  "COST!B31",
+  "COST!N31",
+  "COST!B32",
+  "COST!N32",
+  "COST!B34",
+  "COST!N34",
+  "COST!B35",
+  "COST!N35",
+  "COST!B33",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B45",
+  "COST!N45",
+  "COST!B46",
+  "COST!N46",
+  "COST!F73",
+  "COST!G73",
+  "COST!H73",
+  "COST!I73",
+  "COST!J73",
+  "COST!K73",
+  "COST!M73",
+  "COST!N73",
+  "COST!O73",
+  "COST!F74",
+  "COST!G74",
+  "COST!H74",
+  "COST!I74",
+  "COST!J74",
+  "COST!K74",
+  "COST!M74",
+  "COST!N74",
+  "COST!O74",
+  "COST!F75",
+  "COST!G75",
+  "COST!H75",
+  "COST!I75",
+  "COST!K75",
+  "COST!L75",
+  "COST!M75",
+  "COST!N75",
+  "COST!B76",
+  "COST!D76",
+  "COST!B77",
+  "COST!D77",
+  "COST!F92",
+  "COST!G92",
+  "COST!I118",
+  "COST!J118",
+  "COST!N118",
+  "COST!O118",
+  "COST!I119",
+  "COST!J119",
+  "COST!N119",
+  "COST!O119",
+  "COST!I120",
+  "COST!J120",
+  "COST!K120",
+  "COST!L120",
+  "COST!O120",
+  "COST!I121",
+  "COST!J121",
+  "COST!K121",
+  "COST!L121",
+  "COST!M121",
+  "COST!O121",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!L129",
+  "COST!O129",
+  "COST!I130",
+  "COST!J130",
+  "COST!K130",
+  "COST!L130",
+  "COST!N130",
+  "COST!O130",
+  "COST!I131",
+  "COST!J131",
+  "COST!K131",
+  "COST!L131",
+  "COST!M131",
+  "COST!O131",
+  "COST!I136",
+  "COST!J136",
+  "COST!K136",
+  "COST!O136",
+  "COST!I137",
+  "COST!J137",
+  "COST!O137",
+  "COST!I151",
+  "COST!J151",
+  "COST!L151",
+  "COST!M151",
+  "COST!N151",
+  "COST!O151",
+  "COST!F160",
+  "COST!G160",
+  "COST!H160",
+  "COST!I160",
+  "COST!J160",
+  "COST!D161",
+  "COST!E161",
+  "COST!J161",
+  "COST!D162",
+  "COST!E162",
+  "COST!F162",
+  "COST!G162",
+  "COST!H162",
+  "COST!I162",
+  "COST!E163",
+  "COST!F163",
+  "COST!G163",
+  "COST!H163",
+  "COST!I163",
+  "COST!J163",
+  "COST!J185",
+  "COST!K185",
+  "COST!O185",
+  "COST!P185",
+  "COST!J186",
+  "COST!K186",
+  "COST!O186",
+  "COST!P186",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!M187",
+  "COST!P187",
+  "COST!J188",
+  "COST!K188",
+  "COST!L188",
+  "COST!M188",
+  "COST!N188",
+  "COST!P188",
+  "COST!J195",
+  "COST!K195",
+  "COST!L195",
+  "COST!M195",
+  "COST!P195",
+  "COST!J196",
+  "COST!K196",
+  "COST!L196",
+  "COST!M196",
+  "COST!O196",
+  "COST!P196",
+  "COST!J197",
+  "COST!K197",
+  "COST!L197",
+  "COST!M197",
+  "COST!N197",
+  "COST!P197",
+  "COST!J201",
+  "COST!K201",
+  "COST!L201",
+  "COST!P201",
+  "COST!J202",
+  "COST!K202",
+  "COST!P202",
+  "COST!J213",
+  "COST!K213",
+  "COST!M213",
+  "COST!N213",
+  "COST!O213",
+  "COST!P213",
+  "EVAL!B11",
+  "EVAL!C11",
+  "EVAL!E11",
+  "EVAL!H11",
+  "EVAL!K11",
+  "EVAL!B12",
+  "EVAL!C12",
+  "EVAL!E12",
+  "EVAL!H12",
+  "EVAL!K12",
+  "EVAL!C19",
+  "EVAL!D19",
+  "EVAL!E19",
+  "EVAL!C20",
+  "EVAL!D20",
+  "EVAL!E20",
+  "EVAL!C21",
+  "EVAL!D21",
+  "EVAL!E21",
+  "EVAL!C22",
+  "EVAL!D22",
+  "EVAL!E22",
+  "EVAL!C56",
+  "EVAL!E56",
+  "EVAL!C63",
+  "EVAL!E63",
+  "EVAL!C130",
+  "EVAL!D130",
+  "EVAL!E130",
+  "EVAL!C131",
+  "EVAL!D131",
+  "EVAL!E131",
+  "EVAL!C132",
+  "EVAL!D132",
+  "EVAL!E132",
+  "EVAL!C140",
+  "EVAL!D140",
+  "EVAL!E140",
+  "EVAL!C149",
+  "EVAL!D149",
+  "EVAL!E149",
+  "EVAL!C150",
+  "EVAL!D150",
+  "EVAL!E150",
+  "EVAL!C151",
+  "EVAL!D151",
+  "EVAL!E151",
+  "EVAL!C159",
+  "EVAL!D159",
+  "EVAL!E159",
+  "EVAL!C168",
+  "EVAL!D168",
+  "EVAL!E168",
+  "EVAL!C169",
+  "EVAL!D169",
+  "EVAL!E169",
+  "EVAL!C170",
+  "EVAL!D170",
+  "EVAL!E170",
+  "EVAL!C178",
+  "EVAL!D178",
+  "EVAL!E178",
+  "EVAL!F187",
+  "EVAL!F188",
+  "EVAL!F189",
+  "EVAL!G187",
+  "EVAL!G188",
+  "EVAL!G189",
+  "EVAL!H187",
+  "EVAL!H188",
+  "EVAL!H189",
+  "COST!P167",
+  "COST!C174",
+  "COST!H174",
+  "SOST!B11",
+  "SOST!E11",
+  "SOST!E20",
+  "SOST!F20",
+  "SOST!E36",
+  "SOST!F36",
+  "SOST!B82",
+  "SOST!E82",
+  "SOST!H82",
+  "SOST!J82",
+  "SOST!L82",
+  "SOST!B83",
+  "SOST!E83",
+  "SOST!H83",
+  "SOST!J83",
+  "SOST!L83",
+  "GEST!F18",
+  "GEST!G18",
+  "GEST!H18",
+  "GEST!F19",
+  "GEST!G19",
+  "GEST!H19",
+  "GEST!F20",
+  "GEST!G20",
+  "GEST!H20",
+  "GEST!F21",
+  "GEST!G21",
+  "GEST!H21",
+  "GEST!B34",
+  "GEST!F34",
+  "GEST!G34",
+  "GEST!H34",
+  "GEST!B35",
+  "GEST!F35",
+  "GEST!G35",
+  "GEST!H35",
+  "GEST!G48",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G52",
+  "GEST!G80",
+  "GEST!G81",
+  "GEST!G82",
+  "GEST!G83",
+  "GEST!G62",
+  "GEST!H62",
+  "GEST!G64",
+  "GEST!H64",
+  "GEST!G66",
+  "GEST!H66",
+  "GEST!G68",
+  "GEST!H68",
+  "GEST!G70",
+  "GEST!H70",
+  "AMBI!B10",
+  "AMBI!F10",
+  "AMBI!I10",
+  "AMBI!B11",
+  "AMBI!F11",
+  "AMBI!I11",
+  "AMBI!B15",
+  "AMBI!F15",
+  "AMBI!I15",
+  "AMBI!B16",
+  "AMBI!F16",
+  "AMBI!I16",
+  "UP!I84",
+  "UP!B85",
+  "UP!D90",
+  "UP!E90",
+  "UP!D91",
+  "UP!F91",
+  "UP!B92",
+  "UP!K92",
+  "UP!B93",
+  "UP!K93",
+  "MARC!E12",
+  "MARC!H12",
+  "MARC!K12",
+  "MARC!E16",
+  "MARC!H16",
+  "MARC!K16"
+ ],
+ "prohibidos": {
+  "PROB!N7": [
+   67.4
+  ]
+ },
+ "controles": {
+  "costo-directo": 7459200.0,
+  "otros-costos": 1055000,
+  "costo-total": 8514200.0
+ },
+ "final": {
+  "HORI!H11": 10,
+  "HORI!H22": 11.67,
+  "HORI!J11": 10,
+  "HORI!J22": 11.67,
+  "HORI!L11": 10,
+  "HORI!L22": 11.5,
+  "COST!M49": 7459200.0,
+  "COST!E66": 8514200.0,
+  "COST!F102": 2099300,
+  "COST!F103": 334400,
+  "COST!P165": 8514200.0,
+  "EVAL!C141": 7237070,
+  "EVAL!D141": 2068645,
+  "EVAL!D142": -2068645,
+  "EVAL!C160": 7816036,
+  "EVAL!D160": 2234136,
+  "EVAL!D161": -2234136,
+  "EVAL!C179": 8756855,
+  "EVAL!D179": 2503060,
+  "EVAL!D180": -2503060,
+  "COST!H176": 8514200.0
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "INVO": "INVOLUCRADOS",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "MARC": "MARCO LOGICO",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS",
+  "ANEX": "ANEXOS",
+  "PROT": "Protocolo final"
+ }
+}

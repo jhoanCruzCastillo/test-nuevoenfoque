@@ -13,7 +13,7 @@
 //   filasDe: cuadros cuyas filas son los elementos de otro cuadro y las celdas con sus nombres (ver porNombre.mjs y porCuadro.mjs)
 //   cronogramas: cronogramas de filas con nombre fijo que se leen por ese nombre (ver porCuadro.mjs)
 //   ubigeos: códigos de ubigeo que salen del distrito, la provincia y el departamento de su fila (ver porCuadro.mjs)
-//   fechas, soloSi, deOtroCuadro, conCifras, literales: datos deducidos que no se proponen (ver porCuadro.mjs)
+//   fechas, soloSi, deOtroCuadro, conCifras, enSuPeriodo, enDos, porProceso, conNombre, literales: datos deducidos que no se proponen o que cambian de celda (ver porCuadro.mjs)
 //   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
@@ -109,6 +109,10 @@ export class Esquema {
     this.soloSi = op.soloSi ?? [];
     this.deOtroCuadro = op.deOtroCuadro ?? [];
     this.conCifras = op.conCifras ?? [];
+    this.enSuPeriodo = op.enSuPeriodo ?? [];
+    this.enDos = op.enDos ?? [];
+    this.porProceso = op.porProceso ?? [];
+    this.conNombre = op.conNombre ?? [];
     this.literales = op.literales ?? [];
     this.matrices = op.matrices ?? []; // cuadros cuyas columnas son códigos de otras celdas (matriz.mjs)
     this.pistas = op.pistas ?? {};

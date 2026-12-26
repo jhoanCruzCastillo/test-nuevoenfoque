@@ -164,6 +164,44 @@
       ]
     },
     {
+      "id": "mef-formato-6b",
+      "titulo": "Formato N° 06-B: Ficha Técnica General para proyectos de inversión de baja y mediana complejidad",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "archivo": "fuentes/mef/Formato06B_directiva001_2019EF6301.xlsm",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/formato6b_directiva001_2019EF6301.xlsm",
+      "uso": "El formato oficial. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/ftg-6b/preparar_base.py), con sus cuadros ampliados y sin macros.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mef-instructivo-6b",
+      "titulo": "Instructivo para el llenado de la Ficha Técnica General para proyectos de baja y mediana complejidad (Formato N° 06-B)",
+      "emisor": "MEF – DGPMI",
+      "norma": "Actualizado al 26 de febrero de 2019",
+      "archivo": "fuentes/mef/Instructivo_Formato_06-B.pdf",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/Instructivo_BI/Instructivo_para_el_llenado_FORMATO_N_06-B.pdf",
+      "texto": "texto/Instructivo_Formato_06-B.txt",
+      "uso": "Qué se llena en cada sección y en qué casos una sección no corresponde.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "anexo10-complejidad",
+      "titulo": "Anexo N° 10: Criterios para determinar la clasificación del nivel de complejidad de los proyectos de inversión",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "archivo": "fuentes/mef/Anexo10_clasificacion_complejidad.pdf",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/anexo10_directiva001_2019EF6301.pdf",
+      "texto": "texto/Anexo10_clasificacion_complejidad.txt",
+      "uso": "Cuándo corresponde ficha simplificada, ficha de baja y mediana complejidad o perfil: test de riesgo de trece preguntas y rangos de monto en UIT.",
+      "secciones": [
+        "1"
+      ]
+    },
+    {
       "id": "mef-directiva-001-2019",
       "titulo": "Directiva General del Sistema Nacional de Programación Multianual y Gestión de Inversiones",
       "emisor": "MEF – DGPMI",

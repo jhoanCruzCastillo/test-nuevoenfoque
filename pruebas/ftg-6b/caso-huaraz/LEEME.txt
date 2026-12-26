@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-B (no es un documento oficial)
+
+Caso: Terminal terrestre de Huaraz (sierra)
+Plantilla: ftg-6b. Lo genera generar_casos.py con los datos de caso_huaraz.py.
+
+Qué prueba: inversión mayor de 10 millones con control concurrente, tarifa por determinar (11.02) y evaluación privada (11.03), externalidades negativas, aporte de los beneficiarios, cuatrimestres, los tres procesos de selección con fechas.
+Conflicto: inicio de la supervisión (10: 03/04/2028; 11: 02/05/2028).
+Sin dato: población total, costos «Otros» sin proyecto, costo de una medida ambiental.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ftg-6b/caso-huaraz

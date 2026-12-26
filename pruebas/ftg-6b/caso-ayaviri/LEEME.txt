@@ -1,0 +1,10 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 06-B (no es un documento oficial)
+
+Caso: Camal municipal de Ayaviri (sierra)
+Plantilla: ftg-6b. Lo genera generar_casos.py con los datos de caso_ayaviri.py.
+
+Qué prueba: ficha completa con unidad productora existente, evaluación costo – beneficio con flujos y sensibilidad, tarifa vigente (11.01), acciones en trimestres.
+Conflicto: inicio de operaciones (06: enero de 2029; 09: noviembre de 2028).
+Sin dato: población demandante objetivo, línea de base, costos «Otros» sin proyecto, procesos de selección de la supervisión, costo de una medida ambiental.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ftg-6b/caso-ayaviri

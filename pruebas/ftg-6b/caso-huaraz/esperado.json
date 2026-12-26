@@ -1,0 +1,2808 @@
+{
+ "plantilla": "ftg-6b",
+ "caso": "Terminal terrestre de Huaraz (sierra)",
+ "celdas": {
+  "R8": "Gobierno Local",
+  "R10": {
+   "~": "Municipalidad Provincial de Huaraz"
+  },
+  "R12": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "R14": {
+   "~": "Econ. Damaris Huerta Colonia"
+  },
+  "G20": {
+   "~": "Transporte"
+  },
+  "G22": {
+   "~": "Transporte terrestre"
+  },
+  "G24": {
+   "~": "Servicios de transporte terrestre"
+  },
+  "G26": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "G28": {
+   "~": "Terminales terrestres"
+  },
+  "B35": "Mejoramiento",
+  "J35": {
+   "~": "servicio de embarque y desembarque"
+  },
+  "Q35": {
+   "~": "distrito de Independencia"
+  },
+  "M42": {
+   "~": "Servicio de embarque y"
+  },
+  "M51": 2140000,
+  "B46": {
+   "~": "Porcentaje de provincias sin terminal"
+  },
+  "M46": "Porcentaje",
+  "Q46": {
+   "~": "Departamento de"
+  },
+  "U46": 2024,
+  "Y46": 85,
+  "AREA!C10": "Áncash",
+  "AREA!G10": "Huaraz",
+  "AREA!K10": "Huaraz",
+  "AREA!O10": "Huaraz",
+  "AREA!S10": "020101",
+  "AREA!C11": "Áncash",
+  "AREA!G11": "Huaraz",
+  "AREA!K11": "Independencia",
+  "AREA!O11": "Monterrey",
+  "AREA!S11": "020105",
+  "AREA!C12": "Áncash",
+  "AREA!G12": "Huaraz",
+  "AREA!K12": "Independencia",
+  "AREA!O12": "Centenario",
+  "AREA!S12": "020105",
+  "AREA!C13": "Áncash",
+  "AREA!G13": "Carhuaz",
+  "AREA!K13": "Carhuaz",
+  "AREA!O13": "Carhuaz",
+  "AREA!S13": "020601",
+  "AREA!C14": "Áncash",
+  "AREA!G14": "Recuay",
+  "AREA!K14": "Recuay",
+  "AREA!O14": "Recuay",
+  "AREA!S14": "021701",
+  "AREA!C25": "Áncash",
+  "AREA!G25": "Huaraz",
+  "AREA!K25": "Huaraz",
+  "AREA!O25": "Huaraz",
+  "AREA!S25": "020101",
+  "AREA!C26": "Áncash",
+  "AREA!G26": "Huaraz",
+  "AREA!K26": "Independencia",
+  "AREA!O26": "Monterrey",
+  "AREA!S26": "020105",
+  "AREA!C27": "Áncash",
+  "AREA!G27": "Huaraz",
+  "AREA!K27": "Independencia",
+  "AREA!O27": "Centenario",
+  "AREA!S27": "020105",
+  "AREA!T41": {
+   "~": "terreno del terminal"
+  },
+  "AREA!G42": {
+   "~": "Plano catastral municipal de"
+  },
+  "AREA!B50": {
+   "~": "Urbano comercial"
+  },
+  "AREA!E50": {
+   "~": "21 500 m2"
+  },
+  "AREA!H50": {
+   "~": "Gravas arcillosas con capacidad"
+  },
+  "AREA!K50": {
+   "~": "Estudio de mecánica"
+  },
+  "AREA!B51": {
+   "~": "Agrícola en transición"
+  },
+  "AREA!E51": {
+   "~": "14 ha"
+  },
+  "AREA!H51": {
+   "~": "Chacras de maíz al"
+  },
+  "AREA!K51": {
+   "~": "Plan de desarrollo"
+  },
+  "AREA!B52": {
+   "~": "Ribera del río"
+  },
+  "AREA!E52": {
+   "~": "3.2 ha"
+  },
+  "AREA!H52": {
+   "~": "Terraza inundable fuera del"
+  },
+  "AREA!K52": {
+   "~": "Autoridad Nacional del"
+  },
+  "AREA!B56": {
+   "~": "3 020 m s. n. m."
+  },
+  "AREA!E56": {
+   "~": "5 a 24 °C"
+  },
+  "AREA!I56": {
+   "~": "61 %"
+  },
+  "AREA!L56": {
+   "~": "830 mm al año"
+  },
+  "AREA!B59": {
+   "~": "terreno está en el kilómetro"
+  },
+  "AREA!B65": {
+   "~": "Agua potable"
+  },
+  "AREA!H65": {
+   "~": "EPS Chavín con 20"
+  },
+  "AREA!B66": {
+   "~": "Alcantarillado"
+  },
+  "AREA!H66": {
+   "~": "Colector de 12 pulgadas"
+  },
+  "AREA!B67": {
+   "~": "Energía eléctrica"
+  },
+  "AREA!H67": {
+   "~": "Hidrandina, media tensión en"
+  },
+  "AREA!P65": {
+   "~": "Asfalto"
+  },
+  "AREA!V65": {
+   "~": "Planta de Taricá, a"
+  },
+  "AREA!P66": {
+   "~": "Acero estructural"
+  },
+  "AREA!V66": {
+   "~": "Proveedores de Chimbote, a"
+  },
+  "AREA!P67": {
+   "~": "Mano de"
+  },
+  "AREA!V67": {
+   "~": "Operarios de Huaraz e"
+  },
+  "AREA!G78": "No",
+  "AREA!Q78": "Sí",
+  "AREA!S78": {
+   "~": "Crecidas del río Santa"
+  },
+  "AREA!G79": "Sí",
+  "AREA!I79": {
+   "~": "Aluvión de la laguna"
+  },
+  "AREA!Q79": "Sí",
+  "AREA!S79": {
+   "~": "Lagunas glaciares en crecimiento"
+  },
+  "AREA!G80": "Sí",
+  "AREA!I80": {
+   "~": "Lluvias de 38 mm"
+  },
+  "AREA!Q80": "No",
+  "AREA!G84": "Sí",
+  "AREA!I84": {
+   "~": "Terremoto de 7.9 en"
+  },
+  "AREA!Q84": "Sí",
+  "AREA!S84": {
+   "~": "Falla activa de la"
+  },
+  "UP!F5": {
+   "~": "Terminal terrestre municipal de"
+  },
+  "UP!J7": "TT-020105",
+  "UP!C14": "Áncash",
+  "UP!F14": "Huaraz",
+  "UP!I14": "Independencia",
+  "UP!L14": "Monterrey",
+  "UP!O14": {
+   "~": "-9.4702"
+  },
+  "UP!C27": {
+   "~": "Atención de pasajeros"
+  },
+  "UP!G27": {
+   "~": "Venta de pasajes, espera"
+  },
+  "UP!K27": {
+   "~": "Sala de 210 m2"
+  },
+  "UP!C28": {
+   "~": "Embarque y desembarque"
+  },
+  "UP!G28": {
+   "~": "Acceso de buses, andenes"
+  },
+  "UP!K28": {
+   "~": "Ocho andenes sin techo"
+  },
+  "UP!C29": {
+   "~": "Control y seguridad"
+  },
+  "UP!G29": {
+   "~": "Registro de salidas, revisión"
+  },
+  "UP!K29": {
+   "~": "Se anota en cuadernos"
+  },
+  "UP!E37": {
+   "~": "Sala de espera"
+  },
+  "UP!G37": {
+   "~": "Norma A.110"
+  },
+  "UP!J37": {
+   "~": "Techo con filtraciones y"
+  },
+  "UP!O37": {
+   "~": "Ampliar la sala a"
+  },
+  "UP!E38": {
+   "~": "Servicios higiénicos"
+  },
+  "UP!G38": {
+   "~": "Norma IS.010"
+  },
+  "UP!J38": {
+   "~": "Seis inodoros para 900"
+  },
+  "UP!O38": {
+   "~": "Construir dos baterías nuevas"
+  },
+  "UP!E47": {
+   "~": "Andenes"
+  },
+  "UP!G47": {
+   "~": "D.S. 017-2009-MTC"
+  },
+  "UP!J47": {
+   "~": "Ocho andenes sin cobertura"
+  },
+  "UP!O47": {
+   "~": "Construir 24 andenes techados"
+  },
+  "UP!E48": {
+   "~": "Patio de maniobras"
+  },
+  "UP!G48": {
+   "~": "D.S. 017-2009-MTC"
+  },
+  "UP!J48": {
+   "~": "Afirmado con baches"
+  },
+  "UP!O48": {
+   "~": "Pavimentar 9 800 m2"
+  },
+  "UP!E60": {
+   "~": "Balanza de equipaje"
+  },
+  "UP!G60": {
+   "~": "Norma metrológica del"
+  },
+  "UP!J60": {
+   "~": "Dos balanzas calibradas en"
+  },
+  "UP!O60": {
+   "~": "Calibración anual"
+  },
+  "UP!I60": "X",
+  "UP!E66": {
+   "~": "Registro de salidas"
+  },
+  "UP!G66": {
+   "~": "D.S. 017-2009-MTC"
+  },
+  "UP!J66": {
+   "~": "Cuadernos sin respaldo digital"
+  },
+  "UP!O66": {
+   "~": "Implementar un sistema de"
+  },
+  "UP!I84": "X",
+  "UP!B85": {
+   "~": "Resolución de Gerencia Municipal"
+  },
+  "UP!B90": {
+   "~": "Sala de espera"
+  },
+  "UP!F90": "X",
+  "UP!G90": {
+   "~": "febrero de 2026"
+  },
+  "UP!I90": {
+   "~": "Parchado de la cobertura"
+  },
+  "UP!K90": 9800,
+  "UP!M90": {
+   "~": "Sí"
+  },
+  "UP!O90": {
+   "~": "Sí, cuadrilla municipal"
+  },
+  "UP!Q90": {
+   "~": "Lluvias entre enero y"
+  },
+  "UP!T90": {
+   "~": "Administración del terminal"
+  },
+  "UP!B91": {
+   "~": "Patio de maniobras"
+  },
+  "UP!E91": "X",
+  "UP!G91": {
+   "~": "noviembre de 2025"
+  },
+  "UP!I91": {
+   "~": "Bacheo con afirmado"
+  },
+  "UP!K91": 14600,
+  "UP!M91": {
+   "~": "No"
+  },
+  "UP!O91": {
+   "~": "Sí, con maquinaria propia"
+  },
+  "UP!Q91": {
+   "~": "Maquinaria compartida con obras"
+  },
+  "UP!T91": {
+   "~": "Gerencia de Transportes"
+  },
+  "UP!B104": {
+   "~": "Embarque de pasajeros"
+  },
+  "UP!D104": "Pasajeros",
+  "UP!F104": 512300,
+  "UP!G104": 688400,
+  "UP!H104": 801900,
+  "UP!I104": 846200,
+  "UP!J104": 879500,
+  "UP!B105": {
+   "~": "Desembarque de pasajeros"
+  },
+  "UP!D105": "Pasajeros",
+  "UP!F105": 498700,
+  "UP!G105": 671200,
+  "UP!H105": 789300,
+  "UP!I105": 838800,
+  "UP!J105": 868100,
+  "UP!H117": "X",
+  "UP!H118": "X",
+  "UP!I122": "X",
+  "UP!M139": "X",
+  "UP!L140": "X",
+  "UP!K141": "X",
+  "UP!K142": "X",
+  "UP!K143": "X",
+  "UP!L144": "X",
+  "UP!N148": {
+   "~": "zona de aluvión"
+  },
+  "UP!E155": {
+   "~": "CENEPRED, evaluación de"
+  },
+  "UP!N150": {
+   "~": "Sala de espera"
+  },
+  "UP!Q150": {
+   "~": "-9.4703"
+  },
+  "UP!N151": {
+   "~": "Patio de maniobras"
+  },
+  "UP!Q151": {
+   "~": "-9.4700"
+  },
+  "INVO!B7": 1747600,
+  "INVO!E7": {
+   "~": "pasajeros"
+  },
+  "INVO!H7": {
+   "~": "Pasajeros por año"
+  },
+  "INVO!K7": {
+   "~": "Registro de garita"
+  },
+  "INVO!G17": 1162154,
+  "INVO!I17": {
+   "~": "Encuesta origen-destino 2026"
+  },
+  "INVO!G19": 865062,
+  "INVO!I19": {
+   "~": "Encuesta origen-destino 2026"
+  },
+  "INVO!G20": 882538,
+  "INVO!I20": {
+   "~": "Encuesta origen-destino 2026"
+  },
+  "INVO!G29": 68.5,
+  "INVO!I29": {
+   "~": "Encuesta origen-destino 2026"
+  },
+  "INVO!E37": "Beneficiario",
+  "INVO!H37": {
+   "~": "Esperan a la intemperie"
+  },
+  "INVO!K37": {
+   "~": "Viajar desde un terminal"
+  },
+  "INVO!N37": {
+   "~": "Pago de la tasa"
+  },
+  "INVO!B38": {
+   "~": "Municipalidad Provincial de"
+  },
+  "INVO!E38": "Cooperante",
+  "INVO!H38": {
+   "~": "Congestión de la avenida"
+  },
+  "INVO!K38": {
+   "~": "Ordenar el transporte interprovincial"
+  },
+  "INVO!N38": {
+   "~": "Terreno, inversión y administración"
+  },
+  "INVO!B39": {
+   "~": "Empresas de transporte"
+  },
+  "INVO!E39": "Cooperante",
+  "INVO!H39": {
+   "~": "Andenes insuficientes y robos"
+  },
+  "INVO!K39": {
+   "~": "Andenes y counters modernos"
+  },
+  "INVO!N39": {
+   "~": "Aporte para los counters"
+  },
+  "INVO!B40": {
+   "~": "Dueños de garajes"
+  },
+  "INVO!E40": "Oponente",
+  "INVO!H40": {
+   "~": "Perderán los paraderos que"
+  },
+  "INVO!K40": {
+   "~": "Seguir operando en el"
+  },
+  "INVO!N40": {
+   "~": "Ninguna"
+  },
+  "INVO!B41": {
+   "~": "Comerciantes de Monterrey"
+  },
+  "INVO!E41": "Beneficiario",
+  "INVO!H41": {
+   "~": "Pocas ventas"
+  },
+  "INVO!K41": {
+   "~": "Locales comerciales en el"
+  },
+  "INVO!N41": {
+   "~": "Alquiler de locales"
+  },
+  "PROB!B7": {
+   "~": "pasajeros de Huaraz acceden"
+  },
+  "PROB!F7": {
+   "~": "Tiempo de permanencia en el"
+  },
+  "PROB!J7": {
+   "~": "Minutos que pasa un"
+  },
+  "PROB!M7": "Minutos",
+  "PROB!N7": 74,
+  "PROB!B11": {
+   "~": "Insuficiente infraestructura de embarque y"
+  },
+  "PROB!F11": {
+   "~": "sala atiende a 210"
+  },
+  "PROB!J11": {
+   "~": "Andenes insuficientes y sin techo"
+  },
+  "PROB!J12": {
+   "~": "Sala de espera reducida"
+  },
+  "PROB!J13": {
+   "~": "Patio de maniobras deteriorado"
+  },
+  "PROB!B14": {
+   "~": "Limitado equipamiento de control y"
+  },
+  "PROB!F14": {
+   "~": "En 2025 se registraron 163"
+  },
+  "PROB!J14": {
+   "~": "Falta de detectores y cámaras"
+  },
+  "PROB!J15": {
+   "~": "Registro manual de salidas"
+  },
+  "PROB!B17": {
+   "~": "Deficiente gestión del terminal"
+  },
+  "PROB!F17": {
+   "~": "41 % de las"
+  },
+  "PROB!J17": {
+   "~": "Personal sin capacitación en atención"
+  },
+  "PROB!J18": {
+   "~": "Ausencia de reglamento de operación"
+  },
+  "PROB!B29": {
+   "~": "Mayores tiempos de viaje de"
+  },
+  "PROB!F29": {
+   "~": "Cada pasajero pierde 32 minutos"
+  },
+  "PROB!J29": {
+   "~": "Menor productividad de los trabajadores"
+  },
+  "PROB!J30": {
+   "~": "Pérdida de turistas"
+  },
+  "PROB!N29": {
+   "~": "Se pierden 0.9 millones de"
+  },
+  "PROB!N30": {
+   "~": "14 % de turistas"
+  },
+  "PROB!B32": {
+   "~": "Mayor inseguridad de los pasajeros"
+  },
+  "PROB!F32": {
+   "~": "comisaría recibió 163 denuncias"
+  },
+  "PROB!J32": {
+   "~": "Pérdidas económicas de los pasajeros"
+  },
+  "PROB!N32": {
+   "~": "Cada equipaje perdido vale S/"
+  },
+  "PROB!B45": {
+   "~": "pasajeros de Huaraz acceden"
+  },
+  "PROB!C52": {
+   "~": "Suficiente infraestructura de embarque y"
+  },
+  "PROB!G52": {
+   "~": "Construcción del edificio de pasajeros"
+  },
+  "PROB!G53": {
+   "~": "Construcción de andenes techados"
+  },
+  "PROB!G54": {
+   "~": "Pavimentación del patio de maniobras"
+  },
+  "PROB!G55": {
+   "~": "Construcción de accesos viales"
+  },
+  "PROB!C62": {
+   "~": "Suficiente equipamiento de control y"
+  },
+  "PROB!G62": {
+   "~": "Adquisición de equipos de seguridad"
+  },
+  "PROB!G63": {
+   "~": "Implementación del sistema de información"
+  },
+  "PROB!C68": {
+   "~": "Eficiente gestión del terminal"
+  },
+  "PROB!G68": {
+   "~": "Capacitación en gestión de terminales"
+  },
+  "PROB!G69": {
+   "~": "Elaboración del reglamento de operación"
+  },
+  "PROB!B84": {
+   "~": "Menores tiempos de viaje de"
+  },
+  "PROB!F84": {
+   "~": "Mayor productividad de los trabajadores"
+  },
+  "PROB!F85": {
+   "~": "Mayor estadía de turistas"
+  },
+  "PROB!B87": {
+   "~": "Mayor seguridad de los pasajeros"
+  },
+  "PROB!F87": {
+   "~": "Reducción de las pérdidas de"
+  },
+  "PROB!B98": {
+   "~": "Terminal de un nivel con"
+  },
+  "PROB!F98": {
+   "~": "Edificio de un nivel"
+  },
+  "PROB!J98": {
+   "~": "Adquisición de equipos de"
+  },
+  "PROB!J99": {
+   "~": "Implementación del sistema de"
+  },
+  "PROB!N98": {
+   "~": "Capacitación en gestión de"
+  },
+  "PROB!N99": {
+   "~": "Elaboración del reglamento de"
+  },
+  "PROB!B103": {
+   "~": "Terminal de dos niveles de"
+  },
+  "PROB!F103": {
+   "~": "Edificio de dos niveles"
+  },
+  "PROB!J103": {
+   "~": "Adquisición de equipos de"
+  },
+  "PROB!J104": {
+   "~": "Implementación del sistema de"
+  },
+  "PROB!N103": {
+   "~": "Capacitación en gestión de"
+  },
+  "PROB!N104": {
+   "~": "Elaboración del reglamento de"
+  },
+  "HORI!H8": [
+   2.0,
+   2.0
+  ],
+  "HORI!H15": 30,
+  "HORI!H16": 10,
+  "HORI!H17": 20,
+  "HORI!H19": 10,
+  "HORI!J8": [
+   2.33,
+   2.3333
+  ],
+  "HORI!J15": 40,
+  "HORI!J16": 10,
+  "HORI!J17": 10,
+  "HORI!J19": 10,
+  "BREC!B9": {
+   "~": "Comprende la venta de pasajes"
+  },
+  "BREC!D16": 1747600,
+  "BREC!E16": 1782552,
+  "BREC!F16": 1818203,
+  "BREC!G16": 1854567,
+  "BREC!H16": 1891658,
+  "BREC!I16": 1929492,
+  "BREC!J16": 1968081,
+  "BREC!K16": 2007443,
+  "BREC!L16": 2047592,
+  "BREC!M16": 2088544,
+  "BREC!D17": 1747600,
+  "BREC!E17": 1782552,
+  "BREC!F17": 1818203,
+  "BREC!G17": 1854567,
+  "BREC!H17": 1891658,
+  "BREC!I17": 1929492,
+  "BREC!J17": 1968081,
+  "BREC!K17": 2007443,
+  "BREC!L17": 2047592,
+  "BREC!M17": 2088544,
+  "BREC!D18": 1660220,
+  "BREC!E18": 1693424,
+  "BREC!F18": 1727293,
+  "BREC!G18": 1761839,
+  "BREC!H18": 1797075,
+  "BREC!I18": 1833017,
+  "BREC!J18": 1869677,
+  "BREC!K18": 1907071,
+  "BREC!L18": 1945212,
+  "BREC!M18": 1984117,
+  "BREC!D19": 1660220,
+  "BREC!E19": 1693424,
+  "BREC!F19": 1727293,
+  "BREC!G19": 1761839,
+  "BREC!H19": 1797075,
+  "BREC!I19": 1833017,
+  "BREC!J19": 1869677,
+  "BREC!K19": 1907071,
+  "BREC!L19": 1945212,
+  "BREC!M19": 1984117,
+  "BREC!B24": {
+   "~": "Embarque de pasajeros"
+  },
+  "BREC!E24": "2 %",
+  "BREC!H24": {
+   "~": "2.4 viajes por"
+  },
+  "BREC!B25": {
+   "~": "Desembarque de pasajeros"
+  },
+  "BREC!E25": "2 %",
+  "BREC!H25": {
+   "~": "2.4 viajes por"
+  },
+  "BREC!B38": {
+   "~": "Embarque de pasajeros"
+  },
+  "BREC!C38": {
+   "~": "Salida de pasajeros"
+  },
+  "BREC!E38": "Pasajeros",
+  "BREC!F38": 835591,
+  "BREC!G38": 852303,
+  "BREC!H38": 869349,
+  "BREC!I38": 886736,
+  "BREC!J38": 904470,
+  "BREC!K38": 922560,
+  "BREC!L38": 941011,
+  "BREC!M38": 959831,
+  "BREC!N38": 979028,
+  "BREC!O38": 998608,
+  "BREC!B39": {
+   "~": "Desembarque de pasajeros"
+  },
+  "BREC!C39": {
+   "~": "Llegada de pasajeros"
+  },
+  "BREC!E39": "Pasajeros",
+  "BREC!F39": 824629,
+  "BREC!G39": 841121,
+  "BREC!H39": 857944,
+  "BREC!I39": 875103,
+  "BREC!J39": 892605,
+  "BREC!K39": 910457,
+  "BREC!L39": 928666,
+  "BREC!M39": 947239,
+  "BREC!N39": 966184,
+  "BREC!O39": 985508,
+  "BREC!B32": {
+   "~": "flujo crece 2 %"
+  },
+  "BREC!B49": {
+   "~": "Embarque de pasajeros"
+  },
+  "BREC!G56": 298000,
+  "BREC!L56": 326000,
+  "BREC!D49": "Pasajeros",
+  "BREC!E49": {
+   "~": "Andenes"
+  },
+  "BREC!G49": 310000,
+  "BREC!I49": {
+   "~": "Reprogramar horarios de salida"
+  },
+  "BREC!I50": {
+   "~": "Señalizar los andenes"
+  },
+  "BREC!L49": 345000,
+  "BREC!D51": "Pasajeros",
+  "BREC!E51": {
+   "~": "Sala de espera"
+  },
+  "BREC!G51": 298000,
+  "BREC!I51": {
+   "~": "Retirar kioscos de la"
+  },
+  "BREC!L51": 326000,
+  "BREC!B57": {
+   "~": "Desembarque de pasajeros"
+  },
+  "BREC!G64": 305000,
+  "BREC!L64": 334000,
+  "BREC!D57": "Pasajeros",
+  "BREC!E57": {
+   "~": "Andenes"
+  },
+  "BREC!G57": 305000,
+  "BREC!I57": {
+   "~": "Reprogramar horarios de llegada"
+  },
+  "BREC!L57": 334000,
+  "BREC!B91": {
+   "~": "Embarque de pasajeros"
+  },
+  "BREC!C91": {
+   "~": "Salida de pasajeros"
+  },
+  "BREC!E91": "Pasajeros",
+  "BREC!F91": 326000,
+  "BREC!G91": 326000,
+  "BREC!H91": 326000,
+  "BREC!I91": 326000,
+  "BREC!J91": 326000,
+  "BREC!K91": 326000,
+  "BREC!L91": 326000,
+  "BREC!M91": 326000,
+  "BREC!N91": 326000,
+  "BREC!O91": 326000,
+  "BREC!B92": {
+   "~": "Desembarque de pasajeros"
+  },
+  "BREC!C92": {
+   "~": "Llegada de pasajeros"
+  },
+  "BREC!E92": "Pasajeros",
+  "BREC!F92": 334000,
+  "BREC!G92": 334000,
+  "BREC!H92": 334000,
+  "BREC!I92": 334000,
+  "BREC!J92": 334000,
+  "BREC!K92": 334000,
+  "BREC!L92": 334000,
+  "BREC!M92": 334000,
+  "BREC!N92": 334000,
+  "BREC!O92": 334000,
+  "BREC!B85": [
+   {
+    "~": "La oferta optimizada es la"
+   }
+  ],
+  "BREC!B102": {
+   "~": "Embarque de pasajeros"
+  },
+  "BREC!C102": {
+   "~": "Salida de pasajeros"
+  },
+  "BREC!E102": "Pasajeros",
+  "BREC!F102": 509591,
+  "BREC!G102": 526303,
+  "BREC!H102": 543349,
+  "BREC!I102": 560736,
+  "BREC!J102": 578470,
+  "BREC!K102": 596560,
+  "BREC!L102": 615011,
+  "BREC!M102": 633831,
+  "BREC!N102": 653028,
+  "BREC!O102": 672608,
+  "BREC!B103": {
+   "~": "Desembarque de pasajeros"
+  },
+  "BREC!C103": {
+   "~": "Llegada de pasajeros"
+  },
+  "BREC!E103": "Pasajeros",
+  "BREC!F103": 490629,
+  "BREC!G103": 507121,
+  "BREC!H103": 523944,
+  "BREC!I103": 541103,
+  "BREC!J103": 558605,
+  "BREC!K103": 576457,
+  "BREC!L103": 594666,
+  "BREC!M103": 613239,
+  "BREC!N103": 632184,
+  "BREC!O103": 651508,
+  "TECN!B10": {
+   "~": "tamaño se calculó con"
+  },
+  "TECN!C15": {
+   "~": "24 andenes"
+  },
+  "TECN!F15": "Andenes",
+  "TECN!G15": 24,
+  "TECN!H15": {
+   "~": "Cubre la hora punta"
+  },
+  "TECN!C16": {
+   "~": "32 andenes"
+  },
+  "TECN!F16": "Andenes",
+  "TECN!G16": 32,
+  "TECN!H16": {
+   "~": "terreno no permite"
+  },
+  "TECN!B26": {
+   "~": "Se mantiene el terreno de"
+  },
+  "TECN!C31": {
+   "~": "Terreno de Monterrey"
+  },
+  "TECN!F31": {
+   "~": "-9.4702"
+  },
+  "TECN!H31": {
+   "~": "Propio y fuera del"
+  },
+  "TECN!C32": {
+   "~": "Exparadero de Raymondi"
+  },
+  "TECN!F32": {
+   "~": "-9.5281"
+  },
+  "TECN!H32": {
+   "~": "Está en el cono"
+  },
+  "TECN!E46": {
+   "~": "Edificio de pasajeros"
+  },
+  "TECN!G46": {
+   "~": "Estructura metálica con"
+  },
+  "TECN!I46": "Especificaciones técnicas",
+  "TECN!J46": "Seguridad industrial y riesgos ambientales asociados",
+  "TECN!K46": "Condiciones climáticas y físicas",
+  "TECN!L46": {
+   "~": "Cubre 24 m de"
+  },
+  "TECN!G47": {
+   "~": "Concreto armado de"
+  },
+  "TECN!I47": "Especificaciones técnicas",
+  "TECN!L47": {
+   "~": "Mayor plazo y rampas"
+  },
+  "TECN!E62": {
+   "~": "Patio de maniobras"
+  },
+  "TECN!G62": {
+   "~": "Pavimento rígido de"
+  },
+  "TECN!I62": "Especificaciones técnicas",
+  "TECN!J62": "Condiciones climáticas y físicas",
+  "TECN!L62": {
+   "~": "Soporta frenadas y derrames"
+  },
+  "TECN!G63": {
+   "~": "Pavimento flexible de"
+  },
+  "TECN!I63": "Condiciones climáticas y físicas",
+  "TECN!L63": {
+   "~": "Se deforma con el"
+  },
+  "TECN!E83": {
+   "~": "Equipos de seguridad"
+  },
+  "TECN!G83": {
+   "~": "Arco detector y"
+  },
+  "TECN!I83": "Especificaciones técnicas",
+  "TECN!J83": "Garantía del servicio de mantenimiento a los equipos",
+  "TECN!K83": "Entrenamiento que brindará el proveedor",
+  "TECN!L83": {
+   "~": "proveedor capacita y"
+  },
+  "TECN!E88": {
+   "~": "Sistema de información"
+  },
+  "TECN!G88": {
+   "~": "Software libre en"
+  },
+  "TECN!I88": "Grado de dependencia del proveedor",
+  "TECN!L88": {
+   "~": "No depende de licencias"
+  },
+  "TECN!B115": {
+   "~": "estructura se diseñará con"
+  },
+  "TECN!B125": [
+   {
+    "~": "Terminal de un nivel con"
+   },
+   {
+    "~": "Alternativa 1"
+   },
+   {
+    "~": "Alternativa de solución 1"
+   }
+  ],
+  "TECN!D125": {
+   "~": "24 andenes y"
+  },
+  "TECN!F125": {
+   "~": "Terreno de Monterrey"
+  },
+  "TECN!H125": {
+   "~": "Estructura metálica y"
+  },
+  "TECN!J125": {
+   "~": "Técnicamente factible"
+  },
+  "TECN!L125": {
+   "~": "Edificio de 3"
+  },
+  "TECN!N125": {
+   "~": "Planos AR-01 a"
+  },
+  "TECN!B128": [
+   {
+    "~": "Terminal de dos niveles de"
+   },
+   {
+    "~": "Alternativa 2"
+   },
+   {
+    "~": "Alternativa de solución 2"
+   }
+  ],
+  "TECN!D128": {
+   "~": "24 andenes y"
+  },
+  "TECN!F128": {
+   "~": "Terreno de Monterrey"
+  },
+  "TECN!H128": {
+   "~": "Concreto armado y"
+  },
+  "TECN!J128": {
+   "~": "Técnicamente factible con"
+  },
+  "TECN!L128": {
+   "~": "Edificio de dos"
+  },
+  "TECN!N128": {
+   "~": "Planos AR-08 a"
+  },
+  "COST!B10": {
+   "~": "Infraestructura de embarque y espera"
+  },
+  "COST!B21": {
+   "~": "Equipamiento de control y seguridad"
+  },
+  "COST!B28": {
+   "~": "Gestión del terminal"
+  },
+  "COST!B11": {
+   "~": "Construcción del edificio de pasajeros"
+  },
+  "COST!E11": {
+   "~": "Edificio de"
+  },
+  "COST!G11": "Infraestructura",
+  "COST!I11": "Edificio",
+  "COST!J11": 1,
+  "COST!K11": "m2",
+  "COST!L11": 3100,
+  "COST!N11": 6758000,
+  "COST!M11": 2180,
+  "COST!B12": {
+   "~": "Construcción de andenes techados"
+  },
+  "COST!E12": {
+   "~": "Andenes"
+  },
+  "COST!G12": "Infraestructura",
+  "COST!I12": "Andén",
+  "COST!J12": 24,
+  "COST!K12": "m2",
+  "COST!L12": 1920,
+  "COST!N12": 1228800,
+  "COST!M12": 640,
+  "COST!B13": {
+   "~": "Pavimentación del patio de maniobras"
+  },
+  "COST!E13": {
+   "~": "Patio de"
+  },
+  "COST!G13": "Infraestructura",
+  "COST!I13": "Patio",
+  "COST!J13": 1,
+  "COST!K13": "m2",
+  "COST!L13": 9800,
+  "COST!N13": 1553300.0,
+  "COST!M13": 158.5,
+  "COST!B14": {
+   "~": "Construcción de accesos viales"
+  },
+  "COST!E14": {
+   "~": "Accesos viales"
+  },
+  "COST!G14": "Infraestructura",
+  "COST!I14": "Acceso",
+  "COST!J14": 2,
+  "COST!K14": "m",
+  "COST!L14": 340,
+  "COST!N14": 482800,
+  "COST!M14": 1420,
+  "COST!B15": {
+   "~": "Construcción de redes de agua"
+  },
+  "COST!E15": {
+   "~": "Redes sanitarias"
+  },
+  "COST!G15": "Infraestructura",
+  "COST!I15": "Sistema",
+  "COST!J15": 1,
+  "COST!N15": 298600,
+  "COST!M15": 298600,
+  "COST!B22": {
+   "~": "Adquisición de equipos de seguridad"
+  },
+  "COST!E22": {
+   "~": "Equipos de"
+  },
+  "COST!G22": "Equipamiento",
+  "COST!I22": "Equipo",
+  "COST!J22": 6,
+  "COST!N22": 710400,
+  "COST!M22": 118400,
+  "COST!B23": {
+   "~": "Implementación del sistema de información"
+  },
+  "COST!E23": {
+   "~": "Sistema de"
+  },
+  "COST!G23": "Intangible",
+  "COST!I23": "Sistema",
+  "COST!J23": 1,
+  "COST!N23": 264000,
+  "COST!M23": 264000,
+  "COST!B24": {
+   "~": "Adquisición de mobiliario de espera"
+  },
+  "COST!E24": {
+   "~": "Mobiliario"
+  },
+  "COST!G24": "Mobiliario",
+  "COST!I24": "Asiento",
+  "COST!J24": 480,
+  "COST!N24": 184800,
+  "COST!M24": 385,
+  "COST!B29": {
+   "~": "Capacitación en gestión de terminales"
+  },
+  "COST!E29": {
+   "~": "Capacidades"
+  },
+  "COST!G29": "Intangible",
+  "COST!I29": "Curso",
+  "COST!J29": 5,
+  "COST!N29": 56000,
+  "COST!M29": 11200,
+  "COST!B30": {
+   "~": "Elaboración del reglamento de operación"
+  },
+  "COST!E30": {
+   "~": "Instrumentos de"
+  },
+  "COST!G30": "Intangible",
+  "COST!I30": "Documento",
+  "COST!J30": 1,
+  "COST!N30": 28000,
+  "COST!M30": 28000,
+  "COST!B44": {
+   "~": "Construcción de drenaje pluvial del"
+  },
+  "COST!E44": {
+   "~": "Drenaje"
+  },
+  "COST!G44": "Infraestructura",
+  "COST!I44": "Sistema",
+  "COST!J44": 1,
+  "COST!K44": "m",
+  "COST!L44": 620,
+  "COST!N44": 193440,
+  "COST!M44": 312,
+  "COST!B45": {
+   "~": "Construcción de muro de contención"
+  },
+  "COST!E45": {
+   "~": "Muro de"
+  },
+  "COST!G45": "Infraestructura",
+  "COST!I45": "Muro",
+  "COST!J45": 1,
+  "COST!K45": "m3",
+  "COST!L45": 210,
+  "COST!N45": 163800,
+  "COST!M45": 780,
+  "COST!B46": {
+   "~": "Instalación de separador de grasas"
+  },
+  "COST!E46": {
+   "~": "Separador de"
+  },
+  "COST!G46": "Infraestructura",
+  "COST!I46": "Equipo",
+  "COST!J46": 2,
+  "COST!N46": 37400,
+  "COST!M46": 18700,
+  "COST!E58": 412000,
+  "COST!E59": 486000,
+  "COST!E60": 534000,
+  "COST!E61": 118000,
+  "COST!E62": 62000,
+  "COST!B73": {
+   "~": "Equipos de seguridad"
+  },
+  "COST!D73": "Equipo",
+  "COST!E73": 6,
+  "COST!M73": 710400,
+  "COST!B74": {
+   "~": "Mobiliario de espera"
+  },
+  "COST!D74": "Asiento",
+  "COST!E74": 240,
+  "COST!J74": 92400,
+  "COST!O74": 92400,
+  "COST!G81": [
+   "setiembre de 2029",
+   {
+    "~": "setiembre de 2029"
+   },
+   {
+    "~": "09/2029"
+   },
+   {
+    "~": "setiembre 2029"
+   }
+  ],
+  "COST!G82": 10,
+  "COST!F89": 148800,
+  "COST!G89": 148800,
+  "COST!H89": 148800,
+  "COST!I89": 148800,
+  "COST!J89": 148800,
+  "COST!K89": 148800,
+  "COST!L89": 148800,
+  "COST!M89": 148800,
+  "COST!N89": 148800,
+  "COST!O89": 148800,
+  "COST!F90": 22600,
+  "COST!G90": 22600,
+  "COST!H90": 22600,
+  "COST!I90": 22600,
+  "COST!J90": 22600,
+  "COST!K90": 22600,
+  "COST!L90": 22600,
+  "COST!M90": 22600,
+  "COST!N90": 22600,
+  "COST!O90": 22600,
+  "COST!F91": 31200,
+  "COST!G91": 31200,
+  "COST!H91": 31200,
+  "COST!I91": 31200,
+  "COST!J91": 31200,
+  "COST!K91": 31200,
+  "COST!L91": 31200,
+  "COST!M91": 31200,
+  "COST!N91": 31200,
+  "COST!O91": 31200,
+  "COST!F94": 24400,
+  "COST!G94": 24400,
+  "COST!H94": 24400,
+  "COST!I94": 24400,
+  "COST!J94": 24400,
+  "COST!K94": 24400,
+  "COST!L94": 24400,
+  "COST!M94": 24400,
+  "COST!N94": 24400,
+  "COST!O94": 24400,
+  "COST!F96": 486000,
+  "COST!G96": 486000,
+  "COST!H96": 486000,
+  "COST!I96": 486000,
+  "COST!J96": 486000,
+  "COST!K96": 486000,
+  "COST!L96": 486000,
+  "COST!M96": 486000,
+  "COST!N96": 486000,
+  "COST!O96": 486000,
+  "COST!F97": 78400,
+  "COST!G97": 78400,
+  "COST!H97": 78400,
+  "COST!I97": 78400,
+  "COST!J97": 78400,
+  "COST!K97": 78400,
+  "COST!L97": 78400,
+  "COST!M97": 78400,
+  "COST!N97": 78400,
+  "COST!O97": 78400,
+  "COST!F98": 214600,
+  "COST!G98": 214600,
+  "COST!H98": 214600,
+  "COST!I98": 214600,
+  "COST!J98": 214600,
+  "COST!K98": 214600,
+  "COST!L98": 214600,
+  "COST!M98": 214600,
+  "COST!N98": 214600,
+  "COST!O98": 214600,
+  "COST!F99": 36000,
+  "COST!G99": 36000,
+  "COST!H99": 36000,
+  "COST!I99": 36000,
+  "COST!J99": 36000,
+  "COST!K99": 36000,
+  "COST!L99": 36000,
+  "COST!M99": 36000,
+  "COST!N99": 36000,
+  "COST!O99": 36000,
+  "COST!F101": 158200,
+  "COST!G101": 158200,
+  "COST!H101": 158200,
+  "COST!I101": 158200,
+  "COST!J101": 158200,
+  "COST!K101": 158200,
+  "COST!L101": 158200,
+  "COST!M101": 158200,
+  "COST!N101": 158200,
+  "COST!O101": 158200,
+  "COST!F109": [
+   "agosto de 2027",
+   {
+    "~": "agosto de 2027"
+   },
+   {
+    "~": "08/2027"
+   },
+   {
+    "~": "agosto 2027"
+   }
+  ],
+  "COST!F110": "Cuatrimestres",
+  "COST!F111": 6,
+  "COST!K118": 2365300,
+  "COST!L118": 3041100,
+  "COST!M118": 1351600,
+  "COST!L119": 614400,
+  "COST!M119": 614400,
+  "COST!L120": 621320,
+  "COST!M120": 931980,
+  "COST!M121": 482800,
+  "COST!K122": 149300,
+  "COST!L122": 149300,
+  "COST!M129": 710400,
+  "COST!M130": 158400,
+  "COST!N130": 105600,
+  "COST!N131": 184800,
+  "COST!M136": 22400,
+  "COST!N136": 33600,
+  "COST!L137": 28000,
+  "COST!L151": 193440,
+  "COST!K152": 163800,
+  "COST!M153": 37400,
+  "COST!D159": 68666.67,
+  "COST!E159": 68666.67,
+  "COST!F159": 68666.67,
+  "COST!G159": 68666.67,
+  "COST!H159": 68666.67,
+  "COST!I159": 68666.65,
+  "COST!D160": 267300,
+  "COST!E160": 218700,
+  "COST!F161": 178000,
+  "COST!G161": 178000,
+  "COST!H161": 178000,
+  "COST!I162": 118000,
+  "COST!E163": 62000,
+  "COST!L185": 1085,
+  "COST!M185": 1395,
+  "COST!N185": 620,
+  "COST!M186": 960,
+  "COST!N186": 960,
+  "COST!M187": 3920,
+  "COST!N187": 5880,
+  "COST!N188": 340,
+  "COST!L189": 0.5,
+  "COST!M189": 0.5,
+  "COST!N195": 6,
+  "COST!N196": 0.6,
+  "COST!O196": 0.4,
+  "COST!O197": 480,
+  "COST!N201": 2,
+  "COST!O201": 3,
+  "COST!M202": 1,
+  "COST!M213": 620,
+  "COST!L214": 210,
+  "COST!N215": 2,
+  "COST!P167": 240000,
+  "COST!C174": "X",
+  "COST!H174": 360000,
+  "EVAL!B9": {
+   "~": "Pasajeros"
+  },
+  "EVAL!C9": "Directo",
+  "EVAL!E9": {
+   "~": "Ahorro de tiempo de"
+  },
+  "EVAL!H9": {
+   "~": "Pasajeros por 32 minutos"
+  },
+  "EVAL!K9": {
+   "~": "Encuesta origen-destino 2026"
+  },
+  "EVAL!B10": {
+   "~": "Transportistas"
+  },
+  "EVAL!C10": "Indirecto",
+  "EVAL!E10": {
+   "~": "Ahorro en costos de"
+  },
+  "EVAL!H10": {
+   "~": "Buses por kilómetros evitados"
+  },
+  "EVAL!K10": {
+   "~": "Estudio de tránsito"
+  },
+  "EVAL!B11": {
+   "~": "Ciudad"
+  },
+  "EVAL!C11": "Externalidad positiva",
+  "EVAL!E11": {
+   "~": "Menor congestión en la"
+  },
+  "EVAL!H11": {
+   "~": "Vehículos por minutos ahorrados"
+  },
+  "EVAL!K11": {
+   "~": "Conteo vehicular de"
+  },
+  "EVAL!C19": 2684000,
+  "EVAL!D19": 2738000,
+  "EVAL!E19": 2793000,
+  "EVAL!F19": 2849000,
+  "EVAL!G19": 2906000,
+  "EVAL!H19": 2964000,
+  "EVAL!I19": 3023000,
+  "EVAL!J19": 3083000,
+  "EVAL!K19": 3145000,
+  "EVAL!L19": 3208000,
+  "EVAL!C20": 318000,
+  "EVAL!D20": 318000,
+  "EVAL!E20": 318000,
+  "EVAL!F20": 318000,
+  "EVAL!G20": 318000,
+  "EVAL!H20": 318000,
+  "EVAL!I20": 318000,
+  "EVAL!J20": 318000,
+  "EVAL!K20": 318000,
+  "EVAL!L20": 318000,
+  "EVAL!C21": 145000,
+  "EVAL!D21": 148000,
+  "EVAL!E21": 151000,
+  "EVAL!F21": 154000,
+  "EVAL!G21": 157000,
+  "EVAL!H21": 160000,
+  "EVAL!I21": 163000,
+  "EVAL!J21": 167000,
+  "EVAL!K21": 170000,
+  "EVAL!L21": 173000,
+  "EVAL!C34": "40 %",
+  "EVAL!C35": "24 %",
+  "EVAL!E35": 0.915,
+  "EVAL!C36": "9 %",
+  "EVAL!E36": 0.79,
+  "EVAL!C37": "10 %",
+  "EVAL!E37": 0.6,
+  "EVAL!C38": "13 %",
+  "EVAL!E38": 0.42,
+  "EVAL!C39": "4 %",
+  "EVAL!E39": 0.735,
+  "EVAL!C41": "18 %",
+  "EVAL!C42": "70 %",
+  "EVAL!E42": 0.915,
+  "EVAL!C43": "12 %",
+  "EVAL!E43": 0.79,
+  "EVAL!C48": "25 %",
+  "EVAL!C50": "75 %",
+  "EVAL!E50": 0.79,
+  "EVAL!C69": "46 %",
+  "EVAL!C70": "14 %",
+  "EVAL!E70": 0.915,
+  "EVAL!C71": "8 %",
+  "EVAL!E71": 0.79,
+  "EVAL!C72": "12 %",
+  "EVAL!E72": 0.6,
+  "EVAL!C73": "16 %",
+  "EVAL!E73": 0.42,
+  "EVAL!C74": "4 %",
+  "EVAL!E74": 0.735,
+  "EVAL!C92": "35 %",
+  "EVAL!E92": 0.79,
+  "EVAL!C93": "45 %",
+  "EVAL!E93": 0.6,
+  "EVAL!C94": "20 %",
+  "EVAL!E94": 0.42,
+  "EVAL!C96": "65 %",
+  "EVAL!C97": "35 %",
+  "EVAL!E97": 0.915,
+  "EVAL!C103": "90 %",
+  "EVAL!C105": "10 %",
+  "EVAL!E105": 0.79,
+  "EVAL!C110": "100 %",
+  "EVAL!C118": "40 %",
+  "EVAL!C119": "28 %",
+  "EVAL!E119": 0.915,
+  "EVAL!C120": "8 %",
+  "EVAL!E120": 0.79,
+  "EVAL!C121": "12 %",
+  "EVAL!E121": 0.6,
+  "EVAL!C122": "10 %",
+  "EVAL!E122": 0.42,
+  "EVAL!C123": "2 %",
+  "EVAL!E123": 0.735,
+  "EVAL!C130": 0,
+  "EVAL!D130": 2684000,
+  "EVAL!E130": 2738000,
+  "EVAL!F130": 2793000,
+  "EVAL!G130": 2849000,
+  "EVAL!H130": 2906000,
+  "EVAL!I130": 2964000,
+  "EVAL!J130": 3023000,
+  "EVAL!K130": 3083000,
+  "EVAL!L130": 3145000,
+  "EVAL!M130": 3208000,
+  "EVAL!C131": 0,
+  "EVAL!D131": 318000,
+  "EVAL!E131": 318000,
+  "EVAL!F131": 318000,
+  "EVAL!G131": 318000,
+  "EVAL!H131": 318000,
+  "EVAL!I131": 318000,
+  "EVAL!J131": 318000,
+  "EVAL!K131": 318000,
+  "EVAL!L131": 318000,
+  "EVAL!M131": 318000,
+  "EVAL!C132": 0,
+  "EVAL!D132": 145000,
+  "EVAL!E132": 148000,
+  "EVAL!F132": 151000,
+  "EVAL!G132": 154000,
+  "EVAL!H132": 157000,
+  "EVAL!I132": 160000,
+  "EVAL!J132": 163000,
+  "EVAL!K132": 167000,
+  "EVAL!L132": 170000,
+  "EVAL!M132": 173000,
+  "EVAL!C136": 11535639,
+  "EVAL!D136": 0,
+  "EVAL!E136": 0,
+  "EVAL!F136": 0,
+  "EVAL!G136": 0,
+  "EVAL!H136": 0,
+  "EVAL!I136": 0,
+  "EVAL!J136": 0,
+  "EVAL!K136": 0,
+  "EVAL!L136": 0,
+  "EVAL!M136": 0,
+  "EVAL!C137": 0,
+  "EVAL!D137": 0,
+  "EVAL!E137": 0,
+  "EVAL!F137": 0,
+  "EVAL!G137": 0,
+  "EVAL!H137": 78540,
+  "EVAL!I137": 0,
+  "EVAL!J137": 0,
+  "EVAL!K137": 603840,
+  "EVAL!L137": 0,
+  "EVAL!M137": 78540,
+  "EVAL!C138": 0,
+  "EVAL!D138": 520540,
+  "EVAL!E138": 520540,
+  "EVAL!F138": 520540,
+  "EVAL!G138": 520540,
+  "EVAL!H138": 520540,
+  "EVAL!I138": 520540,
+  "EVAL!J138": 520540,
+  "EVAL!K138": 520540,
+  "EVAL!L138": 520540,
+  "EVAL!M138": 520540,
+  "EVAL!C139": 0,
+  "EVAL!D139": 113730,
+  "EVAL!E139": 113730,
+  "EVAL!F139": 113730,
+  "EVAL!G139": 113730,
+  "EVAL!H139": 113730,
+  "EVAL!I139": 113730,
+  "EVAL!J139": 113730,
+  "EVAL!K139": 113730,
+  "EVAL!L139": 113730,
+  "EVAL!M139": 113730,
+  "EVAL!C140": 0,
+  "EVAL!D140": 24000,
+  "EVAL!E140": 24000,
+  "EVAL!F140": 24000,
+  "EVAL!G140": 24000,
+  "EVAL!H140": 24000,
+  "EVAL!I140": 24000,
+  "EVAL!J140": 24000,
+  "EVAL!K140": 24000,
+  "EVAL!L140": 24000,
+  "EVAL!M140": 24000,
+  "EVAL!C149": 0,
+  "EVAL!D149": 2603480,
+  "EVAL!E149": 2655860,
+  "EVAL!F149": 2709210,
+  "EVAL!G149": 2763530,
+  "EVAL!H149": 2818820,
+  "EVAL!I149": 2875080,
+  "EVAL!J149": 2932310,
+  "EVAL!K149": 2990510,
+  "EVAL!L149": 3050650,
+  "EVAL!M149": 3111760,
+  "EVAL!C150": 0,
+  "EVAL!D150": 308460,
+  "EVAL!E150": 308460,
+  "EVAL!F150": 308460,
+  "EVAL!G150": 308460,
+  "EVAL!H150": 308460,
+  "EVAL!I150": 308460,
+  "EVAL!J150": 308460,
+  "EVAL!K150": 308460,
+  "EVAL!L150": 308460,
+  "EVAL!M150": 308460,
+  "EVAL!C151": 0,
+  "EVAL!D151": 140650,
+  "EVAL!E151": 143560,
+  "EVAL!F151": 146470,
+  "EVAL!G151": 149380,
+  "EVAL!H151": 152290,
+  "EVAL!I151": 155200,
+  "EVAL!J151": 158110,
+  "EVAL!K151": 161990,
+  "EVAL!L151": 164900,
+  "EVAL!M151": 167810,
+  "EVAL!C155": 13496698,
+  "EVAL!D155": 0,
+  "EVAL!E155": 0,
+  "EVAL!F155": 0,
+  "EVAL!G155": 0,
+  "EVAL!H155": 0,
+  "EVAL!I155": 0,
+  "EVAL!J155": 0,
+  "EVAL!K155": 0,
+  "EVAL!L155": 0,
+  "EVAL!M155": 0,
+  "EVAL!C156": 0,
+  "EVAL!D156": 0,
+  "EVAL!E156": 0,
+  "EVAL!F156": 0,
+  "EVAL!G156": 0,
+  "EVAL!H156": 78540,
+  "EVAL!I156": 0,
+  "EVAL!J156": 0,
+  "EVAL!K156": 603840,
+  "EVAL!L156": 0,
+  "EVAL!M156": 78540,
+  "EVAL!C157": 0,
+  "EVAL!D157": 609032,
+  "EVAL!E157": 609032,
+  "EVAL!F157": 609032,
+  "EVAL!G157": 609032,
+  "EVAL!H157": 609032,
+  "EVAL!I157": 609032,
+  "EVAL!J157": 609032,
+  "EVAL!K157": 609032,
+  "EVAL!L157": 609032,
+  "EVAL!M157": 609032,
+  "EVAL!C158": 0,
+  "EVAL!D158": 133064,
+  "EVAL!E158": 133064,
+  "EVAL!F158": 133064,
+  "EVAL!G158": 133064,
+  "EVAL!H158": 133064,
+  "EVAL!I158": 133064,
+  "EVAL!J158": 133064,
+  "EVAL!K158": 133064,
+  "EVAL!L158": 133064,
+  "EVAL!M158": 133064,
+  "EVAL!C159": 0,
+  "EVAL!D159": 24000,
+  "EVAL!E159": 24000,
+  "EVAL!F159": 24000,
+  "EVAL!G159": 24000,
+  "EVAL!H159": 24000,
+  "EVAL!I159": 24000,
+  "EVAL!J159": 24000,
+  "EVAL!K159": 24000,
+  "EVAL!L159": 24000,
+  "EVAL!M159": 24000,
+  "EVAL!F187": 6295647.49,
+  "EVAL!F188": "18.69 %",
+  "EVAL!F189": 938237.13,
+  "EVAL!G187": 2931135.26,
+  "EVAL!G188": "12.49 %",
+  "EVAL!G189": 436825.59,
+  "EVAL!B199": {
+   "~": "variables críticas son el"
+  },
+  "EVAL!D206": 11017383.11,
+  "EVAL!E206": 15109571.23,
+  "EVAL!F206": 20020196.97,
+  "EVAL!G206": 23293947.46,
+  "EVAL!H206": 26567697.96,
+  "EVAL!I206": 31478323.7,
+  "EVAL!J206": 35570511.81,
+  "EVAL!D207": 5351283.12,
+  "EVAL!E207": 9443471.24,
+  "EVAL!F207": 14354096.98,
+  "EVAL!G207": 17627847.47,
+  "EVAL!H207": 20901597.97,
+  "EVAL!I207": 25812223.71,
+  "EVAL!J207": 29904411.82,
+  "EVAL!D208": -1448036.86,
+  "EVAL!E208": 2644151.25,
+  "EVAL!F208": 7554776.99,
+  "EVAL!G208": 10828527.49,
+  "EVAL!H208": 14102277.98,
+  "EVAL!I208": 19012903.72,
+  "EVAL!J208": 23105091.84,
+  "EVAL!D209": -5980916.86,
+  "EVAL!E209": -1888728.74,
+  "EVAL!F209": 3021897.0,
+  "EVAL!G209": 6295647.49,
+  "EVAL!H209": 9569397.99,
+  "EVAL!I209": 14480023.73,
+  "EVAL!J209": 18572211.84,
+  "EVAL!D210": -10513796.85,
+  "EVAL!E210": -6421608.73,
+  "EVAL!F210": -1510982.99,
+  "EVAL!G210": 1762767.5,
+  "EVAL!H210": 5036518.0,
+  "EVAL!I210": 9947143.73,
+  "EVAL!J210": 14039331.85,
+  "EVAL!D211": -17313116.84,
+  "EVAL!E211": -13220928.72,
+  "EVAL!F211": -8310302.98,
+  "EVAL!G211": -5036552.49,
+  "EVAL!H211": -1762801.99,
+  "EVAL!I211": 3147823.75,
+  "EVAL!J211": 7240011.86,
+  "EVAL!D212": -22979216.83,
+  "EVAL!E212": -18887028.71,
+  "EVAL!F212": -13976402.97,
+  "EVAL!G212": -10702652.48,
+  "EVAL!H212": -7428901.98,
+  "EVAL!I212": -2518276.24,
+  "EVAL!J212": 1573911.87,
+  "SOST!K3": "No",
+  "SOST!K29": "Sí",
+  "SOST!E36": 0,
+  "SOST!F36": 835591,
+  "SOST!G36": 852303,
+  "SOST!H36": 869349,
+  "SOST!I36": 886736,
+  "SOST!J36": 904470,
+  "SOST!K36": 922560,
+  "SOST!L36": 941011,
+  "SOST!M36": 959831,
+  "SOST!N36": 979028,
+  "SOST!O36": 998608,
+  "SOST!E37": 0,
+  "SOST!F37": 264,
+  "SOST!G37": 264,
+  "SOST!H37": 264,
+  "SOST!I37": 264,
+  "SOST!J37": 264,
+  "SOST!K37": 264,
+  "SOST!L37": 264,
+  "SOST!M37": 264,
+  "SOST!N37": 264,
+  "SOST!O37": 264,
+  "SOST!B47": {
+   "~": "Según 384 encuestas, el 78"
+  },
+  "SOST!D49": {
+   "~": "Encuesta de disposición"
+  },
+  "SOST!E55": 0,
+  "SOST!F55": 1340500,
+  "SOST!G55": 1363100,
+  "SOST!H55": 1386100,
+  "SOST!I55": 1409600,
+  "SOST!J55": 1433500,
+  "SOST!K55": 1457900,
+  "SOST!L55": 1482800,
+  "SOST!M55": 1508200,
+  "SOST!N55": 1534100,
+  "SOST!O55": 1560600,
+  "SOST!E56": 12750000,
+  "SOST!F56": 0,
+  "SOST!G56": 0,
+  "SOST!H56": 0,
+  "SOST!I56": 0,
+  "SOST!J56": 92400,
+  "SOST!K56": 0,
+  "SOST!L56": 0,
+  "SOST!M56": 710400,
+  "SOST!N56": 0,
+  "SOST!O56": 92400,
+  "SOST!D60": "11 %",
+  "SOST!G67": {
+   "~": "Gerencia de Transportes y Tránsito"
+  },
+  "SOST!K67": {
+   "~": "ROF municipal, artículo"
+  },
+  "SOST!G68": {
+   "~": "tasa de embarque y"
+  },
+  "SOST!K68": {
+   "~": "Estudio económico financiero"
+  },
+  "SOST!G69": {
+   "~": "Ordenanza que obliga a operar"
+  },
+  "SOST!K69": {
+   "~": "Ordenanza 118-2026-MPHZ"
+  },
+  "SOST!G70": {
+   "~": "administración actual opera el"
+  },
+  "SOST!K70": {
+   "~": "Memoria de gestión"
+  },
+  "SOST!B78": {
+   "~": "Mercado"
+  },
+  "SOST!E78": {
+   "~": "Empresas que siguen usando"
+  },
+  "SOST!H78": "Media",
+  "SOST!J78": "Mayor",
+  "SOST!L78": {
+   "~": "Ordenanza y fiscalización con"
+  },
+  "SOST!B79": {
+   "~": "Contexto de"
+  },
+  "SOST!E79": {
+   "~": "Aluvión por desborde de"
+  },
+  "SOST!H79": "Baja",
+  "SOST!J79": "Mayor",
+  "SOST!L79": {
+   "~": "Sistema de alerta temprana"
+  },
+  "SOST!B80": {
+   "~": "Operacional"
+  },
+  "SOST!E80": {
+   "~": "Falla del equipo de"
+  },
+  "SOST!H80": "Media",
+  "SOST!J80": "Bajo",
+  "SOST!L80": {
+   "~": "Contrato de soporte por"
+  },
+  "SOST!B81": {
+   "~": "Institucional"
+  },
+  "SOST!E81": {
+   "~": "Cambio de autoridades durante"
+  },
+  "SOST!H81": "Alta",
+  "SOST!J81": "Moderado",
+  "SOST!L81": {
+   "~": "Convenio y presupuesto multianual"
+  },
+  "SOST!B82": {
+   "~": "Financiero"
+  },
+  "SOST!E82": {
+   "~": "Tasa de embarque menor"
+  },
+  "SOST!H82": "Baja",
+  "SOST!J82": "Moderado",
+  "SOST!L82": {
+   "~": "Reajuste anual por ordenanza"
+  },
+  "GEST!F4": 2,
+  "GEST!G4": 1,
+  "GEST!F11": "02/08/2027",
+  "GEST!G11": "06/08/2027",
+  "GEST!H11": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F12": "13/08/2027",
+  "GEST!G12": "13/08/2027",
+  "GEST!H12": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F13": "24/08/2027",
+  "GEST!G13": "24/08/2027",
+  "GEST!H13": {
+   "~": "Comité de selección"
+  },
+  "GEST!F14": "06/09/2027",
+  "GEST!G14": "06/09/2027",
+  "GEST!H14": {
+   "~": "Gerencia de Desarrollo"
+  },
+  "GEST!F15": "08/09/2027",
+  "GEST!G15": "25/02/2028",
+  "GEST!H15": {
+   "~": "Consultor contratado"
+  },
+  "GEST!F18": "28/02/2028",
+  "GEST!G18": "03/03/2028",
+  "GEST!H18": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F19": "10/03/2028",
+  "GEST!G19": "10/03/2028",
+  "GEST!H19": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F20": "21/03/2028",
+  "GEST!G20": "21/03/2028",
+  "GEST!H20": {
+   "~": "Comité de selección"
+  },
+  "GEST!F21": "31/03/2028",
+  "GEST!G21": "31/03/2028",
+  "GEST!H21": {
+   "~": "Gerencia de Desarrollo"
+  },
+  "GEST!G22": "31/05/2029",
+  "GEST!H22": {
+   "~": "Supervisor externo"
+  },
+  "GEST!F25": "28/02/2028",
+  "GEST!G25": "07/03/2028",
+  "GEST!H25": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F26": "14/03/2028",
+  "GEST!G26": "14/03/2028",
+  "GEST!H26": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!F27": "24/03/2028",
+  "GEST!G27": "24/03/2028",
+  "GEST!H27": {
+   "~": "Comité de selección"
+  },
+  "GEST!F28": "31/03/2028",
+  "GEST!G28": "31/03/2028",
+  "GEST!H28": {
+   "~": "Gerencia de Desarrollo"
+  },
+  "GEST!B30": {
+   "~": "Muro, drenaje y redes"
+  },
+  "GEST!F30": "03/04/2028",
+  "GEST!G30": "31/08/2028",
+  "GEST!H30": {
+   "~": "Contratista de la"
+  },
+  "GEST!B31": {
+   "~": "Edificio de pasajeros y"
+  },
+  "GEST!F31": "02/05/2028",
+  "GEST!G31": "30/03/2029",
+  "GEST!H31": {
+   "~": "Contratista de la"
+  },
+  "GEST!B32": {
+   "~": "Patio de maniobras y"
+  },
+  "GEST!F32": "04/09/2028",
+  "GEST!G32": "27/04/2029",
+  "GEST!H32": {
+   "~": "Contratista de la"
+  },
+  "GEST!B33": {
+   "~": "Equipamiento y sistema de"
+  },
+  "GEST!F33": "08/01/2029",
+  "GEST!G33": "15/06/2029",
+  "GEST!H33": {
+   "~": "Subgerencia de Abastecimiento"
+  },
+  "GEST!B34": {
+   "~": "Capacitación y reglamento"
+  },
+  "GEST!F34": "02/10/2028",
+  "GEST!G34": "29/06/2029",
+  "GEST!H34": {
+   "~": "Gerencia de Transportes"
+  },
+  "GEST!F40": "02/07/2029",
+  "GEST!G40": "13/07/2029",
+  "GEST!H40": {
+   "~": "Comité de recepción"
+  },
+  "GEST!F41": "16/07/2029",
+  "GEST!G41": "17/08/2029",
+  "GEST!H41": {
+   "~": "Subgerencia de Liquidaciones"
+  },
+  "GEST!F42": "20/08/2029",
+  "GEST!G42": "31/08/2029",
+  "GEST!H42": {
+   "~": "Gerencia Municipal"
+  },
+  "GEST!G49": "X",
+  "GEST!G81": "X",
+  "GEST!G84": "X",
+  "GEST!B74": {
+   "~": "Gerencia de"
+  },
+  "GEST!G60": "X",
+  "GEST!H60": {
+   "~": "Partida registral 02198814 a"
+  },
+  "GEST!G61": "X",
+  "GEST!H61": {
+   "~": "Factibilidad 061-2026 de EPS"
+  },
+  "GEST!G62": "X",
+  "GEST!H62": {
+   "~": "Certificado 204-2026, zona de"
+  },
+  "GEST!G63": "X",
+  "GEST!H63": {
+   "~": "Certificación ambiental por obtener"
+  },
+  "GEST!G64": "X",
+  "GEST!H64": {
+   "~": "Autorización de acceso a"
+  },
+  "GEST!G69": "X",
+  "GEST!H69": {
+   "~": "Habilitación técnica del Ministerio"
+  },
+  "GEST!G70": "X",
+  "GEST!H70": {
+   "~": "Aprobación de la tasa"
+  },
+  "AMBI!B8": {
+   "~": "Polvo y ruido"
+  },
+  "AMBI!F8": {
+   "~": "Riego y silenciadores"
+  },
+  "AMBI!I8": 28400,
+  "AMBI!B9": {
+   "~": "Desvío del tránsito"
+  },
+  "AMBI!F9": {
+   "~": "Plan de desvíos con"
+  },
+  "AMBI!I9": 41600,
+  "AMBI!B10": {
+   "~": "Material excedente"
+  },
+  "AMBI!F10": {
+   "~": "Depósito autorizado de Taricá"
+  },
+  "AMBI!I10": 63200,
+  "AMBI!B14": {
+   "~": "Aceites y grasas"
+  },
+  "AMBI!F14": {
+   "~": "Separador de grasas y"
+  },
+  "AMBI!I14": 9800,
+  "AMBI!B15": {
+   "~": "Ruido de buses"
+  },
+  "AMBI!F15": {
+   "~": "Muro acústico vegetal y"
+  },
+  "MARC!E7": {
+   "~": "tiempo total baja"
+  },
+  "MARC!H7": {
+   "~": "Encuesta origen-destino"
+  },
+  "MARC!K7": {
+   "~": "carretera se mantiene"
+  },
+  "MARC!E8": {
+   "~": "permanencia baja de"
+  },
+  "MARC!H8": {
+   "~": "Registro del sistema de"
+  },
+  "MARC!K8": {
+   "~": "empresas trasladan sus"
+  },
+  "MARC!E9": {
+   "~": "24 andenes y 3"
+  },
+  "MARC!H9": {
+   "~": "Acta de recepción"
+  },
+  "MARC!K9": {
+   "~": "Provías autoriza los accesos"
+  },
+  "MARC!E10": {
+   "~": "Seis equipos y un"
+  },
+  "MARC!H10": {
+   "~": "Actas de conformidad"
+  },
+  "MARC!K10": {
+   "~": "No hay demora de"
+  },
+  "MARC!E11": {
+   "~": "19 trabajadores capacitados"
+  },
+  "MARC!H11": {
+   "~": "Constancias de los cursos"
+  },
+  "MARC!K11": {
+   "~": "personal permanece en"
+  },
+  "MARC!E14": {
+   "~": "S/ 6 758 000"
+  },
+  "MARC!H14": {
+   "~": "Valorizaciones de obra"
+  },
+  "MARC!K14": {
+   "~": "clima permite trabajar"
+  },
+  "MARC!E15": {
+   "~": "9 800 m2 por"
+  },
+  "MARC!H15": {
+   "~": "Ensayos de resistencia"
+  },
+  "MARC!K15": {
+   "~": "planta de Taricá"
+  },
+  "CONC!B6": {
+   "~": "mayor valor actual neto social"
+  }
+ },
+ "conflictos": {
+  "GEST!F22": [
+   "03/04/2028",
+   "02/05/2028"
+  ]
+ },
+ "vacias": [
+  "B47",
+  "M47",
+  "Q47",
+  "U47",
+  "Y47",
+  "B48",
+  "M48",
+  "Q48",
+  "U48",
+  "Y48",
+  "AREA!C15",
+  "AREA!G15",
+  "AREA!K15",
+  "AREA!O15",
+  "AREA!S15",
+  "AREA!C16",
+  "AREA!G16",
+  "AREA!K16",
+  "AREA!O16",
+  "AREA!S16",
+  "AREA!C28",
+  "AREA!G28",
+  "AREA!K28",
+  "AREA!O28",
+  "AREA!S28",
+  "AREA!C29",
+  "AREA!G29",
+  "AREA!K29",
+  "AREA!O29",
+  "AREA!S29",
+  "AREA!B53",
+  "AREA!E53",
+  "AREA!H53",
+  "AREA!K53",
+  "AREA!B68",
+  "AREA!H68",
+  "AREA!B69",
+  "AREA!H69",
+  "AREA!P68",
+  "AREA!V68",
+  "AREA!P69",
+  "AREA!V69",
+  "AREA!I81",
+  "AREA!S81",
+  "AREA!I82",
+  "AREA!S82",
+  "AREA!I83",
+  "AREA!S83",
+  "AREA!I85",
+  "AREA!S85",
+  "UP!C15",
+  "UP!F15",
+  "UP!I15",
+  "UP!L15",
+  "UP!O15",
+  "UP!C16",
+  "UP!F16",
+  "UP!I16",
+  "UP!L16",
+  "UP!O16",
+  "UP!C30",
+  "UP!G30",
+  "UP!K30",
+  "UP!I37",
+  "UP!I38",
+  "UP!I47",
+  "UP!I48",
+  "UP!I66",
+  "UP!E39",
+  "UP!E49",
+  "UP!E61",
+  "UP!J84",
+  "UP!D90",
+  "UP!E90",
+  "UP!D91",
+  "UP!F91",
+  "UP!B92",
+  "UP!K92",
+  "UP!B93",
+  "UP!K93",
+  "UP!B106",
+  "UP!D106",
+  "UP!F106",
+  "UP!G106",
+  "UP!H106",
+  "UP!I106",
+  "UP!J106",
+  "UP!B107",
+  "UP!D107",
+  "UP!F107",
+  "UP!G107",
+  "UP!H107",
+  "UP!I107",
+  "UP!J107",
+  "UP!G117",
+  "UP!I117",
+  "UP!G118",
+  "UP!I118",
+  "UP!G122",
+  "UP!H122",
+  "UP!J139",
+  "UP!K139",
+  "UP!L139",
+  "UP!J140",
+  "UP!K140",
+  "UP!M140",
+  "UP!J141",
+  "UP!L141",
+  "UP!M141",
+  "UP!J142",
+  "UP!L142",
+  "UP!M142",
+  "UP!J143",
+  "UP!L143",
+  "UP!M143",
+  "UP!J144",
+  "UP!K144",
+  "UP!M144",
+  "UP!N152",
+  "UP!Q152",
+  "UP!N153",
+  "UP!Q153",
+  "INVO!G15",
+  "INVO!I15",
+  "INVO!G16",
+  "INVO!I16",
+  "INVO!G18",
+  "INVO!I18",
+  "INVO!B42",
+  "INVO!E42",
+  "INVO!B43",
+  "INVO!E43",
+  "PROB!J16",
+  "PROB!J19",
+  "PROB!B20",
+  "PROB!F20",
+  "PROB!J20",
+  "PROB!B23",
+  "PROB!F23",
+  "PROB!J23",
+  "PROB!J31",
+  "PROB!N31",
+  "PROB!J33",
+  "PROB!N33",
+  "PROB!J34",
+  "PROB!N34",
+  "PROB!B35",
+  "PROB!F35",
+  "PROB!J35",
+  "PROB!N35",
+  "PROB!G56",
+  "PROB!G57",
+  "PROB!G64",
+  "PROB!G65",
+  "PROB!G70",
+  "PROB!G71",
+  "PROB!C72",
+  "PROB!G72",
+  "PROB!C76",
+  "PROB!G76",
+  "PROB!B90",
+  "PROB!F90",
+  "PROB!F99",
+  "PROB!F100",
+  "PROB!J100",
+  "PROB!J101",
+  "PROB!N100",
+  "PROB!N101",
+  "PROB!F104",
+  "PROB!F105",
+  "PROB!J105",
+  "PROB!J106",
+  "PROB!N105",
+  "PROB!N106",
+  "PROB!B108",
+  "PROB!F108",
+  "HORI!L8",
+  "HORI!L15",
+  "HORI!L16",
+  "HORI!L17",
+  "HORI!L19",
+  "BREC!D15",
+  "BREC!E15",
+  "BREC!B26",
+  "BREC!E26",
+  "BREC!H26",
+  "BREC!B27",
+  "BREC!E27",
+  "BREC!H27",
+  "BREC!B40",
+  "BREC!C40",
+  "BREC!E40",
+  "BREC!F40",
+  "BREC!G40",
+  "BREC!H40",
+  "BREC!I40",
+  "BREC!J40",
+  "BREC!K40",
+  "BREC!L40",
+  "BREC!M40",
+  "BREC!N40",
+  "BREC!O40",
+  "BREC!B41",
+  "BREC!C41",
+  "BREC!E41",
+  "BREC!F41",
+  "BREC!G41",
+  "BREC!H41",
+  "BREC!I41",
+  "BREC!J41",
+  "BREC!K41",
+  "BREC!L41",
+  "BREC!M41",
+  "BREC!N41",
+  "BREC!O41",
+  "BREC!E53",
+  "BREC!G53",
+  "BREC!L53",
+  "BREC!E59",
+  "BREC!G59",
+  "BREC!L59",
+  "BREC!B65",
+  "BREC!E65",
+  "BREC!B73",
+  "BREC!E73",
+  "BREC!B93",
+  "BREC!C93",
+  "BREC!E93",
+  "BREC!F93",
+  "BREC!G93",
+  "BREC!H93",
+  "BREC!I93",
+  "BREC!J93",
+  "BREC!K93",
+  "BREC!L93",
+  "BREC!M93",
+  "BREC!N93",
+  "BREC!O93",
+  "BREC!B94",
+  "BREC!C94",
+  "BREC!E94",
+  "BREC!F94",
+  "BREC!G94",
+  "BREC!H94",
+  "BREC!I94",
+  "BREC!J94",
+  "BREC!K94",
+  "BREC!L94",
+  "BREC!M94",
+  "BREC!N94",
+  "BREC!O94",
+  "BREC!B104",
+  "BREC!C104",
+  "BREC!E104",
+  "BREC!F104",
+  "BREC!G104",
+  "BREC!H104",
+  "BREC!I104",
+  "BREC!J104",
+  "BREC!K104",
+  "BREC!L104",
+  "BREC!M104",
+  "BREC!N104",
+  "BREC!O104",
+  "BREC!B105",
+  "BREC!C105",
+  "BREC!E105",
+  "BREC!F105",
+  "BREC!G105",
+  "BREC!H105",
+  "BREC!I105",
+  "BREC!J105",
+  "BREC!K105",
+  "BREC!L105",
+  "BREC!M105",
+  "BREC!N105",
+  "BREC!O105",
+  "TECN!C17",
+  "TECN!F17",
+  "TECN!G17",
+  "TECN!H17",
+  "TECN!C33",
+  "TECN!F33",
+  "TECN!H33",
+  "TECN!J47",
+  "TECN!K47",
+  "TECN!K62",
+  "TECN!J63",
+  "TECN!K63",
+  "TECN!G84",
+  "TECN!L84",
+  "TECN!J88",
+  "TECN!K88",
+  "TECN!G89",
+  "TECN!L89",
+  "TECN!E48",
+  "TECN!G48",
+  "TECN!E64",
+  "TECN!G64",
+  "TECN!E85",
+  "TECN!G85",
+  "TECN!E90",
+  "TECN!G90",
+  "TECN!D126",
+  "TECN!F126",
+  "TECN!H126",
+  "TECN!J126",
+  "TECN!L126",
+  "TECN!N126",
+  "TECN!D129",
+  "TECN!F129",
+  "TECN!H129",
+  "TECN!J129",
+  "TECN!L129",
+  "TECN!N129",
+  "TECN!B131",
+  "TECN!D131",
+  "COST!K15",
+  "COST!L15",
+  "COST!K22",
+  "COST!L22",
+  "COST!K23",
+  "COST!L23",
+  "COST!K24",
+  "COST!L24",
+  "COST!K29",
+  "COST!L29",
+  "COST!K30",
+  "COST!L30",
+  "COST!K46",
+  "COST!L46",
+  "COST!B16",
+  "COST!N16",
+  "COST!B17",
+  "COST!N17",
+  "COST!B25",
+  "COST!N25",
+  "COST!B26",
+  "COST!N26",
+  "COST!B31",
+  "COST!N31",
+  "COST!B32",
+  "COST!N32",
+  "COST!B34",
+  "COST!N34",
+  "COST!B35",
+  "COST!N35",
+  "COST!B33",
+  "COST!B39",
+  "COST!N39",
+  "COST!B40",
+  "COST!N40",
+  "COST!B38",
+  "COST!B47",
+  "COST!N47",
+  "COST!F73",
+  "COST!G73",
+  "COST!H73",
+  "COST!I73",
+  "COST!J73",
+  "COST!K73",
+  "COST!L73",
+  "COST!N73",
+  "COST!O73",
+  "COST!F74",
+  "COST!G74",
+  "COST!H74",
+  "COST!I74",
+  "COST!K74",
+  "COST!L74",
+  "COST!M74",
+  "COST!N74",
+  "COST!B75",
+  "COST!D75",
+  "COST!B76",
+  "COST!D76",
+  "COST!F92",
+  "COST!G92",
+  "COST!I118",
+  "COST!J118",
+  "COST!N118",
+  "COST!I119",
+  "COST!J119",
+  "COST!K119",
+  "COST!N119",
+  "COST!I120",
+  "COST!J120",
+  "COST!K120",
+  "COST!N120",
+  "COST!I121",
+  "COST!J121",
+  "COST!K121",
+  "COST!L121",
+  "COST!N121",
+  "COST!I122",
+  "COST!J122",
+  "COST!M122",
+  "COST!N122",
+  "COST!I129",
+  "COST!J129",
+  "COST!K129",
+  "COST!L129",
+  "COST!N129",
+  "COST!I130",
+  "COST!J130",
+  "COST!K130",
+  "COST!L130",
+  "COST!I131",
+  "COST!J131",
+  "COST!K131",
+  "COST!L131",
+  "COST!M131",
+  "COST!I136",
+  "COST!J136",
+  "COST!K136",
+  "COST!L136",
+  "COST!I137",
+  "COST!J137",
+  "COST!K137",
+  "COST!M137",
+  "COST!N137",
+  "COST!I151",
+  "COST!J151",
+  "COST!K151",
+  "COST!M151",
+  "COST!N151",
+  "COST!I152",
+  "COST!J152",
+  "COST!L152",
+  "COST!M152",
+  "COST!N152",
+  "COST!I153",
+  "COST!J153",
+  "COST!K153",
+  "COST!L153",
+  "COST!N153",
+  "COST!F160",
+  "COST!G160",
+  "COST!H160",
+  "COST!I160",
+  "COST!D161",
+  "COST!E161",
+  "COST!I161",
+  "COST!D162",
+  "COST!E162",
+  "COST!F162",
+  "COST!G162",
+  "COST!H162",
+  "COST!D163",
+  "COST!F163",
+  "COST!G163",
+  "COST!H163",
+  "COST!I163",
+  "COST!J185",
+  "COST!K185",
+  "COST!O185",
+  "COST!J186",
+  "COST!K186",
+  "COST!L186",
+  "COST!O186",
+  "COST!J187",
+  "COST!K187",
+  "COST!L187",
+  "COST!O187",
+  "COST!J188",
+  "COST!K188",
+  "COST!L188",
+  "COST!M188",
+  "COST!O188",
+  "COST!J189",
+  "COST!K189",
+  "COST!N189",
+  "COST!O189",
+  "COST!J195",
+  "COST!K195",
+  "COST!L195",
+  "COST!M195",
+  "COST!O195",
+  "COST!J196",
+  "COST!K196",
+  "COST!L196",
+  "COST!M196",
+  "COST!J197",
+  "COST!K197",
+  "COST!L197",
+  "COST!M197",
+  "COST!N197",
+  "COST!J201",
+  "COST!K201",
+  "COST!L201",
+  "COST!M201",
+  "COST!J202",
+  "COST!K202",
+  "COST!L202",
+  "COST!N202",
+  "COST!O202",
+  "COST!J213",
+  "COST!K213",
+  "COST!L213",
+  "COST!N213",
+  "COST!O213",
+  "COST!J214",
+  "COST!K214",
+  "COST!M214",
+  "COST!N214",
+  "COST!O214",
+  "COST!J215",
+  "COST!K215",
+  "COST!L215",
+  "COST!M215",
+  "COST!O215",
+  "COST!C176",
+  "EVAL!B12",
+  "EVAL!C12",
+  "EVAL!E12",
+  "EVAL!H12",
+  "EVAL!K12",
+  "EVAL!B13",
+  "EVAL!C13",
+  "EVAL!E13",
+  "EVAL!H13",
+  "EVAL!K13",
+  "EVAL!C22",
+  "EVAL!D22",
+  "EVAL!E22",
+  "EVAL!C56",
+  "EVAL!E56",
+  "EVAL!C63",
+  "EVAL!E63",
+  "EVAL!C168",
+  "EVAL!D168",
+  "EVAL!C174",
+  "EVAL!D174",
+  "EVAL!F190",
+  "EVAL!F191",
+  "EVAL!F192",
+  "EVAL!F193",
+  "EVAL!G190",
+  "EVAL!G191",
+  "EVAL!G192",
+  "EVAL!G193",
+  "EVAL!H187",
+  "EVAL!H190",
+  "SOST!B11",
+  "SOST!E11",
+  "SOST!E20",
+  "SOST!F20",
+  "SOST!B83",
+  "SOST!E83",
+  "SOST!H83",
+  "SOST!J83",
+  "SOST!L83",
+  "SOST!B84",
+  "SOST!E84",
+  "SOST!H84",
+  "SOST!J84",
+  "SOST!L84",
+  "GEST!B35",
+  "GEST!F35",
+  "GEST!G35",
+  "GEST!H35",
+  "GEST!B36",
+  "GEST!F36",
+  "GEST!G36",
+  "GEST!H36",
+  "GEST!G48",
+  "GEST!G50",
+  "GEST!G51",
+  "GEST!G52",
+  "GEST!G80",
+  "GEST!G82",
+  "GEST!G83",
+  "GEST!G66",
+  "GEST!H66",
+  "GEST!G67",
+  "GEST!H67",
+  "GEST!G68",
+  "GEST!H68",
+  "AMBI!B11",
+  "AMBI!F11",
+  "AMBI!I11",
+  "AMBI!B12",
+  "AMBI!F12",
+  "AMBI!I12",
+  "AMBI!B16",
+  "AMBI!F16",
+  "AMBI!I16",
+  "AMBI!B17",
+  "AMBI!F17",
+  "AMBI!I17",
+  "AMBI!I15",
+  "MARC!E12",
+  "MARC!H12",
+  "MARC!K12",
+  "MARC!E16",
+  "MARC!H16",
+  "MARC!K16"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-directo": 11959340.0,
+  "otros-costos": 1612000,
+  "costo-total": 13571340.0
+ },
+ "final": {
+  "HORI!H11": 10,
+  "HORI!H22": 12.0,
+  "HORI!J11": 10,
+  "HORI!J22": 12.33,
+  "COST!M49": 11959340.0,
+  "COST!E66": 13571340.0,
+  "COST!F102": 612400,
+  "COST!F103": 133800,
+  "COST!P165": 13571340.0,
+  "COST!H176": 13211340.0,
+  "EVAL!C141": 11535639,
+  "EVAL!D141": 658270,
+  "EVAL!D142": 2488730,
+  "EVAL!C160": 13496698,
+  "EVAL!D160": 766096,
+  "EVAL!D161": 2286494,
+  "SOST!D61": -10472853.8
+ },
+ "hojas": {
+  "(principal)": "DATOS GENERALES",
+  "AREA": "AREA DE ESTUDIO",
+  "UP": "UNIDAD PRODUCTORA",
+  "INVO": "INVOLUCRADOS",
+  "PROB": "PROBLEMA-OBJETIVO",
+  "HORI": "HORIZONTE DE EVALUACIÓN",
+  "BREC": "BRECHA DE SERVICIO",
+  "TECN": "ANALISIS TÉCNICO",
+  "COST": "COSTO TOTAL",
+  "EVAL": "EVALUACION SOCIAL",
+  "SOST": "SOSTENIBILIDAD",
+  "GEST": "GESTIÓN",
+  "AMBI": "IMPACTO AMBIENTAL",
+  "MARC": "MARCO LOGICO",
+  "CONC": "CONCLUSIONES",
+  "FIRM": "FIRMAS",
+  "ANEX": "ANEXOS",
+  "PROT": "Protocolo final"
+ }
+}

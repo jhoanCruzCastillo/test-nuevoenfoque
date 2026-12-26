@@ -17,10 +17,10 @@ import { VERSION_ESQUEMA } from './esquema.mjs';
 import { separarGemelos, sinMarcasDeMas } from './gemelos.mjs';
 import { cadaUnoEnSuLugar } from './lugares.mjs';
 import { alinearNumeradas, seguirNombres } from './numeradas.mjs';
-import { accionesEnSuGrupo, cronogramaPorNombre, sinDeducidos, filasConCifras, ubigeosPorNombre } from './porCuadro.mjs';
+import { accionesEnSuGrupo, activosEnSuProceso, cronogramaPorNombre, sinDeducidos, enDosCeldas, filasConCifras, montosEnSuPeriodo, sinSuNombre, ubigeosPorNombre } from './porCuadro.mjs';
 import { filasPorNombre } from './porNombre.mjs';
 import { alternativaDe, alternativaDeLinea, dicenIgualParaLasDos, dicenUnaSola, gemeloDeAlternativa, mismaLineaEnDosAlternativas, retoqueDeLaAlternativa1, sinAlternativaNegada } from './alternativas.mjs';
-import { completarPorRotulo, completarRenglones, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
+import { completarPorRotulo, completarRenglones, erratasDeMas, erratasSinUbicar, listasDesdeArriba } from './renglones.mjs';
 import { aNumero, cantidadEnLetras, cantidadEnUnidad, ceroPorRaya, citaNombraCodigo, clave, codigoSinCita, comoEnDocumento, esRotulo, textoTrasRotulo, iguales, negativoPorAusencia, notaDudosa, sinDato, sinSiglas, socialSinRespaldo, validar } from './valores.mjs';
 
 // `corrige`: el archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda).
@@ -1101,7 +1101,8 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     if (!r?.corrige) continue;
     const ajenos = [...leidos].filter(([otro, x]) => otro !== id && !x.r?.corrige).flatMap(([, x]) => x.r?.datos ?? []);
     const mas = erratasSinUbicar(esquema, texto, r.datos, ajenos);
-    if (mas.length) con(id, [...(r.datos ?? []), ...mas]);
+    const sobran = erratasDeMas(r.datos, ajenos);
+    if (mas.length || sobran.size) con(id, [...(r.datos ?? []).filter((d) => !sobran.has(d)), ...mas]);
   }
   // El mismo elemento («Emisor») va en la misma fila de una tabla numerada («Activo 1», «Activo 2»…) en todos los archivos.
   // Después, los cronogramas sin nombres siguen las filas de su cuadro con nombres, y los cuadros cuyos nombres están
@@ -1109,7 +1110,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   // nombra los componentes van a su componente y los cronogramas se leen por el nombre de la acción (porCuadro.mjs).
   const nombreDe = (id) => adjuntos.find((a) => a.id === id)?.nombre ?? 'otro archivo';
   const conTexto = (f) => (e, datos, escrito) => f(e, datos, new Map([...leidos].map(([k, x]) => [k, x.texto])), escrito);
-  for (const ordenar of [conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, filasConCifras, conTexto(cronogramaPorNombre), ubigeosPorNombre]) {
+  for (const ordenar of [conTexto(sinDeducidos), alinearNumeradas, seguirNombres, accionesEnSuGrupo, filasPorNombre, conTexto(activosEnSuProceso), filasConCifras, sinSuNombre, conTexto(montosEnSuPeriodo), enDosCeldas, conTexto(cronogramaPorNombre), ubigeosPorNombre]) {
     const cambios = ordenar(esquema, new Map([...leidos].map(([k, { r }]) => [k, r?.datos ?? []])), actuales);
     for (const [id, datos] of cambios) leidos.set(id, { ...leidos.get(id), r: { ...leidos.get(id).r, datos } });
     for (const x of cambios.avisos ?? [])

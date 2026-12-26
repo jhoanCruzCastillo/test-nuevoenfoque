@@ -18,7 +18,7 @@ import { alinearNumeradas, seguirNombres, tablasNumeradas } from '../../backend/
 import { filasNombradas, filasPorNombre } from '../../backend/llenado/porNombre.mjs';
 import { leerHojas } from '../../backend/xlsx-celdas.mjs';
 import { montosAgrupados } from '../../backend/llenado/agrupar.mjs';
-import { accionesEnSuGrupo, cronogramaPorNombre, sinDeducidos, filasConCifras, ubigeosPorNombre } from '../../backend/llenado/porCuadro.mjs';
+import { accionesEnSuGrupo, cronogramaPorNombre, sinDeducidos, activosEnSuProceso, enDosCeldas, filasConCifras, montosEnSuPeriodo, sinSuNombre, ubigeosPorNombre } from '../../backend/llenado/porCuadro.mjs';
 import { marcasPorCodigo } from '../../backend/llenado/matriz.mjs';
 import { filaConEncabezado, hojasPorContexto, columnaDeRotulo, montoDePeriodoCitado, periodosCorridos, repetidosPorSuFila } from '../../backend/llenado/extractor.mjs';
 
@@ -1476,7 +1476,8 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
 
 // --- Cuadros leídos a medias, listas corridas y erratas (renglones.mjs), y reglas de descarte de la propuesta.
 {
-  const { completarRenglones, erratasSinUbicar, listasDesdeArriba } = await import('../../backend/llenado/renglones.mjs');
+  const { completarRenglones, erratasDeMas, erratasSinUbicar, listasDesdeArriba } = await import('../../backend/llenado/renglones.mjs');
+  const seis = await esquemaListo(registro.get('ftg-6b'));
   const { alinearNumeradas, seguirNombres } = await import('../../backend/llenado/numeradas.mjs');
   const { niegaLoPedido, cifraEnExplicacion, ceroInventado } = await import('../../backend/llenado/propuesta.mjs');
   const { validar } = await import('../../backend/llenado/valores.mjs');
@@ -1510,6 +1511,13 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
   igual('lo descartado por el análisis no vuelve', completarRenglones(san, leido, cuadro, [{ campo: 'INVE!H36' }]).some((d) => d.campo === 'INVE!H36'), false);
   igual('una sola fila leída no basta', completarRenglones(san, leido.slice(0, 4), cuadro).length, 0);
   igual('sin el texto del documento no hace nada', completarRenglones(san, leido, null).length, 0);
+  // 3.05 del 06-B: tras la infraestructura quedan filas vacías y siguen los equipos. El renglón del tecle ya está en su fila.
+  const f6b = await esquemaListo(registro.get('ftg-6b'));
+  const activos = ['Sala de matanza | Norma 1 | Con filtraciones | Demoler la sala', 'Desagüe de la sala | Norma 2 | Canaleta abierta | Instalar la red', 'Tecle manual | Norma 3 | Cadena oxidada | Reemplazar por un riel'];
+  const enSuFila = (f, i, n = 4) => activos[i].split(' | ').slice(0, n).map((valor, k) => ({ campo: `UP!${'EGJO'[k]}${f}`, valor, cita: activos[i] }));
+  const conTecle = [...enSuFila(47, 0), ...enSuFila(48, 1), ...enSuFila(50, 2)];
+  igual('un renglón que ya está en otra fila del cuadro no se copia al lado', completarRenglones(f6b, conTecle, activos.join('\n')).length, 0);
+  igual('si no está en ninguna, sí se completa', completarRenglones(f6b, conTecle.slice(0, 8), activos.join('\n')).map((d) => d.campo), ['UP!E49', 'UP!G49', 'UP!J49', 'UP!O49']);
 
   const lista = ['(1) Implementación de Capacidades humanas', '(2) Implementación de Registro de cooperativas'].map((cita, i) => ({ campo: `S5!N${103 + i}`, valor: cita.slice(4), cita }));
   igual('una lista (1), (2) que empezó más abajo va desde la primera fila', [...listasDesdeArriba(adp, lista).values()], ['S5!N99', 'S5!N100']);
@@ -1518,6 +1526,11 @@ log('\ntablas de filas numeradas: el mismo elemento en la misma fila (numeradas.
   const errata = 'Presupuesto, fila del equipo para inseminación artificial (kit).\n   DICE:       costo unitario directo S/ 5 600 por kit\n   DEBE DECIR: costo unitario directo S/ 6 500 por kit';
   const ajeno = [{ campo: 'S11!M24', valor: 5600, cita: 'Equipo para inseminación artificial (kit)\tS/ por unidad\t12\t5600' }];
   igual('la errata sin ubicar va al campo que tiene el valor errado', erratasSinUbicar(adp, errata, [], ajeno).map((d) => [d.campo, d.valor]), [['S11!M24', 6500]]);
+  igual('«es Alta, no Media» corrige una opción de lista', erratasSinUbicar(seis, 'En la matriz de riesgos, la probabilidad de la baja asistencia en los meses de cosecha es Alta, no Media.', [], [{ campo: 'SOST!H80', valor: 'Media', cita: 'Mercado | Baja asistencia en los meses de cosecha | Media' }, { campo: 'SOST!H79', valor: 'Media', cita: 'Operacional | Fallas del sonido | Media' }]).map((d) => [d.campo, d.valor]), [['SOST!H80', 'Alta']]);
+  const hogares = 'En la población afectada, el número de hogares es 28 140 y no 27 550.';
+  const dosVeces = [{ campo: 'INVO!G24', valor: 28140, cita: hogares }, { campo: 'INVO!B7', valor: 28140, cita: hogares }];
+  igual('la corrección va solo donde estaba el valor errado', [...erratasDeMas(dosVeces, [{ campo: 'INVO!G24', valor: 27550 }, { campo: 'INVO!B7', valor: 96420 }])].map((d) => d.campo), ['INVO!B7']);
+  igual('y si nadie tenía el valor errado, no se quita nada', erratasDeMas(dosVeces, [{ campo: 'INVO!B7', valor: 96420 }]).size, 0);
   igual('si el valor errado está en dos campos, no se adivina', erratasSinUbicar(adp, errata, [], [...ajeno, { ...ajeno[0], campo: 'S11!M25' }]).length, 0);
   igual('si la línea habla de otra cosa, tampoco', erratasSinUbicar(adp, errata, [], [{ ...ajeno[0], cita: 'Alquiler de camioneta\t5600' }]).length, 0);
   const rural = await esquemaListo(registro.get('fte-saneamiento-rural'));
@@ -1603,6 +1616,22 @@ log('\nacciones y cronogramas de otro archivo (Formato 6A, porCuadro.mjs)');
   const soloMencion = [d('BREC!B30', 'Servicio de seguridad', 'el servicio de seguridad'), d('BREC!B29', 'Patrullaje', 'el patrullaje')];
   igual('quien no da cifras de la oferta no agrega un servicio que nadie más tiene', filasConCifras(f6, new Map([['a', soloMencion], ['b', [d('BREC!B29', 'Patrullaje'), d('BREC!F29', 1095)]]])).get('a').map((x) => x.campo), ['BREC!B29']);
   igual('y si nadie las da, se queda lo que hay', filasConCifras(f6, new Map([['a', soloMencion]])).size, 0);
+
+  // 06-B: activos por proceso, reposición en su año, dos acciones en una celda y filas sin nombre.
+  const b6 = await esquemaListo(registro.get('ftg-6b'));
+  const van = (m, id = 'a') => (m.get(id) ?? []).map((x) => `${x.campo}=${x.valor}`).sort();
+  const t803 = ['Atención | Infraestructura | Edificio | Opció n 1 | Estructura metálica | Seguridad', 'Atención | Infraestructura | Edificio | Opción 2 | Concreto armado | Clima', 'Embarque | Infraestructura | Patio | Opción 1 | Pavimento rígido | Clima', 'Embarque | Intangibles | Sistema | Opción 1 | Software libre | Clima'].join('\n');
+  const mal803 = [d('TECN!G46', 'Estructura metálica'), d('TECN!G47', 'Concreto armado'), d('TECN!E49', 'Patio'), d('TECN!G49', 'Pavimento rígido'), d('TECN!L49', 'Resiste'), d('TECN!G56', 'Software libre')];
+  igual('cada activo de 8.03 va en su proceso y con su nombre', van(activosEnSuProceso(b6, new Map([['a', mal803]]), new Map([['a', t803]]))),
+    ['TECN!E46=Edificio', 'TECN!E62=Patio', 'TECN!E72=Sistema', 'TECN!G46=Estructura metálica', 'TECN!G47=Concreto armado', 'TECN!G62=Pavimento rígido', 'TECN!G72=Software libre', 'TECN!L62=Resiste']);
+  igual('si una tecnología no está en el cuadro, no se mueve nada', activosEnSuProceso(b6, new Map([['a', [...mal803, d('TECN!G58', 'Otra cosa')]]]), new Map([['a', t803]])).size, 0);
+  const t902 = 'Activo\tUnidad\tCantidad\tAño 1\tAño 2\tAño 3\tAño 4\tAño 5\nLuces\tConjunto\t1\t\t\t206400\t\t';
+  igual('la reposición va en el año del encabezado', van(montosEnSuPeriodo(b6, new Map([['a', [d('COST!B73', 'Luces'), d('COST!I73', 206400)]]]), new Map([['a', t902]]))), ['COST!B73=Luces', 'COST!H73=206400']);
+  igual('y si ya está bien, no se toca', montosEnSuPeriodo(b6, new Map([['a', [d('COST!B73', 'Luces'), d('COST!H73', 206400)]]]), new Map([['a', t902]])).size, 0);
+  igual('dos acciones en una celda van en dos', van(enDosCeldas(b6, new Map([['a', [d('BREC!I49', 'Cambio de cadena / Segundo operario')]]]))), ['BREC!I49=Cambio de cadena', 'BREC!I50=Segundo operario']);
+  igual('una acción con barra pegada no se parte', enDosCeldas(b6, new Map([['a', [d('BREC!I49', 'Mantenimiento de equipos y/o redes')]]])).size, 0);
+  igual('la medida sin su impacto no compite con la que sí lo nombra', van(sinSuNombre(b6, new Map([['a', [d('AMBI!F8', 'Drenaje'), d('COST!B11', 'Drenaje')]], ['b', [d('AMBI!B8', 'Polvo'), d('AMBI!F8', 'Riego')]]]))), ['COST!B11=Drenaje']);
+  igual('y se queda si nadie nombra el impacto', sinSuNombre(b6, new Map([['a', [d('AMBI!F8', 'Drenaje')]]])).size, 0);
   const frase = 'El servicio consiste en poner a disposición de la población un espacio seguro';
   igual('la frase del documento gana a la que arma la IA', quedan([d('BREC!B9', 'Servicios deportivos: práctica libre', 'Práctica libre | Vecinos de 15 a 64 años')], null, { b: [d('BREC!B9', frase)] }), []);
   igual('si nadie trae la frase, no se quita ninguna', quedan([d('BREC!B9', 'Servicios deportivos: práctica libre', 'Práctica libre | Vecinos de 15 a 64 años')], null, { b: [d('BREC!B9', 'Otro texto armado', 'Vecinos de 15 a 64 años')] }), ['BREC!B9']);

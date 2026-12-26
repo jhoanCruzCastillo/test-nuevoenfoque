@@ -56,6 +56,9 @@ export function completarRenglones(esquema, datos, texto, descartados = []) {
   const enCuadro = new Map(); // línea → cuadros (hoja|numeral) con un dato que cita solo esa línea
   for (const [k, filas] of cuadros)
     for (const xs of filas.values()) for (const x of xs) if (x.en.length === 1) enCuadro.set(x.en[0], (enCuadro.get(x.en[0]) ?? new Set()).add(k));
+  const enFila = new Map(); // «hoja|numeral|línea» → filas que ya tienen un dato que cita solo esa línea
+  for (const [k, filas] of cuadros)
+    for (const [f, xs] of filas) for (const x of xs) if (x.en.length === 1) enFila.set(`${k}|${x.en[0]}`, (enFila.get(`${k}|${x.en[0]}`) ?? new Set()).add(f));
 
   const nuevos = [];
   const vistos = []; // un tramo por cuadro reconocido: { k, filas, delta, suyas, min, max, deCol, malas }
@@ -125,6 +128,8 @@ export function completarRenglones(esquema, datos, texto, descartados = []) {
       const celdas = lineas[f + delta]?.celdas ?? [];
       const hoja = k.slice(0, k.lastIndexOf('|') + 1);
       if ([...(enCuadro.get(f + delta) ?? [])].some((o) => o !== k && o.startsWith(hoja))) return false;
+      // Tampoco uno que ya está en otra fila del mismo cuadro: los activos de infraestructura y, tras filas vacías, los equipos.
+      if ([...(enFila.get(`${k}|${f + delta}`) ?? [])].some((x) => x !== f)) return false;
       if (filas.has(f) || celdas.length !== nCeldas(t) || fija.size < 3) return false;
       return [...fija].every(([col, p]) => {
         const c = campoEn.get(`${k}|${f}|${col}`);
@@ -326,6 +331,8 @@ const VERBO = '(?:es|son|cuestan?|miden?|tienen?|asciende|suman?|atendi[oó]|ati
 const ES_Y_NO = new RegExp(`^(.*?)\\b${VERBO}\\s+([^,;]*\\d[^,;]*?)[,;]?\\s+(?:y\\s+)?no\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
 // «la temperatura de marzo no es 18.6 °C sino 18.9 °C».
 const NO_SINO = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
+// «… es Alta, no Media»: una opción por otra, sin cifras.
+const OPCION_Y_NO = /^(.*?)\b(?:es|son)\s+«?([A-Za-zÁÉÍÓÚÑáéíóúñ][^,;.\d«»]{1,40}?)»?,?\s+(?:y\s+)?no\s+«?([^,;.\d«»]{2,40}?)»?\.?$/i;
 const cifras = (t) => (String(t).match(/\d{1,3}(?:[  ]\d{3})+(?:[.,]\d+)?|\d[\d.,]*\d|\d/g) ?? []).map((x) => aNumero(x)).filter((x) => x !== null);
 const palabras = (t) => new Set(clave(t).split(/[^a-zñ]+/).filter((w) => w.length >= 4 && !/^(dice|debe|decir|archivo|hoja|fila|valor|dato|cuadro|costo|total)$/.test(w)).map((w) => w.replace(/(?<=[lrndz])es$|s$/, '').slice(0, 7)));
 
@@ -374,5 +381,47 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     const ok = validar(c, bien, debe);
     if (ok.ok) nuevos.push({ campo: c.id, valor: ok.valor ?? bien, pagina: null, cita: `DEBE DECIR: ${debe.trim()}`.slice(0, 300), nota: `Corrige el valor ${mal} de otro archivo.` });
   });
+  // «La probabilidad de la baja asistencia es Alta, no Media»: una opción de una lista por otra.
+  for (const frase of lineas.flatMap((l) => l.split(/(?<=\.)\s+/))) {
+    const m = OPCION_Y_NO.exec(frase.trim());
+    if (!m) continue;
+    const [tema, bien, mal] = [palabras(m[1]), m[2].trim(), m[3].trim()];
+    const campos = new Map();
+    for (const d of ajenos) {
+      const c = esquema.porId.get(d.campo);
+      const lista = c?.validacion?.tipo === 'lista' ? c.validacion.valores ?? [] : [];
+      if (clave(String(d.valor ?? '')) !== clave(mal) || !lista.some((x) => clave(x) === clave(bien))) continue;
+      const comunes = [...palabras(`${d.cita ?? ''} ${c.etiqueta ?? ''} ${c.columna ?? ''}`)].filter((w) => tema.has(w)).length;
+      if (comunes >= 2) campos.set(c.id, { c, comunes });
+    }
+    const max = Math.max(0, ...[...campos.values()].map((x) => x.comunes));
+    const mejores = [...campos.values()].filter((x) => x.comunes === max);
+    if (mejores.length !== 1 || ya.has(mejores[0].c.id)) continue;
+    const ok = validar(mejores[0].c, bien, frase);
+    if (ok.ok) nuevos.push({ campo: mejores[0].c.id, valor: ok.valor ?? bien, pagina: null, cita: frase.trim().slice(0, 300), nota: `Corrige el valor «${mal}» de otro archivo.` });
+  }
   return nuevos;
+}
+
+/**
+ * La corrección de una errata puesta también en otro campo: «el número de hogares es 28 140 y no 27 550» va en el campo que
+ * tenía 27 550, no además en «Total de la población afectada», que en los otros archivos dice 96 420.
+ * Devuelve los datos del archivo que corrige que no se proponen.
+ */
+export function erratasDeMas(propios, ajenos) {
+  const fuera = new Set();
+  const deOtros = new Map();
+  for (const d of ajenos ?? []) deOtros.set(d.campo, [...(deOtros.get(d.campo) ?? []), numeroSiEs(d.valor)]);
+  const grupos = new Map();
+  for (const d of propios ?? []) if (d.cita) grupos.set(d.cita, [...(grupos.get(d.cita) ?? []), d]);
+  for (const [cita, ds] of grupos) {
+    const m = ES_Y_NO.exec(cita);
+    if (!m || ds.length < 2) continue;
+    const buenos = cifras(m[2]);
+    const malos = cifras(m[3]).filter((n) => !buenos.includes(n));
+    const corrige = (d) => (deOtros.get(d.campo) ?? []).some((v) => malos.includes(v));
+    if (malos.length !== 1 || !ds.some(corrige)) continue;
+    for (const d of ds) if (deOtros.has(d.campo) && !corrige(d)) fuera.add(d);
+  }
+  return fuera;
 }
