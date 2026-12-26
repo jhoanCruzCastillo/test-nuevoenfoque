@@ -333,6 +333,15 @@ const ES_Y_NO = new RegExp(`^(.*?)\\b${VERBO}\\s+([^,;]*\\d[^,;]*?)[,;]?\\s+(?:y
 const NO_SINO = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)\\.?\\s*$`, 'i');
 // Lo mismo, y la frase sigue: «… no es S/ 238 600 sino S/ 246 100, y ese es también su monto en el mes 6».
 const NO_SINO_COLA = new RegExp(`^(.*?)\\bno\\s+${VERBO}\\s+([^;]*\\d[^;]*?),?\\s+sino\\s+(?:de\\s+|a\\s+)?([^,;]*\\d[^,;]*?)[,;]\\s+(\\D.*)$`, 'i');
+// Dos correcciones en una línea: «El costo del muro no es 299 000 sino 312 000; por eso su monto en el mes 7 no es…». Cada una
+// va por su lado, y la que dice «su» habla de lo mismo que la primera.
+const VARIAS = new RegExp(`\\bno\\s+${VERBO}\\s[^;]*?\\d[^;]*?\\ssino\\s`, 'gi');
+const unaPorLinea = (l) => {
+  if ((l.match(VARIAS) ?? []).length < 2) return [l];
+  const partes = l.split(/;\s+|(?<=\d)\.\s+(?=[A-ZÁÉÍÓÚÑ])/);
+  const de = (NO_SINO.exec(partes[0]) ?? NO_SINO_COLA.exec(partes[0]))?.[1]?.trim();
+  return partes.map((p, i) => (i && de && /\bsus?\b/i.test(p) ? `${de}, ${p}` : p));
+};
 const PERIODO = /\b(a[ñn]o|mes|bimestre|trimestre|cuatrimestre|semestre|periodo)\s+(\d{1,2})\b/i;
 // «… es Alta, no Media»: una opción por otra, sin cifras.
 const OPCION_Y_NO = /^(.*?)\b(?:es|son)\s+«?([A-Za-zÁÉÍÓÚÑáéíóúñ][^,;.\d«»]{1,40}?)»?,?\s+(?:y\s+)?no\s+«?([^,;.\d«»]{2,40}?)»?\.?$/i;
@@ -350,7 +359,7 @@ const palabras = (t) => new Set(clave(t).split(/[^a-zñ]+/).filter((w) => w.leng
  * @returns {object[]} datos nuevos del archivo que corrige
  */
 export function erratasSinUbicar(esquema, texto, propios, ajenos) {
-  const lineas = String(texto ?? '').split(/\r?\n/);
+  const lineas = String(texto ?? '').split(/\r?\n/).flatMap(unaPorLinea);
   const ya = new Set((propios ?? []).map((d) => d.campo));
   const nuevos = [];
   lineas.forEach((l, i) => {

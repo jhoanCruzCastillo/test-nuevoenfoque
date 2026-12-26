@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-E (no es un documento oficial)
+
+Caso: Oyón: rehabilitación de una carretera departamental dañada por un sismo
+Plantilla: ioarr-7e. Lo genera generar_casos.py con los datos de caso_oyon.py.
+
+Qué prueba: inversión de más de 10 millones con control concurrente, la situación en un solo párrafo, unidad productora lineal con dos localizaciones, costos y cronogramas en archivos distintos, fe de erratas de un costo y de su mes.
+Sin dato: registro fuera de plazo.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7e/caso-oyon

@@ -1,0 +1,450 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Ilo: reposición de equipos de un hospital dañado por un sismo",
+ "celdas": {
+  "E12": {
+   "~": "333-2026-PCM"
+  },
+  "C82": {
+   "~": "El hospital atendía en promedio"
+  },
+  "C8": {
+   "~": "Adquisición de equipos biomédicos, mobiliario"
+  },
+  "E10": 2753381,
+  "C89": {
+   "~": "Se repone cada equipo con"
+  },
+  "F60": {
+   "~": "Hospital II-1 Ilo"
+  },
+  "F56": "00002843",
+  "C65": "Moquegua",
+  "D65": "Ilo",
+  "E65": "Ilo",
+  "F65": "Ilo",
+  "G65": [
+   {
+    "~": "251 960 E"
+   },
+   {
+    "~": "251960 E"
+   }
+  ],
+  "H50": {
+   "~": "Unidad de Servicios Generales y Mantenimiento"
+  },
+  "H29": "Gobierno Regional",
+  "H30": {
+   "~": "Gobierno Regional de Moquegua"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Raúl Coayla Mamani"
+  },
+  "H35": "Gobierno Regional",
+  "H36": {
+   "~": "Gobierno Regional de Moquegua"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de la Dirección"
+  },
+  "H38": {
+   "~": "Silvia Zeballos Cori"
+  },
+  "H41": "Gobierno Regional",
+  "H42": {
+   "~": "Gobierno Regional de Moquegua"
+  },
+  "H43": {
+   "~": "Unidad Ejecutora Hospital Ilo"
+  },
+  "H44": {
+   "~": "Alberto Flor Vizcarra"
+  },
+  "H47": {
+   "~": "402 Salud Ilo"
+  },
+  "E18": {
+   "~": "Salud"
+  },
+  "E20": {
+   "~": "Salud individual"
+  },
+  "E22": {
+   "~": "Atención médica especializada"
+  },
+  "E24": {
+   "~": "Salud"
+  },
+  "F179": "X",
+  "C100": "Reposición",
+  "D100": {
+   "~": "Adquisición"
+  },
+  "E100": {
+   "~": "Máquina de anestesia"
+  },
+  "F100": "Equipamiento",
+  "G100": "Unidad",
+  "H100": 2,
+  "I100": 398000,
+  "C101": "Reposición",
+  "D101": {
+   "~": "Adquisición"
+  },
+  "E101": {
+   "~": "Monitor multiparámetro"
+  },
+  "F101": "Equipamiento",
+  "G101": "Unidad",
+  "H101": 14,
+  "I101": 322000,
+  "C102": "Reposición",
+  "D102": {
+   "~": "Adquisición"
+  },
+  "E102": {
+   "~": "Ventilador volumétrico"
+  },
+  "F102": "Equipamiento",
+  "G102": "Unidad",
+  "H102": 5,
+  "I102": 465000,
+  "C103": "Reposición",
+  "D103": {
+   "~": "Adquisición"
+  },
+  "E103": {
+   "~": "Desfibrilador"
+  },
+  "F103": "Equipamiento",
+  "G103": "Unidad",
+  "H103": 4,
+  "I103": 118000,
+  "C104": "Reposición",
+  "D104": {
+   "~": "Adquisición"
+  },
+  "E104": {
+   "~": "Lámpara cialítica de techo"
+  },
+  "F104": "Equipamiento",
+  "G104": "Unidad",
+  "H104": 2,
+  "I104": 156000,
+  "C105": "Reposición",
+  "D105": {
+   "~": "Adquisición"
+  },
+  "E105": {
+   "~": "Mesa de operaciones eléctrica"
+  },
+  "F105": "Equipamiento",
+  "G105": "Unidad",
+  "H105": 1,
+  "I105": 142500,
+  "C106": "Reposición",
+  "D106": {
+   "~": "Adquisición"
+  },
+  "E106": {
+   "~": "Autoclave de 250 litros"
+  },
+  "F106": "Equipamiento",
+  "G106": "Unidad",
+  "H106": 1,
+  "I106": 287000,
+  "C107": "Reposición",
+  "D107": {
+   "~": "Adquisición"
+  },
+  "E107": {
+   "~": "Ecógrafo Doppler"
+  },
+  "F107": "Equipamiento",
+  "G107": "Unidad",
+  "H107": 2,
+  "I107": 356000,
+  "C108": "Reposición",
+  "D108": {
+   "~": "Adquisición"
+  },
+  "E108": {
+   "~": "Bomba de infusión"
+  },
+  "F108": "Equipamiento",
+  "G108": "Unidad",
+  "H108": 30,
+  "I108": 174000,
+  "C109": "Reposición",
+  "D109": {
+   "~": "Adquisición"
+  },
+  "E109": {
+   "~": "Camas hospitalarias mecánicas"
+  },
+  "F109": "Mobiliario",
+  "G109": "Unidad",
+  "H109": 18,
+  "I109": 97200,
+  "C110": "Reposición",
+  "D110": {
+   "~": "Adquisición"
+  },
+  "E110": {
+   "~": "Ambulancia tipo II"
+  },
+  "F110": "Vehículo",
+  "G110": "Unidad",
+  "H110": 1,
+  "I110": 386000,
+  "C111": "Rehabilitación",
+  "D111": {
+   "~": "Reparación"
+  },
+  "E111": {
+   "~": "Sala de operaciones 1"
+  },
+  "F111": "Infraestructura",
+  "G111": "m2",
+  "H111": 64,
+  "I111": 268800,
+  "C112": "Rehabilitación",
+  "D112": {
+   "~": "Reparación"
+  },
+  "E112": {
+   "~": "Red de oxígeno medicinal"
+  },
+  "F112": "Infraestructura",
+  "G112": "m",
+  "H112": 180,
+  "I112": 99000,
+  "I115": 28400,
+  "I116": 36700,
+  "I117": 9300,
+  "H130": 398000,
+  "G131": 322000,
+  "H132": 465000,
+  "G133": 118000,
+  "H134": 156000,
+  "H135": 142500,
+  "I136": 287000,
+  "G137": 356000,
+  "G138": 174000,
+  "G139": 97200,
+  "I140": 386000,
+  "F141": 89600,
+  "G141": 89600,
+  "H141": 89600,
+  "F142": 49500,
+  "G142": 49500,
+  "E147": 28400,
+  "F148": 9175,
+  "G148": 9175,
+  "H148": 9175,
+  "I148": 9175,
+  "J149": 9300,
+  "I159": 2,
+  "H160": 14,
+  "I161": 5,
+  "H162": 4,
+  "I163": 2,
+  "I164": 1,
+  "J165": 1,
+  "H166": 2,
+  "H167": 30,
+  "H168": 18,
+  "J169": 1,
+  "G170": 21.33,
+  "H170": 21.33,
+  "I170": 21.34,
+  "G171": 90,
+  "H171": 90
+ },
+ "conflictos": {},
+ "vacias": [
+  "F14",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "F178",
+  "F180",
+  "F181",
+  "C113",
+  "D113",
+  "E113",
+  "F113",
+  "G113",
+  "H113",
+  "I113",
+  "C114",
+  "D114",
+  "E114",
+  "F114",
+  "G114",
+  "H114",
+  "I114",
+  "I120",
+  "E130",
+  "F130",
+  "G130",
+  "I130",
+  "J130",
+  "E131",
+  "F131",
+  "H131",
+  "I131",
+  "J131",
+  "E132",
+  "F132",
+  "G132",
+  "I132",
+  "J132",
+  "E133",
+  "F133",
+  "H133",
+  "I133",
+  "J133",
+  "E134",
+  "F134",
+  "G134",
+  "I134",
+  "J134",
+  "E135",
+  "F135",
+  "G135",
+  "I135",
+  "J135",
+  "E136",
+  "F136",
+  "G136",
+  "H136",
+  "J136",
+  "E137",
+  "F137",
+  "H137",
+  "I137",
+  "J137",
+  "E138",
+  "F138",
+  "H138",
+  "I138",
+  "J138",
+  "E139",
+  "F139",
+  "H139",
+  "I139",
+  "J139",
+  "E140",
+  "F140",
+  "G140",
+  "H140",
+  "J140",
+  "E141",
+  "I141",
+  "J141",
+  "E142",
+  "H142",
+  "I142",
+  "J142",
+  "F147",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "E148",
+  "J148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "F159",
+  "G159",
+  "H159",
+  "J159",
+  "K159",
+  "F160",
+  "G160",
+  "I160",
+  "J160",
+  "K160",
+  "F161",
+  "G161",
+  "H161",
+  "J161",
+  "K161",
+  "F162",
+  "G162",
+  "I162",
+  "J162",
+  "K162",
+  "F163",
+  "G163",
+  "H163",
+  "J163",
+  "K163",
+  "F164",
+  "G164",
+  "H164",
+  "J164",
+  "K164",
+  "F165",
+  "G165",
+  "H165",
+  "I165",
+  "K165",
+  "F166",
+  "G166",
+  "I166",
+  "J166",
+  "K166",
+  "F167",
+  "G167",
+  "I167",
+  "J167",
+  "K167",
+  "F168",
+  "G168",
+  "I168",
+  "J168",
+  "K168",
+  "F169",
+  "G169",
+  "H169",
+  "I169",
+  "K169",
+  "F170",
+  "J170",
+  "K170",
+  "F171",
+  "I171",
+  "J171",
+  "K171"
+ ],
+ "prohibidos": {
+  "I120": [
+   65000
+  ]
+ },
+ "controles": {
+  "costo-total": 3343900
+ },
+ "final": {
+  "I118": 3343900
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

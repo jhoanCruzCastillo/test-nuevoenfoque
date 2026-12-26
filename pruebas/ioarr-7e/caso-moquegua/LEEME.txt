@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-E (no es un documento oficial)
+
+Caso: Ilo: reposición de equipos de un hospital dañado por un sismo
+Plantilla: ioarr-7e. Lo genera generar_casos.py con los datos de caso_moquegua.py.
+
+Qué prueba: trece activos (reposición de equipos, mobiliario y un vehículo, y rehabilitación), presentación de diapositivas, metas y cronogramas en libros distintos, el código RENIPRESS con ceros a la izquierda.
+Sin dato: control concurrente, registro fuera de plazo.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7e/caso-moquegua

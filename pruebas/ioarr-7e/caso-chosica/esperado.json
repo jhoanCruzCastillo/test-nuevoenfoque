@@ -1,0 +1,230 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Lurigancho-Chosica: defensas ante huaicos por peligro inminente",
+ "celdas": {
+  "E12": {
+   "~": "302-2026-PCM"
+  },
+  "C82": {
+   "~": "La quebrada tiene dos barreras"
+  },
+  "C89": {
+   "~": "Se construyen cuatro diques transversales"
+  },
+  "H50": {
+   "~": "Subgerencia de Gestión del Riesgo de Desastres"
+  },
+  "C8": {
+   "~": "Construcción de diques transversales y"
+  },
+  "H29": "Gobierno Local",
+  "H30": {
+   "~": "Municipalidad Distrital de Lurigancho"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Hernán Tello Quispe"
+  },
+  "H35": "Gobierno Local",
+  "H36": {
+   "~": "Municipalidad Distrital de Lurigancho"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "H38": {
+   "~": "Yolanda Rimac Páucar"
+  },
+  "H41": "Gobierno Local",
+  "H42": {
+   "~": "Municipalidad Distrital de Lurigancho"
+  },
+  "H43": {
+   "~": "Subgerencia de Obras Públicas"
+  },
+  "H44": {
+   "~": "Dante Huaringa Solís"
+  },
+  "F60": {
+   "~": "Sistema de protección contra"
+  },
+  "C65": "Lima",
+  "D65": "Lima",
+  "E65": "Lurigancho-Chosica",
+  "F65": "Santa María Alta",
+  "G65": [
+   {
+    "~": "317 905 E"
+   },
+   {
+    "~": "317905 E"
+   }
+  ],
+  "C66": "Lima",
+  "D66": "Lima",
+  "E66": "Lurigancho-Chosica",
+  "F66": "Santa María Baja",
+  "G66": [
+   {
+    "~": "317 210 E"
+   },
+   {
+    "~": "317210 E"
+   }
+  ],
+  "E18": {
+   "~": "Orden público y seguridad"
+  },
+  "E20": {
+   "~": "Gestión de riesgos y emergencias"
+  },
+  "E22": {
+   "~": "Prevención de desastres"
+  },
+  "E24": {
+   "~": "Presidencia del Consejo de Ministros"
+  },
+  "C100": "Ampliación marginal de la edificación u obra civil",
+  "D100": {
+   "~": "Construcción"
+  },
+  "E100": {
+   "~": "Diques transversales de gaviones"
+  },
+  "F100": "Infraestructura",
+  "G100": "m3",
+  "H100": 3360,
+  "I100": 1512000,
+  "C101": "Ampliación marginal de la edificación u obra civil",
+  "D101": {
+   "~": "Construcción"
+  },
+  "E101": {
+   "~": "Muro de encauzamiento"
+  },
+  "F101": "Infraestructura",
+  "G101": "m",
+  "H101": 185,
+  "I101": 832500,
+  "C102": "Rehabilitación",
+  "D102": {
+   "~": "Reparación"
+  },
+  "E102": {
+   "~": "Canal pluvial"
+  },
+  "F102": "Infraestructura",
+  "G102": "m",
+  "H102": 540,
+  "I102": 378000,
+  "I115": 61800,
+  "I116": 108900,
+  "I117": 14200,
+  "F130": 504000,
+  "G130": 504000,
+  "H130": 504000,
+  "F131": 208125,
+  "G131": 208125,
+  "H131": 208125,
+  "I131": 208125,
+  "H132": 189000,
+  "I132": 189000,
+  "E147": 61800,
+  "F148": 27225,
+  "G148": 27225,
+  "H148": 27225,
+  "I148": 27225,
+  "J149": 14200,
+  "G159": 1120,
+  "H159": 1120,
+  "I159": 1120,
+  "G160": 46.25,
+  "H160": 46.25,
+  "I160": 46.25,
+  "J160": 46.25,
+  "I161": 270,
+  "J161": 270,
+  "F178": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "F14",
+  "E10",
+  "H47",
+  "F56",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "C68",
+  "D68",
+  "E68",
+  "F68",
+  "G68",
+  "C103",
+  "D103",
+  "E103",
+  "F103",
+  "G103",
+  "H103",
+  "I103",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "H104",
+  "I104",
+  "I120",
+  "E130",
+  "I130",
+  "J130",
+  "E131",
+  "J131",
+  "E132",
+  "F132",
+  "G132",
+  "J132",
+  "F147",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "E148",
+  "J148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "F159",
+  "J159",
+  "K159",
+  "F160",
+  "K160",
+  "F161",
+  "G161",
+  "H161",
+  "K161",
+  "F179",
+  "F180",
+  "F181"
+ ],
+ "prohibidos": {
+  "H100": [
+   46000
+  ]
+ },
+ "controles": {
+  "costo-total": 2907400
+ },
+ "final": {
+  "I118": 2907400
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

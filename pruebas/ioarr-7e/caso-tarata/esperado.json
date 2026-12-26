@@ -1,0 +1,290 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Tarata: mercado municipal con techo colapsado por una nevada",
+ "celdas": {
+  "C8": {
+   "~": "Reparación de cobertura metálica, instalaciones"
+  },
+  "E12": {
+   "~": "330-2026-PCM"
+  },
+  "F60": {
+   "~": "Mercado Municipal de Tarata"
+  },
+  "C65": "Tacna",
+  "D65": "Tarata",
+  "E65": "Tarata",
+  "F65": "Tarata",
+  "G65": [
+   {
+    "~": "392 480 E"
+   },
+   {
+    "~": "392480 E"
+   }
+  ],
+  "E18": {
+   "~": "Comercio"
+  },
+  "E20": {
+   "~": "Comercio"
+  },
+  "E22": {
+   "~": "Promoción del comercio interno"
+  },
+  "E24": {
+   "~": "Producción"
+  },
+  "H29": "Gobierno Local",
+  "H30": {
+   "~": "Municipalidad Provincial de Tarata"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Wilfredo Ticona Copaja"
+  },
+  "H35": "Gobierno Local",
+  "H36": {
+   "~": "Municipalidad Provincial de Tarata"
+  },
+  "H37": {
+   "~": "Unidad Formuladora"
+  },
+  "H38": {
+   "~": "Milagros Cutipa Ale"
+  },
+  "H41": "Gobierno Local",
+  "H42": {
+   "~": "Municipalidad Provincial de Tarata"
+  },
+  "H43": {
+   "~": "Gerencia de Infraestructura y Desarrollo"
+  },
+  "H44": {
+   "~": "Efraín Copa Huanca"
+  },
+  "C89": {
+   "~": "La cobertura se rehace con"
+  },
+  "C82": {
+   "~": "El mercado, de 2004, tiene"
+  },
+  "H50": {
+   "~": "Gerencia de Servicios Públicos y Gestión Ambiental"
+  },
+  "F178": "X",
+  "C100": "Rehabilitación",
+  "D100": {
+   "~": "Reparación"
+  },
+  "E100": {
+   "~": "Cobertura metálica"
+  },
+  "F100": "Infraestructura",
+  "G100": "m2",
+  "H100": 730,
+  "I100": 401500,
+  "C101": "Rehabilitación",
+  "D101": {
+   "~": "Reparación"
+  },
+  "E101": {
+   "~": "Instalaciones eléctricas"
+  },
+  "F101": "Infraestructura",
+  "G101": "Punto",
+  "H101": 118,
+  "I101": 64900,
+  "C102": "Rehabilitación",
+  "D102": {
+   "~": "Reparación"
+  },
+  "E102": {
+   "~": "Puestos de venta"
+  },
+  "F102": "Infraestructura",
+  "G102": "Unidad",
+  "H102": 31,
+  "I102": 130200,
+  "C103": "Reposición",
+  "D103": {
+   "~": "Adquisición"
+  },
+  "E103": {
+   "~": "Cámara frigorífica de 12"
+  },
+  "F103": "Equipamiento",
+  "G103": "Unidad",
+  "H103": 1,
+  "I103": 89700,
+  "C104": "Reposición",
+  "D104": {
+   "~": "Adquisición"
+  },
+  "E104": {
+   "~": "Balanzas electrónicas"
+  },
+  "F104": "Equipamiento",
+  "G104": "Unidad",
+  "H104": 40,
+  "I104": 25600,
+  "C105": "Reposición",
+  "D105": {
+   "~": "Adquisición"
+  },
+  "E105": {
+   "~": "Grupo electrógeno de 60"
+  },
+  "F105": "Equipamiento",
+  "G105": "Unidad",
+  "H105": 1,
+  "I105": 78300,
+  "I115": 21500,
+  "I116": 33800,
+  "I117": 8200,
+  "F130": 133833.33,
+  "G130": 133833.33,
+  "H130": 133833.34,
+  "H131": 64900,
+  "H132": 65100,
+  "I132": 65100,
+  "I133": 89700,
+  "I134": 25600,
+  "I135": 78300,
+  "E147": 21500,
+  "F148": 8450,
+  "G148": 8450,
+  "H148": 8450,
+  "I148": 8450,
+  "J149": 8200,
+  "G159": 243.33,
+  "H159": 243.33,
+  "I159": 243.34,
+  "I160": 118,
+  "I161": 16,
+  "J161": 15,
+  "J162": 1,
+  "J163": 40,
+  "J164": 1
+ },
+ "conflictos": {},
+ "vacias": [
+  "E10",
+  "F14",
+  "F56",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "H47",
+  "F179",
+  "F180",
+  "F181",
+  "C106",
+  "D106",
+  "E106",
+  "F106",
+  "G106",
+  "H106",
+  "I106",
+  "C107",
+  "D107",
+  "E107",
+  "F107",
+  "G107",
+  "H107",
+  "I107",
+  "I120",
+  "E130",
+  "I130",
+  "J130",
+  "E131",
+  "F131",
+  "G131",
+  "I131",
+  "J131",
+  "E132",
+  "F132",
+  "G132",
+  "J132",
+  "E133",
+  "F133",
+  "G133",
+  "H133",
+  "J133",
+  "E134",
+  "F134",
+  "G134",
+  "H134",
+  "J134",
+  "E135",
+  "F135",
+  "G135",
+  "H135",
+  "J135",
+  "F147",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "E148",
+  "J148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "F159",
+  "J159",
+  "K159",
+  "F160",
+  "G160",
+  "H160",
+  "J160",
+  "K160",
+  "F161",
+  "G161",
+  "H161",
+  "K161",
+  "F162",
+  "G162",
+  "H162",
+  "I162",
+  "K162",
+  "F163",
+  "G163",
+  "H163",
+  "I163",
+  "K163",
+  "F164",
+  "G164",
+  "H164",
+  "I164",
+  "K164"
+ ],
+ "prohibidos": {
+  "H100": [
+   1260
+  ],
+  "H102": [
+   74
+  ]
+ },
+ "controles": {
+  "costo-total": 853700
+ },
+ "final": {
+  "I118": 853700
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

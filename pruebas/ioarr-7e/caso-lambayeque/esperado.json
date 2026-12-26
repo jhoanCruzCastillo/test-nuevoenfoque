@@ -1,0 +1,318 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Lambayeque: drenaje pluvial y estaciones de bombeo ante peligro inminente, por obras por impuestos",
+ "celdas": {
+  "C8": {
+   "~": "Construcción de sardineles de protección"
+  },
+  "E10": 2755470,
+  "E12": {
+   "~": "302-2026-PCM"
+  },
+  "F14": {
+   "~": "La prórroga terminó el 12"
+  },
+  "H29": "Gobierno Local",
+  "H30": {
+   "~": "Municipalidad Provincial de Lambayeque"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Doris Chapoñán Santisteban"
+  },
+  "H35": "Gobierno Local",
+  "H36": {
+   "~": "Municipalidad Provincial de Lambayeque"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "H38": {
+   "~": "Percy Inoñán Bances"
+  },
+  "H41": "Gobierno Local",
+  "H42": {
+   "~": "Municipalidad Provincial de Lambayeque"
+  },
+  "H43": {
+   "~": "Gerencia de Infraestructura y Urbanismo"
+  },
+  "H44": {
+   "~": "Karina Siesquén Damián"
+  },
+  "H47": {
+   "~": "301234 Municipalidad Provincial de"
+  },
+  "F60": {
+   "~": "Sistema de drenaje pluvial"
+  },
+  "F56": "DP-140301",
+  "C65": "Lambayeque",
+  "D65": "Lambayeque",
+  "E65": "Lambayeque",
+  "F65": "Lambayeque",
+  "G65": [
+   {
+    "~": "619 755 E"
+   },
+   {
+    "~": "619755 E"
+   }
+  ],
+  "E18": {
+   "~": "Saneamiento"
+  },
+  "E20": {
+   "~": "Saneamiento"
+  },
+  "E22": {
+   "~": "Saneamiento urbano"
+  },
+  "E24": {
+   "~": "Vivienda, Construcción y Saneamiento"
+  },
+  "C82": {
+   "~": "La ciudad cuenta con 6,8"
+  },
+  "H50": {
+   "~": "Subgerencia de Servicios Públicos"
+  },
+  "C89": {
+   "~": "Los colectores hundidos se cambian"
+  },
+  "F181": "X",
+  "C100": "Rehabilitación",
+  "D100": {
+   "~": "Rehabilitación"
+  },
+  "E100": {
+   "~": "Colectores pluviales"
+  },
+  "F100": "Infraestructura",
+  "G100": "m",
+  "H100": 2380,
+  "I100": 3332000,
+  "C101": "Rehabilitación",
+  "D101": {
+   "~": "Rehabilitación"
+  },
+  "E101": {
+   "~": "Sumideros con rejilla"
+  },
+  "F101": "Infraestructura",
+  "G101": "Unidad",
+  "I101": 228800,
+  "C102": "Rehabilitación",
+  "D102": {
+   "~": "Rehabilitación"
+  },
+  "E102": {
+   "~": "Casetas de bombeo"
+  },
+  "F102": "Infraestructura",
+  "G102": "Unidad",
+  "H102": 3,
+  "I102": 174600,
+  "C103": "Ampliación marginal de la edificación u obra civil",
+  "D103": {
+   "~": "Construcción"
+  },
+  "E103": {
+   "~": "Sardineles peraltados de protección"
+  },
+  "F103": "Infraestructura",
+  "G103": "m",
+  "H103": 1950,
+  "I103": 351000,
+  "C104": "Ampliación marginal de la edificación u obra civil",
+  "D104": {
+   "~": "Construcción"
+  },
+  "E104": {
+   "~": "Muros parapeto"
+  },
+  "F104": "Infraestructura",
+  "G104": "m",
+  "H104": 260,
+  "I104": 312000,
+  "I115": 118300,
+  "I116": 204500,
+  "I117": 33900,
+  "G130": 555333.33,
+  "H130": 555333.33,
+  "I130": 555333.33,
+  "J130": 555333.33,
+  "K130": 555333.33,
+  "L130": 555333.35,
+  "I131": 57200,
+  "J131": 57200,
+  "K131": 57200,
+  "L131": 57200,
+  "H132": 87300,
+  "I132": 87300,
+  "J133": 117000,
+  "K133": 117000,
+  "L133": 117000,
+  "J134": 149500,
+  "K134": 162500,
+  "E147": 59150,
+  "F147": 59150,
+  "G148": 34083.33,
+  "H148": 34083.33,
+  "I148": 34083.33,
+  "J148": 34083.33,
+  "K148": 34083.33,
+  "L148": 34083.35,
+  "M149": 33900,
+  "H159": 396.67,
+  "I159": 396.67,
+  "J159": 396.67,
+  "K159": 396.67,
+  "L159": 396.67,
+  "M159": 396.65,
+  "J160": 22,
+  "K160": 22,
+  "L160": 22,
+  "M160": 22,
+  "I161": 2,
+  "J161": 1,
+  "K162": 650,
+  "L162": 650,
+  "M162": 650,
+  "K163": 130,
+  "L163": 130
+ },
+ "conflictos": {
+  "H101": [
+   88,
+   96
+  ]
+ },
+ "vacias": [
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "F178",
+  "F179",
+  "F180",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "H105",
+  "I105",
+  "C106",
+  "D106",
+  "E106",
+  "F106",
+  "G106",
+  "H106",
+  "I106",
+  "I120",
+  "E130",
+  "F130",
+  "M130",
+  "E131",
+  "F131",
+  "G131",
+  "H131",
+  "M131",
+  "E132",
+  "F132",
+  "G132",
+  "J132",
+  "K132",
+  "L132",
+  "M132",
+  "E133",
+  "F133",
+  "G133",
+  "H133",
+  "I133",
+  "M133",
+  "E134",
+  "F134",
+  "G134",
+  "H134",
+  "I134",
+  "L134",
+  "M134",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "K147",
+  "L147",
+  "M147",
+  "E148",
+  "F148",
+  "M148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "J149",
+  "K149",
+  "L149",
+  "F159",
+  "G159",
+  "N159",
+  "F160",
+  "G160",
+  "H160",
+  "I160",
+  "N160",
+  "F161",
+  "G161",
+  "H161",
+  "K161",
+  "L161",
+  "M161",
+  "N161",
+  "F162",
+  "G162",
+  "H162",
+  "I162",
+  "J162",
+  "N162",
+  "F163",
+  "G163",
+  "H163",
+  "I163",
+  "J163",
+  "M163",
+  "N163"
+ ],
+ "prohibidos": {
+  "E10": [
+   240113
+  ],
+  "F56": [
+   240113
+  ],
+  "H100": [
+   6800,
+   6.8
+  ]
+ },
+ "controles": {
+  "costo-total": 4742100
+ },
+ "final": {
+  "I118": 4755100
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

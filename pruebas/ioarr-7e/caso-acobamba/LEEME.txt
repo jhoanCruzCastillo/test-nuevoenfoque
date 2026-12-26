@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-E (no es un documento oficial)
+
+Caso: Acobamba: sistema de agua rural dañado por un deslizamiento, por núcleo ejecutor
+Plantilla: ioarr-7e. Lo genera generar_casos.py con los datos de caso_acobamba.py.
+
+Qué prueba: todo en un solo documento, registro dentro de los 30 días posteriores con su sustento, OPMI y UF de entidades distintas, operación a cargo de una JASS, núcleo ejecutor.
+Sin dato: código único, UEP, código de la unidad productora, liquidación, control concurrente.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7e/caso-acobamba

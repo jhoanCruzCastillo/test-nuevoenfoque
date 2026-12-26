@@ -1,0 +1,302 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Oyón: rehabilitación de una carretera departamental dañada por un sismo",
+ "celdas": {
+  "C8": {
+   "~": "Rehabilitación de calzada, puentes, muros"
+  },
+  "E10": 2752966,
+  "E12": {
+   "~": "327-2026-PCM"
+  },
+  "C82": {
+   "~": "La vía tiene 24,6 kilómetros"
+  },
+  "C89": {
+   "~": "Se recupera la calzada con"
+  },
+  "E18": {
+   "~": "Transporte"
+  },
+  "E20": {
+   "~": "Transporte terrestre"
+  },
+  "E22": {
+   "~": "Vías departamentales"
+  },
+  "E24": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "H29": "Gobierno Regional",
+  "H30": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Percy Nicho Bazalar"
+  },
+  "H35": "Gobierno Regional",
+  "H36": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de la Dirección"
+  },
+  "H38": {
+   "~": "Gladys Changa Ortiz"
+  },
+  "H41": "Gobierno Regional",
+  "H42": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "H43": {
+   "~": "Gerencia Regional de Infraestructura"
+  },
+  "H44": {
+   "~": "Rolando Susanibar Tello"
+  },
+  "H47": {
+   "~": "001 Sede Central Región"
+  },
+  "F60": {
+   "~": "Carretera departamental LM-131, tramo"
+  },
+  "F56": "LM-131",
+  "C65": "Lima",
+  "D65": "Oyón",
+  "E65": "Pachangara",
+  "F65": "Churín",
+  "G65": [
+   {
+    "~": "302 640 E"
+   },
+   {
+    "~": "302640 E"
+   }
+  ],
+  "C66": "Lima",
+  "D66": "Oyón",
+  "E66": "Oyón",
+  "F66": "Oyón",
+  "G66": [
+   {
+    "~": "310 275 E"
+   },
+   {
+    "~": "310275 E"
+   }
+  ],
+  "C100": "Rehabilitación",
+  "D100": {
+   "~": "Rehabilitación"
+  },
+  "E100": {
+   "~": "Calzada asfaltada"
+  },
+  "F100": "Infraestructura",
+  "G100": "km",
+  "H100": 9.4,
+  "I100": 8648000,
+  "C101": "Rehabilitación",
+  "D101": {
+   "~": "Rehabilitación"
+  },
+  "E101": {
+   "~": "Puentes de losa"
+  },
+  "F101": "Infraestructura",
+  "G101": "Unidad",
+  "H101": 2,
+  "I101": 1376000,
+  "C102": "Rehabilitación",
+  "D102": {
+   "~": "Rehabilitación"
+  },
+  "E102": {
+   "~": "Muros de contención"
+  },
+  "F102": "Infraestructura",
+  "G102": "m",
+  "H102": 420,
+  "I102": 1932000,
+  "C103": "Rehabilitación",
+  "D103": {
+   "~": "Rehabilitación"
+  },
+  "E103": {
+   "~": "Alcantarillas metálicas"
+  },
+  "F103": "Infraestructura",
+  "G103": "Unidad",
+  "H103": 11,
+  "I103": 385000,
+  "I115": 246200,
+  "I116": 553900,
+  "I117": 46500,
+  "I120": 215000,
+  "F179": "X",
+  "G130": 1235428.57,
+  "H130": 1235428.57,
+  "I130": 1235428.57,
+  "J130": 1235428.57,
+  "K130": 1235428.57,
+  "L130": 1235428.57,
+  "M130": 1235428.58,
+  "G131": 344000,
+  "H131": 344000,
+  "I131": 344000,
+  "J131": 344000,
+  "H132": 386400,
+  "I132": 386400,
+  "J132": 386400,
+  "K132": 386400,
+  "L132": 386400,
+  "H133": 176000,
+  "I133": 209000,
+  "E147": 123100,
+  "F147": 123100,
+  "G148": 79128.57,
+  "H148": 79128.57,
+  "I148": 79128.57,
+  "J148": 79128.57,
+  "K148": 79128.57,
+  "L148": 79128.57,
+  "M148": 79128.58,
+  "N149": 46500,
+  "H159": 1.34,
+  "I159": 1.34,
+  "J159": 1.34,
+  "K159": 1.34,
+  "L159": 1.34,
+  "M159": 1.34,
+  "N159": 1.36,
+  "H160": 0.5,
+  "I160": 0.5,
+  "J160": 0.5,
+  "K160": 0.5,
+  "I161": 84,
+  "J161": 84,
+  "K161": 84,
+  "L161": 84,
+  "M161": 84,
+  "I162": 6,
+  "J162": 5,
+  "H50": {
+   "~": "Dirección Regional de Transportes y Comunicaciones de Lima"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "F14",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "C68",
+  "D68",
+  "E68",
+  "F68",
+  "G68",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "H104",
+  "I104",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "H105",
+  "I105",
+  "F178",
+  "F180",
+  "F181",
+  "E130",
+  "F130",
+  "N130",
+  "E131",
+  "F131",
+  "K131",
+  "L131",
+  "M131",
+  "N131",
+  "E132",
+  "F132",
+  "G132",
+  "M132",
+  "N132",
+  "E133",
+  "F133",
+  "G133",
+  "J133",
+  "K133",
+  "L133",
+  "M133",
+  "N133",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "K147",
+  "L147",
+  "M147",
+  "N147",
+  "E148",
+  "F148",
+  "N148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "J149",
+  "K149",
+  "L149",
+  "M149",
+  "F159",
+  "G159",
+  "O159",
+  "F160",
+  "G160",
+  "L160",
+  "M160",
+  "N160",
+  "O160",
+  "F161",
+  "G161",
+  "H161",
+  "N161",
+  "O161",
+  "F162",
+  "G162",
+  "H162",
+  "K162",
+  "L162",
+  "M162",
+  "N162",
+  "O162"
+ ],
+ "prohibidos": {
+  "E10": [
+   239880
+  ],
+  "F56": [
+   239880
+  ]
+ },
+ "controles": {
+  "costo-total": 13154600
+ },
+ "final": {
+  "I118": 13187600
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

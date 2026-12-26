@@ -239,6 +239,44 @@
       ]
     },
     {
+      "id": "mef-formato-7e",
+      "titulo": "Formato N° 07-E: Registro de IOARR - Estado de Emergencia por peligro inminente u ocurrencia de desastres",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01; denominación modificada por la R.D. N° 0002-2023-EF/63.01",
+      "archivo": "fuentes/mef/Formato7E.xlsx",
+      "url": "https://www.mef.gob.pe/es/anexos-y-formatos",
+      "uso": "El formato oficial. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/ioarr-7e/preparar_base.py), con sus cuadros ampliados.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "mef-ds-199-2026",
+      "titulo": "Modifica la Tercera Disposición Complementaria Final del Reglamento del D. Leg. N° 1252 (inversiones ante declaratorias de estado de emergencia)",
+      "emisor": "MEF",
+      "norma": "D.S. N° 199-2026-EF",
+      "archivo": "fuentes/mef/DS_199-2026-EF.pdf",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2556846-2",
+      "texto": "texto/DS_199-2026-EF.txt",
+      "uso": "Las inversiones en emergencia se atienden con IOARR; las aprobadas con la R.D. N° 005-2020-EF/63.01 siguen con sus reglas hasta que la DGPMI emita las nuevas disposiciones.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "minedu-fondes-2026",
+      "titulo": "Lineamientos para emitir la opinión técnica del Sector Educación sobre solicitudes de financiamiento de inversiones ante el FONDES",
+      "emisor": "MINEDU – Unidad de Programación e Inversiones",
+      "norma": "Marzo de 2026",
+      "archivo": "fuentes/minedu/MINEDU_Lineamientos_FONDES_2026.pdf",
+      "url": "https://www.minedu.gob.pe/programacion-multianual-inversiones/pdf/2026/abril/fondes_2026_Lineamientos.pdf",
+      "texto": "texto/MINEDU_Lineamientos_FONDES_2026.txt",
+      "uso": "Contenido mínimo de sustento del Formato 07-E y lista de verificación de la OPMI para inversiones de educación: tipos de IOARR por declaratoria, 40 % de la unidad productora, SINPAD y EDAN.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
       "id": "mef-lineamientos-ioarr",
       "titulo": "Lineamientos para la identificación y registro de las inversiones de optimización, de ampliación marginal, de rehabilitación y de reposición",
       "emisor": "MEF – DGPMI",

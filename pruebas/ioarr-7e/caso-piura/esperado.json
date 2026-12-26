@@ -1,0 +1,317 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Piura: colegio inundado, rehabilitación de aulas y reposición de mobiliario y equipos",
+ "celdas": {
+  "C8": {
+   "~": "Reparación de pabellón de aulas"
+  },
+  "E10": 2751204,
+  "E12": {
+   "~": "318-2026-PCM"
+  },
+  "E18": {
+   "~": "Educación"
+  },
+  "E20": {
+   "~": "Educación básica"
+  },
+  "E22": {
+   "~": "Educación primaria"
+  },
+  "E24": {
+   "~": "Educación"
+  },
+  "H29": "Gobierno Local",
+  "H30": {
+   "~": "Municipalidad Provincial de Piura"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Marlene Yarlequé Sosa"
+  },
+  "H35": "Gobierno Local",
+  "H36": {
+   "~": "Municipalidad Provincial de Piura"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de Estudios y"
+  },
+  "H38": {
+   "~": "Orlando Chero Ipanaqué"
+  },
+  "H41": "Gobierno Local",
+  "H42": {
+   "~": "Municipalidad Provincial de Piura"
+  },
+  "H43": {
+   "~": "Gerencia de Infraestructura y Proyectos"
+  },
+  "H44": {
+   "~": "Lucía Palacios Nole"
+  },
+  "H47": {
+   "~": "301529 Municipalidad Provincial de"
+  },
+  "F60": {
+   "~": "Institución Educativa 14132 Víctor"
+  },
+  "F56": "0418236",
+  "C65": "Piura",
+  "D65": "Piura",
+  "E65": "Catacaos",
+  "F65": "Pedregal Chico",
+  "G65": [
+   {
+    "~": "533 418 E"
+   },
+   {
+    "~": "533418 E"
+   }
+  ],
+  "C82": {
+   "~": "El colegio tenía tres pabellones"
+  },
+  "C89": {
+   "~": "Se renuevan los pisos con"
+  },
+  "H50": {
+   "~": "Unidad de Gestión Educativa Local La Unión"
+  },
+  "F179": "X",
+  "C100": "Rehabilitación",
+  "D100": {
+   "~": "Reparación"
+  },
+  "E100": {
+   "~": "Pabellón de aulas"
+  },
+  "F100": "Infraestructura",
+  "G100": "m2",
+  "H100": 428,
+  "I100": 684800,
+  "C101": "Rehabilitación",
+  "D101": {
+   "~": "Reparación"
+  },
+  "E101": {
+   "~": "Batería de servicios higiénicos"
+  },
+  "F101": "Infraestructura",
+  "G101": "m2",
+  "H101": 46,
+  "I101": 138000,
+  "C102": "Rehabilitación",
+  "D102": {
+   "~": "Reparación"
+  },
+  "E102": {
+   "~": "Cobertura liviana del pabellón"
+  },
+  "F102": "Infraestructura",
+  "G102": "m2",
+  "H102": 310,
+  "I102": 93000,
+  "C103": "Reposición",
+  "D103": {
+   "~": "Adquisición"
+  },
+  "E103": {
+   "~": "Mobiliario de aula"
+  },
+  "F103": "Mobiliario",
+  "G103": "Módulo",
+  "H103": 180,
+  "I103": 61200,
+  "C104": "Reposición",
+  "D104": {
+   "~": "Adquisición"
+  },
+  "E104": {
+   "~": "Computadoras portátiles"
+  },
+  "F104": "Equipamiento",
+  "G104": "Unidad",
+  "I104": 67200,
+  "C105": "Reposición",
+  "D105": {
+   "~": "Adquisición"
+  },
+  "E105": {
+   "~": "Proyectores multimedia"
+  },
+  "F105": "Equipamiento",
+  "G105": "Unidad",
+  "H105": 6,
+  "I105": 19800,
+  "I115": 38600,
+  "I116": 51400,
+  "I117": 12500,
+  "G130": 171200,
+  "H130": 171200,
+  "I130": 171200,
+  "J130": 171200,
+  "G131": 69000,
+  "H131": 69000,
+  "I132": 46500,
+  "J132": 46500,
+  "J133": 61200,
+  "J134": 67200,
+  "J135": 19800,
+  "E147": 19300,
+  "F147": 19300,
+  "G148": 12850,
+  "H148": 12850,
+  "I148": 12850,
+  "J148": 12850,
+  "K149": 12500,
+  "H159": 107,
+  "I159": 107,
+  "J159": 107,
+  "K159": 107,
+  "H160": 23,
+  "I160": 23,
+  "J161": 155,
+  "K161": 155,
+  "K162": 180,
+  "K163": 24,
+  "K164": 6
+ },
+ "conflictos": {
+  "H104": [
+   24,
+   20
+  ]
+ },
+ "vacias": [
+  "F14",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "F178",
+  "F180",
+  "F181",
+  "C106",
+  "D106",
+  "E106",
+  "F106",
+  "G106",
+  "H106",
+  "I106",
+  "C107",
+  "D107",
+  "E107",
+  "F107",
+  "G107",
+  "H107",
+  "I107",
+  "I120",
+  "E130",
+  "F130",
+  "K130",
+  "E131",
+  "F131",
+  "I131",
+  "J131",
+  "K131",
+  "E132",
+  "F132",
+  "G132",
+  "H132",
+  "K132",
+  "E133",
+  "F133",
+  "G133",
+  "H133",
+  "I133",
+  "K133",
+  "E134",
+  "F134",
+  "G134",
+  "H134",
+  "I134",
+  "K134",
+  "E135",
+  "F135",
+  "G135",
+  "H135",
+  "I135",
+  "K135",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "K147",
+  "E148",
+  "F148",
+  "K148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "J149",
+  "F159",
+  "G159",
+  "L159",
+  "F160",
+  "G160",
+  "J160",
+  "K160",
+  "L160",
+  "F161",
+  "G161",
+  "H161",
+  "I161",
+  "L161",
+  "F162",
+  "G162",
+  "H162",
+  "I162",
+  "J162",
+  "L162",
+  "F163",
+  "G163",
+  "H163",
+  "I163",
+  "J163",
+  "L163",
+  "F164",
+  "G164",
+  "H164",
+  "I164",
+  "J164",
+  "L164"
+ ],
+ "prohibidos": {
+  "E10": [
+   238417
+  ],
+  "F56": [
+   238417
+  ],
+  "H100": [
+   620
+  ],
+  "I100": [
+   1240000
+  ]
+ },
+ "controles": {
+  "costo-total": 1166500
+ },
+ "final": {
+  "I118": 1166500
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

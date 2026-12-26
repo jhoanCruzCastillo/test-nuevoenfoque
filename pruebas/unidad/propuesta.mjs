@@ -1872,5 +1872,28 @@ log('\nfilas por nombre (ficha de riego)');
   igual('la cita cortada se completa: la frase nombra las tres marcas', lineaEnDosFilas(io, marcas, `${objetivo} los tiempos de producción y reducir los tiempos del usuario en colas y desplazamientos.`).size, 0);
 }
 
+// ---------------------------------------------------------------- Formato 07-E: la memoria y el cuadro de costos
+{
+  const { filasConCifras } = await import('../../backend/llenado/porCuadro.mjs');
+  const { erratasSinUbicar } = await import('../../backend/llenado/renglones.mjs');
+  const e = await esquemaListo(registro.get('ioarr-7e'));
+  const d = (o) => Object.entries(o).map(([campo, valor]) => ({ campo, valor, cita: String(valor) }));
+  const en = (m, id) => Object.fromEntries((m.get(id) ?? []).map((x) => [x.campo, x.valor]));
+  const memoria = d({ C100: 'Rehabilitación', D100: 'Cambio', E100: 'Apoyos de neopreno', F100: 'Infraestructura', C101: 'Rehabilitación', D101: 'Colocación', E101: 'Topes sísmicos', F101: 'Infraestructura', C102: 'Rehabilitación', D102: 'Reconstrucción', E102: 'Muros de contención', F102: 'Infraestructura', H102: 420 });
+  const costos = d({ E100: 'Calzada asfaltada', G100: 'km', I100: 8648000, E101: 'Muros de contención', G101: 'm', I101: 1932000 });
+  const juntos = new Map([['m', memoria], ['c', costos]]);
+  const orden = alinearNumeradas(e, juntos);
+  igual('el orden de los activos lo da el archivo con los costos', [en(orden, 'c').E100 ?? 'Calzada asfaltada', en(orden, 'm').E101], ['Calzada asfaltada', 'Muros de contención']);
+  const limpio = filasConCifras(e, new Map([...juntos, ...orden]));
+  igual('las partes que describe la memoria no son activos', Object.values(en(limpio, 'm')).some((x) => /neopreno|Topes/.test(x)), false);
+  const discute = (otro) => en(filasConCifras(e, new Map([['c', d({ E100: 'Diques', G100: 'm3', H100: 3360, I100: 9, E101: 'Laptops', G101: 'Unidad', H101: 24, I101: 9, E102: 'Canal', G102: 'm', H102: 1340, I102: 9 })], ['o', d(otro)]])), 'o');
+  igual('«cuatro diques» no discute con 3 360 m3', discute({ E100: 'Diques', H100: 4 }), {});
+  igual('«20 laptops» sí discute con 24', discute({ E101: 'Laptops', H101: 20 }), { H101: 20 });
+  igual('otra cantidad en la misma unidad también', filasConCifras(e, new Map([['c', d({ G102: 'm', H102: 1340, I102: 9 })], ['o', d({ G102: 'm', H102: 1430 })]])).get('o')?.map((x) => x.campo), ['H102']);
+  const muro = ['I104', 'K134', 'J134'].map((campo) => ({ campo, valor: campo === 'I104' ? 299000 : 149500, cita: 'Muros parapeto | 149 500 | 149 500 | 299 000' }));
+  const dos = 'El costo de inversión de los muros parapeto no es S/ 299 000 sino S/ 312 000; por eso su monto en el mes 7 del cronograma financiero no es S/ 149 500 sino S/ 162 500. Lo demás no cambia.';
+  igual('dos correcciones en una frase: el costo y su mes', erratasSinUbicar(e, dos, [], muro).map((x) => [x.campo, x.valor]), [['I104', 312000], ['K134', 162500]]);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

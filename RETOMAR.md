@@ -1068,7 +1068,7 @@ En la plataforma: migración `2026-12-25-000122` (código `7C-D1`, nace archivad
 
 ## Plantilla nueva: Formato N° 07-D, registro de IOARR en estado de emergencia, `ioarr-7d` (2026-12-26, afinada con Claude; con OpenAI falta probarla)
 Las mismas inversiones del 07-C, para una emergencia del artículo 137 de la Constitución (orden interno, catástrofe, graves circunstancias).
-Por peligro inminente o desastres va el 07-E, que aún no está. Pide el decreto que declara la emergencia y, si se registra hasta 30 días
+Por peligro inminente o desastres va el 07-E (`ioarr-7e`). Pide el decreto que declara la emergencia y, si se registra hasta 30 días
 después de vencida, el sustento. Se ejecuta en un año, prorrogable otro. No pide brecha ni mantenimiento por año.
 1 009 campos, 33 numerales, 69 reglas de revisión. Formato y R.D. 0002-2023-EF/63.01 en `conocimiento/fuentes/mef/`.
 **Por comprobar**: la web del MEF bloquea la descarga automática (no se comprobó que el Excel sea idéntico al publicado hoy). El
@@ -1089,3 +1089,31 @@ escritos y verificados, fórmulas iguales a las de los documentos y revisión si
 capacidad distinta que solo aparece en una frase suelta de un escaneado no se avisa como conflicto (se propone la del cuadro).
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
 En la plataforma: migración `2026-12-25-000123` (código `7D-D1`, nace archivada).
+
+## Plantilla nueva: Formato N° 07-E, IOARR por peligro inminente u ocurrencia de desastres, `ioarr-7e` (2026-12-26, afinada con Claude; con OpenAI falta probarla)
+El último de los formatos generales. Por peligro inminente: ampliación marginal de la edificación u obra civil y rehabilitación. Por desastres:
+rehabilitación (solo infraestructura) y reposición. Se aprueba durante la emergencia o hasta 30 días después con sustento; se ejecuta en un año,
+prorrogable otro. Una sola hoja (`Formato 02 IOARR`), 753 campos, 16 numerales, 42 reglas; sin brecha, financiamiento ni registro simplificado.
+La ficha amplía los cuadros a 15 activos, 18 meses y 4 localizaciones, y agrega la fila del sustento fuera de plazo.
+**Normas**: R.D. 0002-2023-EF/63.01 (manda sobre la nota del Excel, que aún dice 6 meses), D.S. 199-2026-EF y Lineamientos del Minedu para el
+FONDES (marzo de 2026; su límite de 40 % de la unidad productora es solo para educación: está en las reglas del asistente, no en la revisión).
+**Por comprobar**: la web del MEF bloquea la descarga automática (no se comprobó que el Excel sea idéntico al publicado hoy ni se leyeron sus
+instructivos de 2019). El D.S. 199-2026-EF anuncia nuevas disposiciones de la DGPMI; no se encontraron publicadas.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` (usa el del 7C) y `generar.py`.
+**Comprobaciones sin IA**: `probar_formulas.py`, `generar_casos.py`, `verificar_casos.py`. El motor de casos usa las ayudas del del 7C.
+Ocho casos: piura (colegio inundado), chosica (peligro inminente), oyon (carretera, más de 10 millones), acobamba (JASS, fuera de plazo, núcleo
+ejecutor), moquegua (hospital, 13 activos), camana (riego, tres localizaciones), y de control lambayeque (obras por impuestos) y tarata.
+**Motor** (119 fichas guardadas de otras 11 plantillas proponen lo mismo que antes):
+- `conCifras.manda`: el archivo con los costos también pone el orden de las filas. Una memoria que describía «topes» y «estribos» daba más filas,
+  tapaba dos activos y corría sus cronogramas.
+- `conCifras.discuten` (nuevo, solo en el 7E): otra cantidad para el mismo activo, en la misma unidad, sale como conflicto en vez de descartarse.
+  6A, 6B, 7C y 7D siguen descartándola sin aviso; se puede activar igual en sus `plantilla.json`, probando antes.
+- Erratas: dos correcciones en una línea («… no es A sino B; por eso su monto en el mes 5 no es C sino D»); antes se perdía la primera.
+**Base**: el Excel oficial trae letra blanca en el código y las localizaciones de la unidad productora (lo escrito no se veía); `preparar_base.py`
+la quita. Se buscó lo mismo en las demás plantillas: solo en la agropecuaria (`fte-adp`), H584 y H658 de «COSTO TOTAL», sin corregir.
+**Con Claude** (US$ 0,85 de un tope de 5). Con la versión final, los ocho casos al 100 % (849 celdas) y sin valores falsos. En su primera
+lectura los de control dieron 99 % (lambayeque: la errata de arriba) y 100 % (tarata). Lambayeque y moquegua se llenaron también desde la web:
+113 y 163 campos escritos y verificados, totales iguales a los de los documentos y revisión sin errores ni avisos. En lambayeque el análisis
+señala que el total del documento (4 742 100) no es el de la ficha (4 755 100): es correcto, la errata cambia un costo y no el total.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas; las de otras seis plantillas no cambian); sin gasto.
+En la plataforma: migración `2026-12-26-000124` (código `7E-D1`, nace archivada).

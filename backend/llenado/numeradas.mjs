@@ -7,6 +7,7 @@
 // no se tocan: su número es el de la fila de otro cuadro. Tampoco las filas cuyo número dice cuál es («alternativa 1»,
 // «Año 5»).
 import { parecido } from './propuesta.mjs';
+import { enRango } from './porCuadro.mjs';
 import { clave, iguales } from './valores.mjs';
 
 const NUMERADA = /^(.*[a-zñáéíóú].*?)\s+(\d{1,2})$/i;
@@ -171,6 +172,13 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
     // elementos en otro cuadro (las metas).
     const columnasDe = (l) => (t.libre ? new Set(l.filas.flatMap((f) => [...f.valores.keys()])).size : 0);
 
+    // Si la plantilla dice que manda el archivo con las cifras del cuadro (los costos), también pone el orden: una memoria
+    // que describe la obra por partes («los topes», «los estribos») da más filas, pero no son los activos.
+    const conCuadro = (l) =>
+      +(esquema.conCifras ?? []).some(
+        ({ cifras, min = 1, manda }) => manda && l.filas.filter((f) => f.datos.some(({ d }) => !vacia(d.valor) && enRango(d.campo, esquema.porId.get(d.campo), cifras))).length >= min
+      );
+
     // El orden que manda: las filas ya escritas en la ficha o las del archivo con más datos.
     const escritas = t.filas.map((_, i) => {
       const valores = new Map();
@@ -185,7 +193,7 @@ export function alinearNumeradas(esquema, porArchivo, actuales = new Map()) {
     let colNombre = escritas.length ? columnaDeNombre(t, escritas) : null;
     let guia = null;
     if (colNombre === null) {
-      for (const l of [...listas].sort((a, b) => columnasDe(b) - columnasDe(a) || peso(b) - peso(a))) {
+      for (const l of [...listas].sort((a, b) => conCuadro(b) - conCuadro(a) || columnasDe(b) - columnasDe(a) || peso(b) - peso(a))) {
         colNombre = columnaDeNombre(t, l.filas);
         if (colNombre !== null) {
           guia = l;

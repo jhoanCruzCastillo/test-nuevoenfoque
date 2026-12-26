@@ -1,0 +1,5 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-E (no es un documento oficial)
+
+El costo de inversión de las alcantarillas metálicas no es S/ 352 000 sino S/ 385 000; por eso su monto en el mes 5 del cronograma financiero no es S/ 176 000 sino S/ 209 000. Lo demás no cambia.

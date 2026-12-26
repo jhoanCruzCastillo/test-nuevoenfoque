@@ -1,0 +1,5 @@
+FE DE ERRATAS
+
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-E (no es un documento oficial)
+
+El costo de inversión de los muros parapeto no es S/ 299 000 sino S/ 312 000; por eso su monto en el mes 7 del cronograma financiero no es S/ 149 500 sino S/ 162 500. Lo demás no cambia.

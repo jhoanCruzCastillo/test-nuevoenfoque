@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 07-E (no es un documento oficial)
+
+Caso: Camaná: infraestructura de riego dañada por la crecida del río
+Plantilla: ioarr-7e. Lo genera generar_casos.py con los datos de caso_camana.py.
+
+Qué prueba: tres localizaciones, el sustento en un escaneado, un conflicto (metros de canal), OPMI de una entidad y UF de otra, operación a cargo de una junta de usuarios.
+Sin dato: código de la unidad productora, control concurrente, registro fuera de plazo.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/ioarr-7e/caso-camana

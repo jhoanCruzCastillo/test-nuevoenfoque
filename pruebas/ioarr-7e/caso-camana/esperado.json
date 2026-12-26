@@ -1,0 +1,295 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Camaná: infraestructura de riego dañada por la crecida del río",
+ "celdas": {
+  "C8": {
+   "~": "Rehabilitación de bocatoma, canal principal"
+  },
+  "E10": 2754019,
+  "E12": {
+   "~": "341-2026-PCM"
+  },
+  "E18": {
+   "~": "Agropecuaria"
+  },
+  "E20": {
+   "~": "Riego"
+  },
+  "E22": {
+   "~": "Infraestructura de riego"
+  },
+  "E24": {
+   "~": "Desarrollo Agrario y Riego"
+  },
+  "H29": "Gobierno Nacional",
+  "H30": {
+   "~": "Ministerio de Desarrollo Agrario y"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Ítalo Barreda Zúñiga"
+  },
+  "H35": "Gobierno Nacional",
+  "H36": {
+   "~": "Programa Subsectorial de Irrigaciones"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de Riego Costa"
+  },
+  "H38": {
+   "~": "Elsa Neyra Chirinos"
+  },
+  "H41": "Gobierno Nacional",
+  "H42": {
+   "~": "Programa Subsectorial de Irrigaciones"
+  },
+  "H43": {
+   "~": "Unidad Gerencial de Infraestructura de"
+  },
+  "H44": {
+   "~": "Gonzalo Manrique Ascuña"
+  },
+  "H47": {
+   "~": "006 Programa Subsectorial de"
+  },
+  "F60": {
+   "~": "Sistema de riego Camaná"
+  },
+  "C65": "Arequipa",
+  "D65": "Camaná",
+  "E65": "Nicolás de Piérola",
+  "F65": "San Gregorio",
+  "G65": [
+   {
+    "~": "746 330 E"
+   },
+   {
+    "~": "746330 E"
+   }
+  ],
+  "C66": "Arequipa",
+  "D66": "Camaná",
+  "E66": "Samuel Pastor",
+  "F66": "La Pampa",
+  "G66": [
+   {
+    "~": "742 915 E"
+   },
+   {
+    "~": "742915 E"
+   }
+  ],
+  "C67": "Arequipa",
+  "D67": "Camaná",
+  "E67": "Quilca",
+  "F67": "Pampa Grande",
+  "G67": [
+   {
+    "~": "738 480 E"
+   },
+   {
+    "~": "738480 E"
+   }
+  ],
+  "H50": {
+   "~": "Junta de Usuarios del Sector Hidráulico Menor Camaná"
+  },
+  "C82": {
+   "~": "La bocatoma derivaba 9,5 m3/s"
+  },
+  "C89": {
+   "~": "Se reconstruye el barraje fijo"
+  },
+  "C100": "Rehabilitación",
+  "D100": {
+   "~": "Rehabilitación"
+  },
+  "E100": {
+   "~": "Bocatoma y barraje fijo"
+  },
+  "F100": "Infraestructura",
+  "G100": "Unidad",
+  "H100": 1,
+  "I100": 1870000,
+  "C101": "Rehabilitación",
+  "D101": {
+   "~": "Rehabilitación"
+  },
+  "E101": {
+   "~": "Canal principal"
+  },
+  "F101": "Infraestructura",
+  "G101": "m",
+  "I101": 1742000,
+  "C102": "Reposición",
+  "D102": {
+   "~": "Adquisición"
+  },
+  "E102": {
+   "~": "Compuertas metálicas"
+  },
+  "F102": "Equipamiento",
+  "G102": "Unidad",
+  "H102": 4,
+  "I102": 126400,
+  "C103": "Reposición",
+  "D103": {
+   "~": "Adquisición"
+  },
+  "E103": {
+   "~": "Mecanismo de izaje motorizado"
+  },
+  "F103": "Equipamiento",
+  "G103": "Juego",
+  "H103": 2,
+  "I103": 58200,
+  "I115": 94600,
+  "I116": 162300,
+  "I117": 27500,
+  "G130": 374000,
+  "H130": 374000,
+  "I130": 374000,
+  "J130": 374000,
+  "K130": 374000,
+  "G131": 290333.33,
+  "H131": 290333.33,
+  "I131": 290333.33,
+  "J131": 290333.33,
+  "K131": 290333.33,
+  "L131": 290333.35,
+  "K132": 126400,
+  "K133": 58200,
+  "E147": 47300,
+  "F147": 47300,
+  "G148": 27050,
+  "H148": 27050,
+  "I148": 27050,
+  "J148": 27050,
+  "K148": 27050,
+  "L148": 27050,
+  "M149": 27500,
+  "H159": 0.2,
+  "I159": 0.2,
+  "J159": 0.2,
+  "K159": 0.2,
+  "L159": 0.2,
+  "H160": 223.33,
+  "I160": 223.33,
+  "J160": 223.33,
+  "K160": 223.33,
+  "L160": 223.33,
+  "M160": 223.35,
+  "L161": 4,
+  "L162": 2,
+  "F179": "X"
+ },
+ "conflictos": {
+  "H101": [
+   1340,
+   1430
+  ]
+ },
+ "vacias": [
+  "F14",
+  "F56",
+  "C68",
+  "D68",
+  "E68",
+  "F68",
+  "G68",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "H104",
+  "I104",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "H105",
+  "I105",
+  "I120",
+  "E130",
+  "F130",
+  "L130",
+  "M130",
+  "E131",
+  "F131",
+  "M131",
+  "E132",
+  "F132",
+  "G132",
+  "H132",
+  "I132",
+  "J132",
+  "L132",
+  "M132",
+  "E133",
+  "F133",
+  "G133",
+  "H133",
+  "I133",
+  "J133",
+  "L133",
+  "M133",
+  "G147",
+  "H147",
+  "I147",
+  "J147",
+  "K147",
+  "L147",
+  "M147",
+  "E148",
+  "F148",
+  "M148",
+  "E149",
+  "F149",
+  "G149",
+  "H149",
+  "I149",
+  "J149",
+  "K149",
+  "L149",
+  "F159",
+  "G159",
+  "M159",
+  "N159",
+  "F160",
+  "G160",
+  "N160",
+  "F161",
+  "G161",
+  "H161",
+  "I161",
+  "J161",
+  "K161",
+  "M161",
+  "N161",
+  "F162",
+  "G162",
+  "H162",
+  "I162",
+  "J162",
+  "K162",
+  "M162",
+  "N162",
+  "F178",
+  "F180",
+  "F181"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 4081000
+ },
+ "final": {
+  "I118": 4081000
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}

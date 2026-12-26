@@ -1,0 +1,146 @@
+[
+ {
+  "id": "0",
+  "titulo": "Datos iniciales",
+  "padre": null,
+  "archivo": "instructivo/0.md",
+  "caracteres": 1548,
+  "filaIni": 3,
+  "filaFin": 15
+ },
+ {
+  "id": "A",
+  "titulo": "Responsabilidad funcional de la inversión",
+  "padre": null,
+  "archivo": "instructivo/A.md",
+  "caracteres": 388,
+  "filaIni": 16,
+  "filaFin": 25
+ },
+ {
+  "id": "B",
+  "titulo": "Institucionalidad",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 114,
+  "filaIni": 26,
+  "filaFin": 51
+ },
+ {
+  "id": "B.1",
+  "titulo": "Oficina de Programación Multianual de Inversiones (OPMI)",
+  "padre": "B",
+  "archivo": "instructivo/B.1.md",
+  "caracteres": 94,
+  "filaIni": 28,
+  "filaFin": 33
+ },
+ {
+  "id": "B.2",
+  "titulo": "Unidad Formuladora (UF)",
+  "padre": "B",
+  "archivo": "instructivo/B.2.md",
+  "caracteres": 147,
+  "filaIni": 34,
+  "filaFin": 39
+ },
+ {
+  "id": "B.3",
+  "titulo": "Unidad Ejecutora de Inversiones (UEI)",
+  "padre": "B",
+  "archivo": "instructivo/B.3.md",
+  "caracteres": 295,
+  "filaIni": 40,
+  "filaFin": 45
+ },
+ {
+  "id": "B.4",
+  "titulo": "Unidad Ejecutora Presupuestal (UEP)",
+  "padre": "B",
+  "archivo": "instructivo/B.4.md",
+  "caracteres": 91,
+  "filaIni": 46,
+  "filaFin": 48
+ },
+ {
+  "id": "B.5",
+  "titulo": "Entidad u órgano responsable de la operación y mantenimiento",
+  "padre": "B",
+  "archivo": "instructivo/B.5.md",
+  "caracteres": 127,
+  "filaIni": 49,
+  "filaFin": 51
+ },
+ {
+  "id": "C",
+  "titulo": "Datos generales",
+  "padre": null,
+  "archivo": "instructivo/C.md",
+  "caracteres": 54,
+  "filaIni": 52,
+  "filaFin": 75
+ },
+ {
+  "id": "C.1",
+  "titulo": "Datos de la inversión",
+  "padre": "C",
+  "archivo": "instructivo/C.1.md",
+  "caracteres": 392,
+  "filaIni": 54,
+  "filaFin": 75
+ },
+ {
+  "id": "D",
+  "titulo": "Registro de IOARR en la emergencia",
+  "padre": null,
+  "archivo": "instructivo/D.md",
+  "caracteres": 80,
+  "filaIni": 76,
+  "filaFin": 182
+ },
+ {
+  "id": "D.1",
+  "titulo": "Inversiones de emergencia: situación y solución",
+  "padre": "D",
+  "archivo": "instructivo/D.1.md",
+  "caracteres": 865,
+  "filaIni": 78,
+  "filaFin": 94
+ },
+ {
+  "id": "D.2",
+  "titulo": "Metas físicas y costo",
+  "padre": "D",
+  "archivo": "instructivo/D.2.md",
+  "caracteres": 951,
+  "filaIni": 95,
+  "filaFin": 122
+ },
+ {
+  "id": "D.3",
+  "titulo": "Cronograma de ejecución financiera",
+  "padre": "D",
+  "archivo": "instructivo/D.3.md",
+  "caracteres": 421,
+  "filaIni": 123,
+  "filaFin": 154
+ },
+ {
+  "id": "D.4",
+  "titulo": "Cronograma de ejecución física",
+  "padre": "D",
+  "archivo": "instructivo/D.4.md",
+  "caracteres": 188,
+  "filaIni": 155,
+  "filaFin": 174
+ },
+ {
+  "id": "D.5",
+  "titulo": "Modalidad de ejecución prevista",
+  "padre": "D",
+  "archivo": "instructivo/D.5.md",
+  "caracteres": 106,
+  "filaIni": 175,
+  "filaFin": 182
+ }
+]

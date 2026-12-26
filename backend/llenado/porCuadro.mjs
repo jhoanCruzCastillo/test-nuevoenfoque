@@ -21,7 +21,9 @@
 //   y porque solo trae el nombre y el monto.
 // - `conCifras`: [{ "filas": "BREC!B29:E34", "cifras": "BREC!F29:O34" }]: un archivo que no da ninguna cifra de ese cuadro
 //   (solo menciona el servicio) no agrega filas que nadie más tiene. `min`: cuántas cifras hacen falta para que valga como
-//   el cuadro; `manda`: además, lo que da el archivo con el cuadro va antes que lo que otro menciona.
+//   el cuadro; `manda`: además, lo que da el archivo con el cuadro va antes que lo que otro menciona, y su orden es el de las
+//   filas; `discuten`: { "celdas", "unidad" }: las celdas en que, aun así, un número distinto para la misma fila se muestra como
+//   conflicto (la cantidad), si está en la misma unidad: «cuatro diques» no discute con «3 360 m3».
 // - `enSuPeriodo`: [{ "nombres": "COST!B73:B78", "montos": "COST!F73:O78" }]: cuadros con pocos montos y muchos años vacíos;
 //   el año de cada monto se lee del encabezado del documento.
 // - `porProceso`: [{ "nombres": "TECN!E46:E61", "clave": "TECN!G46:G61", "datos": "TECN!G46:L61", "inicios": [46],
@@ -227,7 +229,7 @@ export function ubigeosPorNombre(esquema, porArchivo, actuales = new Map()) {
 }
 
 const plana = (x) => clave(String(x ?? '').replace(/[|\t]/g, ' ')).replace(/\s+/g, ' ').trim();
-const enRango = (id, c, t) => {
+export const enRango = (id, c, t) => {
   const r = rango(t);
   return id.startsWith(r.cod) && (r.cod || !id.includes('!')) && c.col >= r.c1 && c.col <= r.c2 && c.fila >= r.f1 && c.fila <= r.f2;
 };
@@ -287,11 +289,14 @@ export function sinDeducidos(esquema, porArchivo, textos, actuales = new Map()) 
   return cambian;
 }
 
+// Unidades que miden (m, m2, km, ha, l/s, kg…), no que cuentan cosas (unidad, módulo, juego, punto).
+const MEDIDA = /^(?:[ck]?m[23²³]?l?|ml|metros?\b.*|kilometros?|ha|hectareas?|l|lts?|litros?|l\/s|kg|kilos?|t|tn|toneladas?|gl|glb|global|%)$/;
+
 /** Filas que un archivo sin cifras agregaría a un cuadro que otro sí llena (después de ubicar cada fila por su nombre). */
 export function filasConCifras(esquema, porArchivo) {
   const cambian = new Map();
   const en = (d, t) => esquema.porId.has(d.campo) && enRango(d.campo, esquema.porId.get(d.campo), t);
-  for (const { filas, cifras, min = 1, manda = false } of esquema.conCifras ?? []) {
+  for (const { filas, cifras, min = 1, manda = false, discuten = null } of esquema.conCifras ?? []) {
     const conCifra = (datos) => {
       const xs = datos.filter((d) => en(d, cifras) && !vacio(d.valor)).map((d) => esquema.porId.get(d.campo).fila);
       return xs.length >= min ? xs : [];
@@ -300,12 +305,21 @@ export function filasConCifras(esquema, porArchivo) {
     if (!suyos.length) continue; // nadie da cifras: lo que se mencione es lo único que hay
     const llenas = new Set(suyos.flatMap(conCifra));
     const dados = new Set(suyos.flat().filter((d) => !vacio(d.valor)).map((d) => d.campo));
+    const unidadDe = (datos, fila, t) => clave(datos.find((x) => en(x, t) && esquema.porId.get(x.campo).fila === fila && !vacio(x.valor))?.valor ?? '');
+    const mismaUnidad = (d, datos, t) => {
+      const { fila } = esquema.porId.get(d.campo);
+      const suya = unidadDe(datos, fila, t);
+      const buena = unidadDe(suyos.flat(), fila, t);
+      return suya ? suya === buena : !MEDIDA.test(buena); // sin unidad es una cuenta de cosas: «20 computadoras»
+    };
     for (const [id, original] of porArchivo) {
       if (conCifra(original).length) continue;
       const datos = cambian.get(id) ?? original;
       const sobra = (d) => {
         if (!en(d, filas) && !(manda && en(d, cifras))) return false;
-        return !llenas.has(esquema.porId.get(d.campo).fila) || (manda && (dados.has(d.campo) || en(d, cifras)));
+        if (!llenas.has(esquema.porId.get(d.campo).fila)) return true;
+        if (discuten && en(d, discuten.celdas) && aNumero(d.valor) !== null && mismaUnidad(d, original, discuten.unidad)) return false;
+        return manda && (dados.has(d.campo) || en(d, cifras));
       };
       const quedan = datos.filter((d) => !sobra(d));
       if (quedan.length < datos.length) cambian.set(id, quedan);

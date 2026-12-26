@@ -1,0 +1,220 @@
+{
+ "plantilla": "ioarr-7e",
+ "caso": "Acobamba: sistema de agua rural dañado por un deslizamiento, por núcleo ejecutor",
+ "celdas": {
+  "C8": {
+   "~": "Reparación de captación, línea de"
+  },
+  "E12": {
+   "~": "296-2026-PCM"
+  },
+  "F14": {
+   "~": "El estado de emergencia venció"
+  },
+  "H29": "Gobierno Local",
+  "H30": {
+   "~": "Municipalidad Provincial de Acobamba"
+  },
+  "H31": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "H32": {
+   "~": "Rufina Taipe Ccanto"
+  },
+  "H35": "Gobierno Local",
+  "H36": {
+   "~": "Municipalidad Distrital de Paucará"
+  },
+  "H37": {
+   "~": "Unidad Formuladora de la Subgerencia"
+  },
+  "H38": {
+   "~": "Moisés Escobar Huamaní"
+  },
+  "H41": "Gobierno Local",
+  "H42": {
+   "~": "Municipalidad Distrital de Paucará"
+  },
+  "H43": {
+   "~": "Subgerencia de Infraestructura"
+  },
+  "H44": {
+   "~": "Nilda Poma Crispín"
+  },
+  "E18": {
+   "~": "Saneamiento"
+  },
+  "E20": {
+   "~": "Saneamiento"
+  },
+  "E22": {
+   "~": "Saneamiento rural"
+  },
+  "E24": {
+   "~": "Vivienda, Construcción y Saneamiento"
+  },
+  "F60": {
+   "~": "Sistema de agua potable"
+  },
+  "C65": "Huancavelica",
+  "D65": "Acobamba",
+  "E65": "Paucará",
+  "F65": "Choclococha",
+  "G65": [
+   {
+    "~": "532 870 E"
+   },
+   {
+    "~": "532870 E"
+   }
+  ],
+  "C82": {
+   "~": "El sistema por gravedad abastecía"
+  },
+  "C89": {
+   "~": "La captación se rehace 60"
+  },
+  "H50": {
+   "~": "Junta Administradora de Servicios de Saneamiento Choclococha"
+  },
+  "C100": "Rehabilitación",
+  "D100": {
+   "~": "Reparación"
+  },
+  "E100": {
+   "~": "Captación de ladera"
+  },
+  "F100": "Infraestructura",
+  "G100": "Unidad",
+  "H100": 1,
+  "I100": 46300,
+  "C101": "Rehabilitación",
+  "D101": {
+   "~": "Reparación"
+  },
+  "E101": {
+   "~": "Línea de conducción"
+  },
+  "F101": "Infraestructura",
+  "G101": "m",
+  "H101": 620,
+  "I101": 57660,
+  "C102": "Rehabilitación",
+  "D102": {
+   "~": "Reparación"
+  },
+  "E102": {
+   "~": "Reservorio apoyado de 15"
+  },
+  "F102": "Infraestructura",
+  "G102": "Unidad",
+  "H102": 1,
+  "I102": 21900,
+  "C103": "Reposición",
+  "D103": {
+   "~": "Adquisición"
+  },
+  "E103": {
+   "~": "Equipo de cloración por"
+  },
+  "F103": "Equipamiento",
+  "G103": "Unidad",
+  "H103": 1,
+  "I103": 4850,
+  "I115": 7200,
+  "I116": 9600,
+  "F130": 46300,
+  "F131": 28830,
+  "G131": 28830,
+  "G132": 21900,
+  "H133": 4850,
+  "E147": 7200,
+  "F148": 3200,
+  "G148": 3200,
+  "H148": 3200,
+  "G159": 1,
+  "G160": 310,
+  "H160": 310,
+  "H161": 1,
+  "I162": 1,
+  "F180": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "E10",
+  "H47",
+  "F56",
+  "C66",
+  "D66",
+  "E66",
+  "F66",
+  "G66",
+  "C67",
+  "D67",
+  "E67",
+  "F67",
+  "G67",
+  "C104",
+  "D104",
+  "E104",
+  "F104",
+  "G104",
+  "H104",
+  "I104",
+  "C105",
+  "D105",
+  "E105",
+  "F105",
+  "G105",
+  "H105",
+  "I105",
+  "I117",
+  "I120",
+  "E130",
+  "G130",
+  "H130",
+  "E131",
+  "H131",
+  "E132",
+  "F132",
+  "H132",
+  "E133",
+  "F133",
+  "G133",
+  "F147",
+  "G147",
+  "H147",
+  "E148",
+  "F159",
+  "H159",
+  "I159",
+  "F160",
+  "I160",
+  "F161",
+  "G161",
+  "I161",
+  "F162",
+  "G162",
+  "H162",
+  "F178",
+  "F179",
+  "F181"
+ ],
+ "prohibidos": {
+  "E10": [
+   236052
+  ],
+  "F56": [
+   236052
+  ]
+ },
+ "controles": {
+  "costo-total": 147510
+ },
+ "final": {
+  "I118": 147510
+ },
+ "hojas": {
+  "(principal)": "Formato 02 IOARR"
+ }
+}
