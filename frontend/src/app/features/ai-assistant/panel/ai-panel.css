@@ -51,12 +51,11 @@
 .tabs {
   flex: none;
   display: flex;
-  gap: 4px;
+  gap: 0 4px;
   padding: 0 16px;
   border-bottom: 1px solid var(--line);
-  /* Nunca ensanchan el panel: si no caben, se desplazan ellas. */
-  overflow-x: auto;
-  scrollbar-width: none;
+  /* Nunca ensanchan el panel: las que no caben bajan a otra fila. */
+  flex-wrap: wrap;
 }
 
 .tabs button {

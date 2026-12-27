@@ -79,13 +79,8 @@ h2 {
   gap: 1px;
   padding: 0 6px;
   border-bottom: 1px solid var(--line);
-  /* Cuatro pestañas en un panel angosto: si no entran, se deslizan (sin barra a la vista). */
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
+  /* Cuatro pestañas en un panel angosto: las que no entran bajan a otra fila. */
+  flex-wrap: wrap;
 }
 
 .tabs button {
