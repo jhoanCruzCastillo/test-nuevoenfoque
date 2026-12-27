@@ -1194,6 +1194,71 @@
       "secciones": [
         "*"
       ]
+    },
+    {
+      "id": "lp-formato-fte",
+      "titulo": "Ficha Técnica de proyectos de inversión Estándar y/o Simplificados: Servicio de limpieza pública, libro Excel con macros",
+      "emisor": "MINAM",
+      "norma": "R.M. N° 101-2018-MINAM",
+      "url": "https://www.mef.gob.pe/es/metodologias/metodologias-especificas/fichas-tecnicas-sectoriales?id=5621",
+      "archivo": "fuentes/minam/1_FORMATO_FTE_LIMPIEZA_PUBLICA_MINAM.xlsm",
+      "texto": null,
+      "uso": "El formato oficial tal como lo publica el MEF. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fte-limpieza-publica/base.xlsx), sin macros y con sus cálculos corregidos.",
+      "secciones": []
+    },
+    {
+      "id": "lp-instructivo-fte",
+      "titulo": "Instructivo de la Ficha Técnica de proyectos de inversión Estándar y/o Simplificados: Servicio de limpieza pública",
+      "emisor": "MINAM",
+      "norma": "R.M. N° 101-2018-MINAM",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/docs/ficha_tecnica/ambiente/instructivo_limpieza_publica.pdf",
+      "archivo": "fuentes/minam/2_INSTRUCTIVO_FTE_LIMPIEZA_PUBLICA_MINAM.pdf",
+      "texto": "texto/2_INSTRUCTIVO_FTE_LIMPIEZA_PUBLICA_MINAM.txt",
+      "uso": "Cómo se llena cada numeral y cada hoja, y las condiciones para usar la ficha.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
+      "id": "lp-aprobacion-fte",
+      "titulo": "Resolución Ministerial que aprueba la ficha técnica de limpieza pública y su instructivo",
+      "emisor": "MINAM",
+      "norma": "R.M. N° 101-2018-MINAM",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/1624075-1",
+      "archivo": "fuentes/minam/3_RM_101-2018-MINAM_FTE_LIMPIEZA_PUBLICA.pdf",
+      "texto": "texto/3_RM_101-2018-MINAM.txt",
+      "uso": "Aprobación (8 de marzo de 2018) de la ficha y del instructivo.",
+      "secciones": [
+        "1.1"
+      ]
+    },
+    {
+      "id": "lp-indicadores-brecha",
+      "titulo": "Resolución Ministerial que aprueba los indicadores de brechas del Sector Ambiente",
+      "emisor": "MINAM",
+      "norma": "R.M. N° 00213-2024-MINAM",
+      "url": "https://mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/RM/2_RM_MINAM.pdf",
+      "archivo": "fuentes/minam/4_RM_00213-2024-MINAM_INDICADORES_BRECHA.pdf",
+      "texto": "texto/4_RM_00213-2024-MINAM.txt",
+      "uso": "Indicador vigente: «Porcentaje de población no atendida por el servicio de limpieza pública». Reemplaza las R.M. 305-2022 y 245-2023-MINAM.",
+      "secciones": [
+        "1.1",
+        "3.3"
+      ]
+    },
+    {
+      "id": "lp-formato-04a",
+      "titulo": "Formato N° 04-A: indicadores de brecha del Sector Ambiente",
+      "emisor": "MINAM",
+      "norma": "R.M. N° 00213-2024-MINAM",
+      "url": "https://mef.gob.pe/contenidos/inv_publica/docs/pmi/brecha/formato/2_FORMATO_MINAM.pdf",
+      "archivo": "fuentes/minam/5_FORMATO_04A_INDICADORES_BRECHA_MINAM.pdf",
+      "texto": "texto/5_FORMATO_04A_BRECHA_MINAM.txt",
+      "uso": "Definición y cálculo del indicador de limpieza pública: qué población se considera no atendida.",
+      "secciones": [
+        "1.1",
+        "3.3"
+      ]
     }
   ],
   "pendientes": [

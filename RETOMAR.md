@@ -1176,6 +1176,33 @@ Tarma y chao se llenaron desde la web: 443 y 459 campos escritos y verificados; 
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas; las de ribereñas, 6B, riego y salud mental no cambian); sin gasto.
 En la plataforma: migración `2026-12-26-000126` (código `FS-RIEGO-TEC-D1`, nace archivada).
 
+## Plantilla nueva: limpieza pública, `fte-limpieza-publica` (2026-12-26, afinada con Claude; con OpenAI falta probarla)
+Ficha Técnica Estándar y/o Simplificada «Servicio de limpieza pública» (MINAM, hasta 15 000 UIT). 5 244 campos en nueve hojas, 67 reglas del asistente y
+catorce totales que se cotejan con los documentos. Fuentes en `conocimiento/fuentes/minam/` (formato, instructivo, dos R.M. y Formato 04-A).
+**Normas**: R.M. 101-2018-MINAM aprueba la ficha y el instructivo. La R.M. 00213-2024-MINAM cambió los indicadores de brecha: el que trae escrito el
+formato (U12) ya no está vigente; no se cambió, lo dicen la guía y las reglas del asistente. La Ley 32212 (2024) modificó el D.Leg. 1278.
+**Base**: `preparar_base.py` corrige unas 550 fórmulas del Excel oficial, con el motivo de cada una: tasa social de descuento vacía (8 %), viáticos de los dos
+tipos de barrido cobrados a la vez, años corridos, precios de otra fila, partidas que no sumaban y la lista perdida de la impermeabilización (P. Relleno
+Sanitario, B178). Solo se avisa, sin cambiarlo: el cierre parcial (fila 651) no entra al total de operación, y el personal de O&M se multiplica por personas
+sin los 12 meses, por eso su costo unitario tiene que ser ANUAL (campo, guía y regla `personal-anual` lo dicen).
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA** (en `pruebas/fte-limpieza-publica/`): `probar_formulas.py` (cuatro situaciones llenadas al azar contra una cuenta aparte),
+`generar_casos.py` (de dos en dos: usa Collabora) y `verificar_casos.py`. Cuatro casos inventados: coracora (manual, 9 documentos, fe de erratas), chulucanas
+(más de 10 mil habitantes, barrido mixto, plantas semimecanizadas, 9 documentos), nauta (solo recolección, gestión y educación) y, de control, chuquibamba.
+`esperado.json` anota como vacías todas las cantidades y precios que el caso no trae: sin eso no se veía que un presupuesto se inflaba.
+**Motor** (136 fichas guardadas de las demás plantillas: ninguna cambia). Opciones nuevas de `plantilla.json` → `llenado`, en `sinDeducidos` (`porCuadro.mjs`):
+- `porCodigo`: dos partidas de igual nombre; el renglón va en la que tiene su código (se repetían y sumaban S/ 258 246 de más en coracora).
+- `soloSi` con `es` y `propia`: el cuadro de un tipo de planta, relleno o barrido no se llena si el elegido es otro.
+- `sinRotulo`: «Otros (especifique)» no lleva lo que ya tiene fila propia. `menosSi`: el precio de reposición cede ante el de compra.
+- `rutas/llenado.mjs` lee también las hojas de cálculo donde están los totales de control (antes decía «la ficha suma 0»).
+**Con Claude** (US$ 4,46 de un tope de 5; entre US$ 0,15 y 0,40 por caso). Última lectura de cada caso con el motor final: 3 931 de 3 932 celdas bien, ninguna ausente ni
+inventada; la restante es un conflicto con la opción buena en segundo lugar (termómetro, coracora). Solo nauta se leyó desde cero con las notas
+finales (369/369). De una lectura a otra varían hasta media docena de marcas de acciones (2.6 y 3.4).
+Coracora, chulucanas y chuquibamba se llenaron desde la web: totales iguales a los documentos en coracora (10) y chuquibamba (12, sin un solo aviso).
+La fila repetida del «sistema contable» (2.º renglón = sistema de costeo) se corrigió después y se comprobó solo con lo ya leído.
+**OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
+En la plataforma: migración `2026-12-26-000127` (código `FTE-LIMPIEZA-PUBLICA-D1`, nace archivada).
+
 ## Arreglos en riego y agropecuaria (2026-12-26, sin IA)
 **Riego** (`fte-riego`): en una alternativa sin acciones excluyentes, ninguna acción pasaba de 5.03 a las metas (8.06) ni a los costos (11.01).
 Corregido en `preparar_base.py` (`M_ORD`: PROBLEMA-OBJETIVO U y AD, filas 104 a 133). `anexos.json` y `campos.json` no cambian.

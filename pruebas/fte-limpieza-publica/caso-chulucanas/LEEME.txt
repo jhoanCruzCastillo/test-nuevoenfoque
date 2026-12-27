@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE LIMPIEZA PÚBLICA (no es un documento oficial)
+
+Caso: Limpieza pública de Chulucanas – Morropón, Piura (costa, más de 10 mil habitantes, semimecanizado)
+Plantilla: fte-limpieza-publica. Lo genera generar_casos.py con los datos de caso_chulucanas.py.
+
+Qué prueba: ciudad grande con barrido mixto, plantas y relleno semimecanizados; generación en kg/día y vías en km (la ficha pide t/día y m), costo sin proyecto en un escaneo, conflicto en la tarifa (7,20 y 6,50), conglomerado, tres líneas «Otros».
+Sin dato: autor externo, convenio, fecha de registro.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-limpieza-publica/caso-chulucanas

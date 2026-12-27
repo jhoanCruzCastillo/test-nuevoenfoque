@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE LIMPIEZA PÚBLICA (no es un documento oficial)
+
+Caso: Limpieza pública de Coracora – Parinacochas, Ayacucho (sierra, menos de 10 mil habitantes)
+Plantilla: fte-limpieza-publica. Lo genera generar_casos.py con los datos de caso_coracora.py.
+
+Qué prueba: todos los procesos del servicio con plantas y relleno manuales, documentos por tema, fe de erratas escaneada (morosidad 61 %), conflicto en el número de operarios (11 y 14), áreas en hectáreas (la ficha las pide en m2) y recipientes en litros (la ficha los pide en m3).
+Sin dato: convenio de formulación, terreno privado, barredora mecánica, planta fuera del relleno.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-limpieza-publica/caso-coracora

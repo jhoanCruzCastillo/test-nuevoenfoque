@@ -17,7 +17,7 @@
 //   cronogramas: cronogramas de filas con nombre fijo que se leen por ese nombre (ver porCuadro.mjs)
 //   porMonto: activos que van en un registro o en otro según su monto (ver porMonto.mjs)
 //   ubigeos: códigos de ubigeo que salen del distrito, la provincia y el departamento de su fila (ver porCuadro.mjs)
-//   fechas, soloSi, deOtroCuadro, conCifras, enSuPeriodo, enDos, porProceso, conNombre, hastaNumero, literales: datos deducidos que no se proponen o que cambian de celda (ver porCuadro.mjs)
+//   fechas, soloSi, porCodigo, menosSi, sinRotulo, deOtroCuadro, conCifras, enSuPeriodo, enDos, porProceso, conNombre, hastaNumero, literales: datos deducidos que no se proponen o que cambian de celda (ver porCuadro.mjs)
 //   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
@@ -111,6 +111,9 @@ export class Esquema {
     // Lo que la IA deduce y no se propone (porCuadro.mjs, sinDeducidos).
     this.fechas = op.fechas ?? [];
     this.soloSi = op.soloSi ?? [];
+    this.menosSi = op.menosSi ?? []; // datos con esa palabra en la cita que ceden ante los de otro archivo (porCuadro.mjs)
+    this.sinRotulo = op.sinRotulo ?? []; // filas «Otros» que no llevan lo que ya tiene fila propia (porCuadro.mjs)
+    this.porCodigo = op.porCodigo ?? []; // presupuestos con partidas de igual nombre: el renglón va en la de su código (porCuadro.mjs)
     this.gemelas = op.gemelas ?? []; // los cuadros de la alternativa 1 y los de la 2 (alternativas.mjs)
     this.cronogramasDe = op.cronogramasDe ?? []; // cronogramas cuyas filas se completan por el nombre de la acción (porNombre.mjs)
     this.sinRepetir = op.sinRepetir ?? []; // cuadros donde no van las acciones de la alternativa (porNombre.mjs)

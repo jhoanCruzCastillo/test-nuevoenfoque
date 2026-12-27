@@ -228,6 +228,8 @@ export function ubigeosPorNombre(esquema, porArchivo, actuales = new Map()) {
   return cambian;
 }
 
+/** Código de partida al inicio de un renglón («03.02.01.05 …»). */
+const codigoDe = (x) => /^\s*(\d{1,2}(?:\.\d{1,2})+)\.?(?=[\s|]|$)/.exec(String(x ?? ''))?.[1] ?? null;
 const plana = (x) => clave(String(x ?? '').replace(/[|\t]/g, ' ')).replace(/\s+/g, ' ').trim();
 export const enRango = (id, c, t) => {
   const r = rango(t);
@@ -264,9 +266,48 @@ export function sinDeducidos(esquema, porArchivo, textos, actuales = new Map()) 
       quitar(id, (d) => suya(d) && dadas.has(d.campo) && filas.get(plana(d.cita))?.size > 1);
     }
   }
-  for (const { campos, con, nombre } of esquema.soloSi ?? []) {
-    if (!vacio(lector(esquema, porArchivo, actuales)(con))) continue;
-    for (const id of porArchivo.keys()) quitar(id, (d, c) => c && campos.some((t) => enRango(d.campo, c, t)) && !plana(d.cita).includes(clave(nombre)));
+  // Con `es`, el cuadro solo se deja de llenar si `con` tiene otro valor (el tipo de planta elegido es otro), salvo que `propia` esté marcada.
+  for (const { campos, con, nombre, es, propia } of esquema.soloSi ?? []) {
+    const leer = lector(esquema, porArchivo, actuales);
+    const v = leer(con);
+    if (es === undefined ? !vacio(v) : vacio(v) || clave(v) === clave(es) || (propia && !vacio(leer(propia)))) continue;
+    for (const id of porArchivo.keys()) quitar(id, (d, c) => c && campos.some((t) => enRango(d.campo, c, t)) && !(nombre && plana(d.cita).includes(clave(nombre))));
+  }
+  // Dos partidas del formato con el mismo nombre en capítulos distintos: el renglón del documento es de la que tiene su
+  // código. Sin esto, el mismo metrado y precio entran dos veces al presupuesto.
+  if (esquema.porCodigo?.length)
+    for (const [id, datos] of porArchivo) {
+      const lineas = String(textos?.get(id) ?? '').split('\n').map((t) => ({ t: plana(t), k: codigoDe(t) })).filter((x) => x.k);
+      const deCita = new Map();
+      const codigos = (d) => {
+        const c = plana(d.cita);
+        if (!deCita.has(c)) deCita.set(c, new Set([codigoDe(d.cita), ...(c.length >= 10 ? lineas.filter((x) => x.t.includes(c)).map((x) => x.k) : [])].filter(Boolean)));
+        return deCita.get(c);
+      };
+      for (const t of esquema.porCodigo) {
+        const suyos = datos.map((d) => ({ d, c: esquema.porId.get(d.campo) })).filter((x) => x.c && enRango(x.d.campo, x.c, t)).map((x) => ({ ...x, k: codigoDe(x.c.etiqueta) }));
+        const clavesDe = (x) => `${x.c.col}|${x.d.valor}`;
+        const conSuCodigo = new Set(suyos.filter((x) => x.k && codigos(x.d).has(x.k)).map((x) => `${clavesDe(x)}|${x.k}`));
+        const sobran = new Set(suyos.filter((x) => x.k && !codigos(x.d).has(x.k) && [...codigos(x.d)].some((k) => conSuCodigo.has(`${clavesDe(x)}|${k}`))).map((x) => x.d));
+        if (sobran.size) quitar(id, (d) => sobran.has(d));
+      }
+    }
+  // El precio de reponer un equipo no compite con el de comprarlo, si otro archivo da este.
+  for (const { campos, cita } of esquema.menosSi ?? []) {
+    const re = new RegExp(cita);
+    const suya = (d) => { const c = esquema.porId.get(d.campo); return c && campos.some((t) => enRango(d.campo, c, t)); };
+    const firmes = new Set([...porArchivo.values()].flat().filter((d) => suya(d) && !vacio(d.valor) && !re.test(plana(d.cita))).map((d) => d.campo));
+    for (const id of porArchivo.keys()) quitar(id, (d) => firmes.has(d.campo) && re.test(plana(d.cita)));
+  }
+  // «Otros (especifique)» con el nombre de una fila que el formato ya tiene, en ese cuadro o en otro.
+  for (const { campos, filas } of esquema.sinRotulo ?? []) {
+    const rotulos = esquema.campos
+      .filter((c) => filas.some((t) => enRango(c.id, c, t)))
+      .map((c) => String(c.etiqueta ?? '').replace(/^Acción: /, '').split(' · ')[0])
+      .flatMap((r) => [r, r.replace(/^(?:Elaboración|Formación|Adquisición|Realización) de /, '')])
+      .map((r) => plana(r).slice(0, 45))
+      .filter((r) => r.length >= 20);
+    for (const id of porArchivo.keys()) quitar(id, (d, c) => c && campos.some((t) => enRango(d.campo, c, t)) && rotulos.some((r) => plana(d.cita).includes(r)));
   }
   for (const { campos, cuadros } of esquema.deOtroCuadro ?? [])
     for (const [id, datos] of porArchivo) {

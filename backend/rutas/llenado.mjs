@@ -58,7 +58,8 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
   async function armar(idExcel, plantilla, esquema) {
     let actuales = new Map();
     try {
-      actuales = await leerHojas(rutaExcel(idExcel), esquema.hojas);
+      // También las hojas de cálculo donde están los totales que se cotejan con los documentos.
+      actuales = await leerHojas(rutaExcel(idExcel), [...new Set([...esquema.hojas, ...esquema.controles.map((k) => k.hoja)])]);
     } catch (e) {
       console.warn('[llenado] no se pudieron leer los valores actuales:', e.message);
     }

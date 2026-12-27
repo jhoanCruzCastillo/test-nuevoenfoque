@@ -2009,5 +2009,28 @@ log('\nvolver a llenar y alternativa única');
   igual('con dos alternativas sigue', await controles('Total 2 700 000'), ['cronograma-total', 'cronograma-total-alt2']);
 }
 
+// Limpieza pública: partidas de igual nombre, precios de reposición y filas «Otros»
+{
+  const lp = await esquemaListo(registro.get('fte-limpieza-publica'));
+  const d = (campo, valor, cita = '') => ({ campo, valor, cita });
+  const quedan = (datos, texto = '', b = []) => (sinDeducidos(lp, new Map([['a', datos], ['b', b]]), new Map([['a', texto]])).get('a') ?? datos).map((x) => x.campo);
+  const geo = '03.02.02.05\tPROTECCIÓN DE GEOMEMBRANA CON GEOTEXTIL NO TEJIDO\tm2\t342.91\t48.37';
+  igual('un renglón del presupuesto va en la partida de su código', quedan([d('PRS!D179', 342.91, geo), d('PRS!E179', 48.37, geo), d('PRS!D186', 342.91, geo), d('PRS!E186', 48.37, geo)], geo), ['PRS!D186', 'PRS!E186']);
+  igual('aunque la cita no traiga el código', quedan([d('PRS!D179', 342.91, geo.slice(12)), d('PRS!D186', 342.91, geo)], geo), ['PRS!D186']);
+  igual('dos renglones con el mismo metrado se quedan', quedan([d('PRS!D179', 342.91, geo.replace('02.05', '01.06')), d('PRS!D186', 342.91, geo)], `${geo.replace('02.05', '01.06')}\n${geo}`).length, 2);
+  igual('con otra numeración en el documento no se quita nada', quedan([d('PRS!D179', 342.91, geo.replace('03.02.02.05', '7.1'))], geo.replace('03.02.02.05', '7.1')).length, 1);
+  const rep = d('CE!H334', 7030, 'Reposición, Gestión: equipo de cómputo 7030');
+  igual('el precio de reposición cede ante el de compra', quedan([rep], '', [d('CE!H334', 7300, 'Equipo de cómputo 1 7300')]), []);
+  igual('si es el único, se queda', quedan([rep]), ['CE!H334']);
+  const otras = [d('AB281', 'X', 'Otra acción'), d('AB286', 'X', 'Otro equipo')];
+  igual('un «Otros» de gestión no lleva los carteles, que tienen fila propia', quedan([...otras, d('PT!D604', 4, 'Elaboración de carteles educativos y difusión en medios locales con mensajes 4'), d('PT!D610', 2, 'Pasantía a otra municipalidad 2')]), ['AB281', 'AB286', 'PT!D610']);
+  igual('ni se llena si su acción no está marcada', quedan([d('PT!D610', 2, 'Pasantía a otra municipalidad 2')]), []);
+  const planta = [d('PT!J367', 2, 'Extintor 2'), d('PT!J378', 2, 'Extintor 2')];
+  igual('el cuadro de otro tipo de planta no se llena', quedan([d('PT!J353', 'SEMIMECANIZADO', 'Planta semimecanizada'), ...planta]), ['PT!J353', 'PT!J378']);
+  igual('sin tipo conocido no se quita ninguno', quedan(planta).length, 2);
+  igual('los precios del barrido manual sobran si solo es mixto', quedan([d('PT!C55', 'X', 'barrido mixto'), d('OM!H19', 15120, 'Barrenderos 15120')]), ['PT!C55']);
+  igual('si están marcados los dos, se quedan', quedan([d('PT!C54', 'X', 'manual'), d('PT!C55', 'X', 'mixto'), d('OM!H19', 15120, 'Barrenderos 15120')]).length, 3);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

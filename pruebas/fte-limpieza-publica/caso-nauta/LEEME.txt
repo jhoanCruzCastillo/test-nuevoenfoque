@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE LIMPIEZA PÚBLICA (no es un documento oficial)
+
+Caso: Recolección de residuos de Nauta – Loreto (selva, sin obras)
+Plantilla: fte-limpieza-publica. Lo genera generar_casos.py con los datos de caso_nauta.py.
+
+Qué prueba: proyecto chico y sin obras (recolección, gestión y educación), formulado por un gobierno regional con convenio; el relleno ya existe y no debe llenarse como nuevo.
+Sin dato: almacenamiento, barrido existente, valorización, relleno, obras.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-limpieza-publica/caso-nauta

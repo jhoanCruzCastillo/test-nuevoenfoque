@@ -1,0 +1,353 @@
+[
+ {
+  "id": "1.1",
+  "titulo": "ARTICULACIÓN CON EL PROGRAMA MULTIANUAL DE INVERSIONES (PMI)",
+  "padre": null,
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 442,
+  "filaIni": 5,
+  "filaFin": 13
+ },
+ {
+  "id": "1.2",
+  "titulo": "NOMBRE DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/1.2.md",
+  "caracteres": 1242,
+  "filaIni": 14,
+  "filaFin": 21
+ },
+ {
+  "id": "1.3",
+  "titulo": "RESPONSABILIDAD FUNCIONAL DEL PROYECTO DE INVERSIÓN PÚBLICA",
+  "padre": null,
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 620,
+  "filaIni": 22,
+  "filaFin": 37
+ },
+ {
+  "id": "1.4",
+  "titulo": "UNIDAD FORMULADORA (U.F.) DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/1.4.md",
+  "caracteres": 1519,
+  "filaIni": 38,
+  "filaFin": 53
+ },
+ {
+  "id": "1.5",
+  "titulo": "UNIDAD EJECUTORA DE INVERSIONES (U.E.I.) RECOMENDADA DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/1.5.md",
+  "caracteres": 2093,
+  "filaIni": 54,
+  "filaFin": 61
+ },
+ {
+  "id": "1.6",
+  "titulo": "LOCALIZACIÓN GEOGRÁFICA DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/1.6.md",
+  "caracteres": 450,
+  "filaIni": 62,
+  "filaFin": 76
+ },
+ {
+  "id": "2.1",
+  "titulo": "DESCRIPCIÓN DE LA SITUACIÓN ACTUAL",
+  "padre": null,
+  "archivo": "instructivo/2.1.md",
+  "caracteres": 2499,
+  "filaIni": 77,
+  "filaFin": 78
+ },
+ {
+  "id": "2.1.1",
+  "titulo": "INFORMACIÓN SOCIOECONOMICA E INDICADORES",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.1.md",
+  "caracteres": 2499,
+  "filaIni": 79,
+  "filaFin": 93
+ },
+ {
+  "id": "2.1.2",
+  "titulo": "PRINCIPALES CARACTERÍSTICAS DE LA GESTIÓN Y MANEJO DEL SERVICIO DE LIMPIEZA PÚBLICA",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.2.md",
+  "caracteres": 2499,
+  "filaIni": 94,
+  "filaFin": 138
+ },
+ {
+  "id": "2.1.3",
+  "titulo": "CARACTERÍSTICAS DE LOS PRINCIPALES ACTIVOS DEL SERVICIO DE LIMPIEZA PÚBLICA",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.3.md",
+  "caracteres": 2499,
+  "filaIni": 139,
+  "filaFin": 158
+ },
+ {
+  "id": "2.1.4",
+  "titulo": "INDICADORES DE LA SITUACIÓN ACTUAL",
+  "padre": "2.1",
+  "archivo": "instructivo/2.1.4.md",
+  "caracteres": 2499,
+  "filaIni": 159,
+  "filaFin": 165
+ },
+ {
+  "id": "2.2",
+  "titulo": "PROBLEMA CENTRAL , CAUSAS Y EFECTOS",
+  "padre": null,
+  "archivo": "instructivo/2.2.md",
+  "caracteres": 952,
+  "filaIni": 166,
+  "filaFin": 198
+ },
+ {
+  "id": "2.3",
+  "titulo": "ANÁLISIS DE LOS INVOLUCRADOS",
+  "padre": null,
+  "archivo": "instructivo/2.3.md",
+  "caracteres": 706,
+  "filaIni": 199,
+  "filaFin": 208
+ },
+ {
+  "id": "2.4",
+  "titulo": "POBLACIÓN AFECTADA Y POBLACIÓN OBJETIVO",
+  "padre": null,
+  "archivo": "instructivo/2.4.md",
+  "caracteres": 452,
+  "filaIni": 209,
+  "filaFin": 214
+ },
+ {
+  "id": "2.5",
+  "titulo": "OBJETIVO DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/2.5.md",
+  "caracteres": 917,
+  "filaIni": 215,
+  "filaFin": 246
+ },
+ {
+  "id": "2.6",
+  "titulo": "DESCRIPCION DE LA ALTERNATIVA DE SOLUCIÓN",
+  "padre": null,
+  "archivo": "instructivo/2.6.md",
+  "caracteres": 815,
+  "filaIni": 247,
+  "filaFin": 293
+ },
+ {
+  "id": "2.7",
+  "titulo": "REQUERIMIENTOS INSTITUCIONALES Y/O NORMATIVOS",
+  "padre": null,
+  "archivo": "instructivo/2.7.md",
+  "caracteres": 6708,
+  "filaIni": 294,
+  "filaFin": 323
+ },
+ {
+  "id": "3.1",
+  "titulo": "HORIZONTE DE EVALUACIÓN",
+  "padre": null,
+  "archivo": "instructivo/3.1.md",
+  "caracteres": 550,
+  "filaIni": 324,
+  "filaFin": 328
+ },
+ {
+  "id": "3.2",
+  "titulo": "ESTUDIO DE MERCADO DEL SERVICIO PÚBLICO",
+  "padre": null,
+  "archivo": "instructivo/3.2.md",
+  "caracteres": 201,
+  "filaIni": 329,
+  "filaFin": 330
+ },
+ {
+  "id": "3.2.1",
+  "titulo": "Principales parámetros y supuestos considerados para la proyección de la demanda",
+  "padre": "3.2",
+  "archivo": "instructivo/3.2.1.md",
+  "caracteres": 486,
+  "filaIni": 331,
+  "filaFin": 342
+ },
+ {
+  "id": "3.2.2",
+  "titulo": "ESTIMACIÓN DE LA BRECHA SERVICIOS",
+  "padre": "3.2",
+  "archivo": "instructivo/3.2.2.md",
+  "caracteres": 350,
+  "filaIni": 343,
+  "filaFin": 359
+ },
+ {
+  "id": "3.3",
+  "titulo": "CONTRIBUCIÓN DEL PROYECTO DE INVERSIÓN AL CIERRE DE BRECHAS O DÉFICIT DE LA OFERTA DE SERVICIOS PÚBLICOS",
+  "padre": null,
+  "archivo": "instructivo/3.3.md",
+  "caracteres": 411,
+  "filaIni": 360,
+  "filaFin": 367
+ },
+ {
+  "id": "3.4",
+  "titulo": "ANÁLISIS TÉCNICO DE LA ALTERNATIVA DE SOLUCIÓN",
+  "padre": null,
+  "archivo": "instructivo/3.4.md",
+  "caracteres": 626,
+  "filaIni": 368,
+  "filaFin": 422
+ },
+ {
+  "id": "3.5",
+  "titulo": "COSTOS DEL PROYECTO",
+  "padre": null,
+  "archivo": "instructivo/3.5.md",
+  "caracteres": 723,
+  "filaIni": 423,
+  "filaFin": 424
+ },
+ {
+  "id": "3.5.1",
+  "titulo": "COSTOS DE INVERSIÓN",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.1.md",
+  "caracteres": 516,
+  "filaIni": 425,
+  "filaFin": 486
+ },
+ {
+  "id": "3.5.2",
+  "titulo": "CRONOGRAMA DE EJECUCIÓN FINANCIERA",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.2.md",
+  "caracteres": 1082,
+  "filaIni": 487,
+  "filaFin": 535
+ },
+ {
+  "id": "3.5.3",
+  "titulo": "CRONOGRAMA DE EJECUCIÓN FÍSICA",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.3.md",
+  "caracteres": 591,
+  "filaIni": 536,
+  "filaFin": 621
+ },
+ {
+  "id": "3.5.4",
+  "titulo": "INVERSIÓN POR REPOSICIÓN Y REINVERSIONES",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.4.md",
+  "caracteres": 278,
+  "filaIni": 622,
+  "filaFin": 636
+ },
+ {
+  "id": "3.5.5",
+  "titulo": "COSTOS DE OPERACIÓN Y MANTENIMIENTO CON Y SIN PROYECTO",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.5.md",
+  "caracteres": 773,
+  "filaIni": 637,
+  "filaFin": 659
+ },
+ {
+  "id": "3.5.6",
+  "titulo": "FLUJO DE INVERSIONES",
+  "padre": "3.5",
+  "archivo": "instructivo/3.5.6.md",
+  "caracteres": 414,
+  "filaIni": 660,
+  "filaFin": 674
+ },
+ {
+  "id": "3.6",
+  "titulo": "CRITERIOS DE DECISIÓN DE INVERSIÓN",
+  "padre": null,
+  "archivo": "instructivo/3.6.md",
+  "caracteres": 944,
+  "filaIni": 675,
+  "filaFin": 681
+ },
+ {
+  "id": "3.7",
+  "titulo": "SOSTENIBILIDAD",
+  "padre": null,
+  "archivo": "instructivo/3.7.md",
+  "caracteres": 19,
+  "filaIni": 682,
+  "filaFin": 683
+ },
+ {
+  "id": "3.7.1",
+  "titulo": "ÁREA TÉCNICA Y RESPONSABLE A CARGO DE LA OPERACIÓN Y MANTENIMIENTO DEL PROYECTO",
+  "padre": "3.7",
+  "archivo": "instructivo/3.7.1.md",
+  "caracteres": 780,
+  "filaIni": 684,
+  "filaFin": 687
+ },
+ {
+  "id": "3.7.2",
+  "titulo": "¿ES LA UNIDAD EJECUTORA DE INVERSIONES LA RESPONSABLE DE LA OPERACIÓN Y MANTENIMIENTO DEL PROYECTO DE INVERSIÓN CON CARG",
+  "padre": "3.7",
+  "archivo": "instructivo/3.7.2.md",
+  "caracteres": 19,
+  "filaIni": 688,
+  "filaFin": 698
+ },
+ {
+  "id": "3.7.3",
+  "titulo": "GESTIÓN DE RIESGO",
+  "padre": "3.7",
+  "archivo": "instructivo/3.7.3.md",
+  "caracteres": 685,
+  "filaIni": 699,
+  "filaFin": 709
+ },
+ {
+  "id": "3.8",
+  "titulo": "MODALIDAD DE EJECUCIÓN Y FUENTE DE FINANCIAMIENTO",
+  "padre": null,
+  "archivo": "instructivo/3.8.md",
+  "caracteres": 709,
+  "filaIni": 710,
+  "filaFin": 715
+ },
+ {
+  "id": "3.9",
+  "titulo": "IMPACTO AMBIENTAL",
+  "padre": null,
+  "archivo": "instructivo/3.9.md",
+  "caracteres": 568,
+  "filaIni": 716,
+  "filaFin": 739
+ },
+ {
+  "id": "3.10",
+  "titulo": "MATRIZ DE MARCO LÓGICO",
+  "padre": null,
+  "archivo": "instructivo/3.10.md",
+  "caracteres": 532,
+  "filaIni": 740,
+  "filaFin": 790
+ },
+ {
+  "id": "3.11",
+  "titulo": "CONCLUSIONES Y RECOMENDACIONES",
+  "padre": null,
+  "archivo": "instructivo/3.11.md",
+  "caracteres": 3091,
+  "filaIni": 791,
+  "filaFin": 816
+ }
+]

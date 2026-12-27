@@ -1,0 +1,1977 @@
+{
+ "id": "fte-limpieza-publica",
+ "nombre": "Ficha Técnica Estándar y/o Simplificada: Servicio de Limpieza Pública",
+ "nombreCorto": "FTE Limpieza pública",
+ "sector": "Ambiente",
+ "emisor": "MINAM",
+ "marco": "R.M. N° 101-2018-MINAM; D.Leg. N° 1278 y su reglamento, D.S. N° 014-2017-MINAM",
+ "descripcion": "Ficha técnica del Ministerio del Ambiente para proyectos de limpieza pública: almacenamiento, barrido, recolección, valorización, disposición final en relleno sanitario, gestión y educación ambiental, de hasta 15 000 UIT.",
+ "hojaPrincipal": "FICHA",
+ "base": "base.xlsx",
+ "reconocer": {
+  "hojas": [
+   "FICHA",
+   "DATOS",
+   "Planteamiento Técnico",
+   "Costos Equip y Consul",
+   "P. Relleno Sanitario",
+   "O&M",
+   "REINV",
+   "CEF-Tarifa"
+  ]
+ },
+ "datos": {
+  "campos": "campos.json",
+  "secciones": "secciones.json",
+  "anexos": "anexos.json"
+ },
+ "documentos": [
+  "lp-formato-fte",
+  "lp-instructivo-fte",
+  "lp-aprobacion-fte",
+  "lp-indicadores-brecha",
+  "lp-formato-04a",
+  "mef-directiva-001-2019",
+  "guia-ex-ante",
+  "lineamientos-pred",
+  "anexo02-clasificador",
+  "anexo11-parametros",
+  "reglamento-2026",
+  "reglamento-2026-presentacion"
+ ],
+ "asistente": {
+  "dominio": "la Ficha Técnica Estándar y/o Simplificada del Servicio de Limpieza Pública del MINAM, en el marco de Invierte.pe (Perú)",
+  "reglas": [
+   "Cita de dónde sale cada indicación (por ejemplo: \"Ficha, 2.6\", \"Instructivo, 3.4\" o \"Criterios técnicos, disposición final\").",
+   "La hoja FICHA (1.1 a 3.11) es la principal. Las demás la alimentan: DATOS (diagnóstico), Planteamiento Técnico (cantidades), Costos Equip y Consul (precios), P. Val. Orgánico, P. Val. Inor y P. Relleno Sanitario (presupuestos de obra), Exp Técnico y otros, O&M y REINV. Población, Demanda Oferta, Disp Final, Costos Alter. y CEF-Tarifa son solo cálculo. Di siempre en qué hoja está lo que explicas.",
+   "Condiciones para usarla: áreas urbanas; hasta 15 000 UIT (S/ 82 500 000 con la UIT 2026 de S/ 5 500); sin planta de tratamiento de lixiviados; sin planta de transferencia; un solo relleno sanitario, a más de 13 km de un aeródromo. Si alguna no se cumple, corresponde otro documento técnico.",
+   "La misma ficha vale como estándar y como simplificada: se aprobó con la R.M. N° 101-2018-MINAM para las dos.",
+   "El indicador de brecha que trae impreso 1.1 es antiguo. El vigente es «Porcentaje de población no atendida por el servicio de limpieza pública» (R.M. N° 00213-2024-MINAM); la celda se puede editar. Pide confirmarlo con la OPMI.",
+   "El formato es de 2018 y cita normas de Invierte.pe ya reemplazadas (D.S. N° 027-2017-EF). El D.Leg. N° 1278 fue modificado por la Ley N° 32212 (diciembre de 2024). Avísalo cuando hables de requisitos.",
+   "Tipos según las toneladas por día: relleno manual hasta 6, semimecanizado hasta 50, mecanizado más de 50; planta de orgánicos manual hasta 2, semimecanizada hasta 10, mecanizada más de 10; planta de inorgánicos manual hasta 4, semimecanizada hasta 50, mecanizada más de 50.",
+   "El tamaño de población (hasta o más de 10 mil habitantes) decide qué cuadros de recolección se llenan, y el tipo de barrido (manual o mixto) los de barrido. Se marcan en Planteamiento Técnico, C141 o C142 y C54 o C55: sin esas marcas esos costos salen en cero.",
+   "Salen solos: el nombre completo, la población y su proyección, la demanda y la brecha, los costos de inversión de 3.5.1 y 3.5.2 (cantidades por precios), la operación y mantenimiento, la reposición, el flujo y el costo/eficacia. La ficha evalúa una alternativa única.",
+   "Las plantas de valorización tienen dos presupuestos: dentro o fuera del relleno. Se llena uno solo.",
+   "En la hoja O&M el personal se cuenta por número de personas y la ficha lo multiplica por el costo unitario, sin los 12 meses: ese costo debe ser el de UNA persona en todo el AÑO (sueldo × 12 más beneficios). Con el sueldo de un mes, el gasto sale doce veces menor.",
+   "La ficha de la plataforma corrige muchos cálculos del Excel oficial (años corridos en los cuadros de 3.5.4 a 3.5.6, precios tomados de otra fila en O&M, partidas que no sumaban, tasa social vacía). Si el usuario compara con su Excel y no coincide, puede ser por eso.",
+   "El costo de las medidas de reducción de riesgos (3.7.3) va dentro del presupuesto del relleno sanitario, en el capítulo de mitigación."
+  ]
+ },
+ "llenado": {
+  "primero": [
+   "PT!C54",
+   "PT!C55",
+   "PT!C141",
+   "PT!C142"
+  ],
+  "bloques": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5",
+   "1.6",
+   "2.1.2",
+   "2.2",
+   "2.3",
+   "2.5",
+   "2.6",
+   "2.7",
+   "3.1",
+   "3.4",
+   "3.5.1",
+   "3.5.2",
+   "3.5.3",
+   "3.5.5",
+   "3.7.1",
+   "3.7.2",
+   "3.7.3",
+   "3.8",
+   "3.9",
+   "3.10",
+   "3.11",
+   "DAT.1",
+   "DAT.2",
+   "DAT.3",
+   "DAT.4",
+   "DAT.5",
+   "DAT.6",
+   "DAT.7",
+   "DAT.8",
+   "DAT.9",
+   "DAT.10",
+   "PT.1",
+   "PT.2",
+   "PT.3",
+   "PT.4",
+   "PT.5",
+   "PT.6",
+   "PT.7",
+   "PT.8",
+   "CE.1",
+   "CE.2",
+   "CE.3",
+   "CE.4",
+   "CE.5",
+   "CE.6",
+   "PVO.1",
+   "PVO.2",
+   "PVI.1",
+   "PVI.2",
+   "PVI.3",
+   "PVI.4",
+   "PRS.1",
+   "PRS.2",
+   "EX.1",
+   "EX.2",
+   "EX.3",
+   "EX.4",
+   "EX.5",
+   "OM.1",
+   "OM.2",
+   "OM.3",
+   "OM.4",
+   "OM.5",
+   "OM.6",
+   "OM.7",
+   "OM.8",
+   "RE.1",
+   "RE.2",
+   "RE.3",
+   "RE.4"
+  ],
+  "pistas": {
+   "1.1": "fecha de registro o de elaboración de la ficha",
+   "1.2": "nombre del proyecto: naturaleza de la intervención, departamento, provincia, distrito y localidad urbana",
+   "1.3": "si pertenece a un programa de inversión o a un conglomerado, y su código",
+   "1.4": "Unidad Formuladora: sector, pliego, nombre, responsables; consultoría que elaboró la ficha y su costo; convenio con el gobierno local",
+   "1.5": "Unidad Ejecutora de Inversiones: sector, pliego, nombre y responsable",
+   "1.6": "ubigeo, coordenadas UTM del proyecto, cota y región natural",
+   "2.1.2": "diagnóstico: puntos críticos, sitios de disposición o áreas degradadas con sus coordenadas, residuos dispuestos, servidores y operarios, presupuesto y costo anual, actividades de educación, morosidad",
+   "2.2": "causas y efectos del problema (inadecuado servicio de limpieza pública)",
+   "2.3": "matriz de involucrados: ámbito, posición, intereses y compromisos",
+   "2.5": "medios de primer nivel y fundamentales",
+   "2.6": "acciones que se harán en el proyecto",
+   "2.7": "saneamiento físico legal del terreno; estudios y requerimientos que se tienen",
+   "3.1": "meses que dura la ejecución del proyecto",
+   "3.4": "aspectos técnicos de la alternativa: qué se construye o adquiere en cada acción",
+   "3.5.1": "metas y fechas de inicio y término del expediente técnico y de la ejecución de cada acción",
+   "3.5.2": "cronograma de ejecución FINANCIERA: soles por periodo; fecha de inicio, tipo y número de periodos",
+   "3.5.3": "cronograma de ejecución FÍSICA: metas por periodo",
+   "3.5.5": "costo del cierre parcial de plataformas del relleno por año; fecha de inicio de operaciones",
+   "3.7.1": "área responsable de la operación y el mantenimiento",
+   "3.7.2": "si la entidad asume la operación y el mantenimiento; acuerdos y documentos de compromiso",
+   "3.7.3": "peligros en la zona: ocurrencia, frecuencia, intensidad, afectación y medidas de mitigación",
+   "3.8": "modalidad de ejecución y fuente de financiamiento",
+   "3.9": "impactos ambientales negativos, medidas de mitigación y su costo",
+   "3.10": "marco lógico: metas de los indicadores y de las acciones",
+   "3.11": "conclusiones y recomendaciones",
+   "DAT.1": "año del censo, año de formulación y año de inversión",
+   "DAT.2": "población distrital y beneficiaria, tasa de crecimiento, viviendas urbanas, ingreso familiar, tarifas",
+   "DAT.3": "estudio de caracterización: generación per cápita, densidad, residuos de comercios, restaurantes, hoteles, instituciones, colegios y mercados; papeleras requeridas",
+   "DAT.4": "papeleras y contenedores que existen hoy",
+   "DAT.5": "barrenderos, barredoras y coches que hay hoy; longitudes de vías y espacios públicos con y sin barrido",
+   "DAT.6": "vehículos de recolección que tiene hoy la municipalidad",
+   "DAT.7": "residuos orgánicos e inorgánicos generados y aprovechados hoy; planta de valorización existente",
+   "DAT.8": "relleno sanitario existente y sus equipos",
+   "DAT.9": "equipos y programas de gestión que hay hoy",
+   "DAT.10": "costos de operación y mantenimiento SIN proyecto (los de hoy) por proceso",
+   "PT.1": "papeleras y contenedores que se comprarán: capacidad y cantidad; reposición",
+   "PT.2": "barrido con proyecto: rendimiento, tipo de barrido, lockers, barredora mecánica",
+   "PT.3": "recolección con proyecto en ciudades de HASTA 10 mil habitantes: vehículos, viajes, turnos, distancias, ayudantes",
+   "PT.4": "recolección con proyecto en ciudades de MÁS de 10 mil habitantes: vehículos, viajes, turnos, distancias, ayudantes",
+   "PT.5": "plantas de valorización de orgánicos (compostaje) e inorgánicos (reciclaje): residuos, porcentaje de valorización, tipo de planta, operarios y equipos",
+   "PT.6": "relleno sanitario: tipo, operadores, equipos, maquinaria, mobiliario y altura de plataforma",
+   "PT.7": "instrumentos, programas y equipos para la gestión municipal: cantidades",
+   "PT.8": "actividades de educación y participación de la población: cantidades",
+   "CE.1": "precios de papeleras, contenedores, coches, lockers, barredora, herramientas y EPP de barrido",
+   "CE.2": "precios de vehículos, herramientas y EPP de recolección",
+   "CE.3": "precios de equipos, maquinaria, herramientas y EPP de la planta de orgánicos",
+   "CE.4": "precios de equipos, maquinaria, herramientas y EPP de la planta de inorgánicos",
+   "CE.5": "precios de equipos, maquinaria, herramientas, EPP y mobiliario del relleno sanitario",
+   "CE.6": "precios de las consultorías y actividades de gestión municipal y de educación ambiental",
+   "PVO.1": "presupuesto de obra de la planta de compostaje ubicada DENTRO del relleno sanitario",
+   "PVO.2": "presupuesto de obra de la planta de compostaje ubicada FUERA del relleno sanitario",
+   "PVI.1": "presupuesto de obra de la planta de reciclaje ubicada DENTRO del relleno sanitario",
+   "PVI.2": "presupuesto de obra de la planta de reciclaje ubicada FUERA del relleno",
+   "PVI.3": "planta de reciclaje FUERA del relleno: servicios higiénicos, vestuarios y casetas",
+   "PVI.4": "planta de reciclaje FUERA del relleno: oficina, almacén, comedor, obras provisionales",
+   "PRS.1": "presupuesto de obra del relleno sanitario: caseta administrativa",
+   "PRS.2": "presupuesto de obra del relleno sanitario: vía de acceso, trincheras o plataformas, lixiviados, chimeneas, cercos, mitigación; gastos generales, utilidad e IGV",
+   "EX.1": "gestión del proyecto: certificación ambiental, licencia, coordinador y asistentes: meses y costo",
+   "EX.2": "costo del expediente técnico: profesionales, estudios (topografía, suelos, impacto ambiental)",
+   "EX.3": "supervisión del expediente técnico",
+   "EX.4": "supervisión de la obra",
+   "EX.5": "liquidación del proyecto",
+   "OM.1": "operación y mantenimiento CON proyecto: papeleras, contenedores y barrido manual (personal, insumos, servicios)",
+   "OM.2": "operación y mantenimiento CON proyecto: barrido manual y mecanizado",
+   "OM.3": "operación y mantenimiento CON proyecto: recolección hasta 10 mil habitantes (choferes, ayudantes, combustible)",
+   "OM.4": "operación y mantenimiento CON proyecto: recolección de más de 10 mil habitantes y mantenimiento de vehículos",
+   "OM.5": "operación y mantenimiento CON proyecto: planta de compostaje",
+   "OM.6": "operación y mantenimiento CON proyecto: planta de reciclaje",
+   "OM.7": "operación y mantenimiento CON proyecto: relleno sanitario",
+   "OM.8": "operación y mantenimiento CON proyecto: gestión municipal",
+   "RE.1": "costos de reposición de papeleras, contenedores, coches y barredora",
+   "RE.2": "costos de reposición de los vehículos de recolección",
+   "RE.3": "costos de reposición de equipos de valorización, relleno y gestión",
+   "RE.4": "reinversiones por año: nuevas trincheras o plataformas del relleno; vehículos de gestión"
+  },
+  "notas": {
+   "AU6": "Fecha en que se registra o elabora la ficha.",
+   "AE115": "Solo las toneladas al día acumuladas en puntos críticos de la calle, no las que van al botadero.",
+   "AE132": "Presupuesto MUNICIPAL asignado al servicio en un año.",
+   "AE133": "Lo que CUESTA el servicio en un año.",
+   "AE136": "Porcentaje de contribuyentes que no paga los arbitrios.",
+   "H326": "Solo el número de meses de la fase de ejecución (expediente técnico y obras). No incluye los 10 años de funcionamiento.",
+   "Q489": "El número del mes (marzo = 3).",
+   "O658": "El número del mes (enero = 1).",
+   "P491": "Cuántos periodos tiene el cronograma (hasta 12).",
+   "B690": "Si la entidad ejecutora se hace cargo de la operación y el mantenimiento con su propio presupuesto.",
+   "B793": "El texto completo de las conclusiones y recomendaciones, sin resumir.",
+   "B685": "El área o gerencia responsable, con el texto del documento. Es una unidad (gerencia, subgerencia, área), no la municipalidad; si el documento no la nombra, vacío.",
+   "DAT!Q23": "El AÑO del estudio (cuatro cifras).",
+   "DAT!Q26": "En kg por m3, la densidad SUELTA (sin compactar).",
+   "DAT!AQ24": "Toneladas al día que salen del barrido, no el total recolectado.",
+   "DAT!AQ30": "Cuántas papeleras se NECESITAN en total según el diagnóstico (no las que hay ni las que se comprarán).",
+   "PT!C346": "Porcentaje de los residuos orgánicos que se van a valorizar, con su signo.",
+   "PT!J346": "Porcentaje de los residuos inorgánicos aprovechables que se van a valorizar, con su signo.",
+   "AK405": "Este 2.º renglón es el «sistema de COSTEO del servicio» (estructura de costos, base de datos de contribuyentes, arbitrios), aunque el formato repita el rótulo del sistema contable. Si el proyecto solo tiene el sistema contable por centros de costos, vacío.",
+   "AK469": "Este 2.º renglón es el «sistema de COSTEO del servicio» (estructura de costos, base de datos de contribuyentes, arbitrios), aunque el formato repita el rótulo del sistema contable. Si el proyecto solo tiene el sistema contable por centros de costos, vacío.",
+   "Y582": "Este 2.º renglón es el «sistema de COSTEO del servicio» (estructura de costos, base de datos de contribuyentes, arbitrios), aunque el formato repita el rótulo del sistema contable. Si el proyecto solo tiene el sistema contable por centros de costos, vacío.",
+   "PT!D603": "Este 2.º renglón es el «sistema de COSTEO del servicio» (estructura de costos, base de datos de contribuyentes, arbitrios), aunque el formato repita el rótulo del sistema contable. Si el proyecto solo tiene el sistema contable por centros de costos, vacío.",
+   "U242": "Medio FUNDAMENTAL «Suficientes capacidades del área encargada para brindar el Servicio de Limpieza Pública». Es distinto del medio de primer nivel «Eficiente gestión técnica, administrativa, económica y financiera…» (B242), que está en la misma fila: si el documento lista los dos, se marcan los dos.",
+   "AB277": "Solo si el proyecto tiene la acción «Mejoramiento de la Gestión Institucional del servicio» (modelo de gestión, ROF, estatutos, ordenanzas). El componente «Eficiente gestión técnica, administrativa, económica y financiera» no es esta acción.",
+   "AB279": "Solo si el proyecto capacita al personal municipal que presta el servicio (material o talleres). Las charlas a la población y la meta de personas capacitadas del marco lógico no bastan.",
+   "EX!C19": "Unidades o personas de la fila «Otros»; no es el porcentaje de participación.",
+   "AK406": "Solo si el documento nombra algo que no es ninguna de las otras opciones de la lista; si no, vacío. No repitas aquí el nombre de otra acción.",
+   "AK412": "Solo si el documento nombra algo que no es ninguna de las otras opciones de la lista; si no, vacío. No repitas aquí el nombre de otra acción.",
+   "AK415": "Solo si el documento nombra algo que no es ninguna de las otras opciones de la lista; si no, vacío. No repitas aquí el nombre de otra acción.",
+   "AK419": "Solo si el documento nombra algo que no es ninguna de las otras opciones de la lista; si no, vacío. No repitas aquí el nombre de otra acción.",
+   "PRS!B178": "Qué material impermeabiliza el fondo del relleno: geomembrana o arcilla.",
+   "PT!C487": "Solo si el relleno del proyecto es SEMIMECANIZADO.",
+   "PT!C542": "Solo si el relleno del proyecto es MECANIZADO.",
+   "PT!C434": "Solo si el relleno del proyecto es MANUAL.",
+   "PT!C111": "Lockers por GRUPO de barrenderos según el planteamiento técnico, no el total comprado.",
+   "PT!C387": "Costalillos que se dan a CADA operario.",
+   "PT!J398": "Sacas que se dan a CADA operario.",
+   "PT!C141": "X si el documento dice que la ciudad o la población atendida tiene HASTA (menos de) 10 mil habitantes.",
+   "PT!C142": "X si el documento dice que la ciudad o la población atendida tiene MÁS de 10 mil habitantes.",
+   "PT!C54": "X si el barrido es solo manual.",
+   "PT!C55": "X si el barrido es mixto (manual y con barredora mecánica)."
+  },
+  "notasNumeral": {
+   "1.2": "La naturaleza es una opción de la lista. «Localidad» es la ciudad o centro urbano atendido.",
+   "1.3": "SI o NO. Un proyecto no puede ser de un programa y de un conglomerado a la vez. El código va solo si la respuesta es SI.",
+   "1.4": "Responsable de la UF y responsable de la formulación son personas distintas casi siempre. El autor y el costo de elaboración van solo si la ficha la hizo una consultoría externa. El convenio, solo si formula un gobierno regional o un sector.",
+   "1.5": "La UEI es la que ejecutará el proyecto; no es la Unidad Formuladora aunque sean de la misma municipalidad.",
+   "1.6": "Coordenadas del proyecto (el terreno del relleno o de la obra principal), en metros: el este tiene 6 cifras y el norte 7.",
+   "2.1.2": "Datos de la situación de HOY. Los sitios son botaderos o áreas degradadas donde se disponen los residuos: uno por fila, con su área en m2 (1 ha = 10 000 m2).",
+   "2.2": "Causas y efectos del problema. Pon X en cada opción que el documento dice que el proyecto tiene; no pongas nada en las demás. No marques una opción solo porque el tema se menciona. Cada causa directa va con sus causas indirectas.",
+   "2.3": "Un involucrado por fila, en el orden de la matriz de involucrados. Ámbito y posición son listas. Quien solo aparece en un convenio, acta o acuerdo no es una fila de este cuadro.",
+   "2.5": "Son la cara positiva de las causas de 2.2. Pon X en cada opción que el documento dice que el proyecto tiene; no pongas nada en las demás. No marques una opción solo porque el tema se menciona.",
+   "2.6": "Pon X en cada opción que el documento dice que el proyecto tiene; no pongas nada en las demás. No marques una opción solo porque el tema se menciona. Una acción se marca si el proyecto la ejecuta (tiene presupuesto o meta). Convencional = compactador o baranda; no convencional = trimóvil, triciclo o motofurgón. En gestión: modelo de gestión e instrumentos (ROF, estatutos, ordenanzas) = Gestión Institucional; planes de ruta y manuales = instrumentos técnicos y operativos; material y talleres para el personal municipal = programa de capacitación; sistema contable por centros de costos = programa de costeo; equipo de cómputo (aunque incluya mobiliario) y software = equipos para la supervisión, no «Otro equipo»; normas y sanciones = marco normativo; elaborar indicadores de desempeño y formatos de registro = programa de control y mejora (las metas del marco lógico no lo son). En difusión: carteles y KIT = material informativo; otro material (cuñas, murales) = «Otro material de difusión», no el informativo. Promotores ambientales comunitarios = participación ciudadana. «Mobiliario» es el del relleno.",
+   "2.7": "Terreno: marca la situación legal del terreno del proyecto. Estudios y requerimientos: marca los que el documento dice que YA se tienen o que el proyecto necesita según su propio cuadro.",
+   "3.4": "Detalle técnico de cada acción: es una lista con opciones fijas; elige la que dice lo mismo que el documento (tipo MANUAL, SEMIMECANIZADO o MECANIZADO y su rango de t/día). Llena solo las acciones que el proyecto tiene. Es lo que el proyecto construirá o comprará, no lo que hoy existe ni lo que el diagnóstico dice que se requiere: sin una descripción de la acción, no la deduzcas de un presupuesto.",
+   "3.5.1": "Cada fila es una acción. Cuatro fechas: inicio y término de su expediente técnico (o especificaciones técnicas) e inicio y término de su ejecución. Si el documento da mes y año, usa el primer día del mes para el inicio y el último para el término. Las metas de infraestructura van en m2. En la cita copia la FILA COMPLETA.",
+   "3.5.2": "Montos en SOLES de cada periodo; cada fila suma el costo de ese componente. No son porcentajes ni metas físicas. En la cita copia la FILA COMPLETA del cronograma, con el nombre del componente y su tipo de ítem.",
+   "3.5.3": "Metas FÍSICAS de cada periodo (unidades, kits, m2 o porcentaje, según la fila); no son soles. Cada fila suma la meta de la acción. En la cita copia la FILA COMPLETA del cronograma.",
+   "3.5.5": "El cierre parcial es el costo por año de cerrar plataformas o trincheras ya llenas.",
+   "3.7.2": "Un acuerdo por fila: el documento (acta, convenio, acuerdo), quién se compromete y a qué. Los compromisos de la matriz de involucrados van en 2.3, no aquí.",
+   "3.7.3": "SI o NO en «ocurrencia» para cada peligro del cuadro. Frecuencia e intensidad: Bajo, Medio o Alta. Las medidas van solo en los peligros que se dan.",
+   "3.8": "Dos listas: la modalidad de ejecución de la obra y la fuente de financiamiento.",
+   "3.9": "Un impacto por fila con su medida y su costo. Los de la obra van en las tres primeras filas y los del funcionamiento en las dos últimas.",
+   "3.10": "Solo las metas: el número de cada indicador, sin el signo % (90 si es 90 %).",
+   "DAT.1": "Son años (cuatro cifras). El año base es el de formulación.",
+   "DAT.2": "Población TOTAL del distrito y población BENEFICIARIA (la urbana que atenderá el servicio) en el año del CENSO, no la proyectada. Las tarifas son el promedio mensual por familia.",
+   "DAT.3": "Del estudio de caracterización. La GPC va en kg por habitante al día y es la del año del estudio, no la proyectada. La generación no domiciliaria va en toneladas por día (1 000 kg = 1 t).",
+   "DAT.4": "Lo que existe HOY. Lo que se comprará va en «Planteamiento Técnico». Capacidad en m3 (50 litros = 0.05).",
+   "DAT.5": "Longitudes en METROS (12 km = 12 000). «Requieren» = las vías que necesitan barrido; «ya cuentan» = las que hoy se barren. Con capa superpuesta = pavimentadas; sin capa = afirmado o tierra, donde solo se hace papeleo.",
+   "DAT.6": "Un vehículo por fila: los que hay HOY. En la cita copia la FILA COMPLETA.",
+   "DAT.7": "Lo que existe HOY. Los residuos van en toneladas por día.",
+   "DAT.8": "Solo si hoy existe un relleno sanitario. Un botadero no es un relleno.",
+   "DAT.9": "Lo que existe HOY.",
+   "DAT.10": "Costo de UN AÑO, lo que se gasta HOY sin el proyecto, en soles. Cada proceso tiene sus propias filas con los mismos nombres (personal, equipos, insumos, servicios, combustible): fíjate en qué proceso está la fila del documento.",
+   "PT.1": "Lo NUEVO que compra el proyecto. Capacidad en m3 (50 litros = 0.05).",
+   "PT.2": "Marca un solo tipo de barrido, solo si el documento lo dice con esas palabras (manual o mixto); no lo deduzcas de una causa, una acción ni un cuadro de costos. La barredora mecánica solo va con el barrido mixto. Las cantidades son las del planteamiento técnico (por operario, por grupo o por kit), no las totales de un presupuesto: la ficha las multiplica sola.",
+   "PT.3": "Solo si la ciudad tiene HASTA 10 mil habitantes; si tiene más, todo esto va en PT.4. Un tipo de vehículo por fila: su capacidad en m3, turnos al día, viajes por turno, número de vehículos y km al día. En la cita copia la FILA COMPLETA.",
+   "PT.4": "Solo si la ciudad tiene MÁS de 10 mil habitantes; si tiene menos, todo esto va en PT.3. Un tipo de vehículo por fila: su capacidad en m3, turnos al día, viajes por turno, número de vehículos y km al día. En la cita copia la FILA COMPLETA.",
+   "PT.5": "Orgánicos y inorgánicos son dos plantas distintas, cada una con sus residuos, su porcentaje, su tipo y sus equipos. Residuos en toneladas por día. Los equipos de inorgánicos van en el cuadro del tipo de planta (MANUAL, SEMIMECANIZADA o MECANIZADA) que dice el documento. Las cantidades son las del planteamiento técnico (por operario, por grupo o por kit), no las totales de un presupuesto: la ficha las multiplica sola.",
+   "PT.6": "Llena solo el cuadro del tipo de relleno del proyecto: MANUAL (hasta 6 t/día), SEMIMECANIZADO (más de 6 hasta 50) o MECANIZADO (más de 50). Las cantidades son las del planteamiento técnico (por operario, por grupo o por kit), no las totales de un presupuesto: la ficha las multiplica sola.",
+   "PT.7": "Cantidad de cada instrumento, programa o equipo que el proyecto hará o comprará, del cuadro de actividades (no de las metas del marco lógico). Los carteles, KIT, promotores, proyectos escolares y ferias son de PT.8: no van en los «Otros» de este cuadro. Tampoco los vehículos, contenedores, herramientas ni equipos de barrido, recolección, plantas o relleno, ni el estudio definitivo, la supervisión o la gestión del proyecto. Una actividad del documento cuyo nombre no está en la lista va en «Otros (especifique)» del mismo cuadro: la primera, en su primer renglón.",
+   "PT.8": "Cantidad de cada actividad de educación o difusión con la población; no lleva vehículos, herramientas ni equipos. Una actividad del documento cuyo nombre no está en la lista va en «Otros (especifique)» del mismo cuadro: la primera, en su primer renglón.",
+   "EX.1": "Participación = porcentaje de dedicación, con su signo (100 %). Tiempo en meses. Costo = el de un mes, o el total si es un servicio global (con tiempo 1).",
+   "EX.2": "Participación = porcentaje de dedicación, con su signo (50 %). Tiempo en meses. Costo = el de un mes de una persona. Los estudios llevan cantidad y costo.",
+   "RE.1": "Costo de reponer UNA unidad, en soles.",
+   "RE.2": "Costo de reponer UN vehículo, en soles.",
+   "RE.3": "Costo de reponer UNA unidad, en soles. La celda del relleno va en m2 con su costo por m2.",
+   "RE.4": "Soles que se gastan en cada año (0 es el de la inversión). Reinversiones de obra = nuevas trincheras, celdas o plataformas del relleno.",
+   "EX.3": "Participación = porcentaje de dedicación, con su signo (100 %). Tiempo en meses. Costo = el de un mes de una persona. Solo la supervisión del ESTUDIO definitivo o expediente técnico: la supervisión de la ejecución u obra va en EX.4 y no se repite aquí.",
+   "EX.4": "Participación = porcentaje de dedicación, con su signo (100 %). Tiempo en meses. Costo = el de un mes de una persona.",
+   "EX.5": "Participación = porcentaje de dedicación, con su signo (100 %). Tiempo en meses. Costo = el de un mes de una persona.",
+   "CE.1": "Precio de UNA unidad en soles, de cada artículo. Las cantidades y los totales salen solos de la hoja «Planteamiento Técnico»: no pongas el total de la fila. Un mismo artículo se repite por proceso (barrido, recolección, plantas, relleno): usa el precio del cuadro de ese proceso. Son precios de la INVERSIÓN (equipamiento inicial): los costos unitarios de un documento de operación y mantenimiento, de reposición o de costos anuales NO van aquí aunque el artículo se llame igual.",
+   "CE.2": "Precio de UNA unidad en soles, de cada artículo. Las cantidades y los totales salen solos de la hoja «Planteamiento Técnico»: no pongas el total de la fila. Un mismo artículo se repite por proceso (barrido, recolección, plantas, relleno): usa el precio del cuadro de ese proceso. Son precios de la INVERSIÓN (equipamiento inicial): los costos unitarios de un documento de operación y mantenimiento, de reposición o de costos anuales NO van aquí aunque el artículo se llame igual.",
+   "CE.3": "Precio de UNA unidad en soles, de cada artículo. Las cantidades y los totales salen solos de la hoja «Planteamiento Técnico»: no pongas el total de la fila. Un mismo artículo se repite por proceso (barrido, recolección, plantas, relleno): usa el precio del cuadro de ese proceso. Son precios de la INVERSIÓN (equipamiento inicial): los costos unitarios de un documento de operación y mantenimiento, de reposición o de costos anuales NO van aquí aunque el artículo se llame igual.",
+   "CE.4": "Precio de UNA unidad en soles, de cada artículo. Las cantidades y los totales salen solos de la hoja «Planteamiento Técnico»: no pongas el total de la fila. Un mismo artículo se repite por proceso (barrido, recolección, plantas, relleno): usa el precio del cuadro de ese proceso. Son precios de la INVERSIÓN (equipamiento inicial): los costos unitarios de un documento de operación y mantenimiento, de reposición o de costos anuales NO van aquí aunque el artículo se llame igual.",
+   "CE.5": "Precio de UNA unidad en soles, de cada artículo. Las cantidades y los totales salen solos de la hoja «Planteamiento Técnico»: no pongas el total de la fila. Un mismo artículo se repite por proceso (barrido, recolección, plantas, relleno): usa el precio del cuadro de ese proceso. Son precios de la INVERSIÓN (equipamiento inicial): los costos unitarios de un documento de operación y mantenimiento, de reposición o de costos anuales NO van aquí aunque el artículo se llame igual. Los cuadros van por tipo de relleno (manual, semimecanizado, mecanizado): usa solo el del proyecto.",
+   "CE.6": "Costo de UNA consultoría, programa, equipo o actividad en soles. La cantidad sale de «Planteamiento Técnico». Una actividad del documento cuyo nombre no está en la lista va en «Otros (especifique)» del mismo cuadro: la primera, en su primer renglón.",
+   "OM.1": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de almacenamiento y BARRIDO MANUAL: usa solo las filas que el documento pone en almacenamiento y BARRIDO MANUAL. Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de almacenamiento y BARRIDO MANUAL, no llenes nada aquí. El barrido va aquí solo si es MANUAL; si es mixto, va en OM.2.",
+   "OM.2": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de BARRIDO MIXTO (manual más barredora mecánica): usa solo las filas que el documento pone en BARRIDO MIXTO (manual más barredora mecánica). Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de BARRIDO MIXTO (manual más barredora mecánica), no llenes nada aquí. Solo si el barrido es MIXTO (manual y mecanizado).",
+   "OM.3": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de RECOLECCIÓN Y TRANSPORTE en una ciudad de hasta 10 mil habitantes: usa solo las filas que el documento pone en RECOLECCIÓN Y TRANSPORTE en una ciudad de hasta 10 mil habitantes. Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de RECOLECCIÓN Y TRANSPORTE en una ciudad de hasta 10 mil habitantes, no llenes nada aquí. Solo si la ciudad tiene hasta 10 mil habitantes; si tiene más, va en OM.4.",
+   "OM.4": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de RECOLECCIÓN Y TRANSPORTE en una ciudad de más de 10 mil habitantes: usa solo las filas que el documento pone en RECOLECCIÓN Y TRANSPORTE en una ciudad de más de 10 mil habitantes. Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de RECOLECCIÓN Y TRANSPORTE en una ciudad de más de 10 mil habitantes, no llenes nada aquí. Solo si la ciudad tiene más de 10 mil habitantes; si tiene menos, va en OM.3.",
+   "OM.5": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de la planta de residuos ORGÁNICOS (compostaje): usa solo las filas que el documento pone en la planta de residuos ORGÁNICOS (compostaje). Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de la planta de residuos ORGÁNICOS (compostaje), no llenes nada aquí.",
+   "OM.6": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de la planta de residuos INORGÁNICOS (centro de acopio): usa solo las filas que el documento pone en la planta de residuos INORGÁNICOS (centro de acopio). Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de la planta de residuos INORGÁNICOS (centro de acopio), no llenes nada aquí.",
+   "OM.7": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de el RELLENO SANITARIO: usa solo las filas que el documento pone en el RELLENO SANITARIO. Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de el RELLENO SANITARIO, no llenes nada aquí.",
+   "OM.8": "Las cuatro columnas son periodos de tres años: 1 a 3, 4 a 6, 7 a 9 y el año 10. Es la cantidad de UN año. Si el documento da una sola cantidad para todos los años, repítela en las cuatro columnas. El costo unitario es el de una unidad (un galón, un par, un servicio), no el total de la fila. Donde la ficha pide cantidades por año, llena las cuatro columnas aunque se repitan. Las cantidades se copian tal como están en el documento, sin multiplicarlas. «Personal»: el requerimiento es el número de personas y el costo es lo que cuesta UNA persona en todo el AÑO; si el documento da el sueldo de un mes, multiplícalo por 12 y dilo en la nota. Llena solo las filas que el documento trae, cada una en la fila de su mismo nombre. En la cita copia la fila completa del cuadro. Es el cuadro de GESTIÓN y supervisión: usa solo las filas que el documento pone en GESTIÓN y supervisión. Muchos nombres (conos, escobas, útiles, camisaco, polos) se repiten en otros procesos con otro precio: si el documento no trae gastos de GESTIÓN y supervisión, no llenes nada aquí.",
+   "PVO.1": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae. Este cuadro es solo si la planta está DENTRO del relleno sanitario.",
+   "PVO.2": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae. Este cuadro es solo si la planta está FUERA del relleno sanitario.",
+   "PVI.1": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae. Este cuadro es solo si la planta está DENTRO del relleno sanitario.",
+   "PVI.2": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae. Este cuadro es solo si la planta está FUERA del relleno sanitario.",
+   "PVI.3": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae. Este cuadro es solo si la planta está FUERA del relleno sanitario.",
+   "PVI.4": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae. Este cuadro es solo si la planta está FUERA del relleno sanitario.",
+   "PRS.1": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae.",
+   "PRS.2": "Presupuesto de obra partida por partida. El código de la fila es el del documento; si el código no coincide, manda la descripción. «Metrado» = cantidad; «precio unitario» = el de una unidad, no el parcial. En la cita copia la FILA COMPLETA. Los porcentajes de gastos generales, utilidad e IGV van al final, con su signo. Llena solo las partidas que el documento trae."
+  },
+  "controles": [
+   {
+    "id": "costo-total",
+    "hoja": "FICHA",
+    "celda": "AS534",
+    "bloque": "3.5.2",
+    "nombre": "Costo total de inversión del proyecto a precios de mercado, en S/"
+   },
+   {
+    "id": "expediente",
+    "hoja": "Exp Técnico y otros",
+    "celda": "G55",
+    "bloque": "EX.2",
+    "nombre": "Costo total del estudio definitivo o expediente técnico, en S/"
+   },
+   {
+    "id": "gestion-proyecto",
+    "hoja": "Exp Técnico y otros",
+    "celda": "G20",
+    "bloque": "EX.1",
+    "nombre": "Costo total de la gestión del proyecto, en S/"
+   },
+   {
+    "id": "supervision",
+    "hoja": "Exp Técnico y otros",
+    "celda": "G86",
+    "bloque": "EX.4",
+    "nombre": "Costo total de la supervisión de la ejecución, en S/"
+   },
+   {
+    "id": "obra-relleno",
+    "hoja": "P. Relleno Sanitario",
+    "celda": "E268",
+    "bloque": "PRS.2",
+    "nombre": "Costo total de la obra del relleno sanitario, con gastos generales, utilidad e IGV, en S/"
+   },
+   {
+    "id": "om-con",
+    "hoja": "FICHA",
+    "celda": "Q655",
+    "bloque": "3.5.5",
+    "nombre": "Costo total de operación y mantenimiento CON proyecto en el año 1, en S/"
+   },
+   {
+    "id": "om-sin",
+    "hoja": "FICHA",
+    "celda": "Q643",
+    "bloque": "DAT.10",
+    "nombre": "Costo total anual de operación y mantenimiento SIN proyecto, en S/"
+   },
+   {
+    "id": "almacenamiento",
+    "hoja": "Costos Alter.",
+    "celda": "E12",
+    "bloque": "CE.1",
+    "nombre": "Costo directo del componente de almacenamiento, en S/"
+   },
+   {
+    "id": "barrido",
+    "hoja": "Costos Alter.",
+    "celda": "E13",
+    "bloque": "CE.1",
+    "nombre": "Costo directo del componente de barrido, en S/"
+   },
+   {
+    "id": "recoleccion",
+    "hoja": "Costos Alter.",
+    "celda": "E14",
+    "bloque": "CE.2",
+    "nombre": "Costo directo del componente de recolección y transporte, en S/"
+   },
+   {
+    "id": "valorizacion",
+    "hoja": "Costos Alter.",
+    "celda": "E15",
+    "bloque": "CE.3",
+    "nombre": "Costo directo del componente de valorización (plantas, equipos y maquinaria), en S/"
+   },
+   {
+    "id": "disposicion",
+    "hoja": "Costos Alter.",
+    "celda": "E16",
+    "bloque": "CE.5",
+    "nombre": "Costo directo del componente de disposición final (relleno, equipos y maquinaria), en S/"
+   },
+   {
+    "id": "gestion",
+    "hoja": "Costos Alter.",
+    "celda": "E17",
+    "bloque": "CE.6",
+    "nombre": "Costo directo del componente de gestión municipal, en S/"
+   },
+   {
+    "id": "educacion",
+    "hoja": "Costos Alter.",
+    "celda": "E18",
+    "bloque": "CE.6",
+    "nombre": "Costo directo del componente de educación y cultura ambiental, en S/"
+   }
+  ],
+  "ubigeos": [
+   {
+    "ubigeo": "O69:O69",
+    "nombres": [
+     "AB20",
+     "O20",
+     "B20"
+    ]
+   }
+  ],
+  "literales": [
+   "B793"
+  ],
+  "sinRotulo": [
+   {
+    "campos": [
+     "PT!D605:D605"
+    ],
+    "filas": [
+     "AB275:AB275"
+    ]
+   },
+   {
+    "campos": [
+     "PT!D604:D604",
+     "PT!D610:D610"
+    ],
+    "filas": [
+     "PT!D615:D620",
+     "AB251:AB280",
+     "AB282:AB285"
+    ]
+   },
+   {
+    "campos": [
+     "PT!D617:D617",
+     "PT!D621:D621"
+    ],
+    "filas": [
+     "PT!D597:D609",
+     "AB251:AB280"
+    ]
+   }
+  ],
+  "menosSi": [
+   {
+    "campos": [
+     "CE!H9:H350"
+    ],
+    "cita": "reposicion|reinversion"
+   }
+  ],
+  "deOtroCuadro": [
+   {
+    "campos": [
+     "PT!D604:D604",
+     "PT!D610:D610"
+    ],
+    "cuadros": [
+     "PT!D615:D621"
+    ]
+   },
+   {
+    "campos": [
+     "EX!C63:C65",
+     "EX!D63:D65",
+     "EX!E63:E65",
+     "EX!F63:F65"
+    ],
+    "cuadros": [
+     "EX!C77:F84"
+    ]
+   },
+   {
+    "campos": [
+     "EX!C19:C19",
+     "EX!D19:D19",
+     "EX!E19:E19",
+     "EX!F19:F19"
+    ],
+    "cuadros": [
+     "EX!D9:F18"
+    ]
+   },
+   {
+    "campos": [
+     "OM!D327:D327",
+     "OM!D400:D400",
+     "OM!E327:E327",
+     "OM!E400:E400",
+     "OM!F327:F327",
+     "OM!F400:F400",
+     "OM!G327:G327",
+     "OM!G400:G400"
+    ],
+    "cuadros": [
+     "PT!C344:C591",
+     "PT!J344:J398"
+    ]
+   }
+  ],
+  "porCodigo": [
+   "PVO!D12:E151",
+   "PVO!L12:M156",
+   "PVI!D12:E158",
+   "PVI!L12:M470",
+   "PRS!D11:E256"
+  ],
+  "soloSi": [
+   {
+    "campos": [
+     "AK469:AW469",
+     "Y582:AV582",
+     "PT!D603:D603"
+    ],
+    "con": "AK405",
+    "nombre": "sistema de costeo"
+   },
+   {
+    "campos": [
+     "AK406:AK406"
+    ],
+    "con": "AB281",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "AK412:AK412"
+    ],
+    "con": "AB286",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "AK415:AK415"
+    ],
+    "con": "AB288",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "AK419:AK419"
+    ],
+    "con": "AB291",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "PT!D604:D604"
+    ],
+    "con": "AB281",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "PT!D610:D610"
+    ],
+    "con": "AB286",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "PT!D617:D617"
+    ],
+    "con": "AB288",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "PT!D621:D621"
+    ],
+    "con": "AB291",
+    "nombre": "otros (especifique)"
+   },
+   {
+    "campos": [
+     "PT!J366:J370"
+    ],
+    "con": "PT!J353",
+    "es": "MANUAL"
+   },
+   {
+    "campos": [
+     "PT!J377:J380"
+    ],
+    "con": "PT!J353",
+    "es": "SEMIMECANIZADO"
+   },
+   {
+    "campos": [
+     "PT!J385:J388"
+    ],
+    "con": "PT!J353",
+    "es": "MECANIZADO"
+   },
+   {
+    "campos": [
+     "PT!C434:C479"
+    ],
+    "con": "PT!C424",
+    "es": "MANUAL"
+   },
+   {
+    "campos": [
+     "PT!C487:C533"
+    ],
+    "con": "PT!C424",
+    "es": "SEMIMECANIZADO"
+   },
+   {
+    "campos": [
+     "PT!B542:C591"
+    ],
+    "con": "PT!C424",
+    "es": "MECANIZADO"
+   },
+   {
+    "campos": [
+     "OM!D19:H54"
+    ],
+    "con": "PT!C55",
+    "es": "",
+    "propia": "PT!C54"
+   },
+   {
+    "campos": [
+     "OM!D60:H99"
+    ],
+    "con": "PT!C54",
+    "es": "",
+    "propia": "PT!C55"
+   },
+   {
+    "campos": [
+     "OM!D107:H165"
+    ],
+    "con": "PT!C142",
+    "es": "",
+    "propia": "PT!C141"
+   },
+   {
+    "campos": [
+     "OM!D171:H240"
+    ],
+    "con": "PT!C141",
+    "es": "",
+    "propia": "PT!C142"
+   }
+  ]
+ },
+ "revision": {
+  "opcionales": [
+   "1.3",
+   "2.1.2",
+   "DAT.4",
+   "DAT.6",
+   "DAT.7",
+   "DAT.8",
+   "DAT.9",
+   "OM.8",
+   "PVO.1",
+   "PVO.2",
+   "PVI.1",
+   "PVI.2",
+   "PVI.3",
+   "PVI.4",
+   "RE.1",
+   "RE.2",
+   "RE.3",
+   "RE.4",
+   "EX.3",
+   "EX.5"
+  ],
+  "condicionales": {
+   "PT.3": {
+    "celda": "C141",
+    "hoja": "Planteamiento Técnico",
+    "es": "X"
+   },
+   "PT.4": {
+    "celda": "C142",
+    "hoja": "Planteamiento Técnico",
+    "es": "X"
+   },
+   "OM.2": {
+    "celda": "C55",
+    "hoja": "Planteamiento Técnico",
+    "es": "X"
+   },
+   "OM.3": {
+    "celda": "C141",
+    "hoja": "Planteamiento Técnico",
+    "es": "X"
+   },
+   "OM.4": {
+    "celda": "C142",
+    "hoja": "Planteamiento Técnico",
+    "es": "X"
+   },
+   "PT.5": {
+    "celda": "B177",
+    "hoja": "FICHA",
+    "es": "X"
+   },
+   "CE.3": {
+    "celda": "C353",
+    "hoja": "Planteamiento Técnico",
+    "lleno": true
+   },
+   "OM.5": {
+    "celda": "C353",
+    "hoja": "Planteamiento Técnico",
+    "lleno": true
+   },
+   "CE.4": {
+    "celda": "J353",
+    "hoja": "Planteamiento Técnico",
+    "lleno": true
+   },
+   "OM.6": {
+    "celda": "J353",
+    "hoja": "Planteamiento Técnico",
+    "lleno": true
+   },
+   "PT.6": {
+    "celda": "B181",
+    "hoja": "FICHA",
+    "es": "X"
+   },
+   "CE.5": {
+    "celda": "C424",
+    "hoja": "Planteamiento Técnico",
+    "lleno": true
+   },
+   "OM.7": {
+    "celda": "C424",
+    "hoja": "Planteamiento Técnico",
+    "lleno": true
+   },
+   "PRS.1": {
+    "celda": "AB271",
+    "hoja": "FICHA",
+    "es": "X"
+   },
+   "PRS.2": {
+    "celda": "AB271",
+    "hoja": "FICHA",
+    "es": "X"
+   },
+   "PT.7": {
+    "celda": "B183",
+    "hoja": "FICHA",
+    "es": "X"
+   },
+   "PT.8": {
+    "celda": "B185",
+    "hoja": "FICHA",
+    "es": "X"
+   }
+  },
+  "reglas": [
+   {
+    "id": "tope-uit",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.2",
+    "celdas": [
+     "AS534"
+    ],
+    "max": 82500000,
+    "nivel": "error",
+    "texto": "3.5.2: la inversión total (S/ {valor}) pasa de 15 000 UIT = S/ {max} (UIT 2026). La ficha técnica estándar es solo hasta ese monto: por encima corresponde el perfil."
+   },
+   {
+    "id": "crono-financiero",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.2",
+    "celdas": [
+     "XFD516"
+    ],
+    "min": -1,
+    "max": 1,
+    "ver": "V496",
+    "nivel": "error",
+    "texto": "3.5.2: el cronograma financiero no suma el costo total de la inversión (diferencia: S/ {valor})."
+   },
+   {
+    "id": "crono-financiero-filas",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.2",
+    "celdas": [
+     "XFD496"
+    ],
+    "max": 0,
+    "ver": "V496",
+    "nivel": "error",
+    "texto": "3.5.2: {valor} fila(s) del cronograma financiero no suman el costo de su componente."
+   },
+   {
+    "id": "crono-fisico",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.3",
+    "celdas": [
+     "XFD544"
+    ],
+    "max": 0,
+    "ver": "Y544",
+    "nivel": "error",
+    "texto": "3.5.3: {valor} fila(s) del cronograma físico no suman la meta de su acción."
+   },
+   {
+    "id": "crono-meses",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.2",
+    "celdas": [
+     "XFD326"
+    ],
+    "min": -5,
+    "max": 5,
+    "ver": "P491",
+    "nivel": "aviso",
+    "texto": "3.5.2: los periodos del cronograma no cubren justo el periodo de ejecución de 3.1 (diferencia: {valor} meses)."
+   },
+   {
+    "id": "fechas-expediente",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.1",
+    "celdas": [
+     "XFD431"
+    ],
+    "max": 0,
+    "ver": "AO431",
+    "nivel": "error",
+    "texto": "3.5.1: en {valor} acción(es) el expediente técnico termina antes de empezar."
+   },
+   {
+    "id": "fechas-ejecucion",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.1",
+    "celdas": [
+     "XFD432"
+    ],
+    "max": 0,
+    "ver": "AW431",
+    "nivel": "error",
+    "texto": "3.5.1: en {valor} acción(es) la ejecución termina antes de empezar."
+   },
+   {
+    "id": "causa-medio",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "2.5",
+    "celdas": [
+     "XFD231"
+    ],
+    "max": 0,
+    "ver": "B231",
+    "nivel": "error",
+    "texto": "2.5: {valor} medio(s) de primer nivel no corresponden con las causas directas marcadas en 2.2 (cada causa tiene su medio)."
+   },
+   {
+    "id": "causa-fundamental",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "2.5",
+    "celdas": [
+     "XFD232"
+    ],
+    "max": 0,
+    "ver": "U231",
+    "nivel": "error",
+    "texto": "2.5: {valor} medio(s) fundamentales no corresponden con las causas indirectas marcadas en 2.2."
+   },
+   {
+    "id": "medio-accion",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "2.6",
+    "celdas": [
+     "XFD251"
+    ],
+    "max": 0,
+    "ver": "AB251",
+    "nivel": "error",
+    "texto": "2.6: {valor} medio(s) de 2.5 no tienen ninguna acción marcada, o hay acciones cuyo medio no está marcado."
+   },
+   {
+    "id": "ejecucion-meses",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.1",
+    "celdas": [
+     "H326"
+    ],
+    "min": 1,
+    "max": 36,
+    "nivel": "aviso",
+    "texto": "3.1: el periodo de ejecución ({valor} meses) no es usual: revisa que esté en meses."
+   },
+   {
+    "id": "eficacia",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.6",
+    "celdas": [
+     "XFD679"
+    ],
+    "min": 0.001,
+    "ver": "S679",
+    "nivel": "error",
+    "texto": "3.6: hay inversión pero el indicador de eficacia (toneladas dispuestas) es cero: falta el tipo de relleno, la población o la generación de residuos (hojas DATOS y Planteamiento Técnico)."
+   },
+   {
+    "id": "cierre-parcial",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.5",
+    "celdas": [
+     "XFD651"
+    ],
+    "max": 0,
+    "ver": "Q651",
+    "nivel": "aviso",
+    "texto": "3.5.5: el cierre parcial (S/ {valor} en los 10 años) se ve en la fila de operación, pero el formato oficial no lo suma al total de operación y mantenimiento ni al flujo de 3.5.6. Si debe contar en la evaluación, inclúyelo en la hoja O&M."
+   },
+   {
+    "id": "utm-este",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "1.6",
+    "celdas": [
+     "Q70",
+     "P124:P126"
+    ],
+    "min": 100000,
+    "max": 900000,
+    "nivel": "aviso",
+    "texto": "Coordenada este fuera del Perú en UTM: {valor}."
+   },
+   {
+    "id": "utm-norte",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "1.6",
+    "celdas": [
+     "AA70",
+     "W124:W126"
+    ],
+    "min": 7960000,
+    "max": 10000000,
+    "nivel": "aviso",
+    "texto": "Coordenada norte fuera del Perú en UTM: {valor}."
+   },
+   {
+    "id": "cota",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "1.6",
+    "celdas": [
+     "AN70"
+    ],
+    "min": 0,
+    "max": 5200,
+    "nivel": "aviso",
+    "texto": "1.6: cota {valor} msnm: revisa el dato."
+   },
+   {
+    "id": "mes-inicio",
+    "tipo": "rango",
+    "hoja": "FICHA",
+    "numeral": "3.5.2",
+    "celdas": [
+     "Q489",
+     "O658"
+    ],
+    "min": 1,
+    "max": 12,
+    "nivel": "aviso",
+    "texto": "El mes va como número, del 1 al 12 (dice {valor})."
+   },
+   {
+    "id": "programa-codigo",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "1.3",
+    "si": {
+     "celda": "AC29",
+     "es": "SI"
+    },
+    "entonces": {
+     "celda": "AC31",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "1.3: falta el código del programa de inversión."
+   },
+   {
+    "id": "conglomerado-codigo",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "1.3",
+    "si": {
+     "celda": "AC34",
+     "es": "SI"
+    },
+    "entonces": {
+     "celda": "AC36",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "1.3: falta el código del conglomerado."
+   },
+   {
+    "id": "programa-o-conglomerado",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "1.3",
+    "si": {
+     "celda": "AC29",
+     "es": "SI"
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "AC34",
+       "es": "NO"
+      },
+      {
+       "celda": "AC34",
+       "lleno": false
+      }
+     ]
+    },
+    "nivel": "error",
+    "texto": "1.3: un proyecto de un programa de inversión no puede ser a la vez de un conglomerado."
+   },
+   {
+    "id": "autor-costo",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "1.4",
+    "si": {
+     "celda": "S47",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "S48",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "1.4: si la ficha la elaboró una consultoría, falta su costo."
+   },
+   {
+    "id": "om-sin-entidad",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.2",
+    "si": {
+     "o": [
+      {
+       "celda": "B690",
+       "es": "NO"
+      },
+      {
+       "celda": "B690",
+       "es": "PARCIALMENTE"
+      }
+     ]
+    },
+    "entonces": {
+     "celda": "S693",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "3.7.2: si la entidad no asume toda la operación y el mantenimiento, falta el documento que lo garantiza."
+   },
+   {
+    "id": "peligro-702",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L702",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O702",
+       "lleno": true
+      },
+      {
+       "celda": "S702",
+       "lleno": true
+      },
+      {
+       "celda": "AF702",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 702: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "peligro-703",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L703",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O703",
+       "lleno": true
+      },
+      {
+       "celda": "S703",
+       "lleno": true
+      },
+      {
+       "celda": "AF703",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 703: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "peligro-704",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L704",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O704",
+       "lleno": true
+      },
+      {
+       "celda": "S704",
+       "lleno": true
+      },
+      {
+       "celda": "AF704",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 704: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "peligro-705",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L705",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O705",
+       "lleno": true
+      },
+      {
+       "celda": "S705",
+       "lleno": true
+      },
+      {
+       "celda": "AF705",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 705: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "peligro-706",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L706",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O706",
+       "lleno": true
+      },
+      {
+       "celda": "S706",
+       "lleno": true
+      },
+      {
+       "celda": "AF706",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 706: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "peligro-707",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L707",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O707",
+       "lleno": true
+      },
+      {
+       "celda": "S707",
+       "lleno": true
+      },
+      {
+       "celda": "AF707",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 707: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "peligro-708",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.7.3",
+    "si": {
+     "celda": "L708",
+     "es": "SI"
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "O708",
+       "lleno": true
+      },
+      {
+       "celda": "S708",
+       "lleno": true
+      },
+      {
+       "celda": "AF708",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.7.3, fila 708: el peligro ocurre, pero falta su frecuencia, su intensidad o la medida de mitigación."
+   },
+   {
+    "id": "impacto-720",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.9",
+    "si": {
+     "celda": "B720",
+     "lleno": true
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "N720",
+       "lleno": true
+      },
+      {
+       "celda": "AA720",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.9, fila 720: al impacto le falta la medida de mitigación o su costo."
+   },
+   {
+    "id": "impacto-721",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.9",
+    "si": {
+     "celda": "B721",
+     "lleno": true
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "N721",
+       "lleno": true
+      },
+      {
+       "celda": "AA721",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.9, fila 721: al impacto le falta la medida de mitigación o su costo."
+   },
+   {
+    "id": "impacto-722",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.9",
+    "si": {
+     "celda": "B722",
+     "lleno": true
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "N722",
+       "lleno": true
+      },
+      {
+       "celda": "AA722",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.9, fila 722: al impacto le falta la medida de mitigación o su costo."
+   },
+   {
+    "id": "impacto-724",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.9",
+    "si": {
+     "celda": "B724",
+     "lleno": true
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "N724",
+       "lleno": true
+      },
+      {
+       "celda": "AA724",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.9, fila 724: al impacto le falta la medida de mitigación o su costo."
+   },
+   {
+    "id": "impacto-725",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "3.9",
+    "si": {
+     "celda": "B725",
+     "lleno": true
+    },
+    "entonces": {
+     "y": [
+      {
+       "celda": "N725",
+       "lleno": true
+      },
+      {
+       "celda": "AA725",
+       "lleno": true
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.9, fila 725: al impacto le falta la medida de mitigación o su costo."
+   },
+   {
+    "id": "terreno",
+    "tipo": "unaMarca",
+    "hoja": "FICHA",
+    "numeral": "2.7",
+    "celdas": [
+     "U297",
+     "U298",
+     "U299",
+     "U300",
+     "U301"
+    ],
+    "min": 1,
+    "max": 5,
+    "nivel": "error",
+    "texto": "2.7: marca la situación legal del terreno.",
+    "textoVacio": "2.7: falta marcar la situación legal del terreno (saneamiento físico legal)."
+   },
+   {
+    "id": "beneficiaria",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.2",
+    "celdas": [
+     "XFD15"
+    ],
+    "max": 0,
+    "ver": "Q15",
+    "nivel": "error",
+    "texto": "DATOS, 2: la población beneficiaria pasa en {valor} habitantes a la población del distrito."
+   },
+   {
+    "id": "anio-base",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.1",
+    "celdas": [
+     "XFD8"
+    ],
+    "min": 0,
+    "max": 25,
+    "ver": "N8",
+    "nivel": "error",
+    "texto": "DATOS, 1: el año de formulación es anterior al del censo."
+   },
+   {
+    "id": "anio-inversion",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.1",
+    "celdas": [
+     "XFD9"
+    ],
+    "min": 0,
+    "max": 4,
+    "ver": "N9",
+    "nivel": "aviso",
+    "texto": "DATOS, 1: entre el año de formulación y el de inversión hay {valor} años: revisa los dos."
+   },
+   {
+    "id": "anio-ecrs",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.3",
+    "celdas": [
+     "XFD23"
+    ],
+    "min": 0,
+    "max": 5,
+    "ver": "Q23",
+    "nivel": "aviso",
+    "texto": "DATOS, 3: el estudio de caracterización tiene {valor} años respecto a la formulación: usa uno reciente."
+   },
+   {
+    "id": "crecimiento",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.2",
+    "celdas": [
+     "XFD18"
+    ],
+    "min": -0.03,
+    "max": 0.06,
+    "ver": "Q18",
+    "nivel": "aviso",
+    "texto": "DATOS, 2: la tasa de crecimiento poblacional es {valor} (0.01 = 1 %): revisa el dato."
+   },
+   {
+    "id": "gpc",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.3",
+    "celdas": [
+     "XFD24"
+    ],
+    "min": 0.25,
+    "max": 1.2,
+    "ver": "Q24",
+    "nivel": "aviso",
+    "texto": "DATOS, 3: la generación per cápita es {valor} kg por habitante al día; en ciudades del Perú suele estar entre 0.25 y 1.2."
+   },
+   {
+    "id": "densidad",
+    "tipo": "rango",
+    "hoja": "DATOS",
+    "numeral": "DAT.3",
+    "celdas": [
+     "XFD26"
+    ],
+    "min": 80,
+    "max": 400,
+    "ver": "Q26",
+    "nivel": "aviso",
+    "texto": "DATOS, 3: la densidad suelta es {valor} kg/m3; suele estar entre 80 y 400."
+   },
+   {
+    "id": "tipo-poblacion",
+    "tipo": "unaMarca",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.3",
+    "celdas": [
+     "C141",
+     "C142"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "Planteamiento Técnico, 3: marca un solo tamaño de población (hasta 10 mil o más de 10 mil habitantes).",
+    "textoVacio": "Planteamiento Técnico, 3: falta marcar el tamaño de la población: sin eso la recolección sale en cero."
+   },
+   {
+    "id": "tipo-barrido",
+    "tipo": "unaMarca",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.2",
+    "celdas": [
+     "C54",
+     "C55"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "Planteamiento Técnico, 2: marca un solo tipo de barrido (manual o mixto).",
+    "textoVacio": "Planteamiento Técnico, 2: falta marcar el tipo de barrido: sin eso el barrido sale en cero."
+   },
+   {
+    "id": "poblacion-marca",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.3",
+    "celdas": [
+     "XFD141"
+    ],
+    "max": 0,
+    "ver": "C141",
+    "nivel": "error",
+    "texto": "Planteamiento Técnico, 3: el tamaño de población marcado no es el de la población beneficiaria del año de inversión (hay {valor} habitantes de diferencia con el límite de 10 mil)."
+   },
+   {
+    "id": "recoleccion-10",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.3",
+    "celdas": [
+     "XFD149"
+    ],
+    "max": 0,
+    "ver": "K167",
+    "nivel": "error",
+    "texto": "Planteamiento Técnico, 3: los vehículos dejan sin recoger {valor} t por día de recolección. Revisa capacidad, turnos, viajes o número de vehículos."
+   },
+   {
+    "id": "recoleccion-mas-10",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.4",
+    "celdas": [
+     "XFD251"
+    ],
+    "max": 0,
+    "ver": "K268",
+    "nivel": "error",
+    "texto": "Planteamiento Técnico, 3: los vehículos dejan sin recoger {valor} t por día de recolección. Revisa capacidad, turnos, viajes o número de vehículos."
+   },
+   {
+    "id": "dias-recoleccion",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.3",
+    "celdas": [
+     "XFD148"
+    ],
+    "min": 3,
+    "max": 7,
+    "ver": "C148",
+    "nivel": "aviso",
+    "texto": "Planteamiento Técnico, 3: la recolección de no aprovechables es {valor} días a la semana; el mínimo en zona urbana es {min}."
+   },
+   {
+    "id": "planta-organicos",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.5",
+    "celdas": [
+     "XFD353"
+    ],
+    "max": 0,
+    "ver": "C353",
+    "nivel": "error",
+    "texto": "Planteamiento Técnico: el tipo de planta de orgánicos no corresponde a sus toneladas por día (hasta 2 t/día manual, hasta 10 semimecanizado, más de 10 mecanizado)."
+   },
+   {
+    "id": "planta-inorganicos",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.5",
+    "celdas": [
+     "XFD354"
+    ],
+    "max": 0,
+    "ver": "J353",
+    "nivel": "error",
+    "texto": "Planteamiento Técnico: el tipo de planta de inorgánicos no corresponde a sus toneladas por día (hasta 4 t/día manual, hasta 50 semimecanizado, más de 50 mecanizado)."
+   },
+   {
+    "id": "tipo-relleno",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.6",
+    "celdas": [
+     "XFD424"
+    ],
+    "max": 0,
+    "ver": "C424",
+    "nivel": "error",
+    "texto": "Planteamiento Técnico: el tipo de relleno sanitario no corresponde a sus toneladas por día (hasta 6 t/día manual, hasta 50 semimecanizado, más de 50 mecanizado)."
+   },
+   {
+    "id": "minimo-valorizacion",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.5",
+    "celdas": [
+     "XFD346"
+    ],
+    "max": 0,
+    "ver": "C346",
+    "nivel": "aviso",
+    "texto": "Planteamiento Técnico, 4: al porcentaje de valorización de orgánicos le faltan {valor} (0.05 = 5 puntos) para el mínimo oficial: 20 % hasta 10 mil habitantes y 10 % por encima."
+   },
+   {
+    "id": "altura-manual",
+    "tipo": "rango",
+    "hoja": "Planteamiento Técnico",
+    "numeral": "PT.6",
+    "celdas": [
+     "C479"
+    ],
+    "max": 3,
+    "nivel": "aviso",
+    "texto": "Planteamiento Técnico, 5: en el relleno manual la trinchera o plataforma no pasa de {max} m (dice {valor})."
+   },
+   {
+    "id": "precio-equipos",
+    "tipo": "rango",
+    "hoja": "Costos Equip y Consul",
+    "numeral": "CE.1",
+    "celdas": [
+     "XFD9"
+    ],
+    "max": 0,
+    "ver": "H9",
+    "nivel": "error",
+    "texto": "Costos Equip y Consul: {valor} equipo(s) o consultoría(s) con cantidad no tienen costo unitario: no suman a la inversión."
+   },
+   {
+    "id": "personal-anual",
+    "tipo": "rango",
+    "hoja": "O&M",
+    "numeral": "OM.1",
+    "celdas": [
+     "H19",
+     "H60",
+     "H61",
+     "H107",
+     "H108",
+     "H171",
+     "H172",
+     "H248",
+     "H315",
+     "H393",
+     "H394",
+     "H471",
+     "H472"
+    ],
+    "min": 6000,
+    "nivel": "aviso",
+    "texto": "O&M: el costo de una persona (S/ {valor}) parece de un mes. La ficha lo multiplica solo por el número de personas: escribe el costo de todo el año (12 meses y beneficios)."
+   },
+   {
+    "id": "precio-om",
+    "tipo": "rango",
+    "hoja": "O&M",
+    "numeral": "OM.1",
+    "celdas": [
+     "XFD9"
+    ],
+    "max": 0,
+    "ver": "H9",
+    "nivel": "error",
+    "texto": "O&M: {valor} fila(s) con requerimiento no tienen costo unitario: no suman a la operación y el mantenimiento."
+   },
+   {
+    "id": "doble-organicos",
+    "tipo": "rango",
+    "hoja": "P.Val. Orgánico",
+    "numeral": "PVO.1",
+    "celdas": [
+     "XFD8"
+    ],
+    "max": 0,
+    "ver": "F152",
+    "nivel": "error",
+    "texto": "P. Val. Orgánico: están llenos los dos presupuestos, dentro y fuera del relleno: la planta se cuenta dos veces."
+   },
+   {
+    "id": "doble-inorganicos",
+    "tipo": "rango",
+    "hoja": "P. Val. Inor",
+    "numeral": "PVI.1",
+    "celdas": [
+     "XFD8"
+    ],
+    "max": 0,
+    "ver": "F159",
+    "nivel": "error",
+    "texto": "P. Val. Inor: están llenos los dos presupuestos, dentro y fuera del relleno: la planta se cuenta dos veces."
+   },
+   {
+    "id": "igv-PVO.1",
+    "tipo": "rango",
+    "hoja": "P.Val. Orgánico",
+    "numeral": "PVO.1",
+    "celdas": [
+     "B159"
+    ],
+    "min": 0.18,
+    "max": 0.18,
+    "nivel": "aviso",
+    "texto": "El IGV es {valor}: debe ser 18 % (0.18)."
+   },
+   {
+    "id": "igv-PVO.2",
+    "tipo": "rango",
+    "hoja": "P.Val. Orgánico",
+    "numeral": "PVO.2",
+    "celdas": [
+     "J164"
+    ],
+    "min": 0.18,
+    "max": 0.18,
+    "nivel": "aviso",
+    "texto": "El IGV es {valor}: debe ser 18 % (0.18)."
+   },
+   {
+    "id": "igv-PVI.1",
+    "tipo": "rango",
+    "hoja": "P. Val. Inor",
+    "numeral": "PVI.1",
+    "celdas": [
+     "C166"
+    ],
+    "min": 0.18,
+    "max": 0.18,
+    "nivel": "aviso",
+    "texto": "El IGV es {valor}: debe ser 18 % (0.18)."
+   },
+   {
+    "id": "igv-PVI.4",
+    "tipo": "rango",
+    "hoja": "P. Val. Inor",
+    "numeral": "PVI.4",
+    "celdas": [
+     "K478"
+    ],
+    "min": 0.18,
+    "max": 0.18,
+    "nivel": "aviso",
+    "texto": "El IGV es {valor}: debe ser 18 % (0.18)."
+   },
+   {
+    "id": "igv-PRS.2",
+    "tipo": "rango",
+    "hoja": "P. Relleno Sanitario",
+    "numeral": "PRS.2",
+    "celdas": [
+     "C262"
+    ],
+    "min": 0.18,
+    "max": 0.18,
+    "nivel": "aviso",
+    "texto": "El IGV es {valor}: debe ser 18 % (0.18)."
+   },
+   {
+    "id": "obra-organicos",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "2.6",
+    "si": {
+     "celda": "AB261",
+     "es": "X"
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "F152",
+       "hoja": "P.Val. Orgánico",
+       "mayorQue": 0
+      },
+      {
+       "celda": "N157",
+       "hoja": "P.Val. Orgánico",
+       "mayorQue": 0
+      }
+     ]
+    },
+    "nivel": "error",
+    "texto": "2.6: marcaste la planta de residuos orgánicos, pero su presupuesto de obra (hoja «P.Val. Orgánico») está vacío."
+   },
+   {
+    "id": "obra-inorganicos",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "2.6",
+    "si": {
+     "celda": "AB266",
+     "es": "X"
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "F159",
+       "hoja": "P. Val. Inor",
+       "mayorQue": 0
+      },
+      {
+       "celda": "N471",
+       "hoja": "P. Val. Inor",
+       "mayorQue": 0
+      }
+     ]
+    },
+    "nivel": "error",
+    "texto": "2.6: marcaste la planta de residuos inorgánicos, pero su presupuesto de obra (hoja «P. Val. Inor») está vacío."
+   },
+   {
+    "id": "obra-relleno",
+    "tipo": "siEntonces",
+    "hoja": "FICHA",
+    "numeral": "2.6",
+    "si": {
+     "celda": "AB271",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "F257",
+     "hoja": "P. Relleno Sanitario",
+     "mayorQue": 0
+    },
+    "nivel": "error",
+    "texto": "2.6: marcaste el relleno sanitario, pero su presupuesto de obra (hoja «P. Relleno Sanitario») está vacío."
+   },
+   {
+    "id": "tasa-social",
+    "tipo": "rango",
+    "hoja": "CEF-Tarifa",
+    "numeral": "3.6",
+    "celdas": [
+     "C10"
+    ],
+    "min": 0.08,
+    "max": 0.08,
+    "nivel": "aviso",
+    "texto": "CEF-Tarifa: la Tasa Social de Descuento es {valor}; la general vigente es 8 % (Anexo 11 de la Directiva del Invierte.pe)."
+   }
+  ]
+ },
+ "profundo": {
+  "identidad": [
+   {
+    "celda": "S41",
+    "nombre": "Pliego de la Unidad Formuladora"
+   },
+   {
+    "celda": "S42",
+    "nombre": "Unidad Formuladora"
+   },
+   {
+    "celda": "B17",
+    "nombre": "Naturaleza de la intervención"
+   },
+   {
+    "celda": "AO20",
+    "nombre": "Localidad"
+   }
+  ],
+  "alcance": [
+   {
+    "id": "poblacion",
+    "numeral": "PT.3",
+    "pregunta": "¿La ciudad o localidad que atiende ESTE proyecto tiene hasta 10 mil habitantes o más de 10 mil?",
+    "pista": "Cuenta la población urbana beneficiaria en el año de la inversión, no la del distrito ni la de la provincia.",
+    "opciones": [
+     {
+      "id": "hasta-10",
+      "nombre": "Hasta 10 mil habitantes",
+      "hoja": "Planteamiento Técnico",
+      "celda": "C141",
+      "marca": "X",
+      "numerales": [
+       "PT.3",
+       "OM.3"
+      ],
+      "reglas": [
+       "recoleccion-10"
+      ]
+     },
+     {
+      "id": "mas-10",
+      "nombre": "Más de 10 mil habitantes",
+      "hoja": "Planteamiento Técnico",
+      "celda": "C142",
+      "marca": "X",
+      "numerales": [
+       "PT.4"
+      ],
+      "reglas": [
+       "recoleccion-mas-10"
+      ]
+     }
+    ]
+   }
+  ],
+  "consulta": "criterios de formulación de proyectos de limpieza pública, almacenamiento, barrido, recolección, valorización, relleno sanitario, estudios básicos, caracterización de residuos sólidos, costo eficacia, sostenibilidad, gestión del riesgo"
+ }
+}

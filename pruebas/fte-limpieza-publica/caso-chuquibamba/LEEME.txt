@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DE LA FICHA DE LIMPIEZA PÚBLICA (no es un documento oficial)
+
+Caso: Limpieza pública de Chuquibamba – Condesuyos, Arequipa (control)
+Plantilla: fte-limpieza-publica. Lo genera generar_casos.py con los datos de caso_chuquibamba.py.
+
+Qué prueba: caso de CONTROL, no usado para afinar. Documentos largos y mezclados, presupuesto en PDF, un involucrado que se opone, naturaleza «recuperación».
+Sin dato: papeleras existentes, planta de inorgánicos, reposición, convenio, programa.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fte-limpieza-publica/caso-chuquibamba
