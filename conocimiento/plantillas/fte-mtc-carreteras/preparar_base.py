@@ -708,6 +708,11 @@ def preparar(fuente, salida):
         if nombre != P:
             files[ruta] = files[ruta].decode('utf-8').replace('tabSelected="1"', 'tabSelected="0"').encode('utf-8')
 
+    # Los autores de los comentarios y las propiedades del archivo traen nombres de personas.
+    sys.path.insert(0, os.path.dirname(AQUI))
+    from quitar_nombres import limpiar_partes
+    files.update(limpiar_partes(files, 'MTC'))
+
     escribir(salida, files, fechas)
     print(f'b) datos del ejemplo vaciados {cuenta["vaciadas"]}')
     print(f'c) celdas de ingreso desbloqueadas {cuenta["ingresos"]}; otras bloqueadas {cuenta["bloqueadas"]}; estilos de columna bloqueados {cuenta["estilos_columna"]}; hojas protegidas {len(hojas)}')

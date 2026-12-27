@@ -645,6 +645,10 @@ def preparar(fuente, salida):
 
 
 def escribir(salida, files, fechas):
+    # Las propiedades del archivo y la carpeta de guardado traen nombres de personas.
+    sys.path.insert(0, os.path.dirname(AQUI))
+    from quitar_nombres import limpiar_partes
+    files.update(limpiar_partes(files, 'MIDIS'))
     with zipfile.ZipFile(salida, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as out:
         for n, data in files.items():
             zi = zipfile.ZipInfo(n, date_time=fechas.get(n, (2026, 1, 1, 0, 0, 0)))

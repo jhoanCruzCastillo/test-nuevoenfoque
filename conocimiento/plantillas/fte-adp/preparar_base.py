@@ -596,6 +596,10 @@ def preparar(fuente, salida):
         wb = wb.replace('</workbook>', '<calcPr fullCalcOnLoad="1"/></workbook>')
     files['xl/workbook.xml'] = wb.encode('utf-8')
 
+    # Las propiedades del archivo y la carpeta de guardado traen nombres de personas.
+    sys.path.insert(0, os.path.dirname(AQUI))
+    from quitar_nombres import limpiar_partes
+    files.update(limpiar_partes(files, 'MIDAGRI'))
     with zipfile.ZipFile(salida, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as out:
         for n, data in files.items():
             zi = zipfile.ZipInfo(n, date_time=fechas.get(n, (2026, 1, 1, 0, 0, 0)))

@@ -1203,6 +1203,13 @@ La fila repetida del «sistema contable» (2.º renglón = sistema de costeo) se
 **OpenAI**: probado solo contra un servidor simulado (peticiones bien formadas); sin gasto.
 En la plataforma: migración `2026-12-26-000127` (código `FTE-LIMPIEZA-PUBLICA-D1`, nace archivada).
 
+## Nombres de personas en las fichas en blanco (2026-12-26)
+Los formatos oficiales traen nombres de quienes los editaron. `conocimiento/plantillas/quitar_nombres.py <base> <ENTIDAD>` pone la entidad en los autores de
+los comentarios y en las propiedades del archivo, y quita la carpeta de guardado (llevaba el usuario de Windows) y un correo oculto; no toca las demás partes.
+Las 17 bases quedaron limpias. Es un paso de `preparar_base.py` en fte-adp, fte-ciai, fte-defensa-riberena, fte-mtc-carreteras, fte-riego y los dos
+saneamientos; fte-ebr (MINEDU) y fte-salud (MINSA) no tienen ese script: correr la herramienta a mano si se reemplaza su base. Solo vale para fichas nuevas.
+Los formatos oficiales de `fuentes/` se guardan tal como los publica cada entidad.
+
 ## Arreglos en riego y agropecuaria (2026-12-26, sin IA)
 **Riego** (`fte-riego`): en una alternativa sin acciones excluyentes, ninguna acción pasaba de 5.03 a las metas (8.06) ni a los costos (11.01).
 Corregido en `preparar_base.py` (`M_ORD`: PROBLEMA-OBJETIVO U y AD, filas 104 a 133). `anexos.json` y `campos.json` no cambian.
