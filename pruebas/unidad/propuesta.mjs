@@ -106,6 +106,7 @@ igual('validar lo rechaza', validar({ etiqueta: 'Ambiente', columna: 'Cantidad' 
 const deCodigo = { etiqueta: 'Acciones de la alternativa, fila 1', columna: 'Acción excluyente (Ae) · código, ej. «a 1.1» · alternativa 1', validacion: { tipo: 'texto' } };
 igual('«Ninguna» no es el código de una acción', validar(deCodigo, 'Ninguna').ok, false);
 igual('«a 2.1» sí', validar(deCodigo, 'a 2.1'), { ok: true, valor: 'a 2.1' });
+igual('«No.» vale por «No» en una lista que mezcla puntos', validar({ etiqueta: 'P12', validacion: { tipo: 'lista', valores: ['Sí.', 'No'] } }, 'No.'), { ok: true, valor: 'No' });
 igual('una lista decide sola (su opción puede llamarse como la fila)', validar({ etiqueta: 'Sí', validacion: { tipo: 'lista', valores: ['Sí', 'No'] } }, 'Sí').ok, true);
 
 log('\ncasillas X / -');

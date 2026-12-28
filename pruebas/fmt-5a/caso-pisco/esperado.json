@@ -1,0 +1,705 @@
+{
+ "plantilla": "fmt-5a",
+ "caso": "Pisco (control): muelle pesquero y embarcadero turístico (PMP, dispositivo legal, UF secundaria)",
+ "celdas": {
+  "K8": "X",
+  "J10": {
+   "~": "Creación de los servicios de desembarque"
+  },
+  "R35": "X",
+  "D37": "Muelle pesquero artesanal - embarcaderos",
+  "D27": "X",
+  "F30": "X",
+  "O21": "X",
+  "AF21": "X",
+  "AK47": "X",
+  "C48": {
+   "~": "32915"
+  },
+  "F48": {
+   "~": "Ley que faculta a"
+  },
+  "K48": "17/04/2026",
+  "P49": "Muelle pesquero artesanal - embarcaderos",
+  "P51": {
+   "~": "Pesca"
+  },
+  "M22": "X",
+  "M23": "X",
+  "M24": "X",
+  "J57": "Gobierno Local",
+  "J58": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J59": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J60": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "J61": {
+   "~": "Fiorella Magallanes Ríos"
+  },
+  "J64": "Gobierno Local",
+  "J65": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J66": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J67": {
+   "~": "Unidad Formuladora de la Gerencia"
+  },
+  "J68": {
+   "~": "Iván Espino Cavero"
+  },
+  "J78": "Gobierno Local",
+  "J79": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J80": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J81": {
+   "~": "Gerencia de Obras"
+  },
+  "J82": {
+   "~": "Óscar Matta Legua"
+  },
+  "B71": "Gobierno Nacional",
+  "E71": {
+   "~": "Comercio Exterior y Turismo"
+  },
+  "G71": {
+   "~": "Ministerio de Comercio Exterior y"
+  },
+  "N71": {
+   "~": "Plan COPESCO Nacional – Unidad"
+  },
+  "AA71": {
+   "~": "Delia Aybar Rondón"
+  },
+  "J92": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "J93": {
+   "~": "301267"
+  },
+  "J94": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "F105": {
+   "~": "Pesca"
+  },
+  "F106": {
+   "~": "Pesca"
+  },
+  "F107": {
+   "~": "Infraestructura pesquera"
+  },
+  "F108": {
+   "~": "Producción"
+  },
+  "F109": {
+   "~": "Servicios intermedios de pesca"
+  },
+  "F110": {
+   "~": "Desembarcadero pesquero artesanal"
+  },
+  "B120": {
+   "~": "Turismo"
+  },
+  "F120": {
+   "~": "Turismo"
+  },
+  "M120": {
+   "~": "Promoción del turismo"
+  },
+  "X120": {
+   "~": "Comercio Exterior y Turismo"
+  },
+  "AD120": {
+   "~": "Servicios turísticos públicos en recursos turísticos"
+  },
+  "AM120": {
+   "~": "Turismo"
+  },
+  "V126": "X",
+  "E131": "Ica",
+  "H131": "Pisco",
+  "N131": "Paracas",
+  "W131": "Lagunillas",
+  "AC131": {
+   "~": "-13.9017"
+  },
+  "E132": "Ica",
+  "H132": "Pisco",
+  "N132": "Paracas",
+  "W132": "Paracas",
+  "AC132": {
+   "~": "-13.8340"
+  },
+  "F151": {
+   "~": "Desembarcadero pesquero artesanal Lagunillas"
+  },
+  "S151": "NO LINEAL",
+  "W151": "Ica",
+  "AD151": "Pisco",
+  "AL151": "Paracas",
+  "AM151": "Lagunillas",
+  "AO151": {
+   "~": "-13.9017"
+  },
+  "F152": {
+   "~": "Embarcadero turístico Lagunillas"
+  },
+  "S152": "NO LINEAL",
+  "W152": "Ica",
+  "AD152": "Pisco",
+  "AL152": "Paracas",
+  "AM152": "Lagunillas",
+  "AO152": {
+   "~": "-13.9022"
+  },
+  "B184": [
+   {
+    "~": "Desembarcadero pesquero artesanal Lagunillas"
+   },
+   {
+    "~": "Desembarcadero pesquero artesanal Lagunillas"
+   }
+  ],
+  "F184": {
+   "~": "Reserva Nacional de Paracas"
+  },
+  "B185": [
+   {
+    "~": "Embarcadero turístico Lagunillas"
+   },
+   {
+    "~": "Desembarcadero pesquero artesanal Lagunillas"
+   }
+  ],
+  "F185": {
+   "~": "Reserva Nacional de Paracas"
+  },
+  "B212": {
+   "~": "Pescadores artesanales"
+  },
+  "G212": "Personas",
+  "H212": 412,
+  "J212": 2026,
+  "K212": "Ica",
+  "P212": "Pisco",
+  "V212": "Paracas",
+  "AA212": "Lagunillas",
+  "B213": {
+   "~": "Turistas que embarcan"
+  },
+  "G213": "Personas",
+  "H213": 58300,
+  "J213": 2025,
+  "K213": "Ica",
+  "P213": "Pisco",
+  "V213": "Paracas",
+  "AA213": "Paracas",
+  "B216": {
+   "~": "Trabajadores de restaurantes"
+  },
+  "G216": "Personas",
+  "H216": 960,
+  "J216": 2026,
+  "K216": "Ica",
+  "P216": "Pisco",
+  "V216": "Paracas",
+  "AA216": "Paracas",
+  "B248": {
+   "~": "Los pescadores y operadores turísticos"
+  },
+  "F248": {
+   "~": "El desembarque se hace en"
+  },
+  "B249": {
+   "~": "Los operadores compiten con la"
+  },
+  "F249": {
+   "~": "En temporada alta 35 botes"
+  },
+  "B255": {
+   "~": "Construir un muelle de pilotes"
+  },
+  "B256": {
+   "~": "Construir dos muelles flotantes independientes"
+  },
+  "B257": {
+   "~": "Construir un muelle de pilotes"
+  },
+  "B224": {
+   "~": "Servicios intermedios de pesca"
+  },
+  "F224": {
+   "~": "Porcentaje de desembarcaderos pesqueros artesanales por"
+  },
+  "O224": "COBERTURA",
+  "R224": [
+   {
+    "~": "36.4"
+   },
+   "36.4"
+  ],
+  "V224": {
+   "~": "Desembarcaderos"
+  },
+  "AA224": 1,
+  "B225": {
+   "~": "Servicios turísticos públicos en recursos turísticos"
+  },
+  "F225": {
+   "~": "Porcentaje de recursos turísticos priorizados con"
+  },
+  "O225": "CALIDAD",
+  "R225": [
+   {
+    "~": "71.2"
+   },
+   "71.2"
+  ],
+  "V225": {
+   "~": "Recursos turísticos"
+  },
+  "AA225": 1,
+  "B238": "Eje 4: Elevar la productividad del país, con empleo formal e integración económica del territorio.",
+  "G238": {
+   "~": "L4.2"
+  },
+  "R238": {
+   "~": "OEI.04"
+  },
+  "AA238": {
+   "~": "AEI.04.05"
+  },
+  "B333": "X",
+  "G333": {
+   "~": "El oleaje anómalo puede paralizar"
+  },
+  "B334": "X",
+  "G334": {
+   "~": "Las obras están dentro de"
+  },
+  "B336": "X",
+  "G336": {
+   "~": "La captura baja en los"
+  },
+  "B341": "X",
+  "G341": {
+   "~": "Puede aparecer patrimonio arqueológico sumergido"
+  },
+  "B347": "X",
+  "G347": {
+   "~": "Más desembarques en condiciones sanitarias"
+  },
+  "B348": "X",
+  "G348": {
+   "~": "Aumentan las ventas de restaurantes"
+  },
+  "B351": "X",
+  "G351": {
+   "~": "Se ordena el uso de"
+  },
+  "J265": 28700000,
+  "J266": 4150000,
+  "J267": 620000,
+  "J270": 390000,
+  "J271": 510000,
+  "J276": 610000,
+  "J277": 940000,
+  "J278": 1380000,
+  "J279": 88000,
+  "M298": "X",
+  "E304": {
+   "~": "301267"
+  },
+  "H304": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "E314": {
+   "~": "301267"
+  },
+  "J314": {
+   "~": "Municipalidad Provincial de Pisco"
+  },
+  "D368": "X",
+  "D380": "X",
+  "D388": "X",
+  "D399": "X",
+  "D406": "X",
+  "D407": "X",
+  "H375": 415000
+ },
+ "conflictos": {},
+ "vacias": [
+  "B72",
+  "E72",
+  "G72",
+  "N72",
+  "AA72",
+  "B73",
+  "E73",
+  "G73",
+  "N73",
+  "AA73",
+  "B85",
+  "E85",
+  "G85",
+  "N85",
+  "AA85",
+  "B86",
+  "E86",
+  "G86",
+  "N86",
+  "AA86",
+  "B97",
+  "J97",
+  "Q97",
+  "B98",
+  "J98",
+  "Q98",
+  "B121",
+  "F121",
+  "M121",
+  "X121",
+  "AD121",
+  "AM121",
+  "B122",
+  "F122",
+  "M122",
+  "X122",
+  "AD122",
+  "AM122",
+  "E133",
+  "H133",
+  "N133",
+  "W133",
+  "AC133",
+  "E134",
+  "H134",
+  "N134",
+  "W134",
+  "AC134",
+  "B153",
+  "F153",
+  "S153",
+  "W153",
+  "AD153",
+  "AL153",
+  "AM153",
+  "AO153",
+  "B154",
+  "F154",
+  "S154",
+  "W154",
+  "AD154",
+  "AL154",
+  "AM154",
+  "AO154",
+  "B186",
+  "F186",
+  "B187",
+  "F187",
+  "B193",
+  "F193",
+  "B194",
+  "F194",
+  "B202",
+  "F202",
+  "B203",
+  "F203",
+  "B214",
+  "G214",
+  "H214",
+  "J214",
+  "K214",
+  "P214",
+  "V214",
+  "AA214",
+  "B215",
+  "G215",
+  "H215",
+  "J215",
+  "K215",
+  "P215",
+  "V215",
+  "AA215",
+  "B217",
+  "G217",
+  "H217",
+  "J217",
+  "K217",
+  "P217",
+  "V217",
+  "AA217",
+  "B218",
+  "G218",
+  "H218",
+  "J218",
+  "K218",
+  "P218",
+  "V218",
+  "AA218",
+  "B250",
+  "F250",
+  "B258",
+  "B226",
+  "F226",
+  "O226",
+  "R226",
+  "V226",
+  "AA226",
+  "B227",
+  "F227",
+  "O227",
+  "R227",
+  "V227",
+  "AA227",
+  "S8",
+  "J12",
+  "W21",
+  "O22",
+  "O23",
+  "O24",
+  "D30",
+  "H30",
+  "D35",
+  "J35",
+  "D42",
+  "H42",
+  "M42",
+  "R47",
+  "AB47",
+  "B87",
+  "E87",
+  "G87",
+  "N87",
+  "AA87",
+  "B99",
+  "J99",
+  "Q99",
+  "F112",
+  "F113",
+  "F114",
+  "F115",
+  "H126",
+  "K126",
+  "R126",
+  "AA126",
+  "E135",
+  "H135",
+  "N135",
+  "W135",
+  "AC135",
+  "E136",
+  "H136",
+  "N136",
+  "W136",
+  "AC136",
+  "E141",
+  "J141",
+  "B151",
+  "B152",
+  "B155",
+  "F155",
+  "S155",
+  "W155",
+  "AD155",
+  "AL155",
+  "AM155",
+  "AO155",
+  "B156",
+  "F156",
+  "S156",
+  "W156",
+  "AD156",
+  "AL156",
+  "AM156",
+  "AO156",
+  "B157",
+  "F157",
+  "S157",
+  "W157",
+  "AD157",
+  "AL157",
+  "AM157",
+  "AO157",
+  "B158",
+  "F158",
+  "S158",
+  "W158",
+  "AD158",
+  "AL158",
+  "AM158",
+  "AO158",
+  "B159",
+  "F159",
+  "S159",
+  "W159",
+  "AD159",
+  "AL159",
+  "AM159",
+  "AO159",
+  "B160",
+  "F160",
+  "S160",
+  "W160",
+  "AD160",
+  "AL160",
+  "AM160",
+  "AO160",
+  "B161",
+  "F161",
+  "S161",
+  "W161",
+  "AD161",
+  "AL161",
+  "AM161",
+  "AO161",
+  "B162",
+  "F162",
+  "S162",
+  "W162",
+  "AD162",
+  "AL162",
+  "AM162",
+  "AO162",
+  "B173",
+  "S173",
+  "W173",
+  "AC173",
+  "B174",
+  "S174",
+  "W174",
+  "AC174",
+  "B195",
+  "F195",
+  "B196",
+  "F196",
+  "B204",
+  "F204",
+  "B205",
+  "F205",
+  "B228",
+  "F228",
+  "O228",
+  "R228",
+  "V228",
+  "AA228",
+  "B229",
+  "F229",
+  "O229",
+  "R229",
+  "V229",
+  "AA229",
+  "B239",
+  "G239",
+  "R239",
+  "AA239",
+  "B240",
+  "G240",
+  "R240",
+  "AA240",
+  "J268",
+  "J269",
+  "J290",
+  "J291",
+  "J292",
+  "J293",
+  "O298",
+  "B307",
+  "F307",
+  "L307",
+  "B308",
+  "F308",
+  "L308",
+  "B309",
+  "F309",
+  "L309",
+  "B317",
+  "F317",
+  "B318",
+  "F318",
+  "B319",
+  "F319",
+  "E323",
+  "B332",
+  "G332",
+  "B335",
+  "G335",
+  "B337",
+  "G337",
+  "B338",
+  "G338",
+  "B339",
+  "G339",
+  "B340",
+  "G340",
+  "B346",
+  "G346",
+  "B349",
+  "G349",
+  "B350",
+  "G350",
+  "D365",
+  "D366",
+  "D367",
+  "D379",
+  "D381",
+  "D385",
+  "D386",
+  "D387",
+  "D389",
+  "D390",
+  "D391",
+  "D395",
+  "D396",
+  "D397",
+  "D398",
+  "D408",
+  "D409",
+  "D410",
+  "H431",
+  "H434",
+  "K434",
+  "TEST!E4",
+  "TEST!E5",
+  "TEST!E6",
+  "TEST!E7",
+  "TEST!E8",
+  "TEST!E9",
+  "TEST!E10",
+  "TEST!E11",
+  "TEST!E12",
+  "TEST!E13",
+  "TEST!E14",
+  "TEST!E15",
+  "TEST!E16"
+ ],
+ "prohibidos": {
+  "C48": [
+   "27972"
+  ],
+  "M21": [
+   "X"
+  ]
+ },
+ "controles": {
+  "costo-total": 37388000
+ },
+ "final": {
+  "J272": 34370000,
+  "J280": 3018000,
+  "J282": 37388000
+ },
+ "hojas": {
+  "(principal)": "Formato 05A IDEA PI_PROG",
+  "TEST": "TEST"
+ }
+}

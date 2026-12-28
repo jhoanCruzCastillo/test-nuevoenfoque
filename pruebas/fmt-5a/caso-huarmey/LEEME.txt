@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Huarmey: ampliación de una comisaría (documentos en prosa, test respondido en el texto, ficha de baja y mediana complejidad, sector del Gobierno Nacional)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_huarmey.py.
+
+Qué prueba: de control. Todo en prosa, hasta los costos (escaneados) y las trece respuestas del test. Trampas: el ministerio es a la vez quien formula, ejecuta, paga y opera, con dos unidades ejecutoras; código de la comisaría; costo de la ficha y del expediente.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-huarmey

@@ -1,0 +1,311 @@
+{
+ "catalogos": {},
+ "hojas": [
+  {
+   "codigo": "TEST",
+   "hoja": "TEST",
+   "titulo": "Test de riesgo o incertidumbre (numeral 11.1)",
+   "bloques": [
+    {
+     "id": "TEST",
+     "titulo": "Test de riesgo o incertidumbre del proyecto de inversión",
+     "filaIni": 1,
+     "filaFin": 25
+    }
+   ],
+   "campos": [
+    {
+     "celda": "E4",
+     "rango": "E4",
+     "fila": 4,
+     "col": 5,
+     "filaFin": 4,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 1: ¿Qué tipos de fuentes de información requiere el proyecto para la estimación de la demanda efectiva?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Mayoritariamente fuentes de información secundaria.",
+       "Mayoritariamente fuentes de información primaria."
+      ]
+     },
+     "id": "TEST!E4",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E5",
+     "rango": "E5",
+     "fila": 5,
+     "col": 5,
+     "filaFin": 5,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 2: ¿Se dispone de normas técnicas para el diseño técnico del proyecto?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "No.",
+       "Sí."
+      ]
+     },
+     "id": "TEST!E5",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E6",
+     "rango": "E6",
+     "fila": 6,
+     "col": 5,
+     "filaFin": 6,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 3: ¿Cuál es la naturaleza de intervención del proyecto?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Creación.",
+       "Recuperación.",
+       "Ampliación.",
+       "Mejoramiento."
+      ]
+     },
+     "id": "TEST!E6",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E7",
+     "rango": "E7",
+     "fila": 7,
+     "col": 5,
+     "filaFin": 7,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 4: ¿Cuál es el tipo de Unidad Productora a intervenir?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "UP lineal (Requiere de más de una localización específica para los elementos que la integran).",
+       "UP no lineal (Requieren una localización específica)."
+      ]
+     },
+     "id": "TEST!E7",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E8",
+     "rango": "E8",
+     "fila": 8,
+     "col": 5,
+     "filaFin": 8,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 5: ¿Cuál es el número de estudios técnicos preliminares que se necesitan para definir la localización óptima del proyecto?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Se requieren más de 3.",
+       "Solo se requiere hasta 3."
+      ]
+     },
+     "id": "TEST!E8",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E9",
+     "rango": "E9",
+     "fila": 9,
+     "col": 5,
+     "filaFin": 9,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 6: ¿El proyecto será afectado por interferencias, expropiación y paso de servidumbre?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Será afectado por los tres (03) casos.",
+       "Solo será afectado por alguno de los casos.",
+       "No será afectado por ninguno de los casos."
+      ]
+     },
+     "id": "TEST!E9",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E10",
+     "rango": "E10",
+     "fila": 10,
+     "col": 5,
+     "filaFin": 10,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 7: ¿El proyecto se localizará dentro de zonas protegidas o zonas de amortiguamiento de alta exposición a efectos ambientales y/o arqueológicos?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Sí.",
+       "No."
+      ]
+     },
+     "id": "TEST!E10",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E11",
+     "rango": "E11",
+     "fila": 11,
+     "col": 5,
+     "filaFin": 11,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 8: ¿El proyecto cuenta con alta exposición y vulnerabilidad frente a peligros naturales y/o socionaturales y/o antrópicos?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Sí.",
+       "No."
+      ]
+     },
+     "id": "TEST!E11",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E12",
+     "rango": "E12",
+     "fila": 12,
+     "col": 5,
+     "filaFin": 12,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 9: ¿El proyecto presenta una significativa proporción de TIC y/o intangibles dentro de la inversión?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Más del 50% del costo de inversión.",
+       "Entre 30% y 50% del costo de inversión.",
+       "Menos del 30% del costo de inversión."
+      ]
+     },
+     "id": "TEST!E12",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E13",
+     "rango": "E13",
+     "fila": 13,
+     "col": 5,
+     "filaFin": 13,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 10: ¿Se dispone de un modelo de gestión del servicio asociado al proyecto?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "No se dispone de un modelo de gestión del servicio.",
+       "Modelo de gestión del servicio implementado."
+      ]
+     },
+     "id": "TEST!E13",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E14",
+     "rango": "E14",
+     "fila": 14,
+     "col": 5,
+     "filaFin": 14,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 11: ¿El proyecto necesita insumos con costos muy variables o poco conocidos, que requieren de estudios de mercado específicos para ser sustentados?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Sí.",
+       "No."
+      ]
+     },
+     "id": "TEST!E14",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E15",
+     "rango": "E15",
+     "fila": 15,
+     "col": 5,
+     "filaFin": 15,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 12: ¿El proyecto requiere de la validación y aceptación por parte de los usuarios o beneficiarios?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Sí.",
+       "No"
+      ]
+     },
+     "id": "TEST!E15",
+     "hoja": "TEST"
+    },
+    {
+     "celda": "E16",
+     "rango": "E16",
+     "fila": 16,
+     "col": 5,
+     "filaFin": 16,
+     "colFin": 5,
+     "seccion": "TEST",
+     "etiqueta": "Pregunta 13: ¿El horizonte de evaluación del proyecto supera los 10 años?",
+     "columna": "",
+     "fila_texto": "",
+     "ejemplo": "",
+     "validacion": {
+      "tipo": "lista",
+      "valores": [
+       "Sí.",
+       "No"
+      ]
+     },
+     "id": "TEST!E16",
+     "hoja": "TEST"
+    }
+   ],
+   "tablas": []
+  }
+ ]
+}

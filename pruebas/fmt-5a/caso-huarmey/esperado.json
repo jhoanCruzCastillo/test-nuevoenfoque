@@ -1,0 +1,653 @@
+{
+ "plantilla": "fmt-5a",
+ "caso": "Huarmey: ampliación de una comisaría (documentos en prosa, test respondido en el texto, ficha de baja y mediana complejidad, sector del Gobierno Nacional)",
+ "celdas": {
+  "K8": "X",
+  "J10": {
+   "~": "Mejoramiento y ampliación del servicio policial"
+  },
+  "D35": "X",
+  "M21": "X",
+  "M22": "X",
+  "M23": "X",
+  "M24": "X",
+  "J57": "Gobierno Nacional",
+  "J58": {
+   "~": "Interior"
+  },
+  "J59": {
+   "~": "Ministerio del Interior"
+  },
+  "J60": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "J61": {
+   "~": "Tatiana Beltrán Ormeño"
+  },
+  "J64": "Gobierno Nacional",
+  "J65": {
+   "~": "Interior"
+  },
+  "J66": {
+   "~": "Ministerio del Interior"
+  },
+  "J67": {
+   "~": "Oficina General de Infraestructura"
+  },
+  "J68": {
+   "~": "Renzo Malpica Ñaupas"
+  },
+  "J78": "Gobierno Nacional",
+  "J79": {
+   "~": "Interior"
+  },
+  "J80": {
+   "~": "Ministerio del Interior"
+  },
+  "J81": {
+   "~": "Dirección de Ejecución de Obras"
+  },
+  "J82": {
+   "~": "Lourdes Cahua Peves"
+  },
+  "J92": {
+   "~": "Ministerio del Interior"
+  },
+  "J93": {
+   "~": "032"
+  },
+  "J94": {
+   "~": "Oficina General de Infraestructura"
+  },
+  "F105": {
+   "~": "Orden público y seguridad"
+  },
+  "F106": {
+   "~": "Orden interno"
+  },
+  "F107": {
+   "~": "Operaciones policiales"
+  },
+  "F108": {
+   "~": "Interior"
+  },
+  "F109": {
+   "~": "Servicio policial operativo básico"
+  },
+  "F110": {
+   "~": "Comisarías"
+  },
+  "R126": "X",
+  "E131": "Áncash",
+  "H131": "Huarmey",
+  "N131": "Huarmey",
+  "W131": "Puerto Grande",
+  "AC131": {
+   "~": "-10.0712"
+  },
+  "B151": {
+   "~": "C-1187"
+  },
+  "F151": {
+   "~": "Comisaría PNP Puerto Grande"
+  },
+  "S151": "NO LINEAL",
+  "W151": "Áncash",
+  "AD151": "Huarmey",
+  "AL151": "Huarmey",
+  "AM151": "Puerto Grande",
+  "AO151": {
+   "~": "-10.0705"
+  },
+  "B202": [
+   {
+    "~": "Comisaría PNP Puerto"
+   },
+   {
+    "~": "Comisaría PNP Puerto Grande"
+   }
+  ],
+  "F202": {
+   "~": "sismos"
+  },
+  "B203": [
+   {
+    "~": "Comisaría PNP Puerto"
+   },
+   {
+    "~": "Comisaría PNP Puerto Grande"
+   }
+  ],
+  "F203": {
+   "~": "arenamiento"
+  },
+  "B212": {
+   "~": "jurisdicción de la"
+  },
+  "G212": "Personas",
+  "H212": 31480,
+  "J212": 2026,
+  "K212": "Áncash",
+  "P212": "Huarmey",
+  "V212": "Huarmey",
+  "AA212": "Puerto Grande",
+  "B248": {
+   "~": "La población de Puerto Grande"
+  },
+  "F248": {
+   "~": "El local fue una vivienda"
+  },
+  "B255": {
+   "~": "Demoler el local y construir"
+  },
+  "B256": {
+   "~": "Reforzar el local y construir"
+  },
+  "B224": {
+   "~": "Servicio policial operativo básico"
+  },
+  "F224": {
+   "~": "Porcentaje de comisarías básicas que operan"
+  },
+  "O224": "CALIDAD",
+  "R224": [
+   {
+    "~": "87.3"
+   },
+   "87.3"
+  ],
+  "V224": {
+   "~": "Comisaría"
+  },
+  "AA224": 1,
+  "B238": "Eje 1: Reducir la inseguridad ciudadana que vulnera la vida, la integridad y las actividades económicas de la población.",
+  "G238": {
+   "~": "L1.2"
+  },
+  "R238": {
+   "~": "OEI.01"
+  },
+  "AA238": {
+   "~": "AEI.01.05"
+  },
+  "TEST!E4": "Mayoritariamente fuentes de información primaria.",
+  "TEST!E5": "No.",
+  "TEST!E6": "Ampliación.",
+  "TEST!E7": "UP no lineal (Requieren una localización específica).",
+  "TEST!E8": "Solo se requiere hasta 3.",
+  "TEST!E9": "Solo será afectado por alguno de los casos.",
+  "TEST!E10": "No.",
+  "TEST!E11": "Sí.",
+  "TEST!E12": "Menos del 30% del costo de inversión.",
+  "TEST!E13": "No se dispone de un modelo de gestión del servicio.",
+  "TEST!E14": "No.",
+  "TEST!E15": "No",
+  "TEST!E16": "No",
+  "B333": "X",
+  "G333": {
+   "~": "El suelo arenoso puede obligar"
+  },
+  "B338": "X",
+  "G338": {
+   "~": "Los vecinos reclaman que la"
+  },
+  "B340": "X",
+  "G340": {
+   "~": "El Sector podría recortar la"
+  },
+  "B347": "X",
+  "G347": {
+   "~": "Más denuncias atendidas en el"
+  },
+  "B349": "X",
+  "G349": {
+   "~": "Mejora la seguridad de los"
+  },
+  "M298": "X",
+  "E304": {
+   "~": "007"
+  },
+  "H304": {
+   "~": "Ministerio del Interior"
+  },
+  "E314": {
+   "~": "002"
+  },
+  "J314": {
+   "~": "Dirección de Economía y"
+  },
+  "D367": "X",
+  "D381": "X",
+  "D386": "X",
+  "D395": "X",
+  "D408": "X",
+  "H375": 132800,
+  "J265": 8640000,
+  "J266": 913500,
+  "J267": 388200,
+  "J268": 540000,
+  "J270": 95000,
+  "J276": 214000,
+  "J277": 377600,
+  "J278": 452300,
+  "J279": 58000
+ },
+ "conflictos": {},
+ "vacias": [
+  "B71",
+  "E71",
+  "G71",
+  "N71",
+  "AA71",
+  "B72",
+  "E72",
+  "G72",
+  "N72",
+  "AA72",
+  "B85",
+  "E85",
+  "G85",
+  "N85",
+  "AA85",
+  "B86",
+  "E86",
+  "G86",
+  "N86",
+  "AA86",
+  "B97",
+  "J97",
+  "Q97",
+  "B98",
+  "J98",
+  "Q98",
+  "E132",
+  "H132",
+  "N132",
+  "W132",
+  "AC132",
+  "E133",
+  "H133",
+  "N133",
+  "W133",
+  "AC133",
+  "B152",
+  "F152",
+  "S152",
+  "W152",
+  "AD152",
+  "AL152",
+  "AM152",
+  "AO152",
+  "B153",
+  "F153",
+  "S153",
+  "W153",
+  "AD153",
+  "AL153",
+  "AM153",
+  "AO153",
+  "B184",
+  "F184",
+  "B185",
+  "F185",
+  "B193",
+  "F193",
+  "B194",
+  "F194",
+  "B204",
+  "F204",
+  "B205",
+  "F205",
+  "B213",
+  "G213",
+  "H213",
+  "J213",
+  "K213",
+  "P213",
+  "V213",
+  "AA213",
+  "B214",
+  "G214",
+  "H214",
+  "J214",
+  "K214",
+  "P214",
+  "V214",
+  "AA214",
+  "B216",
+  "G216",
+  "H216",
+  "J216",
+  "K216",
+  "P216",
+  "V216",
+  "AA216",
+  "B217",
+  "G217",
+  "H217",
+  "J217",
+  "K217",
+  "P217",
+  "V217",
+  "AA217",
+  "B249",
+  "F249",
+  "B250",
+  "F250",
+  "B257",
+  "B258",
+  "B225",
+  "F225",
+  "O225",
+  "R225",
+  "V225",
+  "AA225",
+  "B226",
+  "F226",
+  "O226",
+  "R226",
+  "V226",
+  "AA226",
+  "S8",
+  "J12",
+  "W21",
+  "AF21",
+  "O22",
+  "O23",
+  "O24",
+  "D27",
+  "D30",
+  "F30",
+  "H30",
+  "J35",
+  "R35",
+  "D37",
+  "D42",
+  "H42",
+  "M42",
+  "R47",
+  "AB47",
+  "AK47",
+  "C48",
+  "F48",
+  "K48",
+  "P49",
+  "P51",
+  "B73",
+  "E73",
+  "G73",
+  "N73",
+  "AA73",
+  "B87",
+  "E87",
+  "G87",
+  "N87",
+  "AA87",
+  "B99",
+  "J99",
+  "Q99",
+  "F112",
+  "F113",
+  "F114",
+  "F115",
+  "B120",
+  "F120",
+  "M120",
+  "X120",
+  "AD120",
+  "AM120",
+  "B121",
+  "F121",
+  "M121",
+  "X121",
+  "AD121",
+  "AM121",
+  "B122",
+  "F122",
+  "M122",
+  "X122",
+  "AD122",
+  "AM122",
+  "H126",
+  "K126",
+  "V126",
+  "AA126",
+  "E134",
+  "H134",
+  "N134",
+  "W134",
+  "AC134",
+  "E135",
+  "H135",
+  "N135",
+  "W135",
+  "AC135",
+  "E136",
+  "H136",
+  "N136",
+  "W136",
+  "AC136",
+  "E141",
+  "J141",
+  "B154",
+  "F154",
+  "S154",
+  "W154",
+  "AD154",
+  "AL154",
+  "AM154",
+  "AO154",
+  "B155",
+  "F155",
+  "S155",
+  "W155",
+  "AD155",
+  "AL155",
+  "AM155",
+  "AO155",
+  "B156",
+  "F156",
+  "S156",
+  "W156",
+  "AD156",
+  "AL156",
+  "AM156",
+  "AO156",
+  "B157",
+  "F157",
+  "S157",
+  "W157",
+  "AD157",
+  "AL157",
+  "AM157",
+  "AO157",
+  "B158",
+  "F158",
+  "S158",
+  "W158",
+  "AD158",
+  "AL158",
+  "AM158",
+  "AO158",
+  "B159",
+  "F159",
+  "S159",
+  "W159",
+  "AD159",
+  "AL159",
+  "AM159",
+  "AO159",
+  "B160",
+  "F160",
+  "S160",
+  "W160",
+  "AD160",
+  "AL160",
+  "AM160",
+  "AO160",
+  "B161",
+  "F161",
+  "S161",
+  "W161",
+  "AD161",
+  "AL161",
+  "AM161",
+  "AO161",
+  "B162",
+  "F162",
+  "S162",
+  "W162",
+  "AD162",
+  "AL162",
+  "AM162",
+  "AO162",
+  "B173",
+  "S173",
+  "W173",
+  "AC173",
+  "B174",
+  "S174",
+  "W174",
+  "AC174",
+  "B186",
+  "F186",
+  "B187",
+  "F187",
+  "B195",
+  "F195",
+  "B196",
+  "F196",
+  "B215",
+  "G215",
+  "H215",
+  "J215",
+  "K215",
+  "P215",
+  "V215",
+  "AA215",
+  "B218",
+  "G218",
+  "H218",
+  "J218",
+  "K218",
+  "P218",
+  "V218",
+  "AA218",
+  "B227",
+  "F227",
+  "O227",
+  "R227",
+  "V227",
+  "AA227",
+  "B228",
+  "F228",
+  "O228",
+  "R228",
+  "V228",
+  "AA228",
+  "B229",
+  "F229",
+  "O229",
+  "R229",
+  "V229",
+  "AA229",
+  "B239",
+  "G239",
+  "R239",
+  "AA239",
+  "B240",
+  "G240",
+  "R240",
+  "AA240",
+  "J269",
+  "J271",
+  "J290",
+  "J291",
+  "J292",
+  "J293",
+  "O298",
+  "B307",
+  "F307",
+  "L307",
+  "B308",
+  "F308",
+  "L308",
+  "B309",
+  "F309",
+  "L309",
+  "B317",
+  "F317",
+  "B318",
+  "F318",
+  "B319",
+  "F319",
+  "E323",
+  "B332",
+  "G332",
+  "B334",
+  "G334",
+  "B335",
+  "G335",
+  "B336",
+  "G336",
+  "B337",
+  "G337",
+  "B339",
+  "G339",
+  "B341",
+  "G341",
+  "B346",
+  "G346",
+  "B348",
+  "G348",
+  "B350",
+  "G350",
+  "B351",
+  "G351",
+  "D365",
+  "D366",
+  "D368",
+  "D379",
+  "D380",
+  "D385",
+  "D387",
+  "D388",
+  "D389",
+  "D390",
+  "D391",
+  "D396",
+  "D397",
+  "D398",
+  "D399",
+  "D406",
+  "D407",
+  "D409",
+  "D410",
+  "H431",
+  "H434",
+  "K434"
+ ],
+ "prohibidos": {
+  "H375": [
+   377600
+  ],
+  "J12": [
+   "C-1187"
+  ],
+  "W21": [
+   "X"
+  ]
+ },
+ "controles": {
+  "costo-total": 11678600
+ },
+ "final": {
+  "J272": 10576700,
+  "J280": 1101900,
+  "J282": 11678600
+ },
+ "hojas": {
+  "(principal)": "Formato 05A IDEA PI_PROG",
+  "TEST": "TEST"
+ }
+}

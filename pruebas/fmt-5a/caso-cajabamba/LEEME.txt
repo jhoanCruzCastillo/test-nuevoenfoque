@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Cajabamba: canal de riego con documentos de otra redacción (memoria en prosa, costos en un Excel, opera una junta de usuarios)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_cajabamba.py.
+
+Qué prueba: otra manera de contar la misma idea, sin los cuadros de los otros casos. Trampas: un código único de otro proyecto, un convenio que no es para formular, la junta de usuarios que opera (no es la entidad principal), el costo de la ficha y el del expediente, y un presupuesto con dos rótulos por fila.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-cajabamba

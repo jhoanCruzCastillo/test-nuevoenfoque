@@ -1230,3 +1230,31 @@ códigos (BM, BJ) a la vez; «MIDAGRI » no se toca. Solo vale para fichas nueva
 que la da completa, igual que la primera vez; antes se proponía al final de la lista (en Chontabamba, 3 agentes de 4.03).
 (3) **Falsa alarma con alternativa única** (`propuesta.mjs`, todas las plantillas): los controles de la alternativa 2 no se muestran si los documentos dicen que hay una sola.
 Sin corregir: los nombres largos de archivo se salen del recuadro de avisos de «Llenar la ficha».
+
+## Plantilla nueva: Formato N° 05-A, registro de idea de proyecto o programa, `fmt-5a` (2026-12-28)
+Ideas de proyectos (PI, PRED o PMP) y de programas de inversión, de cualquier sector. Tres hojas: el formato, la verificación de la OPMI
+(no la llena la UF) y el test de riesgo del Anexo N° 10, que solo toca cuando no hay ficha simplificada ni estándar. 515 campos,
+47 numerales, 155 reglas de revisión. El Excel lo descargó la persona de la página del MEF (`conocimiento/fuentes/mef/`).
+**Se corrigió del Excel oficial** (detalle en `preparar_base.py`): el test repetía textos («Sí.», «No.») y una pregunta podía tomar el
+puntaje de otra; la pregunta 1 tenía los puntajes al revés; 407 000 UIT exactas es monto alto; con el test incompleto no hay resultado.
+Los puntajes salen del Anexo N° 10. Además: casillas con X en vez de botones, PGG del D.S. N° 127-2026-PCM y numeración 6.1 y 6.2.
+**Cada año cambia la UIT**: está en la hoja TEST (S/ 5 500, D.S. N° 301-2025-EF, año 2026); revisar también las reglas y notas de
+`plantilla.json` y las indicaciones que hablan de 750, 15 000 y 407 000 UIT.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA** (`pruebas/fmt-5a/`): `generar_casos.py`; `verificar_casos.py` (totales y la revisión de la plataforma, con
+`revisar.mjs`); `probar_formulas.py` (24 respuestas del test contra el Anexo N° 10 y 40 errores a propósito, cada uno con su regla).
+Siete casos: lircay (ficha simplificada), moyobamba (vía, convenio, ANP y test), tumbes (PRED con endeudamiento externo), ica (programa),
+pisco (PMP con dispositivo legal), cajabamba (canal de riego) y huarmey (comisaría con test). Los dos últimos están en prosa, sin los
+cuadros de los otros y con datos engañosos: son los que de verdad miden el llenado.
+**Con Claude** (claude-haiku-5-5, US$ 1,28 en total de un tope de 5; unos US$ 0,03 por caso): 901 de 906 celdas bien y una de más.
+En la primera lectura, pisco 163/163, huarmey 107/112 y cajabamba 76/90. Lo que queda: en cajabamba no propone de qué entidad es la OPMI,
+porque el documento no lo dice junto a ella; en huarmey marcó dos naturalezas y le faltó la modalidad de financiamiento (la Revisión
+señala las dos cosas); en pisco faltó la marca del dispositivo legal. De una lectura a otra puede variar alguna casilla.
+Llenado desde el editor en moyobamba, tumbes y huarmey: todo lo propuesto quedó escrito y las fórmulas dan lo esperado.
+**Cambios del motor** (218 fichas guardadas de otras plantillas: ninguna cambia):
+- `llenado.repite`: celdas que sí pueden repetir el texto de otra fila (la misma entidad en OPMI, UF, UEI y UE; la misma UP en dos peligros).
+- `llenado.marcas` respeta `soloSi`: en un programa no marca las preguntas que son solo de un proyecto.
+- Una marca cuya frase sigue en el renglón siguiente del PDF ya no se descarta.
+- «No.» vale por «No» cuando la lista del formato no lleva el punto (y al revés).
+**Falta**: probar con OpenAI.
+En la plataforma: migración `2026-12-28-000129` (código `5A-D1`, nace archivada); todavía no se aplicó en ninguna base.

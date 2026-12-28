@@ -434,6 +434,10 @@ export function validar(campo, valor, cita = '') {
     // "Si" por "Sí", "X" marcado como "x", "(1) Pozo propio" escrito como "Pozo propio"…
     const parecido = v.valores.filter((x) => clave(x).replace(/^\(\w+\)\s*/, '') === k.replace(/^\(\w+\)\s*/, ''));
     if (parecido.length === 1) return { ok: true, valor: parecido[0] };
+    // «No.» por «No»: hay formatos con punto final en unas listas y en otras no.
+    const sinPunto = (x) => clave(x).replace(/[\s.;:,]+$/, '');
+    const sinSuPunto = sinPunto(valor) ? v.valores.filter((x) => sinPunto(x) === sinPunto(valor)) : [];
+    if (sinSuPunto.length === 1) return { ok: true, valor: sinSuPunto[0] };
     // Opción larga copiada del índice, donde va recortada con "…" (ver regla() en esquema.mjs): vale si
     // solo una opción empieza así.
     const recorte = /^(.*?)\s*(?:…|\.\.\.)$/.exec(String(valor).trim());

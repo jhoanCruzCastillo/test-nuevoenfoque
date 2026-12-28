@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Ica: programa de agua y saneamiento rural (programa de inversión, costos 8.2)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_ica.py.
+
+Qué prueba: programa de inversión (sin enfoque, sin sección 4 y con los costos en 8.2), un servicio adicional de saneamiento, operación a cargo de las JASS, dos fuentes y dos modalidades, y la sección B con un costo distinto del inicial.
+Sin dato: las cuatro preguntas de 1.a, código de idea.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-ica

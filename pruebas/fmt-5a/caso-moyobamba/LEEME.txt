@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Moyobamba: camino vecinal formulado por convenio (UP lineal, zona de amortiguamiento, test de riesgo, ficha de baja y mediana complejidad)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_moyobamba.py.
+
+Qué prueba: unidad productora lineal con coordenada, convenio de modelo 1, código de idea junto a otros códigos, GeoInvierte (ANP, ecosistema y dos peligros), test de trece preguntas (6.5 puntos), dos modalidades de financiamiento.
+Sin dato: dispositivo legal, BIM, unidades secundarias, sección B.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-moyobamba

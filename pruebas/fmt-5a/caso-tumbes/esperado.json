@@ -1,0 +1,718 @@
+{
+ "plantilla": "fmt-5a",
+ "caso": "Tumbes: red de establecimientos de salud (PRED, endeudamiento externo, BIM, varias unidades ejecutoras, perfil)",
+ "celdas": {
+  "K8": "X",
+  "J10": {
+   "~": "Mejoramiento y ampliación de los servicios"
+  },
+  "J35": "X",
+  "D27": "X",
+  "D30": "X",
+  "F30": "X",
+  "M21": "X",
+  "M22": "X",
+  "M23": "X",
+  "M24": "X",
+  "J57": "Gobierno Nacional",
+  "J58": {
+   "~": "Salud"
+  },
+  "J59": {
+   "~": "Ministerio de Salud"
+  },
+  "J60": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "J61": {
+   "~": "Gladys Ormeño Farfán"
+  },
+  "J64": "Gobierno Nacional",
+  "J65": {
+   "~": "Salud"
+  },
+  "J66": {
+   "~": "Ministerio de Salud"
+  },
+  "J67": {
+   "~": "Programa Nacional de Inversiones en"
+  },
+  "J68": {
+   "~": "Raúl Infante Peralta"
+  },
+  "J78": "Gobierno Nacional",
+  "J79": {
+   "~": "Salud"
+  },
+  "J80": {
+   "~": "Ministerio de Salud"
+  },
+  "J81": {
+   "~": "Programa Nacional de Inversiones en"
+  },
+  "J82": {
+   "~": "Marisol Dioses Cruz"
+  },
+  "B85": "Gobierno Regional",
+  "E85": {
+   "~": "Gobierno Regional de Tumbes"
+  },
+  "G85": {
+   "~": "Gobierno Regional de Tumbes"
+  },
+  "N85": {
+   "~": "Gerencia Regional de Infraestructura"
+  },
+  "AA85": {
+   "~": "Édgar Noblecilla Preciado"
+  },
+  "J92": {
+   "~": "Ministerio de Salud"
+  },
+  "J93": {
+   "~": "1685"
+  },
+  "J94": {
+   "~": "Programa Nacional de Inversiones"
+  },
+  "B97": {
+   "~": "Gobierno Regional de Tumbes"
+  },
+  "J97": {
+   "~": "0935"
+  },
+  "Q97": {
+   "~": "Región Tumbes – Sede"
+  },
+  "F105": {
+   "~": "Salud"
+  },
+  "F106": {
+   "~": "Salud individual"
+  },
+  "F107": {
+   "~": "Atención médica básica"
+  },
+  "F108": {
+   "~": "Salud"
+  },
+  "F109": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "F110": {
+   "~": "Establecimientos de salud del primer nivel de atención"
+  },
+  "B120": {
+   "~": "Salud"
+  },
+  "F120": {
+   "~": "Salud individual"
+  },
+  "M120": {
+   "~": "Atención médica especializada"
+  },
+  "X120": {
+   "~": "Salud"
+  },
+  "AD120": {
+   "~": "Atención de servicios de salud hospitalarios"
+  },
+  "AM120": {
+   "~": "Establecimientos de salud de segundo nivel"
+  },
+  "R126": "X",
+  "E131": "Tumbes",
+  "H131": "Zarumilla",
+  "N131": "Zarumilla",
+  "W131": "Zarumilla",
+  "AC131": {
+   "~": "-3.5031"
+  },
+  "E132": "Tumbes",
+  "H132": "Zarumilla",
+  "N132": "Aguas Verdes",
+  "W132": "Aguas Verdes",
+  "AC132": {
+   "~": "-3.4815"
+  },
+  "E133": "Tumbes",
+  "H133": "Zarumilla",
+  "N133": "Papayal",
+  "W133": "Papayal",
+  "AC133": {
+   "~": "-3.5719"
+  },
+  "E134": "Tumbes",
+  "H134": "Zarumilla",
+  "N134": "Matapalo",
+  "W134": "Matapalo",
+  "AC134": {
+   "~": "-3.6840"
+  },
+  "F151": {
+   "~": "Gobernanza de la red de"
+  },
+  "S151": "NO LINEAL",
+  "W151": "Tumbes",
+  "AD151": "Zarumilla",
+  "AL151": "Zarumilla",
+  "AM151": "Zarumilla",
+  "AO151": {
+   "~": "-3.5031"
+  },
+  "B152": {
+   "~": "00001902"
+  },
+  "F152": {
+   "~": "Centro de Salud Zarumilla"
+  },
+  "S152": "NO LINEAL",
+  "W152": "Tumbes",
+  "AD152": "Zarumilla",
+  "AL152": "Zarumilla",
+  "AM152": "Zarumilla",
+  "AO152": {
+   "~": "-3.5040"
+  },
+  "B153": {
+   "~": "00001905"
+  },
+  "F153": {
+   "~": "Centro de Salud Aguas Verdes"
+  },
+  "S153": "NO LINEAL",
+  "W153": "Tumbes",
+  "AD153": "Zarumilla",
+  "AL153": "Aguas Verdes",
+  "AM153": "Aguas Verdes",
+  "AO153": {
+   "~": "-3.4822"
+  },
+  "B154": {
+   "~": "00001908"
+  },
+  "F154": {
+   "~": "Puesto de Salud Papayal"
+  },
+  "S154": "NO LINEAL",
+  "W154": "Tumbes",
+  "AD154": "Zarumilla",
+  "AL154": "Papayal",
+  "AM154": "Papayal",
+  "AO154": {
+   "~": "-3.5725"
+  },
+  "B155": {
+   "~": "00001911"
+  },
+  "F155": {
+   "~": "Puesto de Salud Matapalo"
+  },
+  "S155": "NO LINEAL",
+  "W155": "Tumbes",
+  "AD155": "Zarumilla",
+  "AL155": "Matapalo",
+  "AM155": "Matapalo",
+  "AO155": {
+   "~": "-3.6846"
+  },
+  "B212": {
+   "~": "Población asignada a"
+  },
+  "G212": "Personas",
+  "H212": 24318,
+  "J212": 2026,
+  "K212": "Tumbes",
+  "P212": "Zarumilla",
+  "V212": "Zarumilla",
+  "AA212": "Zarumilla",
+  "B213": {
+   "~": "Población asignada a"
+  },
+  "G213": "Personas",
+  "H213": 27905,
+  "J213": 2026,
+  "K213": "Tumbes",
+  "P213": "Zarumilla",
+  "V213": "Aguas Verdes",
+  "AA213": "Aguas Verdes",
+  "B214": {
+   "~": "Población asignada a"
+  },
+  "G214": "Personas",
+  "H214": 5820,
+  "J214": 2026,
+  "K214": "Tumbes",
+  "P214": "Zarumilla",
+  "V214": "Papayal",
+  "AA214": "Papayal",
+  "B215": {
+   "~": "Población asignada a"
+  },
+  "G215": "Personas",
+  "H215": 2694,
+  "J215": 2026,
+  "K215": "Tumbes",
+  "P215": "Zarumilla",
+  "V215": "Matapalo",
+  "AA215": "Matapalo",
+  "B216": {
+   "~": "Pacientes referidos al"
+  },
+  "G216": "Personas",
+  "H216": 6100,
+  "J216": 2026,
+  "K216": "Tumbes",
+  "P216": "Zarumilla",
+  "V216": "Zarumilla",
+  "AA216": "Zarumilla",
+  "B248": {
+   "~": "La población de Zarumilla tiene"
+  },
+  "F248": {
+   "~": "Los cuatro establecimientos trabajan por"
+  },
+  "B255": {
+   "~": "Construir y equipar los cuatro"
+  },
+  "B256": {
+   "~": "Construir y equipar los cuatro"
+  },
+  "B224": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "F224": {
+   "~": "Porcentaje de establecimientos de salud del"
+  },
+  "O224": "CALIDAD",
+  "R224": [
+   {
+    "~": "97.05"
+   },
+   "97.05"
+  ],
+  "V224": {
+   "~": "Establecimientos de salud"
+  },
+  "AA224": 4,
+  "B225": {
+   "~": "Atención de servicios de salud hospitalarios"
+  },
+  "F225": {
+   "~": "Porcentaje de hospitales con capacidad instalada"
+  },
+  "O225": "CALIDAD",
+  "R225": [
+   {
+    "~": "95.70"
+   },
+   "95.70"
+  ],
+  "V225": {
+   "~": "Hospitales"
+  },
+  "AA225": 1,
+  "B238": "Eje 3: Fortalecer el desarrollo integral de las personas y sus oportunidades a lo largo del curso de vida.",
+  "G238": {
+   "~": "L3.5"
+  },
+  "R238": {
+   "~": "OEI.02"
+  },
+  "AA238": {
+   "~": "AEI.02.04"
+  },
+  "B239": "Eje 4: Elevar la productividad del país, con empleo formal e integración económica del territorio.",
+  "G239": {
+   "~": "L4.6"
+  },
+  "R239": {
+   "~": "OEI.04"
+  },
+  "AA239": {
+   "~": "AEI.04.03"
+  },
+  "J265": 84600000,
+  "J266": 21350000,
+  "J267": 3480000,
+  "J268": 1920000,
+  "J270": 2750000,
+  "J276": 3100000,
+  "J277": 2890000,
+  "J278": 4260000,
+  "J279": 310000,
+  "B332": "X",
+  "G332": {
+   "~": "Un cambio de gestión en"
+  },
+  "B336": "X",
+  "G336": {
+   "~": "La demanda de Aguas Verdes"
+  },
+  "B339": "X",
+  "G339": {
+   "~": "Los equipos biomédicos pueden quedar"
+  },
+  "B340": "X",
+  "G340": {
+   "~": "El desembolso depende de la"
+  },
+  "B347": "X",
+  "G347": {
+   "~": "Más atenciones preventivas y partos"
+  },
+  "B348": "X",
+  "G348": {
+   "~": "Se reduce el gasto de"
+  },
+  "B349": "X",
+  "G349": {
+   "~": "Disminuye la transmisión de enfermedades"
+  },
+  "O298": "X",
+  "E304": {
+   "~": "461"
+  },
+  "H304": {
+   "~": "Gobierno Regional de Tumbes"
+  },
+  "R304": {
+   "~": "Salud"
+  },
+  "E314": {
+   "~": "1042"
+  },
+  "J314": {
+   "~": "Salud Tumbes"
+  },
+  "D368": "X",
+  "D380": "X",
+  "D386": "X",
+  "D391": "X",
+  "D397": "X",
+  "D408": "X",
+  "H375": 1240000
+ },
+ "conflictos": {},
+ "vacias": [
+  "B71",
+  "E71",
+  "G71",
+  "N71",
+  "AA71",
+  "B72",
+  "E72",
+  "G72",
+  "N72",
+  "AA72",
+  "B86",
+  "E86",
+  "G86",
+  "N86",
+  "AA86",
+  "B87",
+  "E87",
+  "G87",
+  "N87",
+  "AA87",
+  "B98",
+  "J98",
+  "Q98",
+  "B99",
+  "J99",
+  "Q99",
+  "B121",
+  "F121",
+  "M121",
+  "X121",
+  "AD121",
+  "AM121",
+  "B122",
+  "F122",
+  "M122",
+  "X122",
+  "AD122",
+  "AM122",
+  "E135",
+  "H135",
+  "N135",
+  "W135",
+  "AC135",
+  "E136",
+  "H136",
+  "N136",
+  "W136",
+  "AC136",
+  "B156",
+  "F156",
+  "S156",
+  "W156",
+  "AD156",
+  "AL156",
+  "AM156",
+  "AO156",
+  "B157",
+  "F157",
+  "S157",
+  "W157",
+  "AD157",
+  "AL157",
+  "AM157",
+  "AO157",
+  "B184",
+  "F184",
+  "B185",
+  "F185",
+  "B193",
+  "F193",
+  "B194",
+  "F194",
+  "B202",
+  "F202",
+  "B203",
+  "F203",
+  "B217",
+  "G217",
+  "H217",
+  "J217",
+  "K217",
+  "P217",
+  "V217",
+  "AA217",
+  "B218",
+  "G218",
+  "H218",
+  "J218",
+  "K218",
+  "P218",
+  "V218",
+  "AA218",
+  "B249",
+  "F249",
+  "B250",
+  "F250",
+  "B257",
+  "B258",
+  "B226",
+  "F226",
+  "O226",
+  "R226",
+  "V226",
+  "AA226",
+  "B227",
+  "F227",
+  "O227",
+  "R227",
+  "V227",
+  "AA227",
+  "S8",
+  "J12",
+  "W21",
+  "AF21",
+  "O22",
+  "O23",
+  "O24",
+  "H30",
+  "D35",
+  "R35",
+  "D37",
+  "D42",
+  "H42",
+  "M42",
+  "R47",
+  "AB47",
+  "AK47",
+  "C48",
+  "F48",
+  "K48",
+  "P49",
+  "P51",
+  "B73",
+  "E73",
+  "G73",
+  "N73",
+  "AA73",
+  "F112",
+  "F113",
+  "F114",
+  "F115",
+  "H126",
+  "K126",
+  "V126",
+  "AA126",
+  "E141",
+  "J141",
+  "B151",
+  "B158",
+  "F158",
+  "S158",
+  "W158",
+  "AD158",
+  "AL158",
+  "AM158",
+  "AO158",
+  "B159",
+  "F159",
+  "S159",
+  "W159",
+  "AD159",
+  "AL159",
+  "AM159",
+  "AO159",
+  "B160",
+  "F160",
+  "S160",
+  "W160",
+  "AD160",
+  "AL160",
+  "AM160",
+  "AO160",
+  "B161",
+  "F161",
+  "S161",
+  "W161",
+  "AD161",
+  "AL161",
+  "AM161",
+  "AO161",
+  "B162",
+  "F162",
+  "S162",
+  "W162",
+  "AD162",
+  "AL162",
+  "AM162",
+  "AO162",
+  "B173",
+  "S173",
+  "W173",
+  "AC173",
+  "B174",
+  "S174",
+  "W174",
+  "AC174",
+  "B186",
+  "F186",
+  "B187",
+  "F187",
+  "B195",
+  "F195",
+  "B196",
+  "F196",
+  "B204",
+  "F204",
+  "B205",
+  "F205",
+  "B228",
+  "F228",
+  "O228",
+  "R228",
+  "V228",
+  "AA228",
+  "B229",
+  "F229",
+  "O229",
+  "R229",
+  "V229",
+  "AA229",
+  "B240",
+  "G240",
+  "R240",
+  "AA240",
+  "J269",
+  "J271",
+  "J290",
+  "J291",
+  "J292",
+  "J293",
+  "M298",
+  "B307",
+  "F307",
+  "L307",
+  "B308",
+  "F308",
+  "L308",
+  "B309",
+  "F309",
+  "L309",
+  "B317",
+  "F317",
+  "B318",
+  "F318",
+  "B319",
+  "F319",
+  "E323",
+  "B333",
+  "G333",
+  "B334",
+  "G334",
+  "B335",
+  "G335",
+  "B337",
+  "G337",
+  "B338",
+  "G338",
+  "B341",
+  "G341",
+  "B346",
+  "G346",
+  "B350",
+  "G350",
+  "B351",
+  "G351",
+  "D365",
+  "D366",
+  "D367",
+  "D379",
+  "D381",
+  "D385",
+  "D387",
+  "D388",
+  "D389",
+  "D390",
+  "D395",
+  "D396",
+  "D398",
+  "D399",
+  "D406",
+  "D407",
+  "D409",
+  "D410",
+  "H431",
+  "H434",
+  "K434",
+  "TEST!E4",
+  "TEST!E5",
+  "TEST!E6",
+  "TEST!E7",
+  "TEST!E8",
+  "TEST!E9",
+  "TEST!E10",
+  "TEST!E11",
+  "TEST!E12",
+  "TEST!E13",
+  "TEST!E14",
+  "TEST!E15",
+  "TEST!E16"
+ ],
+ "prohibidos": {
+  "B151": [
+   "00001902"
+  ],
+  "D35": [
+   "X"
+  ]
+ },
+ "controles": {
+  "costo-total": 124660000
+ },
+ "final": {
+  "J272": 114100000,
+  "J280": 10560000,
+  "J282": 124660000
+ },
+ "hojas": {
+  "(principal)": "Formato 05A IDEA PI_PROG",
+  "TEST": "TEST"
+ }
+}

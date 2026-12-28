@@ -1,0 +1,2737 @@
+{
+ "id": "fmt-5a",
+ "nombre": "Formato N° 05-A: Registro de idea de proyecto o programa de inversión",
+ "nombreCorto": "Formato 5A (idea de proyecto o programa)",
+ "sector": "Formatos Generales",
+ "emisor": "MEF – DGPMI",
+ "marco": "Directiva N° 001-2019-EF/63.01 (R.D. N° 001-2019-EF/63.01 y modificatorias)",
+ "descripcion": "Registro de la idea de un proyecto o de un programa de inversión de cualquier sector en el Banco de Inversiones, antes de la programación en el PMI y de la formulación. Incluye el test de riesgo o incertidumbre.",
+ "hojaPrincipal": "Formato 05A IDEA PI_PROG",
+ "base": "base.xlsx",
+ "reconocer": {
+  "hojas": [
+   "Formato 05A IDEA PI_PROG"
+  ]
+ },
+ "datos": {
+  "campos": "campos.json",
+  "secciones": "secciones.json",
+  "anexos": "anexos.json"
+ },
+ "documentos": [
+  "mef-formato-5a",
+  "mef-directiva-001-2019",
+  "anexo10-complejidad",
+  "guia-ex-ante",
+  "lineamientos-pred",
+  "anexo02-clasificador",
+  "reglamento-2026",
+  "reglamento-2026-presentacion"
+ ],
+ "asistente": {
+  "dominio": "el Formato N° 05-A, Registro de idea de Proyecto o Programa de Inversión del MEF, para registrar una idea en el Banco de Inversiones en el marco de Invierte.pe (Perú)",
+  "reglas": [
+   "Cita de dónde sale cada indicación (por ejemplo: \"Formato 05-A, 4.3\", \"Directiva N° 001-2019-EF/63.01, num. 15.2\" o \"Anexo N° 10, tabla 01\").",
+   "El formato tiene la hoja principal (secciones 1 a 15 y la sección B), la hoja VERIFICACION OPMI, que llena la OPMI, y la hoja TEST (test de riesgo o incertidumbre). Di siempre en qué hoja está lo que explicas.",
+   "Es una idea: los datos son preliminares y se ajustan en la fase de Formulación y Evaluación. No pidas el sustento de un estudio de preinversión.",
+   "Un programa de inversión no llena la sección 1.c, la 4 ni 8.1; llena 8.2. Un proyecto llena 8.1 y no 8.2. Para las ideas de IOARR se usa el Formato N° 05-B.",
+   "Documento técnico (Anexo N° 10): hasta 750 UIT, ficha técnica simplificada; proyecto estandarizado por su Sector, ficha técnica estándar; asociación público privada cofinanciada, endeudamiento externo, PRED, PMP, programa o monto desde 407 000 UIT, perfil; en los demás casos decide el test: complejidad baja o mediana, ficha técnica de baja y mediana complejidad (Formato 06-B); alta, perfil.",
+   "El test solo hace falta si el monto pasa de 750 UIT (S/ 4 125 000 con la UIT de 2026, S/ 5 500), no hay ficha técnica estándar y el proyecto no va directamente a perfil. La UIT está en la celda F1 de la hoja TEST y la persona la cambia cada año.",
+   "La hoja TEST de la plataforma corrige el cálculo del archivo oficial, donde las preguntas 7, 8, 11, 12 y 13 podían tomar el puntaje de otra y la pregunta 1 tenía los puntajes al revés del Anexo N° 10. Si alguien compara los dos resultados y difieren, explícalo.",
+   "La Política General de Gobierno vigente es la 2026-2031 (D.S. N° 127-2026-PCM); el formato oficial todavía cita la de 2021-2026. Tiene cinco ejes y treinta lineamientos (L1.1 a L5.7). No inventes el texto de un lineamiento: si no lo tienes, dilo.",
+   "La Directiva N° 001-2019-EF/63.01 sigue aplicándose hasta que la DGPMI apruebe la que la reemplace; el Reglamento del Decreto Legislativo 1252 vigente es el D.S. N° 140-2026-EF (antes, el D.S. N° 284-2018-EF). Avísalo cuando sea pertinente.",
+   "La ficha de la plataforma trae los cuadros ya ampliados: 6 localizaciones del área de influencia, 12 unidades productoras, 4 filas de población directa y 3 de indirecta, 6 indicadores de brecha, 3 alineamientos, 3 hipótesis y 4 alternativas. Si hacen falta más, sugiere agrupar.",
+   "El código de idea, los archivos KML y PDF y las fechas del registro son del Banco de Inversiones: la plataforma no los genera."
+  ]
+ },
+ "llenado": {
+  "primero": [
+   "K8",
+   "S8",
+   "D35",
+   "J35",
+   "R35",
+   "B151",
+   "F151",
+   "S151",
+   "B152",
+   "F152",
+   "S152",
+   "B153",
+   "F153",
+   "S153",
+   "B154",
+   "F154",
+   "S154",
+   "B155",
+   "F155",
+   "S155",
+   "B156",
+   "F156",
+   "S156",
+   "B157",
+   "F157",
+   "S157",
+   "B158",
+   "F158",
+   "S158",
+   "B159",
+   "F159",
+   "S159",
+   "B160",
+   "F160",
+   "S160",
+   "B161",
+   "F161",
+   "S161",
+   "B162",
+   "F162",
+   "S162"
+  ],
+  "bloques": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "3",
+   "4.2",
+   "4.3",
+   "4.4",
+   "5",
+   "6",
+   "7",
+   "8.1",
+   "8.2",
+   "9",
+   "10.1",
+   "10.2",
+   "11.2",
+   "11.4",
+   "12",
+   "13",
+   "14"
+  ],
+  "pistas": {
+   "0": "nombre de la idea, proyecto o programa de inversión, código de idea",
+   "1.A": "competencias de la UF, contribución a brechas, Política General de Gobierno, objetivos del PEI, convenio, dispositivo legal",
+   "1.B": "metodología BIM y fases",
+   "1.C": "enfoque del proyecto: PI, redes de servicio PRED, multipropósito PMP y su tipología",
+   "1.D": "convenio para la formulación y evaluación, modelo 1 o 2, número, fecha de término",
+   "1.E": "dispositivo legal o ley que habilita la competencia: número, nombre, fecha",
+   "2.1": "oficina de programación multianual OPMI y su responsable",
+   "2.2": "unidad formuladora y su responsable",
+   "2.2.1": "unidades formuladoras secundarias",
+   "2.3": "unidad ejecutora de inversiones y su responsable",
+   "2.3.1": "unidades ejecutoras de inversiones secundarias",
+   "2.4": "unidad ejecutora presupuestal: código y nombre",
+   "2.4.1": "unidades ejecutoras presupuestales secundarias",
+   "3": "función, división funcional, grupo funcional, sector responsable, servicio, tipología, servicios adicionales",
+   "3.9": "responsabilidad funcional secundaria",
+   "4.1": "naturaleza de la intervención: creación, ampliación, mejoramiento, recuperación",
+   "4.2": "área de influencia: departamento, provincia, distrito, centro poblado, coordenadas",
+   "4.3": "unidades productoras: código, nombre, lineal o no lineal, localización, coordenadas",
+   "4.3.1": "área natural protegida, zona de amortiguamiento, ecosistema, zonas de peligro, GeoInvierte",
+   "4.4": "población afectada directa e indirecta, cantidad, año",
+   "5": "indicador de brecha, valor actual, contribución al cierre de brechas",
+   "6": "Política General de Gobierno: eje y lineamiento; plan estratégico institucional: objetivo OEI y acción AEI",
+   "7.1": "hipótesis del problema y su descripción",
+   "7.2": "alternativas de solución",
+   "8.1": "costo referencial por factor de producción: infraestructura, equipo, mobiliario, gestión, expediente técnico, supervisión, liquidación",
+   "8.2": "costo referencial del programa: proyectos, IOARR, gestión del programa, estudios de base",
+   "9": "quién financia la operación y mantenimiento",
+   "9.1": "entidad y unidad ejecutora a cargo de la operación y mantenimiento, JASS, junta de usuarios",
+   "10.1": "riesgos del proyecto",
+   "10.2": "beneficios sociales: ahorro de recursos, mayor consumo, externalidades",
+   "11.2": "documento técnico para la viabilidad: ficha técnica o perfil",
+   "11.3": "costo de elaborar el estudio de preinversión o la ficha técnica",
+   "11.4": "quién elabora el estudio: administración directa, indirecta o mixta",
+   "12": "modalidad de ejecución",
+   "13": "fuente de financiamiento",
+   "14": "modalidad de financiamiento",
+   "B.1": "costo actualizado y fechas de elaboración del estudio o ficha técnica",
+   "TEST": "test de riesgo o incertidumbre, preguntas y respuestas"
+  },
+  "notas": {
+   "J10": "El nombre completo de la idea, tal como está en el documento.",
+   "J12": "El código de idea que dio el Banco de Inversiones. No es el código único de la inversión ni el de la unidad productora.",
+   "M21": "SÍ solo si el documento dice que la entidad tiene la competencia. Si formula por convenio o por un dispositivo legal, es NO.",
+   "O21": "NO si la competencia es de otra entidad y se formula por convenio o por un dispositivo legal.",
+   "Y21": "X solo si el documento dice que NO hay convenio.",
+   "AH21": "X solo si el documento dice que NO hay un dispositivo legal que habilite la competencia.",
+   "F27": "X solo si el documento dice que no se usará BIM.",
+   "D35": "X si es un proyecto de inversión corriente: ni de redes de servicio (PRED) ni multipropósito (PMP).",
+   "D42": "«Modelo 1» o «Modelo 2».",
+   "F108": "El Sector que tiene a cargo el servicio según el clasificador funcional, aunque formule una municipalidad.",
+   "F109": "El servicio con brecha en que interviene la inversión. No es el indicador.",
+   "F110": "La tipología de la cadena funcional (Anexo N° 02). No es la tipología del proyecto multipropósito (PMP), que va en 1.c.",
+   "H375": "Lo que cuesta ELABORAR la ficha técnica o el estudio de preinversión. No es el expediente técnico ni la inversión. Si el documento lo llama costo ACTUALIZADO, no va aquí: va en la sección B.",
+   "H431": "El costo ACTUALIZADO, después de la verificación de la OPMI. Si el documento da un solo costo, va en 11.3 y aquí nada.",
+   "H434": "Cuándo empieza la elaboración de la ficha técnica o del estudio de preinversión. No es el inicio de la obra.",
+   "K434": "Cuándo termina la elaboración de la ficha técnica o del estudio de preinversión. No es el término de la obra.",
+   "M298": "SÍ solo si la que pagará la operación y mantenimiento es la MISMA entidad que hace la inversión, o si el documento dice que la asumirá. Si dice que no la asumirá o que la pagará otra, es NO.",
+   "O298": "X si el documento dice que la entidad que hace la inversión NO pagará o NO asumirá la operación y mantenimiento, aunque diga qué otra entidad lo hará.",
+   "V224": "En qué se cuenta la contribución al cierre (colegio, sistema de riego, persona). Si el documento dice cuál es «la unidad de medida», es esa, aunque el valor actual lleve %.",
+   "V225": "En qué se cuenta la contribución al cierre (colegio, sistema de riego, persona). Si el documento dice cuál es «la unidad de medida», es esa, aunque el valor actual lleve %.",
+   "V226": "En qué se cuenta la contribución al cierre (colegio, sistema de riego, persona). Si el documento dice cuál es «la unidad de medida», es esa, aunque el valor actual lleve %.",
+   "V227": "En qué se cuenta la contribución al cierre (colegio, sistema de riego, persona). Si el documento dice cuál es «la unidad de medida», es esa, aunque el valor actual lleve %.",
+   "V228": "En qué se cuenta la contribución al cierre (colegio, sistema de riego, persona). Si el documento dice cuál es «la unidad de medida», es esa, aunque el valor actual lleve %.",
+   "V229": "En qué se cuenta la contribución al cierre (colegio, sistema de riego, persona). Si el documento dice cuál es «la unidad de medida», es esa, aunque el valor actual lleve %.",
+   "J276": "La gestión del proyecto. No la del programa.",
+   "E304": "El código de la entidad (pliego) que operará y mantendrá.",
+   "E323": "Solo una organización que no es una unidad ejecutora: JASS, junta de usuarios, asociación. Si opera la municipalidad o el sector, vacío.",
+   "D368": "X si el documento técnico es un perfil o un estudio de preinversión a nivel de perfil.",
+   "D389": "Convenio con otra entidad para ejecutar. No es el convenio para formular (1.d).",
+   "D399": "Canon, sobrecanon, regalías, FONCOMUN e impuestos municipales son recursos determinados.",
+   "D407": "Solo si el dinero viene del FIDT o de otro fondo concursable.",
+   "D408": "Solo si un ministerio o un sector del Gobierno Nacional financia la inversión."
+  },
+  "notasNumeral": {
+   "0": "Marca con X si es un proyecto o un programa, solo uno.",
+   "1.A": "Marca con X lo que dice el documento, SÍ o NO en cada pregunta. En la cita de cada marca copia la parte de la frase que nombra ESA pregunta.",
+   "1.C": "Un solo enfoque. Si el documento dice que es un solo servicio en una sola unidad productora, o que no es una red ni multipropósito, es PI. La tipología PMP se elige de la lista, solo si es multipropósito.",
+   "1.D": "Solo el convenio para FORMULAR Y EVALUAR (modelos 1 o 2). Un convenio de ejecución o de financiamiento no va aquí.",
+   "1.E": "Solo el dispositivo que HABILITA LA COMPETENCIA de la UF. No van aquí la Directiva, el Reglamento ni la Política General de Gobierno. Si la entidad ya tiene la competencia y el documento solo cita su ley orgánica (Ley N° 27972 o 27867), vacío.",
+   "2.1": "Los datos de la OPMI. Si el documento dice que la unidad es de una entidad (o que es «su» oficina), el nivel de gobierno, el sector y la entidad son los de esa entidad: llénalos también, con la frase que la nombra. En un gobierno local o regional, el sector es el nombre de ese gobierno.",
+   "2.2": "La Unidad Formuladora (UF) es la que registra la idea. Si el documento dice que la unidad es de una entidad (o que es «su» oficina), el nivel de gobierno, el sector y la entidad son los de esa entidad: llénalos también, con la frase que la nombra. En un gobierno local o regional, el sector es el nombre de ese gobierno.",
+   "2.2.1": "Solo las UF ADICIONALES a la de 2.2. Si hay una sola, vacío.",
+   "2.3": "La Unidad Ejecutora de Inversiones (UEI) es la que elabora el expediente técnico y ejecuta. Si el documento dice que la unidad es de una entidad (o que es «su» oficina), el nivel de gobierno, el sector y la entidad son los de esa entidad: llénalos también, con la frase que la nombra. En un gobierno local o regional, el sector es el nombre de ese gobierno.",
+   "2.3.1": "Solo las UEI ADICIONALES a la de 2.3. Si hay una sola, vacío.",
+   "2.4": "La unidad ejecutora PRESUPUESTAL que financia la INVERSIÓN, con su código. No es la UEI, ni la que paga la operación y mantenimiento (esa va en 9.1).",
+   "2.4.1": "Solo las unidades ejecutoras ADICIONALES a la de 2.4. Si hay una sola, vacío.",
+   "3": "Función, división y grupo funcional van con su código y su nombre («22 Educación»). Si hay más de un servicio, el primero va en 3.5 y los otros en los servicios adicionales con su grupo funcional; las otras responsabilidades funcionales de un PRED o un PMP van en 3.9.",
+   "3.9": "Solo si el enfoque es PRED o PMP: las responsabilidades funcionales ADICIONALES a la principal, una fila por servicio.",
+   "4.1": "UNA sola casilla. «Mejoramiento y ampliación» tiene la suya: si el documento dice las dos cosas, marca solo esa, y ni «ampliación» ni «mejoramiento». La naturaleza que el documento da para responder el test de riesgo va en la hoja TEST, no aquí.",
+   "4.2": "Una fila por localización del ÁREA DE INFLUENCIA, con la coordenada de su centro o del centro poblado si el documento la da («latitud, longitud»). Las coordenadas de la unidad productora van en 4.3. País y ciudad, solo si la intervención está fuera del Perú.",
+   "4.3": "Una fila por unidad productora, en el orden del documento. LINEAL: carretera, canal, red de agua, río; NO LINEAL: escuela, establecimiento de salud, comisaría, parque. La coordenada de una lineal es la de su inicio y su fin («latitud, longitud a latitud, longitud»), aunque el documento las dé en frases separadas. Si la fila no trae código («–»), deja el código vacío y no lo comentes. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+   "4.3.1": "Lo que el documento dice que muestra el GeoInvierte, con el nombre de la unidad productora. Una fila por cada área, ecosistema o peligro que nombra, aunque se repita la unidad. En la cita copia la frase que lo dice, no el cuadro de unidades productoras. Si dice que no está en una ANP, vacío.",
+   "4.4": "La población directa va en las filas de directos y la indirecta en las de indirectos. La cantidad es solo el número. Solo los grupos de población que el documento da como afectados: un aumento de atendidos («de 100 a 150») es un beneficio y va en 10.2. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+   "5": "Un indicador por fila. El valor actual y la contribución, solo el número: 58.39 % se escribe 58.39. La unidad de medida es la que dice su columna del cuadro, aunque el nombre del indicador empiece por «Porcentaje»; solo si el documento no la dice y el valor lleva %, es «Porcentaje». En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+   "6": "El eje se elige de la lista. El lineamiento, el OEI y la AEI van con su código y su nombre completos. Una fila por alineamiento, en el orden del documento.",
+   "7.1": "La hipótesis es la frase del problema; la descripción, el texto completo que la explica. Una fila por PROBLEMA: una causa, un efecto o una cifra es parte de la descripción, no otra fila.",
+   "7.2": "El texto completo de cada alternativa, sin «Alternativa 1:».",
+   "8.1": "Costos de un PROYECTO, en soles. Los subtotales y el total salen solos. Un «0» del documento no se escribe.",
+   "8.2": "Costos de un PROGRAMA, en soles. El total sale solo.",
+   "9.1": "Entidad principal: la que opera y mantiene. La unidad ejecutora es la presupuestal que paga la operación y mantenimiento. Secundarias, solo si hay más de una.",
+   "10.1": "Marca con X solo los riesgos que el documento describe como riesgos del proyecto, y copia su descripción completa en la misma fila. La zona de peligro que muestra el GeoInvierte va en 4.3.1, no aquí.",
+   "10.2": "Marca con X solo los beneficios que el documento describe, y copia su descripción completa en la misma fila.",
+   "11.2": "Un solo documento técnico.",
+   "12": "Cómo se EJECUTARÁ la inversión, no cómo se elabora el estudio.",
+   "13": "Marca con X la fuente que dice el documento.",
+   "14": "Marca con X de dónde viene el dinero según el documento.",
+   "TEST": "Elige de la lista la opción que corresponde a la respuesta del documento. No respondas una pregunta que el documento no responde."
+  },
+  "controles": [
+   {
+    "id": "costo-total",
+    "hoja": "Formato 05A IDEA PI_PROG",
+    "celda": "J282",
+    "bloque": "8.1",
+    "nombre": "Costo total de inversión del proyecto (A+B), en S/"
+   },
+   {
+    "id": "costo-programa",
+    "hoja": "Formato 05A IDEA PI_PROG",
+    "celda": "J294",
+    "bloque": "8.2",
+    "nombre": "Costo total de inversión del programa, en S/"
+   }
+  ],
+  "conCifras": [
+   {
+    "filas": "B224:O229",
+    "cifras": "AA224:AA229"
+   }
+  ],
+  "fechas": [
+   "H434:K434"
+  ],
+  "soloSi": [
+   {
+    "campos": [
+     "M21:AH24",
+     "D27:K35",
+     "D37:D37",
+     "B126:AW218",
+     "J265:J280"
+    ],
+    "con": "S8",
+    "es": "no"
+   },
+   {
+    "campos": [
+     "J290:J293"
+    ],
+    "con": "K8",
+    "es": "no"
+   }
+  ],
+  "marcas": {
+   "M22": [
+    "F224"
+   ],
+   "M23": [
+    "B238",
+    "G238"
+   ],
+   "M24": [
+    "R238",
+    "AA238"
+   ]
+  },
+  "repite": [
+   "J57:J94",
+   "B184:B205"
+  ],
+  "literales": [
+   "F248"
+  ]
+ },
+ "revision": {
+  "opcionales": [
+   "1.B",
+   "2.2.1",
+   "2.3.1",
+   "2.4.1",
+   "3.9",
+   "4.3.1",
+   "B",
+   "15"
+  ],
+  "condicionales": {
+   "1.A": {
+    "celda": "K8",
+    "es": "X"
+   },
+   "1.C": {
+    "celda": "K8",
+    "es": "X"
+   },
+   "1.D": {
+    "celda": "W21",
+    "es": "X"
+   },
+   "1.E": {
+    "celda": "AF21",
+    "es": "X"
+   },
+   "4": {
+    "celda": "K8",
+    "es": "X"
+   },
+   "8.1": {
+    "celda": "K8",
+    "es": "X"
+   },
+   "8.2": {
+    "celda": "S8",
+    "es": "X"
+   },
+   "TEST": {
+    "celda": "XFD356",
+    "es": 1
+   }
+  },
+  "reglas": [
+   {
+    "id": "tipo",
+    "tipo": "unaMarca",
+    "numeral": "0",
+    "celdas": [
+     "K8",
+     "S8"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "Marca con X si la idea es de un proyecto o de un programa de inversión, solo uno."
+   },
+   {
+    "id": "pregunta-1",
+    "tipo": "unaMarca",
+    "numeral": "1.A",
+    "celdas": [
+     "M21",
+     "O21"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "si": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "texto": "1.a: marca SÍ o NO: si la UF tiene las competencias para la formulación y evaluación."
+   },
+   {
+    "id": "pregunta-2",
+    "tipo": "unaMarca",
+    "numeral": "1.A",
+    "celdas": [
+     "M22",
+     "O22"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "si": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "texto": "1.a: marca SÍ o NO: si el proyecto contribuye a una o más brechas."
+   },
+   {
+    "id": "pregunta-3",
+    "tipo": "unaMarca",
+    "numeral": "1.A",
+    "celdas": [
+     "M23",
+     "O23"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "si": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "texto": "1.a: marca SÍ o NO: si el proyecto se vincula a la Política General de Gobierno."
+   },
+   {
+    "id": "pregunta-4",
+    "tipo": "unaMarca",
+    "numeral": "1.A",
+    "celdas": [
+     "M24",
+     "O24"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "si": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "texto": "1.a: marca SÍ o NO: si el proyecto se vincula a los objetivos del PEI."
+   },
+   {
+    "id": "convenio-si-no",
+    "tipo": "unaMarca",
+    "numeral": "1.A",
+    "celdas": [
+     "W21",
+     "Y21"
+    ],
+    "min": 0,
+    "max": 1,
+    "nivel": "error",
+    "texto": "1.a: marca solo una opción sobre el convenio de modelo 1 o 2."
+   },
+   {
+    "id": "dispositivo-si-no",
+    "tipo": "unaMarca",
+    "numeral": "1.A",
+    "celdas": [
+     "AF21",
+     "AH21"
+    ],
+    "min": 0,
+    "max": 1,
+    "nivel": "error",
+    "texto": "1.a: marca solo una opción sobre el dispositivo legal que habilita la competencia."
+   },
+   {
+    "id": "sin-competencia",
+    "tipo": "siEntonces",
+    "numeral": "1.A",
+    "si": {
+     "celda": "O21",
+     "es": "X"
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "W21",
+       "es": "X"
+      },
+      {
+       "celda": "AF21",
+       "es": "X"
+      }
+     ]
+    },
+    "nivel": "error",
+    "texto": "La UF no cuenta con la competencia: necesita un convenio de modelo 1 o 2, o un dispositivo legal que la habilite."
+   },
+   {
+    "id": "vinculo-2",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "M22",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "F224",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "En 1.a se marcó que el proyecto se vincula a una brecha, pero falta señalarlo."
+   },
+   {
+    "id": "no-2",
+    "tipo": "siEntonces",
+    "numeral": "1.A",
+    "si": {
+     "celda": "O22",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "F224",
+     "lleno": false
+    },
+    "nivel": "aviso",
+    "texto": "En 1.a se marcó que el proyecto NO se vincula a una brecha, pero en la sección 5 se señala una."
+   },
+   {
+    "id": "vinculo-3",
+    "tipo": "siEntonces",
+    "numeral": "6",
+    "si": {
+     "celda": "M23",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "B238",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "En 1.a se marcó que el proyecto se vincula a la Política General de Gobierno, pero falta señalarlo."
+   },
+   {
+    "id": "no-3",
+    "tipo": "siEntonces",
+    "numeral": "1.A",
+    "si": {
+     "celda": "O23",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "B238",
+     "lleno": false
+    },
+    "nivel": "aviso",
+    "texto": "En 1.a se marcó que el proyecto NO se vincula a la Política General de Gobierno, pero en la sección 6 se señala una."
+   },
+   {
+    "id": "vinculo-4",
+    "tipo": "siEntonces",
+    "numeral": "6",
+    "si": {
+     "celda": "M24",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "R238",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "En 1.a se marcó que el proyecto se vincula a los objetivos estratégicos del PEI, pero falta señalarlo."
+   },
+   {
+    "id": "no-4",
+    "tipo": "siEntonces",
+    "numeral": "1.A",
+    "si": {
+     "celda": "O24",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "R238",
+     "lleno": false
+    },
+    "nivel": "aviso",
+    "texto": "En 1.a se marcó que el proyecto NO se vincula a los objetivos estratégicos del PEI, pero en la sección 6 se señala una."
+   },
+   {
+    "id": "no-brecha",
+    "tipo": "siEntonces",
+    "numeral": "1.A",
+    "si": {
+     "celda": "O22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O22",
+     "lleno": false
+    },
+    "nivel": "aviso",
+    "texto": "La idea no contribuye a ninguna brecha: la cartera del PMI solo admite inversiones alineadas al cierre de brechas prioritarias."
+   },
+   {
+    "id": "bim",
+    "tipo": "unaMarca",
+    "numeral": "1.B",
+    "celdas": [
+     "D27",
+     "F27"
+    ],
+    "min": 0,
+    "max": 1,
+    "nivel": "error",
+    "texto": "1.b: marca solo una opción sobre la metodología BIM."
+   },
+   {
+    "id": "bim-fase",
+    "tipo": "unaMarca",
+    "numeral": "1.B",
+    "celdas": [
+     "D30",
+     "F30",
+     "H30"
+    ],
+    "min": 1,
+    "max": 3,
+    "nivel": "aviso",
+    "si": {
+     "celda": "D27",
+     "es": "X"
+    },
+    "texto": "1.b: se usará la metodología BIM: marca en qué fase."
+   },
+   {
+    "id": "bim-sin",
+    "tipo": "unaMarca",
+    "numeral": "1.B",
+    "celdas": [
+     "D30",
+     "F30",
+     "H30"
+    ],
+    "min": 0,
+    "max": 0,
+    "nivel": "aviso",
+    "si": {
+     "celda": "D27",
+     "lleno": false
+    },
+    "texto": "1.b: hay una fase marcada, pero no se marcó que se usará la metodología BIM."
+   },
+   {
+    "id": "enfoque",
+    "tipo": "unaMarca",
+    "numeral": "1.C",
+    "celdas": [
+     "D35",
+     "J35",
+     "R35"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "si": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "texto": "1.c: marca un solo enfoque: PI, PRED o PMP."
+   },
+   {
+    "id": "enfoque-programa",
+    "tipo": "unaMarca",
+    "numeral": "1.C",
+    "celdas": [
+     "D35",
+     "J35",
+     "R35"
+    ],
+    "min": 0,
+    "max": 0,
+    "nivel": "aviso",
+    "si": {
+     "celda": "S8",
+     "es": "X"
+    },
+    "texto": "1.c: el enfoque (PI, PRED o PMP) es solo para proyectos de inversión."
+   },
+   {
+    "id": "pmp",
+    "tipo": "siEntonces",
+    "numeral": "1.C",
+    "si": {
+     "celda": "R35",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "D37",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.c: el enfoque es PMP: elige la tipología."
+   },
+   {
+    "id": "pmp-sin",
+    "tipo": "siEntonces",
+    "numeral": "1.C",
+    "si": {
+     "celda": "D37",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "R35",
+     "es": "X"
+    },
+    "nivel": "error",
+    "texto": "1.c: la tipología PMP solo se llena si el enfoque es PMP."
+   },
+   {
+    "id": "convenio-1",
+    "tipo": "siEntonces",
+    "numeral": "1.D",
+    "si": {
+     "celda": "W21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "D42",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.d: la UF cuenta con convenio, pero falta el modelo."
+   },
+   {
+    "id": "convenio-sin-1",
+    "tipo": "siEntonces",
+    "numeral": "1.D",
+    "si": {
+     "celda": "D42",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "W21",
+     "es": "X"
+    },
+    "nivel": "aviso",
+    "texto": "1.d: hay datos de un convenio, pero en 1.a no se marcó que la UF cuenta con uno."
+   },
+   {
+    "id": "convenio-2",
+    "tipo": "siEntonces",
+    "numeral": "1.D",
+    "si": {
+     "celda": "W21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "H42",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.d: la UF cuenta con convenio, pero falta el número."
+   },
+   {
+    "id": "convenio-sin-2",
+    "tipo": "siEntonces",
+    "numeral": "1.D",
+    "si": {
+     "celda": "H42",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "W21",
+     "es": "X"
+    },
+    "nivel": "aviso",
+    "texto": "1.d: hay datos de un convenio, pero en 1.a no se marcó que la UF cuenta con uno."
+   },
+   {
+    "id": "convenio-3",
+    "tipo": "siEntonces",
+    "numeral": "1.D",
+    "si": {
+     "celda": "W21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "M42",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.d: la UF cuenta con convenio, pero falta la fecha de término."
+   },
+   {
+    "id": "convenio-sin-3",
+    "tipo": "siEntonces",
+    "numeral": "1.D",
+    "si": {
+     "celda": "M42",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "W21",
+     "es": "X"
+    },
+    "nivel": "aviso",
+    "texto": "1.d: hay datos de un convenio, pero en 1.a no se marcó que la UF cuenta con uno."
+   },
+   {
+    "id": "dispositivo-1",
+    "tipo": "siEntonces",
+    "numeral": "1.E",
+    "si": {
+     "celda": "AF21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "C48",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.e: un dispositivo legal habilita la competencia, pero falta el número."
+   },
+   {
+    "id": "dispositivo-2",
+    "tipo": "siEntonces",
+    "numeral": "1.E",
+    "si": {
+     "celda": "AF21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "F48",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.e: un dispositivo legal habilita la competencia, pero falta el nombre."
+   },
+   {
+    "id": "dispositivo-3",
+    "tipo": "siEntonces",
+    "numeral": "1.E",
+    "si": {
+     "celda": "AF21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "K48",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.e: un dispositivo legal habilita la competencia, pero falta la fecha."
+   },
+   {
+    "id": "dispositivo-4",
+    "tipo": "siEntonces",
+    "numeral": "1.E",
+    "si": {
+     "celda": "AF21",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "P51",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "1.e: un dispositivo legal habilita la competencia, pero falta la función."
+   },
+   {
+    "id": "dispositivo-enfoque",
+    "tipo": "unaMarca",
+    "numeral": "1.E",
+    "celdas": [
+     "R47",
+     "AB47",
+     "AK47"
+    ],
+    "min": 1,
+    "max": 3,
+    "nivel": "error",
+    "si": {
+     "celda": "AF21",
+     "es": "X"
+    },
+    "texto": "1.e: marca la competencia que habilita el dispositivo: PI, PRED o PMP."
+   },
+   {
+    "id": "dispositivo-sin",
+    "tipo": "siEntonces",
+    "numeral": "1.E",
+    "si": {
+     "celda": "C48",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AF21",
+     "es": "X"
+    },
+    "nivel": "aviso",
+    "texto": "1.e: hay un dispositivo legal, pero en 1.a no se marcó que la UF cuenta con uno."
+   },
+   {
+    "id": "dispositivo-pmp",
+    "tipo": "siEntonces",
+    "numeral": "1.E",
+    "si": {
+     "celda": "P49",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AK47",
+     "es": "X"
+    },
+    "nivel": "aviso",
+    "texto": "1.e: la tipología PMP solo se llena si el dispositivo habilita la competencia para PMP."
+   },
+   {
+    "id": "uf-secundaria",
+    "tipo": "siEntonces",
+    "numeral": "2.2.1",
+    "si": {
+     "celda": "N71",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "R35",
+     "es": "X"
+    },
+    "nivel": "aviso",
+    "texto": "2.2.1: el formato pide registrar UF secundarias solo cuando el enfoque es PMP."
+   },
+   {
+    "id": "servicios",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "F113",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "F105",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "texto": "3.7: los servicios adicionales van con la función de la inversión."
+   },
+   {
+    "id": "funcional-secundaria",
+    "tipo": "siEntonces",
+    "numeral": "3.9",
+    "si": {
+     "celda": "B120",
+     "lleno": true
+    },
+    "entonces": {
+     "o": [
+      {
+       "celda": "J35",
+       "es": "X"
+      },
+      {
+       "celda": "R35",
+       "es": "X"
+      }
+     ]
+    },
+    "nivel": "aviso",
+    "texto": "3.9: la responsabilidad funcional secundaria es solo para los enfoques PRED o PMP."
+   },
+   {
+    "id": "naturaleza",
+    "tipo": "unaMarca",
+    "numeral": "4.1",
+    "celdas": [
+     "H126",
+     "K126",
+     "R126",
+     "V126",
+     "AA126"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "si": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "texto": "4.1: marca una sola naturaleza de intervención."
+   },
+   {
+    "id": "naturaleza-test",
+    "tipo": "rango",
+    "numeral": "4.1",
+    "celdas": [
+     "XFD126"
+    ],
+    "ver": "H126",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.1: la naturaleza marcada no coincide con la respuesta de la pregunta 3 del test de riesgo."
+   },
+   {
+    "id": "tipo-up-test",
+    "tipo": "rango",
+    "numeral": "4.3",
+    "celdas": [
+     "XFD149"
+    ],
+    "ver": "S151",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.3: el tipo de unidad productora (lineal o no lineal) no coincide con la respuesta de la pregunta 4 del test de riesgo."
+   },
+   {
+    "id": "pred-up",
+    "tipo": "rango",
+    "numeral": "4.3",
+    "celdas": [
+     "XFD150"
+    ],
+    "ver": "F151",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.3: un PRED interviene sobre más de una unidad productora; la primera es la gobernanza de la red."
+   },
+   {
+    "id": "up-lineal-1",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD151",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD151",
+     "es": 0
+    },
+    "ver": "AO151",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 1 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-1",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD151",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD151",
+     "es": 0
+    },
+    "ver": "F151",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 1 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-2",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD152",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD152",
+     "es": 0
+    },
+    "ver": "AO152",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 2 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-2",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD152",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD152",
+     "es": 0
+    },
+    "ver": "F152",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 2 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-3",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD153",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD153",
+     "es": 0
+    },
+    "ver": "AO153",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 3 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-3",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD153",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD153",
+     "es": 0
+    },
+    "ver": "F153",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 3 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-4",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD154",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD154",
+     "es": 0
+    },
+    "ver": "AO154",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 4 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-4",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD154",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD154",
+     "es": 0
+    },
+    "ver": "F154",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 4 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-5",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD155",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD155",
+     "es": 0
+    },
+    "ver": "AO155",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 5 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-5",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD155",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD155",
+     "es": 0
+    },
+    "ver": "F155",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 5 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-6",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD156",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD156",
+     "es": 0
+    },
+    "ver": "AO156",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 6 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-6",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD156",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD156",
+     "es": 0
+    },
+    "ver": "F156",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 6 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-7",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD157",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD157",
+     "es": 0
+    },
+    "ver": "AO157",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 7 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-7",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD157",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD157",
+     "es": 0
+    },
+    "ver": "F157",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 7 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-8",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD158",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD158",
+     "es": 0
+    },
+    "ver": "AO158",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 8 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-8",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD158",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD158",
+     "es": 0
+    },
+    "ver": "F158",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 8 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-9",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD159",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD159",
+     "es": 0
+    },
+    "ver": "AO159",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 9 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-9",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD159",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD159",
+     "es": 0
+    },
+    "ver": "F159",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 9 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-10",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD160",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD160",
+     "es": 0
+    },
+    "ver": "AO160",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 10 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-10",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD160",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD160",
+     "es": 0
+    },
+    "ver": "F160",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 10 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-11",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD161",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD161",
+     "es": 0
+    },
+    "ver": "AO161",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 11 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-11",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD161",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD161",
+     "es": 0
+    },
+    "ver": "F161",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 11 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-lineal-12",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD162",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD162",
+     "es": 0
+    },
+    "ver": "AO162",
+    "nivel": "error",
+    "texto": "4.3: la unidad productora 12 es lineal: su coordenada es obligatoria."
+   },
+   {
+    "id": "up-nombre-12",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFD162",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD162",
+     "es": 0
+    },
+    "ver": "F162",
+    "nivel": "aviso",
+    "texto": "4.3: la unidad productora 12 tiene datos, pero no nombre."
+   },
+   {
+    "id": "up-codigo-1",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC151",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC151",
+     "es": 0
+    },
+    "ver": "B151",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 1. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-2",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC152",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC152",
+     "es": 0
+    },
+    "ver": "B152",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 2. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-3",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC153",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC153",
+     "es": 0
+    },
+    "ver": "B153",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 3. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-4",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC154",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC154",
+     "es": 0
+    },
+    "ver": "B154",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 4. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-5",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC155",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC155",
+     "es": 0
+    },
+    "ver": "B155",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 5. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-6",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC156",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC156",
+     "es": 0
+    },
+    "ver": "B156",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 6. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-7",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC157",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC157",
+     "es": 0
+    },
+    "ver": "B157",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 7. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-8",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC158",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC158",
+     "es": 0
+    },
+    "ver": "B158",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 8. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-9",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC159",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC159",
+     "es": 0
+    },
+    "ver": "B159",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 9. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-10",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC160",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC160",
+     "es": 0
+    },
+    "ver": "B160",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 10. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-11",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC161",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC161",
+     "es": 0
+    },
+    "ver": "B161",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 11. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "up-codigo-12",
+    "tipo": "siEntonces",
+    "numeral": "4.3",
+    "si": {
+     "celda": "XFC162",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC162",
+     "es": 0
+    },
+    "ver": "B162",
+    "nivel": "aviso",
+    "texto": "4.3: falta el código de la unidad productora 12. Solo se puede omitir si la naturaleza es de creación."
+   },
+   {
+    "id": "anp-riesgo",
+    "tipo": "rango",
+    "numeral": "4.3.1",
+    "celdas": [
+     "XFD183"
+    ],
+    "ver": "G334",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "La unidad productora está en un área natural protegida o en un ecosistema: describe el riesgo ambiental en 10.1."
+   },
+   {
+    "id": "anp-test",
+    "tipo": "rango",
+    "numeral": "4.3.1",
+    "celdas": [
+     "XFD182"
+    ],
+    "ver": "F184",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.3.1: la unidad productora está en una ANP o en su zona de amortiguamiento, pero la pregunta 7 del test dice que no."
+   },
+   {
+    "id": "poblacion-directa",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H216",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H212",
+     "lleno": true
+    },
+    "nivel": "error",
+    "texto": "4.4: la población afectada directa es obligatoria."
+   },
+   {
+    "id": "poblacion-anio-1",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H212",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J212",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J212",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-1",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD212"
+    ],
+    "ver": "J212",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "poblacion-anio-2",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H213",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J213",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J213",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-2",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD213"
+    ],
+    "ver": "J213",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "poblacion-anio-3",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H214",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J214",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J214",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-3",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD214"
+    ],
+    "ver": "J214",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "poblacion-anio-4",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H215",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J215",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J215",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-4",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD215"
+    ],
+    "ver": "J215",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "poblacion-anio-5",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H216",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J216",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J216",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-5",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD216"
+    ],
+    "ver": "J216",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "poblacion-anio-6",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H217",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J217",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J217",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-6",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD217"
+    ],
+    "ver": "J217",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "poblacion-anio-7",
+    "tipo": "siEntonces",
+    "numeral": "4.4",
+    "si": {
+     "celda": "H218",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J218",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J218",
+    "texto": "4.4: falta el año al que corresponde la población."
+   },
+   {
+    "id": "poblacion-antigua-7",
+    "tipo": "rango",
+    "numeral": "4.4",
+    "celdas": [
+     "XFD218"
+    ],
+    "ver": "J218",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "4.4: el año de la población debe ser el del registro o tener como máximo cinco años de antigüedad."
+   },
+   {
+    "id": "brecha-tipo-1",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F224",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O224",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "O224",
+    "texto": "5: falta el tipo (calidad o cobertura) del indicador 1."
+   },
+   {
+    "id": "brecha-contribucion-1",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F224",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AA224",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "AA224",
+    "texto": "5: falta la contribución del proyecto al cierre de la brecha del indicador 1."
+   },
+   {
+    "id": "brecha-tipo-2",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F225",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O225",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "O225",
+    "texto": "5: falta el tipo (calidad o cobertura) del indicador 2."
+   },
+   {
+    "id": "brecha-contribucion-2",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F225",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AA225",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "AA225",
+    "texto": "5: falta la contribución del proyecto al cierre de la brecha del indicador 2."
+   },
+   {
+    "id": "brecha-tipo-3",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F226",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O226",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "O226",
+    "texto": "5: falta el tipo (calidad o cobertura) del indicador 3."
+   },
+   {
+    "id": "brecha-contribucion-3",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F226",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AA226",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "AA226",
+    "texto": "5: falta la contribución del proyecto al cierre de la brecha del indicador 3."
+   },
+   {
+    "id": "brecha-tipo-4",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F227",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O227",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "O227",
+    "texto": "5: falta el tipo (calidad o cobertura) del indicador 4."
+   },
+   {
+    "id": "brecha-contribucion-4",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F227",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AA227",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "AA227",
+    "texto": "5: falta la contribución del proyecto al cierre de la brecha del indicador 4."
+   },
+   {
+    "id": "brecha-tipo-5",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F228",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O228",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "O228",
+    "texto": "5: falta el tipo (calidad o cobertura) del indicador 5."
+   },
+   {
+    "id": "brecha-contribucion-5",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F228",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AA228",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "AA228",
+    "texto": "5: falta la contribución del proyecto al cierre de la brecha del indicador 5."
+   },
+   {
+    "id": "brecha-tipo-6",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F229",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "O229",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "O229",
+    "texto": "5: falta el tipo (calidad o cobertura) del indicador 6."
+   },
+   {
+    "id": "brecha-contribucion-6",
+    "tipo": "siEntonces",
+    "numeral": "5",
+    "si": {
+     "celda": "F229",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "AA229",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "AA229",
+    "texto": "5: falta la contribución del proyecto al cierre de la brecha del indicador 6."
+   },
+   {
+    "id": "costos-dos",
+    "tipo": "rango",
+    "numeral": "8",
+    "celdas": [
+     "XFD294"
+    ],
+    "ver": "J294",
+    "max": 0,
+    "nivel": "error",
+    "texto": "8: llena 8.1 si es un proyecto u 8.2 si es un programa, no los dos."
+   },
+   {
+    "id": "costo-proyecto",
+    "tipo": "siEntonces",
+    "numeral": "8.1",
+    "si": {
+     "celda": "J282",
+     "mayorQue": 0
+    },
+    "entonces": {
+     "celda": "K8",
+     "es": "X"
+    },
+    "nivel": "error",
+    "ver": "J282",
+    "texto": "8.1 es solo para proyectos de inversión."
+   },
+   {
+    "id": "costo-programa",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "J294",
+     "mayorQue": 0
+    },
+    "entonces": {
+     "celda": "S8",
+     "es": "X"
+    },
+    "nivel": "error",
+    "ver": "J294",
+    "texto": "8.2 es solo para programas de inversión."
+   },
+   {
+    "id": "oym",
+    "tipo": "unaMarca",
+    "numeral": "9",
+    "celdas": [
+     "M298",
+     "O298"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "9: marca SÍ o NO: ¿la unidad ejecutora asumirá el financiamiento de la operación y mantenimiento?"
+   },
+   {
+    "id": "oym-no",
+    "tipo": "rango",
+    "numeral": "9.1",
+    "celdas": [
+     "XFD304"
+    ],
+    "ver": "H304",
+    "max": 0,
+    "nivel": "error",
+    "texto": "9.1: la unidad ejecutora no asumirá la operación y mantenimiento: falta la entidad a cargo o la entidad privada."
+   },
+   {
+    "id": "oym-si",
+    "tipo": "rango",
+    "numeral": "9.1",
+    "celdas": [
+     "XFD314"
+    ],
+    "ver": "J314",
+    "max": 0,
+    "nivel": "error",
+    "texto": "9.1: la unidad ejecutora asumirá la operación y mantenimiento: faltan su código y su nombre."
+   },
+   {
+    "id": "riesgo-1",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD332"
+    ],
+    "ver": "B332",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Desarrollo del proyecto»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-2",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD333"
+    ],
+    "ver": "B333",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Construcción»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-3",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD334"
+    ],
+    "ver": "B334",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Ambiental»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-4",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD335"
+    ],
+    "ver": "B335",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Licitación»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-5",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD336"
+    ],
+    "ver": "B336",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Mercado»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-6",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD337"
+    ],
+    "ver": "B337",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Operacionales»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-7",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD338"
+    ],
+    "ver": "B338",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Social»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-8",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD339"
+    ],
+    "ver": "B339",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Administrativos»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-9",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD340"
+    ],
+    "ver": "B340",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Financiero»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "riesgo-10",
+    "tipo": "rango",
+    "numeral": "10.1",
+    "celdas": [
+     "XFD341"
+    ],
+    "ver": "B341",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.1: riesgo «Otros»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "beneficio-1",
+    "tipo": "rango",
+    "numeral": "10.2",
+    "celdas": [
+     "XFD346"
+    ],
+    "ver": "B346",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.2: beneficio «ahorro o liberación de recursos»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "beneficio-2",
+    "tipo": "rango",
+    "numeral": "10.2",
+    "celdas": [
+     "XFD347"
+    ],
+    "ver": "B347",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.2: beneficio «mayor consumo del bien o del servicio»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "beneficio-3",
+    "tipo": "rango",
+    "numeral": "10.2",
+    "celdas": [
+     "XFD348"
+    ],
+    "ver": "B348",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.2: beneficio «beneficios indirectos»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "beneficio-4",
+    "tipo": "rango",
+    "numeral": "10.2",
+    "celdas": [
+     "XFD349"
+    ],
+    "ver": "B349",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.2: beneficio «externalidades positivas»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "beneficio-5",
+    "tipo": "rango",
+    "numeral": "10.2",
+    "celdas": [
+     "XFD350"
+    ],
+    "ver": "B350",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.2: beneficio «intangibles»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "beneficio-6",
+    "tipo": "rango",
+    "numeral": "10.2",
+    "celdas": [
+     "XFD351"
+    ],
+    "ver": "B351",
+    "max": 0,
+    "nivel": "aviso",
+    "texto": "10.2: beneficio «otros»: la marca y la descripción van juntas."
+   },
+   {
+    "id": "documento",
+    "tipo": "unaMarca",
+    "numeral": "11.2",
+    "celdas": [
+     "D365",
+     "D366",
+     "D367",
+     "D368"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "11.2: marca un solo documento técnico para la declaración de viabilidad."
+   },
+   {
+    "id": "doc-fts",
+    "tipo": "siEntonces",
+    "numeral": "11.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "ver": "D365",
+    "nivel": "error",
+    "texto": "11.2: la ficha técnica simplificada es para montos de hasta 750 UIT, y el costo de la sección 8 lo supera."
+   },
+   {
+    "id": "doc-perfil",
+    "tipo": "siEntonces",
+    "numeral": "11.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "ver": "D368",
+    "nivel": "error",
+    "texto": "11.2: corresponde un estudio de preinversión a nivel de perfil (PRED, PMP, programa, asociación público privada cofinanciada, endeudamiento externo o monto desde 407 000 UIT)."
+   },
+   {
+    "id": "doc-compleja",
+    "tipo": "siEntonces",
+    "numeral": "11.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "ver": "D367",
+    "nivel": "error",
+    "texto": "11.2: el test da complejidad alta: corresponde un perfil, no la ficha técnica de baja y mediana complejidad."
+   },
+   {
+    "id": "doc-menor",
+    "tipo": "siEntonces",
+    "numeral": "11.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 4
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "ver": "D365",
+    "nivel": "aviso",
+    "texto": "11.2: el costo no pasa de 750 UIT: corresponde la ficha técnica simplificada (Anexo N° 10)."
+   },
+   {
+    "id": "doc-simple",
+    "tipo": "siEntonces",
+    "numeral": "11.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 5
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "ver": "D367",
+    "nivel": "aviso",
+    "texto": "11.2: el test da complejidad baja o mediana: basta la ficha técnica de baja y mediana complejidad (Anexo N° 10)."
+   },
+   {
+    "id": "elaboracion",
+    "tipo": "unaMarca",
+    "numeral": "11.4",
+    "celdas": [
+     "D379",
+     "D380",
+     "D381"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "11.4: marca una sola forma de elaborar el estudio o ficha técnica."
+   },
+   {
+    "id": "modalidad",
+    "tipo": "unaMarca",
+    "numeral": "12",
+    "celdas": [
+     "D385",
+     "D386",
+     "D387",
+     "D388",
+     "D389",
+     "D390",
+     "D391"
+    ],
+    "min": 1,
+    "max": 7,
+    "nivel": "error",
+    "texto": "12: marca la modalidad de ejecución."
+   },
+   {
+    "id": "fuente",
+    "tipo": "unaMarca",
+    "numeral": "13",
+    "celdas": [
+     "D395",
+     "D396",
+     "D397",
+     "D398",
+     "D399"
+    ],
+    "min": 1,
+    "max": 5,
+    "nivel": "error",
+    "texto": "13: marca la fuente de financiamiento."
+   },
+   {
+    "id": "financiamiento",
+    "tipo": "unaMarca",
+    "numeral": "14",
+    "celdas": [
+     "D406",
+     "D407",
+     "D408",
+     "D409",
+     "D410"
+    ],
+    "min": 1,
+    "max": 5,
+    "nivel": "error",
+    "texto": "14: marca la modalidad de financiamiento."
+   },
+   {
+    "id": "nota-conceptual",
+    "tipo": "siEntonces",
+    "numeral": "13",
+    "si": {
+     "celda": "D397",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "D397",
+     "lleno": false
+    },
+    "nivel": "aviso",
+    "texto": "13: con recursos por operaciones oficiales de crédito hay que adjuntar la nota conceptual en el Banco de Inversiones."
+   },
+   {
+    "id": "riesgo-financiero",
+    "tipo": "siEntonces",
+    "numeral": "14",
+    "si": {
+     "celda": "D408",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "B340",
+     "es": "X"
+    },
+    "nivel": "error",
+    "ver": "D408",
+    "texto": "14: el financiamiento es del sector del Gobierno Nacional: marca y describe el riesgo financiero en 10.1."
+   },
+   {
+    "id": "fechas-b",
+    "tipo": "rango",
+    "numeral": "B.1",
+    "celdas": [
+     "XFD434"
+    ],
+    "ver": "K434",
+    "max": 0,
+    "nivel": "error",
+    "texto": "B.1: la fecha de fin de la elaboración es anterior a la de inicio."
+   },
+   {
+    "id": "test-1",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E4",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E4",
+    "texto": "Test de riesgo: falta responder la pregunta 1. Hay que responder las trece."
+   },
+   {
+    "id": "test-2",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E5",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E5",
+    "texto": "Test de riesgo: falta responder la pregunta 2. Hay que responder las trece."
+   },
+   {
+    "id": "test-3",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E6",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E6",
+    "texto": "Test de riesgo: falta responder la pregunta 3. Hay que responder las trece."
+   },
+   {
+    "id": "test-4",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E7",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E7",
+    "texto": "Test de riesgo: falta responder la pregunta 4. Hay que responder las trece."
+   },
+   {
+    "id": "test-5",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E8",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E8",
+    "texto": "Test de riesgo: falta responder la pregunta 5. Hay que responder las trece."
+   },
+   {
+    "id": "test-6",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E9",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E9",
+    "texto": "Test de riesgo: falta responder la pregunta 6. Hay que responder las trece."
+   },
+   {
+    "id": "test-7",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E10",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E10",
+    "texto": "Test de riesgo: falta responder la pregunta 7. Hay que responder las trece."
+   },
+   {
+    "id": "test-8",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E11",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E11",
+    "texto": "Test de riesgo: falta responder la pregunta 8. Hay que responder las trece."
+   },
+   {
+    "id": "test-9",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E12",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E12",
+    "texto": "Test de riesgo: falta responder la pregunta 9. Hay que responder las trece."
+   },
+   {
+    "id": "test-10",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E13",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E13",
+    "texto": "Test de riesgo: falta responder la pregunta 10. Hay que responder las trece."
+   },
+   {
+    "id": "test-11",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E14",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E14",
+    "texto": "Test de riesgo: falta responder la pregunta 11. Hay que responder las trece."
+   },
+   {
+    "id": "test-12",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E15",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E15",
+    "texto": "Test de riesgo: falta responder la pregunta 12. Hay que responder las trece."
+   },
+   {
+    "id": "test-13",
+    "tipo": "siEntonces",
+    "numeral": "TEST",
+    "hoja": "TEST",
+    "si": {
+     "celda": "XFD356",
+     "hoja": "Formato 05A IDEA PI_PROG",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "E16",
+     "hoja": "TEST",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "E16",
+    "texto": "Test de riesgo: falta responder la pregunta 13. Hay que responder las trece."
+   }
+  ]
+ },
+ "profundo": {
+  "identidad": [
+   {
+    "celda": "J66",
+    "nombre": "Entidad"
+   },
+   {
+    "celda": "J67",
+    "nombre": "Unidad Formuladora"
+   },
+   {
+    "celda": "J10",
+    "nombre": "Idea de inversión"
+   }
+  ],
+  "alcance": [],
+  "consulta": "idea de inversión, Formato 05-A, brechas prioritarias, PMI, test de riesgo o incertidumbre, nivel de complejidad, documento técnico para la viabilidad, 750 UIT, 407 000 UIT, ficha técnica simplificada, convenio modelo 1 y 2, sostenibilidad"
+ }
+}

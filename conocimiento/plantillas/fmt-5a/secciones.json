@@ -1,0 +1,425 @@
+[
+ {
+  "id": "0",
+  "titulo": "Datos iniciales",
+  "padre": null,
+  "archivo": "instructivo/0.md",
+  "caracteres": 757,
+  "filaIni": 1,
+  "filaFin": 16
+ },
+ {
+  "id": "1",
+  "titulo": "Aspectos generales de la idea",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 68,
+  "filaIni": 17,
+  "filaFin": 53
+ },
+ {
+  "id": "1.A",
+  "titulo": "Aspectos a considerar antes de registrar una idea de proyecto de inversión (UF)",
+  "padre": "1",
+  "archivo": "instructivo/1.A.md",
+  "caracteres": 427,
+  "filaIni": 19,
+  "filaFin": 24
+ },
+ {
+  "id": "1.B",
+  "titulo": "Uso de la metodología BIM",
+  "padre": "1",
+  "archivo": "instructivo/1.B.md",
+  "caracteres": 201,
+  "filaIni": 25,
+  "filaFin": 33
+ },
+ {
+  "id": "1.C",
+  "titulo": "Enfoque del proyecto de inversión",
+  "padre": "1",
+  "archivo": "instructivo/1.C.md",
+  "caracteres": 546,
+  "filaIni": 34,
+  "filaFin": 39
+ },
+ {
+  "id": "1.D",
+  "titulo": "Detalle de convenio para la formulación y evaluación (modelo 1 o 2)",
+  "padre": "1",
+  "archivo": "instructivo/1.D.md",
+  "caracteres": 160,
+  "filaIni": 40,
+  "filaFin": 44
+ },
+ {
+  "id": "1.E",
+  "titulo": "Detalle de dispositivo legal que habilita la competencia",
+  "padre": "1",
+  "archivo": "instructivo/1.E.md",
+  "caracteres": 279,
+  "filaIni": 45,
+  "filaFin": 53
+ },
+ {
+  "id": "2",
+  "titulo": "Institucionalidad",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 60,
+  "filaIni": 54,
+  "filaFin": 102
+ },
+ {
+  "id": "2.1",
+  "titulo": "Oficina de Programación Multianual de Inversiones (OPMI)",
+  "padre": "2",
+  "archivo": "instructivo/2.1.md",
+  "caracteres": 145,
+  "filaIni": 56,
+  "filaFin": 62
+ },
+ {
+  "id": "2.2",
+  "titulo": "Unidad Formuladora (UF)",
+  "padre": "2",
+  "archivo": "instructivo/2.2.md",
+  "caracteres": 102,
+  "filaIni": 63,
+  "filaFin": 76
+ },
+ {
+  "id": "2.2.1",
+  "titulo": "Unidad Formuladora secundaria (UF)",
+  "padre": "2.2",
+  "archivo": "instructivo/2.2.1.md",
+  "caracteres": 43,
+  "filaIni": 69,
+  "filaFin": 76
+ },
+ {
+  "id": "2.3",
+  "titulo": "Unidad Ejecutora de Inversiones (UEI)",
+  "padre": "2",
+  "archivo": "instructivo/2.3.md",
+  "caracteres": 139,
+  "filaIni": 77,
+  "filaFin": 90
+ },
+ {
+  "id": "2.3.1",
+  "titulo": "Unidad Ejecutora de Inversiones secundaria (UEI)",
+  "padre": "2.3",
+  "archivo": "instructivo/2.3.1.md",
+  "caracteres": 81,
+  "filaIni": 83,
+  "filaFin": 90
+ },
+ {
+  "id": "2.4",
+  "titulo": "Unidad Ejecutora (UE)",
+  "padre": "2",
+  "archivo": "instructivo/2.4.md",
+  "caracteres": 85,
+  "filaIni": 91,
+  "filaFin": 102
+ },
+ {
+  "id": "2.4.1",
+  "titulo": "Unidad Ejecutora secundaria (UE)",
+  "padre": "2.4",
+  "archivo": "instructivo/2.4.1.md",
+  "caracteres": 99,
+  "filaIni": 95,
+  "filaFin": 102
+ },
+ {
+  "id": "3",
+  "titulo": "Responsabilidad funcional de la inversión",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 382,
+  "filaIni": 103,
+  "filaFin": 123
+ },
+ {
+  "id": "3.9",
+  "titulo": "Responsabilidad funcional secundaria de la inversión",
+  "padre": "3",
+  "archivo": "instructivo/3.9.md",
+  "caracteres": 186,
+  "filaIni": 118,
+  "filaFin": 123
+ },
+ {
+  "id": "4",
+  "titulo": "Identificación del proyecto de inversión",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 61,
+  "filaIni": 124,
+  "filaFin": 220
+ },
+ {
+  "id": "4.1",
+  "titulo": "Naturaleza de intervención",
+  "padre": "4",
+  "archivo": "instructivo/4.1.md",
+  "caracteres": 299,
+  "filaIni": 126,
+  "filaFin": 127
+ },
+ {
+  "id": "4.2",
+  "titulo": "Área de influencia del proyecto de inversión",
+  "padre": "4",
+  "archivo": "instructivo/4.2.md",
+  "caracteres": 338,
+  "filaIni": 128,
+  "filaFin": 146
+ },
+ {
+  "id": "4.3",
+  "titulo": "Datos de la unidad productora",
+  "padre": "4",
+  "archivo": "instructivo/4.3.md",
+  "caracteres": 589,
+  "filaIni": 147,
+  "filaFin": 207
+ },
+ {
+  "id": "4.3.1",
+  "titulo": "Vinculación con el GeoInvierte",
+  "padre": "4.3",
+  "archivo": "instructivo/4.3.1.md",
+  "caracteres": 265,
+  "filaIni": 180,
+  "filaFin": 207
+ },
+ {
+  "id": "4.4",
+  "titulo": "Población afectada",
+  "padre": "4",
+  "archivo": "instructivo/4.4.md",
+  "caracteres": 212,
+  "filaIni": 208,
+  "filaFin": 220
+ },
+ {
+  "id": "5",
+  "titulo": "Alineamiento a una brecha prioritaria",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 409,
+  "filaIni": 221,
+  "filaFin": 233
+ },
+ {
+  "id": "6",
+  "titulo": "Alineamiento al planeamiento estratégico",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 499,
+  "filaIni": 234,
+  "filaFin": 242
+ },
+ {
+  "id": "7",
+  "titulo": "Justificación del proyecto o programa de inversión",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 70,
+  "filaIni": 243,
+  "filaFin": 259
+ },
+ {
+  "id": "7.1",
+  "titulo": "Hipótesis del problema",
+  "padre": "7",
+  "archivo": "instructivo/7.1.md",
+  "caracteres": 228,
+  "filaIni": 245,
+  "filaFin": 251
+ },
+ {
+  "id": "7.2",
+  "titulo": "Posibles alternativas de solución",
+  "padre": "7",
+  "archivo": "instructivo/7.2.md",
+  "caracteres": 82,
+  "filaIni": 252,
+  "filaFin": 259
+ },
+ {
+  "id": "8",
+  "titulo": "Descripción agregada del proyecto o programa de inversión",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 101,
+  "filaIni": 260,
+  "filaFin": 295
+ },
+ {
+  "id": "8.1",
+  "titulo": "Costo referencial de proyectos de inversión, PRED y PMP",
+  "padre": "8",
+  "archivo": "instructivo/8.1.md",
+  "caracteres": 429,
+  "filaIni": 262,
+  "filaFin": 286
+ },
+ {
+  "id": "8.2",
+  "titulo": "Costo referencial de programas de inversión",
+  "padre": "8",
+  "archivo": "instructivo/8.2.md",
+  "caracteres": 123,
+  "filaIni": 287,
+  "filaFin": 295
+ },
+ {
+  "id": "9",
+  "titulo": "Sostenibilidad de la intervención",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 141,
+  "filaIni": 296,
+  "filaFin": 326
+ },
+ {
+  "id": "9.1",
+  "titulo": "Operación y mantenimiento de los activos",
+  "padre": "9",
+  "archivo": "instructivo/9.1.md",
+  "caracteres": 437,
+  "filaIni": 301,
+  "filaFin": 326
+ },
+ {
+  "id": "10",
+  "titulo": "Riesgos y beneficios potenciales",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 80,
+  "filaIni": 327,
+  "filaFin": 353
+ },
+ {
+  "id": "10.1",
+  "titulo": "Riesgos que afronta el proyecto de inversión",
+  "padre": "10",
+  "archivo": "instructivo/10.1.md",
+  "caracteres": 833,
+  "filaIni": 329,
+  "filaFin": 342
+ },
+ {
+  "id": "10.2",
+  "titulo": "Beneficios sociales del proyecto de inversión",
+  "padre": "10",
+  "archivo": "instructivo/10.2.md",
+  "caracteres": 648,
+  "filaIni": 343,
+  "filaFin": 353
+ },
+ {
+  "id": "11",
+  "titulo": "Datos del documento técnico",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 82,
+  "filaIni": 354,
+  "filaFin": 382
+ },
+ {
+  "id": "11.1",
+  "titulo": "Test de riesgo o incertidumbre",
+  "padre": "11",
+  "archivo": "instructivo/11.1.md",
+  "caracteres": 165,
+  "filaIni": 356,
+  "filaFin": 362
+ },
+ {
+  "id": "11.2",
+  "titulo": "Documento técnico para la declaración de viabilidad",
+  "padre": "11",
+  "archivo": "instructivo/11.2.md",
+  "caracteres": 467,
+  "filaIni": 363,
+  "filaFin": 374
+ },
+ {
+  "id": "11.3",
+  "titulo": "Costo aproximado del estudio de preinversión o ficha técnica",
+  "padre": "11",
+  "archivo": "instructivo/11.3.md",
+  "caracteres": 99,
+  "filaIni": 375,
+  "filaFin": 376
+ },
+ {
+  "id": "11.4",
+  "titulo": "Elaboración del estudio de preinversión o ficha técnica",
+  "padre": "11",
+  "archivo": "instructivo/11.4.md",
+  "caracteres": 89,
+  "filaIni": 377,
+  "filaFin": 382
+ },
+ {
+  "id": "12",
+  "titulo": "Modalidad de ejecución",
+  "padre": null,
+  "archivo": "instructivo/12.md",
+  "caracteres": 191,
+  "filaIni": 383,
+  "filaFin": 392
+ },
+ {
+  "id": "13",
+  "titulo": "Fuente de financiamiento",
+  "padre": null,
+  "archivo": "instructivo/13.md",
+  "caracteres": 262,
+  "filaIni": 393,
+  "filaFin": 403
+ },
+ {
+  "id": "14",
+  "titulo": "Modalidad de financiamiento",
+  "padre": null,
+  "archivo": "instructivo/14.md",
+  "caracteres": 226,
+  "filaIni": 404,
+  "filaFin": 412
+ },
+ {
+  "id": "15",
+  "titulo": "Datos del registro del formato",
+  "padre": null,
+  "archivo": "instructivo/15.md",
+  "caracteres": 135,
+  "filaIni": 413,
+  "filaFin": 425
+ },
+ {
+  "id": "B",
+  "titulo": "Datos adicionales de la idea",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 128,
+  "filaIni": 426,
+  "filaFin": 443
+ },
+ {
+  "id": "B.1",
+  "titulo": "Elaboración del estudio de preinversión o ficha técnica",
+  "padre": "B",
+  "archivo": "instructivo/B.1.md",
+  "caracteres": 232,
+  "filaIni": 429,
+  "filaFin": 443
+ }
+]

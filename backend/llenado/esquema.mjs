@@ -18,6 +18,7 @@
 //   porMonto: activos que van en un registro o en otro según su monto (ver porMonto.mjs)
 //   ubigeos: códigos de ubigeo que salen del distrito, la provincia y el departamento de su fila (ver porCuadro.mjs)
 //   fechas, soloSi, porCodigo, menosSi, sinRotulo, deOtroCuadro, conCifras, enSuPeriodo, enDos, porProceso, conNombre, hastaNumero, literales: datos deducidos que no se proponen o que cambian de celda (ver porCuadro.mjs)
+//   repite:   celdas (rangos) donde el mismo nombre puede ir en varias filas aunque el documento lo escriba una vez (ver renglonRepetido)
 //   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
 //   primero:  celdas que se escriben antes que el resto porque otras celdas dependen de ellas
@@ -116,6 +117,7 @@ export class Esquema {
     this.porCodigo = op.porCodigo ?? []; // presupuestos con partidas de igual nombre: el renglón va en la de su código (porCuadro.mjs)
     this.gemelas = op.gemelas ?? []; // los cuadros de la alternativa 1 y los de la 2 (alternativas.mjs)
     this.cronogramasDe = op.cronogramasDe ?? []; // cronogramas cuyas filas se completan por el nombre de la acción (porNombre.mjs)
+    this.repite = op.repite ?? [];
     this.sinRepetir = op.sinRepetir ?? []; // cuadros donde no van las acciones de la alternativa (porNombre.mjs)
     this.deOtroCuadro = op.deOtroCuadro ?? [];
     this.conCifras = op.conCifras ?? [];

@@ -1,0 +1,649 @@
+{
+ "plantilla": "fmt-5a",
+ "caso": "Lircay: mejoramiento y ampliación de un colegio secundario (PI de hasta 750 UIT, ficha simplificada, sin test)",
+ "celdas": {
+  "K8": "X",
+  "J10": {
+   "~": "Mejoramiento y ampliación del servicio de"
+  },
+  "D35": "X",
+  "M21": "X",
+  "M22": "X",
+  "M23": "X",
+  "M24": "X",
+  "J57": "Gobierno Local",
+  "J58": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J59": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J60": {
+   "~": "Oficina de Programación Multianual de"
+  },
+  "J61": {
+   "~": "Nélida Taipe Huamaní"
+  },
+  "J64": "Gobierno Local",
+  "J65": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J66": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J67": {
+   "~": "Subgerencia de Estudios y Proyectos"
+  },
+  "J68": {
+   "~": "Rubén Ccora Paucar"
+  },
+  "J78": "Gobierno Local",
+  "J79": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J80": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J81": {
+   "~": "Gerencia de Infraestructura y Desarrollo"
+  },
+  "J82": {
+   "~": "Sonia Quispe Lizana"
+  },
+  "J92": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "J93": {
+   "~": "300985"
+  },
+  "J94": {
+   "~": "Municipalidad Provincial de Angaraes"
+  },
+  "F105": {
+   "~": "Educación"
+  },
+  "F106": {
+   "~": "Educación básica"
+  },
+  "F107": {
+   "~": "Educación secundaria"
+  },
+  "F108": {
+   "~": "Educación"
+  },
+  "F109": {
+   "~": "Servicio de educación secundaria"
+  },
+  "F110": {
+   "~": "Educación secundaria"
+  },
+  "R126": "X",
+  "E131": "Huancavelica",
+  "H131": "Angaraes",
+  "N131": "Lircay",
+  "W131": "Ocopa",
+  "AC131": {
+   "~": "-12.9468"
+  },
+  "E132": "Huancavelica",
+  "H132": "Angaraes",
+  "N132": "Lircay",
+  "W132": "Pampas del Carmen",
+  "AC132": {
+   "~": "-12.9602"
+  },
+  "B151": {
+   "~": "1482075"
+  },
+  "F151": {
+   "~": "I.E. Micaela Bastidas de Ocopa"
+  },
+  "S151": "NO LINEAL",
+  "W151": "Huancavelica",
+  "AD151": "Angaraes",
+  "AL151": "Lircay",
+  "AM151": "Ocopa",
+  "AO151": {
+   "~": "-12.9471"
+  },
+  "B202": [
+   {
+    "~": "I.E. Micaela Bastidas"
+   },
+   {
+    "~": "I.E. Micaela Bastidas de Ocopa"
+   }
+  ],
+  "F202": {
+   "~": "lluvias intensas"
+  },
+  "B212": {
+   "~": "Estudiantes de 12"
+  },
+  "G212": "Alumnos",
+  "H212": 186,
+  "J212": 2026,
+  "K212": "Huancavelica",
+  "P212": "Angaraes",
+  "V212": "Lircay",
+  "AA212": "Ocopa",
+  "B216": {
+   "~": "Familias de los"
+  },
+  "G216": "Personas",
+  "H216": 742,
+  "J216": 2026,
+  "K216": "Huancavelica",
+  "P216": "Angaraes",
+  "V216": "Lircay",
+  "AA216": "Ocopa",
+  "B224": {
+   "~": "Servicio de educación secundaria"
+  },
+  "F224": {
+   "~": "Porcentaje de locales educativos con el"
+  },
+  "O224": "CALIDAD",
+  "R224": [
+   {
+    "~": "94.61"
+   },
+   "94.61"
+  ],
+  "V224": {
+   "~": "Locales educativos"
+  },
+  "AA224": 1,
+  "B238": "Eje 3: Fortalecer el desarrollo integral de las personas y sus oportunidades a lo largo del curso de vida.",
+  "G238": {
+   "~": "L3.2"
+  },
+  "R238": {
+   "~": "OEI.03"
+  },
+  "AA238": {
+   "~": "AEI.03.02"
+  },
+  "B248": {
+   "~": "Los estudiantes de secundaria de"
+  },
+  "F248": {
+   "~": "El local tiene cuatro aulas"
+  },
+  "B255": {
+   "~": "Demoler las aulas de adobe"
+  },
+  "B256": {
+   "~": "Reubicar el colegio en un"
+  },
+  "B333": "X",
+  "G333": {
+   "~": "Las lluvias de enero a"
+  },
+  "B338": "X",
+  "G338": {
+   "~": "Algunos padres se oponen a"
+  },
+  "B346": "X",
+  "G346": {
+   "~": "Las familias ahorran el pasaje"
+  },
+  "B347": "X",
+  "G347": {
+   "~": "Aumenta el número de estudiantes"
+  },
+  "J265": 2684500,
+  "J266": 214300,
+  "J267": 168900,
+  "J270": 42000,
+  "J276": 96000,
+  "J277": 118500,
+  "J278": 142700,
+  "J279": 24600,
+  "O298": "X",
+  "E304": {
+   "~": "447"
+  },
+  "H304": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "R304": {
+   "~": "Angaraes"
+  },
+  "E314": {
+   "~": "302"
+  },
+  "J314": {
+   "~": "Educación Angaraes"
+  },
+  "D365": "X",
+  "D379": "X",
+  "D386": "X",
+  "D399": "X",
+  "D406": "X",
+  "H375": 28500
+ },
+ "conflictos": {},
+ "vacias": [
+  "B71",
+  "E71",
+  "G71",
+  "N71",
+  "AA71",
+  "B72",
+  "E72",
+  "G72",
+  "N72",
+  "AA72",
+  "B85",
+  "E85",
+  "G85",
+  "N85",
+  "AA85",
+  "B86",
+  "E86",
+  "G86",
+  "N86",
+  "AA86",
+  "B97",
+  "J97",
+  "Q97",
+  "B98",
+  "J98",
+  "Q98",
+  "E133",
+  "H133",
+  "N133",
+  "W133",
+  "AC133",
+  "E134",
+  "H134",
+  "N134",
+  "W134",
+  "AC134",
+  "B152",
+  "F152",
+  "S152",
+  "W152",
+  "AD152",
+  "AL152",
+  "AM152",
+  "AO152",
+  "B153",
+  "F153",
+  "S153",
+  "W153",
+  "AD153",
+  "AL153",
+  "AM153",
+  "AO153",
+  "B184",
+  "F184",
+  "B185",
+  "F185",
+  "B193",
+  "F193",
+  "B194",
+  "F194",
+  "B203",
+  "F203",
+  "B204",
+  "F204",
+  "B213",
+  "G213",
+  "H213",
+  "J213",
+  "K213",
+  "P213",
+  "V213",
+  "AA213",
+  "B214",
+  "G214",
+  "H214",
+  "J214",
+  "K214",
+  "P214",
+  "V214",
+  "AA214",
+  "B217",
+  "G217",
+  "H217",
+  "J217",
+  "K217",
+  "P217",
+  "V217",
+  "AA217",
+  "B218",
+  "G218",
+  "H218",
+  "J218",
+  "K218",
+  "P218",
+  "V218",
+  "AA218",
+  "B225",
+  "F225",
+  "O225",
+  "R225",
+  "V225",
+  "AA225",
+  "B226",
+  "F226",
+  "O226",
+  "R226",
+  "V226",
+  "AA226",
+  "B249",
+  "F249",
+  "B250",
+  "F250",
+  "B257",
+  "B258",
+  "S8",
+  "J12",
+  "W21",
+  "AF21",
+  "O22",
+  "O23",
+  "O24",
+  "D27",
+  "D30",
+  "F30",
+  "H30",
+  "J35",
+  "R35",
+  "D37",
+  "D42",
+  "H42",
+  "M42",
+  "R47",
+  "AB47",
+  "AK47",
+  "C48",
+  "F48",
+  "K48",
+  "P49",
+  "P51",
+  "B73",
+  "E73",
+  "G73",
+  "N73",
+  "AA73",
+  "B87",
+  "E87",
+  "G87",
+  "N87",
+  "AA87",
+  "B99",
+  "J99",
+  "Q99",
+  "F112",
+  "F113",
+  "F114",
+  "F115",
+  "B120",
+  "F120",
+  "M120",
+  "X120",
+  "AD120",
+  "AM120",
+  "B121",
+  "F121",
+  "M121",
+  "X121",
+  "AD121",
+  "AM121",
+  "B122",
+  "F122",
+  "M122",
+  "X122",
+  "AD122",
+  "AM122",
+  "H126",
+  "K126",
+  "V126",
+  "AA126",
+  "E135",
+  "H135",
+  "N135",
+  "W135",
+  "AC135",
+  "E136",
+  "H136",
+  "N136",
+  "W136",
+  "AC136",
+  "E141",
+  "J141",
+  "B154",
+  "F154",
+  "S154",
+  "W154",
+  "AD154",
+  "AL154",
+  "AM154",
+  "AO154",
+  "B155",
+  "F155",
+  "S155",
+  "W155",
+  "AD155",
+  "AL155",
+  "AM155",
+  "AO155",
+  "B156",
+  "F156",
+  "S156",
+  "W156",
+  "AD156",
+  "AL156",
+  "AM156",
+  "AO156",
+  "B157",
+  "F157",
+  "S157",
+  "W157",
+  "AD157",
+  "AL157",
+  "AM157",
+  "AO157",
+  "B158",
+  "F158",
+  "S158",
+  "W158",
+  "AD158",
+  "AL158",
+  "AM158",
+  "AO158",
+  "B159",
+  "F159",
+  "S159",
+  "W159",
+  "AD159",
+  "AL159",
+  "AM159",
+  "AO159",
+  "B160",
+  "F160",
+  "S160",
+  "W160",
+  "AD160",
+  "AL160",
+  "AM160",
+  "AO160",
+  "B161",
+  "F161",
+  "S161",
+  "W161",
+  "AD161",
+  "AL161",
+  "AM161",
+  "AO161",
+  "B162",
+  "F162",
+  "S162",
+  "W162",
+  "AD162",
+  "AL162",
+  "AM162",
+  "AO162",
+  "B173",
+  "S173",
+  "W173",
+  "AC173",
+  "B174",
+  "S174",
+  "W174",
+  "AC174",
+  "B186",
+  "F186",
+  "B187",
+  "F187",
+  "B195",
+  "F195",
+  "B196",
+  "F196",
+  "B205",
+  "F205",
+  "B215",
+  "G215",
+  "H215",
+  "J215",
+  "K215",
+  "P215",
+  "V215",
+  "AA215",
+  "B227",
+  "F227",
+  "O227",
+  "R227",
+  "V227",
+  "AA227",
+  "B228",
+  "F228",
+  "O228",
+  "R228",
+  "V228",
+  "AA228",
+  "B229",
+  "F229",
+  "O229",
+  "R229",
+  "V229",
+  "AA229",
+  "B239",
+  "G239",
+  "R239",
+  "AA239",
+  "B240",
+  "G240",
+  "R240",
+  "AA240",
+  "J268",
+  "J269",
+  "J271",
+  "J290",
+  "J291",
+  "J292",
+  "J293",
+  "M298",
+  "B307",
+  "F307",
+  "L307",
+  "B308",
+  "F308",
+  "L308",
+  "B309",
+  "F309",
+  "L309",
+  "B317",
+  "F317",
+  "B318",
+  "F318",
+  "B319",
+  "F319",
+  "E323",
+  "B332",
+  "G332",
+  "B334",
+  "G334",
+  "B335",
+  "G335",
+  "B336",
+  "G336",
+  "B337",
+  "G337",
+  "B339",
+  "G339",
+  "B340",
+  "G340",
+  "B341",
+  "G341",
+  "B348",
+  "G348",
+  "B349",
+  "G349",
+  "B350",
+  "G350",
+  "B351",
+  "G351",
+  "D366",
+  "D367",
+  "D368",
+  "D380",
+  "D381",
+  "D385",
+  "D387",
+  "D388",
+  "D389",
+  "D390",
+  "D391",
+  "D395",
+  "D396",
+  "D397",
+  "D398",
+  "D407",
+  "D408",
+  "D409",
+  "D410",
+  "H431",
+  "H434",
+  "K434",
+  "TEST!E4",
+  "TEST!E5",
+  "TEST!E6",
+  "TEST!E7",
+  "TEST!E8",
+  "TEST!E9",
+  "TEST!E10",
+  "TEST!E11",
+  "TEST!E12",
+  "TEST!E13",
+  "TEST!E14",
+  "TEST!E15",
+  "TEST!E16"
+ ],
+ "prohibidos": {
+  "H375": [
+   118500
+  ],
+  "J66": [
+   "Gobierno Regional de Huancavelica"
+  ],
+  "W21": [
+   "X"
+  ]
+ },
+ "controles": {
+  "costo-total": 3491500
+ },
+ "final": {
+  "J272": 3109700,
+  "J280": 381800,
+  "J282": 3491500
+ },
+ "hojas": {
+  "(principal)": "Formato 05A IDEA PI_PROG",
+  "TEST": "TEST"
+ }
+}

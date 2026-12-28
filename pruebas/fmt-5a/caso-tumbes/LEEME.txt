@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Tumbes: red de establecimientos de salud (PRED, endeudamiento externo, BIM, varias unidades ejecutoras, perfil)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_tumbes.py.
+
+Qué prueba: PRED con la gobernanza como primera unidad productora (sin código), responsabilidad funcional secundaria, UEI y UE secundarias, BIM en dos fases, dos alineamientos, endeudamiento externo y financiamiento del sector (riesgo financiero).
+Sin dato: código de idea, convenio, dispositivo, GeoInvierte. El test no corresponde: va a perfil.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-tumbes

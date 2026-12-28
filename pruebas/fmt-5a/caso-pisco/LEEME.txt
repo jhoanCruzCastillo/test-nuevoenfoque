@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Pisco (control): muelle pesquero y embarcadero turístico (PMP, dispositivo legal, UF secundaria)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_pisco.py.
+
+Caso de control. Qué prueba: PMP con su tipología, dispositivo legal que habilita la competencia, UF secundaria, dos responsabilidades funcionales, dos UP sin código (creación), ANP, dos hipótesis y tres alternativas.
+Sin dato: código de idea, convenio. El test no corresponde: va a perfil.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-pisco

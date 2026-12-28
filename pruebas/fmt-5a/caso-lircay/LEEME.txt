@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-A (no es un documento oficial)
+
+Caso: Lircay: mejoramiento y ampliación de un colegio secundario (PI de hasta 750 UIT, ficha simplificada, sin test)
+Plantilla: fmt-5a. Lo genera generar_casos.py con los datos de caso_lircay.py.
+
+Qué prueba: el caso más corriente. Opera otra entidad (la municipalidad no asume la operación y mantenimiento), costo de la ficha distinto del costo del expediente, dos localizaciones y una sola unidad productora.
+Sin dato: código de idea, BIM, convenio, dispositivo, unidades secundarias, test (no corresponde: menos de 750 UIT).
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5a/caso-lircay

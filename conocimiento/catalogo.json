@@ -202,6 +202,18 @@
       ]
     },
     {
+      "id": "mef-formato-5a",
+      "titulo": "Formato N° 05-A: Registro de idea de Proyecto o Programa de Inversión",
+      "emisor": "MEF – DGPMI",
+      "norma": "Directiva N° 001-2019-EF/63.01",
+      "archivo": "fuentes/mef/Formato05A_directiva001_2019EF6301.xlsx",
+      "url": "https://www.mef.gob.pe/es/anexos-y-formatos",
+      "uso": "El formato oficial. La plataforma usa una ficha en blanco preparada a partir de él (plantillas/fmt-5a/preparar_base.py), con sus cuadros ampliados y el cálculo del test de riesgo corregido según el Anexo N° 10.",
+      "secciones": [
+        "*"
+      ]
+    },
+    {
       "id": "mef-formato-7c",
       "titulo": "Formato N° 07-C: Registro de IOARR",
       "emisor": "MEF – DGPMI",

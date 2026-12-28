@@ -218,7 +218,9 @@ export function lineaEnDosFilas(esquema, datos, texto = null) {
     const frase = ini === String(cita) && ini.trim().length >= 40 && !/[|\t]|[.:;]\s*$/.test(ini);
     if (!texto || (ini === String(cita) && !frase) || ini.trim().length < 12) return cita;
     if (!enteras.has(cita)) {
-      const en = String(texto).split(/\r?\n/).filter((l) => clave(l).startsWith(clave(ini)) && clave(l).includes(clave(fin).replace(/^[\s:.,]+/, '')));
+      let en = String(texto).split(/\r?\n/).filter((l) => clave(l).startsWith(clave(ini)) && clave(l).includes(clave(fin).replace(/^[\s:.,]+/, '')));
+      // El renglón del PDF tampoco termina la frase («…se vincula a la Política General de Gobierno y a / un objetivo estratégico del PEI.»).
+      if (marca && frase && en.length === 1 && !/[|\t]|[.:;]\s*$/.test(en[0])) en = [];
       // Dos marcas de una frase que sigue en el renglón de abajo del PDF («Se financia con recursos ordinarios y recursos / determinados.»).
       const seguido = marca && frase && !en.length ? clave(texto).split(clave(ini)) : [];
       enteras.set(cita, en.length === 1 ? en[0] : seguido.length === 2 ? `${ini}${/^.{0,200}?(?=\.(?:\s|$)|$)/.exec(seguido[1])?.[0] ?? ''}` : cita);
@@ -321,7 +323,8 @@ export function lineaEnOtroCuadro(esquema, datos) {
  * y su descripción en la fila 1 del cuadro de vías y otra vez en la fila 3. Es una copia cuando el mismo archivo
  * da el mismo texto (12 letras o más, en un campo sin lista de opciones) a la misma columna en dos filas del mismo
  * numeral y ese texto está una sola vez en el documento: se queda la primera fila. Sin texto del documento, o si
- * el texto está dos veces (la misma medida para dos impactos), no se toca nada.
+ * el texto está dos veces (la misma medida para dos impactos), no se toca nada. Tampoco en las celdas de `llenado.repite`:
+ * la misma unidad productora está en un ecosistema y en dos zonas de peligro.
  * Devuelve los índices de los datos que no se proponen.
  */
 export function renglonRepetido(esquema, datos, texto) {
@@ -338,6 +341,7 @@ export function renglonRepetido(esquema, datos, texto) {
   datos.forEach((d, i) => {
     const c = esquema.porId.get(d?.campo);
     if (!c || c.validacion?.tipo === 'lista' || !Number.isInteger(c.fila) || !Number.isInteger(c.col) || typeof d.valor !== 'string') return;
+    if (esquema.repite?.length && esquema.repite.some((r) => enRango(r, c.fila, c.col))) return;
     const v = pl(d.valor);
     if (v.replace(/[^a-zñ]/g, '').length < 12) return;
     // «Mismo trazo de la alternativa 1» es un dato de la 2, no el renglón de la 1 copiado.
@@ -884,11 +888,20 @@ export function mismoDato(esquema, porCampo) {
 /**
  * Celdas de una sola opción que el formato pide marcar cuando se llena otra (`llenado.marcas`): la causa directa ya
  * escrita, si el documento reconoce una de sus causas indirectas; la causa indirecta, si trae su evidencia. En el orden
- * de la plantilla: una marca puede dar pie a la siguiente.
+ * de la plantilla: una marca puede dar pie a la siguiente. Las de un cuadro que no toca (`soloSi` con `es`: en un programa,
+ * las preguntas que son solo de un proyecto) no se marcan.
  */
-export function marcasPorSustento(esquema, porCampo) {
+export function marcasPorSustento(esquema, porCampo, actuales = new Map()) {
+  const noToca = (c) =>
+    (esquema.soloSi ?? []).some(({ campos, con, es }) => {
+      if (es === undefined || !c || (c.hoja ?? esquema.hoja) !== esquema.hoja || !campos.some((t) => enRango(t, c.fila, c.col))) return false;
+      const k = esquema.porId.get(con);
+      const v = porCampo.get(con)?.[0]?.valor ?? actuales.get(k?.hoja ?? esquema.hoja)?.get(k?.celda ?? con);
+      return String(v ?? '').trim() !== '' && clave(String(v)) !== clave(es);
+    });
   for (const [id, de] of esquema.marcas ?? []) {
     const campo = esquema.porId.get(id);
+    if (noToca(campo)) continue;
     const v = campo?.validacion;
     if (v?.tipo !== 'lista' || v.valores?.length !== 1 || (porCampo.get(id) ?? []).length) continue;
     const origen = de.find((x) => (porCampo.get(x) ?? []).length);
@@ -1276,7 +1289,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   }
   avisos.push(...periodoNombrado(esquema, porCampo, actuales));
   mismoDato(esquema, porCampo);
-  marcasPorSustento(esquema, porCampo);
+  marcasPorSustento(esquema, porCampo, actuales);
 
   // Desempate: un número que también aparece en otros campos de la ficha está corroborado (ej. la población
   // afectada 325 coincide con la capacidad actual y los beneficiarios; 318 no aparece en otro lado).
