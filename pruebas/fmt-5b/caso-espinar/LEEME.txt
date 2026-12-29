@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Espinar y Canas: cercos y terrenos de comisarías (ministerio, provincias completas, obras por impuestos)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_espinar.py.
+
+Qué prueba: provincias completas (sin distrito), dos tipos de ampliación marginal distintos, dos modalidades, dos fuentes, un costo con céntimos y un documento escaneado.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-espinar

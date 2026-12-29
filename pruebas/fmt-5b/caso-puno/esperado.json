@@ -1,0 +1,191 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Puno: escuelas primarias con transferencias a municipalidades (gobierno regional, tres tipos de IOARR, dos indicadores)",
+ "celdas": {
+  "F7": [
+   "Inversiones de rehabilitación, reposición y optimización para las instituciones educativas de nivel primaria en los distritos de Acora, Juli e Ilave, departamento de Puno",
+   {
+    "~": "Inversiones de rehabilitación, reposición y optimización para las"
+   }
+  ],
+  "B74": {
+   "~": "Instituciones educativas de nivel primaria"
+  },
+  "B78": "Puno",
+  "C78": "Puno",
+  "D78": "Acora",
+  "B79": "Puno",
+  "C79": "Chucuito",
+  "D79": "Juli",
+  "B80": "Puno",
+  "C80": "El Collao",
+  "D80": "Ilave",
+  "D12": {
+   "~": "Educación"
+  },
+  "D13": {
+   "~": "Educación básica"
+  },
+  "D14": {
+   "~": "Educación primaria"
+  },
+  "D15": {
+   "~": "Educación"
+  },
+  "D49": {
+   "~": "Gobierno Regional de Puno"
+  },
+  "D50": {
+   "~": "Gobierno Regional de Puno"
+  },
+  "D51": {
+   "~": "Subgerencia de Formulación de"
+  },
+  "D52": {
+   "~": "Nélida Quispe Apaza"
+  },
+  "D57": {
+   "~": "Gobierno Regional de Puno"
+  },
+  "D58": {
+   "~": "Gobierno Regional de Puno"
+  },
+  "D59": {
+   "~": "Gerencia Regional de Infraestructura"
+  },
+  "D60": {
+   "~": "Efraín Ccama Flores"
+  },
+  "D65": {
+   "~": "Gobierno Regional de Puno"
+  },
+  "D66": {
+   "~": "Gobierno Regional de Puno"
+  },
+  "D67": {
+   "~": "Sede Central"
+  },
+  "G20": {
+   "~": "Servicio de educación primaria"
+  },
+  "H22": {
+   "~": "Porcentaje de locales educativos con el"
+  },
+  "F24": [
+   {
+    "~": "Local educativo"
+   },
+   {
+    "~": "Locales educativos"
+   }
+  ],
+  "H24": {
+   "~": "Departamental"
+  },
+  "J24": 2026,
+  "L24": 97.18,
+  "H26": 14,
+  "G29": {
+   "~": "Servicio de educación primaria"
+  },
+  "H31": {
+   "~": "Porcentaje de personas no matriculadas en"
+  },
+  "F33": {
+   "~": "Personas"
+  },
+  "H33": {
+   "~": "Departamental"
+  },
+  "J33": 2025,
+  "L33": 2.35,
+  "H35": 120,
+  "B91": "Rehabilitación",
+  "E91": 2140800,
+  "B92": "Reposición",
+  "E92": 318650,
+  "B93": "Optimización",
+  "E93": 742000,
+  "E103": "X",
+  "E107": "X",
+  "E116": "X",
+  "E117": "X",
+  "C124": "X",
+  "B133": {
+   "~": "Municipalidad Distrital de Acora"
+  },
+  "E133": {
+   "~": "Unidad Formuladora de la"
+  },
+  "B134": {
+   "~": "Municipalidad Provincial de Chucuito"
+  },
+  "E134": {
+   "~": "Oficina de Estudios y"
+  },
+  "B135": {
+   "~": "Municipalidad Provincial de El Collao"
+  },
+  "E135": {
+   "~": "Unidad de Formulación de"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "B81",
+  "C81",
+  "D81",
+  "B82",
+  "C82",
+  "D82",
+  "B94",
+  "E94",
+  "B95",
+  "E95",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E104",
+  "E105",
+  "E106",
+  "E113",
+  "E114",
+  "E115",
+  "C121",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 3201450
+ },
+ "final": {
+  "XFD90": 3201450
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

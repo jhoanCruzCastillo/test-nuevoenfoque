@@ -1,0 +1,188 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Camaná: caminos vecinales contados de corrido (prosa, ministerio que transfiere, préstamo externo). De control",
+ "celdas": {
+  "F7": [
+   "Inversiones de rehabilitación y reposición en los caminos vecinales de las provincias de Camaná y Caravelí, departamento de Arequipa",
+   {
+    "~": "Inversiones de rehabilitación y reposición en los caminos"
+   }
+  ],
+  "B74": {
+   "~": "Caminos vecinales"
+  },
+  "B78": "Arequipa",
+  "C78": "Camaná",
+  "B79": "Arequipa",
+  "C79": "Caravelí",
+  "D12": {
+   "~": "Transporte"
+  },
+  "D13": {
+   "~": "Transporte terrestre"
+  },
+  "D14": {
+   "~": "Vías vecinales"
+  },
+  "D15": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "G20": {
+   "~": "Servicio de transitabilidad vial interurbana"
+  },
+  "H22": {
+   "~": "Porcentaje de la red vial vecinal"
+  },
+  "F24": {
+   "~": "Kilómetros"
+  },
+  "H24": {
+   "~": "Nacional"
+  },
+  "J24": 2024,
+  "L24": 68.9,
+  "H26": 62.4,
+  "B91": "Rehabilitación",
+  "E91": 7215000,
+  "B92": "Reposición",
+  "E92": 1184900,
+  "D49": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "D50": {
+   "~": "Ministerio de Transportes y Comunicaciones"
+  },
+  "D51": {
+   "~": "Provías Descentralizado"
+  },
+  "D52": {
+   "~": "Edson Llerena Málaga"
+  },
+  "D57": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "D58": {
+   "~": "Ministerio de Transportes y Comunicaciones"
+  },
+  "D59": {
+   "~": "Gerencia de Obras de"
+  },
+  "D60": {
+   "~": "Zoila Portugal Benavente"
+  },
+  "D65": {
+   "~": "Transportes y Comunicaciones"
+  },
+  "D66": {
+   "~": "Ministerio de Transportes y Comunicaciones"
+  },
+  "D67": {
+   "~": "Provías Descentralizado"
+  },
+  "E104": "X",
+  "E113": "X",
+  "E115": "X",
+  "C121": "X",
+  "B133": {
+   "~": "Municipalidad Provincial de Camaná"
+  },
+  "E133": {
+   "~": "Oficina de Formulación de"
+  },
+  "B134": {
+   "~": "Municipalidad Provincial de Caravelí"
+  },
+  "E134": {
+   "~": "Unidad Formuladora"
+  }
+ },
+ "conflictos": {},
+ "vacias": [
+  "B80",
+  "C80",
+  "D80",
+  "B81",
+  "C81",
+  "D81",
+  "B93",
+  "E93",
+  "B94",
+  "E94",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "G29",
+  "H31",
+  "F33",
+  "H33",
+  "J33",
+  "L33",
+  "H35",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "D78",
+  "D79",
+  "B82",
+  "C82",
+  "D82",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B95",
+  "E95",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E103",
+  "E105",
+  "E106",
+  "E107",
+  "E114",
+  "E116",
+  "E117",
+  "C124",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {
+  "C124": [
+   "X"
+  ],
+  "H26": [
+   68.9,
+   118
+  ],
+  "E116": [
+   "X"
+  ],
+  "L24": [
+   62.4
+  ]
+ },
+ "controles": {
+  "costo-total": 8399900
+ },
+ "final": {
+  "XFD90": 8399900
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

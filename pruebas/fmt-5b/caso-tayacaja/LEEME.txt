@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Tayacaja: sistemas de riego menor con endeudamiento (10.1 SÍ, fe de erratas en el costo y en el indicador)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_tayacaja.py.
+
+Qué prueba: endeudamiento (10.1 SÍ), dos indicadores con unidad de medida distinta, cuatro distritos y una fe de erratas que corrige un costo y un indicador.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-tayacaja

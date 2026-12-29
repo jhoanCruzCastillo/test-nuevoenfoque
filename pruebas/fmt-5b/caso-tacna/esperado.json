@@ -1,0 +1,201 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Tacna: hospitales de todo un departamento (texto corrido, dos indicadores, costos en miles, datos que faltan)",
+ "celdas": {
+  "F7": [
+   "Inversiones de optimización, reposición y liberación de interferencias en los establecimientos de salud del primer nivel de atención del departamento de Tacna",
+   {
+    "~": "Inversiones de optimización, reposición y liberación de interferencias"
+   }
+  ],
+  "B74": {
+   "~": "Establecimientos de salud del primer nivel de atención"
+  },
+  "B78": "Tacna",
+  "G20": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "H22": {
+   "~": "Porcentaje de establecimientos de salud del"
+  },
+  "F24": [
+   {
+    "~": "Establecimiento de salud"
+   },
+   {
+    "~": "Establecimientos de salud"
+   }
+  ],
+  "H24": {
+   "~": "Departamento de Tacna"
+  },
+  "J24": 2025,
+  "L24": 88.6,
+  "H26": 11,
+  "G29": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "H31": {
+   "~": "Porcentaje de nuevos establecimientos de salud"
+  },
+  "F33": [
+   {
+    "~": "Establecimiento de salud"
+   },
+   {
+    "~": "Establecimientos de salud"
+   }
+  ],
+  "H33": {
+   "~": "Departamento de Tacna"
+  },
+  "J33": 2025,
+  "L33": 12.4,
+  "H35": 2,
+  "B91": "Optimización",
+  "E91": 1200000,
+  "B92": "Reposición",
+  "E92": 2350000,
+  "B93": "Ampliación marginal - Liberación de interferencias",
+  "E93": 180000,
+  "D12": {
+   "~": "Salud"
+  },
+  "D13": {
+   "~": "Salud individual"
+  },
+  "D14": {
+   "~": "Atención médica básica"
+  },
+  "D15": {
+   "~": "Salud"
+  },
+  "D49": {
+   "~": "Gobierno Regional de Tacna"
+  },
+  "D50": {
+   "~": "Gobierno Regional de Tacna"
+  },
+  "D51": {
+   "~": "Unidad Formuladora de la"
+  },
+  "D52": {
+   "~": "Gianina Copaja Vizcarra"
+  },
+  "D57": {
+   "~": "Gobierno Regional de Tacna"
+  },
+  "D58": {
+   "~": "Gobierno Regional de Tacna"
+  },
+  "D59": {
+   "~": "Gerencia de Ejecución de"
+  },
+  "D60": {
+   "~": "Óscar Mamani Chambilla"
+  },
+  "D65": {
+   "~": "Gobierno Regional de Tacna"
+  },
+  "D66": {
+   "~": "Gobierno Regional de Tacna"
+  },
+  "D67": {
+   "~": "Dirección Regional de Salud"
+  },
+  "E105": "X",
+  "E104": "X",
+  "E117": "X",
+  "E116": "X",
+  "C124": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B79",
+  "C79",
+  "D79",
+  "B80",
+  "C80",
+  "D80",
+  "B94",
+  "E94",
+  "B95",
+  "E95",
+  "B133",
+  "E133",
+  "B134",
+  "E134",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "C78",
+  "D78",
+  "B81",
+  "C81",
+  "D81",
+  "B82",
+  "C82",
+  "D82",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E103",
+  "E106",
+  "E107",
+  "E113",
+  "E114",
+  "E115",
+  "C121",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {
+  "E91": [
+   1200
+  ],
+  "E92": [
+   2350
+  ],
+  "H26": [
+   88.6,
+   74
+  ],
+  "C78": [
+   "Tacna"
+  ],
+  "L24": [
+   70
+  ]
+ },
+ "controles": {
+  "costo-total": 3730000
+ },
+ "final": {
+  "XFD90": 3730000
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

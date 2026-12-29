@@ -1,0 +1,9 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Satipo: colegios con hoja de costos por local, acta y correo (faltan responsables y el valor del indicador)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_satipo.py.
+
+Qué prueba: documentos que no son informes (acta, correo, hoja de cálculo). Trampas: costos por local con el total por tipo al pie, dos personas nombradas que no son el responsable de la UF (que falta),
+el año y el valor del indicador que no están, seis locales que eran y cuatro que son, 1 180 alumnos que no son la contribución, un distrito con dos locales.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-satipo

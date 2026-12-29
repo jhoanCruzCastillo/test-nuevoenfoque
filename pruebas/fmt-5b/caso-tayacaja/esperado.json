@@ -1,0 +1,174 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Tayacaja: sistemas de riego menor con endeudamiento (10.1 SÍ, fe de erratas en el costo y en el indicador)",
+ "celdas": {
+  "F7": [
+   "Inversiones de ampliación marginal del servicio y rehabilitación en los sistemas de riego menor en la provincia de Tayacaja, departamento de Huancavelica",
+   {
+    "~": "Inversiones de ampliación marginal del servicio y rehabilitación"
+   }
+  ],
+  "B74": {
+   "~": "Sistemas de riego menor"
+  },
+  "B78": "Huancavelica",
+  "C78": "Tayacaja",
+  "D78": "Pampas",
+  "B79": "Huancavelica",
+  "C79": "Tayacaja",
+  "D79": "Daniel Hernández",
+  "B80": "Huancavelica",
+  "C80": "Tayacaja",
+  "D80": "Acraquia",
+  "B81": "Huancavelica",
+  "C81": "Tayacaja",
+  "D81": "Ahuaycha",
+  "D12": {
+   "~": "Agropecuaria"
+  },
+  "D13": {
+   "~": "Riego"
+  },
+  "D14": {
+   "~": "Infraestructura de riego"
+  },
+  "D15": {
+   "~": "Agricultura y Riego"
+  },
+  "D49": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "D50": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "D51": {
+   "~": "Oficina Regional de Preinversión"
+  },
+  "D52": {
+   "~": "Yesenia Cárdenas Ichpas"
+  },
+  "D57": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "D58": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "D59": {
+   "~": "Gerencia Subregional de Tayacaja"
+  },
+  "D60": {
+   "~": "Marcial Riveros Laura"
+  },
+  "D65": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "D66": {
+   "~": "Gobierno Regional de Huancavelica"
+  },
+  "D67": {
+   "~": "Gerencia Subregional Tayacaja"
+  },
+  "B91": "Ampliación marginal del servicio",
+  "E91": 1875000,
+  "B92": "Rehabilitación",
+  "E92": 3640200,
+  "B93": "Ampliación marginal - Liberación de interferencias",
+  "E93": 88400,
+  "G20": {
+   "~": "Servicio de provisión de agua para riego"
+  },
+  "H22": {
+   "~": "Porcentaje de sistemas de riego en"
+  },
+  "F24": {
+   "~": "Sistema de riego"
+  },
+  "H24": {
+   "~": "Provincia de Tayacaja"
+  },
+  "J24": 2024,
+  "L24": 81.6,
+  "H26": 9,
+  "G29": {
+   "~": "Servicio de provisión de agua para riego"
+  },
+  "H31": {
+   "~": "Porcentaje de superficie agrícola sin riego"
+  },
+  "F33": {
+   "~": "Hectáreas"
+  },
+  "H33": {
+   "~": "Provincia de Tayacaja"
+  },
+  "J33": 2024,
+  "L33": 74.2,
+  "H35": 318.5,
+  "E104": "X",
+  "E115": "X",
+  "E117": "X",
+  "C121": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B82",
+  "C82",
+  "D82",
+  "B83",
+  "C83",
+  "D83",
+  "B94",
+  "E94",
+  "B95",
+  "E95",
+  "B133",
+  "E133",
+  "B134",
+  "E134",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E103",
+  "E105",
+  "E106",
+  "E107",
+  "E113",
+  "E114",
+  "E116",
+  "C124",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 5603600
+ },
+ "final": {
+  "XFD90": 5603600
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

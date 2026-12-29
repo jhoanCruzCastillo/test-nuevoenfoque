@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Tacna: hospitales de todo un departamento (texto corrido, dos indicadores, costos en miles, datos que faltan)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_tacna.py.
+
+Qué prueba: un departamento completo (sin provincia ni distrito), costos en miles de soles, la meta del indicador junto a su valor, 74 establecimientos y 11 atendidos, una propuesta anterior descartada y dos indicadores del mismo servicio.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-tacna

@@ -2033,5 +2033,29 @@ log('\nvolver a llenar y alternativa única');
   igual('si están marcados los dos, se quedan', quedan([d('PT!C54', 'X', 'manual'), d('PT!C55', 'X', 'mixto'), d('OM!H19', 15120, 'Barrenderos 15120')]).length, 3);
 }
 
+// ---------------------------------------------------------------- Formato N° 05-B: fe de erratas en prosa y marcas en plural
+{
+  const { erratasDeMas, erratasSinUbicar } = await import('../../backend/llenado/renglones.mjs');
+  const e = await esquemaListo(registro.get('fmt-5b'));
+  const ajenos = [{ campo: 'E92', valor: 3460200, cita: 'Rehabilitación 3 460 200' }, { campo: 'L24', valor: 81.6, cita: 'Porcentaje de sistemas de riego en condiciones inadecuadas | 2024 | 81.6' }, { campo: 'L33', valor: 72.4, cita: 'Porcentaje de superficie agrícola sin riego | 2024 | 72.4' }];
+  const costo = 'En el informe de costos se consignó por error S/ 3 460 200 para la rehabilitación: el costo referencial correcto\nes de S/ 3 640 200. El total corregido es de S/ 5 603 600.';
+  const valor = 'El valor del indicador «Porcentaje de superficie agrícola sin riego» es 74.2 y no 72.4.';
+  const halla = (t, a = ajenos) => erratasSinUbicar(e, t, [], a).map((x) => [x.campo, x.valor]);
+  igual('«se consignó por error X…: el correcto es de Y», partido en dos renglones', halla(costo), [['E92', 3640200]]);
+  igual('la errata que sigue también se ubica', halla(`${costo}\n${valor}`), [['E92', 3640200], ['L33', 74.2]]);
+  igual('si nadie tiene el valor errado, nada', halla(costo, ajenos.slice(1)), []);
+  const mal = [{ campo: 'H22', valor: 'Porcentaje de superficie agrícola sin riego', cita: valor }, { campo: 'L24', valor: 74.2, cita: valor }];
+  igual('ya ubicada, sobra donde la puso la IA', [...erratasDeMas(mal.slice(1), ajenos, erratasSinUbicar(e, valor, mal, ajenos))].map((x) => x.campo), ['L24']);
+  const otraFila = [{ campo: 'E91', valor: 3640200, cita: 'es de S/ 3 640 200' }];
+  const conCosto = [...ajenos, { campo: 'E91', valor: 1875000, cita: 'Ampliación marginal del servicio 1 875 000' }];
+  igual('el costo corregido no va en la fila de otro tipo', [...erratasDeMas(otraFila, conCosto, erratasSinUbicar(e, costo, otraFila, conCosto))].map((x) => x.campo), ['E91']);
+  igual('si esa fila no tiene otro valor, se queda', erratasDeMas(otraFila, ajenos, erratasSinUbicar(e, costo, otraFila, ajenos)).size, 0);
+  const frase = 'Las inversiones se ejecutarán por administración directa y con núcleos ejecutores.';
+  const marcas = ['E103', 'E107'].map((campo) => ({ campo, valor: 'X', cita: frase }));
+  igual('«núcleos ejecutores» nombra «Núcleo Ejecutor»: las dos marcas', lineaEnDosFilas(e, marcas, frase).size, 0);
+  const una = 'Las inversiones se ejecutarán solo por administración directa de la entidad.';
+  igual('si la frase nombra una sola, solo esa', [...lineaEnDosFilas(e, marcas.map((x) => ({ ...x, cita: una })), una)], [1]);
+}
+
 log(`\n${ok}/${ok + mal}`);
 if (mal) process.exitCode = 1;

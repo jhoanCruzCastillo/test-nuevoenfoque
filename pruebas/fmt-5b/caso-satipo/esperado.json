@@ -1,0 +1,185 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Satipo: colegios con hoja de costos por local, acta y correo (faltan responsables y el valor del indicador)",
+ "celdas": {
+  "F7": [
+   "Inversiones de reposición, ampliación marginal y rehabilitación en las instituciones educativas de nivel secundaria de los distritos de Mazamari, Pangoa y Río Negro, provincia de Satipo, departamento de Junín",
+   {
+    "~": "Inversiones de reposición, ampliación marginal y rehabilitación en"
+   }
+  ],
+  "B74": {
+   "~": "Instituciones educativas de nivel secundaria"
+  },
+  "B78": "Junín",
+  "C78": "Satipo",
+  "D78": "Mazamari",
+  "B79": "Junín",
+  "C79": "Satipo",
+  "D79": "Pangoa",
+  "B80": "Junín",
+  "C80": "Satipo",
+  "D80": "Río Negro",
+  "D12": {
+   "~": "Educación"
+  },
+  "D13": {
+   "~": "Educación básica"
+  },
+  "D14": {
+   "~": "Educación secundaria"
+  },
+  "D15": {
+   "~": "Educación"
+  },
+  "B91": "Reposición",
+  "E91": 214600,
+  "B92": "Ampliación marginal de la edificación u obra civil",
+  "E92": 508900,
+  "B93": "Rehabilitación",
+  "E93": 1322750,
+  "G20": {
+   "~": "Servicio de educación secundaria"
+  },
+  "H22": {
+   "~": "Porcentaje de locales educativos con el"
+  },
+  "F24": [
+   {
+    "~": "Local educativo"
+   },
+   {
+    "~": "Locales educativos"
+   }
+  ],
+  "H24": {
+   "~": "Provincial"
+  },
+  "H26": 4,
+  "D49": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "D50": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "D51": {
+   "~": "Subgerencia de Estudios y"
+  },
+  "D57": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "D58": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "D59": {
+   "~": "Subgerencia de Obras Públicas"
+  },
+  "D60": {
+   "~": "Kelly Shareva Quinchori"
+  },
+  "D65": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "D66": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "D67": {
+   "~": "Municipalidad Provincial de Satipo"
+  },
+  "E103": "X",
+  "E104": "X",
+  "E114": "X",
+  "E117": "X",
+  "C124": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B81",
+  "C81",
+  "D81",
+  "B82",
+  "C82",
+  "D82",
+  "B94",
+  "E94",
+  "B95",
+  "E95",
+  "B133",
+  "E133",
+  "B134",
+  "E134",
+  "J24",
+  "L24",
+  "G29",
+  "H31",
+  "F33",
+  "H33",
+  "J33",
+  "L33",
+  "H35",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "D52",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E105",
+  "E106",
+  "E107",
+  "E113",
+  "E115",
+  "E116",
+  "C121",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {
+  "J24": [
+   2026,
+   2027
+  ],
+  "D52": [
+   "Víctor Camavilca Rojas",
+   "Kelly Shareva Quinchori"
+  ],
+  "H26": [
+   6,
+   1180
+  ],
+  "D15": [
+   "Municipalidad Provincial de Satipo"
+  ]
+ },
+ "controles": {
+  "costo-total": 2046250
+ },
+ "final": {
+  "XFD90": 2046250
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Espinar y Canas: cercos y terrenos de comisarías (ministerio, provincias completas, obras por impuestos)",
+ "celdas": {
+  "F7": [
+   "Inversiones de ampliación marginal mediante cercos perimétricos y adquisición de terrenos para las comisarías de las provincias de Espinar y Canas, departamento de Cusco",
+   {
+    "~": "Inversiones de ampliación marginal mediante cercos perimétricos y"
+   }
+  ],
+  "B74": {
+   "~": "Comisarías"
+  },
+  "B78": "Cusco",
+  "C78": "Espinar",
+  "B79": "Cusco",
+  "C79": "Canas",
+  "B91": "Ampliación marginal de la edificación u obra civil",
+  "E91": 1258400.5,
+  "B92": "Ampliación marginal - Adquisición de terrenos",
+  "E92": 390000,
+  "D12": {
+   "~": "Orden público y seguridad"
+  },
+  "D13": {
+   "~": "Orden interno"
+  },
+  "D14": {
+   "~": "Operaciones policiales"
+  },
+  "D15": {
+   "~": "Interior"
+  },
+  "G20": {
+   "~": "Servicio policial operativo básico"
+  },
+  "H22": {
+   "~": "Porcentaje de comisarías básicas que operan"
+  },
+  "F24": {
+   "~": "Comisaría"
+  },
+  "H24": {
+   "~": "Nacional"
+  },
+  "J24": 2025,
+  "L24": 87.3,
+  "H26": 7,
+  "D49": {
+   "~": "Interior"
+  },
+  "D50": {
+   "~": "Ministerio del Interior"
+  },
+  "D51": {
+   "~": "Oficina General de Infraestructura"
+  },
+  "D52": {
+   "~": "Silvana Mamani Turpo"
+  },
+  "D57": {
+   "~": "Interior"
+  },
+  "D58": {
+   "~": "Ministerio del Interior"
+  },
+  "D59": {
+   "~": "Dirección de Ejecución de"
+  },
+  "D60": {
+   "~": "Percy Huallpa Condori"
+  },
+  "D65": {
+   "~": "Interior"
+  },
+  "D66": {
+   "~": "Ministerio del Interior"
+  },
+  "D67": {
+   "~": "Oficina General de Infraestructura"
+  },
+  "E104": "X",
+  "E106": "X",
+  "E113": "X",
+  "E117": "X",
+  "C124": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B80",
+  "C80",
+  "D80",
+  "B81",
+  "C81",
+  "D81",
+  "B93",
+  "E93",
+  "B94",
+  "E94",
+  "B133",
+  "E133",
+  "B134",
+  "E134",
+  "G29",
+  "H31",
+  "F33",
+  "H33",
+  "J33",
+  "L33",
+  "H35",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "D78",
+  "D79",
+  "B82",
+  "C82",
+  "D82",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B95",
+  "E95",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E103",
+  "E105",
+  "E107",
+  "E114",
+  "E115",
+  "E116",
+  "C121",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {},
+ "controles": {
+  "costo-total": 1648400.5
+ },
+ "final": {
+  "XFD90": 1648400.5
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

@@ -36,7 +36,8 @@
 //   controles: totales que el formato calcula con fórmulas y que los documentos también declaran
 //             ([{ "id", "hoja", "celda", "nombre", "bloque" }]). La IA lee el total que dice cada documento
 //             (sin escribirlo) y la propuesta lo compara con lo que suma la ficha: así se ve un costo que
-//             no se ubicó o un dato mal leído (ver propuesta.mjs, cuadres)
+//             no se ubicó o un dato mal leído (ver propuesta.mjs, cuadres). Si el total está en una celda
+//             auxiliar, "ver" es la celda de la ficha a la que lleva el aviso
 //   cronograma: fechas que se calculan en código a partir del cronograma (ver cronograma.mjs); la IA
 //             no ve esas celdas, sino 4 datos "virtuales" (inicio y meses de cada fase)
 

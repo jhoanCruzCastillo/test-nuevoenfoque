@@ -1,0 +1,193 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Huaral: centros de salud contados de corrido (prosa, costos por establecimiento y por tipo, datos que despistan)",
+ "celdas": {
+  "F7": [
+   "Inversiones de optimización y ampliación marginal de la edificación en los centros de salud de la provincia de Huaral, departamento de Lima",
+   {
+    "~": "Inversiones de optimización y ampliación marginal de la"
+   }
+  ],
+  "B74": {
+   "~": "Centros de salud"
+  },
+  "B78": "Lima",
+  "C78": "Huaral",
+  "D78": "Chancay",
+  "B79": "Lima",
+  "C79": "Huaral",
+  "D79": "Aucallama",
+  "D12": {
+   "~": "Salud"
+  },
+  "D13": {
+   "~": "Salud individual"
+  },
+  "D14": {
+   "~": "Atención médica básica"
+  },
+  "D15": {
+   "~": "Salud"
+  },
+  "G20": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "H22": {
+   "~": "Porcentaje de establecimientos de salud del"
+  },
+  "F24": [
+   {
+    "~": "Establecimiento de salud"
+   },
+   {
+    "~": "Establecimientos de salud"
+   }
+  ],
+  "H24": {
+   "~": "Departamento de Lima"
+  },
+  "J24": 2025,
+  "L24": 93.7,
+  "H26": 3,
+  "D49": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "D50": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "D51": {
+   "~": "Oficina de Proyectos de"
+  },
+  "D52": {
+   "~": "Fiorella Changa Ríos"
+  },
+  "D57": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "D58": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "D59": {
+   "~": "Gerencia Regional de Infraestructura"
+  },
+  "D60": {
+   "~": "Abelardo Navarro Pichilingue"
+  },
+  "D65": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "D66": {
+   "~": "Gobierno Regional de Lima"
+  },
+  "D67": {
+   "~": "Dirección de Red de"
+  },
+  "B91": "Optimización",
+  "E91": 913700,
+  "B92": "Ampliación marginal de la edificación u obra civil",
+  "E92": 426300,
+  "E103": "X",
+  "E113": "X",
+  "C124": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B80",
+  "C80",
+  "D80",
+  "B81",
+  "C81",
+  "D81",
+  "B93",
+  "E93",
+  "B94",
+  "E94",
+  "B133",
+  "E133",
+  "B134",
+  "E134",
+  "G29",
+  "H31",
+  "F33",
+  "H33",
+  "J33",
+  "L33",
+  "H35",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "B82",
+  "C82",
+  "D82",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B95",
+  "E95",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E104",
+  "E105",
+  "E106",
+  "E107",
+  "E114",
+  "E115",
+  "E116",
+  "E117",
+  "C121",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {
+  "J24": [
+   2027,
+   2026
+  ],
+  "H26": [
+   93.7,
+   48
+  ],
+  "E91": [
+   1340000,
+   512400
+  ],
+  "C121": [
+   "X"
+  ],
+  "E104": [
+   "X"
+  ],
+  "B74": [
+   "Centro de Salud Chancay"
+  ]
+ },
+ "controles": {
+  "costo-total": 1340000
+ },
+ "final": {
+  "XFD90": 1340000
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

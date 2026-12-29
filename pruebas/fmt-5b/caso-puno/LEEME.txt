@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Puno: escuelas primarias con transferencias a municipalidades (gobierno regional, tres tipos de IOARR, dos indicadores)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_puno.py.
+
+Qué prueba: transferencias a municipalidades (10.2 con tres Unidades Formuladoras), dos indicadores del mismo servicio, tres tipos de IOARR y tres provincias.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-puno

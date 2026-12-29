@@ -1258,3 +1258,25 @@ Llenado desde el editor en moyobamba, tumbes y huarmey: todo lo propuesto quedó
 - «No.» vale por «No» cuando la lista del formato no lleva el punto (y al revés).
 **Falta**: probar con OpenAI.
 En la plataforma: migración `2026-12-28-000129` (código `5A-D1`, nace archivada); todavía no se aplicó en ninguna base.
+
+## Plantilla nueva: Formato N° 05-B, registro agregado de ideas de IOARR, `fmt-5b` (2026-12-28)
+Una sola hoja: 102 campos, 12 numerales, 76 reglas de revisión. Usa los scripts del 05-A (`fmt-5a/preparar_base.py` admite ahora filas ocultas,
+aumento, papel y anchos propios; la ficha del 05-A sale idéntica). El Excel lo descargó la persona de la página del MEF (`conocimiento/fuentes/mef/`).
+**Cambia respecto del Excel oficial** (detalle en `preparar_base.py`): tres servicios con su indicador, ocho localizaciones y ocho tipos de IOARR; lista de
+tipos (los del Formato 07-C); un cuadro de seis Unidades Formuladoras en 10.2, que el formato pide y no trae; la nota del numeral 1 remite al 7 y al 8 (decía 6
+y 7); se quitaron dos «699» invisibles. El formato no tiene total del costo: se calcula en una celda auxiliar, solo para compararlo con los documentos.
+Orden para regenerar: `preparar_base.py --collabora http://localhost:9980` y `generar.py`.
+**Comprobaciones sin IA** (`pruebas/fmt-5b/`): `generar_casos.py`, `verificar_casos.py` y `probar_formulas.py` (29 pruebas; admite partes: `1/3`).
+Ocho casos: belen (el más corriente), espinar (ministerio, provincias completas), puno (transferencias a municipalidades), tayacaja (endeudamiento y fe de
+erratas), huaral, satipo, tacna y camana (en prosa, con datos engañosos o que
+faltan: memo, acta, hoja de cálculo por local, correo, presentación, resolución; camana es de control: no se usa para afinar).
+**Motor**: `llenado.controles` admite `ver`, la celda a la que lleva el aviso cuando el total está en una celda auxiliar.
+La fe de erratas en prosa («se consignó por error X…: el correcto es de Y», también partida en dos renglones de un PDF) se ubica en el dato que corrige, y la
+corrección que la IA puso en otra fila ya no se propone allí (`renglones.mjs`). En una frase con dos casillas, el plural también nombra la suya («núcleos ejecutores»).
+Comparadas 260 fichas guardadas de las otras plantillas: los valores propuestos no cambian.
+**Afinado con Claude** (Haiku 5.5, 2026-12-28; US$ 0,30 de 5). Primera lectura: 212 de 216 celdas (cinco casos); satipo y tacna, 80 de 85. Con las notas y el motor
+de ahora, en dos lecturas completas: los siete casos, 300 de 300 en las dos (la primera dio 297: una se arregló en el motor y dos
+eran la unidad de medida en plural, como la dice el documento, que el caso ahora acepta); camana, 38 y
+39 de 40 (la entidad y la gerencia de Provías; el nombre genérico de las unidades, que desde entonces avisa la revisión). Llenadas desde el editor: tayacaja 53 de 53 y camana 39 de 39.
+**Falta**: probarlo con OpenAI.
+En la plataforma: migración `2026-12-28-000130` (código `5B-D1`, nace archivada); todavía no se aplicó en ninguna base.

@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Belén: reposición de equipos en puestos de salud (una municipalidad, un tipo de IOARR, un distrito)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_belen.py.
+
+Qué prueba: el caso más corriente. El Sector del clasificador (Salud) no es el de la municipalidad. Sin transferencias: 10.2 vacío.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-belen

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "1",
+  "titulo": "Nombre de la idea de IOARR",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 1474,
+  "filaIni": 7,
+  "filaFin": 9
+ },
+ {
+  "id": "2",
+  "titulo": "Responsabilidad funcional de la inversión",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 378,
+  "filaIni": 10,
+  "filaFin": 17
+ },
+ {
+  "id": "3",
+  "titulo": "Alineamiento a una brecha prioritaria",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 905,
+  "filaIni": 18,
+  "filaFin": 46
+ },
+ {
+  "id": "4",
+  "titulo": "Unidad Formuladora",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 257,
+  "filaIni": 47,
+  "filaFin": 54
+ },
+ {
+  "id": "5",
+  "titulo": "Unidad Ejecutora de Inversiones",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 155,
+  "filaIni": 55,
+  "filaFin": 62
+ },
+ {
+  "id": "6",
+  "titulo": "Unidad Ejecutora Presupuestal",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 104,
+  "filaIni": 63,
+  "filaFin": 69
+ },
+ {
+  "id": "7",
+  "titulo": "Datos de la inversión",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 447,
+  "filaIni": 70,
+  "filaFin": 87
+ },
+ {
+  "id": "8",
+  "titulo": "Descripción agregada de las IOARR",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 1238,
+  "filaIni": 88,
+  "filaFin": 99
+ },
+ {
+  "id": "9",
+  "titulo": "Modalidad de ejecución tentativa",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 248,
+  "filaIni": 100,
+  "filaFin": 109
+ },
+ {
+  "id": "10",
+  "titulo": "Fuente de financiamiento",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 277,
+  "filaIni": 110,
+  "filaFin": 138
+ },
+ {
+  "id": "10.1",
+  "titulo": "Financiamiento con operaciones oficiales de crédito",
+  "padre": "10",
+  "archivo": "instructivo/10.1.md",
+  "caracteres": 231,
+  "filaIni": 119,
+  "filaFin": 125
+ },
+ {
+  "id": "10.2",
+  "titulo": "Financiamiento mediante transferencias a otros niveles de gobierno",
+  "padre": "10",
+  "archivo": "instructivo/10.2.md",
+  "caracteres": 363,
+  "filaIni": 126,
+  "filaFin": 138
+ }
+]

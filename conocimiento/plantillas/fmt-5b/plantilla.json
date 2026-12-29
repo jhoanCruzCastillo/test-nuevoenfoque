@@ -1,0 +1,1377 @@
+{
+ "id": "fmt-5b",
+ "nombre": "Formato N° 05-B: Registro agregado de ideas de IOARR",
+ "nombreCorto": "Formato 5B (ideas de IOARR)",
+ "sector": "Formatos Generales",
+ "emisor": "MEF – DGPMI",
+ "marco": "Directiva N° 001-2019-EF/63.01 (R.D. N° 001-2019-EF/63.01 y modificatorias)",
+ "descripcion": "Registro agregado y simplificado de las ideas de inversiones de optimización, de ampliación marginal, de reposición y de rehabilitación de un grupo de unidades productoras, antes de la programación en el PMI y del registro de cada una en el Formato N° 07-C.",
+ "hojaPrincipal": "F08 IDEA IOARR",
+ "base": "base.xlsx",
+ "reconocer": {
+  "hojas": [
+   "F08 IDEA IOARR"
+  ]
+ },
+ "datos": {
+  "campos": "campos.json",
+  "secciones": "secciones.json",
+  "anexos": "anexos.json"
+ },
+ "documentos": [
+  "mef-formato-5b",
+  "mef-lineamientos-ioarr",
+  "mef-directiva-001-2019",
+  "anexo02-clasificador",
+  "reglamento-2026",
+  "reglamento-2026-presentacion"
+ ],
+ "asistente": {
+  "dominio": "el Formato N° 05-B, Registro agregado de ideas de IOARR del MEF, para registrar en el Banco de Inversiones las ideas de inversiones de optimización, de ampliación marginal, de reposición y de rehabilitación en el marco de Invierte.pe (Perú)",
+  "reglas": [
+   "Cita de dónde sale cada indicación (por ejemplo: \"Formato 05-B, 8\", \"Lineamientos IOARR del MEF, 3.2\" o \"Directiva N° 001-2019-EF/63.01, art. 15\").",
+   "Es un registro agregado: un solo formato para un grupo de unidades productoras en funcionamiento de una misma tipología. No pidas el detalle de cada activo: va después en el Formato N° 07-C, uno por cada IOARR.",
+   "El nombre tiene tres partes, en este orden: tipo de IOARR, nombre genérico de las unidades productoras (y tipo de activo, si corresponde) y ámbito geográfico (Lineamientos, 3.2). Sirve para proponer o corregir un nombre.",
+   "Todas las IOARR pueden contribuir a un indicador de brecha de calidad; a uno de cobertura, solo la optimización y la ampliación marginal del servicio (Lineamientos, tabla 3.2).",
+   "No son IOARR el mantenimiento, el gasto permanente ni el fraccionamiento de un proyecto, y no se registra una IOARR en un activo que ya tuvo otra en los tres años anteriores, salvo en una declaración de emergencia (Reglamento, D.S. N° 140-2026-EF, art. 19). Si hay que ampliar la capacidad, corresponde un proyecto y su idea va en el Formato N° 05-A.",
+   "La Directiva N° 001-2019-EF/63.01 sigue aplicándose hasta que la DGPMI apruebe la que la reemplace; el Reglamento del Decreto Legislativo 1252 vigente es el D.S. N° 140-2026-EF (antes, el D.S. N° 284-2018-EF, que todavía cita el formato). Los Lineamientos IOARR del MEF son de junio de 2020. Avísalo cuando sea pertinente.",
+   "La ficha de la plataforma corrige la nota del numeral 1 (el oficial remite a los numerales 6 y 7; los datos están en el 7 y el 8) y agrega en 10.2 un cuadro para las Unidades Formuladoras, que el formato pide y no trae. El formato no tiene un total del costo.",
+   "Los cuadros vienen ya ampliados: 3 servicios con su indicador de brecha, 8 localizaciones, 8 tipos de IOARR y 6 Unidades Formuladoras. Si hacen falta más, sugiere agrupar (por ejemplo, la provincia en vez de cada distrito).",
+   "El código de idea lo genera el Banco de Inversiones al registrar el formato: la plataforma no lo escribe."
+  ]
+ },
+ "llenado": {
+  "primero": [
+   "F7",
+   "B74",
+   "B91",
+   "B92",
+   "B93",
+   "B94",
+   "B95",
+   "B96",
+   "B97",
+   "B98"
+  ],
+  "bloques": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "10.2"
+  ],
+  "pistas": {
+   "1": "nombre de la idea de IOARR, inversiones de reposición, rehabilitación, optimización, ampliación marginal",
+   "2": "función, división funcional, grupo funcional, sector responsable",
+   "3": "servicio público con brecha, indicador de brecha, unidad de medida, espacio geográfico, año, valor, contribución al cierre de brecha",
+   "4": "unidad formuladora UF y su responsable",
+   "5": "unidad ejecutora de inversiones UEI y su responsable",
+   "6": "unidad ejecutora presupuestal",
+   "7": "unidades productoras, localización: departamento, provincia, distrito",
+   "8": "tipo de IOARR y costo referencial",
+   "9": "modalidad de ejecución: administración directa, contrata, asociación público privada, obras por impuestos, núcleo ejecutor",
+   "10": "fuente de financiamiento",
+   "10.1": "recursos por operaciones oficiales de crédito, endeudamiento",
+   "10.2": "transferencias a otros niveles de gobierno, unidades formuladoras que registrarán el Formato 07-C"
+  },
+  "notas": {
+   "F7": "El nombre completo de la idea agregada, tal como está en el documento. No es el nombre de una sola unidad productora ni el de una IOARR individual.",
+   "B74": "El nombre genérico del grupo («Puestos de salud», «Comisarías»), sin la lista de unidades ni su cantidad. No es el nombre de una unidad ni el del servicio.",
+   "D15": "El Sector que tiene a cargo el servicio según el clasificador funcional, aunque registre una municipalidad o un gobierno regional.",
+   "J24": "El año al que corresponde el valor del indicador. No es el año de la inversión ni del PMI.",
+   "J33": "El año al que corresponde el valor del indicador. No es el año de la inversión ni del PMI.",
+   "J42": "El año al que corresponde el valor del indicador. No es el año de la inversión ni del PMI.",
+   "G20": "El nombre completo del servicio, con «Servicio de…» delante: si el documento dice «el servicio es el de educación secundaria», es «Servicio de educación secundaria».",
+   "G29": "El nombre completo del servicio, con «Servicio de…» delante: si el documento dice «el servicio es el de educación secundaria», es «Servicio de educación secundaria».",
+   "G38": "El nombre completo del servicio, con «Servicio de…» delante: si el documento dice «el servicio es el de educación secundaria», es «Servicio de educación secundaria».",
+   "F24": "Lo que se CUENTA para el indicador y para la contribución: «se mide en locales educativos», «contados en puestos de salud», «aportamos 40 hectáreas». Que el nombre del indicador empiece por «Porcentaje» o que el valor lleve % no la hace «Porcentaje» si el documento dice qué se cuenta.",
+   "F33": "Lo que se CUENTA para el indicador y para la contribución: «se mide en locales educativos», «contados en puestos de salud», «aportamos 40 hectáreas». Que el nombre del indicador empiece por «Porcentaje» o que el valor lleve % no la hace «Porcentaje» si el documento dice qué se cuenta.",
+   "F42": "Lo que se CUENTA para el indicador y para la contribución: «se mide en locales educativos», «contados en puestos de salud», «aportamos 40 hectáreas». Que el nombre del indicador empiece por «Porcentaje» o que el valor lleve % no la hace «Porcentaje» si el documento dice qué se cuenta.",
+   "L24": "El valor ACTUAL del indicador de brecha, solo el número. No es la meta ni la contribución.",
+   "L33": "El valor ACTUAL del indicador de brecha, solo el número. No es la meta ni la contribución.",
+   "L42": "El valor ACTUAL del indicador de brecha, solo el número. No es la meta ni la contribución.",
+   "H26": "Lo que aportan ESTAS inversiones al cierre de la brecha, en la unidad de medida del indicador. No es el valor del indicador.",
+   "H35": "Lo que aportan ESTAS inversiones al cierre de la brecha, en la unidad de medida del indicador. No es el valor del indicador.",
+   "H44": "Lo que aportan ESTAS inversiones al cierre de la brecha, en la unidad de medida del indicador. No es el valor del indicador.",
+   "H24": "El ámbito del INDICADOR: nacional, un departamento, una provincia o un distrito. Escribe lo que dice el documento.",
+   "H33": "El ámbito del INDICADOR: nacional, un departamento, una provincia o un distrito. Escribe lo que dice el documento.",
+   "H42": "El ámbito del INDICADOR: nacional, un departamento, una provincia o un distrito. Escribe lo que dice el documento.",
+   "E104": "Por contrata: una empresa contratista elegida por un procedimiento de selección.",
+   "E117": "Canon, sobrecanon, regalías, FONCOMUN e impuestos municipales son recursos determinados.",
+   "E116": "Solo si el documento nombra esta FUENTE. Que otra entidad transfiera el dinero no basta: la fuente es la que diga el documento.",
+   "E115": "Endeudamiento interno o externo: un préstamo de un banco o de un organismo internacional.",
+   "C121": "X si alguna de las IOARR se paga, aunque sea en parte, con endeudamiento.",
+   "C124": "X si el documento dice que ninguna se paga con endeudamiento, o si da todas las fuentes y no está entre ellas."
+  },
+  "notasNumeral": {
+   "2": "Función, división y grupo funcional van con su código y su nombre («20 Salud»).",
+   "3": "Un bloque por indicador, en el orden del documento. Si dos indicadores son del mismo servicio, repite el servicio. 58.39 % se escribe 58.39. La unidad de medida es la que dice el documento; solo si no la dice y el valor lleva %, es «Porcentaje». En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila.",
+   "4": "La Unidad Formuladora (UF) es la que registra la idea. Si el documento dice que la unidad es de una entidad (o que es «su» oficina), el sector y la entidad son los de esa entidad: llénalos también, con la frase que la nombra. En un gobierno local o regional, el sector es el nombre de ese gobierno. Las UF que registrarán después cada IOARR van en 10.2.",
+   "5": "La Unidad Ejecutora de Inversiones (UEI) es la que elabora el expediente técnico y ejecuta. Si el documento dice que la unidad es de una entidad (o que es «su» oficina), el sector y la entidad son los de esa entidad: llénalos también, con la frase que la nombra. En un gobierno local o regional, el sector es el nombre de ese gobierno.",
+   "6": "La unidad ejecutora PRESUPUESTAL, con cargo a cuyo presupuesto se pagan las inversiones. No es la UEI. Si el documento dice que la unidad es de una entidad (o que es «su» oficina), el sector y la entidad son los de esa entidad: llénalos también, con la frase que la nombra. En un gobierno local o regional, el sector es el nombre de ese gobierno.",
+   "7": "Una fila por ámbito, en el orden del documento. Si el documento da una provincia completa, deja vacío el distrito; si da un departamento completo, también la provincia. No repitas un distrito que tiene varias unidades productoras.",
+   "8": "Una fila por TIPO de IOARR, elegido de la lista, con el costo de todas las inversiones de ese tipo, en soles. Si el documento da los costos por unidad productora, por activo o por componente, y también el total de cada tipo, va el total del tipo. Cercos, muros y techos que no cambian la capacidad son «Ampliación marginal de la edificación u obra civil». No inventes un total que el documento no da.",
+   "9": "Marca con X cómo se EJECUTARÁN las inversiones. Puede haber más de una.",
+   "10": "Marca con X la fuente que dice el documento. Puede haber más de una.",
+   "10.1": "Una sola casilla: SÍ o NO.",
+   "10.2": "Solo si el Gobierno Nacional o un gobierno regional TRANSFIERE los recursos a otras entidades. Una fila por Unidad Formuladora que registrará el Formato 07-C de cada IOARR. Si la misma UF del numeral 4 registrará todas, vacío. En la cita copia la FILA COMPLETA del cuadro, con el nombre de la fila."
+  },
+  "controles": [
+   {
+    "id": "costo-total",
+    "hoja": "F08 IDEA IOARR",
+    "celda": "XFD90",
+    "ver": "E91",
+    "bloque": "8",
+    "nombre": "Costo referencial total de las IOARR, en S/"
+   }
+  ],
+  "conCifras": [
+   {
+    "filas": "B91:B98",
+    "cifras": "E91:E98"
+   }
+  ],
+  "marcas": {
+   "C121": [
+    "E115"
+   ]
+  },
+  "repite": [
+   "D49:D67",
+   "G20:L44"
+  ]
+ },
+ "revision": {
+  "opcionales": [
+   "10.2"
+  ],
+  "reglas": [
+   {
+    "id": "nombre-tipo-1",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC91",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC91",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 1 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-2",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC92",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC92",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 2 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-3",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC93",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC93",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 3 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-4",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC94",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC94",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 4 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-5",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC95",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC95",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 5 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-6",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC96",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC96",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 6 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-7",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC97",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC97",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 7 del numeral 8."
+   },
+   {
+    "id": "nombre-tipo-8",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC98",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC98",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe empezar por el tipo de IOARR y no menciona el de la fila 8 del numeral 8."
+   },
+   {
+    "id": "nombre-ambito",
+    "tipo": "siEntonces",
+    "numeral": "1",
+    "si": {
+     "celda": "XFC78",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC78",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F7",
+    "texto": "1: el nombre debe terminar con el ámbito geográfico y no menciona el departamento del numeral 7."
+   },
+   {
+    "id": "up-nombre",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "B78",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "B74",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "B74",
+    "texto": "7: falta el nombre genérico de las unidades productoras."
+   },
+   {
+    "id": "brecha-indicador-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "G20",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "H22",
+    "texto": "3: falta el indicador de brecha del servicio 1."
+   },
+   {
+    "id": "brecha-servicio-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "G20",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "G20",
+    "texto": "3: falta el servicio público con brecha del indicador 1."
+   },
+   {
+    "id": "brecha-unidad-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "F24",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "F24",
+    "texto": "3: falta la unidad de medida del indicador 1."
+   },
+   {
+    "id": "brecha-espacio-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H24",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "H24",
+    "texto": "3: falta el espacio geográfico del indicador 1."
+   },
+   {
+    "id": "brecha-anio-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J24",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J24",
+    "texto": "3: falta el año del indicador 1."
+   },
+   {
+    "id": "brecha-valor-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "L24",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "L24",
+    "texto": "3: falta el valor del indicador 1."
+   },
+   {
+    "id": "brecha-contribucion-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H22",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H26",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "H26",
+    "texto": "3: falta la contribución al cierre de la brecha del indicador 1."
+   },
+   {
+    "id": "brecha-anio-raro-1",
+    "tipo": "rango",
+    "numeral": "3",
+    "celdas": [
+     "J24"
+    ],
+    "min": 2000,
+    "max": 2050,
+    "nivel": "aviso",
+    "texto": "3: el año del indicador 1 es {valor}: revísalo."
+   },
+   {
+    "id": "brecha-indicador-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "G29",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H31",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "H31",
+    "texto": "3: falta el indicador de brecha del servicio 2."
+   },
+   {
+    "id": "brecha-unidad-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H31",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "F33",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "F33",
+    "texto": "3: falta la unidad de medida del indicador 2."
+   },
+   {
+    "id": "brecha-espacio-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H31",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H33",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "H33",
+    "texto": "3: falta el espacio geográfico del indicador 2."
+   },
+   {
+    "id": "brecha-anio-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H31",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J33",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J33",
+    "texto": "3: falta el año del indicador 2."
+   },
+   {
+    "id": "brecha-valor-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H31",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "L33",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "L33",
+    "texto": "3: falta el valor del indicador 2."
+   },
+   {
+    "id": "brecha-contribucion-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H31",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H35",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "H35",
+    "texto": "3: falta la contribución al cierre de la brecha del indicador 2."
+   },
+   {
+    "id": "brecha-anio-raro-2",
+    "tipo": "rango",
+    "numeral": "3",
+    "celdas": [
+     "J33"
+    ],
+    "min": 2000,
+    "max": 2050,
+    "nivel": "aviso",
+    "texto": "3: el año del indicador 2 es {valor}: revísalo."
+   },
+   {
+    "id": "brecha-indicador-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "G38",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H40",
+     "lleno": true
+    },
+    "nivel": "error",
+    "ver": "H40",
+    "texto": "3: falta el indicador de brecha del servicio 3."
+   },
+   {
+    "id": "brecha-unidad-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H40",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "F42",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "F42",
+    "texto": "3: falta la unidad de medida del indicador 3."
+   },
+   {
+    "id": "brecha-espacio-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H40",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H42",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "H42",
+    "texto": "3: falta el espacio geográfico del indicador 3."
+   },
+   {
+    "id": "brecha-anio-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H40",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "J42",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "J42",
+    "texto": "3: falta el año del indicador 3."
+   },
+   {
+    "id": "brecha-valor-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H40",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "L42",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "L42",
+    "texto": "3: falta el valor del indicador 3."
+   },
+   {
+    "id": "brecha-contribucion-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "H40",
+     "lleno": true
+    },
+    "entonces": {
+     "celda": "H44",
+     "lleno": true
+    },
+    "nivel": "aviso",
+    "ver": "H44",
+    "texto": "3: falta la contribución al cierre de la brecha del indicador 3."
+   },
+   {
+    "id": "brecha-anio-raro-3",
+    "tipo": "rango",
+    "numeral": "3",
+    "celdas": [
+     "J42"
+    ],
+    "min": 2000,
+    "max": 2050,
+    "nivel": "aviso",
+    "texto": "3: el año del indicador 3 es {valor}: revísalo."
+   },
+   {
+    "id": "lugar-1",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD78",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD78",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B78",
+    "texto": "7: a la localización 1 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-2",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD79",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD79",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B79",
+    "texto": "7: a la localización 2 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-3",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD80",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD80",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B80",
+    "texto": "7: a la localización 3 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-4",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD81",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD81",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B81",
+    "texto": "7: a la localización 4 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-5",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD82",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD82",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B82",
+    "texto": "7: a la localización 5 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-6",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD83",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD83",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B83",
+    "texto": "7: a la localización 6 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-7",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD84",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD84",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B84",
+    "texto": "7: a la localización 7 le falta el departamento o la provincia."
+   },
+   {
+    "id": "lugar-8",
+    "tipo": "siEntonces",
+    "numeral": "7",
+    "si": {
+     "celda": "XFD85",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD85",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B85",
+    "texto": "7: a la localización 8 le falta el departamento o la provincia."
+   },
+   {
+    "id": "costo-1",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD91",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD91",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E91",
+    "texto": "8: falta el costo referencial de la fila 1."
+   },
+   {
+    "id": "tipo-1",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD91",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD91",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B91",
+    "texto": "8: la fila 1 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-1",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD91",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD91",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B91",
+    "texto": "8: el tipo de IOARR de la fila 1 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-2",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD92",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD92",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E92",
+    "texto": "8: falta el costo referencial de la fila 2."
+   },
+   {
+    "id": "tipo-2",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD92",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD92",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B92",
+    "texto": "8: la fila 2 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-2",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD92",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD92",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B92",
+    "texto": "8: el tipo de IOARR de la fila 2 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-3",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD93",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD93",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E93",
+    "texto": "8: falta el costo referencial de la fila 3."
+   },
+   {
+    "id": "tipo-3",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD93",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD93",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B93",
+    "texto": "8: la fila 3 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-3",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD93",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD93",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B93",
+    "texto": "8: el tipo de IOARR de la fila 3 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-4",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD94",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD94",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E94",
+    "texto": "8: falta el costo referencial de la fila 4."
+   },
+   {
+    "id": "tipo-4",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD94",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD94",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B94",
+    "texto": "8: la fila 4 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-4",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD94",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD94",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B94",
+    "texto": "8: el tipo de IOARR de la fila 4 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-5",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD95",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD95",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E95",
+    "texto": "8: falta el costo referencial de la fila 5."
+   },
+   {
+    "id": "tipo-5",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD95",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD95",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B95",
+    "texto": "8: la fila 5 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-5",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD95",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD95",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B95",
+    "texto": "8: el tipo de IOARR de la fila 5 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-6",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD96",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD96",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E96",
+    "texto": "8: falta el costo referencial de la fila 6."
+   },
+   {
+    "id": "tipo-6",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD96",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD96",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B96",
+    "texto": "8: la fila 6 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-6",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD96",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD96",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B96",
+    "texto": "8: el tipo de IOARR de la fila 6 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-7",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD97",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD97",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E97",
+    "texto": "8: falta el costo referencial de la fila 7."
+   },
+   {
+    "id": "tipo-7",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD97",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD97",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B97",
+    "texto": "8: la fila 7 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-7",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD97",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD97",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B97",
+    "texto": "8: el tipo de IOARR de la fila 7 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "costo-8",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD98",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD98",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E98",
+    "texto": "8: falta el costo referencial de la fila 8."
+   },
+   {
+    "id": "tipo-8",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD98",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD98",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B98",
+    "texto": "8: la fila 8 tiene costo, pero no el tipo de IOARR."
+   },
+   {
+    "id": "repetido-8",
+    "tipo": "siEntonces",
+    "numeral": "8",
+    "si": {
+     "celda": "XFD98",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD98",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B98",
+    "texto": "8: el tipo de IOARR de la fila 8 está repetido. El registro es agregado: va una fila por tipo, con el costo de todas sus inversiones."
+   },
+   {
+    "id": "modalidad",
+    "tipo": "unaMarca",
+    "numeral": "9",
+    "celdas": [
+     "E103",
+     "E104",
+     "E105",
+     "E106",
+     "E107"
+    ],
+    "min": 1,
+    "max": 5,
+    "nivel": "error",
+    "texto": "9: marca la modalidad de ejecución tentativa."
+   },
+   {
+    "id": "fuente",
+    "tipo": "unaMarca",
+    "numeral": "10",
+    "celdas": [
+     "E113",
+     "E114",
+     "E115",
+     "E116",
+     "E117"
+    ],
+    "min": 1,
+    "max": 5,
+    "nivel": "error",
+    "texto": "10: marca la fuente de financiamiento."
+   },
+   {
+    "id": "credito",
+    "tipo": "unaMarca",
+    "numeral": "10.1",
+    "celdas": [
+     "C121",
+     "C124"
+    ],
+    "min": 1,
+    "max": 1,
+    "nivel": "error",
+    "texto": "10.1: marca SÍ o NO: ¿una de las IOARR se financia con recursos por operaciones oficiales de crédito?"
+   },
+   {
+    "id": "credito-si",
+    "tipo": "siEntonces",
+    "numeral": "10.1",
+    "si": {
+     "celda": "E115",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "C121",
+     "es": "X"
+    },
+    "nivel": "error",
+    "ver": "C121",
+    "texto": "10.1: en el numeral 10 se marcaron recursos por operaciones oficiales de crédito: aquí corresponde SÍ."
+   },
+   {
+    "id": "credito-fuente",
+    "tipo": "siEntonces",
+    "numeral": "10",
+    "si": {
+     "celda": "C121",
+     "es": "X"
+    },
+    "entonces": {
+     "celda": "E115",
+     "es": "X"
+    },
+    "nivel": "error",
+    "ver": "E115",
+    "texto": "10: en 10.1 se marcó SÍ, pero falta marcar recursos por operaciones oficiales de crédito."
+   },
+   {
+    "id": "uf-1",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD133",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD133",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B133",
+    "texto": "10.2: la fila 1 necesita la entidad y el nombre de la Unidad Formuladora."
+   },
+   {
+    "id": "uf-2",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD134",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD134",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B134",
+    "texto": "10.2: la fila 2 necesita la entidad y el nombre de la Unidad Formuladora."
+   },
+   {
+    "id": "uf-3",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD135",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD135",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B135",
+    "texto": "10.2: la fila 3 necesita la entidad y el nombre de la Unidad Formuladora."
+   },
+   {
+    "id": "uf-4",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD136",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD136",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B136",
+    "texto": "10.2: la fila 4 necesita la entidad y el nombre de la Unidad Formuladora."
+   },
+   {
+    "id": "uf-5",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD137",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD137",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B137",
+    "texto": "10.2: la fila 5 necesita la entidad y el nombre de la Unidad Formuladora."
+   },
+   {
+    "id": "uf-6",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD138",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD138",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "B138",
+    "texto": "10.2: la fila 6 necesita la entidad y el nombre de la Unidad Formuladora."
+   },
+   {
+    "id": "transferencia",
+    "tipo": "siEntonces",
+    "numeral": "10.2",
+    "si": {
+     "celda": "XFD132",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD132",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "B133",
+    "texto": "10.2: las otras Unidades Formuladoras solo van si transfiere el Gobierno Nacional o un gobierno regional, y la UF del numeral 4 es de una municipalidad."
+   }
+  ]
+ },
+ "profundo": {
+  "identidad": [
+   {
+    "celda": "D50",
+    "nombre": "Entidad"
+   },
+   {
+    "celda": "D51",
+    "nombre": "Unidad Formuladora"
+   },
+   {
+    "celda": "F7",
+    "nombre": "Idea de IOARR"
+   }
+  ],
+  "alcance": [],
+  "consulta": "ideas de IOARR, Formato 05-B, registro agregado y simplificado, optimización, ampliación marginal, reposición, rehabilitación, unidades productoras de la misma tipología, brechas prioritarias, PMI, Formato 07-C, operaciones oficiales de crédito"
+ }
+}

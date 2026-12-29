@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Camaná: caminos vecinales contados de corrido (prosa, ministerio que transfiere, préstamo externo). De control
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_camana.py.
+
+De control: no se usa para afinar. Todo en prosa. Trampas: kilómetros dañados y kilómetros atendidos, un gasto ya hecho, un ministerio que transfiere (y la fuente no es donaciones y transferencias), un préstamo y dos municipalidades que registran.
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-camana

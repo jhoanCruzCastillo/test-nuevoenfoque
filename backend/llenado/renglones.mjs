@@ -344,6 +344,27 @@ const unaPorLinea = (l) => {
   const de = (NO_SINO.exec(partes[0]) ?? NO_SINO_COLA.exec(partes[0]))?.[1]?.trim();
   return partes.map((p, i) => (i && de && /\bsus?\b/i.test(p) ? `${de}, ${p}` : p));
 };
+// «Se consignó por error S/ 3 460 200 para la rehabilitación: el costo correcto es de S/ 3 640 200».
+const NUM = '(?:\\d{1,3}(?:[ \u00a0]\\d{3})+(?:[.,]\\d+)?|\\d[\\d.,]*\\d|\\d)';
+const POR_ERROR = new RegExp(`^(.*?\\bpor\\s+error\\b)([^\\d.;]{0,60}${NUM})((?:[^.]|\\.(?=\\d))*?\\b(?:correct[oa]s?|deben?\\s+(?:ser|decir)|sino)\\b)([^.\\d]{0,60}${NUM})`, 'i');
+/** Los renglones de un PDF que parten una frase («… el costo correcto / es de S/ 3 640 200. El total…»), juntos y con una oración en cada uno. */
+const frasesEnteras = (lineas) => {
+  const out = [];
+  let partida = false;
+  const cerrar = () => partida && out.push(...out.pop().split(/(?<=[\wáéíóúñ%)»])\.\s+(?=[A-ZÁÉÍÓÚÑ«])/));
+  for (const l of lineas) {
+    const antes = out.at(-1);
+    const sigue = antes !== undefined && antes.length >= 70 && !/[|\t]|[.:;]\s*$/.test(antes) && /^(?:[a-záéíóúñ\d«(]|S\/)/.test(l) && !/[|\t]/.test(l);
+    if (sigue) out.push(`${out.pop().trimEnd()} ${l.trim()}`);
+    else {
+      cerrar();
+      out.push(l);
+    }
+    partida = sigue;
+  }
+  cerrar();
+  return out;
+};
 const PERIODO = /\b(a[ñn]o|mes|bimestre|trimestre|cuatrimestre|semestre|periodo)\s+(\d{1,2})\b/i;
 // «… es Alta, no Media»: una opción por otra, sin cifras.
 const OPCION_Y_NO = /^(.*?)\b(?:es|son)\s+«?([A-Za-zÁÉÍÓÚÑáéíóúñ][^,;.\d«»]{1,40}?)»?,?\s+(?:y\s+)?no\s+«?([^,;.\d«»]{2,40}?)»?\.?$/i;
@@ -361,7 +382,7 @@ const palabras = (t) => new Set(clave(t).split(/[^a-zñ]+/).filter((w) => w.leng
  * @returns {object[]} datos nuevos del archivo que corrige
  */
 export function erratasSinUbicar(esquema, texto, propios, ajenos) {
-  const lineas = String(texto ?? '').split(/\r?\n/).flatMap(unaPorLinea);
+  const lineas = frasesEnteras(String(texto ?? '').split(/\r?\n/)).flatMap(unaPorLinea);
   const ya = new Set((propios ?? []).map((d) => d.campo));
   const nuevos = [];
   lineas.forEach((l, i) => {
@@ -369,15 +390,16 @@ export function erratasSinUbicar(esquema, texto, propios, ajenos) {
     const j = dice ? [i + 1, i + 2, i + 3].find((n) => DEBE.test(lineas[n] ?? '')) : undefined;
     const alReves = j === undefined ? ES_Y_NO.exec(l) : null;
     const junto = j === undefined ? (DICE_DEBE.exec(l) ?? NO_SINO.exec(l) ?? (alReves && [l, alReves[1], alReves[3], alReves[2]]) ?? NO_SINO_COLA.exec(l)) : null;
-    if (j === undefined && !junto) return;
+    const error = j === undefined && !junto ? POR_ERROR.exec(l) : null;
+    if (j === undefined && !junto && !error) return;
     // En una línea, lo que sigue a la corrección («, que corresponde a…») no es parte del valor.
-    const [errado, debe] = junto ? [junto[2].split(/[,;]\s/)[0], junto[3].split(/[,;]\s|\.\s|\.$/)[0]] : [dice[1], DEBE.exec(lineas[j])[1]];
+    const [errado, debe] = error ? [error[2], error[4]] : junto ? [junto[2].split(/[,;]\s/)[0], junto[3].split(/[,;]\s|\.\s|\.$/)[0]] : [dice[1], DEBE.exec(lineas[j])[1]];
     const [a, b] = [cifras(errado), cifras(debe)];
     if (a.length !== b.length) return;
     const cambian = a.flatMap((x, n) => (x !== b[n] ? [n] : []));
     if (cambian.length !== 1) return;
     const [mal, bien] = [a[cambian[0]], b[cambian[0]]];
-    const tema = palabras(alReves ? l : junto ? junto[1] : `${lineas.slice(Math.max(0, i - 2), i).filter((x) => !DEBE.test(x)).join(' ')} ${dice[1]}`);
+    const tema = palabras(alReves || error ? l : junto ? junto[1] : `${lineas.slice(Math.max(0, i - 2), i).filter((x) => !DEBE.test(x)).join(' ')} ${dice[1]}`);
     const campos = new Map();
     for (const d of ajenos) {
       if (typeof numeroSiEs(d.valor) !== 'number' || numeroSiEs(d.valor) !== mal) continue;
@@ -455,9 +477,13 @@ export function erratasConSuDato(porArchivo, corregidos) {
 /**
  * La corrección de una errata puesta también en otro campo: «el número de hogares es 28 140 y no 27 550» va en el campo que
  * tenía 27 550, no además en «Total de la población afectada», que en los otros archivos dice 96 420.
+ * Tampoco va en el campo que eligió la IA si `ubicadas` (erratasSinUbicar) ya la puso donde estaba el valor errado: el
+ * indicador «sin riego» que la fe de erratas corrige es el segundo del cuadro, no el primero.
+ * Y lo mismo si la errata es de otra forma («se consignó por error…»): el costo corregido de la rehabilitación, que ya está
+ * en su fila, no va también en la de la ampliación, que en los otros archivos tiene otro costo.
  * Devuelve los datos del archivo que corrige que no se proponen.
  */
-export function erratasDeMas(propios, ajenos) {
+export function erratasDeMas(propios, ajenos, ubicadas = []) {
   const fuera = new Set();
   const deOtros = new Map();
   for (const d of ajenos ?? []) deOtros.set(d.campo, [...(deOtros.get(d.campo) ?? []), numeroSiEs(d.valor)]);
@@ -465,12 +491,17 @@ export function erratasDeMas(propios, ajenos) {
   for (const d of propios ?? []) if (d.cita) grupos.set(d.cita, [...(grupos.get(d.cita) ?? []), d]);
   for (const [cita, ds] of grupos) {
     const m = ES_Y_NO.exec(cita);
-    if (!m || ds.length < 2) continue;
+    if (!m) continue;
     const buenos = cifras(m[2]);
     const malos = cifras(m[3]).filter((n) => !buenos.includes(n));
     const corrige = (d) => (deOtros.get(d.campo) ?? []).some((v) => malos.includes(v));
-    if (malos.length !== 1 || !ds.some(corrige)) continue;
+    if (malos.length !== 1 || !(ds.some(corrige) || ubicadas.some((x) => x.corrige === malos[0]))) continue;
     for (const d of ds) if (deOtros.has(d.campo) && !corrige(d)) fuera.add(d);
   }
+  for (const u of ubicadas)
+    for (const d of propios ?? []) {
+      const suyos = deOtros.get(d.campo);
+      if (typeof u.corrige === 'number' && d.campo !== u.campo && numeroSiEs(d.valor) === u.valor && suyos?.length && !suyos.some((v) => v === u.corrige || v === u.valor)) fuera.add(d);
+    }
   return fuera;
 }

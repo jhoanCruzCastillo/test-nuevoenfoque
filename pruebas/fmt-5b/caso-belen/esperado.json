@@ -1,0 +1,173 @@
+{
+ "plantilla": "fmt-5b",
+ "caso": "Belén: reposición de equipos en puestos de salud (una municipalidad, un tipo de IOARR, un distrito)",
+ "celdas": {
+  "F7": [
+   "Inversiones de reposición de equipo en los puestos de salud en el distrito de Belén, provincia de Maynas, departamento de Loreto",
+   {
+    "~": "Inversiones de reposición de equipo en los puestos"
+   }
+  ],
+  "B74": {
+   "~": "Puestos de salud"
+  },
+  "B78": "Loreto",
+  "C78": "Maynas",
+  "D78": "Belén",
+  "D12": {
+   "~": "Salud"
+  },
+  "D13": {
+   "~": "Salud individual"
+  },
+  "D14": {
+   "~": "Atención médica básica"
+  },
+  "D15": {
+   "~": "Salud"
+  },
+  "G20": {
+   "~": "Servicio de atención de salud básicos"
+  },
+  "H22": {
+   "~": "Porcentaje de establecimientos de salud del"
+  },
+  "F24": {
+   "~": "Establecimientos de salud"
+  },
+  "H24": {
+   "~": "Distrital"
+  },
+  "J24": 2026,
+  "L24": 96.4,
+  "H26": 5,
+  "B91": "Reposición",
+  "E91": 684300,
+  "D49": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "D50": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "D51": {
+   "~": "Oficina de Formulación de"
+  },
+  "D52": {
+   "~": "Dayana Pinedo Saboya"
+  },
+  "D57": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "D58": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "D59": {
+   "~": "Gerencia de Infraestructura"
+  },
+  "D60": {
+   "~": "Rolando Isuiza Tello"
+  },
+  "D65": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "D66": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "D67": {
+   "~": "Municipalidad Distrital de Belén"
+  },
+  "E104": "X",
+  "E117": "X",
+  "C124": "X"
+ },
+ "conflictos": {},
+ "vacias": [
+  "B79",
+  "C79",
+  "D79",
+  "B80",
+  "C80",
+  "D80",
+  "B92",
+  "E92",
+  "B93",
+  "E93",
+  "B133",
+  "E133",
+  "B134",
+  "E134",
+  "G29",
+  "H31",
+  "F33",
+  "H33",
+  "J33",
+  "L33",
+  "H35",
+  "G38",
+  "H40",
+  "F42",
+  "H42",
+  "J42",
+  "L42",
+  "H44",
+  "B81",
+  "C81",
+  "D81",
+  "B82",
+  "C82",
+  "D82",
+  "B83",
+  "C83",
+  "D83",
+  "B84",
+  "C84",
+  "D84",
+  "B85",
+  "C85",
+  "D85",
+  "B94",
+  "E94",
+  "B95",
+  "E95",
+  "B96",
+  "E96",
+  "B97",
+  "E97",
+  "B98",
+  "E98",
+  "E103",
+  "E105",
+  "E106",
+  "E107",
+  "E113",
+  "E114",
+  "E115",
+  "E116",
+  "C121",
+  "B135",
+  "E135",
+  "B136",
+  "E136",
+  "B137",
+  "E137",
+  "B138",
+  "E138"
+ ],
+ "prohibidos": {
+  "D15": [
+   "Municipalidad Distrital de Belén"
+  ],
+  "E116": [
+   "X"
+  ]
+ },
+ "controles": {
+  "costo-total": 684300
+ },
+ "final": {
+  "XFD90": 684300
+ },
+ "hojas": {
+  "(principal)": "F08 IDEA IOARR"
+ }
+}

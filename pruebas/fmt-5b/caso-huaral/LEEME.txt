@@ -1,0 +1,8 @@
+CASO DE PRUEBA – DATOS FICTICIOS PARA VALIDAR EL LLENADO DEL FORMATO N° 05-B (no es un documento oficial)
+
+Caso: Huaral: centros de salud contados de corrido (prosa, costos por establecimiento y por tipo, datos que despistan)
+Plantilla: fmt-5b. Lo genera generar_casos.py con los datos de caso_huaral.py.
+
+Qué prueba: todo en prosa. Trampas: costos por establecimiento junto a los costos por tipo, tres establecimientos en dos distritos, el año del PMI y el de la visita, consultorios que no son la contribución, «no se contratará» y «no habrá endeudamiento».
+
+Evaluar:  node pruebas/llenado/evaluar.mjs pruebas/fmt-5b/caso-huaral

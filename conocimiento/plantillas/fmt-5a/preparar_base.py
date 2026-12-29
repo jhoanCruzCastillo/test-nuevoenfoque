@@ -33,6 +33,8 @@ FUENTE = os.path.join(H.CONOCIMIENTO, 'fuentes', 'mef', 'Formato05A_directiva001
 SALIDA = os.path.join(AQUI, 'base.xlsx')
 P, OPMI, TEST = 'Formato 05A IDEA PI_PROG', 'VERIFICACION OPMI', 'TEST'
 A.P = P
+OCULTAS, ZOOM, PAPEL = {25, 26}, 60, 8  # filas ocultas que no pasan a la base; aumento en pantalla; papel (8: A3, 9: A4). El 05-B los cambia.
+ANCHOS = {}  # {hoja: {número de columna: ancho}}: columnas que se ensanchan
 A.QUITAR = ['ANEXO 02', 'LINEAMIENTO', 'PAISES', 'ESTRUCTURA DE COSTOS', 'fUNCIONES', 'tipologias PmP', 'Hoja2']
 
 # ---------------------------------------------------------------- tamaño de los cuadros
@@ -261,7 +263,7 @@ def preparar(fuente, salida):
         if nombre == P:
             antes = len(q.h.filas)
             perdidas = q.repetir(PLAN)
-            assert set(perdidas) <= {25, 26}, perdidas
+            assert set(perdidas) <= OCULTAS, perdidas
             cuenta['filas'] = len(q.h.filas) - antes
         q.comb += [par(x) for x in COMBINAR.get(nombre, []) if par(x) not in q.comb]
         h = q.h
@@ -321,6 +323,11 @@ def preparar(fuente, salida):
             h.filas[r][0] = f'{at} ht="{alto}" customHeight="1"'
 
         x = q.xml()
+        for n, ancho in ANCHOS.get(nombre, {}).items():  # se parte el grupo de columnas que la contiene
+            g = next(m for m in re.finditer(r'<col min="(\d+)" max="(\d+)" width="[^"]*"([^>]*?)/>', x) if int(m[1]) <= n <= int(m[2]))
+            uno = lambda a, b, w: re.sub(r'width="[^"]*"', f'width="{w}"', g[0].replace(f'min="{g[1]}" max="{g[2]}"', f'min="{a}" max="{b}"')) if a <= b else ''
+            antes = re.search(r'width="([^"]*)"', g[0])[1]
+            x = x.replace(g[0], uno(int(g[1]), n - 1, antes) + uno(n, n, ancho) + uno(n + 1, int(g[2]), antes), 1)
         x = re.sub(r'<rowBreaks\b.*?</rowBreaks>|<colBreaks\b.*?</colBreaks>|<legacyDrawing\b[^>]*/>|<drawing\b[^>]*/>|<conditionalFormatting\b.*?</conditionalFormatting>', '', x, flags=re.S)
         x = re.sub(r'<mc:AlternateContent\b(?:(?!</controls>).)*<controls>.*?</controls>.*?</mc:AlternateContent>|<controls>.*?</controls>', '', x, flags=re.S)
         assert '<control' not in x, nombre
@@ -329,13 +336,13 @@ def preparar(fuente, salida):
         x = H.bloquear_columnas_y_filas(x, estilos, cuenta)
         x = H.proteger(x)
         x = re.sub(r'\s+(?:tabSelected|topLeftCell|codeName|zoomScaleSheetLayoutView|zoomScaleNormal)="[^"]*"|\s+view="pageBreakPreview"', '', x)
-        x = re.sub(r'\bzoomScale="\d+"', f'zoomScale="{60 if nombre == P else 85}"', x)
+        x = re.sub(r'\bzoomScale="\d+"', f'zoomScale="{ZOOM if nombre == P else 85}"', x)
         x = re.sub(r'<selection\b[^>]*/>', '', x)
         x = re.sub(r'<sheetPr\s*/>|<sheetPr\b[^>]*/>|<sheetPr\b[^>]*>.*?</sheetPr>', '', x, flags=re.S)
         x = re.sub(r'<dimension\b[^>]*/>', '', x)
         i = x.index('<sheetViews')
         x = x[:i] + '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' + x[i:]
-        papel = f'<pageSetup paperSize="{8 if nombre == P else 9}" orientation="landscape" fitToWidth="1" fitToHeight="{0 if nombre == P else 1}"/>'
+        papel = f'<pageSetup paperSize="{PAPEL if nombre == P else 9}" orientation="landscape" fitToWidth="1" fitToHeight="{0 if nombre == P else 1}"/>'
         x = re.sub(r'<pageSetup\b[^>]*/>', papel, x) if '<pageSetup' in x else re.sub(r'(<pageMargins\b[^>]*/>)', rf'\1{papel}', x)
         if nombre == P:
             x = re.sub(r'<sheetView\b', '<sheetView tabSelected="1"', x, count=1)
@@ -348,7 +355,8 @@ def preparar(fuente, salida):
     fecha = f'<numFmt numFmtId="{FECHA}" formatCode="dd/mm/yyyy"/>'
     m = re.search(r'<numFmts count="(\d+)">', st)
     assert not re.search(rf'numFmtId="{FECHA}"\s+formatCode', st)
-    files['xl/styles.xml'] = st.replace(m.group(0), f'<numFmts count="{int(m.group(1)) + 1}">{fecha}', 1).encode('utf-8')
+    st = st.replace(m.group(0), f'<numFmts count="{int(m.group(1)) + 1}">{fecha}', 1) if m else st.replace('<fonts', f'<numFmts count="1">{fecha}</numFmts><fonts', 1)
+    files['xl/styles.xml'] = st.encode('utf-8')
     A.quitar_partes(files, hojas)
     wb = files['xl/workbook.xml'].decode('utf-8')
     wb = re.sub(r'\s+(?:activeTab|firstSheet|codeName)="[^"]*"', '', wb)

@@ -250,11 +250,13 @@ export function lineaEnDosFilas(esquema, datos, texto = null) {
       textoPlano ??= plano(texto);
       if (frase.length >= 30 && textoPlano.split(frase).length - 1 >= filas.size) continue;
     }
-    const rotulos = [...filas.values()].map((f) => ({ ...f, p: palabras(`${f.campo.fila_texto ?? ''} ${f.campo.etiqueta ?? ''}`) }));
+    const rotulos = [...filas.values()].map((f) => ({ ...f, marca: f.indices.every((i) => /^x$/i.test(String(datos[i].valor ?? ''))), p: palabras(`${f.campo.fila_texto ?? ''} ${f.campo.etiqueta ?? ''}`) }));
     const distintas = (conjunto) =>
       rotulos.map((r) => {
         const otras = new Set(rotulos.filter((x) => x !== r).flatMap((x) => [...conjunto(x)]));
-        return [...conjunto(r)].filter((w) => !otras.has(w) && cita.includes(` ${w} `)).length;
+        // En una marca, también el plural: «con núcleos ejecutores» nombra «Núcleo ejecutor».
+        const dice = (w) => cita.includes(` ${w} `) || (w.length >= 5 && r.marca && (cita.includes(` ${w}s `) || cita.includes(` ${w}es `)));
+        return [...conjunto(r)].filter((w) => !otras.has(w) && dice(w)).length;
       });
     let puntos = distintas((r) => r.p);
     // Filas que solo se distinguen por una palabra corta («Espacios Deportivos - sin cobertura» y «… - con
@@ -1130,7 +1132,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     const ajenos = [...leidos].filter(([otro, x]) => otro !== id && !x.r?.corrige).flatMap(([, x]) => x.r?.datos ?? []);
     const mas = erratasSinUbicar(esquema, texto, r.datos, ajenos);
     for (const x of mas) for (const d of ajenos) if (d.campo === x.campo && numeroSiEs(d.valor) === x.corrige) corregidos.push({ archivo: id, campo: x.campo, valor: d.valor, cita: d.cita });
-    const sobran = erratasDeMas(r.datos, ajenos);
+    const sobran = erratasDeMas(r.datos, ajenos, mas);
     if (mas.length || sobran.size) con(id, [...(r.datos ?? []).filter((d) => !sobran.has(d)), ...mas]);
   }
   // El mismo elemento («Emisor») va en la misma fila de una tabla numerada («Activo 1», «Activo 2»…) en todos los archivos.
@@ -1897,7 +1899,7 @@ function cuadrar(esquema, porControl, actuales, campos) {
       id: k.id,
       nombre: k.nombre,
       hoja: k.hoja,
-      celda: k.celda,
+      celda: k.ver ?? k.celda,
       bloque: k.bloque,
       documento,
       ficha: Number.isFinite(ficha) ? ficha : null,
