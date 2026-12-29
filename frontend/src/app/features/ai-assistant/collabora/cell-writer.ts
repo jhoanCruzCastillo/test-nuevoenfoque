@@ -116,6 +116,9 @@ export async function writeCells(
   return hechos;
 }
 
+/** ¿El archivo quedó guardado? Si no había nada que guardar, Collabora contesta success=false con result «unmodified». */
+export const guardadoOk = (v: { success?: unknown; result?: unknown } | undefined) => v?.success !== false || v.result === 'unmodified';
+
 /**
  * Pide a Collabora guardar y espera su respuesta (Action_Save_Resp), que llega cuando el archivo ya se
  * guardó en el servidor. Devuelve true si guardó, false si falló o no respondió a tiempo.
@@ -129,7 +132,7 @@ export function saveAndWait(bridge: EditorBridge, timeoutMs = 30_000): Promise<b
     };
     const t = setTimeout(() => fin(false), timeoutMs);
     const dejar = bridge.listen((m) => {
-      if (m.MessageId === 'Action_Save_Resp') fin(m.Values?.['success'] !== false);
+      if (m.MessageId === 'Action_Save_Resp') fin(guardadoOk(m.Values));
     });
     bridge.save(); // despierta la hoja si duerme
     // Si sigue dormida (el servidor la cerró por inactividad), Collabora descarta el guardado: no se espera.

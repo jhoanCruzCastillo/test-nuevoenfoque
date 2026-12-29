@@ -1,0 +1,473 @@
+{
+ "hoja": "Formato 01 F&E",
+ "una": {
+  "nombre": "C11",
+  "programaNo": "E17",
+  "funcion": "E25",
+  "division": "E27",
+  "grupo": "E29",
+  "sector": "E31",
+  "tipologia": "F61",
+  "naturaleza": "D108",
+  "objeto": "D110",
+  "nacional": "D130",
+  "objetivo": "C156",
+  "indicador": "H159",
+  "indicadorUm": "H160",
+  "meta": "H161",
+  "fuenteMeta": "H162",
+  "beneficiarios": "F166",
+  "beneficiariosUm": "F167",
+  "beneficiariosUltimo": "F168",
+  "beneficiariosSuma": "F169",
+  "horizonte": "D194",
+  "inicioEjecucion": "E266",
+  "tipoPeriodo": "E267",
+  "periodos": "E268",
+  "aporteSi": "D294",
+  "aporteNo": "D296",
+  "aporte": "H294",
+  "inicioOperacion": "E322",
+  "funcionamiento": "E323",
+  "sostenibilidad": "C351",
+  "costoRiesgos": "H375",
+  "uep": "H377",
+  "privada": "H379",
+  "argumentos": "C425"
+ },
+ "servicios": [
+  {
+   "servicio": "F34",
+   "indicador": "G36",
+   "um": "G38",
+   "espacio": "I38",
+   "anio": "K38",
+   "valor": "M38",
+   "contribucion": "G40"
+  },
+  {
+   "servicio": "F43",
+   "indicador": "G45",
+   "um": "G47",
+   "espacio": "I47",
+   "anio": "K47",
+   "valor": "M47",
+   "contribucion": "G49"
+  },
+  {
+   "servicio": "F52",
+   "indicador": "G54",
+   "um": "G56",
+   "espacio": "I56",
+   "anio": "K56",
+   "valor": "M56",
+   "contribucion": "G58"
+  }
+ ],
+ "uf": [
+  "G75",
+  "G76",
+  "G77",
+  "G78"
+ ],
+ "opmi": [
+  "G68",
+  "G69",
+  "G70",
+  "G71"
+ ],
+ "uei": [
+  "G82",
+  "G83",
+  "G84",
+  "G85"
+ ],
+ "uep": "G89",
+ "viable": "D419",
+ "upCodigo": [
+  "I95",
+  "I96",
+  "I97",
+  "I98"
+ ],
+ "upNombre": [
+  "I102",
+  "I103",
+  "I104",
+  "I105"
+ ],
+ "localizacion": [
+  [
+   "D114",
+   "D115",
+   "D116",
+   "D117",
+   "D118"
+  ],
+  [
+   "E114",
+   "E115",
+   "E116",
+   "E117",
+   "E118"
+  ],
+  [
+   "F114",
+   "F115",
+   "F116",
+   "F117",
+   "F118"
+  ],
+  [
+   "G114",
+   "G115",
+   "G116",
+   "G117",
+   "G118"
+  ],
+  [
+   "H114",
+   "H115",
+   "H116",
+   "H117",
+   "H118"
+  ],
+  [
+   "I114",
+   "I115",
+   "I116",
+   "I117",
+   "I118"
+  ],
+  [
+   "J114",
+   "J115",
+   "J116",
+   "J117",
+   "J118"
+  ],
+  [
+   "K114",
+   "K115",
+   "K116",
+   "K117",
+   "K118"
+  ],
+  [
+   "L114",
+   "L115",
+   "L116",
+   "L117",
+   "L118"
+  ],
+  [
+   "M114",
+   "M115",
+   "M116",
+   "M117",
+   "M118"
+  ]
+ ],
+ "ambito": [
+  [
+   "D133",
+   "D134",
+   "D135",
+   "D136"
+  ],
+  [
+   "E133",
+   "E134",
+   "E135",
+   "E136"
+  ],
+  [
+   "F133",
+   "F134",
+   "F135",
+   "F136"
+  ],
+  [
+   "G133",
+   "G134",
+   "G135",
+   "G136"
+  ],
+  [
+   "H133",
+   "H134",
+   "H135",
+   "H136"
+  ],
+  [
+   "I133",
+   "I134",
+   "I135",
+   "I136"
+  ],
+  [
+   "J133",
+   "J134",
+   "J135",
+   "J136"
+  ],
+  [
+   "K133",
+   "K134",
+   "K135",
+   "K136"
+  ],
+  [
+   "L133",
+   "L134",
+   "L135",
+   "L136"
+  ],
+  [
+   "M133",
+   "M134",
+   "M135",
+   "M136"
+  ],
+  [
+   "D138",
+   "D139",
+   "D140",
+   "D141"
+  ],
+  [
+   "E138",
+   "E139",
+   "E140",
+   "E141"
+  ],
+  [
+   "F138",
+   "F139",
+   "F140",
+   "F141"
+  ],
+  [
+   "G138",
+   "G139",
+   "G140",
+   "G141"
+  ],
+  [
+   "H138",
+   "H139",
+   "H140",
+   "H141"
+  ],
+  [
+   "I138",
+   "I139",
+   "I140",
+   "I141"
+  ],
+  [
+   "J138",
+   "J139",
+   "J140",
+   "J141"
+  ],
+  [
+   "K138",
+   "K139",
+   "K140",
+   "K141"
+  ],
+  [
+   "L138",
+   "L139",
+   "L140",
+   "L141"
+  ],
+  [
+   "M138",
+   "M139",
+   "M140",
+   "M141"
+  ]
+ ],
+ "alternativas": [
+  "E174",
+  "E175",
+  "E176"
+ ],
+ "capacidad": [
+  184,
+  185,
+  186
+ ],
+ "brecha": [
+  197,
+  198,
+  199
+ ],
+ "anios": [
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N"
+ ],
+ "acciones": [
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239
+ ],
+ "otras": {
+  "Infraestructura": 240,
+  "Equipo": 241,
+  "Mobiliario": 242,
+  "Vehículo": 243,
+  "Terreno": 244,
+  "Intangibles": 245,
+  "Infraestructura natural": 246
+ },
+ "otrosCostos": [
+  "D253",
+  "D254",
+  "D255",
+  "D256"
+ ],
+ "periodosCol": [
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M"
+ ],
+ "cronograma": {
+  "Infraestructura": 272,
+  "Equipo": 273,
+  "Mobiliario": 274,
+  "Vehículo": 275,
+  "Terreno": 276,
+  "Intangibles": 277,
+  "Infraestructura natural": 278
+ },
+ "cronogramaOtros": [
+  281,
+  282,
+  283,
+  284
+ ],
+ "metas": {
+  "Infraestructura": 303,
+  "Equipo": 304,
+  "Mobiliario": 305,
+  "Vehículo": 306,
+  "Terreno": 307,
+  "Intangibles": 308,
+  "Infraestructura natural": 309
+ },
+ "mercado": [
+  null,
+  "F316",
+  "G316"
+ ],
+ "social": [
+  "E317",
+  "F317",
+  "G317"
+ ],
+ "oym": [
+  327,
+  328,
+  329,
+  330
+ ],
+ "criterios": [
+  336,
+  337,
+  338,
+  339,
+  340,
+  341,
+  342
+ ],
+ "peligros": {
+  "Sismos": 359,
+  "Tsunamis": 360,
+  "Heladas": 361,
+  "Friajes": 362,
+  "Erupciones volcánicas": 363,
+  "Sequías": 364,
+  "Granizadas": 365,
+  "Lluvias intensas": 366,
+  "Avalanchas": 367,
+  "Flujos de lodo (huaycos)": 368,
+  "Deslizamientos": 369,
+  "Inundaciones": 370,
+  "Vientos fuertes": 371,
+  "Otros peligros": 372,
+  "Otros riesgos relacionados con el cambio climático": 373
+ },
+ "modalidad": [
+  "G386",
+  "G387",
+  "G388",
+  "G389",
+  "G390"
+ ],
+ "fuente": [
+  "G400",
+  "G401",
+  "G402",
+  "G403",
+  "G404"
+ ],
+ "documento": [
+  409,
+  410,
+  411,
+  412
+ ],
+ "factores": [
+  "Infraestructura",
+  "Equipo",
+  "Mobiliario",
+  "Vehículo",
+  "Terreno",
+  "Intangibles",
+  "Infraestructura natural"
+ ]
+}

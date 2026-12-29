@@ -282,7 +282,7 @@ def preparar(fuente, salida):
         for ref in [*libres, *formulas, *valores]:
             h.celda(ref, crear=True)
         for ref, de in ASPECTO.get(nombre, {}).items():
-            x = h.celda(ref)
+            x = h.celda(ref, crear=True)
             x[0] = H.con_estilo(x[0], H.estilo_de(h.celda(de)[0]))
         centradas = set(celdas(CENTRADAS.get(nombre, [])))
         formatos = {ref: f for f, rs in FORMATOS.get(nombre, {}).items() for ref in celdas(rs)}

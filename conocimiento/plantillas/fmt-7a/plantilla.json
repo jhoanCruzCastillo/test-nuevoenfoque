@@ -1,0 +1,2459 @@
+{
+ "id": "fmt-7a",
+ "nombre": "Formato N° 07-A: Registro de proyecto de inversión",
+ "nombreCorto": "Formato 7A (registro de proyecto)",
+ "sector": "Formatos Generales",
+ "emisor": "MEF – DGPMI",
+ "marco": "Directiva N° 001-2019-EF/63.01 (R.D. N° 001-2019-EF/63.01 y modificatorias)",
+ "descripcion": "Registro del proyecto de inversión en el Banco de Inversiones con el resultado de su formulación y evaluación. Se genera desde la ficha técnica o el perfil del proyecto.",
+ "hojaPrincipal": "Formato 01 F&E",
+ "base": "base.xlsx",
+ "reconocer": {
+  "hojas": [
+   "Formato 01 F&E"
+  ]
+ },
+ "datos": {
+  "campos": "campos.json",
+  "secciones": "secciones.json",
+  "anexos": "anexos.json"
+ },
+ "documentos": [
+  "mef-formato-7a",
+  "mef-directiva-001-2019",
+  "reglamento-2026",
+  "reglamento-2026-presentacion",
+  "anexo02-clasificador",
+  "anexo11-parametros",
+  "guia-ex-ante"
+ ],
+ "asistente": {
+  "dominio": "el Formato N° 07-A, Registro de proyecto de inversión del MEF, para registrar en el Banco de Inversiones un proyecto formulado con una ficha técnica o un perfil en el marco de Invierte.pe (Perú)",
+  "reglas": [
+   "Cita de dónde sale cada indicación (por ejemplo: \"Formato 07-A, 5.3\" o \"Directiva N° 001-2019-EF/63.01, art. 24\").",
+   "Este formato se generó desde la ficha técnica del mismo proyecto. Si un dato está mal, lo correcto es corregirlo en la ficha y usar «Actualizar desde la ficha»; si solo se cambia aquí, los dos documentos dirán cosas distintas.",
+   "No inventes un dato que la ficha no trae. La OPMI, la UEI, la UEP y el documento de la persona que elaboró la ficha no suelen estar en las fichas: los completa la persona.",
+   "Nunca marques VIABLE ni NO VIABLE por tu cuenta: es una decisión de la Unidad Formuladora con carácter de declaración jurada (Reglamento, D.S. N° 140-2026-EF, art. 16).",
+   "El total del cronograma (5.3) debe ser igual al costo total de inversión (5.2): el aplicativo del Banco de Inversiones no deja registrar el proyecto si no coinciden.",
+   "Límites del aplicativo del MEF: objetivo 200 caracteres, nombre del indicador 100, beneficiarios 500, cada alternativa 3 000, sostenibilidad 3 000, cada medida de riesgo 200, argumentos 1 000. Si un texto se pasa, propón un resumen que conserve los datos.",
+   "La Directiva N° 001-2019-EF/63.01 sigue aplicándose hasta que la DGPMI apruebe la que la reemplace; el Reglamento del Decreto Legislativo 1252 vigente es el D.S. N° 140-2026-EF (antes, el D.S. N° 284-2018-EF, que todavía cita el formato). Avísalo cuando sea pertinente.",
+   "Los cuadros vienen ya ampliados: 3 servicios, 4 unidades productoras, 10 localizaciones, 20 lugares del ámbito de influencia, 30 acciones, 9 periodos y 10 años. Las acciones que no entren se agrupan en «Otras acciones de…».",
+   "El código del proyecto lo asigna el Banco de Inversiones al registrar el formato: la plataforma no lo escribe."
+  ]
+ },
+ "llenado": {
+  "primero": [
+   "C11",
+   "D108",
+   "D110"
+  ],
+  "bloques": [
+   "0",
+   "A",
+   "B",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.6",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "pistas": {
+   "0": "nombre del proyecto de inversión, código, programa de inversión",
+   "A": "función, división funcional, grupo funcional, sector, servicio con brecha, indicador de brecha, contribución, tipología",
+   "B": "OPMI, unidad formuladora UF, unidad ejecutora de inversiones UEI, unidad ejecutora presupuestal, responsable",
+   "1": "unidad productora, código modular, naturaleza de intervención, servicio a intervenir, localización, coordenadas, ámbito de influencia",
+   "2": "objetivo central, indicador, meta, beneficiarios directos",
+   "3": "alternativas de solución",
+   "4": "capacidad actual, optimizada, con proyecto, balance oferta demanda, brecha, horizonte de evaluación",
+   "5.1": "acciones, activos, factor productivo, unidad física, dimensión física, costo, plazos",
+   "5.2": "gestión del proyecto, expediente técnico, supervisión, liquidación, control concurrente",
+   "5.3": "cronograma de inversión, periodos",
+   "5.4": "aporte de los beneficiarios",
+   "5.5": "cronograma de metas físicas",
+   "5.6": "costo a precios sociales",
+   "6": "operación y mantenimiento, inicio de operaciones, sin proyecto, con proyecto",
+   "7": "VAN, TIR, VAE, VAC, CAE, costo por beneficiario",
+   "8": "sostenibilidad, peligros, medidas de reducción de riesgos, organización que asume la operación",
+   "9": "modalidad de ejecución",
+   "10": "fuente de financiamiento",
+   "11": "documento técnico, persona que lo elaboró, contrato",
+   "12": "conclusiones, viable, no viable"
+  },
+  "notas": {
+   "I13": "Solo si el documento da el código único que ya asignó el Banco de Inversiones.",
+   "D419": "Solo si el documento dice de forma expresa que la Unidad Formuladora lo declaró viable.",
+   "D421": "Solo si el documento dice de forma expresa que la Unidad Formuladora lo declaró no viable."
+  },
+  "notasNumeral": {
+   "B": "La OPMI, la UF, la UEI y la UEP son órganos distintos. No copies los datos de uno en otro si el documento no lo dice.",
+   "5.1": "Una fila por acción de la alternativa RECOMENDADA. El costo incluye gastos generales, utilidad e IGV.",
+   "5.3": "Los montos de cada periodo, en soles. No pongas los totales: se calculan.",
+   "5.5": "Solo si el documento trae las metas físicas por periodo.",
+   "7": "Llena solo la metodología que usa el documento: costo/beneficio o costo/eficiencia.",
+   "12.1": "La decisión es de la Unidad Formuladora: no la deduzcas de la rentabilidad."
+  },
+  "controles": [
+   {
+    "id": "costo-total",
+    "hoja": "Formato 01 F&E",
+    "celda": "D259",
+    "bloque": "5.2",
+    "nombre": "Costo total de inversión (A+B), en S/"
+   },
+   {
+    "id": "cronograma-total",
+    "hoja": "Formato 01 F&E",
+    "celda": "N286",
+    "bloque": "5.3",
+    "nombre": "Total del cronograma de inversión, en S/"
+   }
+  ]
+ },
+ "revision": {
+  "opcionales": [
+   "1.1",
+   "8.5",
+   "5.5"
+  ],
+  "reglas": [
+   {
+    "id": "programa-dos",
+    "tipo": "siEntonces",
+    "numeral": "0",
+    "si": {
+     "celda": "XFD17",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD17",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E17",
+    "texto": "0: marcaste No y Sí en «¿pertenece a un programa?»: deja una sola."
+   },
+   {
+    "id": "programa-codigo",
+    "tipo": "siEntonces",
+    "numeral": "0",
+    "si": {
+     "celda": "XFD17",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD17",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E20",
+    "texto": "0: el proyecto pertenece a un programa: falta el código del programa."
+   },
+   {
+    "id": "largo-objetivo",
+    "tipo": "siEntonces",
+    "numeral": "2.1",
+    "si": {
+     "celda": "XFD156",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD156",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "C156",
+    "texto": "2.1: el objetivo central pasa de 200 caracteres, el máximo del aplicativo del MEF: resúmelo."
+   },
+   {
+    "id": "largo-indicador",
+    "tipo": "siEntonces",
+    "numeral": "2.1",
+    "si": {
+     "celda": "XFD159",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD159",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "H159",
+    "texto": "2.1: el nombre del indicador pasa de 100 caracteres, el máximo del aplicativo del MEF: resúmelo."
+   },
+   {
+    "id": "largo-beneficiarios",
+    "tipo": "siEntonces",
+    "numeral": "2.2",
+    "si": {
+     "celda": "XFD166",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD166",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F166",
+    "texto": "2.2: la denominación de los beneficiarios pasa de 500 caracteres, el máximo del aplicativo del MEF: resúmelo."
+   },
+   {
+    "id": "largo-sostenibilidad",
+    "tipo": "siEntonces",
+    "numeral": "8.1",
+    "si": {
+     "celda": "XFD351",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD351",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "C351",
+    "texto": "8.1: el análisis de sostenibilidad pasa de 3 000 caracteres, el máximo del aplicativo del MEF: resúmelo."
+   },
+   {
+    "id": "largo-argumentos",
+    "tipo": "siEntonces",
+    "numeral": "12.2",
+    "si": {
+     "celda": "XFD425",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD425",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "C425",
+    "texto": "12.2: el texto de los argumentos pasa de 1 000 caracteres, el máximo del aplicativo del MEF: resúmelo."
+   },
+   {
+    "id": "largo-alternativa-1",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "XFD174",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD174",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E174",
+    "texto": "3: la alternativa 1 pasa de 3 000 caracteres, el máximo del aplicativo del MEF: resúmela."
+   },
+   {
+    "id": "largo-alternativa-2",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "XFD175",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD175",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E175",
+    "texto": "3: la alternativa 2 pasa de 3 000 caracteres, el máximo del aplicativo del MEF: resúmela."
+   },
+   {
+    "id": "largo-alternativa-3",
+    "tipo": "siEntonces",
+    "numeral": "3",
+    "si": {
+     "celda": "XFD176",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD176",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E176",
+    "texto": "3: la alternativa 3 pasa de 3 000 caracteres, el máximo del aplicativo del MEF: resúmela."
+   },
+   {
+    "id": "beneficiarios-suma",
+    "tipo": "siEntonces",
+    "numeral": "2.2",
+    "si": {
+     "celda": "XFD169",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD169",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "F169",
+    "texto": "2.2: la sumatoria de beneficiarios es menor que los del último año."
+   },
+   {
+    "id": "capacidad-1",
+    "tipo": "siEntonces",
+    "numeral": "4",
+    "si": {
+     "celda": "XFD184",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD184",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "G184",
+    "texto": "4: la capacidad con proyecto del servicio 1 no supera a la actual, y esa naturaleza de intervención lo exige."
+   },
+   {
+    "id": "capacidad-2",
+    "tipo": "siEntonces",
+    "numeral": "4",
+    "si": {
+     "celda": "XFD185",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD185",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "G185",
+    "texto": "4: la capacidad con proyecto del servicio 2 no supera a la actual, y esa naturaleza de intervención lo exige."
+   },
+   {
+    "id": "capacidad-3",
+    "tipo": "siEntonces",
+    "numeral": "4",
+    "si": {
+     "celda": "XFD186",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD186",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "G186",
+    "texto": "4: la capacidad con proyecto del servicio 3 no supera a la actual, y esa naturaleza de intervención lo exige."
+   },
+   {
+    "id": "accion-1",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD210",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD210",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C210",
+    "texto": "5.1: la fila 1 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-1",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD210",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD210",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K210",
+    "texto": "5.1: en la fila 1 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-2",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD211",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD211",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C211",
+    "texto": "5.1: la fila 2 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-2",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD211",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD211",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K211",
+    "texto": "5.1: en la fila 2 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-3",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD212",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD212",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C212",
+    "texto": "5.1: la fila 3 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-3",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD212",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD212",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K212",
+    "texto": "5.1: en la fila 3 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-4",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD213",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD213",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C213",
+    "texto": "5.1: la fila 4 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-4",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD213",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD213",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K213",
+    "texto": "5.1: en la fila 4 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-5",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD214",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD214",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C214",
+    "texto": "5.1: la fila 5 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-5",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD214",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD214",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K214",
+    "texto": "5.1: en la fila 5 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-6",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD215",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD215",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C215",
+    "texto": "5.1: la fila 6 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-6",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD215",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD215",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K215",
+    "texto": "5.1: en la fila 6 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-7",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD216",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD216",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C216",
+    "texto": "5.1: la fila 7 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-7",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD216",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD216",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K216",
+    "texto": "5.1: en la fila 7 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-8",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD217",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD217",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C217",
+    "texto": "5.1: la fila 8 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-8",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD217",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD217",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K217",
+    "texto": "5.1: en la fila 8 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-9",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD218",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD218",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C218",
+    "texto": "5.1: la fila 9 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-9",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD218",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD218",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K218",
+    "texto": "5.1: en la fila 9 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-10",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD219",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD219",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C219",
+    "texto": "5.1: la fila 10 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-10",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD219",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD219",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K219",
+    "texto": "5.1: en la fila 10 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-11",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD220",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD220",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C220",
+    "texto": "5.1: la fila 11 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-11",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD220",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD220",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K220",
+    "texto": "5.1: en la fila 11 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-12",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD221",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD221",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C221",
+    "texto": "5.1: la fila 12 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-12",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD221",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD221",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K221",
+    "texto": "5.1: en la fila 12 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-13",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD222",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD222",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C222",
+    "texto": "5.1: la fila 13 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-13",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD222",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD222",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K222",
+    "texto": "5.1: en la fila 13 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-14",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD223",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD223",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C223",
+    "texto": "5.1: la fila 14 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-14",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD223",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD223",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K223",
+    "texto": "5.1: en la fila 14 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-15",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD224",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD224",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C224",
+    "texto": "5.1: la fila 15 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-15",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD224",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD224",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K224",
+    "texto": "5.1: en la fila 15 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-16",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD225",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD225",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C225",
+    "texto": "5.1: la fila 16 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-16",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD225",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD225",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K225",
+    "texto": "5.1: en la fila 16 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-17",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD226",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD226",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C226",
+    "texto": "5.1: la fila 17 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-17",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD226",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD226",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K226",
+    "texto": "5.1: en la fila 17 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-18",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD227",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD227",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C227",
+    "texto": "5.1: la fila 18 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-18",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD227",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD227",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K227",
+    "texto": "5.1: en la fila 18 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-19",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD228",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD228",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C228",
+    "texto": "5.1: la fila 19 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-19",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD228",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD228",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K228",
+    "texto": "5.1: en la fila 19 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-20",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD229",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD229",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C229",
+    "texto": "5.1: la fila 20 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-20",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD229",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD229",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K229",
+    "texto": "5.1: en la fila 20 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-21",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD230",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD230",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C230",
+    "texto": "5.1: la fila 21 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-21",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD230",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD230",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K230",
+    "texto": "5.1: en la fila 21 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-22",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD231",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD231",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C231",
+    "texto": "5.1: la fila 22 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-22",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD231",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD231",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K231",
+    "texto": "5.1: en la fila 22 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-23",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD232",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD232",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C232",
+    "texto": "5.1: la fila 23 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-23",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD232",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD232",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K232",
+    "texto": "5.1: en la fila 23 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-24",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD233",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD233",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C233",
+    "texto": "5.1: la fila 24 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-24",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD233",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD233",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K233",
+    "texto": "5.1: en la fila 24 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-25",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD234",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD234",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C234",
+    "texto": "5.1: la fila 25 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-25",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD234",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD234",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K234",
+    "texto": "5.1: en la fila 25 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-26",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD235",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD235",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C235",
+    "texto": "5.1: la fila 26 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-26",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD235",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD235",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K235",
+    "texto": "5.1: en la fila 26 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-27",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD236",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD236",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C236",
+    "texto": "5.1: la fila 27 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-27",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD236",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD236",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K236",
+    "texto": "5.1: en la fila 27 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-28",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD237",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD237",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C237",
+    "texto": "5.1: la fila 28 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-28",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD237",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD237",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K237",
+    "texto": "5.1: en la fila 28 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-29",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD238",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD238",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C238",
+    "texto": "5.1: la fila 29 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-29",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD238",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD238",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K238",
+    "texto": "5.1: en la fila 29 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "accion-30",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD239",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD239",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "C239",
+    "texto": "5.1: la fila 30 tiene costo y le falta la acción o el factor productivo."
+   },
+   {
+    "id": "accion-fecha-30",
+    "tipo": "siEntonces",
+    "numeral": "5.1",
+    "si": {
+     "celda": "XFD239",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD239",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "K239",
+    "texto": "5.1: en la fila 30 una fecha de término es anterior a su inicio."
+   },
+   {
+    "id": "concurrente-monto",
+    "tipo": "siEntonces",
+    "numeral": "5.2",
+    "si": {
+     "celda": "XFD261",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD261",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "D261",
+    "texto": "5.2: el control concurrente solo corresponde si el costo total pasa de 10 millones de soles."
+   },
+   {
+    "id": "concurrente-tope",
+    "tipo": "siEntonces",
+    "numeral": "5.2",
+    "si": {
+     "celda": "XFD261",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD261",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "D261",
+    "texto": "5.2: el control concurrente pasa del 2 % del costo total."
+   },
+   {
+    "id": "periodos",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD268",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD268",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E268",
+    "texto": "5.3: el cronograma tiene espacio para nueve periodos: usa un periodo mayor (trimestre, semestre)."
+   },
+   {
+    "id": "cronograma-infraestructura",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD272",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD272",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N272",
+    "texto": "5.3: el total de infraestructura no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-equipo",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD273",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD273",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N273",
+    "texto": "5.3: el total de equipo no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-mobiliario",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD274",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD274",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N274",
+    "texto": "5.3: el total de mobiliario no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-vehiculo",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD275",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD275",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N275",
+    "texto": "5.3: el total de vehículo no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-terreno",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD276",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD276",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N276",
+    "texto": "5.3: el total de terreno no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-intangibles",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD277",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD277",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N277",
+    "texto": "5.3: el total de intangibles no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-infraestructura-natural",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD278",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD278",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N278",
+    "texto": "5.3: el total de infraestructura natural no coincide con la suma de sus costos en el numeral 5.1."
+   },
+   {
+    "id": "cronograma-gestion",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD281",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD281",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N281",
+    "texto": "5.3: el total de gestión del proyecto no coincide con el del numeral 5.2."
+   },
+   {
+    "id": "cronograma-expediente",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD282",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD282",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N282",
+    "texto": "5.3: el total de expediente técnico no coincide con el del numeral 5.2."
+   },
+   {
+    "id": "cronograma-supervision",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD283",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD283",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N283",
+    "texto": "5.3: el total de supervisión no coincide con el del numeral 5.2."
+   },
+   {
+    "id": "cronograma-liquidacion",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD284",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD284",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N284",
+    "texto": "5.3: el total de liquidación no coincide con el del numeral 5.2."
+   },
+   {
+    "id": "cronograma-total",
+    "tipo": "siEntonces",
+    "numeral": "5.3",
+    "si": {
+     "celda": "XFD286",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD286",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "N286",
+    "texto": "5.3: el total del cronograma no coincide con el costo total de inversión (numeral 5.2). El aplicativo del MEF no deja registrarlo así."
+   },
+   {
+    "id": "aporte-1",
+    "tipo": "siEntonces",
+    "numeral": "5.4",
+    "si": {
+     "celda": "XFD294",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD294",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "D294",
+    "texto": "5.4: marcaste SÍ y NO: deja una sola."
+   },
+   {
+    "id": "aporte-2",
+    "tipo": "siEntonces",
+    "numeral": "5.4",
+    "si": {
+     "celda": "XFD294",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD294",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "H294",
+    "texto": "5.4: hay aporte de los beneficiarios y falta el monto."
+   },
+   {
+    "id": "aporte-3",
+    "tipo": "siEntonces",
+    "numeral": "5.4",
+    "si": {
+     "celda": "XFD294",
+     "es": 3
+    },
+    "entonces": {
+     "celda": "XFD294",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "H294",
+    "texto": "5.4: marcaste que no hay aporte, pero hay un monto."
+   },
+   {
+    "id": "aporte-4",
+    "tipo": "siEntonces",
+    "numeral": "5.4",
+    "si": {
+     "celda": "XFD294",
+     "es": 4
+    },
+    "entonces": {
+     "celda": "XFD294",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "H294",
+    "texto": "5.4: el aporte es mayor que el costo total de inversión."
+   },
+   {
+    "id": "inicio-operacion",
+    "tipo": "siEntonces",
+    "numeral": "6",
+    "si": {
+     "celda": "XFD322",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD322",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E322",
+    "texto": "6: la operación empieza antes de que termine la ejecución física (numeral 5.1)."
+   },
+   {
+    "id": "peligro-medida-359",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD359",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD359",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F359",
+    "texto": "8.2: «Sismos» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-359",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD359",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD359",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E359",
+    "texto": "8.2: «Sismos» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-359",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC359",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC359",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F359",
+    "texto": "8.2: la medida de «Sismos» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-360",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD360",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD360",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F360",
+    "texto": "8.2: «Tsunamis» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-360",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD360",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD360",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E360",
+    "texto": "8.2: «Tsunamis» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-360",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC360",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC360",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F360",
+    "texto": "8.2: la medida de «Tsunamis» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-361",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD361",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD361",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F361",
+    "texto": "8.2: «Heladas» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-361",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD361",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD361",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E361",
+    "texto": "8.2: «Heladas» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-361",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC361",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC361",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F361",
+    "texto": "8.2: la medida de «Heladas» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-362",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD362",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD362",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F362",
+    "texto": "8.2: «Friajes» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-362",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD362",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD362",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E362",
+    "texto": "8.2: «Friajes» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-362",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC362",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC362",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F362",
+    "texto": "8.2: la medida de «Friajes» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-363",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD363",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD363",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F363",
+    "texto": "8.2: «Erupciones volcánicas» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-363",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD363",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD363",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E363",
+    "texto": "8.2: «Erupciones volcánicas» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-363",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC363",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC363",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F363",
+    "texto": "8.2: la medida de «Erupciones volcánicas» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-364",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD364",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD364",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F364",
+    "texto": "8.2: «Sequías» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-364",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD364",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD364",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E364",
+    "texto": "8.2: «Sequías» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-364",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC364",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC364",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F364",
+    "texto": "8.2: la medida de «Sequías» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-365",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F365",
+    "texto": "8.2: «Granizadas» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-365",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD365",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD365",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E365",
+    "texto": "8.2: «Granizadas» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-365",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC365",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC365",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F365",
+    "texto": "8.2: la medida de «Granizadas» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-366",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD366",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD366",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F366",
+    "texto": "8.2: «Lluvias intensas» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-366",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD366",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD366",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E366",
+    "texto": "8.2: «Lluvias intensas» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-366",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC366",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC366",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F366",
+    "texto": "8.2: la medida de «Lluvias intensas» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-367",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD367",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD367",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F367",
+    "texto": "8.2: «Avalanchas» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-367",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD367",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD367",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E367",
+    "texto": "8.2: «Avalanchas» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-367",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC367",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC367",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F367",
+    "texto": "8.2: la medida de «Avalanchas» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-368",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD368",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD368",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F368",
+    "texto": "8.2: «Flujos de lodo (huaycos)» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-368",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD368",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD368",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E368",
+    "texto": "8.2: «Flujos de lodo (huaycos)» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-368",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC368",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC368",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F368",
+    "texto": "8.2: la medida de «Flujos de lodo (huaycos)» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-369",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD369",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD369",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F369",
+    "texto": "8.2: «Deslizamientos» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-369",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD369",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD369",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E369",
+    "texto": "8.2: «Deslizamientos» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-369",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC369",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC369",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F369",
+    "texto": "8.2: la medida de «Deslizamientos» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-370",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD370",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD370",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F370",
+    "texto": "8.2: «Inundaciones» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-370",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD370",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD370",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E370",
+    "texto": "8.2: «Inundaciones» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-370",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC370",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC370",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F370",
+    "texto": "8.2: la medida de «Inundaciones» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-371",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD371",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD371",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F371",
+    "texto": "8.2: «Vientos fuertes» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-371",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD371",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD371",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E371",
+    "texto": "8.2: «Vientos fuertes» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-371",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC371",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC371",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F371",
+    "texto": "8.2: la medida de «Vientos fuertes» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-372",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD372",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD372",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F372",
+    "texto": "8.2: «Otros peligros» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-372",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD372",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD372",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E372",
+    "texto": "8.2: «Otros peligros» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-372",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC372",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC372",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F372",
+    "texto": "8.2: la medida de «Otros peligros» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "peligro-medida-373",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD373",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD373",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F373",
+    "texto": "8.2: «Otros riesgos relacionados con el cambio climático» tiene un nivel medio o mayor y no tiene medida de reducción."
+   },
+   {
+    "id": "peligro-nivel-373",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFD373",
+     "es": 2
+    },
+    "entonces": {
+     "celda": "XFD373",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "E373",
+    "texto": "8.2: «Otros riesgos relacionados con el cambio climático» tiene una medida y le falta el nivel del peligro."
+   },
+   {
+    "id": "peligro-largo-373",
+    "tipo": "siEntonces",
+    "numeral": "8.2",
+    "si": {
+     "celda": "XFC373",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFC373",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "F373",
+    "texto": "8.2: la medida de «Otros riesgos relacionados con el cambio climático» pasa de 200 caracteres, el máximo del aplicativo del MEF."
+   },
+   {
+    "id": "costo-riesgos",
+    "tipo": "siEntonces",
+    "numeral": "8.3",
+    "si": {
+     "celda": "XFD375",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD375",
+     "es": 0
+    },
+    "nivel": "aviso",
+    "ver": "H375",
+    "texto": "8.3: hay medidas de reducción de riesgos y falta su costo."
+   },
+   {
+    "id": "documento-dos",
+    "tipo": "siEntonces",
+    "numeral": "11",
+    "si": {
+     "celda": "XFD408",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD408",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "E409",
+    "texto": "11: marcaste más de un documento técnico."
+   },
+   {
+    "id": "viable-dos",
+    "tipo": "siEntonces",
+    "numeral": "12.1",
+    "si": {
+     "celda": "XFD419",
+     "es": 1
+    },
+    "entonces": {
+     "celda": "XFD419",
+     "es": 0
+    },
+    "nivel": "error",
+    "ver": "D419",
+    "texto": "12.1: marcaste VIABLE y NO VIABLE."
+   },
+   {
+    "id": "brecha-anio-raro-1",
+    "tipo": "rango",
+    "numeral": "A",
+    "celdas": [
+     "K38"
+    ],
+    "min": 2000,
+    "max": 2050,
+    "nivel": "aviso",
+    "texto": "A: el año del indicador 1 es {valor}: revísalo."
+   },
+   {
+    "id": "brecha-anio-raro-2",
+    "tipo": "rango",
+    "numeral": "A",
+    "celdas": [
+     "K47"
+    ],
+    "min": 2000,
+    "max": 2050,
+    "nivel": "aviso",
+    "texto": "A: el año del indicador 2 es {valor}: revísalo."
+   },
+   {
+    "id": "brecha-anio-raro-3",
+    "tipo": "rango",
+    "numeral": "A",
+    "celdas": [
+     "K56"
+    ],
+    "min": 2000,
+    "max": 2050,
+    "nivel": "aviso",
+    "texto": "A: el año del indicador 3 es {valor}: revísalo."
+   }
+  ]
+ },
+ "profundo": {
+  "identidad": [
+   {
+    "celda": "G76",
+    "nombre": "Entidad"
+   },
+   {
+    "celda": "G77",
+    "nombre": "Unidad Formuladora"
+   },
+   {
+    "celda": "C11",
+    "nombre": "Proyecto"
+   }
+  ],
+  "alcance": [],
+  "consulta": "Formato 07-A, registro de proyecto de inversión, Banco de Inversiones, viabilidad, unidad formuladora, unidad ejecutora de inversiones, costo de inversión, cronograma, brecha, sostenibilidad"
+ }
+}

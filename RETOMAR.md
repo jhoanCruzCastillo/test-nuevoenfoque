@@ -1280,3 +1280,17 @@ eran la unidad de medida en plural, como la dice el documento, que el caso ahora
 39 de 40 (la entidad y la gerencia de Provías; el nombre genérico de las unidades, que desde entonces avisa la revisión). Llenadas desde el editor: tayacaja 53 de 53 y camana 39 de 39.
 **Falta**: probarlo con OpenAI.
 En la plataforma: migración `2026-12-28-000130` (código `5B-D1`, nace archivada); todavía no se aplicó en ninguna base.
+
+## Plantilla nueva: Formato N° 07-A, registro de proyecto de inversión, `fmt-7a` (2026-12-29)
+
+El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Primera etapa: riego (`fte-riego`) y agropecuaria (`fte-adp`).
+
+- `backend/formato7a-fichas.mjs`: un lector por ficha (`FICHAS`) que lleva sus celdas a un proyecto neutro. Una ficha nueva = un lector más.
+- `backend/formato7a.mjs`: `componer` pasa ese proyecto a las celdas de `conocimiento/plantillas/fmt-7a/mapa.json` y dice qué calculó, qué falta y qué no cuadra. No inventa datos ni marca «viable».
+- `backend/xlsx-valores.mjs`: escribe las celdas sin abrir el libro entero y sube el alto de la fila si el texto no cabe.
+- Actualizar: lo generado se guarda en `origen7a/<id>.json`; solo cambian las celdas que siguen como se generaron, y lo escrito a mano se respeta y se informa. Cada actualización cambia la dirección WOPI (`<id>~<tanda>`) para que Collabora no muestre ni guarde su copia vieja.
+- Collabora contesta `success: false` con `result: "unmodified"` si no había nada que guardar: usar `guardadoOk` (`cell-writer.ts`).
+- API para la plataforma: `POST /api/pf/fichas` con `desde`, `GET /api/pf/formato7a`, `GET|POST /api/pf/fichas/<id>/origen`.
+- Prueba: `node pruebas/unidad/formato7a.mjs`.
+
+En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6A, 6B, defensas ribereñas, EBR, salud, salud mental, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública; el perfil va al final porque es texto libre y necesita IA. El llenado con IA del 7A (Contexto IA) no se ha afinado.

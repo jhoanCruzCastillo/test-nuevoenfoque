@@ -28,6 +28,7 @@ import { rutasLlenado } from './rutas/llenado.mjs';
 import { Analizador } from './llenado/analizador.mjs';
 import { esquemaListo } from './llenado/tipos.mjs';
 import { impactoDeCampo, textoDeImpacto } from './llenado/impacto.mjs';
+import { Origenes7A, fichasCon7A, llenar7A } from './formato7a.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const env = process.env;
@@ -50,6 +51,9 @@ const ADJUNTOS_DIR = path.join(STORAGE_DIR, 'adjuntos');
 // Copia de cada archivo tal como se subió: de ahí salen sus bordes originales (ver xlsx-bordes.mjs).
 const ORIGINALES_DIR = path.join(STORAGE_DIR, 'originales');
 const INDEX_PATH = path.join(STORAGE_DIR, 'index.json');
+// Lo que la plataforma escribió en cada Formato 7A y su resumen (ver formato7a.mjs).
+const origenes = new Origenes7A(path.join(STORAGE_DIR, 'origen7a'));
+const FMT_7A = 'fmt-7a';
 const SECRET_PATH = path.join(STORAGE_DIR, '.secret');
 
 const ALLOWED_EXT = new Set(['xlsx', 'xlsm', 'xls', 'ods']);
@@ -448,14 +452,53 @@ async function borrarArchivo(f) {
   await fsp.rm(filePath(f), { force: true });
   await fsp.rm(rutaOriginal(f), { force: true });
   await adjuntos.quitarTodos(f.id);
+  await origenes.quitar(f.id);
   console.log(`[delete] ${f.name} (${f.id})`);
+}
+
+// ---------------------------------------------------------------- Formato 7A generado desde una ficha
+
+/**
+ * Llena el 7A `f` con los datos de la ficha `src` (o lo actualiza, si ya se generó antes) y guarda el resumen.
+ * Que las dos sean de la misma persona lo comprueba ProyectaFácil, el único que puede pedirlo.
+ */
+async function generar7A(f, src) {
+  const falla = (status, message) => Object.assign(new Error(message), { status });
+  if (f.plantilla !== FMT_7A) throw falla(409, 'Solo un Formato 7A se llena desde otra ficha');
+  if (!fichasCon7A().includes(src.plantilla)) throw falla(422, 'Este tipo de ficha todavía no llena el Formato 7A');
+  const p = registro.get(FMT_7A);
+  const mapa = JSON.parse(await fsp.readFile(path.join(CONOCIMIENTO_DIR, 'plantillas', FMT_7A, 'mapa.json'), 'utf8'));
+  await Promise.all([sinTrabajos(src), sinTrabajos(f)]); // los dos, con el último guardado completo
+  return enCola(f, async () => {
+    const previo = await origenes.leer(f.id);
+    const version = src.version;
+    const { generado, resumen } = await llenar7A({ origen: filePath(src), plantilla: src.plantilla, destino: filePath(f), mapa, campos: p.campos, antes: previo?.generado ?? {} });
+    const fecha = new Date().toISOString();
+    if (resumen.cambiados) {
+      f.size = (await fsp.stat(filePath(f))).size;
+      f.modified = fecha;
+      f.version += 1;
+      f.bordesVersion = f.version; // solo cambió el contenido de las celdas
+      // Otra dirección para Collabora: si aún tiene en memoria la copia anterior, no la muestra ni la guarda encima.
+      f.tanda = (f.tanda ?? 0) + 1;
+      await persistIndex();
+    }
+    const datos = { desde: src.id, version, fecha, resumen };
+    await origenes.guardar(f.id, { ...datos, generado });
+    console.log(`[7a] ${f.name}: ${resumen.cambiados} celdas desde ${src.name}`);
+    return datos;
+  });
 }
 
 // ---------------------------------------------------------------- ProyectaFácil (plantillas D1), ver pf.mjs
 //   GET    /api/pf/entrar?t=<token>       el iframe de ProyectaFácil: deja la cookie del archivo y abre el editor
-//   POST   /api/pf/fichas {plantilla, nombre, usuario}   (X-PF-Secret) crea la ficha
+//   POST   /api/pf/fichas {plantilla, nombre, usuario, desde?}   (X-PF-Secret) crea la ficha; un Formato 7A con
+//                                         `desde` (id de la ficha técnica) nace lleno y responde con `origen`
 //   GET    /api/pf/fichas/<id>            (X-PF-Secret) datos del archivo
 //   DELETE /api/pf/fichas/<id>            (X-PF-Secret) la borra con sus adjuntos
+//   GET    /api/pf/formato7a              (X-PF-Secret) tipos de ficha que llenan el Formato 7A
+//   GET    /api/pf/fichas/<id>/origen     (X-PF-Secret) resumen de la última generación del 7A, o null
+//   POST   /api/pf/fichas/<id>/origen {desde}  (X-PF-Secret) lo actualiza desde su ficha, sin tocar lo escrito a mano
 async function manejarPf(req, res, parts, url) {
   if (!pf.activo) return sendJson(res, 404, { error: 'No encontrado' });
   const method = req.method;
@@ -473,19 +516,47 @@ async function manejarPf(req, res, parts, url) {
     res.writeHead(302, { Location: `/?doc=${encodeURIComponent(f.id)}&pf=1&n=${encodeURIComponent(d.n)}`, 'Cache-Control': 'no-store' });
     return res.end();
   }
-  if (parts[2] !== 'fichas') return sendJson(res, 404, { error: 'No encontrado' });
+  if (parts[2] !== 'fichas' && parts[2] !== 'formato7a') return sendJson(res, 404, { error: 'No encontrado' });
   if (!pf.esServidor(req)) return sendJson(res, 401, { error: 'Falta la clave de ProyectaFácil' });
+  if (parts[2] === 'formato7a') return sendJson(res, 200, { fichas: fichasCon7A() });
   if (parts.length === 3 && method === 'POST') {
     const body = await readJsonBody(req);
     try {
+      const src = body.desde ? findFile(String(body.desde)) : null;
+      if (body.desde && !src) return sendJson(res, 404, { error: 'No se encontró la ficha del proyecto' });
       const rec = await crearProyecto(body.plantilla, body.nombre, { pf: { usuario: String(body.usuario ?? '') } });
-      return sendJson(res, 201, publicFile(rec));
+      if (!src) return sendJson(res, 201, publicFile(rec));
+      try {
+        const origen = await generar7A(rec, src);
+        return sendJson(res, 201, { ...publicFile(rec), origen });
+      } catch (e) {
+        console.error(`[7a] ${rec.name}: no se pudo llenar:`, e);
+        await borrarArchivo(rec); // sin sus datos no queda a medias
+        throw Object.assign(new Error(e.status ? e.message : 'no se pudieron pasar los datos de la ficha al Formato 7A'), { status: e.status });
+      }
     } catch (e) {
       return sendJson(res, e.status || 500, { error: e.message });
     }
   }
-  const f = parts.length === 4 ? findFile(parts[3]) : null;
+  const f = parts.length === 4 || (parts.length === 5 && parts[4] === 'origen') ? findFile(parts[3]) : null;
   if (!f) return sendJson(res, 404, { error: 'Archivo no encontrado' });
+  if (parts[4] === 'origen') {
+    if (method === 'GET') {
+      const o = await origenes.leer(f.id);
+      const src = o && findFile(o.desde);
+      return sendJson(res, 200, { origen: o && { fecha: o.fecha, resumen: o.resumen, cambio: !!src && src.version !== o.version } });
+    }
+    if (method !== 'POST') return sendJson(res, 405, { error: 'Método no permitido' });
+    const src = findFile(String((await readJsonBody(req)).desde ?? ''));
+    if (!src) return sendJson(res, 404, { error: 'No se encontró la ficha del proyecto' });
+    try {
+      const { fecha, resumen } = await generar7A(f, src);
+      return sendJson(res, 200, { origen: { fecha, resumen, cambio: false } });
+    } catch (e) {
+      if (!e.status) console.error(`[7a] ${f.name}: no se pudo actualizar:`, e);
+      return sendJson(res, e.status || 500, { error: e.status ? e.message : 'No se pudo actualizar el Formato 7A' });
+    }
+  }
   if (method === 'GET') return sendJson(res, 200, publicFile(f));
   if (method === 'DELETE') {
     await borrarArchivo(f);
@@ -630,7 +701,7 @@ async function handleApi(req, res, url) {
     if (!action) return sendJson(res, 415, { error: `Collabora no soporta .${f.ext}` });
     const ttl = Date.now() + TOKEN_TTL_HOURS * 3600_000;
     const token = signToken({ f: f.id, u: userId, n: userName, o: origin, e: ttl });
-    const wopiSrc = `${WOPI_BASE}/wopi/files/${f.id}`;
+    const wopiSrc = `${WOPI_BASE}/wopi/files/${f.id}${f.tanda ? `~${f.tanda}` : ''}`;
     const sep = action.includes('?') ? (/[?&]$/.test(action) ? '' : '&') : '?';
     return sendJson(res, 200, {
       actionUrl: `${action}${sep}WOPISrc=${encodeURIComponent(wopiSrc)}&lang=es&closebutton=1${COLLABORA_UI_DEFAULTS ? `&ui_defaults=${encodeURIComponent(COLLABORA_UI_DEFAULTS)}` : ''}`,
@@ -647,9 +718,9 @@ async function handleApi(req, res, url) {
 // ---------------------------------------------------------------- WOPI (lo llama Collabora)
 
 async function handleWopi(req, res, url) {
-  const m = /^\/wopi\/files\/([\w-]+)(\/contents)?$/.exec(url.pathname);
+  const m = /^\/wopi\/files\/([\w-]+)(?:~(\d+))?(\/contents)?$/.exec(url.pathname);
   if (!m) return sendJson(res, 404, {});
-  const [, id, contents] = m;
+  const [, id, tanda, contents] = m;
   const tok = verifyToken(url.searchParams.get('access_token'), id);
   if (!tok) return sendJson(res, 401, {});
   const f = findFile(id);
@@ -704,7 +775,8 @@ async function handleWopi(req, res, url) {
     const override = req.headers['x-wopi-override'];
     if (override && override !== 'PUT') return sendJson(res, 501, {});
     const ts = req.headers['x-cool-wopi-timestamp'] || req.headers['x-lool-wopi-timestamp'];
-    if (ts && ts !== f.modified) {
+    // Una copia abierta antes de actualizar el 7A desde su ficha tampoco puede guardarse encima.
+    if ((ts && ts !== f.modified) || Number(tanda ?? 0) !== (f.tanda ?? 0)) {
       req.resume();
       return sendJson(res, 409, { COOLStatusCode: 1010 });
     }

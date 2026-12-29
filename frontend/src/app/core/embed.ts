@@ -7,12 +7,14 @@
  *
  *   ProyectaFácil → aquí   { fuente: 'pf', tipo: 'contexto', accion: 'abrir' | 'cerrar' | 'alternar' }
  *                          { fuente: 'pf', tipo: 'descargar' }
+ *                          { fuente: 'pf', tipo: 'guardar' }                  antes de actualizar el Formato 7A desde su ficha
  *                          { fuente: 'pf', tipo: 'selector-archivos' }        ofrece su ventana para elegir archivos
  *                          { fuente: 'pf', tipo: 'archivos', archivos: File[] }  los que eligió ahí el usuario
  *   aquí → ProyectaFácil   { fuente: 'd1', tipo: 'listo' }                     el documento cargó
  *                          { fuente: 'd1', tipo: 'contexto', abierto }         se abrió o cerró la ventana
  *                          { fuente: 'd1', tipo: 'progreso', llenos, campos, porcentaje }
  *                          { fuente: 'd1', tipo: 'descarga', estado: 'preparando' | 'lista' | 'error' }
+ *                          { fuente: 'd1', tipo: 'guardado', ok }              respuesta a «guardar»
  *                          { fuente: 'd1', tipo: 'elegir-archivos', extensiones, maxMb, nombres }  clic en la zona de subida
  *                          { fuente: 'd1', tipo: 'sesion-vencida' }
  *                          { fuente: 'd1', tipo: 'error', mensaje }             no se pudo abrir (p. ej. disco lleno)
@@ -44,6 +46,7 @@ export const nombreEmbebido = (q.get('n') ?? '').trim().slice(0, 60);
 export type MensajePf =
   | { fuente: 'pf'; tipo: 'contexto'; accion: 'abrir' | 'cerrar' | 'alternar' }
   | { fuente: 'pf'; tipo: 'descargar' }
+  | { fuente: 'pf'; tipo: 'guardar' }
   | { fuente: 'pf'; tipo: 'selector-archivos' }
   | { fuente: 'pf'; tipo: 'archivos'; archivos: File[] };
 

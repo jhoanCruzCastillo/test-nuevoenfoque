@@ -22,7 +22,7 @@ import {
   EditorBridge,
   FieldMarkers,
 } from '../ai-assistant';
-import { saveAndWait } from '../ai-assistant/collabora/cell-writer';
+import { guardadoOk, saveAndWait } from '../ai-assistant/collabora/cell-writer';
 import { simplifyCollaboraUi } from './collabora-ui';
 import { D1Marco } from './d1-marco';
 import { Viewer, initials, toViewer, viewerColor, viewerTitle } from './viewers';
@@ -187,11 +187,18 @@ export class Editor implements OnDestroy {
     }
   }
 
+  /** Guarda lo que Collabora tenga sin guardar y avisa a ProyectaFácil. Una hoja dormida ya se guardó al dormirse. */
+  private async guardar() {
+    const ok = !this.bridge.ready() || (await saveAndWait(this.bridge, 20_000)) || this.bridge.isActive() === false;
+    avisarPf({ tipo: 'guardado', ok });
+  }
+
   // Mensajes de Collabora (PostMessage API de WOPI) y, dentro de ProyectaFácil, de su página.
   private handleMessage(e: MessageEvent) {
     const pf = mensajePf(e);
     if (pf) {
       if (pf.tipo === 'descargar') void this.descargar();
+      if (pf.tipo === 'guardar') void this.guardar();
       return;
     }
     if (e.origin !== window.location.origin) return;
@@ -232,8 +239,8 @@ export class Editor implements OnDestroy {
         if (!v.Modified) this.avisarAvance();
         break;
       case 'Action_Save_Resp':
-        this.save.set(v.success === false ? 'error' : 'guardado');
-        if (v.success !== false) this.avisarAvance();
+        this.save.set(guardadoOk(v) ? 'guardado' : 'error');
+        if (guardadoOk(v)) this.avisarAvance();
         break;
       case 'Get_Views_Resp':
         if (Array.isArray(v)) this.viewers.set(v.map(toViewer));

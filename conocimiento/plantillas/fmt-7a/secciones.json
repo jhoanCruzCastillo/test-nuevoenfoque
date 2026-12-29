@@ -1,0 +1,326 @@
+[
+ {
+  "id": "0",
+  "titulo": "Nombre y código del proyecto",
+  "padre": null,
+  "archivo": "instructivo/0.md",
+  "caracteres": 887,
+  "filaIni": 9,
+  "filaFin": 22
+ },
+ {
+  "id": "A",
+  "titulo": "Alineamiento a una brecha prioritaria",
+  "padre": null,
+  "archivo": "instructivo/A.md",
+  "caracteres": 457,
+  "filaIni": 23,
+  "filaFin": 64
+ },
+ {
+  "id": "B",
+  "titulo": "Institucionalidad",
+  "padre": null,
+  "archivo": "instructivo/B.md",
+  "caracteres": 282,
+  "filaIni": 65,
+  "filaFin": 90
+ },
+ {
+  "id": "1",
+  "titulo": "Identificación",
+  "padre": null,
+  "archivo": "instructivo/1.md",
+  "caracteres": 107,
+  "filaIni": 91,
+  "filaFin": 150
+ },
+ {
+  "id": "1.1",
+  "titulo": "Código de la unidad productora",
+  "padre": "1",
+  "archivo": "instructivo/1.1.md",
+  "caracteres": 201,
+  "filaIni": 95,
+  "filaFin": 101
+ },
+ {
+  "id": "1.2",
+  "titulo": "Nombre de la unidad productora",
+  "padre": "1",
+  "archivo": "instructivo/1.2.md",
+  "caracteres": 89,
+  "filaIni": 102,
+  "filaFin": 107
+ },
+ {
+  "id": "1.3",
+  "titulo": "Naturaleza de intervención",
+  "padre": "1",
+  "archivo": "instructivo/1.3.md",
+  "caracteres": 78,
+  "filaIni": 108,
+  "filaFin": 109
+ },
+ {
+  "id": "1.4",
+  "titulo": "Servicio a intervenir",
+  "padre": "1",
+  "archivo": "instructivo/1.4.md",
+  "caracteres": 88,
+  "filaIni": 110,
+  "filaFin": 111
+ },
+ {
+  "id": "1.5",
+  "titulo": "Localización de la unidad productora",
+  "padre": "1",
+  "archivo": "instructivo/1.5.md",
+  "caracteres": 219,
+  "filaIni": 112,
+  "filaFin": 127
+ },
+ {
+  "id": "1.6",
+  "titulo": "Ámbito de influencia",
+  "padre": "1",
+  "archivo": "instructivo/1.6.md",
+  "caracteres": 141,
+  "filaIni": 128,
+  "filaFin": 150
+ },
+ {
+  "id": "2",
+  "titulo": "Justificación del proyecto",
+  "padre": null,
+  "archivo": "instructivo/2.md",
+  "caracteres": 66,
+  "filaIni": 151,
+  "filaFin": 170
+ },
+ {
+  "id": "2.1",
+  "titulo": "Objetivo del proyecto",
+  "padre": "2",
+  "archivo": "instructivo/2.1.md",
+  "caracteres": 226,
+  "filaIni": 153,
+  "filaFin": 163
+ },
+ {
+  "id": "2.2",
+  "titulo": "Beneficiarios directos",
+  "padre": "2",
+  "archivo": "instructivo/2.2.md",
+  "caracteres": 313,
+  "filaIni": 164,
+  "filaFin": 170
+ },
+ {
+  "id": "3",
+  "titulo": "Alternativas del proyecto",
+  "padre": null,
+  "archivo": "instructivo/3.md",
+  "caracteres": 242,
+  "filaIni": 171,
+  "filaFin": 178
+ },
+ {
+  "id": "4",
+  "titulo": "Balance oferta demanda",
+  "padre": null,
+  "archivo": "instructivo/4.md",
+  "caracteres": 485,
+  "filaIni": 179,
+  "filaFin": 202
+ },
+ {
+  "id": "5",
+  "titulo": "Acciones, costos y cronograma",
+  "padre": null,
+  "archivo": "instructivo/5.md",
+  "caracteres": 58,
+  "filaIni": 203,
+  "filaFin": 319
+ },
+ {
+  "id": "5.1",
+  "titulo": "Metas físicas, costos y plazos",
+  "padre": "5",
+  "archivo": "instructivo/5.1.md",
+  "caracteres": 359,
+  "filaIni": 206,
+  "filaFin": 249
+ },
+ {
+  "id": "5.2",
+  "titulo": "Otros costos de inversión",
+  "padre": "5",
+  "archivo": "instructivo/5.2.md",
+  "caracteres": 244,
+  "filaIni": 250,
+  "filaFin": 263
+ },
+ {
+  "id": "5.3",
+  "titulo": "Cronograma de inversión",
+  "padre": "5",
+  "archivo": "instructivo/5.3.md",
+  "caracteres": 404,
+  "filaIni": 264,
+  "filaFin": 290
+ },
+ {
+  "id": "5.4",
+  "titulo": "Financiamiento con recursos públicos",
+  "padre": "5",
+  "archivo": "instructivo/5.4.md",
+  "caracteres": 151,
+  "filaIni": 291,
+  "filaFin": 297
+ },
+ {
+  "id": "5.5",
+  "titulo": "Cronograma de metas físicas",
+  "padre": "5",
+  "archivo": "instructivo/5.5.md",
+  "caracteres": 327,
+  "filaIni": 298,
+  "filaFin": 312
+ },
+ {
+  "id": "5.6",
+  "titulo": "Costo a precios sociales",
+  "padre": "5",
+  "archivo": "instructivo/5.6.md",
+  "caracteres": 163,
+  "filaIni": 313,
+  "filaFin": 319
+ },
+ {
+  "id": "6",
+  "titulo": "Operación y mantenimiento",
+  "padre": null,
+  "archivo": "instructivo/6.md",
+  "caracteres": 161,
+  "filaIni": 320,
+  "filaFin": 332
+ },
+ {
+  "id": "7",
+  "titulo": "Criterios de decisión",
+  "padre": null,
+  "archivo": "instructivo/7.md",
+  "caracteres": 256,
+  "filaIni": 333,
+  "filaFin": 346
+ },
+ {
+  "id": "8",
+  "titulo": "Análisis de sostenibilidad",
+  "padre": null,
+  "archivo": "instructivo/8.md",
+  "caracteres": 72,
+  "filaIni": 347,
+  "filaFin": 381
+ },
+ {
+  "id": "8.1",
+  "titulo": "Análisis de sostenibilidad",
+  "padre": "8",
+  "archivo": "instructivo/8.1.md",
+  "caracteres": 161,
+  "filaIni": 349,
+  "filaFin": 355
+ },
+ {
+  "id": "8.2",
+  "titulo": "Medidas de reducción de riesgos",
+  "padre": "8",
+  "archivo": "instructivo/8.2.md",
+  "caracteres": 139,
+  "filaIni": 356,
+  "filaFin": 374
+ },
+ {
+  "id": "8.3",
+  "titulo": "Costo de las medidas",
+  "padre": "8",
+  "archivo": "instructivo/8.3.md",
+  "caracteres": 115,
+  "filaIni": 375,
+  "filaFin": 376
+ },
+ {
+  "id": "8.4",
+  "titulo": "Unidad que financiará la operación y mantenimiento",
+  "padre": "8",
+  "archivo": "instructivo/8.4.md",
+  "caracteres": 138,
+  "filaIni": 377,
+  "filaFin": 378
+ },
+ {
+  "id": "8.5",
+  "titulo": "Organización privada",
+  "padre": "8",
+  "archivo": "instructivo/8.5.md",
+  "caracteres": 128,
+  "filaIni": 379,
+  "filaFin": 381
+ },
+ {
+  "id": "9",
+  "titulo": "Modalidad de ejecución",
+  "padre": null,
+  "archivo": "instructivo/9.md",
+  "caracteres": 137,
+  "filaIni": 382,
+  "filaFin": 396
+ },
+ {
+  "id": "10",
+  "titulo": "Fuente de financiamiento",
+  "padre": null,
+  "archivo": "instructivo/10.md",
+  "caracteres": 58,
+  "filaIni": 397,
+  "filaFin": 405
+ },
+ {
+  "id": "11",
+  "titulo": "Documento técnico",
+  "padre": null,
+  "archivo": "instructivo/11.md",
+  "caracteres": 255,
+  "filaIni": 406,
+  "filaFin": 414
+ },
+ {
+  "id": "12",
+  "titulo": "Conclusiones",
+  "padre": null,
+  "archivo": "instructivo/12.md",
+  "caracteres": 61,
+  "filaIni": 415,
+  "filaFin": 442
+ },
+ {
+  "id": "12.1",
+  "titulo": "Resultado",
+  "padre": "12",
+  "archivo": "instructivo/12.1.md",
+  "caracteres": 194,
+  "filaIni": 417,
+  "filaFin": 422
+ },
+ {
+  "id": "12.2",
+  "titulo": "Argumentos",
+  "padre": "12",
+  "archivo": "instructivo/12.2.md",
+  "caracteres": 146,
+  "filaIni": 423,
+  "filaFin": 442
+ }
+]
