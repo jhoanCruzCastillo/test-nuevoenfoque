@@ -1283,7 +1283,7 @@ En la plataforma: migración `2026-12-28-000130` (código `5B-D1`, nace archivad
 
 ## Plantilla nueva: Formato N° 07-A, registro de proyecto de inversión, `fmt-7a` (2026-12-29)
 
-El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Primera etapa: riego (`fte-riego`) y agropecuaria (`fte-adp`).
+El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Lo llenan riego (`fte-riego`), agropecuaria (`fte-adp`) y, desde el 2026-12-30, EBR (`fte-ebr`).
 
 - `backend/formato7a-fichas.mjs`: un lector por ficha (`FICHAS`) que lleva sus celdas a un proyecto neutro. Una ficha nueva = un lector más.
 - `backend/formato7a.mjs`: `componer` pasa ese proyecto a las celdas de `conocimiento/plantillas/fmt-7a/mapa.json` y dice qué calculó, qué falta y qué no cuadra. No inventa datos ni marca «viable».
@@ -1291,6 +1291,9 @@ El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del 
 - Actualizar: lo generado se guarda en `origen7a/<id>.json`; solo cambian las celdas que siguen como se generaron, y lo escrito a mano se respeta y se informa. Cada actualización cambia la dirección WOPI (`<id>~<tanda>`) para que Collabora no muestre ni guarde su copia vieja.
 - Collabora contesta `success: false` con `result: "unmodified"` si no había nada que guardar: usar `guardadoOk` (`cell-writer.ts`).
 - API para la plataforma: `POST /api/pf/fichas` con `desde`, `GET /api/pf/formato7a`, `GET|POST /api/pf/fichas/<id>/origen`.
+- EBR (`leerEducacion`): la ficha trae más que las del MIDAGRI (programa, OPMI, UEI, UEP, beneficiarios proyectados, costos con indirectos, control concurrente, VAC y CAE). Se avisa lo que no cabe (3 servicios, 4 códigos modulares, 30 acciones, 9 periodos: un cronograma más largo se junta en periodos mayores) y las modalidades que el 7A no tiene.
+- La ficha EBR oficial cruza en 16.3 las filas de equipo y mobiliario y no suma las acciones desde la fila 706: las metas físicas del 7A se calculan, no se copian. Las filas del aporte (851 a 858) están ocultas y vienen con «NO» de fábrica.
+- Al probar, no escribir en una ficha con `ponerValores` y leerla enseguida: vacía los resultados de las fórmulas. Hay que pasarla antes por Collabora.
 - Prueba: `node pruebas/unidad/formato7a.mjs`.
 
-En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6A, 6B, defensas ribereñas, EBR, salud, salud mental, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública; el perfil va al final porque es texto libre y necesita IA. El llenado con IA del 7A (Contexto IA) no se ha afinado.
+En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6A, 6B, defensas ribereñas, salud, salud mental, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública; el perfil va al final porque es texto libre y necesita IA. El llenado con IA del 7A (Contexto IA) no se ha afinado.

@@ -3,6 +3,8 @@
  "una": {
   "nombre": "C11",
   "programaNo": "E17",
+  "programaSi": "E18",
+  "programaCodigo": "E20",
   "funcion": "E25",
   "division": "E27",
   "grupo": "E29",
@@ -33,7 +35,8 @@
   "costoRiesgos": "H375",
   "uep": "H377",
   "privada": "H379",
-  "argumentos": "C425"
+  "argumentos": "C425",
+  "concurrente": "D261"
  },
  "servicios": [
   {

@@ -31,11 +31,13 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const plantillas = path.join(RAIZ, 'conocimiento', 'plantillas');
 const mapa = JSON.parse(fs.readFileSync(path.join(plantillas, 'fmt-7a', 'mapa.json'), 'utf8'));
 const una = mapa.una;
+const suma = (xs) => xs.reduce((a, b) => a + (b ?? 0), 0);
+const R30 = (m) => [...m.acciones, ...Object.values(m.otras)];
 
 // ---- datos sueltos
 igual('número con separador de miles', [numero('1 250'), numero('1,250.50'), numero('S/ 30'), numero('dos')], [1250, 1250.5, 30, undefined]);
 igual('fecha: mes y año, día completo, imposible', [fecha('05/2027'), fecha('01/05/2027'), fecha('31/02/2027'), fecha('mayo')], [46508, 46508, undefined, undefined]);
-igual('fichas que llenan el 7A', fichasCon7A(), ['fte-riego', 'fte-adp']);
+igual('fichas que llenan el 7A', fichasCon7A(), ['fte-riego', 'fte-adp', 'fte-ebr']);
 
 // ---- lector y compositor con una ficha de riego inventada
 const DG = 'DATOS GENERALES';
@@ -81,12 +83,75 @@ igual('los ceros de una ficha sin datos quedan pendientes', [[`E${mapa.capacidad
 }
 igual('una ficha vacía no inventa datos', [...vacia.valores.keys()].filter((c) => c !== `E${mapa.documento[1]}`), []);
 
+// ---- educación básica regular, con una ficha inventada
+const escritas = [...r.valores.keys()]; // más abajo se comprueba que todas sean campos del formato
+{
+  const fila = (r, xs) => Object.fromEntries(Object.entries(xs).map(([c, x]) => [`${c}${r}`, x]));
+  const meses = 'EFGHIKLMNOPQ';
+  const FICHA = {
+    C13: 'MEJORAMIENTO del servicio educativo de inicial y primaria de la I.E. Ejemplo', L18: 'MEJORAMIENTO', L20: 'X', L23: 123456, G27: '22- Educación', G31: 0,
+    I39: 'Gobierno Local', I47: 'Gobierno Local', I55: 'Gobierno Local', I63: 'Municipalidad de Ejemplo',
+    K70: 'X', K71: 'X', D70: 'Servicio de Educación Inicial', D71: 'Servicio de Educación Primaria', P70: 'X', P72: 'X',
+    ...fila(80, { D: 'Calidad inicial', H: '%', M: 50, O: 1, P: 'Local educativo' }), ...fila(81, { D: 'Calidad primaria', H: '%' }), ...fila(88, { D: 'Cobertura inicial' }), ...fila(89, { D: 'Cobertura primaria' }),
+    D104: 'PIURA', D106: 'PIURA', D108: 'TAMBOGRANDE', G106: 'EJEMPLO', E118: '0000001', L118: 'Sí', E119: '0000002', L119: 'No', E120: '0000003', L212: 500000, O212: 9400000,
+    ...fila(144, { G: 'PIURA', I: 'PIURA', L: 'TAMBOGRANDE', N: 'Centro' }), ...fila(145, { G: 'PIURA', I: 'PIURA', L: 'TAMBOGRANDE' }),
+    C466: 'Los estudiantes acceden a un servicio adecuado', F478: 'Construcción de aulas, ', L500: 2, L502: 10, L504: 12,
+    ...fila(602, { D: 'Estudiantes de Educación Inicial (ciclo 1)', H: 'Estudiantes', K: 10, N: 100 }), ...fila(604, { D: 'Estudiantes de Educación Primaria', H: 'Estudiantes', K: 0, N: 0 }), K607: 10, N607: 100,
+    ...fila(614, { F: 8, H: 0, I: 12, L: 1, M: 12 }), ...fila(615, { F: 20, H: 1, I: 25, L: 2, M: 25 }),
+    ...fila(678, { D: 'Construcción', E: 'Aula', H: 'Infraestructura', I: 'aulas', K: 2, L: 'm2', M: 100, O: 1180, T: 1000, R: 46508 }),
+    ...fila(679, { D: 'Construcción', E: 'Muro de contención', H: 'Infraestructura', I: 'estructuras', K: 1, L: 'ml', M: 30, O: 236, T: 200 }),
+    ...fila(680, { D: 'Adquisición', E: 'Mobiliario de aula', H: 'Mobiliario', I: 'Nro. Mobiliario', K: 40, L: 0, M: '-', O: 118, T: 100 }), ...fila(681, { K: '-', M: '-', O: 0, T: 0 }),
+    C473: 'Infraestructura adecuada', C474: 'Mobiliario adecuado', C792: 'Capacitación', K792: 50,
+    K801: 10, K802: 20, K803: 30, K804: 40, K807: 1684, K812: 0, H822: 46508, H823: 'meses', H824: 12, R843: 1684,
+    ...Object.fromEntries([...meses].flatMap((c) => [[`${c}829`, 118], [`${c}830`, 118], [`${c}831`, 0]])), O833: 59, Q833: 59, Q834: 0, Q835: 50, E838: 10,
+    F857: 'X', I872: '05/2028', I873: '10 años', ...fila(881, { G: 5 }), G903: 1400, K909: 1500, K910: 15, K911: 200, I902: 0, M909: 300,
+    C921: 'La municipalidad mantiene el local.', M957: 'Municipalidad de Ejemplo', M959: 'APAFA Ejemplo', M955: 200,
+    ...fila(931, { C: 'Sismos', E: 'Sí', F: 'Muy Alto', K: 'Reforzamiento', P: 'Sí' }), ...fila(932, { C: 'Heladas', E: 'Sí', F: 'Medio', K: 'Doble vidrio', P: 'No' }),
+    M975: 'X', M978: 'X', C978: '5. Modalidad de Administración Indirecta - Convenio', K984: 'X', K996: 'X', C1011: 'Consultora Ejemplo', G1011: 0, C1028: 'Cierra la brecha.', F1022: 'X',
+  };
+  const e = componer(leerProyecto('fte-ebr', libro({ FICHA })), mapa);
+  const w = (c) => e.valores.get(c);
+  const avisa = (re) => e.avisos.some((a) => re.test(a.texto));
+  const falta = (c) => e.faltantes.some((f) => f.celda === c);
+  const s = mapa.servicios;
+  const [a1] = mapa.acciones;
+  const fd = mapa.documento[1];
+  const del = (r) => mapa.periodosCol.map((c) => w(`${c}${r}`));
+  igual('EBR: el nombre viene armado de la ficha', w(una.nombre), 'MEJORAMIENTO DEL SERVICIO EDUCATIVO DE INICIAL Y PRIMARIA DE LA I.E. EJEMPLO');
+  igual('EBR: programa de inversión con su código', [w(una.programaSi), w(una.programaNo), w(una.programaCodigo)], ['X', undefined, '123456']);
+  igual('EBR: un cero de fórmula no es un texto', [w(una.grupo), falta(una.grupo), w(`H${fd}`), falta(`H${fd}`)], [undefined, true, undefined, true]);
+  igual('EBR: primero la brecha de calidad; lo que no cabe se avisa', [s.map((x) => w(x.indicador)), avisa(/4 indicadores de brecha.*Cobertura primaria/)], [['Calidad inicial', 'Calidad primaria', 'Cobertura inicial'], true]);
+  igual('EBR: copia OPMI, UF, UEI y UEP', [mapa.opmi[0], mapa.uf[0], mapa.uei[0], mapa.uep].map(w), ['Gobierno Local', 'Gobierno Local', 'Gobierno Local', 'Municipalidad de Ejemplo']);
+  igual('EBR: los códigos modulares que se intervienen', mapa.upCodigo.map(w), ['0000001', '0000003', undefined, undefined]);
+  igual('EBR: una localización copiada por fórmula no es otro lugar', [w(mapa.ambito[0][3]), w(mapa.ambito[1][0])], ['Centro', undefined]);
+  igual('EBR: beneficiarios proyectados por la ficha', [w(una.beneficiarios), w(una.beneficiariosUltimo), w(una.beneficiariosSuma)], ['Estudiantes de Educación Inicial (ciclo 1): 10', 10, 100]);
+  igual('EBR: la capacidad de inicial suma sus dos ciclos', ['E', 'F', 'G'].map((c) => w(`${c}${mapa.capacidad[0]}`)), [28, 25, 62]);
+  igual('EBR: la acción se copia con sus indirectos', ['B', 'C', 'D', 'G', 'I', 'J'].map((c) => w(`${c}${a1}`)), ['Infraestructura adecuada', 'Construcción', 'Aula', 2, 100, 1180]);
+  igual('EBR: el mobiliario no lleva dimensión; el intangible no pide activo', [w(`H${a1 + 2}`), w(`E${a1 + 3}`), falta(`D${a1 + 3}`)], [undefined, 'Intangibles', false]);
+  igual('EBR: doce meses se juntan en seis bimestres', [w(una.tipoPeriodo), w(una.periodos), del(mapa.cronograma.Infraestructura), del(mapa.cronograma.Mobiliario).slice(4, 6)], ['Bimestre', 6, [236, 236, 236, 236, 236, 236, undefined, undefined, undefined], [59, 59]]);
+  igual('EBR: las metas suman el total de la ficha', [suma(del(mapa.metas.Infraestructura)), suma(del(mapa.metas.Mobiliario)), w(`D${mapa.metas.Mobiliario}`)], [100, 40, 'Nro. Mobiliario']);
+  igual('EBR: el costo total cuadra', [avisa(/no coincide|suman/), suma(R30(mapa).map((r) => w(`J${r}`))) + suma(mapa.otrosCostos.map(w))], [false, 1684]);
+  igual('EBR: «10 años» es 10', w(una.funcionamiento), 10);
+  igual('EBR: costo-eficacia sin VAN; la alternativa 2 sin costos no lleva indicadores', [0, 3, 4, 6].map((i) => w(`E${mapa.criterios[i]}`)).concat(w(`F${mapa.criterios[3]}`)), [undefined, 1500, 200, 15, undefined]);
+  igual('EBR: peligros; una medida sin presupuesto se avisa', [w(`E${mapa.peligros.Sismos}`), w(`F${mapa.peligros.Sismos}`), w(`F${mapa.peligros.Heladas}`), avisa(/Doble vidrio/)], ['Muy alto', 'Reforzamiento', undefined, true]);
+  igual('EBR: costo de las medidas con indirectos', w(una.costoRiesgos), 236);
+  igual('EBR: financia la entidad y la organización privada', [w(una.uep), w(una.privada)], ['Municipalidad de Ejemplo', 'APAFA Ejemplo']);
+  igual('EBR: modalidad sin equivalente', [w(mapa.modalidad[1]), avisa(/Convenio/)], ['X', true]);
+  igual('EBR: quien elaboró la ficha y sus argumentos', [w(`F${fd}`), w(una.argumentos)], ['Consultora Ejemplo', 'Cierra la brecha.']);
+  igual('EBR: no marca VIABLE aunque la ficha lo diga', [w(mapa.viable), falta(mapa.viable)], [undefined, true]);
+  const otras = componer(leerProyecto('fte-ebr', libro({ FICHA: { ...FICHA, H823: 'trimestres', H824: 40 } })), mapa);
+  igual('EBR: si ni juntando cabe, se avisa', otras.avisos.some((a) => /40 periodos/.test(a.texto)), true);
+  const nueva = componer(leerProyecto('fte-ebr', await abrirLibro(path.join(plantillas, 'fte-ebr', 'base.xlsx'))), mapa);
+  igual('EBR: una ficha vacía no inventa datos', [...nueva.valores.keys()], [una.funcion, una.division, una.sector, `E${fd}`]);
+  escritas.push(...e.valores.keys());
+}
+
 // ---- el libro
 const base = path.join(plantillas, 'fmt-7a', 'base.xlsx');
 const reg = Registro.cargar(path.join(RAIZ, 'conocimiento')).get('fmt-7a');
 igual('la plantilla carga en el editor', [!!reg?.rutaBase, reg.campos.length > 1000], [true, true]);
 const libres = new Set(reg.campos.map((c) => c.celda));
-igual('todo lo que escribe es un campo del formato', [...r.valores.keys()].filter((c) => !libres.has(c)), []);
+igual('todo lo que escribe es un campo del formato', escritas.filter((c) => !libres.has(c)), []);
 lanza('no escribe en una celda que no existe', () => ponerValores(fs.readFileSync(base), mapa.hoja, new Map([['ZZ9999', 1]])), /no tiene las celdas/);
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'f7a-'));

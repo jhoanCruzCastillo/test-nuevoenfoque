@@ -121,10 +121,10 @@ FIN = F(384)
 
 def mapa():
     """Las celdas de la base por su nombre: así la generación no repite números de fila."""
-    una = {k: c(v) for k, v in dict(nombre='C11', programaNo='E17', funcion='E25', division='E27', grupo='E29', sector='E31', tipologia='F43', naturaleza='D84', objeto='D86', nacional='D106', objetivo='C127', indicador='H130',
+    una = {k: c(v) for k, v in dict(nombre='C11', programaNo='E17', programaSi='E18', programaCodigo='E20', funcion='E25', division='E27', grupo='E29', sector='E31', tipologia='F43', naturaleza='D84', objeto='D86', nacional='D106', objetivo='C127', indicador='H130',
                                     indicadorUm='H131', meta='H132', fuenteMeta='H133', beneficiarios='F137', beneficiariosUm='F138', beneficiariosUltimo='F139', beneficiariosSuma='F140', horizonte='D164', inicioEjecucion='E208',
                                     tipoPeriodo='E209', periodos='E210', aporteSi='D236', aporteNo='D238', aporte='H236', inicioOperacion='E264', funcionamiento='E265', sostenibilidad='C293', costoRiesgos='H317', uep='H319',
-                                    privada='H321', argumentos='C367').items()}
+                                    privada='H321', argumentos='C367').items()} | {'concurrente': B.CONCURRENTE}
     return {'hoja': B.P, 'una': una, 'servicios': [dict(servicio=f'F{b}', indicador=f'G{b + 2}', um=f'G{b + 4}', espacio=f'I{b + 4}', anio=f'K{b + 4}', valor=f'M{b + 4}', contribucion=f'G{b + 6}') for b in B.BLOQUE],
             'uf': [f'G{r}' for r in B.ORGANOS['UF']], 'opmi': [f'G{r}' for r in B.ORGANOS['OPMI']], 'uei': [f'G{r}' for r in B.ORGANOS['UEI']], 'uep': c('G71'), 'viable': c('D361'), 'upCodigo': [f'I{r}' for r in B.CODIGOS], 'upNombre': [f'I{r}' for r in B.NOMBRES_UP],
             'localizacion': [[f'{x}{F(90) + j}' for j in range(5)] for x in B.LUGARES], 'ambito': [[f'{x}{a + j}' for j in range(4)] for a in B.AMBITO for x in B.LUGARES],
