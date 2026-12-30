@@ -27,7 +27,7 @@ igual('solo las fichas técnicas son origen', ['fte-riego', 'ftg-6a', 'fts-riego
 
 // Cada ficha en blanco se reconoce; con lector, además, es exacta.
 const registro = await Registro.cargar(path.dirname(plantillas));
-const conLector = ['fte-riego', 'fte-adp', 'fte-ebr', 'fte-salud', 'fte-salud-mental'];
+const conLector = ['fte-riego', 'fte-adp', 'fte-ebr', 'fte-salud', 'fte-salud-mental', 'ftg-6a'];
 for (const id of [...conLector, 'ftg-6b', 'fte-ciai']) {
   const f = await reconocerFicha(registro, registro.get(id).rutaBase);
   igual(`${id}: reconocida`, [f?.plantilla, f?.exacta], [id, conLector.includes(id)]);

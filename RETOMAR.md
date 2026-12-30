@@ -1283,7 +1283,7 @@ En la plataforma: migración `2026-12-28-000130` (código `5B-D1`, nace archivad
 
 ## Plantilla nueva: Formato N° 07-A, registro de proyecto de inversión, `fmt-7a` (2026-12-29)
 
-El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Lo llenan riego (`fte-riego`), agropecuaria (`fte-adp`) y, desde el 2026-12-30, EBR (`fte-ebr`), salud (`fte-salud`) y salud mental (`fte-salud-mental`).
+El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Lo llenan riego (`fte-riego`), agropecuaria (`fte-adp`) y, desde el 2026-12-30, EBR (`fte-ebr`), salud (`fte-salud`), salud mental (`fte-salud-mental`) y el Formato 6A (`ftg-6a`).
 
 - `backend/formato7a-fichas.mjs`: un lector por ficha (`FICHAS`) que lleva sus celdas a un proyecto neutro. Una ficha nueva = un lector más.
 - `backend/formato7a.mjs`: `componer` pasa ese proyecto a las celdas de `conocimiento/plantillas/fmt-7a/mapa.json` y dice qué calculó, qué falta y qué no cuadra. No inventa datos ni marca «viable».
@@ -1293,10 +1293,16 @@ El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del 
 - API para la plataforma: `POST /api/pf/fichas` con `desde`, `GET /api/pf/formato7a`, `GET|POST /api/pf/fichas/<id>/origen`.
 - EBR (`leerEducacion`): la ficha trae más que las del MIDAGRI (programa, OPMI, UEI, UEP, beneficiarios proyectados, costos con indirectos, control concurrente, VAC y CAE). Se avisa lo que no cabe (3 servicios, 4 códigos modulares, 30 acciones, 9 periodos: un cronograma más largo se junta en periodos mayores) y las modalidades que el 7A no tiene.
 - La ficha EBR oficial cruza en 16.3 las filas de equipo y mobiliario y no suma las acciones desde la fila 706: las metas físicas del 7A se calculan, no se copian. Las filas del aporte (851 a 858) están ocultas y vienen con «NO» de fábrica.
+- Formato 6A (`leerGeneralSimplificada`): sirve para cualquier sector, así que trae menos que las demás. Quedan pendientes, con su sitio: programa, OPMI, UEI, UEP, beneficiarios, costo social y capacidad actual. Lo que se decidió:
+  - 4: la capacidad optimizada es la oferta del año 1; la «con proyecto» le suma la contribución solo si hay un servicio.
+  - 2.1: la ficha repite en el objetivo el valor actual del indicador; no se copia como meta y se avisa.
+  - 5.1: las fechas salen de la etapa (sección 11), iguales para todas las acciones, y se informa. «Otros (línea de base)» se suma a la gestión del proyecto.
+  - 8.2: solo pasan los riesgos de desastres y de cambio climático. La ficha da probabilidad e impacto, no el nivel: se avisa.
+  - Coordenadas en una sola celda: `coordenadas` entiende decimales, grados y UTM, y las pasa a UTM.
 - Al probar, no escribir en una ficha con `ponerValores` y leerla enseguida: vacía los resultados de las fórmulas. Hay que pasarla antes por Collabora.
 - Prueba: `node pruebas/unidad/formato7a.mjs`.
 
-En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6A, 6B, defensas ribereñas, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública. Esas fichas y los perfiles los lee la IA (ver abajo).
+En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6B, defensas ribereñas, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública. Esas fichas y los perfiles los lee la IA (ver abajo).
 
 ### Ficha de origen: 7A desde archivos propios (2026-12-30)
 
@@ -1315,5 +1321,5 @@ El 7A también se crea subiendo archivos («Subir archivos» → «Crear y empez
 - Un monto partido en dos renglones de un PDF se vuelve a unir (`cifrasEnteras` en `pdf-texto.mjs`).
 - Pruebas: `node pruebas/unidad/ficha-origen.mjs`.
 - Afinado con Claude el 2026-12-30 (US$ 3,41 de 5; `claude-haiku-5-5`). Última lectura de los perfiles de prueba: 121/121, 130/131 y 66/69. El origen se identificó bien en todos los casos. Las mismas fichas con lector, leídas por la IA como si fueran externas: 218/328 (salud), 308/369 (salud mental) y 408/474 (EBR); por eso conviene subir el Excel oficial. Fichas sin lector, revisadas a mano: 6B, riego tecnificado, defensas ribereñas, CIAI, saneamiento rural y urbano, carreteras y limpieza pública.
-- Falta: OpenAI, la 6A, archivos escaneados. En carreteras la ficha da las acciones a costo directo: el total no cuadra con el cronograma y el análisis lo avisa.
+- Falta: OpenAI, archivos escaneados. En carreteras la ficha da las acciones a costo directo: el total no cuadra con el cronograma y el análisis lo avisa.
 - Una petición de más de 100 000 tokens cuesta 5 veces más y `ia.jsonl` no lo cuenta: leer la ficha grande de limpieza pública costó cerca de US$ 0,83.

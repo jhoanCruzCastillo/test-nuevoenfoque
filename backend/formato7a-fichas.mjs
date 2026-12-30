@@ -575,6 +575,16 @@ export function aUtm(a, b) {
   return { este: Math.round(este), norte: Math.round(norte), zona };
 }
 
+const NATURAL = /desastre|climatic|sismo|inunda|desliza|lluvia|huayco|helada|friaje|granizo|viento|sequia|erosion/;
+const CON_FILA = /inundac|huayco|flujo|desliza|movimientos? en masa|lluvia|helada|friaje|sismo|tsunami|sequia|volcan|granizo|granizada|avalancha|alud|viento/;
+/** El 8.2 del formato es de desastres y cambio climático; estas fichas mezclan ahí los riesgos legales, sociales y otros. */
+function soloNaturales(riesgos, avisos) {
+  const natural = (x) => NATURAL.test(norma(`${x.tipo} ${x.nombre}`));
+  const ajenos = riesgos.filter((x) => !natural(x));
+  if (ajenos.length) avisos?.push({ numeral: '8.2', donde: 'costoRiesgos', texto: `Estos riesgos de la ficha no son de desastres ni de cambio climático y no se copiaron: ${ajenos.map((x) => x.nombre).join('; ')}.` });
+  return riesgos.filter(natural).map((x) => ({ ...x, grupo: /climatic/.test(norma(x.tipo)) && !CON_FILA.test(norma(x.nombre)) ? 'Otros riesgos relacionados con el cambio climático' : undefined }));
+}
+
 const leerSalud = (F) => (L) => {
   const d = (c) => L.dato(SA, c);
   const n = (c) => L.num(SA, c);
@@ -754,18 +764,13 @@ const leerSalud = (F) => (L) => {
   ];
   p.financiaOperacion = { publica: p.operador, privada: { v: undefined } };
 
-  // El 8.2 del formato es de desastres y cambio climático; la ficha mezcla ahí los riesgos legales y sociales.
-  const natural = (x) => /desastre|climatic|sismo|inunda|desliza|lluvia|huayco|helada|friaje|granizo|viento|sequia|erosion/.test(norma(`${x.tipo} ${x.nombre}`));
   const riesgo = (r, [tipo2, que, nivel, medida]) => ({ tipo: t(`${tipo2}${r}`) ?? '', nombre: t(`${que}${r}`) ?? t(`${tipo2}${r}`), nivel: t(`${nivel}${r}`), medidas: [t(`${medida}${r}`)].filter(Boolean), costo: n(`${F.costoMedida}${r}`) });
   let riesgos = R(...F.mitigacion).map((r) => riesgo(r, ['C', 'I', 'U', 'X'])).filter((x) => x.nombre);
   if (riesgos.length) {
-    const ajenos = riesgos.filter((x) => !natural(x));
-    if (ajenos.length) avisos.push({ numeral: '8.2', donde: 'costoRiesgos', texto: `Estos riesgos de la ficha no son de desastres ni de cambio climático y no se copiaron: ${ajenos.map((x) => x.nombre).join('; ')}.` });
-    p.costoRiesgosHoja = suma(riesgos.filter(natural).map((x) => x.costo)) || undefined;
+    p.costoRiesgosHoja = suma(soloNaturales(riesgos, avisos).map((x) => x.costo)) || undefined;
     p.notaCostoRiesgos = 'El costo suma las medidas de desastres y de cambio climático de la ficha (E3.2).';
   } else riesgos = R(...F.riesgosTecnicos).map((r) => ({ ...riesgo(r, ['C', 'G', 'P', 'S']), costo: undefined })).filter((x) => x.nombre); // E3.2 sin llenar: el E2.4.2
-  const conocidos = /inundac|huayco|flujo|desliza|movimientos? en masa|lluvia|helada|friaje|sismo|tsunami|sequia|volcan|granizo|granizada|avalancha|alud|viento/;
-  p.peligros = riesgos.filter(natural).map((x) => ({ ...x, grupo: /climatic/.test(norma(x.tipo)) && !conocidos.test(norma(x.nombre)) ? 'Otros riesgos relacionados con el cambio climático' : undefined }));
+  p.peligros = soloNaturales(riesgos);
 
   const modalidadDe = (v) => {
     const s = norma(v);
@@ -781,12 +786,209 @@ const leerSalud = (F) => (L) => {
   return p;
 };
 
+// ---------------------------------------------------------------- Formato 6A (ficha técnica general simplificada)
+const PERIODO_6A = { meses: 'Mes', bimestres: 'Bimestre', trimestres: 'Trimestre', cuatrimestres: 'Cuatrimestre', semestres: 'Semestre', anos: 'Año' };
+
+/** Coordenadas escritas en una sola celda: «-12.86, -72.69», «12°51'58" S 72°41'36" O» o ya en UTM. */
+export function coordenadas(texto) {
+  const s = String(texto ?? '');
+  const gms = [...s.matchAll(/(\d+(?:[.,]\d+)?)\s*[°º](?:\s*(\d+(?:[.,]\d+)?)\s*['’′](?:\s*(\d+(?:[.,]\d+)?)\s*(?:["”″]|''))?)?/g)].map((m) => -[1, 2, 3].reduce((a, i) => a + Number(String(m[i] ?? 0).replace(',', '.')) / 60 ** (i - 1), 0));
+  const xs = gms.length === 2 ? gms : (s.match(/-?\d+(?:[.,]\d+)?/g) ?? []).map((x) => Number(x.replace(',', '.')));
+  const [este, norte] = [xs.find((x) => x >= 100000 && x < 1000000), xs.find((x) => x >= 7900000 && x <= 10000000)];
+  if (este && norte) return { este, norte };
+  return xs.length === 2 ? aUtm(xs[0], xs[1]) : undefined;
+}
+
+function leerGeneralSimplificada(L) {
+  const [UP, BR, SO, GE] = ['UNIDAD PRODUCTORA', 'BRECHA DE SERVICIO', 'SOSTENIBILIDAD', 'GESTIÓN'];
+  // Una fórmula que apunta a una celda vacía da 0: no es un texto.
+  const t = (h, c) => {
+    const v = L.val(h, c);
+    return v === 0 || v === '0' ? undefined : v;
+  };
+  const dt = (h, c) => L.dato(h, c, t(h, c));
+  const d = (c) => dt(DG, c);
+  const avisos = [];
+  const p = {
+    documento: 'Ficha técnica simplificada',
+    donde: {
+      activo: (a) => `${CT}, celda E${a.fila}`,
+      acciones: `${CT}, 8.01`,
+      fechas: `${GE}, 11.01`,
+      cronograma: `${CT}, 8.04`,
+      metas: `${CT}, 8.05`,
+      aporte: `${CT}, 8.04 (celdas C165 y C167)`,
+      criterios: `${ES}, 9.01`,
+      modalidad: `${GE}, 11.02`,
+      fuente: `${GE}, 11.03`,
+      localizacion: `${UP}, 3.03`,
+      utm: `${UP}, 3.03, columna O`,
+      capacidad: `${BR}, 6.03`,
+      ambito: 'AREA DE ESTUDIO, 2.02',
+    },
+    avisos,
+    uf: ['R9', 'R11', 'R13', 'R15'].map(d), funcion: d('G21'), division: d('G23'), grupo: d('G25'), sector: d('G27'), tipologia: d('G29'), naturaleza: d('B36'),
+    objeto: d('M43'), objetoNombre: d('J36'), localizacionTexto: localizacionTexto(L, 'Q36'),
+  };
+  // «… en el mercado San Isidro» + «distrito de Santa Ana»: falta la palabra que los une.
+  const lugar = norma(p.localizacionTexto.v);
+  const une = /^(distrito|departamento|centro poblado|caserio|anexo|sector|barrio|asentamiento)\b/.test(lugar) ? 'del ' : /^(provincia|ciudad|localidad|comunidad|region|urbanizacion)\b/.test(lugar) ? 'de la ' : '';
+  if (une) p.localizacionTexto.v = une + p.localizacionTexto.v;
+
+  // Un servicio con hasta tres indicadores y una sola contribución, que va en la unidad del servicio (instructivo, 1.04).
+  const contribucion = d('M52');
+  const filas = [47, 48, 49].filter((r) => t(DG, `B${r}`));
+  p.servicios = (filas.length ? filas : [47]).map((r, i) => ({ servicio: d('M43'), indicador: d(`B${r}`), um: d(`M${r}`), espacio: d(`Q${r}`), anio: d(`U${r}`), valor: L.dato(DG, `Y${r}`, enPorcentaje(L.val(DG, `Y${r}`), t(DG, `B${r}`))), contribucion: i ? undefined : contribucion }));
+
+  const codigos = String(t(UP, 'J7') ?? '').split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  p.up = { nombre: dt(UP, 'F5'), codigo: { v: codigos[0] }, codigos };
+  const zonas = new Set();
+  p.localizacion = R(14, 19).filter((r) => ['C', 'F', 'I', 'L'].some((x) => t(UP, `${x}${r}`))).map((r) => {
+    const escrita = t(UP, `O${r}`);
+    const c = coordenadas(escrita);
+    if (c?.zona) zonas.add(c.zona);
+    if (escrita && !c) avisos.push({ numeral: '1.5', donde: 'utm', texto: `La ficha escribe las coordenadas así: «${escrita}». No se pudieron pasar a UTM: complétalas a mano.` });
+    return { lugar: ['C', 'F', 'I', 'L'].map((x) => t(UP, `${x}${r}`)), utm: c && `${c.este}; ${c.norte}`, utmIlegible: escrita && !c };
+  });
+  if (zonas.size) p.notaUtm = `Las coordenadas geográficas de la ficha se convirtieron a UTM (WGS84, zona ${[...zonas].join(' y ')} sur).`;
+  p.ambito = lugares(L, 'AREA DE ESTUDIO', R(25, 34), ['C', 'G', 'K', 'O']);
+
+  // El valor del objetivo repite el del indicador de brecha: es el punto de partida, no la meta.
+  p.objetivo = { texto: dt(PO, 'B45'), indicador: dt(PO, 'F45'), um: dt(PO, 'M45'), meta: null, fuente: null };
+  const hoy = L.num(PO, 'N45');
+  if (hoy !== undefined && p.objetivo.indicador.v) avisos.push({ numeral: '2.1', donde: 'meta', texto: `La ficha repite en el objetivo el valor actual del indicador (${hoy}): es el punto de partida, no la meta. Escribe el valor que se quiere alcanzar.` });
+  p.beneficiarios = { total: { v: undefined } };
+
+  // Oferta y demanda, una fila por servicio.
+  const anios = (r) => cols('F', 'O').map((c) => L.num(BR, `${c}${r}`));
+  const servicios = R(0, 5)
+    .map((i) => {
+      const de = (c) => [15, 29, 43].map((r) => t(BR, `${c}${r + i}`)).find((v) => v !== undefined);
+      return { i, servicio: de('B'), um: de('E'), demanda: anios(15 + i), oferta: anios(29 + i), brecha: anios(43 + i) };
+    })
+    .filter((s) => s.servicio || [...s.demanda, ...s.oferta].some((v) => v !== undefined));
+  p.capacidad = servicios.map((s) => ({ servicio: s.servicio, um: s.um, actual: undefined, optimizada: { v: s.oferta[0], donde: `${BR}, celda F${29 + s.i}` } }));
+  const mas = numero(contribucion.v);
+  // La contribución es la capacidad con proyecto menos la optimizada; con varios servicios no se sabe cuánto toca a cada uno.
+  if (servicios.length === 1 && servicios[0].oferta[0] !== undefined && mas !== undefined) p.capacidad[0].conProyecto = servicios[0].oferta[0] + mas;
+  if (servicios.some((s) => s.oferta[0] !== undefined)) p.notaCapacidad = 'La capacidad optimizada es la oferta optimizada del año 1 (6.03). La ficha no pide la capacidad actual.';
+  const unidades = new Set(servicios.map((s) => norma(s.um)));
+  p.servicios[0].umContribucion = unidades.size === 1 ? String(servicios[0].um ?? '').toLowerCase() : '';
+  p.brecha = servicios.map((s) => ({
+    servicio: s.servicio,
+    um: s.um,
+    donde: `${BR}, 6.02 y 6.03`,
+    anios: s.demanda.map((n, j) => (n !== undefined && s.oferta[j] !== undefined ? s.oferta[j] - n : undefined)),
+  }));
+  if (!p.brecha.length) p.brecha = [{ anios: [], donde: `${BR}, 6.02 y 6.03` }];
+  p.notaBrecha = 'La ficha resta la oferta de la demanda; aquí va al revés, oferta menos demanda, y lo que falta sale en negativo.';
+  const H = 'HORIZONTE DE EVALUACIÓN';
+  p.horizonte = { total: { v: L.num(H, 'H7') > 0 && L.num(H, 'H10') > 0 ? L.num(H, 'H12') : undefined, donde: `${H}, 5.01` }, funcionamiento: L.num(H, 'H10') };
+
+  // Costos: cada acción ya trae gastos generales, utilidad e IGV. Las tres tablas (8.01, 8.04 y 8.05) siguen el mismo orden.
+  const grupos = [[10, 11, 20], [21, 22, 27], [28, 29, 32], [33, 34, 37], [38, 39, 42], [43, 44, 47]];
+  // Las fechas van por etapa: la ficha no las relaciona con cada acción de 8.01.
+  const etapa = (...filas) => filas.map((r) => [L.val(GE, `F${r}`), L.val(GE, `G${r}`)]).find((x) => x.some((v) => v !== undefined)) ?? [];
+  const [et, eje] = [etapa(15, 9), etapa(29, 23)];
+  const fechas = [et[0], et[1], eje[0], eje[1]];
+  const montos = (r, a, b) => cols(a, b).map((c) => L.num(CT, `${c}${r}`) ?? 0);
+  const acciones = [];
+  const metas = [];
+  let k = -1;
+  for (const [titulo, a, b] of grupos)
+    for (const r of R(a, b)) {
+      k += 1;
+      const [riesgo, enMetas] = [titulo === 43, 176 + k];
+      const costo = L.num(CT, `N${r}`) ?? 0;
+      const crono = montos(r + 100, 'I', 'T');
+      if (!t(CT, `B${r}`) && !(costo > 0) && !crono.some((x) => x > 0)) continue;
+      const factor = t(CT, `G${r}`);
+      acciones.push({
+        fila: r,
+        componente: riesgo ? RIESGOS : t(CT, `B${titulo}`),
+        accion: t(CT, `B${r}`),
+        activo: t(CT, `E${r}`),
+        factor,
+        fisica: { um: t(CT, `I${r}`), cantidad: L.num(CT, `J${r}`) },
+        dimension: { um: t(CT, `K${r}`), cantidad: L.num(CT, `L${r}`) },
+        costoDirecto: costo,
+        costo,
+        fechas,
+        riesgo,
+        cronograma: { factor, montos: crono },
+      });
+      const fisico = montos(enMetas, 'J', 'U');
+      if (t(CT, `H${enMetas}`) && fisico.some((x) => x > 0)) metas.push({ factor, um: t(CT, `H${enMetas}`), montos: fisico, costo });
+    }
+  const sinCosto = acciones.filter((x) => !(x.costo > 0));
+  if (sinCosto.length) avisos.push({ numeral: '5.1', donde: 'acciones', texto: `En la ficha no tienen costo: ${sinCosto.map((x) => x.accion ?? `la fila ${x.fila}`).join('; ')}.` });
+  if (acciones.length && fechas.some((x) => x !== undefined)) p.notaFechas = 'Las fechas son las de la etapa (expediente técnico y ejecución) en el plan de implementación de la ficha (11.01), iguales para todas las acciones: ajústalas si alguna empieza o termina en otro momento.';
+  // El formato pide una fila por factor: en la unidad de su acción más costosa se suman las que usan la misma.
+  const porFactor = new Map();
+  for (const x of [...metas].sort((x, y) => y.costo - x.costo)) {
+    const y = porFactor.get(norma(x.factor));
+    if (!y) porFactor.set(norma(x.factor), { factor: x.factor, um: x.um, montos: [...x.montos] });
+    else if (norma(y.um) === norma(x.um)) x.montos.forEach((n, j) => (y.montos[j] += n));
+  }
+  p.notaMetas = 'Las metas físicas salen del cuadro 8.05 de la ficha. Cada factor va en la unidad de su acción más costosa y suma solo las acciones que usan esa unidad.';
+
+  // «Otros (línea de base, etc.)» no tiene fila en el formato: va con la gestión, para que el total sea el de la ficha.
+  const otros = R(58, 61).map((r) => L.dato(CT, `E${r}`));
+  const otrosCronograma = R(152, 155).map((r) => montos(r, 'D', 'O'));
+  const lineaBase = L.num(CT, 'E62');
+  if (lineaBase > 0) {
+    otros[0] = { v: (numero(otros[0].v) ?? 0) + lineaBase };
+    montos(156, 'D', 'O').forEach((n, j) => (otrosCronograma[0][j] += n));
+    p.notaOtros = `La gestión del proyecto incluye los S/ ${lineaBase.toLocaleString('en-US').replace(/,/g, ' ')} que la ficha pone en «Otros (línea de base, etc.)», porque el formato no tiene esa fila.`;
+  }
+  const [si, no] = [L.si(CT, 'C165'), L.si(CT, 'C167')];
+  const tipo = L.val(CT, 'F103');
+  p.costos = {
+    acciones,
+    conIndirectosDeLaFicha: true,
+    otros,
+    otrosCronograma,
+    metas: [...porFactor.values()].map((x) => ({ ...x, total: x.montos.reduce((a, b) => a + b, 0) })),
+    total: L.num(CT, 'E66'),
+    totalCronograma: L.num(CT, 'P158'),
+    inicioEjecucion: dt(CT, 'F102'),
+    tipoPeriodo: L.dato(CT, 'F103', PERIODO_6A[norma(tipo)] ?? tipo),
+    periodos: dt(CT, 'F104'),
+    aporte: L.num(CT, 'H165'),
+    marcaAporte: si && !no,
+    respondeSinAporte: no && !si,
+    inicioOperacion: dt(CT, 'G84'),
+    funcionamiento: dt(CT, 'G85'),
+    // Sin proyecto: operación y mantenimiento; con proyecto: operación y mantenimiento.
+    oym: R(91, 94).map((r) => ({ donde: `${CT}, fila ${r}`, montos: cols('F', 'O').map((c) => L.num(CT, `${c}${r}`)) })),
+  };
+
+  p.alternativas = R(0, 2).map((i) => ({ ...dt(PO, `B${99 + 3 * i}`), criterios: R(9, 15).map((r) => L.num(ES, `${'FGH'[i]}${r}`)), acciones: [], redactada: true }));
+  p.costoEficacia = p.alternativas[0].criterios[0] === undefined && p.alternativas[0].criterios.slice(3).some((n) => n !== undefined);
+
+  p.sostenibilidad = sostenibilidad(L, R(7, 10)).map((x, i) => ({ ...x, v: x.v && t(SO, `K${7 + i}`) ? `${String(x.v).replace(/\.$/, '')} (fuente: ${t(SO, `K${7 + i}`)})` : x.v }));
+  p.operador = dt(SO, 'G7');
+  const riesgos = R(18, 25).map((r) => ({ tipo: t(SO, `B${r}`) ?? '', nombre: t(SO, `E${r}`) ?? t(SO, `B${r}`), probabilidad: t(SO, `H${r}`), impacto: t(SO, `J${r}`), medidas: [t(SO, `L${r}`)].filter(Boolean) })).filter((x) => x.nombre);
+  p.peligros = soloNaturales(riesgos, avisos);
+  if (p.peligros.length) avisos.push({ numeral: '8.2', donde: 'costoRiesgos', texto: `La ficha no da el nivel de cada peligro, sino su probabilidad y su impacto. Con eso pon bajo, medio o alto: ${p.peligros.map((x) => `${x.nombre} (probabilidad ${norma(x.probabilidad) || 'sin llenar'}, impacto ${norma(x.impacto) || 'sin llenar'})`).join('; ')}.` });
+  else if (acciones.some((x) => x.riesgo && x.costo > 0)) avisos.push({ numeral: '8.2', donde: 'costoRiesgos', texto: 'La ficha tiene en 8.01 medidas de reducción del riesgo o de mitigación ambiental con costo, pero ninguno de sus riesgos (10.02) es de desastres ni de cambio climático. Llena el peligro que reducen o quita este costo.' });
+  p.notaRiesgos = 'El costo suma todas las medidas del último grupo de 8.01, que junta la reducción del riesgo y la mitigación ambiental: quita las que sean solo ambientales.';
+
+  // La ficha las lista en otro orden que el 7A: directa, contrata, APP, núcleo ejecutor, obras por impuestos.
+  const mod = R(48, 52).map((r) => L.si(GE, `G${r}`));
+  p.modalidad = [mod[0], mod[1], mod[2], mod[4], mod[3]];
+  p.fuente = R(58, 62).map((r) => L.si(GE, `G${r}`));
+  p.atributos = String(t('CONCLUSIONES', 'B6') ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
+  return p;
+}
+
 const FICHAS = {
   'fte-riego': leerRiego,
   'fte-adp': leerAgropecuaria,
   'fte-ebr': leerEducacion,
   'fte-salud': leerSalud(FILAS_SALUD['fte-salud']),
   'fte-salud-mental': leerSalud(FILAS_SALUD['fte-salud-mental']),
+  'ftg-6a': leerGeneralSimplificada,
 };
 
 /** Tipos de ficha de los que se puede generar el 7A. */

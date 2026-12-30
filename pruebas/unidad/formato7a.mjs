@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { componer, fecha, fichasCon7A, llenar7A, Origenes7A } from '../../backend/formato7a.mjs';
-import { aUtm, leerProyecto, numero } from '../../backend/formato7a-fichas.mjs';
+import { aUtm, coordenadas, leerProyecto, numero } from '../../backend/formato7a-fichas.mjs';
 import { ponerValores } from '../../backend/xlsx-valores.mjs';
 import { abrirLibro } from '../../backend/xlsx-celdas.mjs';
 import { inflate, readZip } from '../../backend/xlsx-lock.mjs';
@@ -37,7 +37,7 @@ const R30 = (m) => [...m.acciones, ...Object.values(m.otras)];
 // ---- datos sueltos
 igual('número con separador de miles', [numero('1 250'), numero('1,250.50'), numero('S/ 30'), numero('dos')], [1250, 1250.5, 30, undefined]);
 igual('fecha: mes y año, día completo, imposible', [fecha('05/2027'), fecha('01/05/2027'), fecha('31/02/2027'), fecha('mayo')], [46508, 46508, undefined, undefined]);
-igual('fichas que llenan el 7A', fichasCon7A(), ['fte-riego', 'fte-adp', 'fte-ebr', 'fte-salud', 'fte-salud-mental']);
+igual('fichas que llenan el 7A', fichasCon7A(), ['fte-riego', 'fte-adp', 'fte-ebr', 'fte-salud', 'fte-salud-mental', 'ftg-6a']);
 
 // ---- lector y compositor con una ficha de riego inventada
 const DG = 'DATOS GENERALES';
@@ -181,6 +181,74 @@ for (const [plantilla, archivo, { up, sectorUf, colUei, obj, ind, acc, eje, fun,
   igual(`${n} no marca VIABLE`, [w(mapa.viable), falta(mapa.viable)], [undefined, true]);
   const nueva = componer(leerProyecto(plantilla, await abrirLibro(path.join(plantillas, plantilla, archivo))), mapa);
   igual(`${n} una ficha vacía no inventa establecimiento, costos ni beneficiarios`, [mapa.upNombre[0], una.nombre, una.beneficiariosUltimo, `J${a1}`, mapa.localizacion[0][0]].map((c) => nueva.valores.get(c)), Array(5).fill(undefined));
+  escritas.push(...e.valores.keys());
+}
+
+// ---- Formato 6A
+{
+  const cerca = (x, e, n) => !!x && Math.abs(x.este - e) < 60 && Math.abs(x.norte - n) < 60;
+  igual('6A: coordenadas en una celda, escritas de varias formas', ['-12.0464, -77.0428', '-12,0464; -77,0428', `12°02'47" S  77°02'34" O`, 'Lat: -12.0464 Long: -77.0428', '18L 277617 8667488', 'E 277617 N 8667488'].map((x) => cerca(coordenadas(x), 277617, 8667488)), Array(6).fill(true));
+  igual('6A: unas coordenadas que no se entienden no se inventan', [coordenadas('-12.0464'), coordenadas('ver plano'), coordenadas(undefined), coordenadas('40.4, -3.7')], Array(4).fill(undefined));
+  igual('6A: fechas con el nombre del mes', [fecha('mayo de 2027'), fecha('Setiembre 2028'), fecha('septiembre de 2028'), fecha('15 de mayo del 2027'), fecha('mes 3 de 2027'), fecha('por definir 2027')], [46508, 46997, 46997, 46522, undefined, undefined]);
+
+  const fila = (r, desde, xs) => Object.fromEntries(xs.map((x, i) => [`${String.fromCharCode(desde.charCodeAt(0) + i)}${r}`, x]));
+  const accion = (r, B, E, G, I, J, N, mas) => ({ [`B${r}`]: B, [`E${r}`]: E, [`G${r}`]: G, [`I${r}`]: I, [`J${r}`]: J, [`N${r}`]: N, [`G${r + 100}`]: G, ...mas });
+  const F6 = {
+    'DATOS GENERALES': { R9: 'Gobierno Local', G21: '08 Comercio', G29: 'Mercado de abastos', B36: 'Mejoramiento', J36: 'servicio de comercialización en el mercado Ejemplo', Q36: 'distrito de Ejemplo', M43: 'Servicio de comercialización', B47: 'Porcentaje de mercados inadecuados', M47: 'Porcentaje', U47: 2025, Y47: 0.889, B48: 'Porcentaje de puestos sin servicio', M52: 96 },
+    'AREA DE ESTUDIO': { ...Object.fromEntries([['C', 'Cusco'], ['G', 'Cusco'], ['K', 'Ejemplo'], ['O', 'Centro']].map(([c, v]) => [`${c}25`, v])), C10: 'Lima' },
+    'UNIDAD PRODUCTORA': { F5: 'Mercado Ejemplo', J7: 'MA-01, MA-02', C14: 'Cusco', F14: 'Cusco', I14: 'Ejemplo', L14: 'Centro', O14: '-13.5183, -71.9781', C15: 'Cusco', O15: 'ver plano' },
+    'PROBLEMA-OBJETIVO': { B45: 'Adecuado servicio', F45: 'Porcentaje de mercados inadecuados', M45: 'Porcentaje', N45: 0.889, B99: 'Módulo de un piso', B102: 'Módulo de dos pisos' },
+    'HORIZONTE DE EVALUACIÓN': { H7: 1.5, H10: 10, H12: 11.5 },
+    'BRECHA DE SERVICIO': { B15: 'Venta', E15: 'Puestos/Año', ...fila(15, 'F', [100, 110]), ...fila(29, 'F', [4, 4]), ...fila(43, 'F', [96, 106]) },
+    'COSTO TOTAL': {
+      B10: 'Infraestructura adecuada', ...accion(11, 'Construcción del módulo', 'Puestos', 'Infraestructura', 'Puesto', 96, 1000, { K11: 'm2', L11: 50, I111: 400, L111: 600, H176: 'm2', J176: 20, M176: 30 }),
+      ...accion(12, 'Construcción de cobertura', 'Cobertura', 'Infraestructura', 'Cobertura', 1, 500, { K12: 'm2', L12: 10, J112: 500, H177: 'm2', K177: 10 }),
+      B21: 'Equipamiento adecuado', ...accion(22, 'Adquisición de balanzas', 'Balanzas', 'Equipamiento', 'Equipo', 5, 200, { I122: 200, H186: 'Equipo', J186: 5 }),
+      B43: 'Medidas de reducción del riesgo y de mitigación ambiental', ...accion(44, 'Construcción de canaletas', 'Drenaje', 'Infraestructura', 'Canaleta', 2, 100, { I144: 100, H204: 'm', J204: 7 }),
+      E58: 30, E59: 20, E60: 10, E61: 5, E62: 15, E66: 1880, G84: 'setiembre de 2028', G85: 10, ...fila(93, 'F', [9, 9]),
+      F102: 'mayo de 2027', F103: 'Cuatrimestres', F104: 12, ...fila(152, 'D', [30]), ...fila(153, 'D', [20]), ...fila(154, 'D', [10]), O155: 5, ...fila(156, 'D', [0, 15]), P158: 1880, H167: 1880,
+    },
+    'EVALUACION SOCIAL': { F9: 1500, F10: 0.21, G9: 900 },
+    SOSTENIBILIDAD: { G7: 'Municipalidad de Ejemplo', K7: 'ROF', B18: 'Legal', E18: 'Reclamos por los puestos', B19: 'Contexto de cambio climático', E19: 'Lluvias más intensas', H19: 'Media', J19: 'Moderado', L19: 'Canaletas', B20: 'Contexto de cambio climático', E20: 'Tormentas que dañan la red', L20: 'Cable autosoportado' },
+    'GESTIÓN': { F9: 46510, G9: 46600, F29: 46610, G29: 46900, G52: 'X', G58: 'x', G62: 'X' },
+    CONCLUSIONES: { B6: 'Es socialmente rentable\nEs sostenible' },
+  };
+  const e = componer(leerProyecto('ftg-6a', libro(F6)), mapa);
+  const w = (c) => e.valores.get(c);
+  const falta = (c) => e.faltantes.some((f) => f.celda === c);
+  const avisa = (re) => e.avisos.some((a) => re.test(a.texto));
+  const calcula = (re) => e.calculados.some((a) => re.test(a.texto));
+  const del = (r) => mapa.periodosCol.map((c) => w(`${c}${r}`)).slice(0, 5);
+  const [a1] = mapa.acciones;
+  const [s1, s2] = mapa.servicios;
+  igual('6A: el nombre une el servicio con su lugar', w(una.nombre), 'MEJORAMIENTO DEL SERVICIO DE COMERCIALIZACIÓN EN EL MERCADO EJEMPLO DEL DISTRITO DE EJEMPLO');
+  igual('6A: es una ficha simplificada', w(`E${mapa.documento[0]}`), 'X');
+  igual('6A: un servicio con dos indicadores y una sola contribución', [s1, s2].map((x) => [w(x.servicio), w(x.valor), w(x.contribucion), falta(x.contribucion)]), [['Servicio de comercialización', 88.9, 96, false], ['Servicio de comercialización', undefined, undefined, true]]);
+  igual('6A: varios códigos de unidad productora', mapa.upCodigo.slice(0, 3).map(w), ['MA-01', 'MA-02', undefined]);
+  igual('6A: coordenadas a UTM; las que no se entienden se avisan', [/^\d{6}; \d{7}$/.test(w(mapa.localizacion[0][4])), w(mapa.localizacion[1][4]), falta(mapa.localizacion[1][4]), avisa(/ver plano/)], [true, undefined, false, true]);
+  igual('6A: el ámbito es el área de influencia, no la de estudio', [w(mapa.ambito[0][0]), w(mapa.ambito[1][0])], ['Cusco', undefined]);
+  igual('6A: el valor actual del indicador no es la meta', [w(una.meta), falta(una.meta), avisa(/punto de partida/)], [undefined, true, true]);
+  igual('6A: la capacidad con proyecto suma la contribución', ['E', 'F', 'G'].map((c) => w(`${c}${mapa.capacidad[0]}`)), [undefined, 4, 100]);
+  igual('6A: la brecha es oferta menos demanda', mapa.anios.slice(0, 3).map((c) => w(`${c}${mapa.brecha[0]}`)), [-96, -106, undefined]);
+  igual('6A: acciones con su componente, factor y fechas de la etapa', ['B', 'C', 'D', 'E', 'G', 'I', 'J', 'K', 'L', 'M', 'N'].map((c) => w(`${c}${a1 + 2}`)), ['Equipamiento adecuado', 'Adquisición de balanzas', 'Balanzas', 'Equipo', 5, undefined, 200, 46510, 46600, 46610, 46900]);
+  igual('6A: la línea de base va con la gestión y el total cuadra', [w(mapa.otrosCostos[0]), avisa(/suman|no coincide/), calcula(/línea de base/)], [45, false, true]);
+  igual('6A: doce cuatrimestres se juntan en cuatro años', [w(una.tipoPeriodo), w(una.periodos), del(mapa.cronograma.Infraestructura), del(mapa.cronogramaOtros[0]), del(mapa.cronogramaOtros[3])], ['Año', 4, [1000, 600, undefined, undefined, undefined], [45, undefined, undefined, undefined, undefined], [undefined, undefined, undefined, 5, undefined]]);
+  igual('6A: las metas de cada factor, solo en la unidad de su acción más costosa', [w(`D${mapa.metas.Infraestructura}`), del(mapa.metas.Infraestructura), w(`D${mapa.metas.Equipo}`), del(mapa.metas.Equipo)[0]], ['m2', [30, 30, undefined, undefined, undefined], 'Equipo', 5]);
+  igual('6A: sin respuesta sobre el aporte, no se marca NO', [w(una.aporteNo), w(una.aporteSi), falta(una.aporteSi)], [undefined, undefined, true]);
+  const con = (marcas) => componer(leerProyecto('ftg-6a', libro({ ...F6, 'COSTO TOTAL': { ...F6['COSTO TOTAL'], ...marcas } })), mapa).valores;
+  igual('6A: aporte respondido', [con({ C167: 'X' }), con({ C165: 'X', H165: 80 }), con({ C165: 'X', C167: 'X' })].map((v) => [v.get(una.aporteSi), v.get(una.aporteNo), v.get(una.aporte)]), [[undefined, 'X', undefined], ['X', undefined, 80], [undefined, undefined, undefined]]);
+  igual('6A: costo social y beneficiarios quedan pendientes: la ficha no los pide', [mapa.social[0], una.beneficiariosUltimo].map(falta), [true, true]);
+  igual('6A: indicadores de las dos alternativas', ['E', 'F'].map((c) => w(`${c}${mapa.criterios[0]}`)), [1500, 900]);
+  igual('6A: riesgos naturales sin inventar su nivel; el legal se avisa', [w(`F${mapa.peligros['Lluvias intensas']}`), w(`E${mapa.peligros['Lluvias intensas']}`), falta(`E${mapa.peligros['Lluvias intensas']}`), avisa(/probabilidad media, impacto moderado/), avisa(/no se copiaron: Reclamos por los puestos/)], ['Canaletas', undefined, true, true, true]);
+  igual('6A: un riesgo climático sin fila propia va en «otros»', Object.entries(mapa.peligros).filter(([, r]) => w(`F${r}`) === 'Cable autosoportado').map(([n]) => n), ['Otros riesgos relacionados con el cambio climático']);
+  igual('6A: costo de las medidas', w(una.costoRiesgos), 100);
+  igual('6A: obras por impuestos y dos fuentes', [mapa.modalidad.map(w), mapa.fuente.map(w)], [[undefined, undefined, undefined, 'X', undefined], ['X', undefined, undefined, undefined, 'X']]);
+  igual('6A: los argumentos dan la contribución en la unidad del servicio', [/con 96 puestos\/año\./.test(w(una.argumentos)), /Es sostenible\./.test(w(una.argumentos))], [true, true]);
+  igual('6A: no marca VIABLE', [w(mapa.viable), falta(mapa.viable)], [undefined, true]);
+  const sinPeligro = componer(leerProyecto('ftg-6a', libro({ ...F6, SOSTENIBILIDAD: {} })), mapa);
+  igual('6A: medidas con costo y ningún peligro se avisan', sinPeligro.avisos.some((a) => /ninguno de sus riesgos/.test(a.texto)), true);
+  const nueva = componer(leerProyecto('ftg-6a', await abrirLibro(path.join(plantillas, 'ftg-6a', 'base.xlsx'))), mapa);
+  igual('6A: una ficha vacía no inventa datos', [[...nueva.valores.keys()], nueva.calculados.length, nueva.avisos.length], [[`E${mapa.documento[0]}`], 0, 0]);
   escritas.push(...e.valores.keys());
 }
 

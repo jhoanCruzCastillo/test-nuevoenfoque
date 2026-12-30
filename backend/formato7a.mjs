@@ -19,7 +19,7 @@ const NATURALEZAS = ['Creación', 'Ampliación', 'Mejoramiento', 'Recuperación'
 const GOBIERNOS = ['Gobierno Nacional', 'Gobierno Regional', 'Gobierno Local'];
 const PERIODOS = ['Mes', 'Bimestre', 'Trimestre', 'Cuatrimestre', 'Semestre', 'Año'];
 const NIVELES = ['Bajo', 'Medio', 'Alto', 'Muy alto'];
-const FACTORES = { equipos: 'Equipo', vehiculos: 'Vehículo', mobiliarios: 'Mobiliario', terrenos: 'Terreno', intangible: 'Intangibles' };
+const FACTORES = { equipos: 'Equipo', vehiculos: 'Vehículo', mobiliarios: 'Mobiliario', terrenos: 'Terreno', intangible: 'Intangibles', equipamiento: 'Equipo' };
 const PELIGROS = [
   [/inundac/, 'Inundaciones'], [/huayco|flujo/, 'Flujos de lodo (huaycos)'], [/movimientos? en masa|desliza/, 'Deslizamientos'], [/lluvia/, 'Lluvias intensas'], [/helada/, 'Heladas'], [/friaje/, 'Friajes'],
   [/sismo/, 'Sismos'], [/tsunami/, 'Tsunamis'], [/sequia/, 'Sequías'], [/volcan/, 'Erupciones volcánicas'], [/vulcan/, 'Erupciones volcánicas'], [/granizo|granizada/, 'Granizadas'], [/avalancha|alud/, 'Avalanchas'], [/viento/, 'Vientos fuertes'],
@@ -39,7 +39,7 @@ const suma = (xs) => xs.reduce((a, b) => a + (b || 0), 0);
 const conY = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs.join(''));
 
 /** Periodos más largos en los que se puede juntar un cronograma que no cabe: [cuántos se juntan, cómo se llama]. */
-const JUNTAR = { Mes: [[2, 'Bimestre'], [3, 'Trimestre'], [4, 'Cuatrimestre'], [6, 'Semestre'], [12, 'Año']], Bimestre: [[2, 'Cuatrimestre'], [3, 'Semestre'], [6, 'Año']], Trimestre: [[2, 'Semestre'], [4, 'Año']], Semestre: [[2, 'Año']] };
+const JUNTAR = { Mes: [[2, 'Bimestre'], [3, 'Trimestre'], [4, 'Cuatrimestre'], [6, 'Semestre'], [12, 'Año']], Bimestre: [[2, 'Cuatrimestre'], [3, 'Semestre'], [6, 'Año']], Trimestre: [[2, 'Semestre'], [4, 'Año']], Cuatrimestre: [[3, 'Año']], Semestre: [[2, 'Año']] };
 
 /** Los costos con su cronograma en los periodos que caben en el formato (los mismos si ya caben). */
 function enPeriodosQueCaben(K, caben) {
@@ -66,10 +66,14 @@ function enPeriodosQueCaben(K, caben) {
   };
 }
 
-/** Fecha de la ficha como número de serie de Excel, o undefined si no se entiende. */
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+
+/** Fecha de la ficha como número de serie de Excel, o undefined si no se entiende. También «mayo de 2027». */
 export function fecha(v) {
   if (typeof v === 'number') return v > 20000 && v < 80000 ? v : undefined;
-  const m = /^(?:(\d{1,2})[/.-])?(\d{1,2})[/.-](\d{4})$/.exec(String(v ?? '').trim());
+  const conNombre = /^(?:(\d{1,2}) (?:de )?)?([a-z]{3,10})\.?(?: del?|,| ?[/-])? ?(\d{4})$/.exec(norma(v));
+  const mesDe = conNombre && MESES.indexOf(conNombre[2].slice(0, 3).replace('sep', 'set')) + 1;
+  const m = conNombre ? mesDe && [v, conNombre[1], mesDe, conNombre[3]] : /^(?:(\d{1,2})[/.-])?(\d{1,2})[/.-](\d{4})$/.exec(String(v ?? '').trim());
   if (!m) return undefined;
   const [dia, mes, anio] = [Number(m[1] ?? 1), Number(m[2]), Number(m[3])];
   const t = Date.UTC(anio, mes - 1, dia);
@@ -112,16 +116,16 @@ export function componer(p, m) {
   const nat = p.naturaleza.v && (elegir(p.naturaleza.v, NATURALEZAS) ?? p.naturaleza.v);
   if (p.nombre) {
     copiar('0', una.nombre, 'Nombre del proyecto de inversión', p.nombre, (v) => String(v).toUpperCase());
-  } else if (nat && p.objeto.v) {
-    const objeto = String(p.objeto.v);
-    const partes = [`${nat} ${/^(servicio|sistema)/i.test(objeto) ? 'del' : 'de'} ${objeto}`];
+  } else if (nat && (p.objetoNombre ?? p.objeto).v) {
+    const objeto = String((p.objetoNombre ?? p.objeto).v);
+    const partes = [`${nat} ${/^del? /i.test(objeto) ? '' : /^(servicio|sistema)/i.test(objeto) ? 'del ' : 'de '}${objeto}`];
     if (p.cadena) partes.push(`de la cadena productiva de ${p.cadena}`);
     if (p.enNombre && !norma(p.localizacionTexto.v).includes(norma(p.enNombre))) partes.push(`en ${p.enNombre}`);
     if (p.localizacionTexto.v) partes.push(minuscula(String(p.localizacionTexto.v)).replace(/,(?=\S)/g, ', '));
     poner(una.nombre, partes.join(' ').replace(/\s+/g, ' ').toUpperCase());
     calculo('0', una.nombre, 'El nombre del proyecto se armó con la naturaleza, el servicio, la unidad productora y la localización de la ficha.');
     if (!p.localizacionTexto.v) falta('0', una.nombre, 'Localización en el nombre del proyecto', p.localizacionTexto.donde);
-  } else falta('0', una.nombre, 'Nombre del proyecto de inversión', (nat ? p.objeto : p.naturaleza).donde);
+  } else falta('0', una.nombre, 'Nombre del proyecto de inversión', (nat ? (p.objetoNombre ?? p.objeto) : p.naturaleza).donde);
   if (p.programa?.si) {
     poner(una.programaSi, 'X');
     copiar('0', una.programaCodigo, 'Código del programa de inversión', p.programa.codigo, texto);
@@ -172,7 +176,7 @@ export function componer(p, m) {
     if (!lugares.length) return falta(numeral, destino[0][0], nombre, donde);
     lugares.slice(0, destino.length).forEach((l, i) => {
       l.lugar.forEach((v, j) => poner(destino[i][j], v));
-      if (destino[i][4]) l.utm ? poner(destino[i][4], l.utm) : falta(numeral, destino[i][4], `Coordenada UTM de la localización ${i + 1}`, p.donde.utm);
+      if (destino[i][4] && !l.utmIlegible) l.utm ? poner(destino[i][4], l.utm) : falta(numeral, destino[i][4], `Coordenada UTM de la localización ${i + 1}`, p.donde.utm);
       if (l.sinLocalidad) falta(numeral, destino[i][3], 'Localidad de la unidad productora');
     });
     if (lugares.length > destino.length) aviso(numeral, destino[0][0], `La ficha tiene ${lugares.length} lugares y en el formato caben ${destino.length}: adjunta el resto en un archivo.`);
@@ -229,6 +233,7 @@ export function componer(p, m) {
   if (!p.capacidad.length) falta('4', `E${m.capacidad[0]}`, 'Capacidad de producción de cada servicio', p.donde.capacidad);
   if (p.capacidad.length > m.capacidad.length) aviso('4', `C${m.capacidad[0]}`, `La ficha tiene la capacidad de ${p.capacidad.length} servicios y en el formato caben ${m.capacidad.length}. Queda fuera: ${p.capacidad.slice(m.capacidad.length).map((x) => x.servicio).join('; ')}.`);
   if (p.notaCapacidad) calculo('4', `C${m.capacidad[0]}`, p.notaCapacidad);
+  if (p.notaBrecha && p.brecha.some((x) => x.anios.some((n) => n !== undefined))) calculo('4', `C${m.brecha[0]}`, p.notaBrecha);
   copiar('4', una.horizonte, 'Horizonte de evaluación (años)', p.horizonte.total, numero);
   p.brecha.slice(0, m.brecha.length).forEach((x, i) => {
     const r = m.brecha[i];
@@ -284,10 +289,12 @@ export function componer(p, m) {
     o.fechas.forEach((xs, j) => xs.length && poner(`${'KLMN'[j]}${r}`, (j % 2 ? Math.max : Math.min)(...xs)));
     aviso('5.1', `J${r}`, `En el cuadro caben ${m.acciones.length} acciones: ${o.n} de ${factor.toLowerCase()} se ${o.n === 1 ? 'sumó' : 'sumaron'} en «Otras acciones».`);
   }
+  if (p.notaFechas) calculo('5.1', `K${m.acciones[0]}`, p.notaFechas);
   if (K.acciones.length && !K.acciones[0].fechas.some((x) => fecha(x))) falta('5.1', `K${m.acciones[0]}`, 'Fechas del expediente técnico y de la ejecución', p.donde.fechas);
 
   const nombresOtros = ['Gestión del proyecto', 'Expediente técnico', 'Supervisión', 'Liquidación'];
   K.otros.forEach((d, i) => copiar('5.2', m.otrosCostos[i], nombresOtros[i], d, numero));
+  if (p.notaOtros) calculo('5.2', m.otrosCostos[0], p.notaOtros);
   if (K.conIndirectosDeLaFicha && K.acciones.length && K.total > 0) {
     const armado = suma(K.acciones.map((a) => a.costo)) + suma(K.otros.map((d) => numero(d.v)));
     if (Math.abs(armado - K.total) > 1) aviso('5.2', m.otrosCostos[0], `Las acciones y los otros costos de la ficha suman ${soles(armado)}, pero su costo total dice ${soles(K.total)}: revísalo en la ficha.`);
@@ -321,7 +328,8 @@ export function componer(p, m) {
   } else if (K.marcaAporte) {
     poner(una.aporteSi, 'X');
     falta('5.4', una.aporte, 'Monto del aporte de los beneficiarios', p.donde.aporte);
-  } else if (K.publicos > 0 && conCronograma && Math.abs(K.publicos - K.totalCronograma) <= 1) poner(una.aporteNo, 'X');
+  } else if (K.respondeSinAporte) poner(una.aporteNo, 'X');
+  else if (K.publicos > 0 && conCronograma && Math.abs(K.publicos - K.totalCronograma) <= 1) poner(una.aporteNo, 'X');
   else if (K.sinAporte && K.total > 0) {
     poner(una.aporteNo, 'X');
     calculo('5.4', una.aporteNo, 'La ficha viene de fábrica con «NO» en el aporte de los beneficiarios: confírmalo.');
@@ -335,8 +343,10 @@ export function componer(p, m) {
     const metas = x.montos.map((n) => redondo((x.total * n) / suma(x.montos)));
     const ultimo = metas.findLastIndex((n) => n > 0);
     metas[ultimo] = redondo(metas[ultimo] + x.total - suma(metas)); // el redondeo va al último periodo
-    poner(`D${m.metas[x.factor]}`, x.um);
-    metas.forEach((n, j) => n > 0 && m.periodosCol[j] && poner(`${m.periodosCol[j]}${m.metas[x.factor]}`, n));
+    const fila = m.metas[factorDe(x.factor)];
+    if (!fila) continue;
+    poner(`D${fila}`, x.um);
+    metas.forEach((n, j) => n > 0 && m.periodosCol[j] && poner(`${m.periodosCol[j]}${fila}`, n));
     hayMetas = true;
   }
   if (conCronograma && !K.metas)
@@ -445,7 +455,7 @@ export function componer(p, m) {
   const s0 = p.servicios[0];
   const aporta = numero(s0?.contribucion.v);
   const argumentos = [
-    s0?.indicador.v && aporta > 0 && `El proyecto contribuye al cierre de la brecha «${s0.indicador.v}» con ${cifra(aporta)}${s0.umContribucion ? ` ${s0.umContribucion}` : s0.um.v ? ` (${norma(s0.um.v)})` : ''}.`,
+    s0?.indicador.v && aporta > 0 && `El proyecto contribuye al cierre de la brecha «${s0.indicador.v}» con ${cifra(aporta)}${s0.umContribucion !== undefined ? ` ${s0.umContribucion}`.trimEnd() : s0.um.v ? ` (${norma(s0.um.v)})` : ''}.`,
     van !== undefined && `A precios sociales, el VAN de la alternativa recomendada es de ${soles(van)}${tir !== undefined ? ` y la TIR, de ${cifra(redondo(tir * 100))} %` : ''}.`,
     vac > 0 && `A precios sociales, el valor actual de los costos (VAC) de la alternativa recomendada es de ${soles(vac)}${cae > 0 ? ` y su costo anual equivalente (CAE), de ${soles(cae)}` : ''}.`,
     p.operador.v && `La operación y el mantenimiento estarán a cargo de ${String(p.operador.v).replace(/^(El|La|Los|Las)\b/, (a) => a.toLowerCase()).replace(/\.$/, '')}.`,
@@ -464,7 +474,8 @@ export function componer(p, m) {
     if (fuera) aviso('12.2', una.argumentos, `No entraron ${fuera} conclusiones de la ficha: el aplicativo del MEF admite 1 000 caracteres.`);
   } else falta('12.2', una.argumentos, 'Argumentos que sustentan el resultado', p.argumentos?.donde);
 
-  for (const a of p.avisos ?? []) aviso(a.numeral, a.donde === 'modalidad' ? m.modalidad[0] : una[a.donde], a.texto);
+  const enTabla = { modalidad: m.modalidad[0], utm: m.localizacion[0][4], acciones: `J${m.acciones[0]}` };
+  for (const a of p.avisos ?? []) aviso(a.numeral, enTabla[a.donde] ?? una[a.donde], a.texto);
 
   // Los textos se copian enteros aunque pasen el máximo del aplicativo: recortarlos es decisión de la persona.
   const maximos = [[una.objetivo, 200, 'El objetivo central', '2.1'], [una.indicador, 100, 'El nombre del indicador del objetivo', '2.1'], [una.beneficiarios, 500, 'La denominación de los beneficiarios', '2.2'],
