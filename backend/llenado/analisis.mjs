@@ -20,6 +20,7 @@
 // No depende del tipo de ficha: usa los numerales, tablas y celdas del esquema.
 import { instruccionesSistema } from '../ia.mjs';
 import { jsonDe } from './extractor.mjs';
+import { nombrarOrigen, observacionesDeOrigen, porQueFalta } from '../ficha-origen.mjs';
 import { delPunto } from './hallazgos.mjs';
 
 /** Clases de observación a las que la IA les escribe una guía (las demás se explican solas). */
@@ -35,6 +36,22 @@ const corto = (s, n) => {
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 };
 const mostrar = (v) => (vacio(v) ? 'vacía' : typeof v === 'number' ? v.toLocaleString('es-PE', { maximumFractionDigits: 2 }) : `«${corto(v, 80)}»`);
+const palabras = (s) => new Set(String(s ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]{3,}/gu) ?? []);
+/** Dos textos que no dicen lo mismo con otra redacción: comparten menos de la mitad de sus palabras. */
+const otroTexto = (a, b) => {
+  const [x, y] = [palabras(a), palabras(b)];
+  const comunes = [...x].filter((p) => y.has(p)).length;
+  return comunes < Math.max(x.size, y.size) / 2;
+};
+/** Dos textos largos se muestran desde donde empiezan a diferir. */
+const desdeLaDiferencia = (a, b) => {
+  if (!largo(a) || !largo(b)) return [a, b];
+  const [x, y] = [a, b].map((t) => t.replace(/\s+/g, ' ').trim());
+  let i = 0;
+  while (i < x.length && x[i] === y[i]) i++;
+  i = x.lastIndexOf(' ', i) + 1;
+  return i > 40 ? [`…${x.slice(i)}`, `…${y.slice(i)}`] : [x, y];
+};
 const soles = (n) => (typeof n === 'number' ? `S/ ${n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—');
 const partesCelda = (celda) => {
   const m = /^([A-Z]+)(\d+)/.exec(String(celda ?? ''));
@@ -56,10 +73,14 @@ function problemaDeArchivo(a) {
  * Las observaciones de la ficha ahora mismo, sin IA y sin orden: una por cada cosa que hay que resolver.
  * Cada una trae `id` (estable mientras el punto exista), `firma` (cambia si cambia lo que dice) y, si es un
  * punto de la revisión, sus mismos campos (para usar con ella las correcciones de la revisión).
- * @param {{ esquema: import('./esquema.mjs').Esquema, revision: any, propuesta: any, adjuntos?: any[] }} p
+ * `origen`: solo en un Formato 7A, la ficha o el perfil del que sale (con `generado`, si se leyó celda por celda),
+ * o null si todavía no se sabe cuál es.
+ * @param {{ esquema: import('./esquema.mjs').Esquema, revision: any, propuesta: any, adjuntos?: any[], origen?: any }} p
  */
-export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] }) {
+export function observacionesDe({ esquema, revision, propuesta, adjuntos = [], origen = undefined }) {
   const obs = [];
+  // En un 7A «la ficha» es la de origen: lo que se analiza es «el formato».
+  const Este = origen === undefined ? 'La ficha' : 'El formato';
   const ids = new Set();
   const agregar = (o) => {
     let id = o.id;
@@ -72,20 +93,36 @@ export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] })
     const p = problemaDeArchivo(a);
     if (p) agregar({ id: `archivo|${a.id}`, clase: 'archivo', numeral: '', titulo: a.nombre, hoja: '', celda: '', archivo: a.id, mensaje: p.texto, firma: p.tipo });
   }
+  if (origen === null)
+    agregar({
+      id: 'origen|sin',
+      clase: 'aviso',
+      nivel: 'aviso',
+      tipo: 'origen',
+      numeral: '11',
+      titulo: 'Falta la ficha de origen',
+      hoja: esquema.hoja,
+      celda: [...esquema.porId.values()].find((c) => /^11(\.|$)/.test(String(c.seccion)))?.celda ?? '',
+      mensaje: 'No sabemos de qué ficha técnica o perfil sale este formato. Súbela en Archivos para comprobar que digan lo mismo.',
+      firma: 'sin',
+    });
   for (const e of revision.errores ?? [])
     agregar({ ...e, id: `${e.nivel}|${e.hoja}!${e.celda}|${e.numeral}|${e.tipo}${e.regla ? `|${e.regla}` : ''}`, clase: e.nivel === 'error' ? 'error' : 'aviso', firma: e.mensaje });
   for (const f of revision.faltan ?? []) {
     // «Vacío» solo si lo está: un campo con el valor que trae el formato no está vacío, está sin confirmar.
     const fab = f.tabla ? 0 : (f.deFabrica ?? 0);
     const todos = fab > 0 && fab === f.campos;
+    const enOrigen = (origen?.generado?.faltantes ?? []).filter((x) => String(x.numeral) === String(f.numeral) && (!revision.vacias || revision.vacias.has(`${esquema.hoja}!${x.celda}`)));
     agregar({
       ...f,
       id: `falta|${f.hoja}!${f.celda}|${f.numeral}`,
       clase: 'falta',
-      mensaje: f.tabla
+      mensaje: enOrigen.length
+        ? porQueFalta(origen, enOrigen)
+        : f.tabla
         ? 'La tabla está vacía.'
         : todos
-          ? `${f.campos === 1 ? 'Su campo tiene el valor' : `Sus ${f.campos} campos tienen los valores`} que trae el formato y nadie ${f.campos === 1 ? 'lo' : 'los'} cambió. Confirma que ${f.campos === 1 ? 'vale' : 'valen'} para tu proyecto: si es así, marca esta observación como solucionada; si no, corríge${f.campos === 1 ? 'lo' : 'los'} en la ficha.`
+          ? `${f.campos === 1 ? 'Su campo tiene el valor' : `Sus ${f.campos} campos tienen los valores`} que trae el formato y nadie ${f.campos === 1 ? 'lo' : 'los'} cambió. Confirma que ${f.campos === 1 ? 'vale' : 'valen'} para tu proyecto: si es así, marca esta observación como solucionada; si no, corríge${f.campos === 1 ? 'lo' : 'los'} en ${origen === undefined ? 'la ficha' : 'el formato'}.`
           : fab
             ? `De sus ${f.campos} campos, ${fab === 1 ? '1 tiene el valor' : `${fab} tienen el valor`} que trae el formato y ${f.campos - fab === 1 ? 'el otro está vacío' : `los otros ${f.campos - fab} están vacíos`}: nadie llenó este numeral.`
             : f.campos === 1
@@ -96,6 +133,7 @@ export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] })
       firma: todos ? `fabrica|${fab}` : fab ? `falta|${fab}` : 'falta',
     });
   }
+  if (origen) for (const o of observacionesDeOrigen({ origen, generado: origen.generado, hoja: esquema.hoja, vacias: revision.vacias, faltan: revision.faltan })) agregar(o);
   for (const k of propuesta.cuadres ?? []) {
     if (k.estado !== 'distinto') continue;
     const dif = (k.ficha ?? 0) - k.documento;
@@ -106,7 +144,7 @@ export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] })
       titulo: k.nombre,
       hoja: k.hoja,
       celda: k.celda,
-      mensaje: `Tu documento dice ${soles(k.documento)} y la ficha da ${soles(k.ficha)}: ${dif < 0 ? 'faltan' : 'sobran'} ${soles(Math.abs(dif))}.`,
+      mensaje: `Tu documento dice ${soles(k.documento)} y ${origen === undefined ? 'la ficha' : 'el formato'} da ${soles(k.ficha)}: ${dif < 0 ? 'faltan' : 'sobran'} ${soles(Math.abs(dif))}.`,
       cuadre: k.id,
       fuente: k.opciones?.[0]?.fuentes?.[0] ?? null,
       firma: `${k.documento}|${k.ficha}`,
@@ -114,10 +152,18 @@ export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] })
   }
   // Datos que la ficha tiene con un valor y los archivos con otro. Un texto largo redactado de otra forma no
   // contradice a la ficha (es redacción): no es una observación.
-  const distintos = (propuesta.campos ?? []).filter((c) => c.estado === 'distinto' && !c.virtual && !(largo(c.actual) || largo(c.opciones[0]?.valor)));
+  // Salvo en un Formato 7A frente a su ficha de origen, que se copia: con lector, cualquier diferencia; leída por la
+  // IA, si es otro texto (el nombre de otro proyecto).
+  const contradice = (c) => {
+    const o = c.opciones[0];
+    if (!largo(c.actual) && !largo(o?.valor)) return true;
+    return !!origen && !!o?.fuentes?.some((f) => f.origen) && (!!origen.generado || otroTexto(c.actual, o.valor));
+  };
+  const distintos = (propuesta.campos ?? []).filter((c) => c.estado === 'distinto' && !c.virtual && contradice(c));
   for (const c of distintos.slice(0, MAX_DISTINTOS)) {
     const o = c.opciones[0];
-    const f = o?.fuentes?.[0];
+    const f = o?.fuentes?.find((x) => x.origen) ?? o?.fuentes?.[0];
+    const [suyo, escrito] = desdeLaDiferencia(o?.valor, c.actual);
     agregar({
       id: `distinto|${c.id}`,
       clase: 'distinto',
@@ -131,7 +177,9 @@ export function observacionesDe({ esquema, revision, propuesta, adjuntos = [] })
       filaFin: c.filaFin,
       colFin: c.colFin,
       mensaje:
-        `La ficha dice ${mostrar(c.actual)} y ${f?.nombre ? `«${corto(f.nombre, 60)}»` : 'tu archivo'} dice ${mostrar(o?.valor)}` +
+        (f?.origen && origen
+          ? `${nombrarOrigen(origen).sujeto} dice ${mostrar(suyo)} y el formato dice ${mostrar(escrito)}`
+          : `${Este} dice ${mostrar(c.actual)} y ${f?.nombre ? `«${corto(f.nombre, 60)}»` : 'tu archivo'} dice ${mostrar(o?.valor)}`) +
         (c.conflicto ? ' (tus archivos tampoco coinciden entre sí)' : '') +
         '.',
       campo: c.id,
@@ -301,9 +349,9 @@ function contextoDe({ plantilla, esquema, seccion, lote, actuales, documentos })
  * observaciones cada una), varias a la vez. Devuelve Map id → { resumen, pasos, fuente, fuentes }.
  * Las que fallan no están en el mapa (se dice en `fallas`): el resto del análisis vale igual.
  * @param {{ plantilla, esquema, observaciones: any[], actuales: Map, documentos: Map, proveedor, modelo?,
- *   simultaneas?: number, alAvanzar?: (hechas: number, total: number) => void, signal?: AbortSignal }} p
+ *   reglas?: string, simultaneas?: number, alAvanzar?: (hechas: number, total: number) => void, signal?: AbortSignal }} p
  */
-export async function guiar({ plantilla, esquema, observaciones, actuales, documentos, proveedor, modelo, simultaneas = 3, alAvanzar = () => {}, signal }) {
+export async function guiar({ plantilla, esquema, observaciones, actuales, documentos, proveedor, modelo, simultaneas = 3, alAvanzar = () => {}, signal, reglas = '' }) {
   const porSeccion = new Map();
   for (const o of observaciones) {
     if (!CON_GUIA.has(o.clase)) continue;
@@ -314,7 +362,7 @@ export async function guiar({ plantilla, esquema, observaciones, actuales, docum
   const lotes = [];
   for (const [s, lista] of porSeccion) for (let i = 0; i < lista.length; i += MAX_POR_LLAMADA) lotes.push({ seccion: s.startsWith('·') ? null : s, lote: lista.slice(i, i + MAX_POR_LLAMADA) });
 
-  const sistema = instruccionesSistema(plantilla.instruccionesIa()) + '\n' + REGLAS_ANALISIS;
+  const sistema = instruccionesSistema(plantilla.instruccionesIa()) + '\n' + REGLAS_ANALISIS + (reglas ? `\n${reglas}` : '');
   const guias = new Map();
   const fallas = [];
   let hechas = 0;

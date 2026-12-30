@@ -3,7 +3,7 @@
   <div class="title">
     <span class="badge"><app-icon name="sparkle" [filled]="true" /></span>
     <div>
-      <h2>Llenar la ficha con tus archivos</h2>
+      <h2>Llenar {{ files.w().la }} con tus archivos</h2>
       @if (fill.proposal(); as p) {
         <p>
           {{ fill.pending().length }} datos de {{ p.archivos.length }} archivo{{
@@ -65,7 +65,7 @@
 
 <div class="list">
   @if (fill.filter() === 'analisis') {
-    <p class="checks-intro">Comprobaciones entre lo que dicen tus documentos y lo que calcula la ficha. No se escriben en la ficha.</p>
+    <p class="checks-intro">Comprobaciones entre lo que dicen tus documentos y lo que calcula {{ files.w().la }}. No se escriben en {{ files.w().la }}.</p>
     @for (k of fill.proposal()?.cuadres ?? []; track k.id) {
       <div class="cuadre" [attr.data-estado]="k.estado">
         <p>
@@ -78,13 +78,13 @@
               Cuadra con el documento: {{ value(k.documento) }}.
             }
             @case ('pendiente') {
-              El documento dice {{ value(k.documento) }}; la ficha suma {{ value(k.ficha ?? 0) }}. Se vuelve a
+              El documento dice {{ value(k.documento) }}; {{ files.w().la }} suma {{ value(k.ficha ?? 0) }}. Se vuelve a
               comparar al llenar {{ k.pendientes === 1 ? 'el dato' : 'los ' + k.pendientes + ' datos' }} de {{ k.bloque }} que {{ k.pendientes === 1 ? 'falta' : 'faltan' }}.
             }
             @default {
-              No cuadra: el documento dice {{ value(k.documento) }} y la ficha suma {{ value(k.ficha ?? 0) }}
+              No cuadra: el documento dice {{ value(k.documento) }} y {{ files.w().la }} suma {{ value(k.ficha ?? 0) }}
               ({{ (k.ficha ?? 0) < k.documento ? 'faltan' : 'sobran' }} {{ value(abs(k.documento - (k.ficha ?? 0))) }}). Puede
-              faltar un costo que no se ubicó en la ficha o haber un dato mal leído.
+              faltar un costo que no se ubicó en {{ files.w().la }} o haber un dato mal leído.
             }
           }
         </p>
@@ -103,7 +103,7 @@
     }
   } @else if (fill.filter() === 'reemplazos') {
     <p class="checks-intro">
-      Tus archivos dicen otra cosa que lo que ya está en la ficha. Vienen sin marcar: marca los que
+      Tus archivos dicen otra cosa que lo que ya está en {{ files.w().la }}. Vienen sin marcar: marca los que
       quieras reemplazar.
     </p>
     @for (g of fill.groups(); track g.seccion) {
@@ -128,7 +128,7 @@
             <div class="swap-box was">
               <span class="tag">Valor actual</span>
               <p class="swap-val" [title]="value(c.actual!)"><s>{{ value(c.actual!) }}</s></p>
-              <p class="swap-src">En la ficha</p>
+              <p class="swap-src">En {{ files.w().la }}</p>
             </div>
             <span class="swap-arrow" aria-hidden="true">→</span>
             <div class="swap-box new">
@@ -200,15 +200,15 @@
               </button>
               <span [title]="c.nombre">{{ c.nombre }}</span>
               @if (c.decide) {
-                <span class="decides" title="De esta respuesta depende el camino de la ficha (otras partes del formato cambian según lo que se elija). Se escribe antes que los demás datos.">Decide</span>
+                <span class="decides" title="De esta respuesta depende el camino {{ files.w().de }} (otras partes del formato cambian según lo que se elija). Se escribe antes que los demás datos.">Decide</span>
               }
               @if (c.incompleta) {
-                <span class="partial" [title]="'A esta fila le falta ' + c.incompleta.join(', ') + ': el formato calcula con ese dato, y sin él la fila queda en 0 y puede dar errores en otras partes de la ficha. Por eso no se marca sola.'">Fila incompleta</span>
+                <span class="partial" [title]="'A esta fila le falta ' + c.incompleta.join(', ') + ': el formato calcula con ese dato, y sin él la fila queda en 0 y puede dar errores en otras partes ' + files.w().de + '. Por eso no se marca sola.'">Fila incompleta</span>
               }
             </div>
 
             @if (c.virtual) {
-              <p class="hint ctl">No se escribe en la ficha: de aquí se calculan las fechas de inicio y término de cada fila (día 1 del primer mes y último día del último mes de cada fase).</p>
+              <p class="hint ctl">No se escribe en {{ files.w().la }}: de aquí se calculan las fechas de inicio y término de cada fila (día 1 del primer mes y último día del último mes de cada fase).</p>
             }
             @if (c.conflicto) {
               @if (corrects(c.opciones[0]!)) {
@@ -277,7 +277,7 @@
         <p>La IA todavía está leyendo tus archivos.</p>
       } @else if (fill.proposal()?.resumen?.yaIguales; as iguales) {
         <p>
-          No hay datos pendientes para llenar: lo que traen tus archivos ya está en la ficha
+          No hay datos pendientes para llenar: lo que traen tus archivos ya está en {{ files.w().la }}
           ({{ iguales }} {{ iguales === 1 ? 'dato coincide' : 'datos coinciden' }}). Lo que falta no está en
           ellos: llénalo tú o sube el documento que lo tenga.
         </p>
@@ -316,7 +316,7 @@
   @if (fill.progress(); as p) {
     <div class="bar"><span [style.width.%]="percent()"></span></div>
     <div class="running">
-      <p><span class="pulse"></span> Llenando la ficha… {{ p.hechos }} de {{ p.total }}</p>
+      <p><span class="pulse"></span> Llenando {{ files.w().la }}… {{ p.hechos }} de {{ p.total }}</p>
       <button class="ghost" (click)="fill.stop()">Detener</button>
     </div>
   } @else {
@@ -366,6 +366,6 @@
       <app-icon name="sparkle" [filled]="true" />
       Llenar {{ toFill() }} campo{{ toFill() === 1 ? '' : 's' }}
     </button>
-    <p>Se escriben en la ficha como si los teclearas: puedes deshacer con Ctrl+Z.</p>
+    <p>Se escriben en {{ files.w().la }} como si los teclearas: puedes deshacer con Ctrl+Z.</p>
   }
 </footer>

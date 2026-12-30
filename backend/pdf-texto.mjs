@@ -20,6 +20,30 @@ const abrir = async (ruta) =>
  */
 export const VERSION_TEXTO_PDF = 3;
 
+/**
+ * La última columna de un cuadro ancho parte sus montos en dos renglones («… | 58 200 | 142» y debajo «000», o la celda
+ * entera debajo): sin unirlos, 142 000 se lee 142. Solo si el resto de la fila son montos con miles separados por espacio.
+ */
+export function cifrasEnteras(texto) {
+  const lineas = texto.split('\n');
+  const out = [];
+  for (const l of lineas) {
+    const previa = out.at(-1) ?? '';
+    const resto = l.trim();
+    if (/^\d{1,3}(?: \d{3})*$/.test(resto) && previa.includes('|')) {
+      const celdas = previa.split('|').map((c) => c.trim());
+      const ultima = celdas.pop();
+      const conMiles = celdas.filter((c) => /^\d{1,3}(?: \d{3})+$/.test(c)).length;
+      if (conMiles >= 3 && (ultima === '' ? resto.includes(' ') : /^\d{1,3}$/.test(ultima) && /^\d{3}(?: \d{3})*$/.test(resto))) {
+        out[out.length - 1] = `${previa.trimEnd()} ${resto}`;
+        continue;
+      }
+    }
+    out.push(l);
+  }
+  return out.join('\n');
+}
+
 /** @returns {Promise<{ texto: string, paginas: number }>} */
 export async function textoPdf(ruta) {
   const pdf = await abrir(ruta);
@@ -34,7 +58,7 @@ export async function textoPdf(ruta) {
   } finally {
     await pdf.destroy();
   }
-  return { texto: partes.join('\n\n'), paginas: pdf.numPages };
+  return { texto: cifrasEnteras(partes.join('\n\n')), paginas: pdf.numPages };
 }
 
 /**

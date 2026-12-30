@@ -48,9 +48,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  *   rutaExcel: (idExcel: string) => string | null,
  *   nombreExcel: (idExcel: string) => string,
  *   dirLogs: string,
+ *   origenEntre?: (idExcel: string, lista: any[]) => { id: string } | null | undefined,   ficha de origen de un 7A
  * }} deps
  */
-export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nombreExcel, dirLogs }) {
+export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nombreExcel, dirLogs, origenEntre = () => undefined }) {
   /**
    * La propuesta de llenado con lo que la ficha tiene guardado ahora y lo que traen los análisis: la misma
    * para la pantalla de llenado y para decir qué dejó una búsqueda (así nunca dicen cosas distintas).
@@ -64,9 +65,11 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
       console.warn('[llenado] no se pudieron leer los valores actuales:', e.message);
     }
     const mapa = await mapaDe(plantilla, esquema);
+    const lista = await adjuntos.listar(idExcel);
     return armarPropuesta({
       esquema,
-      adjuntos: await adjuntos.listar(idExcel),
+      adjuntos: lista,
+      origen: origenEntre(idExcel, lista)?.id ?? null,
       datosDe: (id) => analizador.datos(idExcel, id),
       // El texto de cada archivo (si se pudo extraer): para saber de qué alternativa habla una línea.
       textoDe: async (a) => {
@@ -79,7 +82,7 @@ export function rutasLlenado({ adjuntos, analizador, plantillaDe, rutaExcel, nom
     });
   }
 
-  const manejarAnalisis = rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, armar });
+  const manejarAnalisis = rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, armar, origenEntre });
 
   async function propuesta(res, idExcel) {
     const plantilla = plantillaDe(idExcel);

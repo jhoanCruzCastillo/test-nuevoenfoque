@@ -28,6 +28,7 @@ import { revisarFicha } from '../llenado/revision.mjs';
 import { esquemaListo } from '../llenado/tipos.mjs';
 import { configProfundo, determinarAlcance, efectosDelAlcance, firmaDe, hallazgosComoObs, veredicto } from '../llenado/profundo.mjs';
 import { leerHojas } from '../xlsx-celdas.mjs';
+import { coincidencia, reglasDeOrigen, textoDeOrigen } from '../ficha-origen.mjs';
 
 const MAX_AJUSTES = 20; // controles a los que se les calcula el ajuste en el análisis completo
 const MAX_CORREGIDAS = 200; // historial de observaciones que se corrigieron en la ficha
@@ -40,9 +41,19 @@ const MAX_APARTADOS = 30; // hallazgos de la IA que el usuario marcó solucionad
  *   plantillaDe: (idExcel: string) => any,
  *   rutaExcel: (idExcel: string) => string | null,
  *   armar: (idExcel: string, plantilla: any, esquema: any) => Promise<any>,   la propuesta de llenado
+ *   origenEntre?: (idExcel: string, lista: any[]) => any,   la ficha de la que sale un Formato 7A (undefined en los demás)
  * }} deps
  */
-export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, armar }) {
+export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, armar, origenEntre = () => undefined }) {
+  /** La ficha de origen de un 7A con lo que dejó su lectura (faltantes, avisos); null = sin identificar; undefined = no aplica. */
+  async function origenDeExcel(idExcel, lista) {
+    const o = origenEntre(idExcel, lista);
+    if (!o) return o;
+    const a = lista.find((x) => x.id === o.id);
+    const d = await analizador.datos(idExcel, o.id).catch(() => null);
+    return { ...o, archivo: a.nombre, datos: a.analisis?.campos ?? 0, generado: d?.generado ?? null };
+  }
+
   /** Análisis en curso por Excel: { progreso, error? } */
   const trabajos = new Map();
   const archivo = (idExcel) => path.join(adjuntos.carpeta(idExcel), 'analisis.json');
@@ -82,7 +93,8 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
       armar(idExcel, plantilla, esquema),
       adjuntos.listar(idExcel),
     ]);
-    let obs = observacionesDe({ esquema, revision, propuesta, adjuntos: lista });
+    const origen = await origenDeExcel(idExcel, lista);
+    let obs = observacionesDe({ esquema, revision, propuesta, adjuntos: lista, origen });
     const config = configProfundo(plantilla);
     let fuera = new Map();
     let actuales = null;
@@ -94,11 +106,11 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     }
     obs = ordenar([...obs, ...hallazgosComoObs(hallazgos, { esquema, archivos: lista })], esquema);
     for (const o of obs) if (fuera.has(o.id)) o.fueraDeAlcance = fuera.get(o.id);
-    return { obs, revision, propuesta, archivos: lista.length, lista, fuera, actuales };
+    return { obs, revision, propuesta, archivos: lista.length, lista, fuera, actuales, origen };
   }
 
   /** Lo que ve el usuario: las observaciones de ahora con lo guardado del último análisis completo. */
-  function componer({ obs, revision, propuesta, archivos, lista }, g) {
+  function componer({ obs, revision, propuesta, archivos, lista, origen }, g) {
     const ids = new Set(obs.map((o) => o.id));
     const pf = g.profundo;
     const observaciones = obs.map(({ firma, ...o }) => {
@@ -134,6 +146,8 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
       generado: g.generado,
       revisado: new Date().toISOString(),
       ia: !!analizador.proveedor,
+      // Solo en un Formato 7A: de qué ficha sale y cuánto coincide con ella.
+      ...(origen ? { origen: { tipo: origen.tipo, nombre: origen.nombre, ...coincidencia(origen, propuesta) } } : {}),
       observaciones,
       resueltas,
       resumen: {
@@ -156,7 +170,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
                   ...pf.veredicto,
                   noAplican: undefined,
                   // «Lista» dejando de lado lo que el usuario apartó: se dice así.
-                  titulo: pf.veredicto.estado === 'lista' && pf.veredicto.apartadas ? 'Según lo que marcaste, la ficha estaría lista' : pf.veredicto.titulo,
+                  titulo: pf.veredicto.estado === 'lista' && pf.veredicto.apartadas ? (origen === undefined ? 'Según lo que marcaste, la ficha estaría lista' : 'Según lo que marcaste, el formato estaría listo') : pf.veredicto.titulo,
                 }
               : null,
             // La ficha cambió desde el veredicto (otras observaciones pendientes) o cambiaron los archivos.
@@ -193,7 +207,9 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     const t = trabajos.get(idExcel);
     const avance = (paso, hechos = 0, total = 0) => (t.progreso = { paso, hechos, total });
     const t0 = Date.now();
-    avance('Revisando la ficha y tus archivos');
+    // En un Formato 7A «la ficha» es la de origen.
+    const este = plantilla.manifiesto.origen ? 'tu formato' : 'tu ficha';
+    avance(plantilla.manifiesto.origen ? 'Comparando el formato con la ficha de la que se origina' : 'Revisando la ficha y tus archivos');
     const esquema = await esquemaListo(plantilla);
     const g = await leerGuardado(idExcel);
     const config = configProfundo(plantilla);
@@ -256,6 +272,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         actuales,
         documentos,
         proveedor: analizador.proveedor,
+        reglas: ahora.origen === undefined ? '' : reglasDeOrigen(ahora.origen),
         alAvanzar: (h, n) => avance('La IA está preparando la guía de cada observación', h, n),
       });
     }
@@ -281,7 +298,7 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
     // Profundo: el veredicto, con lo que sigue pendiente (y su guía).
     let pf = g.profundo ?? null;
     if (profundo && analizador.proveedor) {
-      avance('La IA está preparando el veredicto de tu ficha');
+      avance(`La IA está preparando el veredicto de ${este}`);
       const apartada = (o) => descartadas[o.id] === o.firma || marcadas[o.id] === o.firma;
       const pendientes = ahora.obs
         .filter((o) => !o.fueraDeAlcance && !apartada(o))
@@ -311,6 +328,8 @@ export function rutasAnalisis({ adjuntos, analizador, plantillaDe, rutaExcel, ar
         adjuntos,
         analizador,
         idExcel,
+        reglas: ahora.origen === undefined ? '' : reglasDeOrigen(ahora.origen),
+        deOrigen: ahora.origen ? textoDeOrigen(ahora.origen, ahora.propuesta) : '',
         });
       } catch (e) {
         console.warn(`[analisis] ${idExcel}: veredicto: ${e.message}`);

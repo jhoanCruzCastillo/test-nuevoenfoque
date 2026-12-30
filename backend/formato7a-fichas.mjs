@@ -142,6 +142,12 @@ const localizacionTexto = (L, celda) => {
 
 const marcas = (L, filas) => filas.map((r) => L.si('GESTIÓN', `XFD${r}`));
 
+/** Un indicador «Porcentaje de…» que la ficha guarda como fracción (se ve 100 % y vale 1): en el 7A se escribe 100. */
+const enPorcentaje = (v, indicador) => {
+  const n = Number(v);
+  return /^\s*porcentaje/i.test(String(indicador ?? '')) && n > 0 && n <= 1 ? Math.round(n * 1e6) / 1e4 : v;
+};
+
 /** Capacidad de producción y brecha: mismas columnas en las dos fichas. */
 function balance(L, { capacidad, total, brecha }, contribucion, um) {
   const H = 'BRECHA DE SERVICIO';
@@ -527,7 +533,261 @@ function leerEducacion(L) {
   return p;
 }
 
-const FICHAS = { 'fte-riego': leerRiego, 'fte-adp': leerAgropecuaria, 'fte-ebr': leerEducacion };
+// ---------------------------------------------------------------- salud (FTE del MINSA)
+// La ficha de los establecimientos de 12 horas y la de los centros de salud mental son el mismo formulario con
+// las filas corridas; abajo, dónde está cada cosa en cada una.
+const SA = 'FTE Sección B-F';
+const FILAS_SALUD = {
+  'fte-salud': {
+    sectorOpmi: 29, sectorUf: 35, colUei: 'AB', contribucion: 'AF21', ambito: [48, 53], up: 69, coord: ['AA69', 'AD69'], objetivo: 175, indicador: 179, acciones: [185, 199], alternativas: 203,
+    ejecucion: 'P210', funcionamiento: 'N221', horizonte: 'N222', anioFunciona: () => 3,
+    capacidad: [['Consulta externa', [121, 148], [402, 433]], ['Urgencias y emergencias', [149, 151], [435, 440]], ['Otras actividades (pruebas rápidas, ecografía, medicamentos y afines)', [152, 157], [442, 459]]],
+    brecha: [[276, 359], [361, 369], [371, 393]], balance: ['J', 'L', 'M', 'N', 'P', 'R', 'T', 'V', 'X', 'Z', 'AA', 'AC', 'AD'],
+    riesgosTecnicos: [497, 502], costos: { infra: [538, 551], equipo: [552, 559], plan: 561, difusion: 562, metas: -31, fechas: ['Y', 'AA', 'AC', 'AE'] }, subtotal: 549,
+    otros: 564, total: 569, concurrente: 571, inicio: 575, fisico: 582, financiero: 597, periodos: ['I', 'J', 'L', 'M', 'N', 'P', 'R', 'T', 'V', 'X', 'Z', 'AB'], totalPeriodos: 'AC',
+    oym: { anios: ['I', 'K', 'M', 'O', 'Q', 'S', 'U', 'W', 'Y', 'AA', 'AC', 'AD', 'AF'], opSin: 628, mantSin: 634, opCon: 643, mantCon: 649 },
+    operador: 'P671', compromiso: 'T673', cobertura: ['S675', 'W675'], mitigacion: [679, 683], costoMedida: 'AB', criterios: 687, modalidad: 699, fuente: 'J703', argumentos: 'C716', alt2: 'U111', pertinencia: 'F23',
+  },
+  'fte-salud-mental': {
+    sectorOpmi: 30, sectorUf: 37, colUei: 'AA', contribucion: 'AE21', ambito: [50, 55], up: 71, coord: ['Z71', 'AC71'], objetivo: 182, indicador: 186, acciones: [192, 206], alternativas: 210,
+    ejecucion: 'P217', funcionamiento: 'N228', horizonte: 'N229', anioFunciona: (n) => ([1, 2, 3].includes(n('XFD217')) ? n('XFD217') : 3),
+    capacidad: [['Consulta externa', [122, 134], [346, 382]], ['Centro de rehabilitación psicosocial', [135, 137], [384, 388]], ['Urgencias, farmacia y otras actividades', [138, 142], [390, 413]]],
+    brecha: [[268, 306], [308, 316], [318, 336]], balance: [...'JKLMNOPQRSTUV'],
+    riesgosTecnicos: [451, 456], costos: { infra: [489, 499], equipo: [500, 507], plan: 509, difusion: 510, metas: -28, fechas: ['Y', 'Z', 'AB', 'AD'] }, subtotal: 497,
+    otros: 512, total: 517, concurrente: 519, inicio: 523, fisico: 530, financiero: 545, periodos: ['I', 'J', 'L', 'M', 'N', 'P', 'R', 'T', 'V', 'X', 'Y', 'AA'], totalPeriodos: 'AB',
+    oym: { anios: ['I', 'K', 'M', 'O', 'Q', 'S', 'U', 'W', 'Y', 'Z', 'AB', 'AC', 'AE'], opSin: 576, mantSin: 582, opCon: 591, mantCon: 597 },
+    operador: 'P631', compromiso: 'T633', cobertura: ['S635', 'W635'], mitigacion: [639, 643], costoMedida: 'AA', criterios: 647, modalidad: 659, fuente: 'J663', argumentos: 'C676', alt2: 'U104', pertinencia: 'F21', beneficios: [621, 626],
+  },
+};
+const FUENTES = ['recursos ordinarios', 'recursos directamente recaudados', 'recursos por operaciones oficiales de credito', 'donaciones y transferencias', 'recursos determinados'];
+
+/** Coordenadas geográficas (WGS84, hemisferio sur) a UTM. Devuelve undefined fuera del Perú. */
+export function aUtm(a, b) {
+  const [lat, lon] = [a, b].sort((x, y) => y - x); // en el Perú la latitud siempre es mayor que la longitud
+  if (!(lat <= 0.1 && lat >= -18.6 && lon >= -81.6 && lon <= -68.4)) return undefined;
+  const [radio, e2, k0, g] = [6378137, 0.00669437999014, 0.9996, Math.PI / 180];
+  const zona = Math.floor((lon + 180) / 6) + 1;
+  const [f, ep2] = [lat * g, e2 / (1 - e2)];
+  const [N, T, C, A] = [radio / Math.sqrt(1 - e2 * Math.sin(f) ** 2), Math.tan(f) ** 2, ep2 * Math.cos(f) ** 2, (lon - (zona * 6 - 183)) * g * Math.cos(f)];
+  const M = radio * ((1 - e2 / 4 - (3 * e2 ** 2) / 64 - (5 * e2 ** 3) / 256) * f - ((3 * e2) / 8 + (3 * e2 ** 2) / 32 + (45 * e2 ** 3) / 1024) * Math.sin(2 * f) + ((15 * e2 ** 2) / 256 + (45 * e2 ** 3) / 1024) * Math.sin(4 * f) - ((35 * e2 ** 3) / 3072) * Math.sin(6 * f));
+  const este = k0 * N * (A + ((1 - T + C) * A ** 3) / 6 + ((5 - 18 * T + T ** 2 + 72 * C - 58 * ep2) * A ** 5) / 120) + 500000;
+  const norte = k0 * (M + N * Math.tan(f) * (A ** 2 / 2 + ((5 - T + 9 * C + 4 * C ** 2) * A ** 4) / 24 + ((61 - 58 * T + T ** 2 + 600 * C - 330 * ep2) * A ** 6) / 720)) + 10000000;
+  return { este: Math.round(este), norte: Math.round(norte), zona };
+}
+
+const leerSalud = (F) => (L) => {
+  const d = (c) => L.dato(SA, c);
+  const n = (c) => L.num(SA, c);
+  const en = (texto) => `${SA}, ${texto}`;
+  // Una fórmula que apunta a una celda vacía da 0: no es un texto.
+  const t = (c) => {
+    const v = L.val(SA, c);
+    return v === 0 || v === '0' || v === '-' ? undefined : typeof v === 'string' ? v.replace(/\s+/g, ' ') : v;
+  };
+  const dt = (c) => ({ ...d(c), v: t(c) });
+  const suma = (xs) => (xs.some((x) => x !== undefined) ? xs.reduce((a, b) => a + (b ?? 0), 0) : undefined);
+  const { costos: C, oym: O } = F;
+  const avisos = [];
+  const procede = (c) => ({ ...dt(c), v: /^no procede/.test(norma(t(c))) ? undefined : t(c), donde: /^no procede/.test(norma(t(c))) ? `Sección A, celda ${F.pertinencia} (análisis previo de pertinencia)` : en(`celda ${c}`) });
+
+  const p = {
+    documento: 'Ficha técnica estándar',
+    donde: {
+      activo: () => undefined,
+      acciones: en('E2.4.4.2'),
+      fechas: en(`E2.4.4.2, columnas ${C.fechas[0]} a ${C.fechas[3]}`),
+      cronograma: en('E2.4.4.3, cronograma de ejecución financiera'),
+      metas: en('E2.4.4.3, cronograma de ejecución física'),
+      social: en('E2.4.4.2, columna W (la alternativa 2, en la hoja «Alt 2»)'),
+      criterios: en('E3.3 (se calcula con la inversión y la operación con proyecto)'),
+      nivelPeligro: en('E3.2, columna U'),
+      riesgos: en(`E3.2, columna ${F.costoMedida}`),
+      modalidad: en(`celda J${F.modalidad}`),
+      fuente: en(`celda ${F.fuente}`),
+      localizacion: en(`celda C${F.up} (código RENIPRESS)`),
+      utm: en(`celdas ${F.coord.join(' y ')}`),
+      capacidad: en('E1.1.3.4, columna M'),
+      ambito: en('E1.1.1 (sale de la Sección G)'),
+    },
+    avisos,
+    funcion: d('I10'), division: d('I11'), grupo: d('I12'), sector: d('I13'), tipologia: dt('P23'), naturaleza: d('I5'),
+  };
+  if (/^no /.test(norma(L.val('Sección A', F.pertinencia)))) avisos.push({ numeral: '0', donde: 'nombre', texto: `El análisis previo de la ficha (Sección A) dice: «${L.val('Sección A', F.pertinencia)}». Revísalo antes de registrar el proyecto.` });
+
+  const gobierno = (v) => (v === undefined ? undefined : /regional/.test(norma(v)) ? 'Gobierno Regional' : /local|municipal/.test(norma(v)) ? 'Gobierno Local' : 'Gobierno Nacional');
+  const organo = (col, r) => [{ ...d(`${col}${r}`), v: gobierno(t(`${col}${r}`)) }, ...[1, 2, 3].map((i) => dt(`${col}${r + i}`))];
+  p.opmi = organo('K', F.sectorOpmi);
+  p.uei = organo(F.colUei, F.sectorOpmi);
+  p.uf = organo('K', F.sectorUf);
+  p.operador = dt(F.operador);
+  p.uep = p.operador;
+  p.servicios = [{ servicio: procede('C17'), indicador: procede('C19'), um: dt('I21'), espacio: dt('Q21'), anio: dt('U21'), valor: { ...d('X21'), v: p.naturaleza.v && enPorcentaje(t('X21'), t('C19')) }, contribucion: d(F.contribucion) }];
+  p.objeto = p.servicios[0].servicio;
+
+  // El establecimiento sale de su código RENIPRESS; sin él, la plantilla muestra uno cualquiera.
+  const codigo = t(`C${F.up}`);
+  const deUp = (c) => (codigo === undefined ? undefined : t(`${c}${F.up}`));
+  const lugar = ['M', 'P', 'T', 'W'].map(deUp);
+  const nombre = { v: deUp('G'), donde: p.donde.localizacion };
+  p.up = { codigo: { v: codigo }, nombre };
+  const resto = procede('L5');
+  p.nombre = { ...resto, v: p.naturaleza.v && nombre.v && resto.v ? `${p.naturaleza.v} ${resto.v}` : undefined, donde: !p.naturaleza.v ? p.naturaleza.donde : !nombre.v ? p.donde.localizacion : resto.donde };
+  const utm = codigo !== undefined && aUtm(n(F.coord[0]) ?? NaN, n(F.coord[1]) ?? NaN);
+  if (utm) p.notaUtm = `Las coordenadas geográficas de la ficha se convirtieron a UTM (WGS84, zona ${utm.zona} sur).`;
+  p.localizacion = lugar[0] ? [{ lugar, utm: utm ? `${utm.este}; ${utm.norte}` : undefined, sinLocalidad: !lugar[3] }] : [];
+  p.ambito = R(...F.ambito).map((r) => ({ lugar: ['J', 'L', 'N', 'Q'].map((c) => t(`${c}${r}`)) })).filter((x) => x.lugar.some(Boolean));
+
+  const i = F.indicador;
+  const conMeta = n(`M${i}`) !== undefined || n(`K${i}`) !== undefined; // el nombre del indicador viene puesto de fábrica
+  p.objetivo = { texto: dt(`J${F.objetivo}`), indicador: conMeta ? dt(`C${i}`) : { v: undefined, donde: en(`celda C${i}`) }, um: conMeta ? dt(`I${i}`) : { v: undefined, donde: en(`celda I${i}`) }, meta: d(`M${i}`), fuente: dt(`O${i}`) };
+  const personas = (c) => ({ v: Math.round(n(c) ?? 0) || undefined, donde: en(`celda ${c} (sale de la población de la Sección G)`) });
+  p.beneficiarios = { total: personas(`R${i}`), suma: personas(`T${i}`), um: { v: 'Personas' }, denominacion: 'Beneficiarios directos: personas atendidas por el establecimiento de salud' };
+
+  // Capacidad y balance: el formato tiene tres filas y la ficha, decenas de ambientes con la misma unidad (atenciones).
+  p.capacidad = F.capacidad
+    .map(([servicio, [a, b], pmf]) => {
+      const filas = R(a, b).filter((r) => n(`M${r}`) !== undefined);
+      const vpo = pmf && R(...pmf).filter((r) => n(`V${r}`) > 0 && n(`M${r}`) > 0);
+      return {
+        servicio, um: 'Atenciones',
+        actual: { v: suma(filas.map((r) => n(`M${r}`))), donde: en(`E1.1.3.4, columna M, filas ${a} a ${b}`) },
+        optimizada: { v: suma(filas.map((r) => n(`AF${r}`))), donde: en(`E1.1.3.4, filas ${a} a ${b}`) },
+        proyecto: vpo?.length ? { v: vpo.reduce((s, r) => s + n(`V${r}`) * n(`M${r}`), 0) } : undefined,
+      };
+    })
+    .filter((c) => c.actual.v > 0 || c.optimizada.v > 0 || c.proyecto?.v > 0);
+  p.notaCapacidad = p.capacidad.length ? `La capacidad y el balance suman los ambientes de cada grupo de servicios de la ficha.${p.capacidad.some((c) => c.proyecto) ? ' La capacidad con proyecto multiplica los ambientes del programa médico funcional por su valor de producción de referencia (VPO).' : ''}` : undefined;
+  const desde = F.anioFunciona(n);
+  const ANIOS = F.balance.slice(desde, desde + 10);
+  p.brecha = F.brecha
+    .map(([a, b], k) => {
+      const filas = R(a, b).filter((r) => norma(L.val(SA, `I${r}`)) === 'oferta');
+      return {
+        servicio: F.capacidad[k][0], um: 'Atenciones', donde: en('E2.3 (la demanda sale de la Sección G)'),
+        // Una demanda con error o en cero en todo el grupo es una demanda sin calcular, no una brecha.
+        anios: ANIOS.map((c) => {
+          const [oferta, demanda] = [filas.map((r) => n(`${c}${r}`)), filas.map((r) => n(`${c}${r + 1}`))];
+          return demanda.includes(undefined) || oferta.includes(undefined) || !demanda.some((x) => x > 0) ? undefined : suma(oferta) - suma(demanda);
+        }),
+      };
+    })
+    .filter((b) => b.anios.some((v) => v !== undefined));
+  if (!p.brecha.length) p.brecha = [{ anios: [], donde: en('E2.3 (la demanda sale de la Sección G y está sin calcular)') }];
+  const funciona = n(F.funcionamiento);
+  const aniosFunciona = funciona > 30 ? funciona / 12 : funciona; // la columna pide meses, pero hay quien pone años
+  p.horizonte = { total: { v: n(F.ejecucion) > 0 ? numero(String(L.val(SA, F.horizonte) ?? '').replace(/\s*a[nñ]os?$/i, '')) : undefined, donde: en(`celda ${F.ejecucion}`) }, funcionamiento: aniosFunciona };
+
+  // Costos: cada acción ya trae gastos generales, utilidad e IGV. Las fechas están una vez por bloque.
+  const accion = (r, bloque) => {
+    const [, hace, que] = /^(Construcción|Adquisición)\s+(?:de |para la )?(.+)$/i.exec(t(`J${r}`) ?? '') ?? [, t(`J${r}`)];
+    const m = r + C.metas;
+    return {
+      fila: r,
+      componente: String(t(`C${bloque}`) ?? '').replace(/^[A-D]\.\s*/, '').trim() || undefined,
+      accion: hace?.trim(),
+      activo: que && (que[0].toUpperCase() + que.slice(1)).trim(),
+      factor: { equipamiento: 'Equipo', intangible: 'Intangibles' }[norma(t(`S${r}`))] ?? t(`S${r}`),
+      fisica: { um: t(`R${m}`), cantidad: n(`T${m}`) },
+      dimension: { um: n(`X${m}`) > 0 ? t(`V${m}`) : undefined, cantidad: n(`X${m}`) },
+      costoDirecto: 0,
+      costo: n(`U${r}`) ?? 0,
+      fechas: C.fechas.map((c) => t(`${c}${bloque}`)),
+    };
+  };
+  const acciones = [...R(...C.infra).filter((r) => r !== F.subtotal).map((r) => accion(r, C.infra[0])), ...R(...C.equipo).map((r) => accion(r, C.equipo[0])), accion(C.plan, C.plan), accion(C.difusion, C.difusion)].filter((a) => a.costo > 0);
+  const [f, fi] = [F.financiero, F.fisico];
+  const montos = (...filas) => F.periodos.map((c) => suma(filas.map((r) => n(`${c}${r}`))) ?? 0);
+  const fisico = (...filas) => cols('L', 'W').map((c) => suma(filas.map((r) => n(`${c}${r}`))) ?? 0);
+  const meta = (factor, um, xs) => ({ factor, um, montos: xs, total: xs.reduce((a, b) => a + b, 0) });
+  const otro = (r) => ({ v: suma([n(`U${r}`), n(`U${r + 1}`)]), donde: en(`celda U${r}`) });
+  const [total, u] = [n(`U${F.total}`), F.otros];
+  const inicio = F.inicio;
+  const tipo = { meses: 'Mes', trimestres: 'Trimestre' }[norma(t(`I${inicio + 1}`))] ?? t(`I${inicio + 1}`);
+  // Operación y mantenimiento de los años en que funciona. Sin sus partes escritas, el total de la ficha da cero.
+  const operacion = O.anios.slice(desde, desde + 10);
+  const partes = (r, k) => (c) => (R(r - k, r - 1).some((x) => n(`${c}${x}`) !== undefined) ? n(`${c}${r}`) : undefined);
+  const serie = (r, k, positivo) => {
+    const xs = operacion.map(partes(r, k));
+    return { donde: en(`fila ${r}`), montos: positivo && !xs.some((x) => x > 0) ? [] : xs };
+  };
+  const oym = [serie(O.opSin, 4), serie(O.mantSin, 2), serie(O.opCon, 4, true), serie(O.mantCon, 2, true)];
+  if (!oym.some((x) => x.montos.some((v) => v > 0))) for (const x of oym) x.montos = []; // hay ceros que trae la plantilla
+  ['de operación sin proyecto', 'de mantenimiento sin proyecto'].forEach((que, k) => {
+    const vacios = oym[k].montos.filter((x) => x === undefined).length;
+    if (vacios && vacios < oym[k].montos.length) avisos.push({ numeral: '6', donde: 'funcionamiento', texto: `A la ficha le faltan ${vacios} de los ${oym[k].montos.length} años del costo ${que} (${oym[k].donde}).` });
+  });
+  p.costos = {
+    acciones,
+    conIndirectosDeLaFicha: true,
+    otros: [{ v: undefined }, otro(u), otro(u + 2), { v: n(`U${u + 4}`), donde: en(`celda U${u + 4}`) }],
+    concurrente: n(`U${F.concurrente}`),
+    cronograma: { Infraestructura: montos(f, f + 1), Equipo: montos(f + 2), Mobiliario: montos(f + 3), Intangibles: montos(f + 4, f + 5) },
+    otrosCronograma: [[], montos(f + 6, f + 7), montos(f + 8, f + 9), montos(f + 10)],
+    metas: [meta('Infraestructura', 'm2', fisico(fi)), meta('Equipo', 'Nro. Equipo', fisico(fi + 2)), meta('Mobiliario', 'Nro. Mobiliario', fisico(fi + 3)), meta('Intangibles', 'Nro. Documento', fisico(fi + 4, fi + 5))],
+    total,
+    totalCronograma: n(`${F.totalPeriodos}${f + 11}`),
+    inicioEjecucion: dt(`I${inicio}`),
+    tipoPeriodo: { ...d(`I${inicio + 1}`), v: tipo },
+    periodos: dt(`I${inicio + 2}`),
+    inicioOperacion: { v: undefined },
+    funcionamiento: { v: aniosFunciona, donde: en(`celda ${F.funcionamiento}`) },
+    oym,
+  };
+  p.notaMetas = 'Las metas físicas se copiaron del cronograma de la ficha. En intangibles se sumaron el plan de mantenimiento y los informes de difusión.';
+
+  p.costoEficacia = true;
+  const conOperacion = oym[2].montos.length > 0;
+  const criterios = (c, hay) => (hay && conOperacion ? [undefined, undefined, undefined, n(`${c}${F.criterios + 2}`) || undefined, undefined, n(`${c}${F.criterios + 4}`) || undefined, n(`${c}${F.criterios + 6}`) || undefined] : []);
+  const mercado2 = L.num('Alt 2', F.alt2);
+  const deAlternativa = (col) => [...new Set(R(...F.acciones).map((r) => t(`${col}${r}`)).filter(Boolean))];
+  p.alternativas = [
+    { ...dt(`K${F.alternativas}`), mercado: total, social: n(`I${F.criterios}`) || undefined, criterios: criterios('I', total > 0), acciones: total > 0 || t(`K${F.alternativas}`) ? deAlternativa('J') : [] },
+    { ...dt(`T${F.alternativas}`), mercado: mercado2, social: n(`L${F.criterios}`) || undefined, criterios: criterios('L', mercado2 > 0), redactada: true, acciones: mercado2 > 0 || t(`T${F.alternativas}`) ? deAlternativa('U') : [] },
+  ];
+
+  const cobertura = L.val(SA, F.cobertura[0]);
+  const cubre = typeof cobertura === 'number' ? `${Math.round(cobertura * 10000) / 100} %` : cobertura;
+  p.sostenibilidad = [
+    { titulo: 'Responsable de la operación y el mantenimiento', ...p.operador },
+    { titulo: 'Documento de compromiso', ...dt(F.compromiso) },
+    { titulo: 'Cobertura de los costos incrementales de operación y mantenimiento', ...d(F.cobertura[0]), v: cubre && [cubre, t(F.cobertura[1])].filter(Boolean).join('. ') },
+  ];
+  p.financiaOperacion = { publica: p.operador, privada: { v: undefined } };
+
+  // El 8.2 del formato es de desastres y cambio climático; la ficha mezcla ahí los riesgos legales y sociales.
+  const natural = (x) => /desastre|climatic|sismo|inunda|desliza|lluvia|huayco|helada|friaje|granizo|viento|sequia|erosion/.test(norma(`${x.tipo} ${x.nombre}`));
+  const riesgo = (r, [tipo2, que, nivel, medida]) => ({ tipo: t(`${tipo2}${r}`) ?? '', nombre: t(`${que}${r}`) ?? t(`${tipo2}${r}`), nivel: t(`${nivel}${r}`), medidas: [t(`${medida}${r}`)].filter(Boolean), costo: n(`${F.costoMedida}${r}`) });
+  let riesgos = R(...F.mitigacion).map((r) => riesgo(r, ['C', 'I', 'U', 'X'])).filter((x) => x.nombre);
+  if (riesgos.length) {
+    const ajenos = riesgos.filter((x) => !natural(x));
+    if (ajenos.length) avisos.push({ numeral: '8.2', donde: 'costoRiesgos', texto: `Estos riesgos de la ficha no son de desastres ni de cambio climático y no se copiaron: ${ajenos.map((x) => x.nombre).join('; ')}.` });
+    p.costoRiesgosHoja = suma(riesgos.filter(natural).map((x) => x.costo)) || undefined;
+    p.notaCostoRiesgos = 'El costo suma las medidas de desastres y de cambio climático de la ficha (E3.2).';
+  } else riesgos = R(...F.riesgosTecnicos).map((r) => ({ ...riesgo(r, ['C', 'G', 'P', 'S']), costo: undefined })).filter((x) => x.nombre); // E3.2 sin llenar: el E2.4.2
+  const conocidos = /inundac|huayco|flujo|desliza|movimientos? en masa|lluvia|helada|friaje|sismo|tsunami|sequia|volcan|granizo|granizada|avalancha|alud|viento/;
+  p.peligros = riesgos.filter(natural).map((x) => ({ ...x, grupo: /climatic/.test(norma(x.tipo)) && !conocidos.test(norma(x.nombre)) ? 'Otros riesgos relacionados con el cambio climático' : undefined }));
+
+  const modalidadDe = (v) => {
+    const s = norma(v);
+    return !s ? -1 : /impuestos/.test(s) ? 3 : /privada|\bapp\b/.test(s) ? 2 : /contrata/.test(s) ? 1 : /directa/.test(s) && !/indirecta/.test(s) ? 0 : -1;
+  };
+  const [obra, equipo] = [t(`J${F.modalidad}`), t(`J${F.modalidad + 2}`)];
+  const elegida = modalidadDe(obra) >= 0 ? modalidadDe(obra) : modalidadDe(equipo);
+  p.modalidad = [0, 1, 2, 3, 4].map((k) => k === elegida);
+  if (modalidadDe(equipo) >= 0 && modalidadDe(equipo) !== elegida) avisos.push({ numeral: '9', donde: 'modalidad', texto: `Se marcó la modalidad de la infraestructura (${obra}). La ficha pone otra para el equipamiento: ${equipo}.` });
+  p.fuente = FUENTES.map((x) => x === norma(t(F.fuente)));
+  p.argumentos = dt(F.argumentos);
+  p.atributos = (F.beneficios ? R(...F.beneficios) : []).map((r) => t(`D${r}`)).filter(Boolean);
+  return p;
+};
+
+const FICHAS = {
+  'fte-riego': leerRiego,
+  'fte-adp': leerAgropecuaria,
+  'fte-ebr': leerEducacion,
+  'fte-salud': leerSalud(FILAS_SALUD['fte-salud']),
+  'fte-salud-mental': leerSalud(FILAS_SALUD['fte-salud-mental']),
+};
 
 /** Tipos de ficha de los que se puede generar el 7A. */
 export const fichasCon7A = () => Object.keys(FICHAS);

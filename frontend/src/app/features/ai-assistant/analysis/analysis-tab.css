@@ -29,6 +29,30 @@
   font-weight: 600;
 }
 
+/* Formato 7A: cuánto coincide con la ficha de la que se origina. */
+.match {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.match.bad {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.match app-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
 .primary,
 .open {
   display: inline-flex;

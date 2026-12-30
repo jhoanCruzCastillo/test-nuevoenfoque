@@ -81,13 +81,14 @@ export function fecha(v) {
  * Valores del 7A para un proyecto.
  * @param {object} p proyecto leído de la ficha (formato7a-fichas.mjs)
  * @param {object} m mapa.json de la plantilla
- * @returns {{ valores: Map<string, string|number>, calculados: object[], faltantes: object[], avisos: object[] }}
+ * @returns {{ valores: Map<string, string|number>, dondes: Map<string, string>, calculados: object[], faltantes: object[], avisos: object[] }}
  */
 export function componer(p, m) {
   const valores = new Map();
   const calculados = [];
   const faltantes = [];
   const avisos = [];
+  const dondes = new Map(); // celda del 7A → de qué parte de la ficha salió, si se copió tal cual
   const una = m.una;
   const poner = (celda, v) => {
     if (celda && v !== undefined && v !== null && v !== '') valores.set(celda, v);
@@ -102,6 +103,7 @@ export function componer(p, m) {
     const v = como ? como(dato.v) : dato.v;
     if (v === undefined) return aviso(numeral, celda, `${nombre}: la ficha dice «${dato.v}» (${dato.donde}) y el formato no lo admite. Complétalo a mano.`);
     poner(celda, v);
+    if (dato.donde) dondes.set(celda, dato.donde);
   };
   const lista = (opciones) => (v) => elegir(v, opciones);
   const texto = (v) => String(v);
@@ -176,6 +178,7 @@ export function componer(p, m) {
     if (lugares.length > destino.length) aviso(numeral, destino[0][0], `La ficha tiene ${lugares.length} lugares y en el formato caben ${destino.length}: adjunta el resto en un archivo.`);
   };
   enColumnas('1.5', p.localizacion, m.localizacion, 'Localización de la unidad productora', p.donde.localizacion);
+  if (p.notaUtm) calculo('1.5', m.localizacion[0][4], p.notaUtm);
   enColumnas('1.6', p.ambito, m.ambito, 'Ámbito de influencia', p.donde.ambito);
 
   // ------------------------------------------------------------ 2. Justificación
@@ -289,11 +292,8 @@ export function componer(p, m) {
     const armado = suma(K.acciones.map((a) => a.costo)) + suma(K.otros.map((d) => numero(d.v)));
     if (Math.abs(armado - K.total) > 1) aviso('5.2', m.otrosCostos[0], `Las acciones y los otros costos de la ficha suman ${soles(armado)}, pero su costo total dice ${soles(K.total)}: revísalo en la ficha.`);
   }
-  if (K.concurrente > 0) {
-    poner(una.concurrente, redondo(K.concurrente));
-    if (K.total > 0 && K.total <= 10000000) aviso('5.2', una.concurrente, `La ficha pone ${soles(K.concurrente)} de control concurrente, pero solo corresponde cuando la inversión supera los 10 millones y esta es de ${soles(K.total)}.`);
-    else if (K.total > 0 && K.concurrente > 0.02 * K.total + 1) aviso('5.2', una.concurrente, `El control concurrente (${soles(K.concurrente)}) supera el 2 % del costo total de inversión.`);
-  }
+  // Directiva 003-2025-CG/GMPL, 7.1.1: se registra en la Ejecución, solo si la Contraloría lo solicita y por el monto de su oficio.
+  if (K.concurrente > 0) aviso('5.2', una.concurrente, `La ficha calcula ${soles(K.concurrente)} de control concurrente y no se copió: se registra en la Ejecución, solo si la Contraloría lo pide.`);
 
   copiar('5.3', una.inicioEjecucion, 'Fecha prevista de inicio de ejecución', K.inicioEjecucion, fecha);
   copiar('5.3', una.tipoPeriodo, 'Tipo de periodo', K.tipoPeriodo, lista(PERIODOS));
@@ -356,7 +356,7 @@ export function componer(p, m) {
       hayMetas = true;
     }
   if (hayMetas) calculo('5.5', `D${m.metas[m.factores[0]]}`, p.notaMetas ?? 'Las metas físicas de cada periodo se repartieron según el avance del gasto, en la unidad de la acción más costosa de cada factor. La ficha no trae este cuadro: revísalo.');
-  else if (K.acciones.length) falta('5.5', `D${m.metas[m.factores[0]]}`, 'Cronograma de metas físicas');
+  else if (K.acciones.length) falta('5.5', `D${m.metas[m.factores[0]]}`, 'Cronograma de metas físicas', p.donde.metas);
 
   alternativas.slice(0, m.social.length).forEach((a, k) => {
     if (k && a.mercado > 0) poner(m.mercado[k], redondo(a.mercado));
@@ -416,7 +416,10 @@ export function componer(p, m) {
     const directo = suma(riesgos.map((a) => a.costoDirecto));
     if (p.costoRiesgosHoja && Math.abs(p.costoRiesgosHoja - directo) > 1)
       aviso('8.3', una.costoRiesgos, `${p.donde.sumaRiesgos ?? 'La hoja MRR MACC'} suma ${soles(p.costoRiesgosHoja)} en medidas de riesgo y el costo total considera ${soles(directo)} de costo directo.`);
-  } else if (p.costoRiesgosHoja) poner(una.costoRiesgos, redondo(p.costoRiesgosHoja));
+  } else if (p.costoRiesgosHoja) {
+    poner(una.costoRiesgos, redondo(p.costoRiesgosHoja));
+    if (p.notaCostoRiesgos) calculo('8.3', una.costoRiesgos, p.notaCostoRiesgos);
+  }
   else if (porPeligro.size) falta('8.3', una.costoRiesgos, 'Costo de las medidas de reducción de riesgos', p.donde.riesgos);
   if (p.financiaOperacion && (p.financiaOperacion.publica.v !== undefined || p.financiaOperacion.privada.v !== undefined)) {
     poner(una.uep, p.financiaOperacion.publica.v);
@@ -461,6 +464,8 @@ export function componer(p, m) {
     if (fuera) aviso('12.2', una.argumentos, `No entraron ${fuera} conclusiones de la ficha: el aplicativo del MEF admite 1 000 caracteres.`);
   } else falta('12.2', una.argumentos, 'Argumentos que sustentan el resultado', p.argumentos?.donde);
 
+  for (const a of p.avisos ?? []) aviso(a.numeral, a.donde === 'modalidad' ? m.modalidad[0] : una[a.donde], a.texto);
+
   // Los textos se copian enteros aunque pasen el máximo del aplicativo: recortarlos es decisión de la persona.
   const maximos = [[una.objetivo, 200, 'El objetivo central', '2.1'], [una.indicador, 100, 'El nombre del indicador del objetivo', '2.1'], [una.beneficiarios, 500, 'La denominación de los beneficiarios', '2.2'],
     ...m.alternativas.map((c, i) => [c, 3000, `La alternativa ${i + 1}`, '3']), [una.sostenibilidad, 3000, 'El análisis de sostenibilidad', '8.1'], ...(p.argumentos?.v !== undefined ? [[una.argumentos, 1000, 'Los argumentos', '12.2']] : []), ...Object.entries(m.peligros).map(([n, r]) => [`F${r}`, 200, `La medida para «${n}»`, '8.2'])];
@@ -468,7 +473,7 @@ export function componer(p, m) {
     const largo = String(valores.get(celda) ?? '').length;
     if (largo > max) aviso(numeral, celda, `${nombre} tiene ${cifra(largo)} caracteres y el aplicativo del MEF admite ${cifra(max)}: resúmelo.`);
   }
-  return { valores, calculados, faltantes, avisos };
+  return { valores, dondes, calculados, faltantes, avisos };
 }
 
 // ---------------------------------------------------------------- archivo

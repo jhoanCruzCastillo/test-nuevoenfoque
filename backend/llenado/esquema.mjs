@@ -18,6 +18,8 @@
 //   porMonto: activos que van en un registro o en otro según su monto (ver porMonto.mjs)
 //   ubigeos: códigos de ubigeo que salen del distrito, la provincia y el departamento de su fila (ver porCuadro.mjs)
 //   fechas, soloSi, porCodigo, menosSi, sinRotulo, deOtroCuadro, conCifras, enSuPeriodo, enDos, porProceso, conNombre, hastaNumero, literales: datos deducidos que no se proponen o que cambian de celda (ver porCuadro.mjs)
+//   persona:  celdas que decide una persona (VIABLE / NO VIABLE) o quedan vacías al formular: la IA nunca las propone
+//   acciones: cuadro de acciones donde no van los estudios ni la supervisión, ni subtotales (ver acciones.mjs)
 //   repite:   celdas (rangos) donde el mismo nombre puede ir en varias filas aunque el documento lo escriba una vez (ver renglonRepetido)
 //   omitir:   numerales que no se extraen de documentos (ej. firmas); también el código de una hoja anexa
 //             entera (ej. un protocolo que llena quien evalúa la ficha)
@@ -129,6 +131,8 @@ export class Esquema {
     this.hastaNumero = op.hastaNumero ?? [];
     this.literales = op.literales ?? [];
     this.porMonto = op.porMonto ?? null; // dos registros según el monto de cada activo (porMonto.mjs)
+    this.persona = new Set(op.persona ?? []); // celdas que decide una persona o quedan vacías al formular: nunca se proponen
+    this.acciones = op.acciones ?? null; // el cuadro de acciones y lo que no va en él (acciones.mjs)
     this.matrices = op.matrices ?? []; // cuadros cuyas columnas son códigos de otras celdas (matriz.mjs)
     this.pistas = op.pistas ?? {};
     /** Tipo y número de periodos del cronograma, con las columnas que admite el formato (ver agruparPeriodos). */

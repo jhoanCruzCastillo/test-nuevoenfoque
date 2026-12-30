@@ -37,9 +37,13 @@ export class Analizador {
    *   modelo?: string,
    *   plantillaDe: (idExcel: string) => import('../conocimiento/plantilla.mjs').Plantilla | null,
    *   simultaneos?: number,
+   *   fichaConocida?: (idExcel: string, rec: any) => Promise<{ ficha: object, datos: object | null } | null>,
    * }} deps
+   *   fichaConocida: en un Formato 7A, si el archivo es el Excel de una ficha técnica conocida y, cuando se puede, sus
+   *   datos exactos (sin IA); ver ficha-origen.mjs
    */
-  constructor({ adjuntos, proveedor, modelo, plantillaDe, simultaneos = 2 }) {
+  constructor({ adjuntos, proveedor, modelo, plantillaDe, simultaneos = 2, fichaConocida = null }) {
+    this.fichaConocida = fichaConocida;
     this.adjuntos = adjuntos;
     this.proveedor = proveedor;
     this.modelo = modelo;
@@ -51,16 +55,20 @@ export class Analizador {
 
   /**
    * Con qué estado de análisis queda un archivo recién leído, antes de que encolar() lo tome: el mismo
-   * que encolar() le va a poner. null si no hay IA (entonces no se analiza).
+   * que encolar() le va a poner. null si no hay IA (entonces no se analiza, salvo el Excel de la ficha de un 7A).
    */
-  estadoInicial(idExcel) {
-    if (!this.proveedor) return null;
+  estadoInicial(idExcel, rec) {
+    if (!this.proveedor) return rec?.clase === 'hoja' && this.plantillaDe(idExcel)?.manifiesto.origen ? { estado: 'en-cola' } : null;
     return { estado: this.plantillaDe(idExcel) ? 'en-cola' : 'sin-plantilla' };
   }
 
   /** Pone un adjunto en la cola (si ya está, no lo duplica). */
   async encolar(idExcel, rec) {
-    if (!this.proveedor) return;
+    if (await this.leerFicha(idExcel, rec)) return;
+    if (!this.proveedor) {
+      if (rec.analisis) await this.adjuntos.actualizar(idExcel, rec.id, { analisis: null });
+      return;
+    }
     if (!this.plantillaDe(idExcel)) {
       await this.adjuntos.actualizar(idExcel, rec.id, { analisis: { estado: 'sin-plantilla' } });
       return;
@@ -69,6 +77,43 @@ export class Analizador {
     await this.adjuntos.actualizar(idExcel, rec.id, { analisis: { estado: 'en-cola' } });
     this.cola.push({ idExcel, id: rec.id });
     this.siguiente();
+  }
+
+  /** Un Formato 7A y el Excel de su ficha técnica: se anota cuál es y, si se puede leer sin IA, sus datos. true = ya está. */
+  async leerFicha(idExcel, rec) {
+    if (!this.fichaConocida || !this.plantillaDe(idExcel)?.manifiesto.origen) return false;
+    try {
+      const r = await this.fichaConocida(idExcel, rec);
+      if (!r) return false;
+      await this.adjuntos.actualizar(idExcel, rec.id, (a) => ({ ficha: { ...r.ficha, ...(a.ficha ?? {}), plantilla: r.ficha.plantilla } }));
+      if (!r.datos) return false;
+      await this.guardar(idExcel, rec.id, this.plantillaDe(idExcel), r.datos);
+      console.log(`[llenado] ${rec.nombre}: ${r.datos.datos.length} datos leídos de la ficha, sin IA (${r.datos.ms} ms)`);
+      return true;
+    } catch (e) {
+      console.warn(`[llenado] ${rec.nombre}: no se pudo leer como ficha técnica:`, e.message);
+      return false;
+    }
+  }
+
+  /** Guarda lo que se sacó de un archivo y cómo quedó su análisis. */
+  async guardar(idExcel, id, plantilla, r) {
+    await fsp.writeFile(this.adjuntos.rutaDatos(idExcel, id), JSON.stringify({ plantilla: plantilla.id, ...r }, null, 1));
+    await this.adjuntos.actualizar(idExcel, id, (a) => ({
+      ...(r.ficha && !a.ficha ? { ficha: { ...r.ficha, como: 'ia' } } : {}),
+      analisis: {
+        estado: 'listo',
+        resumen: r.resumen,
+        numerales: r.numerales,
+        campos: r.datos.length + r.filas.reduce((n, f) => n + Object.keys(f.valores).length, 0),
+        filas: r.filas.length,
+        descartados: r.descartados.length,
+        ms: r.ms,
+        ...(r.exacto ? { exacto: true } : {}),
+        // Bloques que no se pudieron leer (una llamada a la IA falló): conviene volver a analizar.
+        ...(r.incompletos ? { incompletos: r.incompletos, error: r.errorParcial } : {}),
+      },
+    }));
   }
 
   /**
@@ -103,7 +148,7 @@ export class Analizador {
     await this.adjuntos.actualizar(idExcel, id, { analisis: { estado: 'analizando' } });
     try {
       const doc = await this.adjuntos.contenido(idExcel, a);
-      const extractor = new Extractor({ proveedor: this.proveedor, modelo: this.modelo, ficha: plantilla.manifiesto.nombre });
+      const extractor = new Extractor({ proveedor: this.proveedor, modelo: this.modelo, ficha: plantilla.manifiesto.nombre, conOrigen: !!plantilla.manifiesto.origen });
       const esquema = await esquemaConConsecuencias(plantilla);
       // Cada llamada a la IA reintenta sola sus fallas pasajeras (ver reintentos.mjs) y las partes que fallan
       // tienen una segunda vuelta (extraerBloques). Si aun así falla el análisis entero, se intenta una vez
@@ -119,20 +164,7 @@ export class Analizador {
         r = await extractor.analizar(esquema, doc);
       }
       if (!(await this.adjuntos.buscar(idExcel, id))) return; // se borró mientras se analizaba
-      await fsp.writeFile(this.adjuntos.rutaDatos(idExcel, id), JSON.stringify({ plantilla: plantilla.id, ...r }, null, 1));
-      await this.adjuntos.actualizar(idExcel, id, {
-        analisis: {
-          estado: 'listo',
-          resumen: r.resumen,
-          numerales: r.numerales,
-          campos: r.datos.length + r.filas.reduce((n, f) => n + Object.keys(f.valores).length, 0),
-          filas: r.filas.length,
-          descartados: r.descartados.length,
-          ms: r.ms,
-          // Bloques que no se pudieron leer (una llamada a la IA falló): conviene volver a analizar.
-          ...(r.incompletos ? { incompletos: r.incompletos, error: r.errorParcial } : {}),
-        },
-      });
+      await this.guardar(idExcel, id, plantilla, r);
       console.log(
         `[llenado] ${a.nombre}: ${r.datos.length} datos y ${r.filas.length} filas de tablas (bloques ${r.numerales.join(', ') || '—'}) en ${r.ms} ms` +
           (r.recuperados ? ` · repesca: ${r.recuperados.join(', ')}` : '') +
@@ -158,7 +190,7 @@ export class Analizador {
     if (!this.proveedor) throw new Error('No hay un proveedor de IA configurado');
     const esquema = await esquemaConConsecuencias(plantilla);
     const extractor = new Extractor({ proveedor: this.proveedor, modelo: this.modelo, ficha: plantilla.manifiesto.nombre });
-    const lista = (await this.adjuntos.listar(idExcel)).filter((a) => a.estado === 'listo' && a.analisis?.estado === 'listo');
+    const lista = (await this.adjuntos.listar(idExcel)).filter((a) => a.estado === 'listo' && a.analisis?.estado === 'listo' && !a.analisis.exacto); // de una ficha leída sin IA ya se sacó todo
     const resultado = { bloques, archivos: lista.length, datos: 0, filas: 0, conDatos: [], fallas: [], hallazgos: { campos: [], tablas: [] } };
     const camposHallados = new Set();
     const tablasHalladas = new Set();

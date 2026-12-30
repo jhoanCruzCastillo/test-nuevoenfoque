@@ -237,7 +237,10 @@ export class D1Marco implements OnDestroy {
   private onMensaje = (e: MessageEvent) => {
     const m = mensajePf(e);
     if (m?.tipo !== 'contexto') return;
-    if (m.accion === 'abrir') this.poner(this.abierto);
+    if (m.accion === 'abrir') {
+      if (m.pestana === 'archivos') this.store.tab.set('archivos');
+      this.poner(this.abierto);
+    }
     else if (m.accion === 'cerrar') this.poner('cerrado');
     else this.poner(this.modo() === 'cerrado' ? this.abierto : 'cerrado');
   };

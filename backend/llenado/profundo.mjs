@@ -14,6 +14,7 @@
 //     }],
 //     (una opción que se marca en cualquiera de varias filas —la lista «objeto de intervención», una por fila—
 //     trae "celdas": ["N32:N35"] en vez de "celda": cuenta si alguna tiene la marca, y se marca en la primera vacía)
+//     "comprobar": ["…"]   qué debe verificar además el veredicto en este formato (coherencia entre numerales)
 //     "consulta": "…"   qué buscar en la biblioteca para el veredicto (criterios de contenido y de viabilidad)
 //   }
 // Una opción que el proyecto NO interviene deja fuera sus "numerales" (falta llenar) y sus "reglas" (avisos de
@@ -339,8 +340,10 @@ const DURAS = new Set(['falta', 'error', 'archivo', 'alcance']);
  * (sin las que el alcance deja fuera), con su guía si la tienen. `apartadas`: las que el usuario marcó como
  * solucionadas o decidió dejar como están (no cuentan como pendientes; el veredicto lo dice).
  */
-export async function veredicto({ plantilla, esquema, config, alcance, pendientes, apartadas = [], fuera, revision, actuales, archivos, proveedor, signal, adjuntos, analizador, idExcel }) {
+export async function veredicto({ plantilla, esquema, config, alcance, pendientes, apartadas = [], fuera, revision, actuales, archivos, proveedor, signal, adjuntos, analizador, idExcel, reglas = '', deOrigen = '' }) {
   const principal = plantilla.manifiesto.hojaPrincipal;
+  // En un Formato 7A «la ficha» es la de origen: lo que se juzga es «el formato» (ver ficha-origen.mjs).
+  const [este, listo] = plantilla.manifiesto.origen ? ['El formato', 'listo'] : ['La ficha', 'lista'];
   const valor = (h, c) => actuales.get(h)?.get(c);
   const identidad = (config?.identidad ?? []).map((x) => `- ${x.nombre} (${x.celda}): ${mostrar(valor(principal, x.celda))}`);
   const alc = alcance.map(
@@ -373,6 +376,7 @@ export async function veredicto({ plantilla, esquema, config, alcance, pendiente
   const contexto = [
     base.texto,
     identidad.length ? `## El proyecto según la ficha\n${identidad.join('\n')}` : '',
+    deOrigen,
     alc.length ? `## Alcance del proyecto según sus archivos\n${alc.join('\n')}` : '',
     fuera.size ? `## Lo que no aplica por el alcance (ya fuera de la lista)\n${[...fuera.values()].map((x) => `- ${x.motivo}`).filter((x, i, a) => a.indexOf(x) === i).join('\n')}` : '',
     `## Avance de la ficha por numeral (partes exigidas con datos)\n${avance.join('\n') || '(sin datos)'}`,
@@ -388,9 +392,16 @@ export async function veredicto({ plantilla, esquema, config, alcance, pendiente
     .join('\n\n');
 
   const texto = await proveedor.completar({
-    sistema: instruccionesSistema(plantilla.instruccionesIa()) + '\n' + REGLAS_VEREDICTO,
+    sistema: [
+      instruccionesSistema(plantilla.instruccionesIa()),
+      REGLAS_VEREDICTO,
+      reglas,
+      config?.comprobar?.length ? `- Comprueba además, y reporta como hallazgo solo si de verdad no se cumple con lo que se te entrega:\n${config.comprobar.map((x) => `  · ${x}`).join('\n')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n'),
     contexto,
-    mensajes: [{ rol: 'usuario', texto: '¿Mi ficha está lista para presentarse? Dame el veredicto con el JSON pedido.' }],
+    mensajes: [{ rol: 'usuario', texto: `¿${plantilla.manifiesto.origen ? 'Mi formato está listo' : 'Mi ficha está lista'} para presentarse? Dame el veredicto con el JSON pedido.` }],
     segundoPlano: true,
     esfuerzo: ESFUERZO,
     signal,
@@ -475,8 +486,8 @@ export async function veredicto({ plantilla, esquema, config, alcance, pendiente
     // Si el estado que dio la IA se corrigió con los hechos, su título ya no vale.
     // «Lista» dejando de lado lo que el usuario apartó: se dice así, con palabras de la plataforma.
     titulo:
-      (estado === 'lista' && apartadas.length ? 'Según lo que marcaste, la ficha estaría lista' : '') ||
-      (estado === r.estado && corto(r.titulo, 120)) || { lista: 'La ficha está lista', casi: 'A la ficha le falta poco', 'no-lista': 'La ficha todavía no está lista' }[estado],
+      (estado === 'lista' && apartadas.length ? `Según lo que marcaste, ${este.toLowerCase()} estaría ${listo}` : '') ||
+      (estado === r.estado && corto(r.titulo, 120)) || { lista: `${este} está ${listo}`, casi: `Falta poco para que ${este.toLowerCase()} esté ${listo}`, 'no-lista': `${este} todavía no está ${listo}` }[estado],
     // «Dejando de lado…» lo dice la plataforma con sus números, no la IA.
     resumen: corto(
       sinIds(r.resumen)

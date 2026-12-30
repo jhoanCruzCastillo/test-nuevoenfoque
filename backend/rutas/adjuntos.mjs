@@ -3,6 +3,7 @@
 //   GET    /api/files/:id/adjuntos            lista
 //   POST   /api/files/:id/adjuntos            subir (multipart, campo "file"; ?origen=chat si viene del chat)
 //   POST   /api/files/:id/adjuntos/:adj/analizar  volver a extraer sus datos para la ficha
+//   POST   /api/files/:id/adjuntos/:adj/origen    en un Formato 7A, es la ficha o el perfil del que sale
 //   GET    /api/files/:id/adjuntos/:adj       descargar / ver el original
 //   DELETE /api/files/:id/adjuntos/:adj       quitar
 import fs from 'node:fs';
@@ -17,8 +18,15 @@ const limpiarNombre = (n) =>
     .trim()
     .slice(0, 200) || 'archivo';
 
-/** @param {{ adjuntos: Adjuntos, analizar: (idExcel: string, rec: any) => void }} deps */
-export function rutasAdjuntos({ adjuntos, analizar }) {
+/**
+ * @param {{
+ *   adjuntos: Adjuntos,
+ *   analizar: (idExcel: string, rec: any) => void,
+ *   asegurar?: (idExcel: string) => Promise<void>,   pone la ficha de origen de un 7A si todavía no está
+ *   origenEntre?: (idExcel: string, lista: any[]) => object | null | undefined,   la ficha de origen (ficha-origen.mjs)
+ * }} deps
+ */
+export function rutasAdjuntos({ adjuntos, analizar, asegurar = async () => {}, origenEntre = () => undefined }) {
   function subir(req, res, idExcel) {
     const origen = new URL(req.url, 'http://x').searchParams.get('origen') === 'chat' ? 'chat' : 'archivos';
     let bb;
@@ -53,8 +61,9 @@ export function rutasAdjuntos({ adjuntos, analizar }) {
     const metodo = req.method;
     if (parts.length === 4) {
       if (metodo === 'GET') {
-        const lista = (await adjuntos.listar(idExcel)).map(Adjuntos.publico);
-        return sendJson(res, 200, { adjuntos: lista, maxMb: adjuntos.maxMb, maximo: adjuntos.maxPorArchivo, extensiones: EXTENSIONES_ADJUNTOS });
+        await asegurar(idExcel);
+        const lista = await adjuntos.listar(idExcel);
+        return sendJson(res, 200, { adjuntos: lista.map(Adjuntos.publico), origen: origenEntre(idExcel, lista), maxMb: adjuntos.maxMb, maximo: adjuntos.maxPorArchivo, extensiones: EXTENSIONES_ADJUNTOS });
       }
       if (metodo === 'POST') return subir(req, res, idExcel);
       return sendJson(res, 405, { error: 'Método no permitido' });
@@ -71,8 +80,17 @@ export function rutasAdjuntos({ adjuntos, analizar }) {
       analizar(idExcel, a);
       return sendJson(res, 202, { ok: true });
     }
+    if (parts[5] === 'origen' && parts.length === 6 && metodo === 'POST') {
+      const lista = await adjuntos.listar(idExcel);
+      const hoy = origenEntre(idExcel, lista);
+      if (hoy === undefined) return sendJson(res, 409, { error: 'Este formato no sale de otra ficha' });
+      if (hoy?.como === 'plataforma') return sendJson(res, 409, { error: 'La ficha de origen es la del proyecto elegido en la plataforma' });
+      await adjuntos.cambiar(idExcel, (l) => l.forEach((x) => (x.id === a.id ? (x.rol = 'origen') : delete x.rol)));
+      return sendJson(res, 200, { ok: true });
+    }
     if (parts.length > 5) return sendJson(res, 404, { error: 'No encontrado' });
     if (metodo === 'DELETE') {
+      if (a.ficha?.como === 'plataforma') return sendJson(res, 409, { error: 'Es la ficha de la que sale este formato: no se quita' });
       await adjuntos.quitar(idExcel, a.id);
       return sendJson(res, 200, { ok: true });
     }

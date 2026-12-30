@@ -27,7 +27,7 @@ export class GuideTab {
   protected readonly guide = inject(GuideService);
   protected readonly fill = inject(FillService);
   private readonly http = inject(HttpClient);
-  private readonly attachments = inject(AttachmentsService);
+  protected readonly files = inject(AttachmentsService);
   private readonly bridge = inject(EditorBridge);
 
   protected readonly field = this.store.field;
@@ -95,7 +95,7 @@ export class GuideTab {
 
   private async loadImpact(f: Campo | null) {
     const req = ++this.impactReq;
-    const id = this.attachments.excelId;
+    const id = this.files.excelId;
     this.impact.set(null);
     if (!f || !id || f.predefinido) return;
     this.impactLoading.set(true);

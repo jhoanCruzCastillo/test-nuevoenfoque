@@ -61,7 +61,7 @@ export class AnalysisService {
     const obs = (n: number) => (n === 1 ? '1 observación' : `${n} observaciones`);
     const partes = [
       marcadas ? `${obs(marcadas)} que marcaste como ${marcadas === 1 ? 'solucionada' : 'solucionadas'}` : '',
-      dejadas ? `${marcadas ? dejadas : obs(dejadas)} en que decidiste dejar la ficha como está` : '',
+      dejadas ? `${marcadas ? dejadas : obs(dejadas)} en que decidiste dejar ${this.attachments.w().la} como está` : '',
     ].filter(Boolean);
     return partes.join(' y ');
   });
@@ -153,7 +153,7 @@ export class AnalysisService {
       }
       this.set(r);
     } catch (e: any) {
-      this.error.set(e?.error?.error ?? 'No se pudo comprobar la ficha. Intenta de nuevo.');
+      this.error.set(e?.error?.error ?? `No se pudo comprobar ${this.attachments.w().la}. Intenta de nuevo.`);
     } finally {
       this.checking.set(false);
     }
@@ -168,7 +168,7 @@ export class AnalysisService {
     if (!id || this.running()) return;
     this.mode.set(modo);
     this.running.set(true);
-    this.progress.set({ paso: 'Guardando la ficha', hechos: 0, total: 0 });
+    this.progress.set({ paso: `Guardando ${this.attachments.w().la}`, hechos: 0, total: 0 });
     this.error.set(null);
     try {
       if (this.bridge.ready()) await saveAndWait(this.bridge, 15_000);
@@ -250,7 +250,7 @@ export class AnalysisService {
       await saveAndWait(this.bridge, 20_000);
       await this.refresh(false);
     } catch (e: any) {
-      this.error.set(e?.message ?? 'No se pudo escribir en la ficha.');
+      this.error.set(e?.message ?? `No se pudo escribir en ${this.attachments.w().la}.`);
     } finally {
       this.applying.set(null);
     }

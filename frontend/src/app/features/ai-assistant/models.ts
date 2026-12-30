@@ -128,6 +128,20 @@ export interface Analisis {
   ms?: number;
   /** Bloques que no se pudieron leer (falló una llamada a la IA): el análisis quedó incompleto. */
   incompletos?: string[];
+  /** Es una ficha conocida: sus datos se leyeron celda por celda, sin IA. */
+  exacto?: boolean;
+}
+
+/** La ficha técnica o el perfil del que sale un Formato 7A. */
+export interface FichaOrigen {
+  /** Archivo que la contiene. */
+  id: string;
+  tipo: 'ficha' | 'perfil';
+  nombre: string;
+  /** Quién la identificó: la plataforma (proyecto asociado), su propio formato, la IA o la persona. */
+  como: 'plataforma' | 'formato' | 'ia' | 'persona';
+  /** La ficha asociada se guardó después de llenar este formato. */
+  cambio: boolean;
 }
 
 /** Archivo que el usuario le pasó a la IA. */
@@ -155,6 +169,8 @@ export interface FuenteDato {
   nota: string | null;
   /** El archivo dice que corrige o reemplaza datos de otro (fe de erratas, adenda). */
   corrige?: boolean;
+  /** Es la ficha o el perfil del que sale este formato. */
+  origen?: boolean;
   /** Documento que no es un adjunto (p. ej. una norma de la biblioteca): se carga de aquí y se ve así. */
   url?: string;
   vista?: 'pdf' | 'imagen' | 'md' | 'txt';
@@ -575,4 +591,6 @@ export interface AnalisisFicha {
   resueltas: { id: string; clase: PuntoAnalisis['clase']; numeral: string; titulo: string; mensaje: string; fecha?: string }[];
   resumen: { pendientes: number; descartadas: number; marcadas?: number; fueraDeAlcance?: number; sinGuia: number; nuevos: number; archivos: number; campos: number; llenos: number };
   profundo?: AnalisisProfundo | null;
+  /** Solo en un Formato 7A: la ficha de la que sale y cuánto coincide con ella. */
+  origen?: { tipo: 'ficha' | 'perfil'; nombre: string; datos: number; iguales: number; distintos: number; porLlenar: number };
 }

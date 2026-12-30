@@ -29,6 +29,8 @@ import { Analizador } from './llenado/analizador.mjs';
 import { esquemaListo } from './llenado/tipos.mjs';
 import { impactoDeCampo, textoDeImpacto } from './llenado/impacto.mjs';
 import { Origenes7A, fichasCon7A, llenar7A } from './formato7a.mjs';
+import { datosDeFicha, esFichaTecnica, origenDe, reconocerFicha } from './ficha-origen.mjs';
+import { textoDeLibro } from './xlsx-texto.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const env = process.env;
@@ -458,6 +460,42 @@ async function borrarArchivo(f) {
 
 // ---------------------------------------------------------------- Formato 7A generado desde una ficha
 
+const mapa7A = async () => JSON.parse(await fsp.readFile(path.join(CONOCIMIENTO_DIR, 'plantillas', FMT_7A, 'mapa.json'), 'utf8'));
+
+/**
+ * Deja entre los archivos del 7A `f` una copia de la ficha `src` de la que sale, como «ficha de origen» (ver
+ * ficha-origen.mjs). Si ya tenía la de esa misma versión, no hace nada; si es otra, la cambia.
+ */
+async function ponerFichaOrigen(f, src) {
+  const previas = (await adjuntos.listar(f.id)).filter((a) => a.ficha?.como === 'plataforma');
+  if (previas.some((a) => a.ficha.desde === src.id && a.ficha.version === src.version)) return;
+  await sinTrabajos(src);
+  const ficha = { tipo: 'ficha', nombre: registro.get(src.plantilla)?.manifiesto.nombre ?? src.name, plantilla: src.plantilla, como: 'plataforma', desde: src.id, version: src.version };
+  await adjuntos.agregar(f.id, src.name, fs.createReadStream(filePath(src)), 'archivos', { rol: 'origen', ficha });
+  for (const a of previas) await adjuntos.quitar(f.id, a.id);
+}
+
+/** Los 7A creados antes de que la ficha se guardara entre sus archivos: se agrega la primera vez que se piden. */
+const conOrigenPuesto = new Set();
+async function asegurarFichaOrigen(idExcel) {
+  if (conOrigenPuesto.has(idExcel)) return;
+  conOrigenPuesto.add(idExcel);
+  const f = findFile(idExcel);
+  if (f?.plantilla !== FMT_7A || (await adjuntos.listar(idExcel)).some((a) => a.rol === 'origen')) return;
+  const src = findFile((await origenes.leer(idExcel))?.desde);
+  if (src) await ponerFichaOrigen(f, src).catch((e) => console.warn(`[7a] ${f.name}: no se pudo guardar su ficha de origen:`, e.message));
+}
+
+/** La ficha de origen entre los archivos de un Excel, para mostrarla y usarla; undefined si ese formato no sale de otra ficha. */
+function origenEntre(idExcel, lista) {
+  if (!plantillaDe(idExcel)?.manifiesto.origen) return undefined;
+  const a = origenDe(lista);
+  if (!a) return null;
+  const { tipo = 'ficha', nombre = a.nombre, como = 'persona', desde, version } = a.ficha ?? {};
+  const src = como === 'plataforma' ? findFile(desde) : null;
+  return { id: a.id, tipo, nombre, como, cambio: !!src && src.version !== version };
+}
+
 /**
  * Llena el 7A `f` con los datos de la ficha `src` (o lo actualiza, si ya se generó antes) y guarda el resumen.
  * Que las dos sean de la misma persona lo comprueba ProyectaFácil, el único que puede pedirlo.
@@ -467,7 +505,7 @@ async function generar7A(f, src) {
   if (f.plantilla !== FMT_7A) throw falla(409, 'Solo un Formato 7A se llena desde otra ficha');
   if (!fichasCon7A().includes(src.plantilla)) throw falla(422, 'Este tipo de ficha todavía no llena el Formato 7A');
   const p = registro.get(FMT_7A);
-  const mapa = JSON.parse(await fsp.readFile(path.join(CONOCIMIENTO_DIR, 'plantillas', FMT_7A, 'mapa.json'), 'utf8'));
+  const mapa = await mapa7A();
   await Promise.all([sinTrabajos(src), sinTrabajos(f)]); // los dos, con el último guardado completo
   return enCola(f, async () => {
     const previo = await origenes.leer(f.id);
@@ -493,7 +531,8 @@ async function generar7A(f, src) {
 // ---------------------------------------------------------------- ProyectaFácil (plantillas D1), ver pf.mjs
 //   GET    /api/pf/entrar?t=<token>       el iframe de ProyectaFácil: deja la cookie del archivo y abre el editor
 //   POST   /api/pf/fichas {plantilla, nombre, usuario, desde?}   (X-PF-Secret) crea la ficha; un Formato 7A con
-//                                         `desde` (id de la ficha técnica) nace lleno y responde con `origen`
+//                                         `desde` (id de la ficha técnica) nace lleno y responde con `origen`; si esa
+//                                         ficha no tiene lector, nace en blanco con la ficha entre sus archivos
 //   GET    /api/pf/fichas/<id>            (X-PF-Secret) datos del archivo
 //   DELETE /api/pf/fichas/<id>            (X-PF-Secret) la borra con sus adjuntos
 //   GET    /api/pf/formato7a              (X-PF-Secret) tipos de ficha que llenan el Formato 7A
@@ -527,7 +566,9 @@ async function manejarPf(req, res, parts, url) {
       const rec = await crearProyecto(body.plantilla, body.nombre, { pf: { usuario: String(body.usuario ?? '') } });
       if (!src) return sendJson(res, 201, publicFile(rec));
       try {
-        const origen = await generar7A(rec, src);
+        // Si la ficha no tiene lector, el 7A nace en blanco y sus datos los propone la IA, que la lee como un archivo más.
+        const origen = fichasCon7A().includes(src.plantilla) ? await generar7A(rec, src) : null;
+        if (rec.plantilla === FMT_7A) await ponerFichaOrigen(rec, src);
         return sendJson(res, 201, { ...publicFile(rec), origen });
       } catch (e) {
         console.error(`[7a] ${rec.name}: no se pudo llenar:`, e);
@@ -550,8 +591,9 @@ async function manejarPf(req, res, parts, url) {
     const src = findFile(String((await readJsonBody(req)).desde ?? ''));
     if (!src) return sendJson(res, 404, { error: 'No se encontró la ficha del proyecto' });
     try {
-      const { fecha, resumen } = await generar7A(f, src);
-      return sendJson(res, 200, { origen: { fecha, resumen, cambio: false } });
+      const r = fichasCon7A().includes(src.plantilla) ? await generar7A(f, src) : null;
+      if (f.plantilla === FMT_7A) await ponerFichaOrigen(f, src);
+      return sendJson(res, 200, { origen: r && { fecha: r.fecha, resumen: r.resumen, cambio: false } });
     } catch (e) {
       if (!e.status) console.error(`[7a] ${f.name}: no se pudo actualizar:`, e);
       return sendJson(res, e.status || 500, { error: e.status ? e.message : 'No se pudo actualizar el Formato 7A' });
@@ -828,7 +870,7 @@ try {
 const adjuntos = new Adjuntos({
   dir: ADJUNTOS_DIR,
   collaboraUrl: COLLABORA_URL,
-  maxMb: Number(env.ADJUNTOS_MAX_MB) || 25,
+  maxMb: Number(env.ADJUNTOS_MAX_MB) || 50,
   maxPorArchivo: Number(env.ADJUNTOS_MAX) || 40,
 });
 // Extracción de datos para la ficha: cada adjunto se analiza una vez, en segundo plano.
@@ -842,11 +884,25 @@ const analizador = new Analizador({
   modelo: proveedor?.modeloExtraccion,
   plantillaDe,
   simultaneos: Number(env.IA_EXTRACCIONES_SIMULTANEAS) || 2,
+  // Formato 7A: el Excel de una ficha técnica conocida se reconoce y, si se puede, se lee sin IA.
+  fichaConocida: async (idExcel, rec) => {
+    if (!['xlsx', 'xlsm'].includes(rec.ext)) return null;
+    const ruta = adjuntos.ruta(idExcel, rec);
+    const r = await reconocerFicha(registro, ruta);
+    if (!r) return null;
+    const ficha = { tipo: 'ficha', nombre: r.nombre, plantilla: r.plantilla, como: 'formato' };
+    return { ficha, datos: r.exacta ? await datosDeFicha({ ruta, ficha: r.plantilla, mapa: await mapa7A(), campos: plantillaDe(idExcel).campos }) : null };
+  },
 });
-adjuntos.analisisInicial = (idExcel) => analizador.estadoInicial(idExcel);
+adjuntos.textoPropio = async (idExcel, rec) => {
+  if (!plantillaDe(idExcel)?.manifiesto.origen || !['xlsx', 'xlsm'].includes(rec.ext)) return null;
+  const ruta = adjuntos.ruta(idExcel, rec);
+  return esFichaTecnica(await registro.reconocer(ruta)) ? textoDeLibro(ruta) : null;
+};
+adjuntos.analisisInicial = (idExcel, rec) => analizador.estadoInicial(idExcel, rec);
 adjuntos.alListo = (idExcel, rec) => analizador.encolar(idExcel, rec).catch((e) => console.error('[llenado]', e));
 analizador.reanudar(index.files.map((f) => f.id)).catch((e) => console.error('[llenado] reanudar:', e));
-const manejarAdjuntos = rutasAdjuntos({ adjuntos, analizar: adjuntos.alListo });
+const manejarAdjuntos = rutasAdjuntos({ adjuntos, analizar: adjuntos.alListo, asegurar: asegurarFichaOrigen, origenEntre });
 const manejarLlenado = rutasLlenado({
   adjuntos,
   analizador,
@@ -857,12 +913,18 @@ const manejarLlenado = rutasLlenado({
   },
   nombreExcel: (idExcel) => findFile(idExcel)?.name ?? idExcel,
   dirLogs: path.join(STORAGE_DIR, 'logs', 'llenado'),
+  origenEntre,
 });
 const manejarPlantillas = rutasPlantillas({
   registro,
   proveedor,
   maxChats: Number(env.IA_MAX_SIMULTANEOS) || 3,
-  adjuntosParaIa: async (idExcel) => (findFile(idExcel) ? adjuntos.paraIa(idExcel) : []),
+  adjuntosParaIa: async (idExcel) => {
+    if (!findFile(idExcel)) return [];
+    const origen = origenEntre(idExcel, await adjuntos.listar(idExcel));
+    const lista = await adjuntos.paraIa(idExcel);
+    return origen ? lista.map((a) => (a.id === origen.id ? { ...a, nombre: `${a.nombre} (${origen.tipo === 'perfil' ? 'perfil' : 'ficha técnica'} de la que sale este formato)` } : a)) : lista;
+  },
   // Lo que decide y mueve el campo en la ficha abierta, para que la IA conozca sus consecuencias.
   impactoPara: async (idExcel, campo) => {
     const f = findFile(idExcel);

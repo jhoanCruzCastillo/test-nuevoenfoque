@@ -108,7 +108,7 @@ export class ReviewTab {
     if (!campo) return;
     this.store.select(campo);
     this.fill.goTo(o);
-    this.store.ask(`La revisión de la ficha dice: «${o.mensaje}» ¿Qué debo poner o corregir aquí?`);
+    this.store.ask(`La revisión ${this.files.w().de} dice: «${o.mensaje}» ¿Qué debo poner o corregir aquí?`);
   }
 
   /** Lugar al que lleva una celda del mapa (para el botón de ir a la celda). */

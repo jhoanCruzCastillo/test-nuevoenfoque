@@ -1,3 +1,7 @@
+@if (files.origin() !== undefined) {
+  <app-origin-card />
+}
+
 <label
   class="drop"
   [class.over]="over()"
@@ -17,7 +21,23 @@
   }
 </label>
 
-@if (files.analyzing()) {
+@if (fill.progress(); as p) {
+  <div class="fill-cta">
+    <div>
+      <b>Llenando {{ files.target() }}… {{ p.hechos }} de {{ p.total }}</b>
+      <span class="bar"><span [style.width.%]="(100 * p.hechos) / p.total"></span></span>
+    </div>
+    <button class="primary ghost" (click)="fill.stop()">Detener</button>
+  </div>
+} @else if (files.autoFill() && files.busy()) {
+  <div class="fill-cta">
+    <div>
+      <b>Leyendo tus archivos…</b>
+      <small>Al terminar, {{ files.target() }} se llena solo. Lo que tenga dudas quedará para que lo revises.</small>
+    </div>
+    <button class="primary ghost" (click)="files.setAutoFill(false)">Revisar antes</button>
+  </div>
+} @else if (files.analyzing()) {
   <div class="fill-cta">
     <div>
       <b
@@ -34,7 +54,11 @@
 } @else if (fill.pending().length) {
   <div class="fill-cta">
     <div>
-      <b>{{ fill.pending().length }} datos listos para la ficha</b>
+      @if (fill.autoDone(); as n) {
+        <b>Se llenaron {{ n }} datos · {{ fill.pending().length }} por revisar</b>
+      } @else {
+        <b>{{ fill.pending().length === 1 ? '1 dato listo' : fill.pending().length + ' datos listos' }} para {{ files.target() }}</b>
+      }
       @if (fill.outdated().length) {
         <small
           >{{ fill.outdated().length }} archivo{{
@@ -61,7 +85,7 @@
         >{{ fill.outdated().length }} archivo{{
           fill.outdated().length === 1 ? ' se analizó' : 's se analizaron'
         }}
-        con una versión anterior del mapa de la ficha; al volver a analizarlos salen todos los datos.</small
+        con una versión anterior del mapa de {{ files.target() }}; al volver a analizarlos salen todos los datos.</small
       >
     </div>
     <button class="primary" (click)="fill.reanalyzeOutdated()">
@@ -74,18 +98,25 @@
       <div>
         <b>El análisis encontró algo que no cuadra con tus documentos</b>
         <small
-          >{{ fill.mismatches()[0]!.nombre }}: el documento dice {{ money(fill.mismatches()[0]!.documento) }} y la
-          ficha suma {{ money(fill.mismatches()[0]!.ficha ?? 0) }}. Puede faltar un dato por ubicar.</small
+          >{{ fill.mismatches()[0]!.nombre }}: el documento dice {{ money(fill.mismatches()[0]!.documento) }} y
+          {{ files.target() }} suma {{ money(fill.mismatches()[0]!.ficha ?? 0) }}. Puede faltar un dato por ubicar.</small
         >
       </div>
       <button class="primary ghost" (click)="fill.openReview('analisis')">Ver detalle</button>
     </div>
+  } @else if (files.readyCount() && !p.resumen.yaIguales) {
+    <div class="fill-cta">
+      <div>
+        <b>No hay datos para {{ files.origin() === undefined ? 'la ficha' : 'el formato' }} en tus archivos</b>
+        <small>{{ files.origin() === null ? 'Sube la ficha técnica o el perfil del proyecto.' : 'Sube otros que tengan lo que falta.' }}</small>
+      </div>
+    </div>
   } @else if (files.readyCount()) {
     <div class="fill-cta done">
       <div>
-        <b><app-icon name="check" /> La ficha ya tiene todo lo que hay en tus archivos</b>
+        <b><app-icon name="check" /> {{ files.origin() === undefined ? 'La ficha' : 'El formato' }} ya tiene todo lo que hay en tus archivos</b>
         <small
-          >{{ p.resumen.yaIguales }} datos coinciden con lo escrito en la ficha y sus anexos. Sube más
+          >{{ p.resumen.yaIguales }} datos coinciden con lo escrito{{ files.origin() === undefined ? ' en la ficha y sus anexos' : '' }}. Sube más
           archivos para completar lo que falta.</small
         >
       </div>
@@ -94,10 +125,17 @@
   }
 }
 
-<p class="intro">
-  La IA consulta estos archivos cuando le preguntas en el chat (por ejemplo, un informe de mecánica
-  de suelos o el padrón de alumnos). Solo los ve esta ficha.
-</p>
+@if (files.origin() === undefined) {
+  <p class="intro">
+    La IA consulta estos archivos cuando le preguntas en el chat (por ejemplo, un informe de mecánica
+    de suelos o el padrón de alumnos). Solo los ve esta ficha.
+  </p>
+} @else {
+  <p class="intro">
+    Suma lo que la ficha no diga: memoria, presupuesto, actas o informes. La IA los usa para completar el formato y
+    para responderte en el chat.
+  </p>
+}
 
 @if (files.loadError()) {
   <p class="error">{{ files.loadError() }}</p>
@@ -115,14 +153,14 @@
   </div>
 }
 
-@if (files.items().length) {
+@if (files.others().length) {
   <div class="list-head">
     <span>Tus archivos</span>
     <button
       class="all"
       (click)="askAll.set(true)"
       [disabled]="!files.reanalyzable().length || files.analyzing()"
-      [title]="files.analyzing() ? 'Espera a que termine el análisis en curso' : 'Volver a buscar datos para la ficha en todos los archivos'"
+      [title]="files.analyzing() ? 'Espera a que termine el análisis en curso' : 'Volver a buscar datos en todos los archivos'"
     >
       <app-icon name="refresh" /> Volver a analizar todos
     </button>
@@ -154,7 +192,7 @@
     </li>
   }
 
-  @for (a of files.items(); track a.id) {
+  @for (a of files.others(); track a.id) {
     <li class="item" [attr.data-estado]="a.estado">
       <span class="ico" [attr.data-clase]="a.clase"><app-icon [name]="icon(a)" /></span>
       <div class="info">
@@ -186,7 +224,7 @@
           class="act neutral"
           [class.alert]="!!problem(a)"
           (click)="files.reanalyze(a)"
-          [title]="problem(a) === 'lectura' ? 'Volver a leer el archivo y buscar sus datos' : 'Volver a buscar datos para la ficha'"
+          [title]="problem(a) === 'lectura' ? 'Volver a leer el archivo y buscar sus datos' : 'Volver a buscar datos en este archivo'"
           [attr.aria-label]="problem(a) === 'lectura' ? 'Volver a leer' : 'Volver a analizar'"
         >
           <app-icon name="refresh" />
@@ -203,7 +241,7 @@
     </li>
   } @empty {
     @if (!files.uploads().length) {
-      <li class="empty">Todavía no hay archivos para esta ficha.</li>
+      <li class="empty">{{ files.origin() === undefined ? 'Todavía no hay archivos para esta ficha.' : files.origin() ? 'No hay más archivos.' : 'Todavía no hay archivos para este formato.' }}</li>
     }
   }
 </ul>
@@ -217,14 +255,14 @@
     <div class="ask-card" (click)="$event.stopPropagation()">
       <h3 id="fl-ask-t"><app-icon name="refresh" /> ¿Volver a analizar {{ files.reanalyzable().length === 1 ? 'el archivo' : 'los ' + files.reanalyzable().length + ' archivos' }}?</h3>
       <p>
-        La IA volverá a buscar {{ files.reanalyzable().length === 1 ? 'en el archivo' : 'en cada archivo' }} los datos para la ficha.
+        La IA volverá a buscar {{ files.reanalyzable().length === 1 ? 'en el archivo' : 'en cada archivo' }} los datos para {{ files.target() }}.
         @if (unread(); as n) {
           {{ n === 1 ? 'El que no se pudo leer se vuelve a leer primero.' : 'Los ' + n + ' que no se pudieron leer se vuelven a leer primero.' }}
         }
       </p>
       <ul>
         <li>Tarda unos minutos y usa IA{{ files.reanalyzable().length === 1 ? '' : ' (más cuantos más archivos tengas)' }}.</li>
-        <li>No cambia nada de la ficha: los datos nuevos te los propone para que los revises y llenes.</li>
+        <li>No cambia nada {{ files.origin() === undefined ? 'de la ficha' : 'del formato' }}: los datos nuevos te los propone para que los revises y llenes.</li>
       </ul>
       <p class="ask-note">Mientras tanto puedes seguir trabajando. Si solo quieres uno, usa el botón <app-icon name="refresh" /> de ese archivo.</p>
       <div class="ask-acts">

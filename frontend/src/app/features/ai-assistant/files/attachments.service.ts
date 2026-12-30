@@ -1,10 +1,12 @@
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
 import { avisarPf, mensajePf } from '../../../core/embed';
-import { Adjunto } from '../models';
+import { Adjunto, FichaOrigen } from '../models';
 
 interface ListResponse {
   adjuntos: Adjunto[];
+  /** Solo en los formatos que salen de otra ficha (7A): cuál es, o null si todavía no se sabe. */
+  origen?: FichaOrigen | null;
   maxMb: number;
   maximo: number;
   extensiones: string[];
@@ -23,6 +25,15 @@ export type UploadResult = { ok: true; adjunto: Adjunto } | { ok: false; error: 
 
 const POLL_MS = 2500; // mientras haya archivos convirtiéndose a texto o analizándose
 const EN_CURSO = new Set(['en-cola', 'analizando']);
+
+const CLAVE_AUTO = 'ne.llenar.';
+function leerAuto(fileId: string) {
+  try {
+    return localStorage.getItem(CLAVE_AUTO + fileId) === '1';
+  } catch {
+    return false;
+  }
+}
 
 /** Clase de un archivo por su extensión (para el ícono, antes de que el servidor responda). */
 export function claseDe(nombre: string): Adjunto['clase'] {
@@ -58,6 +69,25 @@ export class AttachmentsService implements OnDestroy {
 
   readonly items = signal<Adjunto[]>([]);
   readonly uploads = signal<Upload[]>([]);
+  /** Ficha o perfil del que sale este formato: null = sin identificar; undefined = este formato no sale de otra ficha. */
+  readonly origin = signal<FichaOrigen | null | undefined>(undefined);
+  /** El archivo de esa ficha. */
+  readonly originFile = computed(() => this.find(this.origin()?.id ?? null));
+  /** Los demás archivos («Tus archivos»). */
+  readonly others = computed(() => {
+    const o = this.originFile();
+    return o ? this.items().filter((a) => a.id !== o.id) : this.items();
+  });
+  /** Cómo se llama en los textos lo que se está llenando. */
+  readonly target = computed(() => (this.origin() === undefined ? 'la ficha' : 'el formato'));
+  /** Las palabras de los textos: en un Formato 7A lo que se llena es «el formato» y «la ficha técnica» es la de origen. */
+  readonly w = computed(() => {
+    const o = this.origin();
+    if (o === undefined) return { la: 'la ficha', La: 'La ficha', de: 'de la ficha', a: 'a la ficha', toda: 'toda la ficha', lista: 'lista', origen: '' };
+    return { la: 'el formato', La: 'El formato', de: 'del formato', a: 'al formato', toda: 'todo el formato', lista: 'listo', origen: o?.tipo === 'perfil' ? 'el perfil' : 'la ficha técnica' };
+  });
+  /** Al terminar de leer los archivos, llenar sin preguntar lo que no tenga dudas (se guarda por si se cierra la página). */
+  readonly autoFill = signal(false);
   readonly maxMb = signal(25);
   readonly maxCount = signal(40);
   readonly extensions = signal<string[]>([]);
@@ -98,6 +128,8 @@ export class AttachmentsService implements OnDestroy {
         (a) => a.estado === 'procesando' || EN_CURSO.has(a.analisis?.estado ?? ''),
       ).length,
   );
+  /** Hay archivos subiendo, leyéndose o analizándose. */
+  readonly busy = computed(() => this.analyzing() > 0 || this.uploads().some((u) => !u.error));
   /** Cambia cada vez que termina un análisis (para recargar la propuesta de llenado). */
   readonly analysisKey = computed(() =>
     this.items()
@@ -116,7 +148,10 @@ export class AttachmentsService implements OnDestroy {
   private readonly onPfMessage = (e: MessageEvent) => {
     const m = mensajePf(e);
     if (m?.tipo === 'selector-archivos') this.pfOrigin.set(e.origin);
-    else if (m?.tipo === 'archivos' && Array.isArray(m.archivos)) this.upload(m.archivos.filter((f) => f instanceof File));
+    else if (m?.tipo === 'archivos' && Array.isArray(m.archivos)) {
+      if (m.llenar) this.setAutoFill(true);
+      this.upload(m.archivos.filter((f) => f instanceof File));
+    }
   };
 
   constructor() {
@@ -154,8 +189,30 @@ export class AttachmentsService implements OnDestroy {
     this.fileId = fileId;
     this.items.set([]);
     this.uploads.set([]);
+    this.origin.set(undefined);
+    this.autoFill.set(!!fileId && leerAuto(fileId));
     clearTimeout(this.poll);
     if (fileId) this.refresh();
+  }
+
+  setAutoFill(on: boolean) {
+    this.autoFill.set(on);
+    try {
+      if (on) localStorage.setItem(CLAVE_AUTO + this.fileId, '1');
+      else localStorage.removeItem(CLAVE_AUTO + this.fileId);
+    } catch {
+      // Sin almacenamiento: vale mientras la página esté abierta.
+    }
+  }
+
+  /** La persona dice cuál de sus archivos es la ficha o el perfil del que sale el formato. */
+  setOrigin(a: Adjunto): Promise<string> {
+    return new Promise((fin) =>
+      this.http.post(`${this.url(a)}/origen`, {}).subscribe({
+        next: () => void this.refresh().then(() => fin('')),
+        error: (e: HttpErrorResponse) => fin(e.error?.error || 'No se pudo cambiar la ficha de origen.'),
+      }),
+    );
   }
 
   url(a: { id: string }) {
@@ -175,6 +232,7 @@ export class AttachmentsService implements OnDestroy {
         next: (r) => {
           if (id === this.fileId) {
             this.items.set(r.adjuntos);
+            this.origin.set(r.origen);
             this.maxMb.set(r.maxMb);
             this.maxCount.set(r.maximo);
             this.extensions.set(r.extensiones);
@@ -199,7 +257,8 @@ export class AttachmentsService implements OnDestroy {
 
   remove(a: Adjunto) {
     this.items.update((l) => l.filter((x) => x.id !== a.id));
-    this.http.delete(this.url(a)).subscribe({ error: () => this.refresh() });
+    if (this.origin()?.id === a.id) this.origin.set(null);
+    this.http.delete(this.url(a)).subscribe({ next: () => this.origin() !== undefined && this.refresh(), error: () => this.refresh() });
   }
 
   /** Vuelve a extraer los datos del archivo para la ficha. */

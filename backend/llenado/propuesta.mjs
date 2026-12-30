@@ -32,9 +32,12 @@ const fuenteDe = (a, d, corrige = false) => ({
   cita: d.cita ?? '',
   nota: d.nota ?? null,
   ...(corrige ? { corrige: true } : {}),
+  ...(a.deOrigen ? { origen: true } : {}),
   ...(d.agrupado ? { agrupado: true } : {}),
 });
 const corrige = (o) => (o.fuentes.some((f) => f.corrige) ? 1 : 0);
+// La ficha técnica o el perfil del que sale un Formato 7A: el formato la resume, así que su dato va primero.
+const deLaFicha = (o) => (o.fuentes.some((f) => f.origen) ? 1 : 0);
 
 /**
  * ¿La opción viene de un archivo que corrige a otros y corrige ESTE dato? Una fe de erratas cambia un dato por
@@ -1083,9 +1086,10 @@ function lugarDeBloque(esquema, b) {
  *   actuales: Map<string, Map<string, string|number>>,   hoja → (celda → valor)
  *   decisivas?: Map<string, number>,   "hoja!celda" → nivel de la decisión del formato que alimenta (mapa.mjs)
  *   calculan?: (hoja: string, fila: number, cols: string[]) => string[],   columnas con las que calcula una fila (mapa.mjs)
+ *   origen?: string,   en un Formato 7A, el archivo del que sale (ver ficha-origen.mjs)
  * }} p
  */
-export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = null, actuales, decisivas = new Map(), calculan = null }) {
+export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = null, actuales, decisivas = new Map(), calculan = null, origen = null }) {
   const porCampo = new Map(); // id → [{ valor, fuentes: [] }]
   const porTabla = new Map(); // id → [{ clave, valores: { col: opciones[] } }] en orden de aparición
   const porControl = new Map(); // id de control → opciones (totales que declaran los documentos)
@@ -1096,6 +1100,8 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
   // Primero se leen todos los análisis (y el texto de cada archivo, si lo hay): algunas reglas comparan un
   // archivo con los demás (filasCorridas) o miran lo que dicen todos (una sola alternativa).
   const leidos = new Map();
+  const exactos = [];
+  if (origen) adjuntos = adjuntos.map((a) => (a.id === origen ? { ...a, deOrigen: true } : a));
   for (const a of adjuntos) {
     if ((a.analisis?.estado ?? null) !== 'listo') continue;
     let texto = null;
@@ -1104,7 +1110,11 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     } catch {
       texto = null;
     }
-    leidos.set(a.id, { r: await datosDe(a.id), texto });
+    const r = await datosDe(a.id);
+    // Los datos que se leyeron sin IA de una ficha conocida ya son exactos: no pasan por las reglas de aquí abajo, que
+    // corrigen lo que la IA lee mal.
+    if (r?.exacto) exactos.push([a, r]);
+    leidos.set(a.id, r?.exacto ? { r: { ...r, datos: [], totales: [] }, texto: null } : { r, texto });
   }
   // La línea del cuadro de un sistema puesta en el cuadro gemelo de otro, y las casillas marcadas de más.
   for (const [id, { r, texto }] of leidos) {
@@ -1174,6 +1184,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
       // filas): hay que volver a analizarlo para sacar esos datos.
       desactualizado:
         !!r &&
+        !r.exacto &&
         ((r.version ?? 1) < VERSION_ESQUEMA ||
           (!!Adjuntos.tipo(a.ext)?.imagenes && !!a.texto && !Array.isArray(a.imagenes)) ||
           (Adjuntos.tipo(a.ext)?.salida === 'html' && !!a.texto && (a.versionTexto ?? 1) < VERSION_TEXTO_HOJA)),
@@ -1262,6 +1273,14 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
       porTabla.set(id, lista);
     }
   }
+
+  for (const [a, r] of exactos)
+    for (const d of r.datos) {
+      if (!esquema.porId.has(d.campo)) continue;
+      const opciones = porCampo.get(d.campo) ?? [];
+      agregarOpcion(opciones, d.valor, fuenteDe(a, d));
+      porCampo.set(d.campo, opciones);
+    }
 
   if (deOtraAlternativa)
     avisos.push(
@@ -1438,6 +1457,7 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
       opciones.sort(
         (x, y) =>
           corrigeEste(c, y, opciones) - corrigeEste(c, x, opciones) ||
+          deLaFicha(y) - deLaFicha(x) ||
           deSuAlternativa(c, y) - deSuAlternativa(c, x) ||
           identifica(c, y) - identifica(c, x) ||
           precisa(c, y, opciones) - precisa(c, x, opciones) ||
@@ -1455,7 +1475,9 @@ export async function armarPropuesta({ esquema, adjuntos, datosDe, textoDe = nul
     // que corrige a otros (fe de erratas) y la celda conserve el valor que ese archivo reemplaza, o que lo
     // que dice sea lo del formato en blanco ("SALUD" de ejemplo) y los archivos no coincidan: nadie eligió.
     const corregir = actual !== undefined && corrigeEste(c, opciones[0], opciones) && !iguales(opciones[0].valor, actual);
-    if (actual !== undefined && !corregir && opciones.some((o) => iguales(o.valor, actual)) && !(esVacia && opciones.length > 1)) {
+    // En un Formato 7A manda la ficha de la que sale: si ella dice otra cosa, que otro archivo coincida no basta.
+    const contraLaFicha = !esVacia && opciones.some(deLaFicha) && !opciones.some((o) => deLaFicha(o) && iguales(o.valor, actual));
+    if (actual !== undefined && !corregir && !contraLaFicha && opciones.some((o) => iguales(o.valor, actual)) && !(esVacia && opciones.length > 1)) {
       yaIguales++;
       return false;
     }

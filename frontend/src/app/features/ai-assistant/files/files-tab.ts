@@ -4,6 +4,7 @@ import { Icon, IconName } from '../../../shared/icon/icon';
 import { Adjunto } from '../models';
 import { FillService } from '../fill/fill.service';
 import { AttachmentsService, analysisProblem } from './attachments.service';
+import { OriginCard } from './origin-card';
 import { FilePreviewService } from './file-preview.service';
 
 const ICONS: Record<Adjunto['clase'], IconName> = {
@@ -18,8 +19,9 @@ const ICONS: Record<Adjunto['clase'], IconName> = {
 @Component({
   selector: 'app-files-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, DotSphere],
+  imports: [Icon, DotSphere, OriginCard],
   templateUrl: './files-tab.html',
+  host: { '[class.con-origen]': 'files.origin() !== undefined' },
   styleUrl: './files-tab.css',
 })
 export class FilesTab {
@@ -71,10 +73,10 @@ export class FilesTab {
       case 'en-cola':
         return 'En espera para buscar datos…';
       case 'analizando':
-        return 'Buscando datos para la ficha…';
+        return `Buscando datos para ${this.files.target()}…`;
       case 'listo': {
         const n = a.analisis.campos ?? 0;
-        return n ? `${n} dato${n === 1 ? '' : 's'} para la ficha` : 'Sin datos para la ficha';
+        return `${n ? `${n} dato${n === 1 ? '' : 's'}` : 'Sin datos'} para ${this.files.target()}`;
       }
       case 'error':
         return 'No se pudo analizar: vuelve a intentarlo';

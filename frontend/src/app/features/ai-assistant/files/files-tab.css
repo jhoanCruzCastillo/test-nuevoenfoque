@@ -10,6 +10,15 @@
   flex-shrink: 0;
 }
 
+/* Formato 7A: la ficha de origen y cómo va el llenado, antes de la zona para subir archivos. */
+:host(.con-origen) app-origin-card {
+  order: -2;
+}
+
+:host(.con-origen) .fill-cta {
+  order: -1;
+}
+
 .drop {
   display: flex;
   flex-direction: column;

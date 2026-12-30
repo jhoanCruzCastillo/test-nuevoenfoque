@@ -1283,7 +1283,7 @@ En la plataforma: migración `2026-12-28-000130` (código `5B-D1`, nace archivad
 
 ## Plantilla nueva: Formato N° 07-A, registro de proyecto de inversión, `fmt-7a` (2026-12-29)
 
-El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Lo llenan riego (`fte-riego`), agropecuaria (`fte-adp`) y, desde el 2026-12-30, EBR (`fte-ebr`).
+El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del mismo proyecto, sin IA. Lo llenan riego (`fte-riego`), agropecuaria (`fte-adp`) y, desde el 2026-12-30, EBR (`fte-ebr`), salud (`fte-salud`) y salud mental (`fte-salud-mental`).
 
 - `backend/formato7a-fichas.mjs`: un lector por ficha (`FICHAS`) que lleva sus celdas a un proyecto neutro. Una ficha nueva = un lector más.
 - `backend/formato7a.mjs`: `componer` pasa ese proyecto a las celdas de `conocimiento/plantillas/fmt-7a/mapa.json` y dice qué calculó, qué falta y qué no cuadra. No inventa datos ni marca «viable».
@@ -1296,4 +1296,24 @@ El 7A no se llena desde cero: nace lleno con los datos de la ficha técnica del 
 - Al probar, no escribir en una ficha con `ponerValores` y leerla enseguida: vacía los resultados de las fórmulas. Hay que pasarla antes por Collabora.
 - Prueba: `node pruebas/unidad/formato7a.mjs`.
 
-En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6A, 6B, defensas ribereñas, salud, salud mental, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública; el perfil va al final porque es texto libre y necesita IA. El llenado con IA del 7A (Contexto IA) no se ha afinado.
+En la plataforma: migración `2026-12-29-000133` (código `7A-D1`, nace archivada). Faltan los lectores de 6A, 6B, defensas ribereñas, carreteras, saneamiento, CIAI, riego tecnificado y limpieza pública. Esas fichas y los perfiles los lee la IA (ver abajo).
+
+### Ficha de origen: 7A desde archivos propios (2026-12-30)
+
+El 7A también se crea subiendo archivos («Subir archivos» → «Crear y empezar a llenar»). La plataforma los manda al editor, que los analiza, identifica la ficha o el perfil y llena el formato.
+
+- `backend/ficha-origen.mjs`: qué archivo es la ficha de origen (`origenDe`), en este orden: lo que eligió la persona, la del proyecto asociado, un Excel oficial reconocido por sus hojas, y lo que reconoce la IA (debe citar un título que esté en el documento).
+- Si la ficha tiene lector y el Excel es el oficial, sus datos salen celda por celda, sin IA. Si no, la lee la IA como a cualquier archivo.
+- La ficha asociada se guarda como un archivo más del 7A y no se puede quitar; al cambiar la ficha se vuelve a leer.
+- Si dos archivos no coinciden, manda la ficha de origen, también cuando otro archivo dice lo mismo que el formato (`propuesta.mjs`).
+- Análisis general y profundo: comparan el formato con la ficha («Falta: … La ficha técnica de la que se origina lo tiene vacío (…). Complétalo ahí y aquí.»). Un texto largo distinto se avisa si la ficha se leyó con lector, o si es otro texto y no otra redacción. En estos textos «el formato» es el 7A y «la ficha técnica» o «el perfil», el origen (`files.w()` en la web).
+- Control concurrente: no se copia de la ficha; se registra en la Ejecución si lo pide la Contraloría (Directiva 003-2025-CG/GMPL).
+- `indicaciones.md` y los instructivos se rehicieron con la investigación de la norma y del manual del Banco de Inversiones.
+- El texto de un Excel conserva el sitio de las celdas vacías: en un cronograma, cada monto queda en su periodo (`enColumnas` en `xlsx-texto.mjs`). Se saltan las filas y columnas ocultas y las partidas de presupuesto sin usar.
+- `llenado/acciones.mjs` (opción `acciones` de la plantilla): el expediente, la supervisión, la gestión, la liquidación y los subtotales no entran en el cuadro 5.1.
+- Opción `persona`: celdas que la IA nunca propone (VIABLE, NO VIABLE y control concurrente).
+- Un monto partido en dos renglones de un PDF se vuelve a unir (`cifrasEnteras` en `pdf-texto.mjs`).
+- Pruebas: `node pruebas/unidad/ficha-origen.mjs`.
+- Afinado con Claude el 2026-12-30 (US$ 3,41 de 5; `claude-haiku-5-5`). Última lectura de los perfiles de prueba: 121/121, 130/131 y 66/69. El origen se identificó bien en todos los casos. Las mismas fichas con lector, leídas por la IA como si fueran externas: 218/328 (salud), 308/369 (salud mental) y 408/474 (EBR); por eso conviene subir el Excel oficial. Fichas sin lector, revisadas a mano: 6B, riego tecnificado, defensas ribereñas, CIAI, saneamiento rural y urbano, carreteras y limpieza pública.
+- Falta: OpenAI, la 6A, archivos escaneados. En carreteras la ficha da las acciones a costo directo: el total no cuadra con el cronograma y el análisis lo avisa.
+- Una petición de más de 100 000 tokens cuesta 5 veces más y `ia.jsonl` no lo cuenta: leer la ficha grande de limpieza pública costó cerca de US$ 0,83.

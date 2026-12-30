@@ -2,7 +2,7 @@
   <div class="title">
     <span class="badge"><app-icon name="sparkle" [filled]="true" /></span>
     <div>
-      <h2>Análisis de la ficha</h2>
+      <h2>Análisis {{ files.w().de }}</h2>
       <p>
         {{ counts().observaciones }} {{ counts().observaciones === 1 ? 'observación por resolver' : 'observaciones por resolver' }}
         · {{ counts().nuevos }} {{ counts().nuevos === 1 ? 'dato nuevo' : 'datos nuevos' }}
@@ -30,7 +30,7 @@
     <p class="notice err">{{ e }}</p>
   }
   @if (analysis.checking()) {
-    <p class="notice"><app-dot-sphere [size]="14" [count]="40" label="Comprobando" /> Comprobando cómo quedó la ficha…</p>
+    <p class="notice"><app-dot-sphere [size]="14" [count]="40" label="Comprobando" /> Comprobando cómo quedó {{ files.w().la }}…</p>
   }
 
   @if (sees('observaciones')) {
@@ -55,7 +55,7 @@
     }
     @if (analysis.pending().length) {
       <p class="lead">
-        Resuélvelas de arriba abajo: están en el orden en que conviene hacerlo. Cuando corrijas algo en la ficha, la lista se comprueba sola;
+        Resuélvelas de arriba abajo: están en el orden en que conviene hacerlo. Cuando corrijas algo en {{ files.w().la }}, la lista se comprueba sola;
         si ya resolviste una por tu cuenta, cambia su estado a <b>Solucionado</b> y pasa a «Corregidos».
       </p>
     }
@@ -122,7 +122,7 @@
                   }
                 </button>
               }
-              <button class="btn" (click)="analysis.dismiss(o)" title="Si tus archivos están equivocados y la ficha está bien">La ficha está bien</button>
+              <button class="btn" (click)="analysis.dismiss(o)" title="Si tus archivos están equivocados y {{ files.w().la }} está bien">{{ files.w().La }} está bien</button>
             </div>
           }
           @case ('hallazgo') {
@@ -133,7 +133,7 @@
               @if (h.celdas?.length || h.archivos?.length) {
                 <dl class="refs">
                   @if (h.celdas?.length) {
-                    <dt>En la ficha</dt>
+                    <dt>En {{ files.w().la }}</dt>
                     <dd>
                       @for (c of h.celdas; track c.hoja + c.celda) {
                         <button class="cell" (click)="fill.goTo(c)" [title]="'Ir a ' + c.celda + ' (' + c.hoja + ')'">
@@ -171,12 +171,12 @@
             @if (field(o); as c) {
               <div class="swap">
                 <div class="box">
-                  <span class="tag">En la ficha</span>
+                  <span class="tag">En {{ files.w().la }}</span>
                   <p>{{ show(c.actual) }}</p>
                 </div>
                 <span class="arrow" aria-hidden="true">→</span>
                 <div class="box new">
-                  <span class="tag">En tu archivo</span>
+                  <span class="tag">{{ c.opciones[0]!.fuentes[0]?.origen ? 'En ' + files.w().origen : 'En tu archivo' }}</span>
                   <p>{{ show(c.opciones[0]!.valor) }}</p>
                   @if (c.opciones[0]!.fuentes[0]; as f) {
                     <span class="src"><app-source-link [fuente]="f" /></span>
@@ -189,11 +189,11 @@
               <p class="hint">Abre la fuente, mira cuál es el correcto y decide. No se cambia nada hasta que elijas.</p>
               <div class="acts">
                 @if (c.opciones.length === 1) {
-                  <button class="btn on" (click)="useFile(o)" [disabled]="!ready() || !!fill.progress()"><app-icon name="check" /> Usar el del archivo</button>
+                  <button class="btn on" (click)="useFile(o)" [disabled]="!ready() || !!fill.progress()"><app-icon name="check" /> {{ c.opciones[0]!.fuentes[0]?.origen ? (files.w().origen === 'el perfil' ? 'Usar el del perfil' : 'Usar el de la ficha técnica') : 'Usar el del archivo' }}</button>
                 } @else {
                   <button class="btn on" (click)="compare(o)"><app-icon name="external" /> Elegir entre los de tus archivos</button>
                 }
-                <button class="btn" (click)="analysis.dismiss(o)">La ficha está bien</button>
+                <button class="btn" (click)="analysis.dismiss(o)">{{ files.w().La }} está bien</button>
               </div>
             } @else {
               <p class="wait"><app-dot-sphere [size]="14" [count]="40" label="Comprobando" /> Se comprobará en un momento.</p>
@@ -256,7 +256,7 @@
         }
         <div class="acts">
           @if (o.clase === 'cuadre') {
-            <button class="btn" (click)="analysis.dismiss(o)" title="Si el documento está desactualizado y el total de la ficha es el correcto">La ficha está bien</button>
+            <button class="btn" (click)="analysis.dismiss(o)" title="Si el documento está desactualizado y el total {{ files.w().de }} es el correcto">{{ files.w().La }} está bien</button>
           }
           @if (needsGuide(o)) {
             <button class="btn" (click)="ask(o)" title="Sigue en el chat, con esta observación como contexto"><app-icon name="chat" /> Tengo dudas: preguntar a la IA</button>
@@ -272,11 +272,11 @@
           <app-icon name="check" />
           <div>
             <b>Todo bien según lo que marcaste</b>
-            <p>Dejando de lado {{ analysis.handledText() }}, la ficha estaría lista: no queda nada más por resolver.</p>
+            <p>Dejando de lado {{ analysis.handledText() }}, {{ files.w().la }} estaría {{ files.w().lista }}: no queda nada más por resolver.</p>
             <small>
               La herramienta no comprobó {{ n === 1 ? 'esa observación' : 'esas ' + n + ' observaciones' }}: es tu decisión.
               @if (analysis.fixed().length; as f) {
-                {{ f === 1 ? 'Otra más se corrigió' : 'Otras ' + f + ' se corrigieron' }} en la ficha (comprobado).
+                {{ f === 1 ? 'Otra más se corrigió' : 'Otras ' + f + ' se corrigieron' }} en {{ files.w().la }} (comprobado).
               }
               <button class="link" (click)="analysis.tab.set('corregidos')">Ver corregidos</button>
             </small>
@@ -296,7 +296,7 @@
       } @else {
         <div class="empty ok">
           <app-icon name="check" />
-          <p>No hay observaciones: la ficha no tiene numerales sin llenar, errores ni datos que no concuerden con tus archivos.</p>
+          <p>No hay observaciones: {{ files.w().la }} no tiene numerales sin llenar, errores ni datos que no concuerden con tus archivos.</p>
         </div>
       }
     }
@@ -318,7 +318,7 @@
     }
     @if (!analysis.handled().length && !analysis.fixed().length) {
       <div class="empty">
-        <p>Todavía no hay nada corregido. Lo que corrijas en la ficha y las observaciones que marques como solucionadas aparecerán aquí.</p>
+        <p>Todavía no hay nada corregido. Lo que corrijas en {{ files.w().la }} y las observaciones que marques como solucionadas aparecerán aquí.</p>
       </div>
     }
     @if (analysis.handled().length; as n) {
@@ -342,7 +342,7 @@
             </header>
             <p class="obs-msg">{{ o.mensaje }}</p>
             @if (o.descartada) {
-              <p class="decided"><app-icon name="check" /> Decidiste dejar la ficha como está.</p>
+              <p class="decided"><app-icon name="check" /> Decidiste dejar {{ files.w().la }} como está.</p>
             }
             <ng-container [ngTemplateOutlet]="estado" [ngTemplateOutletContext]="{ $implicit: o }" />
           </article>
@@ -351,8 +351,8 @@
     }
     @if (analysis.fixed().length; as n) {
       <section class="group">
-        <h4><app-icon name="check" /> Corregidas en la ficha <span>{{ n }}</span></h4>
-        <p class="lead">Salieron en un análisis anterior y ya no aparecen: la herramienta lo comprobó al revisar la ficha.</p>
+        <h4><app-icon name="check" /> Corregidas en {{ files.w().la }} <span>{{ n }}</span></h4>
+        <p class="lead">Salieron en un análisis anterior y ya no aparecen: la herramienta lo comprobó al revisar {{ files.w().la }}.</p>
         <ul class="fixed">
           @for (x of analysis.fixed(); track x.id) {
             <li>
@@ -378,18 +378,18 @@
     } @else if (!analysis.news()) {
       <div class="empty">
         <p>
-          Tus archivos no traen datos nuevos para la ficha@if (fill.proposal()?.resumen?.yaIguales; as n) {: lo que traen ya está escrito ({{ n }} {{ n === 1 ? 'dato coincide' : 'datos coinciden' }})}.
+          Tus archivos no traen datos nuevos para {{ files.w().la }}@if (fill.proposal()?.resumen?.yaIguales; as n) {: lo que traen ya está escrito ({{ n }} {{ n === 1 ? 'dato coincide' : 'datos coinciden' }})}.
         </p>
       </div>
     } @else if (!fill.open()) {
-      <p class="lead">Datos que tus archivos traen y la ficha todavía no tiene. Revisa su fuente, marca los que valen y llénalos con un clic.</p>
+      <p class="lead">Datos que tus archivos traen y {{ files.w().la }} todavía no tiene. Revisa su fuente, marca los que valen y llénalos con un clic.</p>
       <app-fill-review [embedded]="true" />
     }
   }
 </div>
 
 <footer class="foot">
-  <button class="ghost" (click)="analysis.refresh()" [disabled]="analysis.checking()" title="Vuelve a mirar la ficha (sin IA): qué se resolvió y qué sigue pendiente">
+  <button class="ghost" (click)="analysis.refresh()" [disabled]="analysis.checking()" title="Vuelve a mirar {{ files.w().la }} (sin IA): qué se resolvió y qué sigue pendiente">
     <app-icon name="refresh" /> Comprobar de nuevo
   </button>
   <button class="primary" (click)="analysis.finish()"><app-icon name="check" /> Terminar</button>
@@ -401,7 +401,7 @@
       <h3 id="an-conf-t"><app-icon name="alert" /> ¿Estás seguro de continuar?</h3>
       <p>
         {{ counts().observaciones === 1 ? 'Queda' : 'Quedan' }} <b>{{ counts().observaciones }} {{ counts().observaciones === 1 ? 'observación' : 'observaciones' }}</b> sin
-        resolver@if (counts().nuevos) { y {{ counts().nuevos }} {{ counts().nuevos === 1 ? 'dato nuevo' : 'datos nuevos' }} sin llenar}. La ficha no está lista hasta resolverlas:
+        resolver@if (counts().nuevos) { y {{ counts().nuevos }} {{ counts().nuevos === 1 ? 'dato nuevo' : 'datos nuevos' }} sin llenar}. {{ files.w().La }} no está {{ files.w().lista }} hasta resolverlas:
       </p>
       <ul>
         @for (o of analysis.pending(); track o.id) {

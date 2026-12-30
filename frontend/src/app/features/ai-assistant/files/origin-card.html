@@ -1,0 +1,57 @@
+@let o = files.origin();
+@let a = files.originFile();
+<section class="card" [class.none]="!a" aria-labelledby="origen-t">
+  <header>
+    <h3 id="origen-t"><app-icon name="layers" /> {{ o?.tipo === 'perfil' ? 'Perfil de origen' : 'Ficha de origen' }}</h3>
+    @if (o && a) {
+      <span class="how" [title]="how().ayuda"><app-icon [name]="o.como === 'ia' ? 'sparkle' : 'check'" />{{ how().texto }}</span>
+    }
+  </header>
+
+  @if (o && a) {
+    <p class="name">{{ o.nombre }}</p>
+    <div class="file">
+      <app-icon [name]="a.clase === 'hoja' ? 'sheet' : 'file-text'" />
+      <div>
+        <a [href]="files.url(a)" target="_blank" rel="noopener" [title]="'Ver ' + a.nombre" (click)="open($event, a)">{{ a.nombre }}</a>
+        <small>@if (busy(a)) {<app-dot-sphere [size]="13" [count]="50" label="Leyendo la ficha" />}{{ status(a) }}</small>
+      </div>
+      @if (problem(a)) {
+        <button class="ico" (click)="files.reanalyze(a)" title="Volver a leer" aria-label="Volver a leer la ficha"><app-icon name="refresh" /></button>
+      }
+      @if (!linked()) {
+        <button class="ico" (click)="files.remove(a)" [title]="'Quitar ' + a.nombre" aria-label="Quitar la ficha"><app-icon name="trash" /></button>
+      }
+    </div>
+    @if (canUpdate()) {
+      <div class="change">
+        <span>La ficha cambió después de llenar este formato.</span>
+        <button (click)="update()"><app-icon name="refresh" /> Actualizar</button>
+      </div>
+    }
+  } @else if (files.busy()) {
+    <p class="name"><app-dot-sphere [size]="16" [count]="60" label="Buscando la ficha" /> Buscando la ficha en tus archivos…</p>
+  } @else {
+    <p class="name">{{ files.items().length ? 'No encontramos la ficha en tus archivos' : 'Sube la ficha técnica o el perfil' }}</p>
+    <p class="hint">
+      {{ files.items().length ? 'Súbela o indica cuál de tus archivos es.' : 'De ahí salen casi todos los datos del Formato 7A. Mejor si es el Excel.' }}
+    </p>
+  }
+
+  @if (!linked() && files.others().length && !files.busy()) {
+    @if (choosing()) {
+      <fieldset>
+        <legend>¿Cuál es la ficha o el perfil?</legend>
+        @for (x of files.others(); track x.id) {
+          <button class="pick" (click)="choose(x)"><app-icon name="file-text" /><span>{{ x.nombre }}</span></button>
+        }
+        <button class="link" (click)="choosing.set(false)">Cancelar</button>
+      </fieldset>
+    } @else {
+      <button class="link" (click)="choosing.set(true)">{{ a ? (o?.tipo === 'perfil' ? 'No es este, cambiar' : 'No es esta, cambiar') : 'Indicar cuál es' }}</button>
+    }
+  }
+  @if (error()) {
+    <p class="hint" role="alert">{{ error() }}</p>
+  }
+</section>

@@ -34,7 +34,7 @@
     @if (im.decide) {
       <section class="card decide">
         <h3>
-          <app-icon name="sparkle" [filled]="true" /> Este campo decide el camino de la ficha
+          <app-icon name="sparkle" [filled]="true" /> Este campo decide el camino {{ files.w().de }}
           <button class="redo" (click)="refreshImpact()" [disabled]="impactLoading()" title="Volver a calcular con lo último que escribiste">
             Actualizar
           </button>
@@ -211,13 +211,13 @@
         </p>
       }
       @case ('cargando') {
-        <p>Cargando la guía de la ficha…</p>
+        <p>Cargando la guía {{ files.w().de }}…</p>
       }
       @case ('error') {
         <p>No se pudo cargar la guía de llenado. Revisa que el servidor esté en marcha.</p>
       }
       @default {
-        <p><strong>Elige un campo de la ficha.</strong></p>
+        <p><strong>Elige un campo {{ files.w().de }}.</strong></p>
         <p>
           Haz clic en cualquier celda marcada en morado (en la hoja {{ guide.guide()?.hoja }} o en
           sus anexos) para ver qué va en ella, qué decide{{ withDocs() ? ', qué dice el instructivo y qué documentos la respaldan' : ' y qué dice el instructivo' }}.

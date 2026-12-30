@@ -84,6 +84,10 @@ export function gemeloDeAlternativa(esquema, campo) {
 const UNA_SOLA =
   /\b(alternativa\s+unica|unica\s+alternativa|no\s+hay\s+(?:una\s+)?(?:segunda\s+alternativa|alternativa\s*2|otra\s+alternativa)|no\s+se\s+plantea(?:n)?\s+(?:una\s+)?(?:segunda|otra|otras)\s+alternativas?|solo\s+(?:se\s+plantea\s+)?una\s+alternativa|sin\s+alternativa\s*2)\b/;
 
+// Las fichas traen la instrucción de su formato («De evidenciarse solo una alternativa…, el formulador deberá sustentar»,
+// «en caso que sólo se proponga una única alternativa…, será necesario»): no dice cuántas tiene este proyecto.
+const INSTRUCCION = /\b(?:de\s+(?:evidenciarse|existir|haber|proponerse|plantearse)|en\s+(?:el\s+)?caso\s+(?:de\s+)?que|cuando\s+(?:solo\s+)?(?:exista|haya|se\s+(?:proponga|plantee))|si\s+(?:solo\s+)?(?:existe|hay|se\s+(?:propone|plantea))|(?:formulador|uf|unidad\s+formuladora)\s+debera)\b/;
+
 /**
  * ¿Algún documento dice que el proyecto tiene una sola alternativa («Alternativa única», «No hay
  * alternativa 2», «No se plantea una segunda alternativa»)? Devuelve { nombre, cita } del primero, o null.
@@ -93,7 +97,9 @@ export function dicenUnaSola(textos) {
   for (const { nombre, texto } of textos) {
     if (!texto) continue;
     for (const linea of String(texto).split(/\r?\n/)) {
-      if (UNA_SOLA.test(clave(linea))) return { nombre, cita: linea.replace(/\s+/g, ' ').trim().slice(0, 120) };
+      const t = clave(linea);
+      // «Alternativa única (especificar) | Alternativa 2 | Alternativa 3» es el encabezado del cuadro.
+      if (UNA_SOLA.test(t) && !INSTRUCCION.test(t) && !nombraOtra(t)) return { nombre, cita: linea.replace(/\s+/g, ' ').trim().slice(0, 120) };
     }
   }
   return null;
@@ -101,6 +107,9 @@ export function dicenUnaSola(textos) {
 
 const plano = (s) => clave(String(s ?? '').replace(/[|;\t]/g, ' ')).replace(/\s+/g, ' ').trim();
 const TITULO = /^\s*(?:\d+(?:\.\d+)*[.)]?|[ivxlc]+[.)])\s+\S/i;
+
+/** ¿Nombra la alternativa 2 o 3, sin negarla? */
+const nombraOtra = (t) => [...sinAlternativaNegada(t).matchAll(new RegExp(ALT.source, 'g'))].some((m) => numero(m) > 1);
 
 /** ¿El texto nombra dos alternativas distintas («Actividad | Alternativa 1 | Alternativa 2»)? */
 const nombraDos = (t) => {

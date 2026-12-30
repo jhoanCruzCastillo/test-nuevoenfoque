@@ -38,7 +38,7 @@ const CLASES: Record<PuntoAnalisis['clase'], string> = {
   imports: [Icon, DotSphere, ReviewPoint, FillReview, SourceLink, NgTemplateOutlet],
   templateUrl: './analysis-review.html',
   styleUrl: './analysis-review.css',
-  host: { role: 'dialog', 'aria-label': 'Análisis de la ficha' },
+  host: { role: 'dialog', 'aria-label': 'Resultados del análisis' },
 })
 export class AnalysisReview {
   protected readonly analysis = inject(AnalysisService);
@@ -184,7 +184,7 @@ export class AnalysisReview {
     this.go(o);
     this.analysis.open.set(false);
     const donde = o.numeral ? `el numeral ${o.numeral} (${o.titulo})` : o.titulo;
-    this.store.ask(`El análisis de la ficha marca en ${donde}${o.celda ? `, celda ${o.celda}` : ''}: «${o.mensaje}» ¿Cómo lo resuelvo paso a paso?`);
+    this.store.ask(`El análisis ${this.files.w().de} marca en ${donde}${o.celda ? `, celda ${o.celda}` : ''}: «${o.mensaje}» ¿Cómo lo resuelvo paso a paso?`);
   }
 
   protected openSource(x: Fuente) {

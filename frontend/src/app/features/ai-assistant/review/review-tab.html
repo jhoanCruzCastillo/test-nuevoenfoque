@@ -1,11 +1,11 @@
 <div class="top">
   <div>
-    <b>Revisión de la ficha</b>
+    <b>Revisión {{ files.w().de }}</b>
     <small>
       @if (review.current()) {
         Revisada a las {{ when() }}. Si cambias algo, vuelve a revisar.
       } @else {
-        Revisa la ficha y tus archivos: lo que falta llenar, lo que hay que corregir y lo que tus archivos traen.
+        Revisa {{ files.w().la }} y tus archivos: lo que falta llenar, lo que hay que corregir y lo que tus archivos traen.
       }
     </small>
   </div>
@@ -36,13 +36,13 @@
   </div>
 
   @if (clean()) {
-    <div class="ok"><app-icon name="check" /> No encontramos pendientes en la ficha ni en tus archivos.</div>
+    <div class="ok"><app-icon name="check" /> No encontramos pendientes en {{ files.w().la }} ni en tus archivos.</div>
   }
 
   <!-- Tus archivos: la revisión también mira cómo quedó su análisis y qué traen. -->
   <h3><app-icon name="folder" /> Tus archivos</h3>
   @if (!files.items().length) {
-    <p class="hint">No hay archivos para esta ficha. Si subes documentos en la pestaña Archivos, la revisión también los compara con la ficha.</p>
+    <p class="hint">No hay archivos para esta ficha. Si subes documentos en la pestaña Archivos, la revisión también los compara con {{ files.w().la }}.</p>
   } @else {
     <ul class="list">
       @if (files.analyzing(); as n) {
@@ -77,10 +77,10 @@
             <span class="where"><b>Datos de tus archivos</b></span>
             <p>
               @if (fromFiles().nuevos) {
-                Traen {{ fromFiles().nuevos }} dato{{ fromFiles().nuevos === 1 ? '' : 's' }} que la ficha todavía no tiene.
+                Traen {{ fromFiles().nuevos }} dato{{ fromFiles().nuevos === 1 ? '' : 's' }} que {{ files.w().la }} todavía no tiene.
               }
               @if (fromFiles().distintos) {
-                {{ fromFiles().distintos }} {{ fromFiles().distintos === 1 ? 'dato dice' : 'datos dicen' }} otra cosa que la ficha (números, opciones o fechas): revisa cuál vale.
+                {{ fromFiles().distintos }} {{ fromFiles().distintos === 1 ? 'dato dice' : 'datos dicen' }} otra cosa que {{ files.w().la }} (números, opciones o fechas): revisa cuál vale.
               }
               @if (fromFiles().conflictos) {
                 {{ fromFiles().conflictos === 1 ? 'En uno de ellos' : 'En ' + fromFiles().conflictos + ' de ellos' }}, tus archivos no coinciden entre sí.
@@ -101,7 +101,7 @@
             <span class="where"><b>Reglas nuevas</b></span>
             <p>
               {{ fill.outdated().length === 1 ? 'Un archivo se analizó' : fill.outdated().length + ' archivos se analizaron' }} con una versión
-              anterior de las reglas de la ficha. Si vuelves a analizarlos, la IA usa las de ahora (tarda unos minutos).
+              anterior de las reglas {{ files.w().de }}. Si vuelves a analizarlos, la IA usa las de ahora (tarda unos minutos).
             </p>
           </div>
           <div class="acts">
@@ -112,11 +112,11 @@
     </ul>
     @if (filesOk()) {
       <p class="hint ok-files">
-        <app-icon name="check" /> {{ files.items().length }} archivo{{ files.items().length === 1 ? '' : 's' }} analizado{{ files.items().length === 1 ? '' : 's' }} por completo; los datos que traen ya están en la ficha.
+        <app-icon name="check" /> {{ files.items().length }} archivo{{ files.items().length === 1 ? '' : 's' }} analizado{{ files.items().length === 1 ? '' : 's' }} por completo; los datos que traen ya están en {{ files.w().la }}.
       </p>
       @if (fromFiles().redaccion) {
         <p class="hint">
-          {{ fromFiles().redaccion }} texto{{ fromFiles().redaccion === 1 ? ' de tus archivos está redactado' : 's de tus archivos están redactados' }} de otra forma que en la ficha.
+          {{ fromFiles().redaccion }} texto{{ fromFiles().redaccion === 1 ? ' de tus archivos está redactado' : 's de tus archivos están redactados' }} de otra forma que en {{ files.w().la }}.
           <button class="link" (click)="fill.openReview('reemplazos')">Compararlos</button>
         </p>
       }
@@ -176,7 +176,7 @@
         <li class="item" data-k="cuadre">
           <div class="txt">
             <span class="where"><b>{{ k.bloque }}</b> {{ k.nombre }}</span>
-            <p>El documento dice {{ money(k.documento) }} y la ficha da {{ money(k.ficha) }}.</p>
+            <p>El documento dice {{ money(k.documento) }} y {{ files.w().la }} da {{ money(k.ficha) }}.</p>
           </div>
           <div class="acts">
             <button class="cell" (click)="go({ numeral: k.bloque, titulo: k.nombre, hoja: k.hoja, celda: k.celda })">
@@ -190,7 +190,7 @@
   }
 
   @if (r.decisiones?.length) {
-    <h3><app-icon name="sparkle" /> Decisiones de la ficha</h3>
+    <h3><app-icon name="sparkle" /> Decisiones {{ files.w().de }}</h3>
     <p class="hint">Respuestas que deciden otras partes del formato. Si cambias una, cambia todo lo que cuelga de ella.</p>
     <ul class="list">
       @for (d of r.decisiones; track d.hoja + d.celda) {
@@ -274,7 +274,7 @@
   <ul class="intro">
     <li><b>Por corregir:</b> valores que no cumplen la regla de su celda, fórmulas con error y opciones marcadas de más.</li>
     <li><b>Por revisar:</b> datos que no se condicen entre numerales (por ejemplo, un nivel marcado sin beneficiarios).</li>
-    <li><b>No cuadra:</b> totales de la ficha distintos de los que dicen tus documentos.</li>
+    <li><b>No cuadra:</b> totales {{ files.w().de }} distintos de los que dicen tus documentos.</li>
     <li><b>Sin llenar:</b> numerales que siguen vacíos.</li>
   </ul>
 }

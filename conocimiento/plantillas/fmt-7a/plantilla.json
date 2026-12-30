@@ -6,6 +6,7 @@
  "emisor": "MEF – DGPMI",
  "marco": "Directiva N° 001-2019-EF/63.01 (R.D. N° 001-2019-EF/63.01 y modificatorias)",
  "descripcion": "Registro del proyecto de inversión en el Banco de Inversiones con el resultado de su formulación y evaluación. Se genera desde la ficha técnica o el perfil del proyecto.",
+ "origen": true,
  "hojaPrincipal": "Formato 01 F&E",
  "base": "base.xlsx",
  "reconocer": {
@@ -31,14 +32,16 @@
   "dominio": "el Formato N° 07-A, Registro de proyecto de inversión del MEF, para registrar en el Banco de Inversiones un proyecto formulado con una ficha técnica o un perfil en el marco de Invierte.pe (Perú)",
   "reglas": [
    "Cita de dónde sale cada indicación (por ejemplo: \"Formato 07-A, 5.3\" o \"Directiva N° 001-2019-EF/63.01, art. 24\").",
-   "Este formato se generó desde la ficha técnica del mismo proyecto. Si un dato está mal, lo correcto es corregirlo en la ficha y usar «Actualizar desde la ficha»; si solo se cambia aquí, los dos documentos dirán cosas distintas.",
+   "Este formato sale de una ficha técnica o de un perfil («ficha de origen»), que puede ser del mismo proyecto en la plataforma o un archivo que subió la persona. Los dos documentos deben decir lo mismo: si un dato está mal, lo correcto es corregirlo primero en la ficha de origen. Si es de la plataforma, después se pulsa «Actualizar»; si es un archivo, se corrige también aquí o se vuelve a subir.",
    "No inventes un dato que la ficha no trae. La OPMI, la UEI, la UEP y el documento de la persona que elaboró la ficha no suelen estar en las fichas: los completa la persona.",
    "Nunca marques VIABLE ni NO VIABLE por tu cuenta: es una decisión de la Unidad Formuladora con carácter de declaración jurada (Reglamento, D.S. N° 140-2026-EF, art. 16).",
    "El total del cronograma (5.3) debe ser igual al costo total de inversión (5.2): el aplicativo del Banco de Inversiones no deja registrar el proyecto si no coinciden.",
    "Límites del aplicativo del MEF: objetivo 200 caracteres, nombre del indicador 100, beneficiarios 500, cada alternativa 3 000, sostenibilidad 3 000, cada medida de riesgo 200, argumentos 1 000. Si un texto se pasa, propón un resumen que conserve los datos.",
    "La Directiva N° 001-2019-EF/63.01 sigue aplicándose hasta que la DGPMI apruebe la que la reemplace; el Reglamento del Decreto Legislativo 1252 vigente es el D.S. N° 140-2026-EF (antes, el D.S. N° 284-2018-EF, que todavía cita el formato). Avísalo cuando sea pertinente.",
    "Los cuadros vienen ya ampliados: 3 servicios, 4 unidades productoras, 10 localizaciones, 20 lugares del ámbito de influencia, 30 acciones, 9 periodos y 10 años. Las acciones que no entren se agrupan en «Otras acciones de…».",
-   "El código del proyecto lo asigna el Banco de Inversiones al registrar el formato: la plataforma no lo escribe."
+   "El código del proyecto lo asigna el Banco de Inversiones al registrar el formato: la plataforma no lo escribe.",
+   "Control concurrente (5.2): al formular va vacío. Se registra en la Ejecución, solo si la Contraloría lo solicita y por el monto de su oficio (Directiva N° 003-2025-CG/GMPL, numeral 7.1.1). La nota del formato oficial (2 % y 10 millones) y la de algunas fichas de salud quedaron desactualizadas: explícalo si preguntan.",
+   "La contribución al cierre de la brecha (sección A) va en la unidad de medida del indicador: solo es igual a la capacidad que aumenta si las unidades coinciden. En salud suele ser 1 establecimiento; en riego, hectáreas."
   ]
  },
  "llenado": {
@@ -78,7 +81,7 @@
    "3": "alternativas de solución",
    "4": "capacidad actual, optimizada, con proyecto, balance oferta demanda, brecha, horizonte de evaluación",
    "5.1": "acciones, activos, factor productivo, unidad física, dimensión física, costo, plazos",
-   "5.2": "gestión del proyecto, expediente técnico, supervisión, liquidación, control concurrente",
+   "5.2": "gestión del proyecto, expediente técnico, supervisión, liquidación",
    "5.3": "cronograma de inversión, periodos",
    "5.4": "aporte de los beneficiarios",
    "5.5": "cronograma de metas físicas",
@@ -92,17 +95,20 @@
    "12": "conclusiones, viable, no viable"
   },
   "notas": {
-   "I13": "Solo si el documento da el código único que ya asignó el Banco de Inversiones.",
-   "D419": "Solo si el documento dice de forma expresa que la Unidad Formuladora lo declaró viable.",
-   "D421": "Solo si el documento dice de forma expresa que la Unidad Formuladora lo declaró no viable."
+   "I13": "Solo si el documento da el código único que ya asignó el Banco de Inversiones."
   },
   "notasNumeral": {
-   "B": "La OPMI, la UF, la UEI y la UEP son órganos distintos. No copies los datos de uno en otro si el documento no lo dice.",
-   "5.1": "Una fila por acción de la alternativa RECOMENDADA. El costo incluye gastos generales, utilidad e IGV.",
-   "5.3": "Los montos de cada periodo, en soles. No pongas los totales: se calculan.",
+   "B": "La OPMI, la UF, la UEI y la UEP son órganos distintos. No copies los datos de uno en otro si el documento no lo dice. La entidad es la institución a la que pertenece la oficina: si el documento dice que la municipalidad encargó el estudio a su oficina de formulación, la entidad de la UF es esa municipalidad.",
+   "5.1": "Una fila por acción de la alternativa RECOMENDADA, en el orden del documento y sin dejar filas en medio. En «Producto o componente» va el componente o el medio al que pertenece, repetido en cada fila aunque el documento lo escriba una vez para varias; en «Acción», qué se hace y sobre qué («Construcción de la base de Pitipo»), no solo «Construcción». Omite las filas que la ficha trae vacías o en cero. NO van aquí el expediente técnico, la gestión, la supervisión ni la liquidación: tienen su cuadro en 5.2. El costo es el de esa acción con gastos generales, utilidad e IGV si el documento lo da; si los da aparte, para todas juntas, escribe el costo directo de cada acción y no los sumes a una sola. Nunca el subtotal del componente ni el del costo directo. Si las fechas del expediente o de la ejecución están en otro cuadro, tómalas de ahí. Las filas «Otras acciones de…» son solo para lo que no cupo en las 30 filas: no pongas subtotales.",
+   "5.3": "Los montos de cada periodo, en soles. Usa el mismo tipo y número de periodos que el cronograma del documento: no lo pases a años si caben sus periodos. Caben 9: si el documento trae más periodos con gasto, usa uno mayor (de trimestre a semestre) y suma los montos. Cada monto va en el periodo de su columna (una raya o una celda vacía es un periodo sin gasto). En cada fila, suma los activos de ese factor productivo, también los de las medidas de reducción de riesgos. No pongas los totales: se calculan.",
    "5.5": "Solo si el documento trae las metas físicas por periodo.",
-   "7": "Llena solo la metodología que usa el documento: costo/beneficio o costo/eficiencia.",
-   "12.1": "La decisión es de la Unidad Formuladora: no la deduzcas de la rentabilidad."
+   "7": "«Alternativa 1» es siempre la alternativa RECOMENDADA o elegida, aunque el documento la llame alternativa 2 o B; la otra va en «Alternativa 2». Si el documento no dice cuál se eligió, respeta su orden. Solo las alternativas que el documento describe: no copies la columna de una alternativa que no existe. Llena solo la metodología que usa el documento: costo/beneficio o costo/eficiencia.",
+   "12.1": "La decisión es de la Unidad Formuladora: no la deduzcas de la rentabilidad.",
+   "3": "«Alternativa 1» es siempre la alternativa RECOMENDADA o elegida, aunque el documento la llame alternativa 2 o B; la otra va en «Alternativa 2». Si el documento no dice cuál se eligió, respeta su orden.",
+   "5.6": "«Alternativa 1» es siempre la alternativa RECOMENDADA o elegida, aunque el documento la llame alternativa 2 o B; la otra va en «Alternativa 2». Si el documento no dice cuál se eligió, respeta su orden.",
+   "6": "«Sin proyecto» es lo que se gasta hoy, o lo que se seguiría gastando si el proyecto no se hace; «con proyecto», lo que se gastará al funcionar. Si el documento da un solo monto anual para todos los años, repítelo en cada año. El Año 1 es el PRIMER AÑO DE FUNCIONAMIENTO: si el cuadro del documento empieza en los años de ejecución (el año 0, o los primeros años en que «con proyecto» es cero o igual a «sin proyecto»), sáltalos en las dos situaciones.",
+   "1.2": "El código es el de la unidad productora: en una institución educativa, el código MODULAR de cada nivel, no el código de local.",
+   "4": "Una fila por SERVICIO de la unidad productora, no una por ambiente, consultorio o equipo. Si el documento solo da la capacidad de cada ambiente, no pongas la de uno como si fuera la del servicio: deja esas celdas vacías."
   },
   "controles": [
    {
@@ -119,7 +125,34 @@
     "bloque": "5.3",
     "nombre": "Total del cronograma de inversión, en S/"
    }
-  ]
+  ],
+  "persona": [
+   "D419",
+   "D421",
+   "D261"
+  ],
+  "acciones": {
+   "filas": "B210:N239",
+   "nombre": [
+    "C",
+    "B"
+   ],
+   "costo": "J",
+   "cantidades": [
+    "G",
+    "I",
+    "J"
+   ],
+   "factor": "E",
+   "otras": {
+    "240": "Infraestructura",
+    "241": "Equipo",
+    "242": "Mobiliario",
+    "243": "Vehículo",
+    "244": "Terreno",
+    "245": "Intangibles"
+   }
+  }
  },
  "revision": {
   "opcionales": [
@@ -1326,23 +1359,7 @@
     },
     "nivel": "aviso",
     "ver": "D261",
-    "texto": "5.2: el control concurrente solo corresponde si el costo total pasa de 10 millones de soles."
-   },
-   {
-    "id": "concurrente-tope",
-    "tipo": "siEntonces",
-    "numeral": "5.2",
-    "si": {
-     "celda": "XFD261",
-     "es": 2
-    },
-    "entonces": {
-     "celda": "XFD261",
-     "es": 0
-    },
-    "nivel": "error",
-    "ver": "D261",
-    "texto": "5.2: el control concurrente pasa del 2 % del costo total."
+    "texto": "5.2: el control concurrente va vacío al formular. Se registra en la Ejecución, solo si la Contraloría lo pide."
    },
    {
     "id": "periodos",
@@ -2454,6 +2471,16 @@
    }
   ],
   "alcance": [],
-  "consulta": "Formato 07-A, registro de proyecto de inversión, Banco de Inversiones, viabilidad, unidad formuladora, unidad ejecutora de inversiones, costo de inversión, cronograma, brecha, sostenibilidad"
+  "consulta": "Formato 07-A, registro de proyecto de inversión, Banco de Inversiones, viabilidad, unidad formuladora, unidad ejecutora de inversiones, costo de inversión, cronograma, brecha, sostenibilidad",
+  "comprobar": [
+   "La unidad de la contribución (A) es la del indicador de brecha, y es coherente con la naturaleza de la intervención (1.3) y con las capacidades del numeral 4.",
+   "El nombre del proyecto coincide con la unidad productora, la naturaleza, el servicio y la localización (1.2 a 1.5).",
+   "Las acciones de la alternativa 1 (numeral 3) son las del numeral 5.1, y las medidas de riesgo (8.2) tienen reflejo en las metas o en los costos.",
+   "Cada expediente termina antes de su ejecución física, y la operación (6) empieza después de la obra.",
+   "En el numeral 7 hay una sola metodología y la alternativa recomendada tiene el mejor indicador.",
+   "Quien opera según 8.1 es quien financia la operación en 8.4 u 8.5.",
+   "El tipo de documento técnico (11) corresponde al monto de la inversión, y con crédito externo (10) es un perfil.",
+   "Las cifras de los argumentos (12.2) son las de A, 5.2 y 7. Que falte marcar VIABLE o NO VIABLE no es un error: lo decide la Unidad Formuladora."
+  ]
  }
 }

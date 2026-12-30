@@ -35,7 +35,7 @@ export async function leerHojas(filePath, hojas) {
  * Libro abierto una vez, con sus hojas leídas a pedido (y guardadas): sirve para seguir fórmulas que pasan
  * por hojas de cálculo que no se llenan (Data, resúmenes) sin descomprimir el archivo de nuevo.
  * @param {string} filePath libro .xlsx/.xlsm
- * @returns {Promise<{ nombres: string[], hoja: (nombre: string) => (Map<string, string|number> & { formulas: Set<string>, formula: (c: string) => string|undefined }) | null }>}
+ * @returns {Promise<{ nombres: string[], visibles: string[], hoja: (nombre: string) => (Map<string, string|number> & { formulas: Set<string>, formula: (c: string) => string|undefined }) | null }>}
  */
 export async function abrirLibro(filePath) {
   return libroDe(await fsp.readFile(filePath));
@@ -73,7 +73,8 @@ export function libroDe(buf) {
     leidas.set(nombre, m);
     return m;
   };
-  return { nombres: hojasLibro.map(nombreDe), hoja };
+  const visibles = hojasLibro.filter((a) => !/\bstate="(hidden|veryHidden)"/.test(a)).map(nombreDe);
+  return { nombres: hojasLibro.map(nombreDe), visibles, hoja };
 }
 
 /**
@@ -208,6 +209,9 @@ function rellenoPorEstilo(estilos) {
   return [...xfs.matchAll(/<xf\b([^>]*?)(?:\/>|>[\s\S]*?<\/xf>)/g)].map((m) => anchos.get(/\bnumFmtId="(\d+)"/.exec(m[1])?.[1] ?? '0') ?? 0);
 }
 
+/** ¿Fila o columna oculta a propósito? Un grupo plegado (con nivel de esquema) no cuenta. */
+const escondida = (attrs) => /\bhidden="(?:1|true)"/.test(attrs) && !/\boutlineLevel="[1-9]/.test(attrs);
+
 /** Celdas con valor de la parte XML de una hoja. */
 function celdasDe(xml, compartidos, relleno = []) {
   const out = new Map();
@@ -224,6 +228,18 @@ function celdasDe(xml, compartidos, relleno = []) {
       const v = out.get(celda);
       const n = anchos.get(celda);
       return n && typeof v === 'number' && Number.isInteger(v) && v >= 0 ? String(v).padStart(n, '0') : v;
+    },
+  });
+  /** ¿Está en una fila o una columna oculta? Las de un grupo plegado (con nivel de esquema) no cuentan: quien llena las abre. */
+  let ocultas = null;
+  Object.defineProperty(out, 'oculta', {
+    value: (celda) => {
+      ocultas ??= {
+        columnas: [...xml.matchAll(/<col\b([^>]*)>/g)].map((m) => m[1]).filter(escondida).map((a) => [Number(/\bmin="(\d+)"/.exec(a)?.[1]), Number(/\bmax="(\d+)"/.exec(a)?.[1])]),
+        filas: new Set([...xml.matchAll(/<row\b([^>]*)>/g)].map((m) => m[1]).filter(escondida).map((a) => Number(/\br="(\d+)"/.exec(a)?.[1]))),
+      };
+      const { fila, col } = posicionDe(celda);
+      return ocultas.filas.has(fila) || ocultas.columnas.some(([a, b]) => col >= a && col <= b);
     },
   });
   // Fórmulas compartidas de Excel: la primera celda trae el texto y las demás solo el número del grupo

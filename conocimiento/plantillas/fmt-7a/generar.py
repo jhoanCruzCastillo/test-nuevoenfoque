@@ -161,6 +161,9 @@ def main():
     debe = {x['celda'] for x in campos}
     faltan = G.libres_de(ws) ^ debe
     assert faltan <= set(B.EDITABLES[B.P]), ('celdas de ingreso sin campo', sorted(faltan)[:20])
+    for x in campos:  # la TIR se muestra en % y se guarda como fracción
+        if x['fila'] == B.CRIT[1]:
+            x['validacion']['porcentaje'] = True
     for nombre, datos in (('campos.json', campos), ('secciones.json', secs), ('anexos.json', {'catalogos': {}, 'hojas': []}), ('mapa.json', mapa())):
         (SALIDA / nombre).write_text(json.dumps(datos, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print(f'campos: {len(campos)}; secciones {len(secs)}')

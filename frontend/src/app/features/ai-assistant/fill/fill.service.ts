@@ -77,7 +77,8 @@ const RECARGA_TRAS_GUARDAR_MS = 4000; // lo que tarda Collabora en guardar y el 
 /**
  * Llenado de la ficha con los datos que la IA extrajo de los adjuntos: carga la propuesta del
  * servidor, guarda qué campos y qué opción eligió el usuario, y los escribe en Collabora.
- * La IA nunca escribe sola: todo pasa por la revisión del usuario.
+ * La IA nunca escribe sola: todo pasa por la revisión del usuario, salvo en un Formato 7A recién creado desde archivos
+ * (AttachmentsService.autoFill), donde lo que no tiene dudas se escribe una vez al terminar de leerlos.
  */
 @Injectable()
 export class FillService {
@@ -152,6 +153,12 @@ export class FillService {
         else this.proposal.set(null);
       });
     });
+    // El último archivo en terminar puede no traer datos (y entonces la propuesta no cambia): se vuelve a mirar.
+    effect(() => {
+      if (this.attachments.autoFill() && !this.attachments.busy() && this.attachments.items().length) {
+        untracked(() => this.scheduleLoad(300));
+      }
+    });
   }
 
   private reset(id: string | null) {
@@ -161,6 +168,7 @@ export class FillService {
     this.applied.set(new Set());
     this.open.set(false);
     this.lastResult.set(null);
+    this.autoDone.set(null);
   }
 
   /** Grupos (numerales o tablas) a los que llevar la vista al abrirla: se muestra el primero que exista. */
@@ -213,18 +221,19 @@ export class FillService {
         const ids = new Set(p.campos.map((c) => c.id));
         this.applied.update((s) => new Set([...s].filter((x) => ids.has(x))));
         // Por defecto se marcan los campos vacíos sin conflicto y las correcciones (la primera opción viene de
-        // una fe de erratas o adenda); los demás conflictos y reemplazos los decide el usuario.
+        // una fe de erratas o adenda). En un Formato 7A manda lo que dice su ficha de origen, aunque otro archivo diga otra cosa. Los demás conflictos y reemplazos los decide el usuario.
         const previa = this.choice();
         const nueva: Record<string, number | null> = {};
         for (const c of p.campos) {
           nueva[c.id] =
             c.id in previa && previa[c.id]! < c.opciones.length
               ? previa[c.id]!
-              : (c.estado === 'nuevo' && !c.conflicto && !c.incompleta) || c.opciones[0]?.fuentes.some((f) => f.corrige)
+              : (c.estado === 'nuevo' && !c.incompleta && (!c.conflicto || c.opciones[0]?.fuentes.some((f) => f.origen))) || c.opciones[0]?.fuentes.some((f) => f.corrige)
                 ? 0
                 : null;
         }
         this.choice.set(nueva);
+        this.autoApply();
       },
       error: (e) => {
         this.loading.set(false);
@@ -232,6 +241,18 @@ export class FillService {
         fin();
       },
     }));
+  }
+
+  /** Cuántos datos escribió el llenado automático de este Excel (null = no hubo). */
+  readonly autoDone = signal<number | null>(null);
+
+  /** Llenado automático de un formato recién creado: una sola vez, cuando ya se leyeron todos los archivos. */
+  private autoApply() {
+    if (!this.attachments.autoFill() || this.attachments.busy() || this.progress() || this.open() || !this.bridge.ready()) return;
+    if (!this.attachments.items().length) return;
+    this.attachments.setAutoFill(false);
+    if (!this.selectedCount()) return;
+    void this.apply().then(() => this.autoDone.set(this.lastResult()?.escritos ?? 0));
   }
 
   isOn(id: string) {

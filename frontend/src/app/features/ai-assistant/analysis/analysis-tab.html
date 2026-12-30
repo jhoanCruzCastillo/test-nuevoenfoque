@@ -1,6 +1,13 @@
 <div class="choose">
   <h3>¿Qué análisis quieres hacer?</h3>
-  <p>Elige uno según lo que necesites: el <b>general</b> para revisar la ficha mientras avanzas, o el <b>profundo</b> para una revisión completa antes de presentarla.</p>
+  @if (files.w().origen; as origen) {
+    <p>
+      El <b>general</b> compara el formato con {{ origen }} de{{ origen === 'el perfil' ? 'l' : ' la' }} que se origina. El <b>profundo</b>, además, te dice si está listo
+      para registrarse.
+    </p>
+  } @else {
+  <p>Elige uno según lo que necesites: el <b>general</b> para revisar {{ files.w().la }} mientras avanzas, o el <b>profundo</b> para una revisión completa antes de presentarla.</p>
+  }
 </div>
 
 <!-- Dos análisis: el general (observaciones y guías) y el profundo (además alcance del proyecto y veredicto). -->
@@ -17,7 +24,11 @@
       <span class="m-tit"><b>Análisis general</b><span class="tag">Revisión general</span></span>
       <span class="m-go" aria-hidden="true"><app-icon name="chevron-right" /></span>
     </span>
-    <span class="m-desc">Revisión general de la ficha. Identifica datos clave, observaciones y mejoras básicas.</span>
+    <span class="m-desc">{{
+      files.w().origen
+        ? '¿Dice lo mismo que ' + files.w().origen + '? Te muestra lo que falta y lo que no coincide.'
+        : 'Revisión general de la ficha. Identifica datos clave, observaciones y mejoras básicas.'
+    }}</span>
     <span class="m-sep"></span>
     <span class="m-feats">
       <span><app-icon name="clock" />Más rápido (1–2 min)</span>
@@ -38,7 +49,11 @@
       <span class="m-tit"><b>Análisis profundo</b><span class="tag"><app-icon name="sparkle" [filled]="true" />Análisis integral con IA</span></span>
       <span class="m-go" aria-hidden="true"><app-icon name="chevron-right" /></span>
     </span>
-    <span class="m-desc">Análisis detallado y estructurado de toda la ficha. Evalúa consistencia, normativa, cálculos y observaciones completas.</span>
+    <span class="m-desc">{{
+      files.w().origen
+        ? 'Lo del general y, además, si los montos, las fechas y los textos cuadran entre sí y con las normas.'
+        : 'Análisis detallado y estructurado de toda la ficha. Evalúa consistencia, normativa, cálculos y observaciones completas.'
+    }}</span>
     <span class="m-sep"></span>
     <span class="m-feats">
       <span><app-icon name="clock" />Más exhaustivo (2–4 min)</span>
@@ -60,7 +75,7 @@
 
 @if (analysis.running()) {
   <div class="work" role="status">
-    <app-dot-sphere class="ia" [size]="44" [count]="160" label="La IA está analizando la ficha" />
+    <app-dot-sphere class="ia" [size]="44" [count]="160" label="La IA está analizando {{ files.w().la }}" />
     <p class="paso">{{ analysis.progress()?.paso ?? 'Analizando' }}…</p>
     @if (percent() !== null) {
       <div class="bar"><span [style.width.%]="percent()"></span></div>
@@ -68,13 +83,29 @@
     }
     <small>
       {{ analysis.mode() === 'profundo' ? 'El análisis profundo puede tardar dos a cuatro minutos.' : 'Puede tardar uno o dos minutos.' }} Puedes seguir trabajando en
-      la ficha mientras tanto.
+      {{ files.w().la }} mientras tanto.
     </small>
   </div>
 } @else if (analysis.result(); as r) {
+  @if (r.origen; as g) {
+    <p class="match" [class.bad]="g.distintos > 0">
+      <app-icon [name]="g.distintos ? 'alert' : 'check'" />
+      <span>
+        @if (g.distintos) {
+          <b>{{ g.distintos }} {{ g.distintos === 1 ? 'dato no coincide' : 'datos no coinciden' }}</b> con {{ files.w().origen }}.
+        } @else if (g.porLlenar) {
+          <b>{{ g.porLlenar === 1 ? 'Falta pasar 1 dato' : 'Faltan pasar ' + g.porLlenar + ' datos' }}</b> de {{ files.w().origen }}.
+        } @else if (g.datos) {
+          <b>El formato dice lo mismo que {{ files.w().origen }}</b> ({{ g.iguales }} datos).
+        } @else {
+          {{ files.w().origen === 'el perfil' ? 'El perfil' : 'La ficha técnica' }} todavía no se terminó de leer.
+        }
+      </span>
+    </p>
+  }
   @if (r.estado === 'nunca') {
     <p class="note">
-      Todavía no se hizo el análisis completo. Por ahora la ficha tiene
+      Todavía no se hizo el análisis completo. Por ahora {{ files.w().la }} tiene
       <b>{{ r.resumen.pendientes }}</b> {{ r.resumen.pendientes === 1 ? 'observación' : 'observaciones' }}
       @if (analysis.news()) {
         y tus archivos traen <b>{{ analysis.news() }}</b> {{ analysis.news() === 1 ? 'dato nuevo' : 'datos nuevos' }}
@@ -94,7 +125,7 @@
           </header>
           @if (!d.vigente || d.archivosCambiaron) {
             <p class="stale">
-              {{ d.archivosCambiaron ? 'Tus archivos cambiaron' : 'La ficha o el estado de tus observaciones cambió' }} desde este veredicto: un nuevo «Análisis
+              {{ d.archivosCambiaron ? 'Tus archivos cambiaron' : files.w().La + ' o el estado de tus observaciones cambió' }} desde este veredicto: un nuevo «Análisis
               profundo» lo pone al día.
             </p>
           }
@@ -103,12 +134,12 @@
           }
           @if (v.apartadas) {
             <p class="v-aside">
-              Este veredicto deja de lado {{ obs(v.apartadas) }} que apartaste (las marcaste como solucionadas o decidiste dejar la ficha como está):
+              Este veredicto deja de lado {{ obs(v.apartadas) }} que apartaste (las marcaste como solucionadas o decidiste dejar {{ files.w().la }} como está):
               la herramienta no las comprobó.
             </p>
           }
           @if (v.bloqueantes.length) {
-            <p class="v-h">Lo que impide que esté lista</p>
+            <p class="v-h">Lo que impide que esté {{ files.w().lista }}</p>
             <ol class="v-list">
               @for (b of v.bloqueantes; track $index) {
                 <li>
@@ -162,7 +193,7 @@
         <app-icon name="check" />
         <span>
           <b>Todo bien según lo que marcaste.</b>
-          Dejando de lado {{ analysis.handledText() }}, la ficha estaría lista. La herramienta no las comprobó: es tu decisión.
+          Dejando de lado {{ analysis.handledText() }}, {{ files.w().la }} estaría {{ files.w().lista }}. La herramienta no las comprobó: es tu decisión.
           <button class="lnk" (click)="seeFixed()">Ver corregidos</button>
         </span>
       </div>
@@ -209,7 +240,7 @@
     }
     @if (r.resumen.sinGuia) {
       <p class="note">
-        La ficha cambió desde el último análisis: {{ r.resumen.sinGuia }}
+        {{ files.w().La }} cambió desde el último análisis: {{ r.resumen.sinGuia }}
         {{ r.resumen.sinGuia === 1 ? 'observación no tiene' : 'observaciones no tienen' }} la guía al día. Un nuevo análisis la actualiza.
       </p>
     }
@@ -221,15 +252,22 @@
     <p class="note">No hay un proveedor de IA configurado: el análisis lista las observaciones, pero sin la guía paso a paso.</p>
   }
 } @else if (analysis.checking()) {
-  <p class="wait"><app-dot-sphere [size]="16" [count]="50" label="Cargando" /> Mirando cómo está la ficha…</p>
+  <p class="wait"><app-dot-sphere [size]="16" [count]="50" label="Cargando" /> Mirando cómo está {{ files.w().la }}…</p>
 }
 
-@if (!analysis.running()) {
+@if (!analysis.running() && files.w().origen) {
   <ul class="intro">
-    <li><b>Qué mira:</b> lo que tiene la ficha ahora, lo que traen tus {{ files.items().length || '' }} archivos, el instructivo y los documentos oficiales de la plataforma.</li>
+    <li><b>Qué compara:</b> el formato con {{ files.w().origen }} y con tus otros archivos.</li>
+    <li><b>Qué te dice:</b> lo que falta, lo que no coincide y cómo corregirlo, en orden.</li>
+    <li><b>Si falta un dato:</b> te avisa si {{ files.w().origen }} lo tiene vacío y dónde completarlo.</li>
+    <li><b>Nada inventado:</b> si un dato no está en tus archivos, te lo dice.</li>
+  </ul>
+} @else if (!analysis.running()) {
+  <ul class="intro">
+    <li><b>Qué mira:</b> lo que tiene {{ files.w().la }} ahora, lo que traen tus {{ files.items().length || '' }} archivos, el instructivo y los documentos oficiales de la plataforma.</li>
     <li><b>Observaciones:</b> lo que falta llenar, lo que el formato marca mal y lo que no concuerda con tus archivos, en el orden en que conviene resolverlo y con una guía paso a paso.</li>
-    <li><b>Nuevos:</b> datos que tus archivos traen y la ficha todavía no tiene, listos para llenar.</li>
-    <li><b>Sin datos a ciegas:</b> un valor solo se propone si sale de tus archivos o de las fórmulas de la ficha; si un dato no está, te lo dice.</li>
+    <li><b>Nuevos:</b> datos que tus archivos traen y {{ files.w().la }} todavía no tiene, listos para llenar.</li>
+    <li><b>Sin datos a ciegas:</b> un valor solo se propone si sale de tus archivos o de las fórmulas {{ files.w().de }}; si un dato no está, te lo dice.</li>
     <li><b>Profundo:</b> lo que no aplica a tu proyecto (por ejemplo, un nivel educativo que no interviene) se deja fuera solo si un archivo tuyo lo dice, con la frase que lo prueba.</li>
   </ul>
 }
@@ -243,10 +281,23 @@
         {{ m === 'profundo' ? '¿Iniciar el análisis profundo?' : '¿Iniciar el análisis general?' }}
       </h3>
       <div id="an-ask-d">
-        @if (m === 'profundo') {
+        @if (files.w().origen; as origen) {
           <p>
-            La IA revisará toda la ficha con tus archivos, el instructivo y la normativa del MEF. Además verá qué interviene tu proyecto, qué
-            partes de la ficha no le aplican, y te dará un veredicto: si la ficha está lista o qué le falta.
+            La IA comparará el formato con {{ origen }} y tus otros archivos, y te dirá qué falta y qué no coincide.
+            @if (m === 'profundo') {
+              Además revisará si todo cuadra con las normas y si el formato está listo.
+            }
+          </p>
+          <ul>
+            <li>{{ m === 'profundo' ? 'Tarda de dos a cuatro minutos y usa más IA que el análisis general.' : 'Tarda uno o dos minutos.' }}</li>
+            @if (analysis.result()?.generado) {
+              <li>Reemplaza el análisis anterior.</li>
+            }
+          </ul>
+        } @else if (m === 'profundo') {
+          <p>
+            La IA revisará {{ files.w().toda }} con tus archivos, el instructivo y la normativa del MEF. Además verá qué interviene tu proyecto, qué
+            partes {{ files.w().de }} no le aplican, y te dará un veredicto: si {{ files.w().la }} está lista o qué le falta.
           </p>
           <ul>
             <li>Tarda de dos a cuatro minutos y usa más IA que el análisis general.</li>
@@ -255,7 +306,7 @@
             }
           </ul>
         } @else {
-          <p>La IA revisará toda la ficha con tus archivos y el instructivo, y te dirá qué falta y qué corregir, paso a paso.</p>
+          <p>La IA revisará {{ files.w().toda }} con tus archivos y el instructivo, y te dirá qué falta y qué corregir, paso a paso.</p>
           <ul>
             <li>Tarda uno o dos minutos.</li>
             @if (analysis.result()?.generado) {
@@ -263,7 +314,7 @@
             }
           </ul>
         }
-        <p class="ask-note">Antes se guardará la ficha. Mientras tanto puedes seguir trabajando en ella.</p>
+        <p class="ask-note">Antes se guardará {{ files.w().la }}. Mientras tanto puedes seguir trabajando.</p>
       </div>
       <div class="ask-acts">
         <button class="ghost" (click)="ask.set(null)">Cancelar</button>

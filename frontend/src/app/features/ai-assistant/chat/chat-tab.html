@@ -9,7 +9,7 @@
   @if (!chat.messages().length) {
     <div class="intro">
       <p>
-        Pregunta lo que necesites para llenar la ficha. La IA ve el campo seleccionado, el
+        Pregunta lo que necesites para llenar {{ files.w().la }}. La IA ve el campo seleccionado, el
         instructivo y los documentos normativos cargados.
       </p>
       <button
@@ -22,7 +22,7 @@
         <span>
           <b>Envía tus archivos del proyecto</b>
           <small
-            >Informes, estudios, padrones, fotos del local… La IA busca los datos de la ficha y te
+            >Informes, estudios, padrones, fotos del local… La IA busca los datos {{ files.w().de }} y te
             propone llenarla.</small
           >
         </span>

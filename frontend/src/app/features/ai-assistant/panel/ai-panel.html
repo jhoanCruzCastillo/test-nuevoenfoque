@@ -7,7 +7,7 @@
     @if (store.template(); as t) {
       <p [title]="t.nombre">{{ t.nombreCorto }} · guía y chat campo por campo</p>
     } @else {
-      <p>Guía y chat para llenar la ficha campo por campo</p>
+      <p>Guía y chat para llenar {{ files.w().la }} campo por campo</p>
     }
   </div>
 </header>
@@ -66,7 +66,7 @@
   >
     <app-icon name="sparkle" /> Análisis
     @if (analysis.running()) {
-      <span class="dot" title="La IA está analizando la ficha"></span>
+      <span class="dot" title="La IA está analizando {{ files.w().la }}"></span>
     } @else if (analysis.result()?.generado && analysis.pending().length) {
       <span class="count bad" [title]="analysis.pending().length + ' por resolver'">{{ analysis.pending().length }}</span>
     }

@@ -9,6 +9,7 @@
 //
 // Cada valor se valida en código contra la regla del campo (lista o número); lo que no pasa se descarta
 // con su motivo. El resultado se guarda y no se vuelve a pedir a la IA para ese archivo.
+import { soloAcciones } from './acciones.mjs';
 import { alternativaDe } from './alternativas.mjs';
 import { VERSION_ESQUEMA } from './esquema.mjs';
 import { montosAgrupados } from './agrupar.mjs';
@@ -866,7 +867,8 @@ function sinFilasRepetidas(esquema, datos, descartados) {
  */
 export function fuente(doc, adjuntaArchivos) {
   if (doc.texto != null) {
-    const t = doc.texto.length > MAX_DOC ? doc.texto.slice(0, MAX_DOC) + '\n[… documento recortado …]' : doc.texto;
+    const max = doc.maximo ?? MAX_DOC;
+    const t = doc.texto.length > max ? doc.texto.slice(0, max) + '\n[… documento recortado …]' : doc.texto;
     // PDF con texto que además trae imágenes grandes (tabla escaneada, partida, captura): van adjuntas,
     // porque su contenido no está en el texto.
     const imgs = doc.imagenes ?? [];
@@ -887,12 +889,29 @@ export function fuente(doc, adjuntaArchivos) {
   };
 }
 
+/**
+ * ¿El documento es la ficha técnica o el perfil del que sale el formato? Lo dice la IA al clasificar, con el título que
+ * leyó: si el documento tiene texto, el título tiene que estar ahí.
+ */
+export function documentoDeOrigen(respuestas, texto) {
+  const plano = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const doc = texto == null ? null : plano(texto);
+  for (const { origen } of respuestas) {
+    const tipo = /perfil/i.test(origen?.tipo ?? '') ? 'perfil' : /ficha/i.test(origen?.tipo ?? '') ? 'ficha' : null;
+    const titulo = String(origen?.titulo ?? '').trim();
+    if (tipo && titulo && (doc === null || doc.includes(plano(titulo)))) return { tipo, nombre: recortar(titulo, 160) };
+  }
+  return null;
+}
+
 export class Extractor {
   /**
-   * @param {{ proveedor: any, modelo?: string, ficha: string }} opciones
+   * @param {{ proveedor: any, modelo?: string, ficha: string, conOrigen?: boolean }} opciones
    *   ficha: nombre del tipo de ficha (va en las instrucciones)
+   *   conOrigen: el formato sale de una ficha técnica o un perfil (Formato 7A): dice también si el documento es ese
    */
-  constructor({ proveedor, modelo, ficha }) {
+  constructor({ proveedor, modelo, ficha, conOrigen = false }) {
+    this.conOrigen = conOrigen;
     this.proveedor = proveedor;
     this.ajustes = proveedor?.ajustes ?? {}; // lo propio de un proveedor (ver AJUSTES_CLAUDE en ia.mjs); OpenAI no tiene
     this.modelo = modelo;
@@ -949,6 +968,7 @@ export class Extractor {
     const resumen = recortar(String(buenas.find((c) => c.resumen)?.resumen ?? '').trim(), 400);
     // Fe de erratas, adenda: en un conflicto con otro archivo, su valor va primero (ver propuesta.mjs).
     const corrige = buenas.some((c) => c.corrige === true);
+    const deOrigen = this.conOrigen ? documentoDeOrigen(buenas, doc.texto) : null;
 
     // 2. Extracción de esos numerales.
     const e = { datos: [], filas: [], totales: [] };
@@ -1024,8 +1044,9 @@ export class Extractor {
       }
     }
 
-    if (!numerales.length) return { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos: [], filas: [], descartados: [], ms: Date.now() - t0 };
+    if (!numerales.length) return { version: VERSION_ESQUEMA, resumen, corrige, numerales, datos: [], filas: [], descartados: [], ms: Date.now() - t0, ...(deOrigen ? { ficha: deOrigen } : {}) };
     const r = this.revisar(esquema, numerales, e, { resumen, corrige, t0, texto: doc.texto ?? null });
+    if (deOrigen) r.ficha = deOrigen;
     if (recuperados.length) r.recuperados = recuperados;
     if (completados.length) r.completados = completados;
     if (incompletos.length) Object.assign(r, { incompletos: [...new Set(incompletos)], errorParcial: falla.message.slice(0, 300) });
@@ -1043,9 +1064,12 @@ export class Extractor {
       esquema.catalogo(),
       '',
       'Sobre el documento de arriba, responde con este JSON:',
-      `{"resumen": "<qué es el documento y qué datos trae, máximo 2 oraciones>", "corrige": <true solo si el documento dice expresamente que corrige o reemplaza datos de otro documento (fe de erratas, adenda, versión actualizada); si no, false>, "numerales": ["<bloques para los que el documento trae datos concretos, con su id tal como aparece al inicio de cada línea del índice (ej. ${esquema.ejemplosBloques()})>"]}`,
+      `{"resumen": "<qué es el documento y qué datos trae, máximo 2 oraciones>", "corrige": <true solo si el documento dice expresamente que corrige o reemplaza datos de otro documento (fe de erratas, adenda, versión actualizada); si no, false>, ${this.conOrigen ? '"origen": {"tipo": "ficha técnica" | "perfil" | null, "titulo": "<título del documento, copiado tal cual>"}, ' : ''}"numerales": ["<bloques para los que el documento trae datos concretos, con su id tal como aparece al inicio de cada línea del índice (ej. ${esquema.ejemplosBloques()})>"]}`,
       'Incluye un bloque si el documento trae valores para sus campos, aunque sea uno solo, o datos de los que salen directamente (ej. una tabla de detalle que se suma para un total; un oficio o constancia que dice quién es el titular, qué derecho tiene o qué se acordó). No basta con que solo mencione el tema.',
       'Revisa también las imágenes del documento, si las trae. Ante la duda, incluye el bloque: el paso siguiente descarta lo que no sirva.',
+      ...(this.conOrigen
+        ? ['"origen": este formato resume la ficha técnica o el estudio de preinversión a nivel de perfil del proyecto. Pon el tipo solo si el documento de arriba ES esa ficha o ese perfil (identifica, formula y evalúa el proyecto entero). Un anexo, un presupuesto, un padrón, una resolución, un informe o un oficio que solo habla del proyecto lleva null.']
+        : []),
     ].join('\n');
   }
 
@@ -1363,6 +1387,10 @@ export class Extractor {
         continue;
       }
       if (vistos.has(campo.id)) continue;
+      if (esquema.persona.has(campo.id)) {
+        descartados.push({ campo: campo.id, valor: d.v ?? null, motivo: 'no lo llena la IA: lo decide la persona responsable o queda vacío al formular' });
+        continue;
+      }
       if (texto && (typeof d.v === 'string' || typeof d.cita === 'string')) d = { ...d, v: comoEnDocumento(d.v, texto), cita: comoEnDocumento(d.cita, texto) };
       // Las revisiones intermedias (sin texto ni resumen) no tienen con qué mirarlo: solo la final.
       if ((texto || resumen) && socialSinRespaldo(campo, { texto, resumen, cita: d.cita, nota: d.nota })) {
@@ -1539,6 +1567,8 @@ export class Extractor {
           corridas.push([datos[i].crudo, id]);
           datos[i] = conCrudo({ ...datos[i], campo: id }, datos[i].crudo);
         }
+
+    soloAcciones(esquema.acciones, datos, descartados);
 
     // Totales declarados por el documento (ver Esquema.controles): un número por control, el primero.
     const totales = [];

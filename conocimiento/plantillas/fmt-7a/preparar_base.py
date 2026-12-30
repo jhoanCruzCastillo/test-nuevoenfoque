@@ -132,7 +132,7 @@ AUXILIARES = {P: {
     **{f'XFD{r}': _si(f'AND({D84}<>"",{D84}<>"Mejoramiento",G{r}<>"",N(G{r})<=N(E{r}))') for r in CAP},
     # acciones: 1 costo sin acción o sin factor; 2 una fecha de término anterior a su inicio
     **{f'XFD{r}': f'IF(AND(N(J{r})>0,OR(C{r}="",E{r}="")),1,IF(OR(AND(N(K{r})>0,N(L{r})>0,L{r}<K{r}),AND(N(M{r})>0,N(N{r})>0,N{r}<M{r})),2,0))' for r in ACC},
-    c('XFD203'): f'IF(N({CONCURRENTE})=0,0,IF({TOTAL}<=10000000,1,IF({CONCURRENTE}>0.02*{TOTAL},2,0)))',
+    c('XFD203'): _si(f'N({CONCURRENTE})>0'),
     c('XFD210'): _si(f'N({c("E210")})>{len(PERIODOS)}'),
     # 5.1 y 5.2 contra el cronograma: por factor, por otro costo y en total
     **{f'XFD{r}': _si(_mal(f'(SUMIF($E${ACC[0]}:$E${OTRAS[-1]},$E${o},$J${ACC[0]}:$J${OTRAS[-1]}))', f'N{r}')) for r, o in zip(FIN_FACTOR, OTRAS)},

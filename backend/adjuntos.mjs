@@ -55,6 +55,10 @@ const TIPOS = {
 
 export const EXTENSIONES_ADJUNTOS = Object.keys(TIPOS);
 
+// Una ficha técnica completa pasa de lo que se le manda a la IA de un documento cualquiera (la de limpieza pública,
+// 240 000 caracteres), y de ella salen casi todos los datos de un Formato 7A.
+const MAX_FICHA = 260_000;
+
 const nuevoId = () => crypto.randomBytes(9).toString('base64url');
 
 /**
@@ -128,6 +132,11 @@ export class Adjuntos {
      * leído pero sin análisis, que la pantalla tomaría por uno que falló.
      */
     this.analisisInicial = null;
+    /**
+     * @type {((idExcel: string, rec: any) => Promise<string | null>) | null} texto de un Excel que se sabe leer sin
+     * Collabora (la ficha técnica de un Formato 7A); null = convertirlo como los demás
+     */
+    this.textoPropio = null;
     this.dir = dir;
     this.collaboraUrl = collaboraUrl;
     this.maxMb = maxMb;
@@ -193,8 +202,8 @@ export class Adjuntos {
 
   /** Datos públicos de un adjunto. */
   static publico(a) {
-    const { id, nombre, ext, tamano, creado, clase, lectura, estado, error, origen, analisis } = a;
-    return { id, nombre, ext, tamano, creado, clase, lectura, estado, error: error ?? null, origen: origen ?? 'archivos', analisis: analisis ?? null };
+    const { id, nombre, ext, tamano, creado, clase, lectura, estado, error, origen, analisis, ficha } = a;
+    return { id, nombre, ext, tamano, creado, clase, lectura, estado, error: error ?? null, origen: origen ?? 'archivos', analisis: analisis ?? null, ...(ficha ? { ficha } : {}) };
   }
 
   /** Modifica el índice de un Excel, una escritura a la vez. */
@@ -217,7 +226,7 @@ export class Adjuntos {
    * Guarda un archivo que llega en streaming. Devuelve el registro, o lanza un error con `status`.
    * La extracción de texto sigue en segundo plano (estado "procesando" → "listo" | "error").
    */
-  async agregar(idExcel, nombre, stream, origen = 'archivos') {
+  async agregar(idExcel, nombre, stream, origen = 'archivos', extra = {}) {
     let truncado = false;
     stream.on('limit', () => (truncado = true)); // busboy: superó el tamaño máximo
     const ext = path.extname(nombre).slice(1).toLowerCase();
@@ -226,7 +235,7 @@ export class Adjuntos {
       stream.resume();
       throw Object.assign(new Error(`Formato no admitido (.${ext}). Admitidos: ${EXTENSIONES_ADJUNTOS.join(', ')}`), { status: 415 });
     }
-    if ((await this.listar(idExcel)).length >= this.maxPorArchivo) {
+    if (!extra.rol && (await this.listar(idExcel)).length >= this.maxPorArchivo) {
       stream.resume();
       throw Object.assign(new Error(`Máximo ${this.maxPorArchivo} archivos por ficha`), { status: 409 });
     }
@@ -251,6 +260,7 @@ export class Adjuntos {
       estado: tipo.lectura === 'texto' ? 'procesando' : 'listo',
       texto: false,
       origen: origen === 'chat' ? 'chat' : 'archivos', // por dónde se subió
+      ...extra, // la ficha de origen de un Formato 7A (ver ficha-origen.mjs)
     };
     if (rec.estado === 'listo') this.conAnalisis(idExcel, rec);
     await this.cambiar(idExcel, (lista) => lista.push(rec));
@@ -340,13 +350,15 @@ export class Adjuntos {
 
   /** Le pone a un archivo recién leído el estado inicial de su análisis (ver `analisisInicial`). */
   conAnalisis(idExcel, rec) {
-    const analisis = this.analisisInicial?.(idExcel);
+    const analisis = this.analisisInicial?.(idExcel, rec);
     if (analisis) rec.analisis = analisis;
     return rec;
   }
 
   /** Texto de un archivo que Collabora convierte (hoja de cálculo → HTML → texto; Word → texto). */
   async textoDeHoja(idExcel, rec, tipo) {
+    const propio = await this.textoPropio?.(idExcel, rec);
+    if (propio) return propio;
     const fd = new FormData();
     fd.append('data', await fs.openAsBlob(this.ruta(idExcel, rec)), `${rec.id}.${rec.ext}`);
     const res = await fetch(`${this.collaboraUrl}/cool/convert-to/${tipo.salida}`, {
@@ -435,7 +447,7 @@ export class Adjuntos {
         }
       }
       const imagenes = (a.imagenes ?? []).map((i) => ({ pagina: i.pagina, ruta: path.join(this.carpeta(idExcel), i.archivo), mime: 'image/png' }));
-      return { ...base, texto: await fsp.readFile(this.rutaTexto(idExcel, a), 'utf8'), imagenes };
+      return { ...base, texto: await fsp.readFile(this.rutaTexto(idExcel, a), 'utf8'), imagenes, ...(a.ficha?.plantilla ? { maximo: MAX_FICHA } : {}) };
     }
     if (a.clase === 'texto' || a.ext === 'csv') return { ...base, texto: await fsp.readFile(base.ruta, 'utf8') };
     return { ...base, texto: null };

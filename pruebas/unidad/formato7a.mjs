@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { componer, fecha, fichasCon7A, llenar7A, Origenes7A } from '../../backend/formato7a.mjs';
-import { leerProyecto, numero } from '../../backend/formato7a-fichas.mjs';
+import { aUtm, leerProyecto, numero } from '../../backend/formato7a-fichas.mjs';
 import { ponerValores } from '../../backend/xlsx-valores.mjs';
 import { abrirLibro } from '../../backend/xlsx-celdas.mjs';
 import { inflate, readZip } from '../../backend/xlsx-lock.mjs';
@@ -37,7 +37,7 @@ const R30 = (m) => [...m.acciones, ...Object.values(m.otras)];
 // ---- datos sueltos
 igual('número con separador de miles', [numero('1 250'), numero('1,250.50'), numero('S/ 30'), numero('dos')], [1250, 1250.5, 30, undefined]);
 igual('fecha: mes y año, día completo, imposible', [fecha('05/2027'), fecha('01/05/2027'), fecha('31/02/2027'), fecha('mayo')], [46508, 46508, undefined, undefined]);
-igual('fichas que llenan el 7A', fichasCon7A(), ['fte-riego', 'fte-adp', 'fte-ebr']);
+igual('fichas que llenan el 7A', fichasCon7A(), ['fte-riego', 'fte-adp', 'fte-ebr', 'fte-salud', 'fte-salud-mental']);
 
 // ---- lector y compositor con una ficha de riego inventada
 const DG = 'DATOS GENERALES';
@@ -143,6 +143,44 @@ const escritas = [...r.valores.keys()]; // más abajo se comprueba que todas sea
   igual('EBR: si ni juntando cabe, se avisa', otras.avisos.some((a) => /40 periodos/.test(a.texto)), true);
   const nueva = componer(leerProyecto('fte-ebr', await abrirLibro(path.join(plantillas, 'fte-ebr', 'base.xlsx'))), mapa);
   igual('EBR: una ficha vacía no inventa datos', [...nueva.valores.keys()], [una.funcion, una.division, una.sector, `E${fd}`]);
+  escritas.push(...e.valores.keys());
+}
+
+// ---- lector de salud (la misma ficha con dos numeraciones de filas)
+igual('coordenadas geográficas a UTM: Lima, en cualquier orden, y fuera del Perú', [aUtm(-12.0464, -77.0428), aUtm(-77.0428, -12.0464), aUtm(40, -3)], [{ este: 277617, norte: 8667488, zona: 18 }, { este: 277617, norte: 8667488, zona: 18 }, undefined]);
+for (const [plantilla, archivo, { up, sectorUf, colUei, obj, ind, acc, eje, fun, cap, infra, equipo, total, inicio, fin, col, tot, ries, colCosto, mod, alt }] of [
+  ['fte-salud', 'base.xlsm', { up: 69, sectorUf: 35, colUei: 'AB', obj: 175, ind: 179, acc: 185, eje: 'P210', fun: 'N221', cap: [121, 149], infra: 538, equipo: 552, total: 569, inicio: 575, fin: 597, col: ['I', 'J', 'L', 'M'], tot: 'AC', ries: 679, colCosto: 'AB', mod: 699, alt: 203 }],
+  ['fte-salud-mental', 'base.xlsx', { up: 71, sectorUf: 37, colUei: 'AA', obj: 182, ind: 186, acc: 192, eje: 'P217', fun: 'N228', cap: [122, 135], infra: 489, equipo: 500, total: 517, inicio: 523, fin: 545, col: ['I', 'J', 'L', 'M'], tot: 'AB', ries: 639, colCosto: 'AA', mod: 659, alt: 210 }],
+]) {
+  const B = {
+    I5: 'Mejoramiento', L5: 'DEL SERVICIO DE SALUD DE CENTRO EJEMPLO', I10: '20 SALUD', I13: 'SALUD', C17: 'SERVICIO DE SALUD', C19: 'NO PROCEDE LA FORMULACIÓN', X21: 5,
+    [`K${sectorUf}`]: 'GOBIERNOS REGIONALES', [`${colUei}${sectorUf === 35 ? 29 : 30}`]: 'MANCOMUNIDADES MUNICIPALES', [`C${up}`]: '00001234', [`G${up}`]: 'CENTRO EJEMPLO', [`M${up}`]: 'LIMA',
+    [`J${obj}`]: 'Adecuado acceso', [`C${ind}`]: 'Atenciones', [`J${acc}`]: 'Construcción de infraestructura', [`U${acc}`]: 'Construcción con módulos', [`K${alt}`]: 'Ampliar', [`T${alt}`]: 'Módulos',
+    [eje]: 18, [fun]: 120, [fun.replace('N', 'N').replace(/\d+/, (x) => +x + 1)]: '13 años',
+    [`M${cap[0]}`]: 100, [`AF${cap[0]}`]: 80, [`M${cap[0] + 1}`]: 50, [`AF${cap[0] + 1}`]: 40, [`AF${cap[1]}`]: 999,
+    [`C${infra}`]: 'A. Infraestructura adecuada', [`J${infra}`]: 'Construcción de Consulta Externa', [`S${infra}`]: 'Infraestructura', [`U${infra}`]: 1000, [`C${equipo}`]: 'B. Equipamiento adecuado', [`J${equipo}`]: 'Adquisición de Equipos', [`S${equipo}`]: 'Equipamiento', [`U${equipo}`]: 500,
+    [`U${total}`]: 1500, [`U${total + 2}`]: 30, [`I${inicio + 1}`]: 'MESES', [`I${inicio + 2}`]: 2, [`I${fin}`]: 600, [`J${fin}`]: 400, [`J${fin + 2}`]: 500, [`${tot}${fin + 11}`]: 1500,
+    [`C${ries}`]: 'Desastre', [`I${ries}`]: 'Sismos', [`U${ries}`]: 'Alto', [`X${ries}`]: 'Reforzamiento', [`${colCosto}${ries}`]: 70, [`C${ries + 1}`]: 'Legal', [`I${ries + 1}`]: 'Saneamiento del predio', [`U${ries + 1}`]: 'Medio', [`X${ries + 1}`]: 'Trámite', [`${colCosto}${ries + 1}`]: 25,
+    [`J${mod}`]: 'Administración Indirecta - Por contrata',
+  };
+  const e = componer(leerProyecto(plantilla, libro({ 'FTE Sección B-F': B })), mapa);
+  const w = (c) => e.valores.get(c);
+  const falta = (c) => e.faltantes.some((f) => f.celda === c);
+  const avisa = (re) => e.avisos.some((a) => re.test(a.texto));
+  const [a1, a2] = mapa.acciones;
+  const n = `${plantilla}:`;
+  igual(`${n} nombre, y «NO PROCEDE» no es un dato`, [w(una.nombre), w(mapa.servicios[0].indicador), falta(mapa.servicios[0].indicador)], ['MEJORAMIENTO DEL SERVICIO DE SALUD DE CENTRO EJEMPLO', undefined, true]);
+  igual(`${n} nivel de gobierno según el sector`, [w(mapa.uf[0]), w(mapa.uei[0])], ['Gobierno Regional', 'Gobierno Local']);
+  igual(`${n} la capacidad suma solo los ambientes que existen`, ['E', 'F'].map((c) => w(`${c}${mapa.capacidad[0]}`)).concat(w(`F${mapa.capacidad[1]}`)), [150, 120, undefined]);
+  igual(`${n} acciones con su componente, activo y factor`, [a1, a2].map((r) => ['B', 'C', 'D', 'E', 'J'].map((c) => w(`${c}${r}`))), [['Infraestructura adecuada', 'Construcción', 'Consulta Externa', 'Infraestructura', 1000], ['Equipamiento adecuado', 'Adquisición', 'Equipos', 'Equipo', 500]]);
+  igual(`${n} cronograma y total cuadran`, [w(`${mapa.periodosCol[0]}${mapa.cronograma.Infraestructura}`), w(`${mapa.periodosCol[1]}${mapa.cronograma.Equipo}`), avisa(/no coincide/)], [600, 500, false]);
+  igual(`${n} el control concurrente no se copia: va en la Ejecución`, [[...e.valores.values()].includes(30), avisa(/control concurrente/)], [false, true]);
+  igual(`${n} 120 meses de funcionamiento son 10 años`, w(una.funcionamiento), 10);
+  igual(`${n} solo riesgos de desastres; el legal se avisa`, [w(`E${mapa.peligros.Sismos}`), w(una.costoRiesgos), avisa(/Saneamiento del predio/)], ['Alto', 70, true]);
+  igual(`${n} por contrata`, w(mapa.modalidad[1]), 'X');
+  igual(`${n} no marca VIABLE`, [w(mapa.viable), falta(mapa.viable)], [undefined, true]);
+  const nueva = componer(leerProyecto(plantilla, await abrirLibro(path.join(plantillas, plantilla, archivo))), mapa);
+  igual(`${n} una ficha vacía no inventa establecimiento, costos ni beneficiarios`, [mapa.upNombre[0], una.nombre, una.beneficiariosUltimo, `J${a1}`, mapa.localizacion[0][0]].map((c) => nueva.valores.get(c)), Array(5).fill(undefined));
   escritas.push(...e.valores.keys());
 }
 
